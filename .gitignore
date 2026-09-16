@@ -1,9 +1,32 @@
+# Dependencias
 node_modules/
+
+# Build
 .next/
-.env
-.env.local
-*.log
-.DS_Store
-.turbo/
+out/
 dist/
 build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Turborepo
+.turbo/
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+pnpm-debug.log*
+
+# Cobertura
+coverage/
+
+# Vercel
+.vercel/
+
+# Sistema
+.DS_Store
+Thumbs.db

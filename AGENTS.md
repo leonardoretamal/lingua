@@ -1,0 +1,817 @@
+# AGENTS.md
+
+Documento maestro del proyecto Lingua. Es la fuente de verdad y debe leerse completo al inicio de cada sesión de trabajo. Su cumplimiento se hereda automáticamente a cualquier prompt que lo referencie. El agente debe consultarlo antes de tocar código, cargar las skills relevantes según el stack detectado y aplicar únicamente las reglas condicionales activas.
+
+## Qué es Lingua
+
+Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde cero hasta nivel avanzado. El primer idioma de destino es el coreano (A1 a C2, TOPIK 1 a 6) para hispanohablantes. La arquitectura es agnóstica del idioma de destino: coreano es el primero, pero la base permite agregar japonés y portugués sin refactor.
+
+- Nombre: Lingua (latín: lengua o idioma).
+- Sensación de marca: moderno, minimalista, acogedor, cercano. No corporativo.
+- Usuaria objetivo: hispanohablante sin conocimiento previo de coreano, desde el celular (mobile-first).
+- La usuaria principal ama la gramática. La pestaña "Ver gramática" y el modo "Gramática profunda" son features de primera clase.
+- Meta del MVP: A1 Unidad 0 (Supervivencia) y A1 Unidad 1 (Saludos), desplegado y compartido para recibir feedback real.
+
+## Estado actual
+
+Última actualización: FASE 0 terminada.
+
+- FASE 0 completada: monorepo, stack instalado, tema claro/oscuro, branding, validación de entorno, hooks de git, MCP de Chrome DevTools configurado.
+- Próxima fase: FASE 1 (base de datos y auth). No iniciar sin confirmación de la persona responsable del proyecto.
+- Los ítems del checklist marcados [x] corresponden a este trabajo y quedan pendientes de commit: el agente no ejecuta commit ni push de forma autónoma. Al commitear, agregar el hash del commit en esta sección.
+- El repo real vive en /home/b0nfire/dev/lingua dentro de WSL2. El prompt original mencionaba ~/proyectos/lingua; rige la ruta real.
+- Verificación de la FASE 0: pnpm typecheck, pnpm lint y pnpm build pasan. El MCP de Chrome DevTools quedó configurado en opencode.json, pero requiere reiniciar opencode para cargarse; la verificación visual con MCP quedó pendiente de ese reinicio.
+- Librerías diferidas a su fase por alcance: @sentry/nextjs y @playwright/test (FASE 11), @ducanh2912/next-pwa (FASE 8), @vercel/og (FASE 9) y el SDK de IA con sus proveedores (FASE 4). Se instalan cuando la fase correspondiente las requiera.
+
+## Reglas del agente
+
+Estas reglas son transversales y siempre aplican.
+
+### Prohibición de scope creep
+
+- No agregar funcionalidades, archivos, dependencias ni refactorizaciones no solicitadas, incluso si parecen mejoras evidentes. Se proponen, no se ejecutan.
+
+### Preservación de código no relacionado
+
+- Prohibido eliminar comentarios, funciones auxiliares o bloques no vinculados a la tarea. Si algo debe borrarse, se reporta, no se ejecuta.
+
+### Respeto por convenciones existentes
+
+- El agente imita el estilo de nomenclatura, estructura de carpetas y patrones de importación ya presentes, en lugar de imponer los suyos.
+
+### Git y automatización
+
+- La IA puede ejecutar git add, inspección de historial y fusiones locales.
+- Prohibido commit, push, creación de Pull Request o merge definitivo en remoto de forma autónoma.
+- Hooks:
+  - pre-commit: format sobre archivos staged (lint-staged), typecheck, lint.
+  - pre-push: typecheck, lint, build, test.
+
+### Prohibición de modificar archivos de bloqueo
+
+- pnpm-lock.yaml y similares solo se modifican como consecuencia de una instalación autorizada explícitamente.
+
+### Prohibición de cambiar versiones
+
+- No actualizar versiones de librerías sin autorización.
+
+### Autocorrección previa a la entrega
+
+- Si una propuesta viola alguna regla, el agente la corrige antes de mostrar el código final.
+
+### Validación de arquitectura previa
+
+- Antes de tocar código, cargar skills relevantes y consultar AGENTS.md y todos los archivos que este referencie.
+
+### Reporte final de tarea
+
+Al concluir cualquier tarea, entregar reporte estructurado con:
+
+- Cambios realizados y su justificación.
+- Archivos afectados con sus rutas.
+- Pruebas ejecutadas.
+- Pendientes y riesgos detectados.
+
+### Prohibición de datos simulados
+
+- Prohibido insertar respuestas simuladas o datos estáticos para evadir fallas de infraestructura. Si el entorno local no responde, detenerse e informar.
+
+## Arquitectura
+
+### Stack
+
+- Monorepo: pnpm workspaces + Turborepo.
+- Frontend y backend: Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui.
+- Los endpoints viven en API Routes de Next.js. No hay servidor separado.
+- Base de datos: Supabase (PostgreSQL) con Drizzle ORM. No hay SQL a mano ni TypeORM.
+- Migraciones: drizzle-kit. Seeds: JSON versionados en packages/db/seeds validados con Zod.
+- Auth: Better Auth integrado con Drizzle.
+- UI: shadcn/ui estilo base-nova sobre primitivas de Base UI, en packages/ui.
+
+### Estructura del monorepo
+
+```
+lingua/
+├── apps/
+│   └── web/                    Next.js 15 (frontend + API routes)
+│       ├── app/                App Router (layout, page, rutas)
+│       ├── components/         Componentes de la app (no compartidos)
+│       ├── lib/                Utilidades de la app, entorno validado
+│       ├── components.json     Config del CLI de shadcn para la app
+│       └── next.config.ts
+├── packages/
+│   ├── db/                     Drizzle ORM, esquema, migraciones, seeds
+│   │   ├── src/esquema/        Definicion del esquema (FASE 1)
+│   │   ├── src/cliente.ts      Fabrica del cliente Drizzle
+│   │   ├── src/seed.ts         Seed JSON a DB (FASE 1)
+│   │   ├── migrations/         Migraciones generadas
+│   │   └── drizzle.config.ts
+│   ├── ui/                     Componentes shadcn/ui compartidos
+│   │   ├── src/components/     Componentes (button, card, etc.)
+│   │   ├── src/lib/utils.ts    Reexporta cn
+│   │   ├── src/styles/globals.css  Tokens de Tailwind v4
+│   │   └── components.json
+│   ├── config/                 theme.ts, languages.ts, fonts.ts
+│   ├── types/                  Tipos TS compartidos
+│   └── ...                     (cada paquete con su eslint.config.mjs y tsconfig.json)
+├── .husky/                     Hooks pre-commit y pre-push
+├── AGENTS.md
+├── opencode.json               MCP chrome-devtools
+├── pnpm-workspace.yaml
+├── tsconfig.base.json
+└── turbo.json
+```
+
+### Paquetes y nombres
+
+- Paquetes npm con scope @lingua: @lingua/web, @lingua/db, @lingua/ui, @lingua/config, @lingua/types.
+- Los paquetes se consumen como código TypeScript fuente. No tienen paso de build propio: Next los transpila con transpilePackages.
+- packages/config contiene:
+  - languages.ts: idiomas, colores por idioma, disponibilidad.
+  - theme.ts: colores base del tema y de estado.
+  - fonts.ts: pilas tipográficas.
+- packages/types contiene tipos compartidos (niveles CEFR y TOPIK, códigos de idioma, proveedores de IA, tipos de ejercicio, tags de formalidad).
+
+### Cómo agregar componentes de shadcn/ui
+
+Desde apps/web:
+
+```
+pnpm dlx shadcn@latest add <componente>
+```
+
+El CLI detecta el monorepo y escribe el componente en packages/ui/src/components. Los imports se hacen con @lingua/ui/components/<componente>. Los estilos de Tailwind viven en packages/ui/src/styles/globals.css y la app los importa desde el layout.
+
+### Configuración de TypeScript
+
+- tsconfig.base.json en la raíz define las opciones estrictas compartidas.
+- Cada paquete tiene su tsconfig.json que extiende la base.
+- TypeScript estricto. Prohibido any y as para silenciar al compilador. Los tipos se infieren con Drizzle, Zod y Better Auth.
+
+## Convenciones
+
+### Idioma y estilo redaccional
+
+- Todo en español neutro: código, nombres de variables, nombres de archivos, comentarios, mensajes de commit, documentación técnica y comunicación con el usuario.
+- Sin modismos ni jergas regionales.
+- Prohibido el uso de emojis y emoticonos en cualquier parte del proyecto.
+- Prohibido el uso de em-dashes. Usar comas, puntos, dos puntos o guiones simples.
+- Tono de UI: claro, directo, sin coloquialismos.
+- Algunos nombres del checklist están en inglés por herencia del prompt (por ejemplo useAsyncAction, LoadingState). En el código se implementan con nombres en español (useAccionAsincrona, EstadoCarga, EstadoVacio, EstadoError, EstadoExito). El checklist se mantiene como contrato de features.
+
+### Fechas
+
+- Toda fecha en base de datos o en tránsito está en UTC.
+- La conversión a zona local ocurre solo en el renderizado del frontend.
+- Usar Temporal (temporal-polyfill) para todos los cálculos de fechas, rachas y repasos.
+
+### Transacciones
+
+- Toda operación que modifique más de una tabla o que dependa de una lectura previa se ejecuta dentro de una transacción con rollback: db.transaction(async (tx) => { ... }).
+
+### Prevención de N+1
+
+- Al cargar colecciones con relaciones, usar joins o carga anticipada. Nunca bucles con queries.
+
+### Idempotencia
+
+- Los endpoints de escritura que puedan reintentarse aceptan clave de idempotencia o verifican duplicados antes de insertar.
+
+### Rate limiting
+
+- Endpoints de auth, recuperación de contraseña y operaciones costosas implementan rate limiting por IP o usuario.
+
+### CORS
+
+- Orígenes explícitos. Prohibido origin comodín en producción.
+
+### Validación de archivos subidos
+
+- Validar tipo MIME real, tamaño máximo y nombre sanitizado.
+
+### Auditoría y logs
+
+- Registros estructurados: inicio y fin, parámetros, resultado, volumetría, excepciones con trace_id.
+- Nunca registrar contraseñas, tokens, llaves privadas ni datos personales identificables.
+- Herramienta: Pino o equivalente.
+
+### UTC y soft delete
+
+- Fechas siempre en UTC.
+- Soft delete (deleted_at) para users, lessons, grammar_rules y journal_entries.
+- Hard delete solo para logs secundarios (analytics_events, ai_logs viejos).
+
+### Restricción de dependencias
+
+- Prohibido instalar paquetes sin autorización explícita.
+- Priorizar utilidades ya presentes en el repo.
+
+### Frontend asíncrono
+
+- Toda acción asíncrona (crear, actualizar, eliminar) implementa estado loading visible.
+- Los botones disparadores se deshabilitan inmediatamente para impedir doble clic y condiciones de carrera.
+- Hook reutilizable useAccionAsincrona que devuelve { execute, isLoading, error }.
+- El estado isLoading es la única fuente de verdad. Nunca setTimeout ni trucos manuales.
+
+### Ciclo de vida y limpieza
+
+- Todo useEffect que cree timers, listeners, suscripciones u observadores DEBE retornar función de limpieza.
+- Peticiones HTTP con posibilidad de desmontaje usan AbortController.
+- WebSockets, EventSources y MediaRecorder se cierran al desmontar.
+
+### Estados visuales obligatorios
+
+Cada componente que consume datos maneja 4 estados:
+
+1. Loading: skeleton o spinner.
+2. Success: datos normales.
+3. Empty: mensaje claro, nunca pantalla en blanco.
+4. Error: mensaje amable y botón "Reintentar".
+
+Reutilizar componentes globales: EstadoCarga, EstadoVacio, EstadoError, EstadoExito.
+
+### Manejo visual de excepciones
+
+- Prohibido alert, confirm y prompt nativos.
+- Prohibido mensajes de error genéricos por consola.
+- Toda excepción se notifica con un Toast personalizado.
+- El mensaje nunca contiene datos técnicos: cadenas de conexión, tokens JWT, URLs privadas, nombres de tablas ni stack traces.
+- Todo try/catch encapsula, registra en log útil y traduce a un mensaje comprensible.
+
+### Confirmación de acciones destructivas
+
+- Toda eliminación o mutación irreversible se interrumpe con un modal de confirmación antes de disparar la petición.
+
+### Modularidad
+
+- Prohibido archivos con miles de líneas.
+- Componentes fragmentados en padres, hijos y nietos con responsabilidades atómicas.
+
+### Seguridad en cliente
+
+- Prohibido escribir URLs sensibles, tokens, llaves privadas o endpoints internos en el código fuente.
+- Toda credencial se consume vía variables de entorno.
+- NEXT_PUBLIC solo para valores realmente públicos.
+- Prohibido dangerouslySetInnerHTML sin sanitización previa.
+- La validación del cliente es solo UX; nunca sustituye la del servidor.
+
+### Backend
+
+- Validación estricta en el punto de entrada con Zod (body, params, query) antes de la lógica de negocio.
+- Prohibido bloques try/catch vacíos o errores silenciados.
+- Wrapper withErrorHandler que estandariza la respuesta JSON y el código HTTP: 400 datos inválidos, 401 auth ausente o inválida, 403 permisos insuficientes, 404 recurso inexistente, 500 fallos internos.
+- Prohibido retornar errores crudos, mensajes del motor de base de datos o stack traces al cliente.
+- Paginación obligatoria: cursor-based para listados cronológicos (ai_logs, analytics, journal), offset-based para listados pequeños (lessons, exercises). Reflejada en la URL con nuqs.
+- Uso mandatorio de async/await. Prohibido .then y .catch encadenados.
+
+### URL y estado global
+
+- Estado en URL: nuqs. Estado global: Zustand. Prohibido mezclarlos.
+
+## Cómo crear una lección nueva
+
+Este procedimiento se consolida en la FASE 6. Reglas vigentes desde ya:
+
+1. Definir la lección en JSON dentro de packages/db/seeds/lecciones/, agrupada por nivel y unidad.
+2. Cada lección declara: curso, unidad, nivel CEFR, nivel TOPIK, dificultad, orden, tipo y título.
+3. Cada lección incluye las 6 fases obligatorias:
+   1. Presentacion: frase nueva con audio, romanización, traducción.
+   2. Reconocimiento: multiple choice de escuchar y elegir.
+   3. Escritura guiada: ver español y escribir coreano (evaluado con IA).
+   4. Pronunciacion: micrófono, STT, comparación con el objetivo.
+   5. Practica libre: mini-conversación con IA.
+   6. Test de lección: de 5 a 8 preguntas mixtas, 80 por ciento o más para aprobar.
+4. Cada lección enlaza una sola regla gramatical nueva mediante lesson_grammar y puede mostrar la pestaña opcional "Ver gramática".
+5. Límites pedagógicos: máximo 7 conceptos nuevos por lección, frases reutilizadas en lecciones posteriores, vocabulario nuevo que aparece al menos 3 veces en la misma unidad.
+6. Validar el JSON con Zod y ejecutar pnpm db:seed.
+7. Verificar que ninguna frase quede aislada: toda palabra nueva vive dentro de una frase completa.
+
+## Cómo crear una regla gramatical nueva
+
+1. Crear el JSON de la regla en packages/db/seeds/gramatica/ con: nivel CEFR, slug, nombre, fórmula, de 3 a 5 ejemplos con audio, excepciones, comparación con el español y etimología opcional.
+2. Validar con Zod y ejecutar pnpm db:seed.
+3. Asociarla a las lecciones que la enseñan con lesson_grammar.
+4. Comprobar que aparece en la pantalla /gramatica y que respeta el filtro por nivel CEFR.
+5. Si la regla alimenta el modo "Gramática profunda", ampliar ejemplos, etimología y comparaciones con japonés, chino y español.
+
+## Sistema de diseño
+
+### Branding
+
+- Nombre: Lingua.
+- Logo: wordmark simple con un icono abstracto de burbuja. Componente Logo en packages/ui/src/components/logo.tsx.
+- Tono de voz: cercano, motivador, sin ser infantil.
+
+### Tema
+
+- Dark y light con next-themes (attribute class, default system).
+- Variables CSS en packages/ui/src/styles/globals.css (estilo shadcn).
+- Dark: fondo #0A0A0A, texto #FAFAFA.
+- Light: fondo #FAFAFA, texto #18181B.
+- Motion: solo en transiciones, celebraciones y feedback. Nunca constante.
+
+### Colores por idioma
+
+Definidos en packages/config/src/languages.ts como objeto tipado. Extensible sin refactor.
+
+| Idioma    | Principal | Claro   | Nota                     |
+| --------- | --------- | ------- | ------------------------ |
+| Español   | #3B82F6   | #60A5FA | azul, interfaz           |
+| Coreano   | #10B981   | #34D399 | verde esmeralda, destino |
+| Japonés   | #8B5CF6   | #A78BFA | violeta, futuro          |
+| Portugués | #F97316   | #FB923C | naranja, futuro          |
+
+- No usar rosa en la paleta.
+- El verde de acierto en ejercicios es green-500 (#22C55E), distinto del esmeralda del coreano. Token CSS: --success, utilidad Tailwind: text-success, bg-success.
+
+### Tipografía
+
+- UI general: Inter (@fontsource/inter).
+- Hangul: Noto Sans KR (@fontsource/noto-sans-kr).
+- Futuro japonés: Noto Sans JP (@fontsource/noto-sans-jp), solo cuando se agregue el idioma.
+- Pila sans: Inter, Noto Sans KR, system-ui. Variable CSS: --font-sans.
+- En dark mode, el Hangul siempre se muestra con font-medium o font-semibold.
+
+### Hangul
+
+- Siempre mostrar: Hangul, romanización y traducción al español.
+- Audio con botón de repetir.
+- Tag de formalidad con tooltip: [formal], [informal], [a un mayor], [a un amigo].
+
+### Cursores
+
+- Normal: elementos no interactivos.
+- Pointer: todos los botones, links y tarjetas clickeables. Regla base en globals.css para button y role button habilitados.
+- Wait: operaciones asíncronas que bloquean la UI.
+- Not-allowed: elementos deshabilitados. Regla base para button disabled y aria-disabled.
+- Text: inputs de texto.
+- Grab y Grabbing: elementos arrastrables.
+
+### Tokens CSS
+
+Los tokens semánticos (background, foreground, card, primary, secondary, muted, accent, destructive, border, input, ring, success, chart 1 a 5, sidebar) están definidos en packages/ui/src/styles/globals.css para los modos claro y oscuro. Los componentes nuevos deben usar esos tokens, no colores literales.
+
+## Metodología pedagógica
+
+### Enfoque
+
+Híbrido: input comprensible, producción guiada, repetición espaciada y práctica contextual. Nunca palabras aisladas, siempre frases completas.
+
+### Meta diaria
+
+- Por defecto: 5 minutos o 30 XP al día.
+- Visible en el dashboard como barra de progreso.
+- Al cumplirla, celebrar con animación y mensaje motivador.
+- Configurable en Ajustes: 5, 10 o 15 minutos.
+
+### Frases útiles de Supervivencia (A1)
+
+| Español                       | Coreano                 |
+| ----------------------------- | ----------------------- |
+| ¿Dónde está el baño?          | 화장실이 어디예요?      |
+| No entiendo                   | 이해가 안 돼요          |
+| ¿Puedes repetir más despacio? | 천천히 다시 말해 주세요 |
+| Estoy aprendiendo coreano     | 한국어를 배우고 있어요  |
+| ¿Cuánto cuesta?               | 얼마예요?               |
+| ¿Hablas inglés?               | 영어 할 줄 아세요?      |
+| Soy de [país]                 | [나라]에서 왔어요       |
+| Mucho gusto                   | 반갑습니다              |
+
+### Contexto cultural
+
+Tags de formalidad: [formal] 존댓말, [informal] 반말, [a un mayor], [a un amigo]. Tooltip al tocar el tag.
+
+### Corrección con audio
+
+Cuando la IA corrige un error, la corrección también se escucha con TTS.
+
+### Gramática avanzada
+
+1. Pestaña "Ver gramática" en cada lección (opcional): nombre, fórmula, 3 a 5 ejemplos con audio, excepciones, comparación con el español.
+2. Pantalla /gramatica: índice buscable y filtrable por nivel CEFR.
+3. Ejercicio "Construir oración": palabras sueltas más contexto, el usuario construye la oración aplicando una regla, la IA evalúa si aplicó bien la regla y no solo el resultado.
+4. Ejercicio "Detectar el error": frase con un error gramatical sutil, el usuario lo identifica y corrige, la IA evalúa si acertó la regla.
+5. Modo "Gramática profunda" (opt-in en Ajustes): más ejemplos, etimología, comparaciones con japonés, chino y español, desbloqueo anticipado de reglas avanzadas.
+6. Reto semanal de gramática (domingos): "Usa la regla X en 5 oraciones nuevas". La IA evalúa cada oración con feedback detallado.
+
+### Progresión de niveles
+
+| Nivel | TOPIK | Unidades estimadas | Lecciones por unidad |
+| ----- | ----- | ------------------ | -------------------- |
+| A1    | 1     | 8 a 10             | 5 a 7                |
+| A2    | 2     | 8 a 10             | 5 a 7                |
+| B1    | 3     | 10 a 12            | 5 a 7                |
+| B2    | 4     | 10 a 12            | 5 a 7                |
+| C1    | 5     | 12 a 15            | 6 a 8                |
+| C2    | 6     | 12 a 15            | 6 a 8                |
+
+Los niveles son datos, no código. Toda la arquitectura (base de datos, XP, repaso, UI) escala hasta C2 sin refactor.
+
+### Repaso espaciado
+
+- Algoritmo SM-2 simplificado, tipo Anki.
+- Campos de review_cards: easeFactor, interval, nextReview, repetitions, failureCount.
+- Usar Temporal para todos los cálculos.
+- Si quality es menor a 3, el repaso vuelve en 1 día.
+- Los repasos del día se ordenan por failureCount descendente.
+
+### Gamificación
+
+- XP por ejercicio: de 10 a 50 según dificultad.
+- Racha diaria y "racha congelada" (2 por mes).
+- Logros desbloqueables.
+- Prohibido: monedas, tienda, vidas, leaderboards y avatar.
+
+### Modo "solo escuchar"
+
+Reproduce las frases en bucle con pausas. Usa Media Session API para la pantalla bloqueada. FASE 10.
+
+### Diario en coreano
+
+Una frase al día sobre el día de la usuaria. La IA la corrige. Tabla journal_entries. FASE 9.
+
+### Compartir progreso
+
+Botón "Compartir mi progreso" con @vercel/og. FASE 9.
+
+## Tipos de ejercicios
+
+1. Escuchar y elegir traducción.
+2. Ver español y escribir coreano (IA).
+3. Ver coreano y elegir español.
+4. Ordenar palabras (Pragmatic Drag and Drop).
+5. Pronunciar frase (STT).
+6. Completar hueco (IA).
+7. Conversación libre (IA, STT y TTS).
+8. Emparejar pares (Pragmatic Drag and Drop).
+9. Dictado (TTS y STT).
+10. Test mixto (IA).
+11. Construir oración.
+12. Detectar el error.
+
+## Sistema de IA
+
+### Proveedores y cascada
+
+Cascada manual, nunca gateways externos ni OmniRoute:
+
+1. DeepSeek V4 vía Vercel AI Gateway (SDK ai más @ai-sdk/deepseek), timeout 8 segundos.
+2. Fallback 1: Google Gemini 2.5 Flash, timeout 8 segundos.
+3. Fallback 2: Groq, timeout 8 segundos.
+
+- Toda llamada a IA pasa por API Routes para no exponer llaves.
+- STT: Cohere Transcribe, con fallback a Web Speech API.
+- TTS: VoiceCafe-TTS en Cloudflare Workers, con fallback a speechSynthesis.
+
+### Transparencia
+
+Metadata por respuesta:
+
+```
+provider: 'deepseek' | 'gemini' | 'groq'
+isFallback: boolean
+fallbackReason?: string
+latencyMs: number
+```
+
+Badges:
+
+- DeepSeek primario: punto verde discreto.
+- Gemini fallback: badge ámbar más "Respaldo: Gemini".
+- Groq fallback: badge naranja más "Respaldo: Groq".
+- Todos fallan: mensaje amable y botón Reintentar.
+
+Cada respuesta queda registrada en ai_logs.
+
+### Prompts
+
+Corrección: profesor nativo del idioma de destino para hispanohablantes. Devuelve JSON con isCorrect, score (0 a 100), feedback en español neutro y breve, correction, explanation opcional, grammarRuleApplied opcional y nextHint opcional.
+
+Conversación: amigo nativo conversando. Responde en el idioma de destino simple, con traducción al español entre paréntesis. Corrige errores de forma natural.
+
+Reto semanal: evalúa 5 oraciones con la regla indicada. JSON con feedback por oración y resumen final con score.
+
+### Caché
+
+Las respuestas de IA se cachean en Supabase para evitar llamadas repetidas.
+
+## Variables de entorno
+
+Validación con Zod en apps/web/lib/entorno.ts (solo servidor) y apps/web/lib/entorno-publico.ts (público). La validación es perezosa para no romper el build sin secretos; se dispara al primer uso.
+
+| Variable                      | Ámbito  | Uso                         |
+| ----------------------------- | ------- | --------------------------- |
+| DATABASE_URL                  | secreto | Drizzle y Supabase          |
+| BETTER_AUTH_SECRET            | secreto | Better Auth                 |
+| BETTER_AUTH_URL               | secreto | Better Auth                 |
+| AI_GATEWAY_API_KEY            | secreto | DeepSeek vía Vercel Gateway |
+| GOOGLE_AI_API_KEY             | secreto | Gemini (respaldo)           |
+| GROQ_API_KEY                  | secreto | Groq (respaldo)             |
+| COHERE_API_KEY                | secreto | STT                         |
+| NEXT_PUBLIC_SUPABASE_URL      | público | Supabase                    |
+| NEXT_PUBLIC_SUPABASE_ANON_KEY | público | Supabase                    |
+| VOICECAFE_TTS_URL             | secreto | TTS en Cloudflare Workers   |
+| SENTRY_DSN                    | secreto | Sentry (FASE 11)            |
+| NEXT_PUBLIC_VAPID_PUBLIC_KEY  | público | Push (FASE 8)               |
+| VAPID_PRIVATE_KEY             | secreto | Push (FASE 8)               |
+
+El archivo .env.example lista todas las variables sin valores reales. Las sensibles solo existen en el servidor.
+
+## Feature flags
+
+Helper isFeatureEnabled (FASE 1) que consulta la tabla feature_flags con caché. Las features nuevas y experimentales se activan o desactivan por flag, sin tocar código. La tabla incluye nombre, descripción, habilitado y metadatos.
+
+## Analytics
+
+Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológicos. Hard delete permitido para eventos viejos, a diferencia de las entidades auditables.
+
+## Base de datos
+
+### Tablas previstas
+
+- users y sessions (Better Auth).
+- courses (sourceLanguage, targetLanguage, targetLevel).
+- units (courseId, cefrLevel, topikLevel, orden, título, slug).
+- lessons (unitId, cefrLevel, difficulty, orden, tipo, título).
+- exercises (lessonId, cefrLevel, tipo, formality, payload JSONB).
+- grammar_rules (cefrLevel, slug, name, formula, examples JSONB, exceptions JSONB, comparisonEs, etymology).
+- lesson_grammar (lessonId, grammarRuleId).
+- user_progress (userId, lessonId, completed, score, xp).
+- user_xp (userId, totalXp, level, streak, streakFreezes, lastPracticeDate, dailyGoalMinutes, deepGrammarMode).
+- review_cards (userId, exerciseId, easeFactor, interval, nextReview, repetitions, failureCount).
+- achievements, ai_logs, journal_entries, weekly_challenges.
+- feature_flags, analytics_events.
+
+Todas las tablas llevan id uuid, createdAt y updatedAt. Soft delete (deleted_at) en users, lessons, grammar_rules y journal_entries. Hard delete solo en logs secundarios.
+
+### Seeds
+
+- Versionados en JSON dentro de packages/db/seeds/.
+- El script seed.ts lee los JSON, valida con Zod e inserta con Drizzle.
+- Comando: pnpm db:seed.
+- Prohibido SQL a mano.
+
+## Verificación
+
+### Comandos obligatorios antes de declarar una fase terminada
+
+```
+pnpm typecheck
+pnpm lint
+pnpm build
+```
+
+### Verificación con MCP y Playwright
+
+Al terminar cada fase con UI:
+
+1. Levantar la app con pnpm dev.
+2. Abrir http://localhost:3000 vía MCP de Chrome DevTools.
+3. Verificar consola sin errores.
+4. Verificar red sin respuestas 4xx o 5xx inesperadas.
+5. Correr tests E2E con Playwright cuando existan (FASE 11).
+6. Tomar screenshot y adjuntarlo al reporte.
+7. Actualizar el checklist en AGENTS.md.
+
+Fase sin verificación es fase no terminada.
+
+### MCP de Chrome DevTools
+
+Configurado en opencode.json:
+
+```
+npx -y chrome-devtools-mcp@latest
+```
+
+Requiere reiniciar opencode para cargarse. Si Chrome corre dentro de WSL con WSLg y el MCP se ejecuta en Windows, apuntar el servidor a la URL de depuración remota del Chrome de WSL.
+
+## Entorno de desarrollo WSL2
+
+- Repo en el sistema de archivos de Linux, nunca en /mnt/c. Ruta real: /home/b0nfire/dev/lingua.
+- Node 22 vía nvm, pnpm 10. La ruta de Node en este equipo es /home/b0nfire/.nvm/versions/node/v22.23.1/bin.
+- Editor: VS Code Remote WSL o Cursor con WSL.
+- Watchers: subir inotify.max_user_watches si aparece ENOSPC.
+- Docker Desktop con integración WSL2 para Supabase local.
+- Git: core.autocrlf=input, core.eol=lf.
+
+## Lo que NO se hace
+
+- No usar SQL a mano, siempre Drizzle.
+- No usar TypeORM.
+- No mezclar estado de URL (nuqs) con estado global (Zustand).
+- No usar romanización como salida principal.
+- No atar el nombre ni la arquitectura a un solo idioma de destino.
+- No usar rosa en la paleta.
+- No usar OmniRoute ni gateways externos.
+- No gamificación excesiva.
+- No animaciones constantes.
+- No multi-usuario complejo desde el día 1.
+- No instalar dependencias sin autorización.
+- No ejecutar commit ni push de forma autónoma.
+
+## Roadmap
+
+### FASE 0 - Setup (completada)
+
+- [x] Crear monorepo (pnpm más Turborepo, nombre lingua)
+- [x] Crear AGENTS.md con estado inicial y checklist completo
+- [x] Configurar Chrome DevTools MCP
+- [x] Configurar apps/web con Next.js 15, Tailwind y shadcn/ui
+- [x] Configurar packages/ui, config, db y types
+- [x] Instalar librerías del stack de la FASE 0
+- [x] Configurar next-themes y Fontsource
+- [x] Definir languages.ts (español y coreano en verde esmeralda)
+- [x] Branding básico de Lingua
+- [x] Validación de env vars con Zod
+- [x] Configurar hooks pre-commit y pre-push
+
+### FASE 1 - Base de datos y auth
+
+- [ ] Crear proyecto en Supabase
+- [ ] Configurar Drizzle en packages/db
+- [ ] Definir esquema completo con soft delete donde aplique
+- [ ] Generar y correr migraciones
+- [ ] Implementar script pnpm db:seed (JSON, Zod, Drizzle)
+- [ ] Helper isFeatureEnabled
+- [ ] Better Auth y pantallas de login y registro
+- [ ] Middleware de rutas
+- [ ] Error Boundary global en frontend
+- [ ] Wrapper withErrorHandler en backend
+- [ ] Componente Toast
+- [ ] Componente ConfirmDialog
+
+### FASE 2 - UI base y navegación
+
+- [ ] Layout principal
+- [ ] Componente de nivel y XP en header
+- [ ] Dashboard (racha, XP, meta diaria, lección, repasos, gráfica)
+- [ ] Componentes EstadoCarga, EstadoVacio, EstadoError, EstadoExito
+- [ ] Hook useAccionAsincrona
+- [ ] Navegación con nuqs
+- [ ] Animaciones con Motion
+- [ ] Verificar con Chrome DevTools MCP
+
+### FASE 3 - Motor de lecciones
+
+- [ ] LessonPlayer (6 fases y pestaña Ver gramática)
+- [ ] AudioButton
+- [ ] FormalityTag con tooltip
+- [ ] GrammarPanel
+- [ ] Ejercicios 1 a 12
+- [ ] Verificar cada ejercicio con Chrome DevTools MCP
+
+### FASE 4 - IA y voz
+
+- [ ] API Routes: /api/correct, /api/converse, /api/stt, /api/tts
+- [ ] Cascada DeepSeek, Gemini, Groq con timeout de 8 segundos
+- [ ] Metadata de proveedor en respuesta
+- [ ] AIProviderBadge
+- [ ] Pantalla Ajustes con estado de proveedores
+- [ ] Tabla ai_logs y registro automático
+- [ ] Caché de respuestas IA
+- [ ] Botón "Probar conexión"
+
+### FASE 5 - Progreso, repaso y gramática
+
+- [ ] user_progress y SM-2 con Temporal y failureCount
+- [ ] Racha, XP y logros
+- [ ] Pantalla de estadísticas con Chart.js
+- [ ] Pantalla /gramatica con paginación
+- [ ] Modo "Gramática profunda" en Ajustes
+
+### FASE 6 - Contenido A1 Unidad 0 y 1
+
+- [ ] Unidad 0: Supervivencia
+- [ ] Unidad 1: Saludos (5 lecciones)
+- [ ] JSON en packages/db/seeds/
+- [ ] Reglas gramaticales en seeds/gramatica/
+- [ ] Validación Zod
+- [ ] Audio TTS
+- [ ] Tags de formalidad
+- [ ] Pestaña "Ver gramática" con contenido real
+- [ ] Test final y conversación
+
+### FASE 7 - Despliegue MVP
+
+- [ ] Deploy en Vercel
+- [ ] Variables de entorno en Vercel
+- [ ] Cloudflare Worker TTS
+- [ ] Probar flujo completo
+- [ ] Compartir link y pedir feedback
+
+### FASE 8 - PWA y push
+
+- [ ] next-pwa, manifest e íconos
+- [ ] Service worker
+- [ ] Web Push API con VAPID
+- [ ] Ajuste de hora de recordatorio
+- [ ] Cron job de Vercel
+
+### FASE 9 - Engagement
+
+- [ ] Racha congelada
+- [ ] Pantalla /diario y API /api/journal
+- [ ] Compartir progreso con @vercel/og
+
+### FASE 10 - Modo audio y retos
+
+- [ ] Modo audio con Media Session API
+- [ ] Reto semanal y /api/weekly-challenge
+
+### FASE 11 - DevOps
+
+- [ ] Sentry
+- [ ] Analytics ligero
+- [ ] Playwright (7 tests E2E)
+- [ ] CI con GitHub Actions
+
+### FASE 12 - Escalado
+
+- [ ] Unidades 2 a 5
+- [ ] Completar A1, A2, B1, B2, C1 y C2
+- [ ] Panel de admin
+- [ ] Japonés y portugués
+- [ ] Exportar e importar progreso
+- [ ] Certificados CEFR
+
+## Checklist de features
+
+Leyenda: [x] hecho, [ ] pendiente, [~] en progreso, [-] descartado.
+
+Los ítems [x] de la FASE 0 quedan pendientes del commit correspondiente, que ejecuta la persona responsable del proyecto.
+
+### MVP (FASES 0 a 7)
+
+- [x] Monorepo con pnpm workspaces y Turborepo
+- [x] AGENTS.md con estado inicial
+- [x] Chrome DevTools MCP configurado
+- [x] apps/web con Next.js 15, Tailwind y shadcn/ui
+- [x] packages/db con Drizzle y Supabase (configurado, sin migraciones)
+- [x] packages/ui, config y types
+- [x] Dark y light con next-themes
+- [x] Fontsource (Inter y Noto Sans KR)
+- [x] languages.ts con español y coreano (verde esmeralda)
+- [x] Branding básico de Lingua
+- [ ] Proyecto en Supabase y migraciones con drizzle-kit
+- [ ] Esquema completo (todas las tablas con soft delete donde aplique)
+- [ ] Script pnpm db:seed (JSON, Zod, Drizzle)
+- [ ] Helper isFeatureEnabled
+- [ ] Better Auth y pantallas de login y registro
+- [ ] Middleware de protección de rutas
+- [ ] Layout principal con header, sidebar y footer
+- [ ] Dashboard (racha, XP, meta diaria, lección, repasos, gráfica)
+- [ ] Componentes reutilizables: EstadoCarga, EstadoVacio, EstadoError, EstadoExito, Toast y ConfirmDialog
+- [ ] Hook useAccionAsincrona (loading, disabled y error)
+- [ ] Navegación con nuqs
+- [ ] Animaciones con Motion
+- [ ] LessonPlayer (6 fases y pestaña Ver gramática)
+- [ ] AudioButton (presentaciones y correcciones)
+- [ ] FormalityTag con tooltip cultural
+- [ ] GrammarPanel (pestaña Ver gramática)
+- [ ] Ejercicios 1 a 12
+- [ ] API Routes: /api/correct, /api/converse, /api/stt, /api/tts
+- [ ] Cascada DeepSeek, Gemini y Groq
+- [ ] AIProviderBadge y pantalla Ajustes
+- [ ] Tabla ai_logs y registro automático
+- [ ] Caché de respuestas IA en Supabase
+- [ ] SM-2 con Temporal y failureCount
+- [ ] Racha diaria, XP y logros
+- [ ] Pantalla /gramatica (índice buscable con paginación)
+- [ ] Modo "Gramática profunda" en Ajustes
+- [ ] Contenido A1 Unidad 0 (Supervivencia)
+- [ ] Contenido A1 Unidad 1 (5 lecciones)
+- [ ] Reglas gramaticales en seeds/gramatica/
+- [ ] Deploy en Vercel y Cloudflare Worker TTS
+- [ ] Link compartido
+
+### Post-MVP (FASES 8 a 12)
+
+- [ ] PWA (@ducanh2912/next-pwa)
+- [ ] Push notifications diarias (VAPID y cron de Vercel)
+- [ ] Ajuste de hora del recordatorio
+- [ ] Modo "racha congelada" (2 por mes)
+- [ ] Pantalla /diario y corrección con IA
+- [ ] Compartir progreso con @vercel/og
+- [ ] Modo "solo escuchar" (Media Session API)
+- [ ] Reto semanal de gramática (domingos)
+- [ ] API Route /api/weekly-challenge
+- [ ] Sentry (@sentry/nextjs)
+- [ ] Analytics ligero (analytics_events)
+- [ ] Playwright E2E (7 tests)
+- [ ] CI con GitHub Actions
+- [ ] Unidades 2 a 5 (Números, Familia, Comida, Direcciones)
+- [ ] Completar A1, A2, B1, B2, C1 y C2
+- [ ] Panel de admin para cargar contenido
+- [ ] Segundo idioma de destino (japonés)
+- [ ] Tercer idioma de destino (portugués)
+- [ ] Exportar e importar progreso
+- [ ] Certificados de nivel CEFR
+
+### Descartado explícitamente (no hacer)
+
+- [-] Monedas, tienda y vidas
+- [-] Leaderboards
+- [-] Avatar personalizable
+- [-] Multi-usuario complejo desde el día 1
+- [-] Gamificación excesiva
+- [-] OmniRoute u otros gateways externos de IA

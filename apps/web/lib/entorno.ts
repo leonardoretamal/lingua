@@ -1,0 +1,34 @@
+import { z } from 'zod'
+
+const esquemaServidor = z.object({
+  DATABASE_URL: z.url(),
+  BETTER_AUTH_SECRET: z.string().min(32),
+  BETTER_AUTH_URL: z.url(),
+  AI_GATEWAY_API_KEY: z.string().min(1),
+  GOOGLE_AI_API_KEY: z.string().min(1),
+  GROQ_API_KEY: z.string().min(1),
+  COHERE_API_KEY: z.string().min(1),
+  VOICECAFE_TTS_URL: z.url(),
+  SENTRY_DSN: z.url().optional(),
+  VAPID_PRIVATE_KEY: z.string().min(1),
+})
+
+export type EntornoServidor = z.infer<typeof esquemaServidor>
+
+let entornoServidor: EntornoServidor | undefined
+
+export function obtenerEntornoServidor(): EntornoServidor {
+  if (entornoServidor) {
+    return entornoServidor
+  }
+
+  const resultado = esquemaServidor.safeParse(process.env)
+
+  if (!resultado.success) {
+    const variables = resultado.error.issues.map((problema) => problema.path.join('.')).join(', ')
+    throw new Error(`Variables de entorno del servidor ausentes o inválidas: ${variables}`)
+  }
+
+  entornoServidor = resultado.data
+  return entornoServidor
+}
