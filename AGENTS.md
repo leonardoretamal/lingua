@@ -14,14 +14,15 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 
 ## Estado actual
 
-Última actualización: FASE 1 terminada.
+Última actualización: FASE 2 terminada.
 
-- FASE 0 completada y commiteada en 8f62495. FASE 1 completada y pendiente de commit: el agente no ejecuta commit ni push de forma autónoma. Al commitear, registrar el hash en esta sección.
+- FASE 0 commiteada en 8f62495 y FASE 1 commiteada en f4c5070. FASE 2 completada y pendiente de commit: el agente no ejecuta commit ni push de forma autónoma. Al commitear, registrar el hash en esta sección.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
-- Próxima fase: FASE 2 (UI base y navegación). No iniciar sin confirmación de la persona responsable del proyecto.
-- Verificación FASE 1: pnpm typecheck, pnpm lint y pnpm build pasan. Flujo de auth probado contra el servidor de producción: registro 200, inicio de sesión 200, lectura de sesión 200, /panel sin sesión redirige a /iniciar-sesion con destino, /api/salud responde ok. Los usuarios de prueba se eliminaron de la base.
-- Verificación visual con Chrome DevTools MCP completada: portada, /registro y /iniciar-sesion renderizan sin errores de consola ni respuestas 4xx o 5xx inesperadas, en escritorio y en móvil (390x844). Registro, cierre de sesión e inicio de sesión probados desde la interfaz.
-- Correcciones surgidas de la verificación visual: nativeButton={false} en botones que envuelven links (evita el aviso de Base UI), app/icon.svg para el favicon y orígenes locales de desarrollo en trustedOrigins de Better Auth.
+- FASE 2 incluye: layout principal con header, sidebar, navegación inferior móvil y footer; dashboard con racha, XP, meta diaria, próxima lección, repasos y gráfica de actividad; componentes EstadoCarga, EstadoVacio, EstadoError y EstadoExito; navegación con nuqs para el rango de la gráfica; animaciones con Motion en barras y estados.
+- Próxima fase: FASE 3 (motor de lecciones). No iniciar sin confirmación de la persona responsable del proyecto.
+- Verificación FASE 2: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP: /panel renderiza en escritorio y móvil (390x844) sin errores de consola ni respuestas inesperadas, los estados vacíos se muestran correctamente, el rango de la gráfica se refleja en la URL con nuqs y sin sesión redirige a /iniciar-sesion con destino. El usuario de prueba se eliminó de la base.
+- Corrección surgida de la verificación: el middleware solo protege /panel y las páginas de inicio de sesión y registro validan la sesión real antes de redirigir a /. Con el esquema anterior, una cookie vencida dejaba a la persona atrapada en /.
+- El MCP de Chrome DevTools está configurado en opencode.json. Nota observada en este equipo: con opencode en Windows, el Chrome del MCP no alcanza http://localhost:3000 porque resuelve a IPv6; usar http://127.0.0.1:3000, origen que Better Auth acepta en desarrollo.
 - Entorno: el archivo .env vive en la raíz del repo y apps/web/.env.local es un enlace simbólico a ../../.env. Los scripts de packages/db lo cargan con process.loadEnvFile.
 - Las variables de entorno de fases futuras (IA, TTS, Sentry, VAPID) son opcionales hasta su fase; el esquema normaliza las cadenas vacías como ausentes.
 - El repo real vive en /home/b0nfire/dev/lingua dentro de WSL2. El prompt original mencionaba ~/proyectos/lingua; rige la ruta real.
@@ -533,10 +534,11 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 ## Rutas actuales
 
 - /: portada con encabezado y estado de sesión.
-- /iniciar-sesion y /registro: pantallas de Better Auth.
+- /iniciar-sesion y /registro: pantallas de Better Auth; validan la sesión y redirigen a / si es válida.
+- /panel: dashboard dentro del grupo (principal), con el layout de la aplicación.
 - /api/auth/[...all]: handler de Better Auth.
 - /api/salud: verificación con withErrorHandler.
-- Middleware: protege /panel (redirige a /iniciar-sesion con destino) y expulsa a usuarios con sesión de /iniciar-sesion y /registro.
+- Middleware: protege /panel (redirige a /iniciar-sesion con destino) según la presencia de la cookie de sesión.
 
 ## Base de datos
 
@@ -662,14 +664,14 @@ Requiere reiniciar opencode para cargarse. Si Chrome corre dentro de WSL con WSL
 
 ### FASE 2 - UI base y navegación
 
-- [ ] Layout principal
-- [ ] Componente de nivel y XP en header
-- [ ] Dashboard (racha, XP, meta diaria, lección, repasos, gráfica)
-- [ ] Componentes EstadoCarga, EstadoVacio, EstadoError, EstadoExito
+- [x] Layout principal
+- [x] Componente de nivel y XP en header
+- [x] Dashboard (racha, XP, meta diaria, lección, repasos, gráfica)
+- [x] Componentes EstadoCarga, EstadoVacio, EstadoError, EstadoExito
 - [x] Hook useAccionAsincrona (adelantado en FASE 1, requerido por las pantallas de auth)
-- [ ] Navegación con nuqs
-- [ ] Animaciones con Motion
-- [ ] Verificar con Chrome DevTools MCP
+- [x] Navegación con nuqs
+- [x] Animaciones con Motion
+- [x] Verificar con Chrome DevTools MCP
 
 ### FASE 3 - Motor de lecciones
 
@@ -778,12 +780,12 @@ Los ítems [x] de la FASE 1 quedan pendientes del commit correspondiente, que ej
 - [x] Helper isFeatureEnabled
 - [x] Better Auth y pantallas de login y registro
 - [x] Middleware de protección de rutas
-- [ ] Layout principal con header, sidebar y footer
-- [ ] Dashboard (racha, XP, meta diaria, lección, repasos, gráfica)
-- [ ] Componentes reutilizables: EstadoCarga, EstadoVacio, EstadoError, EstadoExito, Toast y ConfirmDialog
+- [x] Layout principal con header, sidebar y footer
+- [x] Dashboard (racha, XP, meta diaria, lección, repasos, gráfica)
+- [x] Componentes reutilizables: EstadoCarga, EstadoVacio, EstadoError, EstadoExito, Toast y ConfirmDialog
 - [x] Hook useAccionAsincrona (loading, disabled y error)
-- [ ] Navegación con nuqs
-- [ ] Animaciones con Motion
+- [x] Navegación con nuqs
+- [x] Animaciones con Motion
 - [ ] LessonPlayer (6 fases y pestaña Ver gramática)
 - [ ] AudioButton (presentaciones y correcciones)
 - [ ] FormalityTag con tooltip cultural

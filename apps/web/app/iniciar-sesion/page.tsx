@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 
 import {
   Card,
@@ -11,6 +12,7 @@ import {
 } from '@lingua/ui/components/card'
 
 import { FormularioIniciarSesion } from '@/components/formulario-iniciar-sesion'
+import { obtenerSesion } from '@/lib/sesion'
 
 export const metadata: Metadata = {
   title: 'Iniciar sesión',
@@ -21,7 +23,12 @@ interface PropsPaginaIniciarSesion {
 }
 
 export default async function PaginaIniciarSesion({ searchParams }: PropsPaginaIniciarSesion) {
-  const { destino } = await searchParams
+  const [sesion, { destino }] = await Promise.all([obtenerSesion(), searchParams])
+
+  if (sesion) {
+    redirect('/')
+  }
+
   const destinoSeguro =
     destino && destino.startsWith('/') && !destino.startsWith('//') ? destino : '/'
 

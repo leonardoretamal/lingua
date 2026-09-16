@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 
 import {
   Card,
@@ -11,12 +12,19 @@ import {
 } from '@lingua/ui/components/card'
 
 import { FormularioRegistro } from '@/components/formulario-registro'
+import { obtenerSesion } from '@/lib/sesion'
 
 export const metadata: Metadata = {
   title: 'Crear cuenta',
 }
 
-export default function PaginaRegistro() {
+export default async function PaginaRegistro() {
+  const sesion = await obtenerSesion()
+
+  if (sesion) {
+    redirect('/')
+  }
+
   return (
     <main className="flex min-h-dvh items-center justify-center px-4 py-10">
       <Card className="w-full max-w-sm">

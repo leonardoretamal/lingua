@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 
-import { Button } from '@lingua/ui/components/button'
+import { EstadoError } from '@lingua/ui/components/estado-error'
 
 interface PropsError {
   error: Error & { digest?: string }
@@ -15,12 +15,8 @@ export default function Error({ error, reset }: PropsError) {
   }, [error])
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="text-xl font-semibold">Algo salió mal</h1>
-      <p className="max-w-sm text-sm text-muted-foreground">
-        Ocurrió un error inesperado. Intenta de nuevo.
-      </p>
-      <Button onClick={reset}>Reintentar</Button>
+    <div className="flex min-h-dvh items-center justify-center px-6">
+      <EstadoError onReintentar={reset} />
     </div>
   )
 }

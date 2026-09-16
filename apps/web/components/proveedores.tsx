@@ -1,6 +1,7 @@
 'use client'
 
 import { ThemeProvider } from 'next-themes'
+import { NuqsAdapter } from 'nuqs/adapters/next/app'
 import type { ReactNode } from 'react'
 
 import { Toaster } from '@lingua/ui/components/toast'
@@ -12,7 +13,9 @@ interface PropsProveedores {
 export function Proveedores({ children }: PropsProveedores) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      <Toaster>{children}</Toaster>
+      <NuqsAdapter>
+        <Toaster>{children}</Toaster>
+      </NuqsAdapter>
     </ThemeProvider>
   )
 }
