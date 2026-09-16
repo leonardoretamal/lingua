@@ -1,0 +1,14 @@
+[
+  {
+    "nombre": "gramatica-profunda",
+    "descripcion": "Modo Gramática profunda disponible en Ajustes",
+    "habilitado": false,
+    "metadatos": {}
+  },
+  {
+    "nombre": "reto-semanal",
+    "descripcion": "Reto semanal de gramática de los domingos",
+    "habilitado": false,
+    "metadatos": {}
+  }
+]

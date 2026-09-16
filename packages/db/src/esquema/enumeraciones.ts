@@ -1,0 +1,23 @@
+import { pgEnum } from 'drizzle-orm/pg-core'
+
+export const nivelCefr = pgEnum('nivel_cefr', ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+
+export const tipoEjercicio = pgEnum('tipo_ejercicio', [
+  'presentacion',
+  'escuchar-elegir',
+  'escribir-coreano',
+  'leer-elegir',
+  'ordenar-palabras',
+  'pronunciar',
+  'completar-hueco',
+  'conversacion',
+  'emparejar',
+  'dictado',
+  'test-mixto',
+  'construir-oracion',
+  'detectar-error',
+])
+
+export const formalidad = pgEnum('formalidad', ['formal', 'informal', 'a_mayor', 'a_amigo'])
+
+export const proveedorIa = pgEnum('proveedor_ia', ['deepseek', 'gemini', 'groq'])

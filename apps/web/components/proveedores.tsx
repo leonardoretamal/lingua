@@ -3,6 +3,8 @@
 import { ThemeProvider } from 'next-themes'
 import type { ReactNode } from 'react'
 
+import { Toaster } from '@lingua/ui/components/toast'
+
 interface PropsProveedores {
   children: ReactNode
 }
@@ -10,7 +12,7 @@ interface PropsProveedores {
 export function Proveedores({ children }: PropsProveedores) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      {children}
+      <Toaster>{children}</Toaster>
     </ThemeProvider>
   )
 }

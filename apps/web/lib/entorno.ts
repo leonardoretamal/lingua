@@ -1,16 +1,23 @@
 import { z } from 'zod'
 
+function variableOpcional<T extends z.ZodType>(esquema: T) {
+  return z.preprocess(
+    (valor) => (typeof valor === 'string' && valor.trim() === '' ? undefined : valor),
+    esquema.optional(),
+  )
+}
+
 const esquemaServidor = z.object({
   DATABASE_URL: z.url(),
   BETTER_AUTH_SECRET: z.string().min(32),
   BETTER_AUTH_URL: z.url(),
-  AI_GATEWAY_API_KEY: z.string().min(1),
-  GOOGLE_AI_API_KEY: z.string().min(1),
-  GROQ_API_KEY: z.string().min(1),
-  COHERE_API_KEY: z.string().min(1),
-  VOICECAFE_TTS_URL: z.url(),
-  SENTRY_DSN: z.url().optional(),
-  VAPID_PRIVATE_KEY: z.string().min(1),
+  AI_GATEWAY_API_KEY: variableOpcional(z.string().min(1)),
+  GOOGLE_AI_API_KEY: variableOpcional(z.string().min(1)),
+  GROQ_API_KEY: variableOpcional(z.string().min(1)),
+  COHERE_API_KEY: variableOpcional(z.string().min(1)),
+  VOICECAFE_TTS_URL: variableOpcional(z.url()),
+  SENTRY_DSN: variableOpcional(z.url()),
+  VAPID_PRIVATE_KEY: variableOpcional(z.string().min(1)),
 })
 
 export type EntornoServidor = z.infer<typeof esquemaServidor>

@@ -1,4 +1,12 @@
+import { existsSync } from 'node:fs'
+
 import { defineConfig } from 'drizzle-kit'
+
+const rutaEnv = new URL('../../.env', import.meta.url)
+
+if (existsSync(rutaEnv)) {
+  process.loadEnvFile(rutaEnv)
+}
 
 export default defineConfig({
   dialect: 'postgresql',

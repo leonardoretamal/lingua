@@ -14,13 +14,17 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 
 ## Estado actual
 
-Última actualización: FASE 0 terminada.
+Última actualización: FASE 1 terminada.
 
-- FASE 0 completada: monorepo, stack instalado, tema claro/oscuro, branding, validación de entorno, hooks de git, MCP de Chrome DevTools configurado.
-- Próxima fase: FASE 1 (base de datos y auth). No iniciar sin confirmación de la persona responsable del proyecto.
-- Los ítems del checklist marcados [x] corresponden a este trabajo y quedan pendientes de commit: el agente no ejecuta commit ni push de forma autónoma. Al commitear, agregar el hash del commit en esta sección.
+- FASE 0 completada y commiteada en 8f62495. FASE 1 completada y pendiente de commit: el agente no ejecuta commit ni push de forma autónoma. Al commitear, registrar el hash en esta sección.
+- FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
+- Próxima fase: FASE 2 (UI base y navegación). No iniciar sin confirmación de la persona responsable del proyecto.
+- Verificación FASE 1: pnpm typecheck, pnpm lint y pnpm build pasan. Flujo de auth probado contra el servidor de producción: registro 200, inicio de sesión 200, lectura de sesión 200, /panel sin sesión redirige a /iniciar-sesion con destino, /api/salud responde ok. Los usuarios de prueba se eliminaron de la base.
+- Verificación visual con Chrome DevTools MCP completada: portada, /registro y /iniciar-sesion renderizan sin errores de consola ni respuestas 4xx o 5xx inesperadas, en escritorio y en móvil (390x844). Registro, cierre de sesión e inicio de sesión probados desde la interfaz.
+- Correcciones surgidas de la verificación visual: nativeButton={false} en botones que envuelven links (evita el aviso de Base UI), app/icon.svg para el favicon y orígenes locales de desarrollo en trustedOrigins de Better Auth.
+- Entorno: el archivo .env vive en la raíz del repo y apps/web/.env.local es un enlace simbólico a ../../.env. Los scripts de packages/db lo cargan con process.loadEnvFile.
+- Las variables de entorno de fases futuras (IA, TTS, Sentry, VAPID) son opcionales hasta su fase; el esquema normaliza las cadenas vacías como ausentes.
 - El repo real vive en /home/b0nfire/dev/lingua dentro de WSL2. El prompt original mencionaba ~/proyectos/lingua; rige la ruta real.
-- Verificación de la FASE 0: pnpm typecheck, pnpm lint y pnpm build pasan. El MCP de Chrome DevTools quedó configurado en opencode.json, pero requiere reiniciar opencode para cargarse; la verificación visual con MCP quedó pendiente de ese reinicio.
 - Librerías diferidas a su fase por alcance: @sentry/nextjs y @playwright/test (FASE 11), @ducanh2912/next-pwa (FASE 8), @vercel/og (FASE 9) y el SDK de IA con sus proveedores (FASE 4). Se instalan cuando la fase correspondiente las requiera.
 
 ## Reglas del agente
@@ -101,9 +105,10 @@ lingua/
 │       └── next.config.ts
 ├── packages/
 │   ├── db/                     Drizzle ORM, esquema, migraciones, seeds
-│   │   ├── src/esquema/        Definicion del esquema (FASE 1)
+│   │   ├── src/esquema/        Definicion del esquema por dominio
 │   │   ├── src/cliente.ts      Fabrica del cliente Drizzle
-│   │   ├── src/seed.ts         Seed JSON a DB (FASE 1)
+│   │   ├── src/seed.ts         Seed JSON a DB con Zod
+│   │   ├── seeds/              JSON versionados (banderas.json)
 │   │   ├── migrations/         Migraciones generadas
 │   │   └── drizzle.config.ts
 │   ├── ui/                     Componentes shadcn/ui compartidos
@@ -157,7 +162,7 @@ El CLI detecta el monorepo y escribe el componente en packages/ui/src/components
 - Prohibido el uso de emojis y emoticonos en cualquier parte del proyecto.
 - Prohibido el uso de em-dashes. Usar comas, puntos, dos puntos o guiones simples.
 - Tono de UI: claro, directo, sin coloquialismos.
-- Algunos nombres del checklist están en inglés por herencia del prompt (por ejemplo useAsyncAction, LoadingState). En el código se implementan con nombres en español (useAccionAsincrona, EstadoCarga, EstadoVacio, EstadoError, EstadoExito). El checklist se mantiene como contrato de features.
+- Algunos nombres del checklist están en inglés por herencia del prompt (por ejemplo useAsyncAction, LoadingState, ConfirmDialog). En el código se implementan con nombres en español (useAccionAsincrona, EstadoCarga, EstadoVacio, EstadoError, EstadoExito, DialogoConfirmacion). El checklist se mantiene como contrato de features.
 
 ### Fechas
 
@@ -210,7 +215,7 @@ El CLI detecta el monorepo y escribe el componente en packages/ui/src/components
 
 - Toda acción asíncrona (crear, actualizar, eliminar) implementa estado loading visible.
 - Los botones disparadores se deshabilitan inmediatamente para impedir doble clic y condiciones de carrera.
-- Hook reutilizable useAccionAsincrona que devuelve { execute, isLoading, error }.
+- Hook reutilizable useAccionAsincrona que devuelve { ejecutar, cargando, error }.
 - El estado isLoading es la única fuente de verdad. Nunca setTimeout ni trucos manuales.
 
 ### Ciclo de vida y limpieza
@@ -525,6 +530,14 @@ Helper isFeatureEnabled (FASE 1) que consulta la tabla feature_flags con caché.
 
 Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológicos. Hard delete permitido para eventos viejos, a diferencia de las entidades auditables.
 
+## Rutas actuales
+
+- /: portada con encabezado y estado de sesión.
+- /iniciar-sesion y /registro: pantallas de Better Auth.
+- /api/auth/[...all]: handler de Better Auth.
+- /api/salud: verificación con withErrorHandler.
+- Middleware: protege /panel (redirige a /iniciar-sesion con destino) y expulsa a usuarios con sesión de /iniciar-sesion y /registro.
+
 ## Base de datos
 
 ### Tablas previstas
@@ -543,6 +556,13 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - feature_flags, analytics_events.
 
 Todas las tablas llevan id uuid, createdAt y updatedAt. Soft delete (deleted_at) en users, lessons, grammar_rules y journal_entries. Hard delete solo en logs secundarios.
+
+Notas del esquema implementado:
+
+- Better Auth usa las tablas users, sessions, accounts y verifications. Los ids son uuid: Better Auth los genera con advanced.database.generateId.
+- Se agregó user_achievements como tabla de unión de logros desbloqueados, necesaria para la FASE 5.
+- El nombrado de columnas sigue literalmente la especificación original: por ejemplo orden y titulo en units y lessons, nombre, descripcion, habilitado y metadatos en feature_flags.
+- El tipado de las tablas se consume desde @lingua/db con db.query para consultas relacionales.
 
 ### Seeds
 
@@ -583,7 +603,7 @@ Configurado en opencode.json:
 npx -y chrome-devtools-mcp@latest
 ```
 
-Requiere reiniciar opencode para cargarse. Si Chrome corre dentro de WSL con WSLg y el MCP se ejecuta en Windows, apuntar el servidor a la URL de depuración remota del Chrome de WSL.
+Requiere reiniciar opencode para cargarse. Si Chrome corre dentro de WSL con WSLg y el MCP se ejecuta en Windows, apuntar el servidor a la URL de depuración remota del Chrome de WSL. Nota observada en este equipo: con opencode en Windows, el Chrome del MCP no alcanza http://localhost:3000 porque resuelve a IPv6; usar http://127.0.0.1:3000, origen que Better Auth acepta en desarrollo.
 
 ## Entorno de desarrollo WSL2
 
@@ -627,18 +647,18 @@ Requiere reiniciar opencode para cargarse. Si Chrome corre dentro de WSL con WSL
 
 ### FASE 1 - Base de datos y auth
 
-- [ ] Crear proyecto en Supabase
-- [ ] Configurar Drizzle en packages/db
-- [ ] Definir esquema completo con soft delete donde aplique
-- [ ] Generar y correr migraciones
-- [ ] Implementar script pnpm db:seed (JSON, Zod, Drizzle)
-- [ ] Helper isFeatureEnabled
-- [ ] Better Auth y pantallas de login y registro
-- [ ] Middleware de rutas
-- [ ] Error Boundary global en frontend
-- [ ] Wrapper withErrorHandler en backend
-- [ ] Componente Toast
-- [ ] Componente ConfirmDialog
+- [x] Crear proyecto en Supabase
+- [x] Configurar Drizzle en packages/db
+- [x] Definir esquema completo con soft delete donde aplique
+- [x] Generar y correr migraciones
+- [x] Implementar script pnpm db:seed (JSON, Zod, Drizzle)
+- [x] Helper isFeatureEnabled
+- [x] Better Auth y pantallas de login y registro
+- [x] Middleware de rutas
+- [x] Error Boundary global en frontend
+- [x] Wrapper withErrorHandler en backend
+- [x] Componente Toast
+- [x] Componente ConfirmDialog
 
 ### FASE 2 - UI base y navegación
 
@@ -646,7 +666,7 @@ Requiere reiniciar opencode para cargarse. Si Chrome corre dentro de WSL con WSL
 - [ ] Componente de nivel y XP en header
 - [ ] Dashboard (racha, XP, meta diaria, lección, repasos, gráfica)
 - [ ] Componentes EstadoCarga, EstadoVacio, EstadoError, EstadoExito
-- [ ] Hook useAccionAsincrona
+- [x] Hook useAccionAsincrona (adelantado en FASE 1, requerido por las pantallas de auth)
 - [ ] Navegación con nuqs
 - [ ] Animaciones con Motion
 - [ ] Verificar con Chrome DevTools MCP
@@ -738,7 +758,7 @@ Requiere reiniciar opencode para cargarse. Si Chrome corre dentro de WSL con WSL
 
 Leyenda: [x] hecho, [ ] pendiente, [~] en progreso, [-] descartado.
 
-Los ítems [x] de la FASE 0 quedan pendientes del commit correspondiente, que ejecuta la persona responsable del proyecto.
+Los ítems [x] de la FASE 1 quedan pendientes del commit correspondiente, que ejecuta la persona responsable del proyecto.
 
 ### MVP (FASES 0 a 7)
 
@@ -752,16 +772,16 @@ Los ítems [x] de la FASE 0 quedan pendientes del commit correspondiente, que ej
 - [x] Fontsource (Inter y Noto Sans KR)
 - [x] languages.ts con español y coreano (verde esmeralda)
 - [x] Branding básico de Lingua
-- [ ] Proyecto en Supabase y migraciones con drizzle-kit
-- [ ] Esquema completo (todas las tablas con soft delete donde aplique)
-- [ ] Script pnpm db:seed (JSON, Zod, Drizzle)
-- [ ] Helper isFeatureEnabled
-- [ ] Better Auth y pantallas de login y registro
-- [ ] Middleware de protección de rutas
+- [x] Proyecto en Supabase y migraciones con drizzle-kit
+- [x] Esquema completo (todas las tablas con soft delete donde aplique)
+- [x] Script pnpm db:seed (JSON, Zod, Drizzle)
+- [x] Helper isFeatureEnabled
+- [x] Better Auth y pantallas de login y registro
+- [x] Middleware de protección de rutas
 - [ ] Layout principal con header, sidebar y footer
 - [ ] Dashboard (racha, XP, meta diaria, lección, repasos, gráfica)
 - [ ] Componentes reutilizables: EstadoCarga, EstadoVacio, EstadoError, EstadoExito, Toast y ConfirmDialog
-- [ ] Hook useAccionAsincrona (loading, disabled y error)
+- [x] Hook useAccionAsincrona (loading, disabled y error)
 - [ ] Navegación con nuqs
 - [ ] Animaciones con Motion
 - [ ] LessonPlayer (6 fases y pestaña Ver gramática)

@@ -1,0 +1,47 @@
+import { existsSync, readFileSync } from 'node:fs'
+
+import { z } from 'zod'
+
+import { crearClienteBaseDeDatos } from './cliente'
+import { featureFlags } from './esquema/sistema'
+
+const rutaEnv = new URL('../../../.env', import.meta.url)
+
+if (existsSync(rutaEnv)) {
+  process.loadEnvFile(rutaEnv)
+}
+
+const url = process.env.DATABASE_URL
+
+if (!url) {
+  throw new Error('DATABASE_URL ausente: no se puede ejecutar el seed')
+}
+
+const esquemaBandera = z.object({
+  nombre: z.string().min(1),
+  descripcion: z.string().min(1),
+  habilitado: z.boolean(),
+  metadatos: z.record(z.string(), z.unknown()).default({}),
+})
+
+const esquemaBanderas = z.array(esquemaBandera)
+
+const baseDeDatos = crearClienteBaseDeDatos(url)
+
+async function sembrarBanderas() {
+  const ruta = new URL('../seeds/banderas.json', import.meta.url)
+  const contenido: unknown = JSON.parse(readFileSync(ruta, 'utf8'))
+  const banderas = esquemaBanderas.parse(contenido)
+
+  await baseDeDatos.insert(featureFlags).values(banderas).onConflictDoNothing({
+    target: featureFlags.nombre,
+  })
+
+  console.log(`Banderas sembradas: ${banderas.length}`)
+}
+
+try {
+  await sembrarBanderas()
+} finally {
+  await baseDeDatos.$client.end()
+}
