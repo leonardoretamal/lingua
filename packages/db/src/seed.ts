@@ -3,7 +3,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { z } from 'zod'
 
 import { crearClienteBaseDeDatos } from './cliente'
+import { achievements } from './esquema/progreso'
 import { featureFlags } from './esquema/sistema'
+import { esquemaLogros } from './validacion/logros'
 
 const rutaEnv = new URL('../../../.env', import.meta.url)
 
@@ -40,8 +42,21 @@ async function sembrarBanderas() {
   console.log(`Banderas sembradas: ${banderas.length}`)
 }
 
+async function sembrarLogros() {
+  const ruta = new URL('../seeds/logros.json', import.meta.url)
+  const contenido: unknown = JSON.parse(readFileSync(ruta, 'utf8'))
+  const logros = esquemaLogros.parse(contenido)
+
+  await baseDeDatos.insert(achievements).values(logros).onConflictDoNothing({
+    target: achievements.slug,
+  })
+
+  console.log(`Logros sembrados: ${logros.length}`)
+}
+
 try {
   await sembrarBanderas()
+  await sembrarLogros()
 } finally {
   await baseDeDatos.$client.end()
 }

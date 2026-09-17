@@ -67,14 +67,14 @@ export interface LeccionCompleta {
   regla: ReglaGramatical | null
 }
 
-interface FilaEjercicio {
+export interface FilaEjercicio {
   id: string
   tipo: TipoEjercicio
   orden: number
   payload: Record<string, unknown>
 }
 
-function construirEjercicio(fila: FilaEjercicio): EjercicioReproducible | null {
+export function construirEjercicio(fila: FilaEjercicio): EjercicioReproducible | null {
   switch (fila.tipo) {
     case 'presentacion':
       return {

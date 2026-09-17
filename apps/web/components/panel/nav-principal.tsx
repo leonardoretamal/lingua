@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  BarChart3Icon,
   BookOpenIcon,
   LayoutDashboardIcon,
   NotebookPenIcon,
@@ -22,7 +23,8 @@ interface EnlaceNav {
 
 const ENLACES: EnlaceNav[] = [
   { href: '/panel', etiqueta: 'Panel', icono: LayoutDashboardIcon, disponible: true },
-  { href: '/gramatica', etiqueta: 'Gramática', icono: BookOpenIcon, disponible: false },
+  { href: '/gramatica', etiqueta: 'Gramática', icono: BookOpenIcon, disponible: true },
+  { href: '/estadisticas', etiqueta: 'Estadísticas', icono: BarChart3Icon, disponible: true },
   { href: '/diario', etiqueta: 'Diario', icono: NotebookPenIcon, disponible: false },
   { href: '/ajustes', etiqueta: 'Ajustes', icono: SettingsIcon, disponible: true },
 ]

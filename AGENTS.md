@@ -14,16 +14,18 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 
 ## Estado actual
 
-Última actualización: FASE 4 terminada.
+Última actualización: FASE 5 terminada.
 
-- FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a y FASE 3 en 2d38586. FASE 4 completada y pendiente de commit: el agente no ejecuta commit ni push de forma autónoma. Al commitear, registrar el hash en esta sección.
+- FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a, FASE 3 en 2d38586 y FASE 4 en fc9fc54. El agente no ejecuta commit ni push de forma autónoma; al commitear cada fase, registrar el hash en esta sección.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas, más ai_cache en FASE 4), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
 - FASE 2 incluye: layout principal con header, sidebar, navegación inferior móvil y footer; dashboard con racha, XP, meta diaria, próxima lección, repasos y gráfica de actividad; componentes EstadoCarga, EstadoVacio, EstadoError y EstadoExito; navegación con nuqs para el rango de la gráfica; animaciones con Motion en barras y estados.
 - FASE 3 incluye: reproductor de lección con las 6 fases y pestaña "Ver gramática"; BotonAudio (TTS del navegador como respaldo provisional); EtiquetaFormalidad con tooltip; PanelGramatica; y ejercicios offline 1 (escuchar y elegir), 3 (leer y elegir), 4 (ordenar palabras, toque y arrastre con Pragmatic DnD) y 8 (emparejar, toque y arrastre). Los payloads se validan con Zod en packages/db/src/validacion/payloads.ts y las fases se derivan con FASE_POR_TIPO de packages/config.
 - FASE 4 incluye: API Routes /api/correct, /api/converse, /api/stt, /api/tts y /api/ia/probar con validación Zod y withErrorHandler; cascada manual DeepSeek, Gemini y Groq con timeout de 8 segundos por proveedor; metadata por respuesta (provider, isFallback, fallbackReason, latencyMs, cacheHit); tabla ai_cache con migración 0001 y vigencia de 7 días; registro automático en ai_logs; EtiquetaProveedorIa (punto verde de DeepSeek y badges ámbar y naranja de respaldo); pantalla /ajustes con estado de integraciones y Probar conexión; rate limiting en memoria por usuario; y los ejercicios 2 (escribir coreano), 5 (pronunciar), 6 (completar hueco), 7 (conversación), 9 (dictado), 10 (test mixto), 11 (construir oración) y 12 (detectar error). El reproductor ya soporta los 12 tipos.
 - Los ejercicios 2, 5, 6, 7, 9, 10, 11 y 12 se construyeron en FASE 4 junto con las API Routes de IA y voz, tal como se acordó con la persona responsable. El reproductor ya no omite tipos.
-- La FASE 3 no persiste progreso: user_progress, XP y repasos se implementan en FASE 5.
-- Próxima fase: FASE 5 (progreso, repaso y gramática). No iniciar sin confirmación de la persona responsable del proyecto.
+- FASE 5 incluye: persistencia de progreso en user_progress, XP por dificultad y puntaje (10 a 50), racha diaria con Temporal, SM-2 simplificado sobre review_cards (easeFactor, interval, repetitions, failureCount y nextReview), logros sembrados en seeds/logros.json y evaluados tras cada práctica, sesión de repaso en /repasos que sirve las tarjetas vencidas y las reprograma, pantalla /estadisticas con resumen, gráfica de 30 días y logros, pantalla /gramatica con búsqueda, filtro por nivel CEFR y paginación offset, y preferencias en Ajustes (meta diaria de 5, 10 o 15 minutos y modo Gramática profunda).
+- Decisiones de la FASE 5: el XP de una lección se otorga solo la primera vez que se completa (repetirla no toca user_progress, para no distorsionar el XP diario ni la gráfica); los repasos reprograman SM-2 y mantienen la racha pero no otorgan XP, porque el XP diario se calcula desde user_progress (si se quiere registrar ese XP, se propone una tabla de eventos en una fase futura); el logro de repaso cuenta tarjetas con repetitions >= 2 o failureCount >= 1, es decir un repaso efectivo y no la creación de la tarjeta; y la calidad SM-2 se deriva del puntaje (0 a 5) con recaída a intervalo 1 cuando es menor a 3.
+- Próxima fase: FASE 6 (contenido A1 Unidad 0 y 1). No iniciar sin confirmación de la persona responsable del proyecto.
+- Verificación FASE 5: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se completó una lección (100 XP, racha 1, nivel 2, 2 tarjetas programadas y logros Primera lección y Cien XP), se venció una tarjeta desde la base para probar /repasos (una respuesta correcta y una fallada: intervalo 6 con easeFactor 2.7 e intervalo 1 con failureCount 1), se verificó /estadisticas (3 de 7 logros), /gramatica (paginación de 2 páginas, búsqueda, filtro por nivel y candado de B1 o superior sin modo profundo) y Ajustes (meta diaria de 10 minutos y gramática profunda activada; el diálogo de regla pasó de ocultar a mostrar Origen). Sin errores de consola ni respuestas inesperadas; capturas en /tmp/opencode/lingua-fase5.
 - Verificación FASE 4: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se recorrió la lección escrita completa (presentación, escribir coreano, completar hueco, construir oración, detectar error con ruta de error y reintento, conversación, test mixto y escuchar y elegir) con llamadas reales a los proveedores y puntaje final 100. También se probó /ajustes con Probar conexión en los tres proveedores, la caché (segunda llamada idéntica servida desde ai_cache con latencyMs 0), /api/stt contra Cohere con un WAV sintético (200 y texto devuelto) y /api/tts sin VOICECAFE_TTS_URL (503 con respaldo a speechSynthesis). Capturas en escritorio y móvil guardadas en /tmp/opencode/lingua-fase4.
 - Estado real de los proveedores durante la verificación: DeepSeek V4.1 Flash vía Vercel AI Gateway rechaza las llamadas con "AI Gateway requires a valid credit card on file to service requests"; la cuenta de Vercel debe registrar una tarjeta para desbloquear los créditos gratuitos. Gemini respondió como respaldo con gemini-3.6-flash (gemini-2.5-flash quedó retirado para cuentas nuevas) y Groq respondió en las pruebas de conexión con openai/gpt-oss-120b. El badge "Respaldo: Gemini" se vio en la UI; el de Groq queda cubierto por el mismo componente.
 - Ajustes de compatibilidad con proveedores en generateObject: providerOptions google.thinkingConfig.thinkingLevel = minimal y groq.structuredOutputs = false; los prompts de sistema piden explícitamente un objeto JSON porque el modo json_object de Groq lo exige.
@@ -544,7 +546,10 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /: portada con encabezado y estado de sesión.
 - /iniciar-sesion y /registro: pantallas de Better Auth; validan la sesión y redirigen a / si es válida.
 - /panel: dashboard dentro del grupo (principal), con el layout de la aplicación.
-- /ajustes: estado de los proveedores de IA y de voz, con Probar conexión por proveedor.
+- /estadisticas: resumen, gráfica de XP de 30 días y logros.
+- /gramatica: índice buscable con filtro por nivel CEFR, paginación y candado de reglas avanzadas sin modo profundo.
+- /repasos: sesión de repaso a pantalla completa con las tarjetas SM-2 vencidas (fuera del layout principal).
+- /ajustes: preferencias de estudio (meta diaria y gramática profunda) y estado de los proveedores de IA y de voz, con Probar conexión por proveedor.
 - /lecciones/[slug]: reproductor de lección a pantalla completa, fuera del layout principal.
 - /api/auth/[...all]: handler de Better Auth.
 - /api/salud: verificación con withErrorHandler.
@@ -553,7 +558,9 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /api/stt: transcripción con Cohere Transcribe (respaldo del navegador en el cliente).
 - /api/tts: proxy a VoiceCafe; responde 503 si VOICECAFE_TTS_URL no está y el cliente usa speechSynthesis.
 - /api/ia/probar: prueba de conexión de un proveedor de IA.
-- Middleware: protege /panel y /lecciones (redirige a /iniciar-sesion con destino) según la presencia de la cookie de sesión.
+- /api/progreso: registra el fin de una lección o de una sesión de repaso (user_progress, XP, racha, SM-2 y logros) dentro de una transacción.
+- /api/preferencias: guarda la meta diaria y el modo Gramática profunda.
+- Middleware: protege /panel, /lecciones y /repasos (redirige a /iniciar-sesion con destino) según la presencia de la cookie de sesión.
 
 ## Base de datos
 
@@ -587,6 +594,7 @@ Notas del esquema implementado:
 - Versionados en JSON dentro de packages/db/seeds/.
 - El script seed.ts lee los JSON, valida con Zod e inserta con Drizzle.
 - Comando: pnpm db:seed.
+- Contenido actual: banderas.json (feature flags) y logros.json (7 logros con requisitos tipados en packages/db/src/validacion/logros.ts).
 - Prohibido SQL a mano.
 
 ## Verificación
@@ -711,11 +719,12 @@ Requiere reiniciar opencode para cargarse. El MCP debe usar el navegador de Wind
 
 ### FASE 5 - Progreso, repaso y gramática
 
-- [ ] user_progress y SM-2 con Temporal y failureCount
-- [ ] Racha, XP y logros
-- [ ] Pantalla de estadísticas con Chart.js
-- [ ] Pantalla /gramatica con paginación
-- [ ] Modo "Gramática profunda" en Ajustes
+- [x] user_progress y SM-2 con Temporal y failureCount
+- [x] Racha, XP y logros
+- [x] Pantalla de estadísticas con Chart.js
+- [x] Pantalla /gramatica con paginación
+- [x] Modo "Gramática profunda" en Ajustes
+- [x] Sesión de repaso /repasos (acordada con la persona responsable)
 
 ### FASE 6 - Contenido A1 Unidad 0 y 1
 
@@ -776,7 +785,7 @@ Requiere reiniciar opencode para cargarse. El MCP debe usar el navegador de Wind
 
 Leyenda: [x] hecho, [ ] pendiente, [~] en progreso, [-] descartado.
 
-Los ítems [x] de la FASE 1 quedan pendientes del commit correspondiente, que ejecuta la persona responsable del proyecto.
+Las fases 0 a 4 están commiteadas. El agente no ejecuta commit ni push de forma autónoma.
 
 ### MVP (FASES 0 a 7)
 
@@ -812,10 +821,10 @@ Los ítems [x] de la FASE 1 quedan pendientes del commit correspondiente, que ej
 - [x] EtiquetaProveedorIa y pantalla Ajustes
 - [x] Tabla ai_logs y registro automático
 - [x] Caché de respuestas IA en Supabase
-- [ ] SM-2 con Temporal y failureCount
-- [ ] Racha diaria, XP y logros
-- [ ] Pantalla /gramatica (índice buscable con paginación)
-- [ ] Modo "Gramática profunda" en Ajustes
+- [x] SM-2 con Temporal y failureCount
+- [x] Racha diaria, XP y logros
+- [x] Pantalla /gramatica (índice buscable con paginación)
+- [x] Modo "Gramática profunda" en Ajustes
 - [ ] Contenido A1 Unidad 0 (Supervivencia)
 - [ ] Contenido A1 Unidad 1 (5 lecciones)
 - [ ] Reglas gramaticales en seeds/gramatica/

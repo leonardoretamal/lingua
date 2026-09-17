@@ -1,4 +1,3 @@
-import { Badge } from '@lingua/ui/components/badge'
 import { Button } from '@lingua/ui/components/button'
 import {
   Card,
@@ -9,6 +8,7 @@ import {
 } from '@lingua/ui/components/card'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
 import { RepeatIcon } from 'lucide-react'
+import Link from 'next/link'
 
 import { contarRepasosPendientes } from '@/lib/panel'
 
@@ -38,8 +38,9 @@ export async function TarjetaRepasos({ usuarioId }: PropsTarjetaRepasos) {
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <Button disabled>Repasar</Button>
-              <Badge variant="outline">Pronto</Badge>
+              <Button nativeButton={false} render={<Link href="/repasos" />}>
+                Repasar
+              </Button>
             </div>
           </div>
         ) : (

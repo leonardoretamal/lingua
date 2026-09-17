@@ -1,0 +1,48 @@
+import { peticionJson } from './peticion-json'
+import {
+  esquemaRespuestaPreferencias,
+  esquemaRespuestaProgreso,
+  type ResultadoEjercicioProgreso,
+  type ResumenProgreso,
+  type SolicitudPreferencias,
+} from './progreso-esquemas'
+
+export async function guardarProgresoLeccion(
+  leccionSlug: string,
+  resultados: ResultadoEjercicioProgreso[],
+): Promise<ResumenProgreso> {
+  const datos = await peticionJson('/api/progreso', { modo: 'leccion', leccionSlug, resultados })
+  const resultado = esquemaRespuestaProgreso.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('El progreso no tuvo el formato esperado')
+  }
+
+  return resultado.data.resumen
+}
+
+export async function guardarProgresoRepaso(
+  resultados: ResultadoEjercicioProgreso[],
+): Promise<ResumenProgreso> {
+  const datos = await peticionJson('/api/progreso', { modo: 'repaso', resultados })
+  const resultado = esquemaRespuestaProgreso.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('El progreso no tuvo el formato esperado')
+  }
+
+  return resultado.data.resumen
+}
+
+export async function guardarPreferencias(
+  datos: SolicitudPreferencias,
+): Promise<SolicitudPreferencias> {
+  const respuesta = await peticionJson('/api/preferencias', datos)
+  const resultado = esquemaRespuestaPreferencias.safeParse(respuesta)
+
+  if (!resultado.success) {
+    throw new Error('Las preferencias no tuvieron el formato esperado')
+  }
+
+  return resultado.data
+}

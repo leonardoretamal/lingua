@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 
 import { ReproductorLeccion } from '@/components/lecciones/reproductor-leccion'
 import { obtenerLeccionPorSlug } from '@/lib/lecciones'
+import { obtenerUsuarioXp } from '@/lib/panel'
 import { obtenerSesion } from '@/lib/sesion'
 
 export const metadata: Metadata = {
@@ -21,11 +22,14 @@ export default async function PaginaLeccion({ params }: PropsPaginaLeccion) {
   }
 
   const { slug } = await params
-  const leccion = await obtenerLeccionPorSlug(slug)
+  const [leccion, preferencias] = await Promise.all([
+    obtenerLeccionPorSlug(slug),
+    obtenerUsuarioXp(sesion.user.id),
+  ])
 
   if (!leccion) {
     notFound()
   }
 
-  return <ReproductorLeccion leccion={leccion} />
+  return <ReproductorLeccion leccion={leccion} modoProfundo={preferencias.modoGramaticaProfunda} />
 }

@@ -7,9 +7,10 @@ import { sintetizarAudio } from '@/lib/ia/cliente'
 
 interface PropsPanelGramatica {
   regla: ReglaGramatical
+  profundo?: boolean
 }
 
-export function PanelGramatica({ regla }: PropsPanelGramatica) {
+export function PanelGramatica({ regla, profundo = false }: PropsPanelGramatica) {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
@@ -54,7 +55,7 @@ export function PanelGramatica({ regla }: PropsPanelGramatica) {
           <p className="text-sm text-muted-foreground">{regla.comparacionEs}</p>
         </div>
       ) : null}
-      {regla.etimologia ? (
+      {profundo && regla.etimologia ? (
         <div className="flex flex-col gap-2">
           <h3 className="text-sm font-medium">Origen</h3>
           <p className="text-sm text-muted-foreground">{regla.etimologia}</p>

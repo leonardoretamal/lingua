@@ -8,6 +8,7 @@ import type {
   ResultadoTestIa,
   ValorEjercicio,
 } from '@lingua/types'
+import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
 import {
@@ -18,12 +19,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@lingua/ui/components/dialog'
+import { EstadoCarga } from '@lingua/ui/components/estado-carga'
+import { EstadoError } from '@lingua/ui/components/estado-error'
 import { EstadoExito } from '@lingua/ui/components/estado-exito'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
 import { BookOpenIcon, XIcon } from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { BarraProgreso } from '@/components/panel/barra-progreso'
@@ -31,6 +34,8 @@ import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from
 import { solicitarCorreccion, sintetizarAudio } from '@/lib/ia/cliente'
 import { construirSolicitudCorreccion, esEjercicioIa, puedeComprobarIa } from '@/lib/ia/solicitudes'
 import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
+import { guardarProgresoLeccion, guardarProgresoRepaso } from '@/lib/progreso-cliente'
+import type { ResumenProgreso } from '@/lib/progreso-esquemas'
 
 import { EjercicioConversacion } from './ejercicio-conversacion'
 import { EjercicioEmparejar } from './ejercicio-emparejar'
@@ -47,9 +52,15 @@ type DetalleCorreccion =
 
 interface PropsReproductorLeccion {
   leccion: LeccionCompleta
+  modo?: 'leccion' | 'repaso'
+  modoProfundo?: boolean
 }
 
-export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
+export function ReproductorLeccion({
+  leccion,
+  modo = 'leccion',
+  modoProfundo = false,
+}: PropsReproductorLeccion) {
   const [indice, setIndice] = useState(0)
   const [valor, setValor] = useState<ValorEjercicio | null>(null)
   const [resultado, setResultado] = useState<ResultadoEjercicio | null>(null)
@@ -59,9 +70,59 @@ export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
   const [enviando, setEnviando] = useState(false)
   const [detalle, setDetalle] = useState<DetalleCorreccion | null>(null)
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
+  const [resumen, setResumen] = useState<ResumenProgreso | null>(null)
+  const [guardandoProgreso, setGuardandoProgreso] = useState(false)
+  const [errorProgreso, setErrorProgreso] = useState(false)
+  const guardadoRef = useRef(false)
 
   const total = leccion.ejercicios.length
   const ejercicio = leccion.ejercicios[indice]
+
+  const guardarProgreso = useCallback(async () => {
+    setGuardandoProgreso(true)
+    setErrorProgreso(false)
+
+    try {
+      const enviados = leccion.ejercicios.map((item, posicion) => ({
+        ejercicioId: item.id,
+        puntaje: resultados[posicion]?.puntaje ?? 0,
+        correcto: resultados[posicion]?.correcto ?? false,
+      }))
+      const guardado =
+        modo === 'repaso'
+          ? await guardarProgresoRepaso(enviados)
+          : await guardarProgresoLeccion(leccion.slug, enviados)
+
+      setResumen(guardado)
+
+      for (const logro of guardado.logros) {
+        toast.add({
+          title: `Logro desbloqueado: ${logro.nombre}`,
+          description: logro.descripcion ?? undefined,
+          type: 'success',
+        })
+      }
+    } catch (excepcion) {
+      setErrorProgreso(true)
+      toast.add({
+        title: 'No se pudo guardar tu progreso',
+        description:
+          excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo en un momento.',
+        type: 'error',
+      })
+    } finally {
+      setGuardandoProgreso(false)
+    }
+  }, [leccion, modo, resultados])
+
+  useEffect(() => {
+    if (!completado || guardadoRef.current) {
+      return
+    }
+
+    guardadoRef.current = true
+    void guardarProgreso()
+  }, [completado, guardarProgreso])
 
   if (total === 0) {
     return (
@@ -94,22 +155,58 @@ export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
             Necesitas 80 para aprobar. Puedes repetirla cuando quieras.
           </p>
         ) : null}
+        {guardandoProgreso ? <EstadoCarga titulo="Guardando tu progreso" /> : null}
+        {errorProgreso ? (
+          <EstadoError
+            titulo="No se pudo guardar tu progreso"
+            descripcion="Tu puntaje sigue aquí. Reintenta para registrarlo."
+            onReintentar={() => void guardarProgreso()}
+          />
+        ) : null}
+        {resumen ? (
+          <div className="flex max-w-md flex-wrap items-center justify-center gap-2 text-sm">
+            {modo === 'repaso' ? (
+              <Badge variant="secondary">{resumen.tarjetasActualizadas} tarjetas repasadas</Badge>
+            ) : (
+              <Badge variant="secondary">+{resumen.xpGanado} XP</Badge>
+            )}
+            <Badge variant="outline">
+              {resumen.racha} {resumen.racha === 1 ? 'día' : 'días'} de racha
+            </Badge>
+            <Badge variant="outline">Nivel {resumen.nivel}</Badge>
+            {modo === 'leccion' ? (
+              <span className="text-muted-foreground">
+                {resumen.tarjetasActualizadas} tarjetas programadas para repaso
+              </span>
+            ) : null}
+            {resumen.logros.length > 0 ? (
+              <span className="text-muted-foreground">
+                Logros: {resumen.logros.map((logro) => logro.nombre).join(', ')}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
         <div className="flex flex-wrap justify-center gap-2">
-          <Button
-            variant="outline"
-            onClick={() => {
-              setIndice(0)
-              setValor(null)
-              setResultado(null)
-              setResultados([])
-              setDetalle(null)
-              setMetadata(null)
-              setReinicio((actual) => actual + 1)
-              setCompletado(false)
-            }}
-          >
-            Repetir lección
-          </Button>
+          {modo === 'leccion' ? (
+            <Button
+              variant="outline"
+              onClick={() => {
+                setIndice(0)
+                setValor(null)
+                setResultado(null)
+                setResultados([])
+                setDetalle(null)
+                setMetadata(null)
+                setResumen(null)
+                setErrorProgreso(false)
+                guardadoRef.current = false
+                setReinicio((actual) => actual + 1)
+                setCompletado(false)
+              }}
+            >
+              Repetir lección
+            </Button>
+          ) : null}
           <Button nativeButton={false} render={<Link href="/panel" />}>
             Volver al panel
           </Button>
@@ -398,7 +495,7 @@ export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
                   <DialogTitle>Gramática de la lección</DialogTitle>
                   <DialogDescription>{leccion.regla.nombre}</DialogDescription>
                 </DialogHeader>
-                <PanelGramatica regla={leccion.regla} />
+                <PanelGramatica regla={leccion.regla} profundo={modoProfundo} />
               </DialogContent>
             </Dialog>
           ) : null}

@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "primera-leccion",
+    "name": "Primera lección",
+    "description": "Completa tu primera lección.",
+    "requirement": { "tipo": "lecciones-completadas", "valor": 1 }
+  },
+  {
+    "slug": "cinco-lecciones",
+    "name": "Cinco lecciones",
+    "description": "Completa cinco lecciones.",
+    "requirement": { "tipo": "lecciones-completadas", "valor": 5 }
+  },
+  {
+    "slug": "racha-de-tres",
+    "name": "Racha de tres",
+    "description": "Practica tres días seguidos.",
+    "requirement": { "tipo": "racha", "valor": 3 }
+  },
+  {
+    "slug": "racha-de-siete",
+    "name": "Racha de siete",
+    "description": "Practica siete días seguidos.",
+    "requirement": { "tipo": "racha", "valor": 7 }
+  },
+  {
+    "slug": "cien-xp",
+    "name": "Cien XP",
+    "description": "Acumula 100 XP.",
+    "requirement": { "tipo": "xp-total", "valor": 100 }
+  },
+  {
+    "slug": "quinientos-xp",
+    "name": "Quinientos XP",
+    "description": "Acumula 500 XP.",
+    "requirement": { "tipo": "xp-total", "valor": 500 }
+  },
+  {
+    "slug": "primer-repaso",
+    "name": "Primer repaso",
+    "description": "Repasa tu primera tarjeta vencida.",
+    "requirement": { "tipo": "repasos", "valor": 1 }
+  }
+]

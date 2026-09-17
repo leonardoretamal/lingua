@@ -5,8 +5,8 @@ import type {
   ResultadoTestIa,
   RespuestaConversacion,
 } from '@lingua/types'
-import { z } from 'zod'
 
+import { leerCuerpo, mensajeDeError, peticionJson } from '../peticion-json'
 import {
   esquemaRespuestaConversacion,
   esquemaRespuestaCorreccion,
@@ -17,8 +17,6 @@ import {
   type SolicitudCorreccion,
 } from './esquemas'
 
-const esquemaMensajeError = z.object({ error: z.string() })
-
 export interface RespuestaCorreccion {
   resultado: ResultadoCorreccionIa | ResultadoTestIa
   metadata: MetadataProveedorIa
@@ -27,30 +25,6 @@ export interface RespuestaCorreccion {
 export interface RespuestaConversacionIa {
   mensaje: RespuestaConversacion
   metadata: MetadataProveedorIa
-}
-
-async function leerCuerpo(respuesta: Response): Promise<unknown> {
-  try {
-    return await respuesta.json()
-  } catch {
-    return null
-  }
-}
-
-async function peticionJson(url: string, cuerpo: unknown): Promise<unknown> {
-  const respuesta = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(cuerpo),
-  })
-  const datos = await leerCuerpo(respuesta)
-
-  if (!respuesta.ok) {
-    const resultado = esquemaMensajeError.safeParse(datos)
-    throw new Error(resultado.success ? resultado.data.error : 'No se pudo completar la solicitud')
-  }
-
-  return datos
 }
 
 export async function solicitarCorreccion(
@@ -104,8 +78,7 @@ export async function transcribirAudio(archivo: Blob): Promise<string> {
   const cuerpo = await leerCuerpo(respuesta)
 
   if (!respuesta.ok) {
-    const resultado = esquemaMensajeError.safeParse(cuerpo)
-    throw new Error(resultado.success ? resultado.data.error : 'No se pudo transcribir el audio')
+    throw new Error(mensajeDeError(cuerpo) ?? 'No se pudo transcribir el audio')
   }
 
   const resultado = esquemaRespuestaTranscripcion.safeParse(cuerpo)

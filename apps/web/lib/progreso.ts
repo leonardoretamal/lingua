@@ -1,0 +1,525 @@
+import type { NivelCEFR } from '@lingua/types'
+import { calcularNivel, calcularXpEjercicio } from '@lingua/config'
+import {
+  achievements,
+  esquemaRequisitoLogro,
+  exercises,
+  lessons,
+  reviewCards,
+  userAchievements,
+  userProgress,
+  userXp,
+  type BaseDeDatos,
+} from '@lingua/db'
+import { and, count, desc, eq, inArray, isNull, lte, sql } from 'drizzle-orm'
+import { Temporal } from 'temporal-polyfill'
+
+import { obtenerBaseDeDatos } from './base-de-datos'
+import { construirEjercicio, type EjercicioReproducible } from './lecciones'
+import type {
+  LogroDesbloqueado,
+  ResultadoEjercicioProgreso,
+  ResumenProgreso,
+} from './progreso-esquemas'
+import { calidadDesdePuntaje, calcularSm2, type EstadoSm2 } from './repaso'
+
+type Transaccion = Parameters<Parameters<BaseDeDatos['transaction']>[0]>[0]
+
+export interface LogroEstadistica {
+  slug: string
+  nombre: string
+  descripcion: string | null
+  desbloqueado: boolean
+  desbloqueadoEn: Date | null
+}
+
+export interface EstadisticasUsuario {
+  totalXp: number
+  nivel: number
+  racha: number
+  leccionesCompletadas: number
+  precisionPromedio: number
+  repasosPendientes: number
+  logros: LogroEstadistica[]
+}
+
+export interface RepasoPendiente {
+  ejercicios: EjercicioReproducible[]
+  nivelCefr: NivelCEFR
+}
+
+function fechaUtcActual(): Temporal.PlainDate {
+  return Temporal.Now.instant().toZonedDateTimeISO('UTC').toPlainDate()
+}
+
+async function actualizarXpYRacha(
+  tx: Transaccion,
+  usuarioId: string,
+  xpOtorgado: number,
+): Promise<{ xpTotal: number; nivel: number; racha: number }> {
+  const hoy = fechaUtcActual()
+  const fila = await tx.query.userXp.findFirst({
+    where: (campos, operadores) => operadores.eq(campos.userId, usuarioId),
+  })
+
+  let racha = 1
+
+  if (fila?.lastPracticeDate) {
+    const ultimaPractica = Temporal.PlainDate.from(fila.lastPracticeDate)
+    const diferencia = ultimaPractica.until(hoy).days
+
+    if (diferencia === 0) {
+      racha = fila.streak
+    } else if (diferencia === 1) {
+      racha = fila.streak + 1
+    }
+  }
+
+  const totalXp = (fila?.totalXp ?? 0) + xpOtorgado
+  const nivel = calcularNivel(totalXp).nivel
+  const valores = {
+    totalXp,
+    level: nivel,
+    streak: racha,
+    lastPracticeDate: hoy.toString(),
+  }
+
+  if (fila) {
+    await tx.update(userXp).set(valores).where(eq(userXp.id, fila.id))
+  } else {
+    await tx.insert(userXp).values({ userId: usuarioId, ...valores })
+  }
+
+  return { xpTotal: totalXp, nivel, racha }
+}
+
+async function actualizarTarjetasRepaso(
+  tx: Transaccion,
+  usuarioId: string,
+  ejercicios: { id: string; difficulty: number }[],
+  puntajePorId: Map<string, number>,
+): Promise<number> {
+  if (ejercicios.length === 0) {
+    return 0
+  }
+
+  const ahora = new Date()
+  const existentes = await tx
+    .select()
+    .from(reviewCards)
+    .where(
+      and(
+        eq(reviewCards.userId, usuarioId),
+        inArray(
+          reviewCards.exerciseId,
+          ejercicios.map((ejercicio) => ejercicio.id),
+        ),
+      ),
+    )
+  const porEjercicio = new Map(existentes.map((tarjeta) => [tarjeta.exerciseId, tarjeta]))
+
+  for (const ejercicio of ejercicios) {
+    const calidad = calidadDesdePuntaje(puntajePorId.get(ejercicio.id) ?? 0)
+    const actual = porEjercicio.get(ejercicio.id)
+    const estado: EstadoSm2 = actual
+      ? {
+          easeFactor: actual.easeFactor,
+          interval: actual.interval,
+          repetitions: actual.repetitions,
+          failureCount: actual.failureCount,
+          nextReview: actual.nextReview,
+        }
+      : {
+          easeFactor: 2.5,
+          interval: 0,
+          repetitions: 0,
+          failureCount: 0,
+          nextReview: ahora,
+        }
+    const nuevo = calcularSm2(estado, calidad, ahora)
+
+    if (actual) {
+      await tx
+        .update(reviewCards)
+        .set({
+          easeFactor: nuevo.easeFactor,
+          interval: nuevo.interval,
+          repetitions: nuevo.repetitions,
+          failureCount: nuevo.failureCount,
+          nextReview: nuevo.nextReview,
+        })
+        .where(eq(reviewCards.id, actual.id))
+    } else {
+      await tx.insert(reviewCards).values({
+        userId: usuarioId,
+        exerciseId: ejercicio.id,
+        easeFactor: nuevo.easeFactor,
+        interval: nuevo.interval,
+        repetitions: nuevo.repetitions,
+        failureCount: nuevo.failureCount,
+        nextReview: nuevo.nextReview,
+      })
+    }
+  }
+
+  return ejercicios.length
+}
+
+async function evaluarLogros(tx: Transaccion, usuarioId: string): Promise<LogroDesbloqueado[]> {
+  const todos = await tx.select().from(achievements)
+
+  if (todos.length === 0) {
+    return []
+  }
+
+  const desbloqueados = await tx
+    .select({ achievementId: userAchievements.achievementId })
+    .from(userAchievements)
+    .where(eq(userAchievements.userId, usuarioId))
+  const idsDesbloqueados = new Set(desbloqueados.map((fila) => fila.achievementId))
+  const pendientes = todos.filter((logro) => !idsDesbloqueados.has(logro.id))
+
+  if (pendientes.length === 0) {
+    return []
+  }
+
+  const [filaXp] = await tx
+    .select({ totalXp: userXp.totalXp, streak: userXp.streak })
+    .from(userXp)
+    .where(eq(userXp.userId, usuarioId))
+    .limit(1)
+  const [filaLecciones] = await tx
+    .select({ total: count() })
+    .from(userProgress)
+    .where(and(eq(userProgress.userId, usuarioId), eq(userProgress.completed, true)))
+  const [filaRepasos] = await tx
+    .select({ total: count() })
+    .from(reviewCards)
+    .where(
+      and(
+        eq(reviewCards.userId, usuarioId),
+        sql`(${reviewCards.repetitions} >= 2 or ${reviewCards.failureCount} >= 1)`,
+      ),
+    )
+
+  const metricas: Record<string, number> = {
+    'lecciones-completadas': filaLecciones?.total ?? 0,
+    racha: filaXp?.streak ?? 0,
+    'xp-total': filaXp?.totalXp ?? 0,
+    repasos: filaRepasos?.total ?? 0,
+  }
+
+  const nuevos: LogroDesbloqueado[] = []
+
+  for (const logro of pendientes) {
+    const requisito = esquemaRequisitoLogro.safeParse(logro.requirement)
+
+    if (!requisito.success) {
+      continue
+    }
+
+    const valorActual = metricas[requisito.data.tipo] ?? 0
+
+    if (valorActual >= requisito.data.valor) {
+      await tx
+        .insert(userAchievements)
+        .values({ userId: usuarioId, achievementId: logro.id })
+        .onConflictDoNothing()
+      nuevos.push({ slug: logro.slug, nombre: logro.name, descripcion: logro.description })
+    }
+  }
+
+  return nuevos
+}
+
+export async function registrarLeccionCompletada(
+  usuarioId: string,
+  leccionSlug: string,
+  resultados: ResultadoEjercicioProgreso[],
+): Promise<ResumenProgreso | null> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const filasLeccion = await baseDeDatos
+    .select({ id: lessons.id })
+    .from(lessons)
+    .where(and(eq(lessons.slug, leccionSlug), isNull(lessons.deletedAt)))
+    .limit(1)
+
+  const leccion = filasLeccion[0]
+
+  if (!leccion) {
+    return null
+  }
+
+  return baseDeDatos.transaction(async (tx) => {
+    const filasEjercicios = await tx
+      .select({ id: exercises.id, difficulty: exercises.difficulty })
+      .from(exercises)
+      .where(
+        and(
+          eq(exercises.lessonId, leccion.id),
+          inArray(
+            exercises.id,
+            resultados.map((resultado) => resultado.ejercicioId),
+          ),
+        ),
+      )
+
+    const puntajePorId = new Map(
+      resultados.map((resultado) => [resultado.ejercicioId, resultado.puntaje]),
+    )
+    const promedio =
+      resultados.length > 0
+        ? Math.round(
+            resultados.reduce((suma, resultado) => suma + resultado.puntaje, 0) / resultados.length,
+          )
+        : 0
+
+    const progresoExistente = await tx.query.userProgress.findFirst({
+      where: (campos, operadores) =>
+        operadores.and(
+          operadores.eq(campos.userId, usuarioId),
+          operadores.eq(campos.lessonId, leccion.id),
+        ),
+    })
+
+    const primeraVez = progresoExistente?.completed !== true
+    let xpOtorgado = 0
+
+    if (primeraVez) {
+      for (const ejercicio of filasEjercicios) {
+        xpOtorgado += calcularXpEjercicio(ejercicio.difficulty, puntajePorId.get(ejercicio.id) ?? 0)
+      }
+
+      if (progresoExistente) {
+        await tx
+          .update(userProgress)
+          .set({ completed: true, score: promedio, xp: progresoExistente.xp + xpOtorgado })
+          .where(eq(userProgress.id, progresoExistente.id))
+      } else {
+        await tx.insert(userProgress).values({
+          userId: usuarioId,
+          lessonId: leccion.id,
+          completed: true,
+          score: promedio,
+          xp: xpOtorgado,
+        })
+      }
+    }
+
+    const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
+    const tarjetasActualizadas = await actualizarTarjetasRepaso(
+      tx,
+      usuarioId,
+      filasEjercicios,
+      puntajePorId,
+    )
+    const logros = await evaluarLogros(tx, usuarioId)
+
+    return {
+      xpGanado: xpOtorgado,
+      xpTotal: resumenXp.xpTotal,
+      nivel: resumenXp.nivel,
+      racha: resumenXp.racha,
+      tarjetasActualizadas,
+      logros,
+    }
+  })
+}
+
+export async function registrarRepaso(
+  usuarioId: string,
+  resultados: ResultadoEjercicioProgreso[],
+): Promise<ResumenProgreso> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  return baseDeDatos.transaction(async (tx) => {
+    const ahora = new Date()
+    const puntajePorId = new Map(
+      resultados.map((resultado) => [resultado.ejercicioId, resultado.puntaje]),
+    )
+
+    const pendientes = await tx
+      .select()
+      .from(reviewCards)
+      .where(and(eq(reviewCards.userId, usuarioId), lte(reviewCards.nextReview, ahora)))
+
+    const aRepasar = pendientes.filter((tarjeta) => puntajePorId.has(tarjeta.exerciseId))
+
+    for (const tarjeta of aRepasar) {
+      const puntaje = puntajePorId.get(tarjeta.exerciseId) ?? 0
+      const estado: EstadoSm2 = {
+        easeFactor: tarjeta.easeFactor,
+        interval: tarjeta.interval,
+        repetitions: tarjeta.repetitions,
+        failureCount: tarjeta.failureCount,
+        nextReview: tarjeta.nextReview,
+      }
+      const nuevo = calcularSm2(estado, calidadDesdePuntaje(puntaje), ahora)
+
+      await tx
+        .update(reviewCards)
+        .set({
+          easeFactor: nuevo.easeFactor,
+          interval: nuevo.interval,
+          repetitions: nuevo.repetitions,
+          failureCount: nuevo.failureCount,
+          nextReview: nuevo.nextReview,
+        })
+        .where(eq(reviewCards.id, tarjeta.id))
+    }
+
+    const resumenXp = await actualizarXpYRacha(tx, usuarioId, 0)
+    const logros = await evaluarLogros(tx, usuarioId)
+
+    return {
+      xpGanado: 0,
+      xpTotal: resumenXp.xpTotal,
+      nivel: resumenXp.nivel,
+      racha: resumenXp.racha,
+      tarjetasActualizadas: aRepasar.length,
+      logros,
+    }
+  })
+}
+
+export async function obtenerEjerciciosParaRepaso(
+  usuarioId: string,
+  limite: number,
+): Promise<RepasoPendiente> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const pendientes = await baseDeDatos
+    .select({ exerciseId: reviewCards.exerciseId })
+    .from(reviewCards)
+    .where(and(eq(reviewCards.userId, usuarioId), lte(reviewCards.nextReview, new Date())))
+    .orderBy(desc(reviewCards.failureCount), reviewCards.nextReview)
+    .limit(limite)
+
+  if (pendientes.length === 0) {
+    return { ejercicios: [], nivelCefr: 'A1' }
+  }
+
+  const filas = await baseDeDatos
+    .select({
+      id: exercises.id,
+      tipo: exercises.tipo,
+      orden: exercises.orden,
+      payload: exercises.payload,
+      cefrLevel: exercises.cefrLevel,
+    })
+    .from(exercises)
+    .where(
+      inArray(
+        exercises.id,
+        pendientes.map((tarjeta) => tarjeta.exerciseId),
+      ),
+    )
+
+  const porId = new Map(filas.map((fila) => [fila.id, fila]))
+  const ejerciciosRepaso: EjercicioReproducible[] = []
+  let nivelCefr: NivelCEFR = 'A1'
+
+  for (const tarjeta of pendientes) {
+    const fila = porId.get(tarjeta.exerciseId)
+
+    if (!fila) {
+      continue
+    }
+
+    const ejercicio = construirEjercicio(fila)
+
+    if (ejercicio) {
+      ejerciciosRepaso.push(ejercicio)
+      nivelCefr = fila.cefrLevel
+    }
+  }
+
+  return { ejercicios: ejerciciosRepaso, nivelCefr }
+}
+
+export async function obtenerEstadisticas(usuarioId: string): Promise<EstadisticasUsuario> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const [filaXp] = await baseDeDatos
+    .select({ totalXp: userXp.totalXp, streak: userXp.streak })
+    .from(userXp)
+    .where(eq(userXp.userId, usuarioId))
+    .limit(1)
+
+  const [filaProgreso] = await baseDeDatos
+    .select({
+      completadas: count(),
+      promedio: sql<number>`coalesce(round(avg(${userProgress.score})), 0)::int`,
+    })
+    .from(userProgress)
+    .where(and(eq(userProgress.userId, usuarioId), eq(userProgress.completed, true)))
+
+  const [filaRepasos] = await baseDeDatos
+    .select({ total: count() })
+    .from(reviewCards)
+    .where(and(eq(reviewCards.userId, usuarioId), lte(reviewCards.nextReview, new Date())))
+
+  const filasLogros = await baseDeDatos
+    .select({
+      slug: achievements.slug,
+      nombre: achievements.name,
+      descripcion: achievements.description,
+      desbloqueadoEn: userAchievements.unlockedAt,
+    })
+    .from(achievements)
+    .leftJoin(
+      userAchievements,
+      and(
+        eq(userAchievements.achievementId, achievements.id),
+        eq(userAchievements.userId, usuarioId),
+      ),
+    )
+    .orderBy(achievements.slug)
+
+  const totalXp = filaXp?.totalXp ?? 0
+
+  return {
+    totalXp,
+    nivel: calcularNivel(totalXp).nivel,
+    racha: filaXp?.streak ?? 0,
+    leccionesCompletadas: filaProgreso?.completadas ?? 0,
+    precisionPromedio: filaProgreso?.promedio ?? 0,
+    repasosPendientes: filaRepasos?.total ?? 0,
+    logros: filasLogros.map((fila) => ({
+      slug: fila.slug,
+      nombre: fila.nombre,
+      descripcion: fila.descripcion,
+      desbloqueado: fila.desbloqueadoEn !== null,
+      desbloqueadoEn: fila.desbloqueadoEn,
+    })),
+  }
+}
+
+export async function actualizarPreferencias(
+  usuarioId: string,
+  datos: { metaDiariaMinutos: number; modoGramaticaProfunda: boolean },
+): Promise<{ metaDiariaMinutos: number; modoGramaticaProfunda: boolean }> {
+  const baseDeDatos = obtenerBaseDeDatos()
+  const fila = await baseDeDatos.query.userXp.findFirst({
+    where: (campos, operadores) => operadores.eq(campos.userId, usuarioId),
+  })
+
+  if (fila) {
+    await baseDeDatos
+      .update(userXp)
+      .set({
+        dailyGoalMinutes: datos.metaDiariaMinutos,
+        deepGrammarMode: datos.modoGramaticaProfunda,
+      })
+      .where(eq(userXp.id, fila.id))
+  } else {
+    await baseDeDatos.insert(userXp).values({
+      userId: usuarioId,
+      dailyGoalMinutes: datos.metaDiariaMinutos,
+      deepGrammarMode: datos.modoGramaticaProfunda,
+    })
+  }
+
+  return datos
+}
