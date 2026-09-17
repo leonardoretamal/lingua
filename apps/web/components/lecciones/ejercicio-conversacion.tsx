@@ -1,0 +1,225 @@
+'use client'
+
+import type {
+  MensajeConversacion,
+  MetadataProveedorIa,
+  NivelCEFR,
+  PayloadConversacion,
+  ResultadoEjercicio,
+} from '@lingua/types'
+import { BotonAudio } from '@lingua/ui/components/boton-audio'
+import { Button } from '@lingua/ui/components/button'
+import { Input } from '@lingua/ui/components/input'
+import { toast } from '@lingua/ui/components/toast'
+import { cn } from '@lingua/ui/lib/utils'
+import { LoaderCircleIcon, MicIcon, SendIcon, SquareIcon } from 'lucide-react'
+import { useState } from 'react'
+
+import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
+import { useTranscripcion } from '@/hooks/use-transcripcion'
+import { solicitarConversacion, sintetizarAudio } from '@/lib/ia/cliente'
+
+interface PropsEjercicioConversacion {
+  payload: PayloadConversacion
+  nivel: NivelCEFR
+  bloqueado: boolean
+  onResultado: (resultado: ResultadoEjercicio) => void
+}
+
+interface MensajeVista {
+  id: string
+  rol: 'usuario' | 'asistente'
+  coreano: string
+  romanizacion?: string
+  traduccion?: string
+  correccion?: string
+}
+
+export function EjercicioConversacion({
+  payload,
+  nivel,
+  bloqueado,
+  onResultado,
+}: PropsEjercicioConversacion) {
+  const [mensajes, setMensajes] = useState<MensajeVista[]>([
+    { id: 'apertura', rol: 'asistente', ...payload.apertura },
+  ])
+  const [texto, setTexto] = useState('')
+  const [enviando, setEnviando] = useState(false)
+  const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
+  const { estado, iniciar, detener } = useTranscripcion()
+
+  const intercambios = mensajes.filter((mensaje) => mensaje.rol === 'usuario').length
+  const minimo = payload.minimoIntercambios ?? 3
+  const puedeTerminar = intercambios >= minimo
+  const grabando = estado === 'grabando'
+
+  async function enviar() {
+    const limpio = texto.trim()
+
+    if (!limpio || enviando || bloqueado) {
+      return
+    }
+
+    const mensajeUsuario: MensajeVista = {
+      id: crypto.randomUUID(),
+      rol: 'usuario',
+      coreano: limpio,
+    }
+    const historial: MensajeConversacion[] = [...mensajes, mensajeUsuario].map((mensaje) => ({
+      rol: mensaje.rol,
+      coreano: mensaje.coreano,
+      romanizacion: mensaje.romanizacion,
+      traduccion: mensaje.traduccion,
+    }))
+
+    setMensajes((actual) => [...actual, mensajeUsuario])
+    setTexto('')
+    setEnviando(true)
+
+    try {
+      const respuesta = await solicitarConversacion({
+        historial,
+        nivel,
+        tema: payload.tema,
+        situacion: payload.situacion,
+      })
+      setMetadata(respuesta.metadata)
+      setMensajes((actual) => [
+        ...actual,
+        { id: crypto.randomUUID(), rol: 'asistente', ...respuesta.mensaje },
+      ])
+    } catch (excepcion) {
+      toast.add({
+        title: 'No se pudo continuar la conversación',
+        description:
+          excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo en un momento.',
+        type: 'error',
+      })
+    } finally {
+      setEnviando(false)
+    }
+  }
+
+  async function alternarMicrofono() {
+    if (grabando) {
+      const transcripcion = await detener()
+
+      if (transcripcion) {
+        setTexto(transcripcion)
+      }
+
+      return
+    }
+
+    await iniciar()
+  }
+
+  return (
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
+      <div className="flex flex-col gap-1 text-center">
+        <p className="text-sm text-muted-foreground">Conversación libre</p>
+        <p className="text-lg font-medium">{payload.tema}</p>
+        {payload.situacion ? (
+          <p className="text-sm text-muted-foreground">{payload.situacion}</p>
+        ) : null}
+      </div>
+      <div className="flex max-h-[50dvh] flex-col gap-3 overflow-y-auto rounded-lg border p-3">
+        {mensajes.map((mensaje) => (
+          <div
+            key={mensaje.id}
+            className={cn(
+              'flex max-w-[85%] flex-col gap-1 rounded-lg px-3 py-2 text-sm',
+              mensaje.rol === 'usuario'
+                ? 'self-end bg-primary/10'
+                : 'self-start bg-secondary text-secondary-foreground',
+            )}
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-medium">{mensaje.coreano}</span>
+                {mensaje.romanizacion ? (
+                  <span className="text-xs text-muted-foreground">{mensaje.romanizacion}</span>
+                ) : null}
+                {mensaje.traduccion ? <span>{mensaje.traduccion}</span> : null}
+              </div>
+              {mensaje.rol === 'asistente' ? (
+                <BotonAudio
+                  texto={mensaje.coreano}
+                  obtenerAudio={sintetizarAudio}
+                  etiqueta="Reproducir respuesta"
+                />
+              ) : null}
+            </div>
+            {mensaje.correccion ? (
+              <p className="rounded-md bg-background/60 px-2 py-1 text-xs text-muted-foreground">
+                {mensaje.correccion}
+              </p>
+            ) : null}
+          </div>
+        ))}
+        {enviando ? (
+          <div className="flex items-center gap-2 self-start rounded-lg bg-secondary px-3 py-2 text-sm text-muted-foreground">
+            <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
+            Pensando...
+          </div>
+        ) : null}
+      </div>
+      <form
+        className="flex items-center gap-2"
+        onSubmit={(evento) => {
+          evento.preventDefault()
+          void enviar()
+        }}
+      >
+        <Input
+          value={texto}
+          disabled={bloqueado || enviando}
+          placeholder="Escribe o dicta tu respuesta"
+          aria-label="Tu respuesta"
+          onChange={(evento) => setTexto(evento.target.value)}
+        />
+        <Button
+          type="button"
+          variant={grabando ? 'destructive' : 'outline'}
+          size="icon"
+          disabled={bloqueado || enviando}
+          aria-label={grabando ? 'Detener grabación' : 'Dictar respuesta'}
+          onClick={() => void alternarMicrofono()}
+        >
+          {grabando ? <SquareIcon /> : <MicIcon />}
+        </Button>
+        <Button
+          type="submit"
+          size="icon"
+          disabled={bloqueado || enviando || texto.trim().length === 0}
+          aria-label="Enviar respuesta"
+        >
+          <SendIcon />
+        </Button>
+      </form>
+      <div className="flex items-center justify-between gap-3">
+        {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : <span />}
+        <Button
+          type="button"
+          variant="outline"
+          disabled={bloqueado || !puedeTerminar}
+          onClick={() =>
+            onResultado({
+              correcto: true,
+              puntaje: 100,
+              explicacion: `Conversación completada con ${intercambios} intercambios.`,
+            })
+          }
+        >
+          Terminar conversación
+        </Button>
+      </div>
+      {!puedeTerminar ? (
+        <p className="text-center text-xs text-muted-foreground">
+          Responde al menos {minimo} veces para terminar la conversación.
+        </p>
+      ) : null}
+    </div>
+  )
+}

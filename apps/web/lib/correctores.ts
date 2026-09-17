@@ -1,13 +1,67 @@
-import type { ResultadoEjercicio, ValorEjercicio } from '@lingua/types'
+import type { ResultadoEjercicio, ValorEjercicio, ValorVoz } from '@lingua/types'
 
 import type { EjercicioReproducible } from './lecciones'
+
+export type EjercicioLocal = Extract<
+  EjercicioReproducible,
+  { tipo: 'presentacion' | 'escuchar-elegir' | 'leer-elegir' | 'ordenar-palabras' | 'emparejar' }
+>
+
+export type EjercicioVoz = Extract<EjercicioReproducible, { tipo: 'pronunciar' | 'dictado' }>
+
+export function esEjercicioLocal(ejercicio: EjercicioReproducible): ejercicio is EjercicioLocal {
+  switch (ejercicio.tipo) {
+    case 'presentacion':
+    case 'escuchar-elegir':
+    case 'leer-elegir':
+    case 'ordenar-palabras':
+    case 'emparejar':
+      return true
+    default:
+      return false
+  }
+}
+
+export function esEjercicioVoz(ejercicio: EjercicioReproducible): ejercicio is EjercicioVoz {
+  return ejercicio.tipo === 'pronunciar' || ejercicio.tipo === 'dictado'
+}
 
 function normalizarOracion(oracion: string): string {
   return oracion.replace(/\s+/g, ' ').trim()
 }
 
+function normalizarVoz(texto: string): string {
+  return texto
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, '')
+    .replace(/\s+/g, '')
+}
+
+function distanciaLevenshtein(original: string, propuesta: string): number {
+  const filas = original.length + 1
+  const columnas = propuesta.length + 1
+  let anterior = Array.from({ length: columnas }, (_, indice) => indice)
+
+  for (let fila = 1; fila < filas; fila += 1) {
+    const actual = new Array<number>(columnas)
+    actual[0] = fila
+
+    for (let columna = 1; columna < columnas; columna += 1) {
+      const costo = original[fila - 1] === propuesta[columna - 1] ? 0 : 1
+      const superior = (anterior[columna] ?? 0) + 1
+      const izquierdo = (actual[columna - 1] ?? 0) + 1
+      const diagonal = (anterior[columna - 1] ?? 0) + costo
+      actual[columna] = Math.min(superior, izquierdo, diagonal)
+    }
+
+    anterior = actual
+  }
+
+  return anterior[columnas - 1] ?? original.length
+}
+
 export function corregirEjercicio(
-  ejercicio: EjercicioReproducible,
+  ejercicio: EjercicioLocal,
   valor: ValorEjercicio,
 ): ResultadoEjercicio {
   switch (ejercicio.tipo) {
@@ -56,5 +110,31 @@ export function corregirEjercicio(
         explicacion: ejercicio.payload.explicacion,
       }
     }
+  }
+}
+
+export function corregirVoz(ejercicio: EjercicioVoz, valor: ValorVoz): ResultadoEjercicio {
+  const esperado = normalizarVoz(ejercicio.payload.coreano)
+  const obtenido = normalizarVoz(valor.transcripcion)
+
+  if (!obtenido) {
+    return {
+      correcto: false,
+      puntaje: 0,
+      explicacion: 'No se escuchó ninguna frase. Intenta de nuevo.',
+    }
+  }
+
+  const distancia = distanciaLevenshtein(esperado, obtenido)
+  const similitud = 1 - distancia / Math.max(esperado.length, obtenido.length, 1)
+  const puntaje = Math.max(0, Math.round(similitud * 100))
+  const correcto = puntaje >= 80
+
+  return {
+    correcto,
+    puntaje,
+    explicacion: correcto
+      ? '¡Buena pronunciación!'
+      : 'Se entendió, pero puedes acercarte más a la frase objetivo.',
   }
 }

@@ -1,9 +1,17 @@
 import type {
   EjemploGramatica,
+  PayloadCompletarHueco,
+  PayloadConstruirOracion,
+  PayloadConversacion,
+  PayloadDetectarError,
+  PayloadDictado,
   PayloadEmparejar,
+  PayloadEscribirCoreano,
   PayloadOpcionMultiple,
   PayloadOrdenarPalabras,
   PayloadPresentacion,
+  PayloadPronunciar,
+  PayloadTestMixto,
   ReglaGramatical,
 } from '@lingua/types'
 import { z } from 'zod'
@@ -50,6 +58,82 @@ export const esquemaEmparejar: z.ZodType<PayloadEmparejar> = z.object({
       }),
     )
     .min(2),
+  explicacion: z.string().optional(),
+})
+
+export const esquemaEscribirCoreano: z.ZodType<PayloadEscribirCoreano> = z.object({
+  espanol: z.string().min(1),
+  coreano: z.string().min(1),
+  romanizacion: z.string().optional(),
+  pista: z.string().optional(),
+  explicacion: z.string().optional(),
+})
+
+export const esquemaCompletarHueco: z.ZodType<PayloadCompletarHueco> = z.object({
+  oracionConHueco: z.string().min(1),
+  traduccion: z.string().min(1),
+  respuesta: z.string().min(1),
+  alternativas: z.array(z.string().min(1)).optional(),
+  explicacion: z.string().optional(),
+  audioUrl: z.string().optional(),
+})
+
+export const esquemaPronunciar: z.ZodType<PayloadPronunciar> = z.object({
+  coreano: z.string().min(1),
+  romanizacion: z.string().min(1),
+  traduccion: z.string().min(1),
+  audioUrl: z.string().optional(),
+})
+
+export const esquemaDictado: z.ZodType<PayloadDictado> = z.object({
+  coreano: z.string().min(1),
+  romanizacion: z.string().min(1),
+  traduccion: z.string().min(1),
+  audioUrl: z.string().optional(),
+})
+
+export const esquemaConversacion: z.ZodType<PayloadConversacion> = z.object({
+  tema: z.string().min(1),
+  situacion: z.string().optional(),
+  apertura: z.object({
+    coreano: z.string().min(1),
+    romanizacion: z.string().optional(),
+    traduccion: z.string().min(1),
+  }),
+  minimoIntercambios: z.number().int().min(1).max(10).optional(),
+})
+
+export const esquemaTestMixto: z.ZodType<PayloadTestMixto> = z.object({
+  instrucciones: z.string().optional(),
+  preguntas: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        enunciado: z.string().min(1),
+        tipo: z.enum(['elegir', 'escribir']),
+        opciones: z.array(z.string().min(1)).optional(),
+        respuesta: z.string().optional(),
+        explicacion: z.string().optional(),
+      }),
+    )
+    .min(1),
+})
+
+export const esquemaConstruirOracion: z.ZodType<PayloadConstruirOracion> = z.object({
+  reglaNombre: z.string().min(1),
+  reglaFormula: z.string().min(1),
+  contexto: z.string().min(1),
+  palabras: z.array(z.string().min(1)).min(2),
+  oracionCorrecta: z.string().min(1),
+  explicacion: z.string().optional(),
+})
+
+export const esquemaDetectarError: z.ZodType<PayloadDetectarError> = z.object({
+  oracionConError: z.string().min(1),
+  traduccion: z.string().min(1),
+  reglaNombre: z.string().min(1),
+  reglaFormula: z.string().min(1),
+  correccion: z.string().min(1),
   explicacion: z.string().optional(),
 })
 

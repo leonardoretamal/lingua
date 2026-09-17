@@ -1,7 +1,14 @@
 'use client'
 
 import { FASE_POR_TIPO, NOMBRES_FASE } from '@lingua/config'
-import type { ResultadoEjercicio, ValorEjercicio } from '@lingua/types'
+import type {
+  MetadataProveedorIa,
+  ResultadoCorreccionIa,
+  ResultadoEjercicio,
+  ResultadoTestIa,
+  ValorEjercicio,
+} from '@lingua/types'
+import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
 import {
   Dialog,
@@ -12,20 +19,31 @@ import {
   DialogTrigger,
 } from '@lingua/ui/components/dialog'
 import { EstadoExito } from '@lingua/ui/components/estado-exito'
+import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
 import { BookOpenIcon, XIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 
+import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { BarraProgreso } from '@/components/panel/barra-progreso'
-import { corregirEjercicio } from '@/lib/correctores'
+import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from '@/lib/correctores'
+import { solicitarCorreccion, sintetizarAudio } from '@/lib/ia/cliente'
+import { construirSolicitudCorreccion, esEjercicioIa, puedeComprobarIa } from '@/lib/ia/solicitudes'
 import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
 
+import { EjercicioConversacion } from './ejercicio-conversacion'
 import { EjercicioEmparejar } from './ejercicio-emparejar'
 import { EjercicioOpcionMultiple } from './ejercicio-opcion-multiple'
 import { EjercicioOrdenarPalabras } from './ejercicio-ordenar-palabras'
+import { EjercicioTestMixto } from './ejercicio-test-mixto'
+import { EjercicioTextoIa } from './ejercicio-texto-ia'
+import { EjercicioVoz } from './ejercicio-voz'
 import { FasePresentacion } from './fase-presentacion'
 import { PanelGramatica } from './panel-gramatica'
+
+type DetalleCorreccion =
+  { tipo: 'correccion'; datos: ResultadoCorreccionIa } | { tipo: 'test'; datos: ResultadoTestIa }
 
 interface PropsReproductorLeccion {
   leccion: LeccionCompleta
@@ -38,6 +56,9 @@ export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
   const [resultados, setResultados] = useState<(ResultadoEjercicio | undefined)[]>([])
   const [reinicio, setReinicio] = useState(0)
   const [completado, setCompletado] = useState(false)
+  const [enviando, setEnviando] = useState(false)
+  const [detalle, setDetalle] = useState<DetalleCorreccion | null>(null)
+  const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
 
   const total = leccion.ejercicios.length
   const ejercicio = leccion.ejercicios[indice]
@@ -81,6 +102,8 @@ export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
               setValor(null)
               setResultado(null)
               setResultados([])
+              setDetalle(null)
+              setMetadata(null)
               setReinicio((actual) => actual + 1)
               setCompletado(false)
             }}
@@ -98,18 +121,101 @@ export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
   const fase = FASE_POR_TIPO[ejercicio.tipo]
   const bloqueado = resultado !== null
 
-  function comprobar() {
-    if (!ejercicio || !valor || resultado) {
-      return
-    }
-
-    const nuevoResultado = corregirEjercicio(ejercicio, valor)
+  function registrarResultado(nuevoResultado: ResultadoEjercicio) {
     setResultado(nuevoResultado)
     setResultados((actual) => {
       const copia = [...actual]
       copia[indice] = nuevoResultado
       return copia
     })
+  }
+
+  async function comprobar() {
+    if (!ejercicio || !valor || resultado || enviando) {
+      return
+    }
+
+    if (esEjercicioLocal(ejercicio)) {
+      registrarResultado(corregirEjercicio(ejercicio, valor))
+      return
+    }
+
+    if (esEjercicioVoz(ejercicio)) {
+      if (valor.tipo !== 'voz') {
+        return
+      }
+
+      registrarResultado(corregirVoz(ejercicio, valor))
+      return
+    }
+
+    if (!esEjercicioIa(ejercicio)) {
+      return
+    }
+
+    const solicitud = construirSolicitudCorreccion(ejercicio, valor)
+
+    if (!solicitud) {
+      return
+    }
+
+    setEnviando(true)
+
+    try {
+      const respuesta = await solicitarCorreccion(solicitud)
+      setMetadata(respuesta.metadata)
+
+      if ('isCorrect' in respuesta.resultado) {
+        setDetalle({ tipo: 'correccion', datos: respuesta.resultado })
+        registrarResultado({
+          correcto: respuesta.resultado.isCorrect,
+          puntaje: respuesta.resultado.score,
+        })
+      } else {
+        setDetalle({ tipo: 'test', datos: respuesta.resultado })
+        registrarResultado({
+          correcto: respuesta.resultado.puntaje >= 80,
+          puntaje: respuesta.resultado.puntaje,
+          explicacion: respuesta.resultado.resumen,
+        })
+      }
+    } catch (excepcion) {
+      toast.add({
+        title: 'No se pudo corregir el ejercicio',
+        description:
+          excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo en un momento.',
+        type: 'error',
+      })
+    } finally {
+      setEnviando(false)
+    }
+  }
+
+  function limpiarCorreccion() {
+    setValor(null)
+    setResultado(null)
+    setDetalle(null)
+    setMetadata(null)
+  }
+
+  function comprobacionPermitida(): boolean {
+    if (!ejercicio || !valor) {
+      return false
+    }
+
+    if (esEjercicioLocal(ejercicio)) {
+      return true
+    }
+
+    if (esEjercicioVoz(ejercicio)) {
+      return valor.tipo === 'voz'
+    }
+
+    if (esEjercicioIa(ejercicio)) {
+      return puedeComprobarIa(ejercicio, valor)
+    }
+
+    return false
   }
 
   function continuar() {
@@ -119,13 +225,11 @@ export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
     }
 
     setIndice(indice + 1)
-    setValor(null)
-    setResultado(null)
+    limpiarCorreccion()
   }
 
   function reintentar() {
-    setValor(null)
-    setResultado(null)
+    limpiarCorreccion()
     setReinicio((actual) => actual + 1)
   }
 
@@ -172,6 +276,92 @@ export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
             payload={actual.payload}
             bloqueado={bloqueado}
             reinicio={reinicio}
+            onCambio={setValor}
+          />
+        )
+      case 'escribir-coreano':
+        return (
+          <EjercicioTextoIa
+            key={actual.id}
+            tipo="escribir-coreano"
+            payload={actual.payload}
+            valor={valor?.tipo === 'texto' ? valor : null}
+            bloqueado={bloqueado}
+            onCambio={setValor}
+          />
+        )
+      case 'completar-hueco':
+        return (
+          <EjercicioTextoIa
+            key={actual.id}
+            tipo="completar-hueco"
+            payload={actual.payload}
+            valor={valor?.tipo === 'texto' ? valor : null}
+            bloqueado={bloqueado}
+            onCambio={setValor}
+          />
+        )
+      case 'construir-oracion':
+        return (
+          <EjercicioTextoIa
+            key={actual.id}
+            tipo="construir-oracion"
+            payload={actual.payload}
+            valor={valor?.tipo === 'texto' ? valor : null}
+            bloqueado={bloqueado}
+            onCambio={setValor}
+          />
+        )
+      case 'detectar-error':
+        return (
+          <EjercicioTextoIa
+            key={actual.id}
+            tipo="detectar-error"
+            payload={actual.payload}
+            valor={valor?.tipo === 'texto' ? valor : null}
+            bloqueado={bloqueado}
+            onCambio={setValor}
+          />
+        )
+      case 'pronunciar':
+        return (
+          <EjercicioVoz
+            key={actual.id}
+            modo="pronunciar"
+            payload={actual.payload}
+            valor={valor?.tipo === 'voz' ? valor : null}
+            bloqueado={bloqueado}
+            onCambio={setValor}
+          />
+        )
+      case 'dictado':
+        return (
+          <EjercicioVoz
+            key={actual.id}
+            modo="dictado"
+            payload={actual.payload}
+            valor={valor?.tipo === 'voz' ? valor : null}
+            bloqueado={bloqueado}
+            onCambio={setValor}
+          />
+        )
+      case 'conversacion':
+        return (
+          <EjercicioConversacion
+            key={actual.id}
+            payload={actual.payload}
+            nivel={leccion.nivelCefr}
+            bloqueado={bloqueado}
+            onResultado={registrarResultado}
+          />
+        )
+      case 'test-mixto':
+        return (
+          <EjercicioTestMixto
+            key={actual.id}
+            payload={actual.payload}
+            valor={valor?.tipo === 'test' ? valor : null}
+            bloqueado={bloqueado}
             onCambio={setValor}
           />
         )
@@ -226,15 +416,70 @@ export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
                 : 'border-destructive/40 bg-destructive/10',
             )}
           >
-            <p
-              className={cn(
-                'font-medium',
-                resultado.correcto ? 'text-success' : 'text-destructive',
-              )}
-            >
-              {resultado.correcto ? '¡Correcto!' : 'No es correcto todavía'}
-            </p>
-            {resultado.explicacion ? (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p
+                className={cn(
+                  'font-medium',
+                  resultado.correcto ? 'text-success' : 'text-destructive',
+                )}
+              >
+                {resultado.correcto ? '¡Correcto!' : 'No es correcto todavía'}
+              </p>
+              <span className="text-xs text-muted-foreground">Puntaje: {resultado.puntaje}</span>
+            </div>
+            {detalle?.tipo === 'correccion' ? (
+              <div className="mt-2 flex flex-col gap-2">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="font-medium">{detalle.datos.correction}</p>
+                  {detalle.datos.correction ? (
+                    <BotonAudio
+                      texto={detalle.datos.correction}
+                      obtenerAudio={sintetizarAudio}
+                      etiqueta="Reproducir la corrección"
+                    />
+                  ) : null}
+                </div>
+                <p className="text-muted-foreground">{detalle.datos.feedback}</p>
+                {detalle.datos.explanation ? (
+                  <p className="text-xs text-muted-foreground">{detalle.datos.explanation}</p>
+                ) : null}
+                {detalle.datos.grammarRuleApplied ? (
+                  <p className="text-xs">Regla aplicada: {detalle.datos.grammarRuleApplied}</p>
+                ) : null}
+                {detalle.datos.nextHint ? (
+                  <p className="text-xs text-muted-foreground">Pista: {detalle.datos.nextHint}</p>
+                ) : null}
+                {metadata ? (
+                  <EtiquetaProveedorIa metadata={metadata} className="self-start" />
+                ) : null}
+              </div>
+            ) : null}
+            {detalle?.tipo === 'test' ? (
+              <div className="mt-2 flex flex-col gap-2">
+                <p className="text-muted-foreground">{detalle.datos.resumen}</p>
+                <ul className="flex flex-col gap-1 text-xs">
+                  {detalle.datos.preguntas.map((pregunta, posicion) => (
+                    <li key={pregunta.id} className="flex gap-2">
+                      <span
+                        className={cn(
+                          'shrink-0 font-medium',
+                          pregunta.correcto ? 'text-success' : 'text-destructive',
+                        )}
+                      >
+                        {pregunta.correcto ? 'Correcta' : 'Revisar'}
+                      </span>
+                      <span className="text-muted-foreground">
+                        {posicion + 1}. {pregunta.feedback}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {metadata ? (
+                  <EtiquetaProveedorIa metadata={metadata} className="self-start" />
+                ) : null}
+              </div>
+            ) : null}
+            {!detalle && resultado.explicacion ? (
               <p className="mt-1 text-muted-foreground">{resultado.explicacion}</p>
             ) : null}
           </div>
@@ -257,9 +502,12 @@ export function ReproductorLeccion({ leccion }: PropsReproductorLeccion) {
                 ) : null}
                 <Button onClick={continuar}>Continuar</Button>
               </>
-            ) : (
-              <Button onClick={comprobar} disabled={!valor}>
-                Comprobar
+            ) : ejercicio.tipo === 'conversacion' ? null : (
+              <Button
+                onClick={() => void comprobar()}
+                disabled={!comprobacionPermitida() || enviando}
+              >
+                {enviando ? 'Comprobando...' : 'Comprobar'}
               </Button>
             )}
           </div>

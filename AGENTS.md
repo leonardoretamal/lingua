@@ -14,23 +14,26 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 
 ## Estado actual
 
-Última actualización: FASE 3 terminada.
+Última actualización: FASE 4 terminada.
 
-- FASE 0 commiteada en 8f62495, FASE 1 en f4c5070 y FASE 2 en 1f81e3a. FASE 3 completada y pendiente de commit: el agente no ejecuta commit ni push de forma autónoma. Al commitear, registrar el hash en esta sección.
-- FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
+- FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a y FASE 3 en 2d38586. FASE 4 completada y pendiente de commit: el agente no ejecuta commit ni push de forma autónoma. Al commitear, registrar el hash en esta sección.
+- FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas, más ai_cache en FASE 4), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
 - FASE 2 incluye: layout principal con header, sidebar, navegación inferior móvil y footer; dashboard con racha, XP, meta diaria, próxima lección, repasos y gráfica de actividad; componentes EstadoCarga, EstadoVacio, EstadoError y EstadoExito; navegación con nuqs para el rango de la gráfica; animaciones con Motion en barras y estados.
 - FASE 3 incluye: reproductor de lección con las 6 fases y pestaña "Ver gramática"; BotonAudio (TTS del navegador como respaldo provisional); EtiquetaFormalidad con tooltip; PanelGramatica; y ejercicios offline 1 (escuchar y elegir), 3 (leer y elegir), 4 (ordenar palabras, toque y arrastre con Pragmatic DnD) y 8 (emparejar, toque y arrastre). Los payloads se validan con Zod en packages/db/src/validacion/payloads.ts y las fases se derivan con FASE_POR_TIPO de packages/config.
-- Decisión de alcance acordada con la persona responsable: los ejercicios 2, 5, 6, 7, 9, 10, 11 y 12 se construyen en FASE 4 junto con las API Routes de IA y voz, porque sin esas APIs no son verificables. El reproductor omite los tipos que todavía no soporta.
+- FASE 4 incluye: API Routes /api/correct, /api/converse, /api/stt, /api/tts y /api/ia/probar con validación Zod y withErrorHandler; cascada manual DeepSeek, Gemini y Groq con timeout de 8 segundos por proveedor; metadata por respuesta (provider, isFallback, fallbackReason, latencyMs, cacheHit); tabla ai_cache con migración 0001 y vigencia de 7 días; registro automático en ai_logs; EtiquetaProveedorIa (punto verde de DeepSeek y badges ámbar y naranja de respaldo); pantalla /ajustes con estado de integraciones y Probar conexión; rate limiting en memoria por usuario; y los ejercicios 2 (escribir coreano), 5 (pronunciar), 6 (completar hueco), 7 (conversación), 9 (dictado), 10 (test mixto), 11 (construir oración) y 12 (detectar error). El reproductor ya soporta los 12 tipos.
+- Los ejercicios 2, 5, 6, 7, 9, 10, 11 y 12 se construyeron en FASE 4 junto con las API Routes de IA y voz, tal como se acordó con la persona responsable. El reproductor ya no omite tipos.
 - La FASE 3 no persiste progreso: user_progress, XP y repasos se implementan en FASE 5.
-- Próxima fase: FASE 4 (IA y voz). No iniciar sin confirmación de la persona responsable del proyecto.
-- Verificación FASE 3: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se recorrió la lección completa (presentación, escuchar y elegir con ruta de error y reintento, leer y elegir, ordenar palabras y emparejar), el tooltip de formalidad, el panel de gramática, el puntaje final con EstadoExito y el enlace desde el panel; sin errores de consola ni respuestas inesperadas. Se usó una lección temporal con frases de supervivencia del contrato, eliminada al terminar junto con el usuario de prueba.
-- Prueba de arrastre: la verificación se hizo con los toques (equivalentes móviles) porque el arrastre nativo de Pragmatic DnD no se puede simular con los eventos del MCP; el arrastre queda cubierto por la implementación y el estado del navegador.
-- Corrección surgida de la verificación: el middleware solo protege /panel y /lecciones, y las páginas de inicio de sesión y registro validan la sesión real antes de redirigir a /. Con el esquema anterior, una cookie vencida dejaba a la persona atrapada en /.
-- El MCP de Chrome DevTools está configurado en opencode.json. Nota observada en este equipo: con opencode en Windows, el Chrome del MCP no alcanza http://localhost:3000 porque resuelve a IPv6; usar http://127.0.0.1:3000, origen que Better Auth acepta en desarrollo.
-- Entorno: el archivo .env vive en la raíz del repo y apps/web/.env.local es un enlace simbólico a ../../.env. Los scripts de packages/db lo cargan con process.loadEnvFile.
-- Las variables de entorno de fases futuras (IA, TTS, Sentry, VAPID) son opcionales hasta su fase; el esquema normaliza las cadenas vacías como ausentes.
+- Próxima fase: FASE 5 (progreso, repaso y gramática). No iniciar sin confirmación de la persona responsable del proyecto.
+- Verificación FASE 4: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se recorrió la lección escrita completa (presentación, escribir coreano, completar hueco, construir oración, detectar error con ruta de error y reintento, conversación, test mixto y escuchar y elegir) con llamadas reales a los proveedores y puntaje final 100. También se probó /ajustes con Probar conexión en los tres proveedores, la caché (segunda llamada idéntica servida desde ai_cache con latencyMs 0), /api/stt contra Cohere con un WAV sintético (200 y texto devuelto) y /api/tts sin VOICECAFE_TTS_URL (503 con respaldo a speechSynthesis). Capturas en escritorio y móvil guardadas en /tmp/opencode/lingua-fase4.
+- Estado real de los proveedores durante la verificación: DeepSeek V4.1 Flash vía Vercel AI Gateway rechaza las llamadas con "AI Gateway requires a valid credit card on file to service requests"; la cuenta de Vercel debe registrar una tarjeta para desbloquear los créditos gratuitos. Gemini respondió como respaldo con gemini-3.6-flash (gemini-2.5-flash quedó retirado para cuentas nuevas) y Groq respondió en las pruebas de conexión con openai/gpt-oss-120b. El badge "Respaldo: Gemini" se vio en la UI; el de Groq queda cubierto por el mismo componente.
+- Ajustes de compatibilidad con proveedores en generateObject: providerOptions google.thinkingConfig.thinkingLevel = minimal y groq.structuredOutputs = false; los prompts de sistema piden explícitamente un objeto JSON porque el modo json_object de Groq lo exige.
+- La grabación con micrófono no se pudo verificar de punta a punta con el MCP: el permiso del navegador queda en prompt y el MCP no puede aceptarlo. Queda pendiente una prueba manual con micrófono de la lección de voz (pronunciar y dictado), que ya usa /api/stt con respaldo a Web Speech API.
+- Las variables de entorno de fases futuras (TTS, Sentry, VAPID) siguen opcionales; las claves de IA son obligatorias para las rutas que las usan (obtenerVariableIaRequerida) y su ausencia responde 503 con mensaje amable.
+- Verificación FASE 3 (histórico): se recorrió la lección offline completa y se usó una lección temporal con frases de supervivencia del contrato, eliminada al terminar junto con el usuario de prueba. La prueba de arrastre se hizo con toques (equivalentes móviles) porque el arrastre nativo de Pragmatic DnD no se puede simular con los eventos del MCP.
+- Corrección surgida de la verificación de FASE 3: el middleware solo protege /panel y /lecciones, y las páginas de inicio de sesión y registro validan la sesión real antes de redirigir a /. Con el esquema anterior, una cookie vencida dejaba a la persona atrapada en /.
+- Entorno: el archivo .env vive en la raíz del repo y apps/web/.env.local es un enlace simbólico a ../../.env (es el mismo archivo, no una copia); los scripts de packages/db lo cargan con process.loadEnvFile. El MCP de Chrome DevTools está configurado en opencode.json y en este equipo controla el Chrome de Windows: la app se abre con http://localhost:3000, que es el BETTER_AUTH_URL real.
 - El repo real vive en /home/b0nfire/dev/lingua dentro de WSL2. El prompt original mencionaba ~/proyectos/lingua; rige la ruta real.
-- Librerías diferidas a su fase por alcance: @sentry/nextjs y @playwright/test (FASE 11), @ducanh2912/next-pwa (FASE 8), @vercel/og (FASE 9) y el SDK de IA con sus proveedores (FASE 4). Se instalan cuando la fase correspondiente las requiera.
+- Librerías diferidas a su fase por alcance: @sentry/nextjs y @playwright/test (FASE 11), @ducanh2912/next-pwa (FASE 8) y @vercel/og (FASE 9). El SDK de IA (ai, @ai-sdk/deepseek, @ai-sdk/google y @ai-sdk/groq) se instaló en FASE 4 con autorización explícita.
 
 ## Reglas del agente
 
@@ -466,9 +469,9 @@ Botón "Compartir mi progreso" con @vercel/og. FASE 9.
 
 Cascada manual, nunca gateways externos ni OmniRoute:
 
-1. DeepSeek V4 vía Vercel AI Gateway (SDK ai más @ai-sdk/deepseek), timeout 8 segundos.
-2. Fallback 1: Google Gemini 2.5 Flash, timeout 8 segundos.
-3. Fallback 2: Groq, timeout 8 segundos.
+1. DeepSeek V4.1 Flash vía Vercel AI Gateway (SDK ai más @ai-sdk/deepseek), timeout 8 segundos. Modelo: deepseek/deepseek-v4.1-flash.
+2. Fallback 1: Google Gemini 3.6 Flash, timeout 8 segundos. Modelo: gemini-3.6-flash con pensamiento mínimo (gemini-2.5-flash quedó retirado para cuentas nuevas).
+3. Fallback 2: Groq con GPT OSS 120B, timeout 8 segundos. Modelo: openai/gpt-oss-120b con structuredOutputs desactivado y la palabra JSON en el prompt, porque Groq exige el modo json_object.
 
 - Toda llamada a IA pasa por API Routes para no exponer llaves.
 - STT: Cohere Transcribe, con fallback a Web Speech API.
@@ -541,9 +544,15 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /: portada con encabezado y estado de sesión.
 - /iniciar-sesion y /registro: pantallas de Better Auth; validan la sesión y redirigen a / si es válida.
 - /panel: dashboard dentro del grupo (principal), con el layout de la aplicación.
+- /ajustes: estado de los proveedores de IA y de voz, con Probar conexión por proveedor.
 - /lecciones/[slug]: reproductor de lección a pantalla completa, fuera del layout principal.
 - /api/auth/[...all]: handler de Better Auth.
 - /api/salud: verificación con withErrorHandler.
+- /api/correct: corrección con IA de respuestas y tests mixtos.
+- /api/converse: conversación libre con IA.
+- /api/stt: transcripción con Cohere Transcribe (respaldo del navegador en el cliente).
+- /api/tts: proxy a VoiceCafe; responde 503 si VOICECAFE_TTS_URL no está y el cliente usa speechSynthesis.
+- /api/ia/probar: prueba de conexión de un proveedor de IA.
 - Middleware: protege /panel y /lecciones (redirige a /iniciar-sesion con destino) según la presencia de la cookie de sesión.
 
 ## Base de datos
@@ -561,6 +570,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - user_xp (userId, totalXp, level, streak, streakFreezes, lastPracticeDate, dailyGoalMinutes, deepGrammarMode).
 - review_cards (userId, exerciseId, easeFactor, interval, nextReview, repetitions, failureCount).
 - achievements, ai_logs, journal_entries, weekly_challenges.
+- ai_cache (cache_key único, endpoint, provider, is_fallback, fallback_reason, response, expires_at), agregada en FASE 4 con la migración 0001.
 - feature_flags, analytics_events.
 
 Todas las tablas llevan id uuid, createdAt y updatedAt. Soft delete (deleted_at) en users, lessons, grammar_rules y journal_entries. Hard delete solo en logs secundarios.
@@ -685,19 +695,19 @@ Requiere reiniciar opencode para cargarse. El MCP debe usar el navegador de Wind
 - [x] AudioButton
 - [x] FormalityTag con tooltip
 - [x] GrammarPanel
-- [~] Ejercicios 1 a 12 (listos 1, 3, 4 y 8; los de IA y voz pasan a FASE 4)
-- [~] Verificar cada ejercicio con Chrome DevTools MCP (verificados los 4 offline en FASE 3)
+- [x] Ejercicios 1 a 12 (los 12 implementados; 2, 5, 6, 7, 9, 10, 11 y 12 en FASE 4)
+- [x] Verificar cada ejercicio con Chrome DevTools MCP (verificados los 4 offline en FASE 3 y los de IA en FASE 4; la grabación con micrófono queda pendiente de prueba manual)
 
 ### FASE 4 - IA y voz
 
-- [ ] API Routes: /api/correct, /api/converse, /api/stt, /api/tts
-- [ ] Cascada DeepSeek, Gemini, Groq con timeout de 8 segundos
-- [ ] Metadata de proveedor en respuesta
-- [ ] AIProviderBadge
-- [ ] Pantalla Ajustes con estado de proveedores
-- [ ] Tabla ai_logs y registro automático
-- [ ] Caché de respuestas IA
-- [ ] Botón "Probar conexión"
+- [x] API Routes: /api/correct, /api/converse, /api/stt, /api/tts y /api/ia/probar
+- [x] Cascada DeepSeek, Gemini, Groq con timeout de 8 segundos
+- [x] Metadata de proveedor en respuesta
+- [x] EtiquetaProveedorIa
+- [x] Pantalla Ajustes con estado de proveedores
+- [x] Tabla ai_logs y registro automático
+- [x] Caché de respuestas IA
+- [x] Botón "Probar conexión"
 
 ### FASE 5 - Progreso, repaso y gramática
 
@@ -796,12 +806,12 @@ Los ítems [x] de la FASE 1 quedan pendientes del commit correspondiente, que ej
 - [x] AudioButton (presentaciones y correcciones)
 - [x] FormalityTag con tooltip cultural
 - [x] GrammarPanel (pestaña Ver gramática)
-- [~] Ejercicios 1 a 12 (1, 3, 4 y 8 listos; los de IA y voz pasan a FASE 4)
-- [ ] API Routes: /api/correct, /api/converse, /api/stt, /api/tts
-- [ ] Cascada DeepSeek, Gemini y Groq
-- [ ] AIProviderBadge y pantalla Ajustes
-- [ ] Tabla ai_logs y registro automático
-- [ ] Caché de respuestas IA en Supabase
+- [x] Ejercicios 1 a 12 (los 12 implementados; la verificación con micrófono queda pendiente de prueba manual)
+- [x] API Routes: /api/correct, /api/converse, /api/stt, /api/tts y /api/ia/probar
+- [x] Cascada DeepSeek, Gemini y Groq
+- [x] EtiquetaProveedorIa y pantalla Ajustes
+- [x] Tabla ai_logs y registro automático
+- [x] Caché de respuestas IA en Supabase
 - [ ] SM-2 con Temporal y failureCount
 - [ ] Racha diaria, XP y logros
 - [ ] Pantalla /gramatica (índice buscable con paginación)

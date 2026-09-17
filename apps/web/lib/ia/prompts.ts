@@ -1,0 +1,112 @@
+import type { MensajeConversacion, NivelCEFR } from '@lingua/types'
+
+import type { SolicitudCorreccionTest } from './esquemas'
+
+export interface EntradaCorreccionRespuesta {
+  tipo: 'escribir-coreano' | 'completar-hueco' | 'construir-oracion' | 'detectar-error'
+  consigna: string
+  objetivo: string
+  alternativas?: string[]
+  regla?: string
+  respuesta: string
+}
+
+export interface EntradaConversacion {
+  nivel: NivelCEFR
+  tema: string
+  situacion?: string
+  historial: MensajeConversacion[]
+}
+
+const INSTRUCCION_JSON =
+  'Responde únicamente con un objeto JSON válido, sin texto adicional ni bloques de código.'
+
+const SISTEMA_CORRECCION = [
+  'Eres un profesor nativo de coreano que corrige a estudiantes hispanohablantes.',
+  'Evalúa la respuesta según la consigna y el objetivo esperado.',
+  'Sé breve, claro y motivador. Escribe el feedback en español neutro.',
+  'Si hay errores, incluye en correction la oración completa correcta en coreano.',
+  'Si la respuesta logra el objetivo, márcala como correcta aunque use sinónimos o variantes válidas.',
+  INSTRUCCION_JSON,
+].join(' ')
+
+export function promptCorreccionRespuesta(entrada: EntradaCorreccionRespuesta): {
+  sistema: string
+  usuario: string
+} {
+  const lineas = [`Consigna: ${entrada.consigna}`, `Objetivo esperado: ${entrada.objetivo}`]
+
+  if (entrada.alternativas && entrada.alternativas.length > 0) {
+    lineas.push(`Respuestas alternativas aceptadas: ${entrada.alternativas.join(' | ')}`)
+  }
+
+  if (entrada.regla) {
+    lineas.push(`Regla que se practica: ${entrada.regla}`)
+  }
+
+  lineas.push(`Respuesta de la persona: ${entrada.respuesta}`)
+  lineas.push('Devuelve el resultado de la corrección con score de 0 a 100.')
+
+  return { sistema: SISTEMA_CORRECCION, usuario: lineas.join('\n') }
+}
+
+export function promptCorreccionTest(entrada: SolicitudCorreccionTest): {
+  sistema: string
+  usuario: string
+} {
+  const preguntas = entrada.preguntas.map((pregunta, indice) => {
+    const lineas = [`${indice + 1}. id: ${pregunta.id}`, `   Enunciado: ${pregunta.enunciado}`]
+
+    if (pregunta.respuestaEsperada) {
+      lineas.push(`   Respuesta esperada: ${pregunta.respuestaEsperada}`)
+    }
+
+    lineas.push(`   Respuesta de la persona: ${pregunta.respuesta}`)
+    return lineas.join('\n')
+  })
+
+  return {
+    sistema: SISTEMA_CORRECCION,
+    usuario: [
+      'Corrige cada pregunta de este test mixto de coreano.',
+      'Devuelve el resultado por pregunta y un puntaje total de 0 a 100.',
+      '',
+      ...preguntas,
+    ].join('\n'),
+  }
+}
+
+export function promptConversacion(entrada: EntradaConversacion): {
+  sistema: string
+  usuario: string
+} {
+  const sistema = [
+    'Eres un amigo nativo coreano conversando con una persona hispanohablante que aprende coreano.',
+    `Su nivel es ${entrada.nivel}, así que usa vocabulario y estructuras acordes al nivel.`,
+    'Responde en coreano simple y natural, con romanización y traducción al español.',
+    'Cuando la persona cometa un error, corrígelo de forma natural y amable en el campo correccion, en español neutro.',
+    'Haz una pregunta corta al final para mantener la conversación.',
+    INSTRUCCION_JSON,
+  ].join(' ')
+
+  const historial = entrada.historial
+    .map((mensaje) => {
+      const autor = mensaje.rol === 'usuario' ? 'Persona' : 'Tú'
+      const traduccion = mensaje.traduccion ? ` (${mensaje.traduccion})` : ''
+      return `${autor}: ${mensaje.coreano}${traduccion}`
+    })
+    .join('\n')
+
+  const usuario = [
+    `Tema: ${entrada.tema}`,
+    entrada.situacion ? `Situación: ${entrada.situacion}` : null,
+    'Conversación hasta ahora:',
+    historial,
+    '',
+    'Responde al último mensaje de la persona.',
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join('\n')
+
+  return { sistema, usuario }
+}

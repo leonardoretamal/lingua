@@ -5,6 +5,8 @@ import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Card, CardContent } from '@lingua/ui/components/card'
 import { EtiquetaFormalidad } from '@lingua/ui/components/etiqueta-formalidad'
 
+import { sintetizarAudio } from '@/lib/ia/cliente'
+
 interface PropsFasePresentacion {
   payload: PayloadPresentacion
 }
@@ -19,7 +21,11 @@ export function FasePresentacion({ payload }: PropsFasePresentacion) {
           <p className="text-lg">{payload.traduccion}</p>
         </div>
         <div className="flex items-center gap-2">
-          <BotonAudio texto={payload.coreano} urlAudio={payload.audioUrl} />
+          <BotonAudio
+            texto={payload.coreano}
+            urlAudio={payload.audioUrl}
+            obtenerAudio={sintetizarAudio}
+          />
           {payload.formalidad ? <EtiquetaFormalidad formalidad={payload.formalidad} /> : null}
         </div>
         {payload.nota ? (

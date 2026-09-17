@@ -4,6 +4,8 @@ import type { PayloadOpcionMultiple, ValorOpcion } from '@lingua/types'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { cn } from '@lingua/ui/lib/utils'
 
+import { sintetizarAudio } from '@/lib/ia/cliente'
+
 interface PropsEjercicioOpcionMultiple {
   modo: 'escuchar' | 'leer'
   payload: PayloadOpcionMultiple
@@ -28,6 +30,7 @@ export function EjercicioOpcionMultiple({
             <BotonAudio
               texto={payload.coreano}
               urlAudio={payload.audioUrl}
+              obtenerAudio={sintetizarAudio}
               etiqueta="Reproducir frase en coreano"
               className="size-14"
             />

@@ -1,0 +1,46 @@
+import type { ProveedorIA } from './comun'
+
+export interface MetadataProveedorIa {
+  provider: ProveedorIA
+  isFallback: boolean
+  fallbackReason?: string
+  latencyMs: number
+  cacheHit?: boolean
+}
+
+export interface ResultadoCorreccionIa {
+  isCorrect: boolean
+  score: number
+  feedback: string
+  correction: string
+  explanation?: string
+  grammarRuleApplied?: string
+  nextHint?: string
+}
+
+export interface ResultadoTestIaPregunta {
+  id: string
+  correcto: boolean
+  puntaje: number
+  feedback: string
+}
+
+export interface ResultadoTestIa {
+  puntaje: number
+  resumen: string
+  preguntas: ResultadoTestIaPregunta[]
+}
+
+export interface MensajeConversacion {
+  rol: 'usuario' | 'asistente'
+  coreano: string
+  romanizacion?: string
+  traduccion?: string
+}
+
+export interface RespuestaConversacion {
+  coreano: string
+  romanizacion: string
+  traduccion: string
+  correccion?: string
+}

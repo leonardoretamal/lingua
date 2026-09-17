@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react'
 interface PropsBotonAudio {
   texto: string
   urlAudio?: string
+  obtenerAudio?: (texto: string) => Promise<string | null>
   etiqueta?: string
   className?: string
 }
@@ -16,16 +17,26 @@ interface PropsBotonAudio {
 export function BotonAudio({
   texto,
   urlAudio,
+  obtenerAudio,
   etiqueta = 'Reproducir audio',
   className,
 }: PropsBotonAudio) {
   const [reproduciendo, setReproduciendo] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const urlObjetoRef = useRef<string | null>(null)
+
+  function liberarUrlObjeto() {
+    if (urlObjetoRef.current) {
+      URL.revokeObjectURL(urlObjetoRef.current)
+      urlObjetoRef.current = null
+    }
+  }
 
   useEffect(() => {
     return () => {
       audioRef.current?.pause()
       window.speechSynthesis?.cancel()
+      liberarUrlObjeto()
     }
   }, [])
 
@@ -33,6 +44,7 @@ export function BotonAudio({
     try {
       audioRef.current?.pause()
       window.speechSynthesis?.cancel()
+      liberarUrlObjeto()
 
       if (urlAudio) {
         const audio = new Audio(urlAudio)
@@ -41,6 +53,23 @@ export function BotonAudio({
         setReproduciendo(true)
         await audio.play()
         return
+      }
+
+      if (obtenerAudio) {
+        const url = await obtenerAudio(texto)
+
+        if (url) {
+          urlObjetoRef.current = url
+          const audio = new Audio(url)
+          audioRef.current = audio
+          audio.onended = () => {
+            setReproduciendo(false)
+            liberarUrlObjeto()
+          }
+          setReproduciendo(true)
+          await audio.play()
+          return
+        }
       }
 
       if (!('speechSynthesis' in window)) {

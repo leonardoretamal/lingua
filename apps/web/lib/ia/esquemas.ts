@@ -1,0 +1,131 @@
+import type {
+  MetadataProveedorIa,
+  ResultadoCorreccionIa,
+  ResultadoTestIa,
+  RespuestaConversacion,
+} from '@lingua/types'
+import { z } from 'zod'
+
+export const TIPOS_CORREGIBLES_IA = [
+  'escribir-coreano',
+  'completar-hueco',
+  'construir-oracion',
+  'detectar-error',
+] as const
+
+export const esquemaMetadataProveedorIa: z.ZodType<MetadataProveedorIa> = z.object({
+  provider: z.enum(['deepseek', 'gemini', 'groq']),
+  isFallback: z.boolean(),
+  fallbackReason: z.string().optional(),
+  latencyMs: z.number().int().min(0),
+  cacheHit: z.boolean().optional(),
+})
+
+export const esquemaSolicitudCorreccionRespuesta = z.object({
+  modo: z.literal('respuesta'),
+  tipo: z.enum(TIPOS_CORREGIBLES_IA),
+  consigna: z.string().min(1).max(1000),
+  objetivo: z.string().min(1).max(1000),
+  alternativas: z.array(z.string().min(1).max(500)).max(10).optional(),
+  regla: z.string().max(500).optional(),
+  respuesta: z.string().min(1).max(1000),
+})
+
+export const esquemaSolicitudCorreccionTest = z.object({
+  modo: z.literal('test'),
+  preguntas: z
+    .array(
+      z.object({
+        id: z.string().min(1).max(100),
+        enunciado: z.string().min(1).max(500),
+        respuestaEsperada: z.string().max(500).optional(),
+        respuesta: z.string().min(1).max(1000),
+      }),
+    )
+    .min(1)
+    .max(12),
+})
+
+export const esquemaSolicitudCorreccion = z.discriminatedUnion('modo', [
+  esquemaSolicitudCorreccionRespuesta,
+  esquemaSolicitudCorreccionTest,
+])
+
+export type SolicitudCorreccion = z.infer<typeof esquemaSolicitudCorreccion>
+export type SolicitudCorreccionRespuesta = z.infer<typeof esquemaSolicitudCorreccionRespuesta>
+export type SolicitudCorreccionTest = z.infer<typeof esquemaSolicitudCorreccionTest>
+
+export const esquemaResultadoCorreccionIa: z.ZodType<ResultadoCorreccionIa> = z.object({
+  isCorrect: z.boolean(),
+  score: z.number().int().min(0).max(100),
+  feedback: z.string().min(1),
+  correction: z.string(),
+  explanation: z.string().optional(),
+  grammarRuleApplied: z.string().optional(),
+  nextHint: z.string().optional(),
+})
+
+export const esquemaResultadoTestIa: z.ZodType<ResultadoTestIa> = z.object({
+  puntaje: z.number().int().min(0).max(100),
+  resumen: z.string().min(1),
+  preguntas: z.array(
+    z.object({
+      id: z.string().min(1),
+      correcto: z.boolean(),
+      puntaje: z.number().int().min(0).max(100),
+      feedback: z.string().min(1),
+    }),
+  ),
+})
+
+export const esquemaSolicitudConversacion = z.object({
+  historial: z
+    .array(
+      z.object({
+        rol: z.enum(['usuario', 'asistente']),
+        coreano: z.string().min(1).max(1000),
+        romanizacion: z.string().max(1000).optional(),
+        traduccion: z.string().max(1000).optional(),
+      }),
+    )
+    .min(1)
+    .max(20),
+  nivel: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+  tema: z.string().min(1).max(200),
+  situacion: z.string().max(300).optional(),
+})
+
+export type SolicitudConversacion = z.infer<typeof esquemaSolicitudConversacion>
+
+export const esquemaRespuestaConversacionIa: z.ZodType<RespuestaConversacion> = z.object({
+  coreano: z.string().min(1),
+  romanizacion: z.string().min(1),
+  traduccion: z.string().min(1),
+  correccion: z.string().optional(),
+})
+
+export const esquemaRespuestaCorreccion = z.object({
+  resultado: esquemaResultadoCorreccionIa,
+  metadata: esquemaMetadataProveedorIa,
+})
+
+export const esquemaRespuestaTest = z.object({
+  resultado: esquemaResultadoTestIa,
+  metadata: esquemaMetadataProveedorIa,
+})
+
+export const esquemaRespuestaConversacion = z.object({
+  mensaje: esquemaRespuestaConversacionIa,
+  metadata: esquemaMetadataProveedorIa,
+})
+
+export const esquemaRespuestaTranscripcion = z.object({
+  texto: z.string(),
+})
+
+export const esquemaRespuestaProbar = z.object({
+  ok: z.boolean(),
+  proveedor: z.enum(['deepseek', 'gemini', 'groq']),
+  latenciaMs: z.number().int().min(0),
+  respuesta: z.string(),
+})

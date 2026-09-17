@@ -3,6 +3,8 @@
 import type { ReglaGramatical } from '@lingua/types'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 
+import { sintetizarAudio } from '@/lib/ia/cliente'
+
 interface PropsPanelGramatica {
   regla: ReglaGramatical
 }
@@ -27,7 +29,11 @@ export function PanelGramatica({ regla }: PropsPanelGramatica) {
                 <span className="text-xs text-muted-foreground">{ejemplo.romanizacion}</span>
                 <span className="text-sm">{ejemplo.traduccion}</span>
               </div>
-              <BotonAudio texto={ejemplo.coreano} urlAudio={ejemplo.audioUrl} />
+              <BotonAudio
+                texto={ejemplo.coreano}
+                urlAudio={ejemplo.audioUrl}
+                obtenerAudio={sintetizarAudio}
+              />
             </li>
           ))}
         </ul>

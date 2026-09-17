@@ -4,7 +4,7 @@
   "mcp": {
     "chrome-devtools": {
       "type": "local",
-      "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
+      "command": ["/home/b0nfire/bin/chrome-devtools-mcp-windows.sh"],
       "enabled": true
     }
   }

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { ZodError } from 'zod'
 
+import { ErrorConfiguracionIa, ErrorProveedoresIa } from './ia/errores'
 import { registrar } from './registro'
 
 type ManejadorRuta<Contexto> = (peticion: Request, contexto: Contexto) => Promise<Response>
@@ -26,6 +27,28 @@ export function withErrorHandler<Contexto = unknown>(
       }
 
       const traceId = crypto.randomUUID()
+
+      if (excepcion instanceof ErrorConfiguracionIa || excepcion instanceof ErrorProveedoresIa) {
+        registrar('error', {
+          evento:
+            excepcion instanceof ErrorConfiguracionIa
+              ? 'error_configuracion_ia'
+              : 'error_proveedores_ia',
+          traceId,
+          datos: { mensaje: excepcion.message },
+        })
+
+        return NextResponse.json(
+          {
+            error:
+              excepcion instanceof ErrorConfiguracionIa
+                ? 'La función de IA todavía no está configurada'
+                : 'El servicio de IA no está disponible. Intenta de nuevo.',
+            traceId,
+          },
+          { status: 503 },
+        )
+      }
 
       registrar('error', {
         evento: 'error_no_controlado',

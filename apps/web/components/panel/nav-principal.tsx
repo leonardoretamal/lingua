@@ -24,7 +24,7 @@ const ENLACES: EnlaceNav[] = [
   { href: '/panel', etiqueta: 'Panel', icono: LayoutDashboardIcon, disponible: true },
   { href: '/gramatica', etiqueta: 'Gramática', icono: BookOpenIcon, disponible: false },
   { href: '/diario', etiqueta: 'Diario', icono: NotebookPenIcon, disponible: false },
-  { href: '/ajustes', etiqueta: 'Ajustes', icono: SettingsIcon, disponible: false },
+  { href: '/ajustes', etiqueta: 'Ajustes', icono: SettingsIcon, disponible: true },
 ]
 
 export function NavPrincipal() {

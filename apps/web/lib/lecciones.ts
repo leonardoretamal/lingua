@@ -1,11 +1,19 @@
 import { and, asc, eq, isNull } from 'drizzle-orm'
 
 import {
+  esquemaCompletarHueco,
+  esquemaConstruirOracion,
+  esquemaConversacion,
+  esquemaDetectarError,
+  esquemaDictado,
   esquemaEmparejar,
+  esquemaEscribirCoreano,
   esquemaOpcionMultiple,
   esquemaOrdenarPalabras,
   esquemaPresentacion,
+  esquemaPronunciar,
   esquemaReglaGramatical,
+  esquemaTestMixto,
   exercises,
   grammarRules,
   lessonGrammar,
@@ -14,10 +22,18 @@ import {
 } from '@lingua/db'
 import type {
   NivelCEFR,
+  PayloadCompletarHueco,
+  PayloadConstruirOracion,
+  PayloadConversacion,
+  PayloadDetectarError,
+  PayloadDictado,
   PayloadEmparejar,
+  PayloadEscribirCoreano,
   PayloadOpcionMultiple,
   PayloadOrdenarPalabras,
   PayloadPresentacion,
+  PayloadPronunciar,
+  PayloadTestMixto,
   ReglaGramatical,
   TipoEjercicio,
 } from '@lingua/types'
@@ -30,6 +46,14 @@ export type EjercicioReproducible =
   | { id: string; tipo: 'leer-elegir'; orden: number; payload: PayloadOpcionMultiple }
   | { id: string; tipo: 'ordenar-palabras'; orden: number; payload: PayloadOrdenarPalabras }
   | { id: string; tipo: 'emparejar'; orden: number; payload: PayloadEmparejar }
+  | { id: string; tipo: 'escribir-coreano'; orden: number; payload: PayloadEscribirCoreano }
+  | { id: string; tipo: 'completar-hueco'; orden: number; payload: PayloadCompletarHueco }
+  | { id: string; tipo: 'pronunciar'; orden: number; payload: PayloadPronunciar }
+  | { id: string; tipo: 'dictado'; orden: number; payload: PayloadDictado }
+  | { id: string; tipo: 'conversacion'; orden: number; payload: PayloadConversacion }
+  | { id: string; tipo: 'test-mixto'; orden: number; payload: PayloadTestMixto }
+  | { id: string; tipo: 'construir-oracion'; orden: number; payload: PayloadConstruirOracion }
+  | { id: string; tipo: 'detectar-error'; orden: number; payload: PayloadDetectarError }
 
 export interface LeccionCompleta {
   id: string
@@ -86,6 +110,62 @@ function construirEjercicio(fila: FilaEjercicio): EjercicioReproducible | null {
         tipo: fila.tipo,
         orden: fila.orden,
         payload: esquemaEmparejar.parse(fila.payload),
+      }
+    case 'escribir-coreano':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaEscribirCoreano.parse(fila.payload),
+      }
+    case 'completar-hueco':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaCompletarHueco.parse(fila.payload),
+      }
+    case 'pronunciar':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaPronunciar.parse(fila.payload),
+      }
+    case 'dictado':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaDictado.parse(fila.payload),
+      }
+    case 'conversacion':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaConversacion.parse(fila.payload),
+      }
+    case 'test-mixto':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaTestMixto.parse(fila.payload),
+      }
+    case 'construir-oracion':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaConstruirOracion.parse(fila.payload),
+      }
+    case 'detectar-error':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaDetectarError.parse(fila.payload),
       }
     default:
       return null

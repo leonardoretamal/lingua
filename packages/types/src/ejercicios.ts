@@ -45,6 +45,77 @@ export interface PayloadEmparejar {
   explicacion?: string
 }
 
+export interface PayloadEscribirCoreano {
+  espanol: string
+  coreano: string
+  romanizacion?: string
+  pista?: string
+  explicacion?: string
+}
+
+export interface PayloadCompletarHueco {
+  oracionConHueco: string
+  traduccion: string
+  respuesta: string
+  alternativas?: string[]
+  explicacion?: string
+  audioUrl?: string
+}
+
+export interface PayloadPronunciar {
+  coreano: string
+  romanizacion: string
+  traduccion: string
+  audioUrl?: string
+}
+
+export type PayloadDictado = PayloadPronunciar
+
+export interface AperturaConversacion {
+  coreano: string
+  romanizacion?: string
+  traduccion: string
+}
+
+export interface PayloadConversacion {
+  tema: string
+  situacion?: string
+  apertura: AperturaConversacion
+  minimoIntercambios?: number
+}
+
+export interface PreguntaTestMixto {
+  id: string
+  enunciado: string
+  tipo: 'elegir' | 'escribir'
+  opciones?: string[]
+  respuesta?: string
+  explicacion?: string
+}
+
+export interface PayloadTestMixto {
+  instrucciones?: string
+  preguntas: PreguntaTestMixto[]
+}
+
+export interface PayloadConstruirOracion {
+  reglaNombre: string
+  reglaFormula: string
+  contexto: string
+  palabras: string[]
+  oracionCorrecta: string
+  explicacion?: string
+}
+
+export interface PayloadDetectarError {
+  oracionConError: string
+  traduccion: string
+  reglaNombre: string
+  reglaFormula: string
+  correccion: string
+  explicacion?: string
+}
+
 export interface ValorOpcion {
   tipo: 'opcion'
   indice: number
@@ -61,7 +132,28 @@ export interface ValorPares {
   intentosFallidos: number
 }
 
-export type ValorEjercicio = ValorOpcion | ValorOrden | ValorPares
+export interface ValorTexto {
+  tipo: 'texto'
+  texto: string
+}
+
+export interface ValorVoz {
+  tipo: 'voz'
+  transcripcion: string
+}
+
+export interface RespuestaTestMixto {
+  preguntaId: string
+  respuesta: string
+}
+
+export interface ValorTest {
+  tipo: 'test'
+  respuestas: RespuestaTestMixto[]
+}
+
+export type ValorEjercicio =
+  ValorOpcion | ValorOrden | ValorPares | ValorTexto | ValorVoz | ValorTest
 
 export interface ResultadoEjercicio {
   correcto: boolean

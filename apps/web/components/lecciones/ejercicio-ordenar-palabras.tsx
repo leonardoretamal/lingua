@@ -6,6 +6,7 @@ import { cn } from '@lingua/ui/lib/utils'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { useArrastrable, useZonaSoltar, type DatosArrastre } from '@/hooks/use-arrastrable'
+import { sintetizarAudio } from '@/lib/ia/cliente'
 
 interface PropsEjercicioOrdenarPalabras {
   payload: PayloadOrdenarPalabras
@@ -142,6 +143,7 @@ export function EjercicioOrdenarPalabras({
         <BotonAudio
           texto={payload.oracionCorrecta}
           urlAudio={payload.audioUrl}
+          obtenerAudio={sintetizarAudio}
           etiqueta="Reproducir la oración"
         />
       </div>
