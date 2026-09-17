@@ -1,7 +1,7 @@
 import { getSessionCookie } from 'better-auth/cookies'
 import { NextResponse, type NextRequest } from 'next/server'
 
-const RUTAS_PROTEGIDAS = ['/panel']
+const RUTAS_PROTEGIDAS = ['/panel', '/lecciones']
 
 export function middleware(peticion: NextRequest) {
   const tieneSesion = Boolean(getSessionCookie(peticion))
@@ -19,5 +19,5 @@ export function middleware(peticion: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/panel/:path*'],
+  matcher: ['/panel/:path*', '/lecciones/:path*'],
 }

@@ -1,3 +1,4 @@
+export * from './fases'
 export * from './fonts'
 export * from './languages'
 export * from './progreso'

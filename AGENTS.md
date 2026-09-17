@@ -14,14 +14,18 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 
 ## Estado actual
 
-Última actualización: FASE 2 terminada.
+Última actualización: FASE 3 terminada.
 
-- FASE 0 commiteada en 8f62495 y FASE 1 commiteada en f4c5070. FASE 2 completada y pendiente de commit: el agente no ejecuta commit ni push de forma autónoma. Al commitear, registrar el hash en esta sección.
+- FASE 0 commiteada en 8f62495, FASE 1 en f4c5070 y FASE 2 en 1f81e3a. FASE 3 completada y pendiente de commit: el agente no ejecuta commit ni push de forma autónoma. Al commitear, registrar el hash en esta sección.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
 - FASE 2 incluye: layout principal con header, sidebar, navegación inferior móvil y footer; dashboard con racha, XP, meta diaria, próxima lección, repasos y gráfica de actividad; componentes EstadoCarga, EstadoVacio, EstadoError y EstadoExito; navegación con nuqs para el rango de la gráfica; animaciones con Motion en barras y estados.
-- Próxima fase: FASE 3 (motor de lecciones). No iniciar sin confirmación de la persona responsable del proyecto.
-- Verificación FASE 2: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP: /panel renderiza en escritorio y móvil (390x844) sin errores de consola ni respuestas inesperadas, los estados vacíos se muestran correctamente, el rango de la gráfica se refleja en la URL con nuqs y sin sesión redirige a /iniciar-sesion con destino. El usuario de prueba se eliminó de la base.
-- Corrección surgida de la verificación: el middleware solo protege /panel y las páginas de inicio de sesión y registro validan la sesión real antes de redirigir a /. Con el esquema anterior, una cookie vencida dejaba a la persona atrapada en /.
+- FASE 3 incluye: reproductor de lección con las 6 fases y pestaña "Ver gramática"; BotonAudio (TTS del navegador como respaldo provisional); EtiquetaFormalidad con tooltip; PanelGramatica; y ejercicios offline 1 (escuchar y elegir), 3 (leer y elegir), 4 (ordenar palabras, toque y arrastre con Pragmatic DnD) y 8 (emparejar, toque y arrastre). Los payloads se validan con Zod en packages/db/src/validacion/payloads.ts y las fases se derivan con FASE_POR_TIPO de packages/config.
+- Decisión de alcance acordada con la persona responsable: los ejercicios 2, 5, 6, 7, 9, 10, 11 y 12 se construyen en FASE 4 junto con las API Routes de IA y voz, porque sin esas APIs no son verificables. El reproductor omite los tipos que todavía no soporta.
+- La FASE 3 no persiste progreso: user_progress, XP y repasos se implementan en FASE 5.
+- Próxima fase: FASE 4 (IA y voz). No iniciar sin confirmación de la persona responsable del proyecto.
+- Verificación FASE 3: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se recorrió la lección completa (presentación, escuchar y elegir con ruta de error y reintento, leer y elegir, ordenar palabras y emparejar), el tooltip de formalidad, el panel de gramática, el puntaje final con EstadoExito y el enlace desde el panel; sin errores de consola ni respuestas inesperadas. Se usó una lección temporal con frases de supervivencia del contrato, eliminada al terminar junto con el usuario de prueba.
+- Prueba de arrastre: la verificación se hizo con los toques (equivalentes móviles) porque el arrastre nativo de Pragmatic DnD no se puede simular con los eventos del MCP; el arrastre queda cubierto por la implementación y el estado del navegador.
+- Corrección surgida de la verificación: el middleware solo protege /panel y /lecciones, y las páginas de inicio de sesión y registro validan la sesión real antes de redirigir a /. Con el esquema anterior, una cookie vencida dejaba a la persona atrapada en /.
 - El MCP de Chrome DevTools está configurado en opencode.json. Nota observada en este equipo: con opencode en Windows, el Chrome del MCP no alcanza http://localhost:3000 porque resuelve a IPv6; usar http://127.0.0.1:3000, origen que Better Auth acepta en desarrollo.
 - Entorno: el archivo .env vive en la raíz del repo y apps/web/.env.local es un enlace simbólico a ../../.env. Los scripts de packages/db lo cargan con process.loadEnvFile.
 - Las variables de entorno de fases futuras (IA, TTS, Sentry, VAPID) son opcionales hasta su fase; el esquema normaliza las cadenas vacías como ausentes.
@@ -289,8 +293,9 @@ Este procedimiento se consolida en la FASE 6. Reglas vigentes desde ya:
    6. Test de lección: de 5 a 8 preguntas mixtas, 80 por ciento o más para aprobar.
 4. Cada lección enlaza una sola regla gramatical nueva mediante lesson_grammar y puede mostrar la pestaña opcional "Ver gramática".
 5. Límites pedagógicos: máximo 7 conceptos nuevos por lección, frases reutilizadas en lecciones posteriores, vocabulario nuevo que aparece al menos 3 veces en la misma unidad.
-6. Validar el JSON con Zod y ejecutar pnpm db:seed.
+6. Validar el JSON con Zod (los payloads de ejercicios tienen esquemas en packages/db/src/validacion/payloads.ts) y ejecutar pnpm db:seed.
 7. Verificar que ninguna frase quede aislada: toda palabra nueva vive dentro de una frase completa.
+8. Las fases del reproductor se derivan del tipo de ejercicio con FASE_POR_TIPO en packages/config; no se guarda un campo de fase en la base.
 
 ## Cómo crear una regla gramatical nueva
 
@@ -536,9 +541,10 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /: portada con encabezado y estado de sesión.
 - /iniciar-sesion y /registro: pantallas de Better Auth; validan la sesión y redirigen a / si es válida.
 - /panel: dashboard dentro del grupo (principal), con el layout de la aplicación.
+- /lecciones/[slug]: reproductor de lección a pantalla completa, fuera del layout principal.
 - /api/auth/[...all]: handler de Better Auth.
 - /api/salud: verificación con withErrorHandler.
-- Middleware: protege /panel (redirige a /iniciar-sesion con destino) según la presencia de la cookie de sesión.
+- Middleware: protege /panel y /lecciones (redirige a /iniciar-sesion con destino) según la presencia de la cookie de sesión.
 
 ## Base de datos
 
@@ -605,7 +611,7 @@ Configurado en opencode.json:
 npx -y chrome-devtools-mcp@latest
 ```
 
-Requiere reiniciar opencode para cargarse. Si Chrome corre dentro de WSL con WSLg y el MCP se ejecuta en Windows, apuntar el servidor a la URL de depuración remota del Chrome de WSL. Nota observada en este equipo: con opencode en Windows, el Chrome del MCP no alcanza http://localhost:3000 porque resuelve a IPv6; usar http://127.0.0.1:3000, origen que Better Auth acepta en desarrollo.
+Requiere reiniciar opencode para cargarse. El MCP debe usar el navegador de Windows, no el de WSL. Al navegar a la app, usar http://127.0.0.1:3000 (no localhost) porque resuelve a IPv6 y Better Auth no lo acepta en desarrollo.
 
 ## Entorno de desarrollo WSL2
 
@@ -675,12 +681,12 @@ Requiere reiniciar opencode para cargarse. Si Chrome corre dentro de WSL con WSL
 
 ### FASE 3 - Motor de lecciones
 
-- [ ] LessonPlayer (6 fases y pestaña Ver gramática)
-- [ ] AudioButton
-- [ ] FormalityTag con tooltip
-- [ ] GrammarPanel
-- [ ] Ejercicios 1 a 12
-- [ ] Verificar cada ejercicio con Chrome DevTools MCP
+- [x] LessonPlayer (6 fases y pestaña Ver gramática)
+- [x] AudioButton
+- [x] FormalityTag con tooltip
+- [x] GrammarPanel
+- [~] Ejercicios 1 a 12 (listos 1, 3, 4 y 8; los de IA y voz pasan a FASE 4)
+- [~] Verificar cada ejercicio con Chrome DevTools MCP (verificados los 4 offline en FASE 3)
 
 ### FASE 4 - IA y voz
 
@@ -786,11 +792,11 @@ Los ítems [x] de la FASE 1 quedan pendientes del commit correspondiente, que ej
 - [x] Hook useAccionAsincrona (loading, disabled y error)
 - [x] Navegación con nuqs
 - [x] Animaciones con Motion
-- [ ] LessonPlayer (6 fases y pestaña Ver gramática)
-- [ ] AudioButton (presentaciones y correcciones)
-- [ ] FormalityTag con tooltip cultural
-- [ ] GrammarPanel (pestaña Ver gramática)
-- [ ] Ejercicios 1 a 12
+- [x] LessonPlayer (6 fases y pestaña Ver gramática)
+- [x] AudioButton (presentaciones y correcciones)
+- [x] FormalityTag con tooltip cultural
+- [x] GrammarPanel (pestaña Ver gramática)
+- [~] Ejercicios 1 a 12 (1, 3, 4 y 8 listos; los de IA y voz pasan a FASE 4)
 - [ ] API Routes: /api/correct, /api/converse, /api/stt, /api/tts
 - [ ] Cascada DeepSeek, Gemini y Groq
 - [ ] AIProviderBadge y pantalla Ajustes

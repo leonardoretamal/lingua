@@ -1,4 +1,3 @@
-import { Badge } from '@lingua/ui/components/badge'
 import { Button } from '@lingua/ui/components/button'
 import {
   Card,
@@ -9,6 +8,7 @@ import {
 } from '@lingua/ui/components/card'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
 import { BookOpenIcon } from 'lucide-react'
+import Link from 'next/link'
 
 import { obtenerProximaLeccion } from '@/lib/panel'
 
@@ -35,10 +35,9 @@ export async function TarjetaProximaLeccion({ usuarioId }: PropsTarjetaProximaLe
               <p className="font-medium">{leccion.titulo}</p>
               <p className="text-sm text-muted-foreground">{leccion.unidadTitulo}</p>
             </div>
-            <div className="flex items-center gap-2">
-              <Button disabled>Continuar</Button>
-              <Badge variant="outline">Pronto</Badge>
-            </div>
+            <Button nativeButton={false} render={<Link href={`/lecciones/${leccion.slug}`} />}>
+              Continuar
+            </Button>
           </div>
         ) : (
           <EstadoVacio
