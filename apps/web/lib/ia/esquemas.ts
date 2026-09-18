@@ -14,7 +14,7 @@ export const TIPOS_CORREGIBLES_IA = [
 ] as const
 
 export const esquemaMetadataProveedorIa: z.ZodType<MetadataProveedorIa> = z.object({
-  provider: z.enum(['deepseek', 'gemini', 'groq']),
+  provider: z.enum(['nvidia', 'gemini', 'groq', 'ling', 'deepseek']),
   isFallback: z.boolean(),
   fallbackReason: z.string().optional(),
   latencyMs: z.number().int().min(0),
@@ -125,7 +125,7 @@ export const esquemaRespuestaTranscripcion = z.object({
 
 export const esquemaRespuestaProbar = z.object({
   ok: z.boolean(),
-  proveedor: z.enum(['deepseek', 'gemini', 'groq']),
+  proveedor: z.enum(['nvidia', 'gemini', 'groq', 'ling', 'deepseek']),
   latenciaMs: z.number().int().min(0),
   respuesta: z.string(),
 })

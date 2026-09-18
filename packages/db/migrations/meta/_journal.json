@@ -15,6 +15,20 @@
       "when": 1789682152034,
       "tag": "0001_parched_tusk",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1789689527664,
+      "tag": "0002_previous_sleepwalker",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1789691386630,
+      "tag": "0003_rapid_steel_serpent",
+      "breakpoints": true
     }
   ]
 }

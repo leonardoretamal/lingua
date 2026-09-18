@@ -1,0 +1,35 @@
+{
+  "slug": "terminacion-cortes-yo",
+  "nombre": "Terminación cortés -요",
+  "cefrLevel": "A1",
+  "formula": "verbo o adjetivo + -아요 / -어요 = presente cortés (존댓말)",
+  "ejemplos": [
+    {
+      "coreano": "이해가 안 돼요.",
+      "romanizacion": "ihaega an dwaeyo.",
+      "traduccion": "No entiendo."
+    },
+    {
+      "coreano": "천천히 다시 말해 주세요.",
+      "romanizacion": "cheoncheonhi dasi malhae juseyo.",
+      "traduccion": "¿Puede repetir más despacio?"
+    },
+    {
+      "coreano": "얼마예요?",
+      "romanizacion": "eolmayeyo?",
+      "traduccion": "¿Cuánto cuesta?"
+    },
+    {
+      "coreano": "화장실이 어디예요?",
+      "romanizacion": "hwajangsiri eodiyeyo?",
+      "traduccion": "¿Dónde está el baño?"
+    }
+  ],
+  "excepciones": [
+    "Las frases hechas como 안녕하세요 no se conjugan en el habla diaria.",
+    "El estilo formal -습니다/-ㅂ니다 se reserva para contextos muy formales y se estudia en la Unidad 1."
+  ],
+  "comparacionEs": "El español usa el mismo presente para todos los registros. El coreano cambia la terminación según la cortesía: -요 es el registro cortés del día a día, cercano al trato de usted suave.",
+  "etimologia": "El marcador -요 nació como una forma reducida del verbo 이다 (ser) y con el tiempo se volvió un sufijo general de cortesía.",
+  "orden": 1
+}

@@ -1,4 +1,4 @@
-import type { MetadataProveedorIa } from '@lingua/types'
+import type { MetadataProveedorIa, ProveedorIA } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
 import { cn } from '@lingua/ui/lib/utils'
 
@@ -7,34 +7,45 @@ interface PropsEtiquetaProveedorIa {
   className?: string
 }
 
+const NOMBRES: Record<ProveedorIA, string> = {
+  nvidia: 'NVIDIA',
+  gemini: 'Gemini',
+  groq: 'Groq',
+  ling: 'Ling',
+  deepseek: 'DeepSeek',
+}
+
+const COLORES_RESPALDO: Record<ProveedorIA, string> = {
+  gemini: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400',
+  groq: 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400',
+  ling: 'border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-400',
+  nvidia: 'border-border bg-secondary text-secondary-foreground',
+  deepseek: 'border-border bg-secondary text-secondary-foreground',
+}
+
 export function EtiquetaProveedorIa({ metadata, className }: PropsEtiquetaProveedorIa) {
+  const nombre = NOMBRES[metadata.provider]
+
   if (!metadata.isFallback) {
     return (
       <span
         className={cn('inline-flex items-center gap-1.5 text-xs text-muted-foreground', className)}
-        title={`Respuesta de DeepSeek en ${metadata.latencyMs} ms`}
+        title={`Respuesta de ${nombre} en ${metadata.latencyMs} ms`}
       >
         <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-        DeepSeek
+        {nombre}
         {metadata.cacheHit ? <span className="opacity-70">· en caché</span> : null}
       </span>
     )
   }
 
-  const esGemini = metadata.provider === 'gemini'
-
   return (
     <Badge
       variant="outline"
-      className={cn(
-        esGemini
-          ? 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400'
-          : 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400',
-        className,
-      )}
+      className={cn(COLORES_RESPALDO[metadata.provider], className)}
       title={`Respuesta de respaldo en ${metadata.latencyMs} ms`}
     >
-      Respaldo: {esGemini ? 'Gemini' : 'Groq'}
+      Respaldo: {nombre}
     </Badge>
   )
 }

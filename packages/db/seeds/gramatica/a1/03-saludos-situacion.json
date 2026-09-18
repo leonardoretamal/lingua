@@ -1,0 +1,35 @@
+{
+  "slug": "saludos-situacion",
+  "nombre": "Saludos y despedidas según quién se queda",
+  "cefrLevel": "A1",
+  "formula": "안녕하세요 (hola) · 안녕히 가세요 (adiós a quien se va) · 안녕히 계세요 (adiós a quien se queda)",
+  "ejemplos": [
+    {
+      "coreano": "안녕하세요!",
+      "romanizacion": "annyeonghaseyo!",
+      "traduccion": "¡Hola!"
+    },
+    {
+      "coreano": "안녕히 가세요, 선생님.",
+      "romanizacion": "annyeonghi gaseyo, seonsaengnim.",
+      "traduccion": "Adiós, profesor (usted se va)."
+    },
+    {
+      "coreano": "안녕히 계세요, 여러분.",
+      "romanizacion": "annyeonghi gyeseyo, yeoreobun.",
+      "traduccion": "Adiós, todos (ustedes se quedan)."
+    },
+    {
+      "coreano": "내일 봐요.",
+      "romanizacion": "naeil bwayo.",
+      "traduccion": "Nos vemos mañana."
+    }
+  ],
+  "excepciones": [
+    "Entre amigos cercanos se usa 안녕 a secas, sin 하세요.",
+    "잘 가 es una despedida informal que solo se dice a amigos."
+  ],
+  "comparacionEs": "En español 'adiós' sirve para cualquier situación. En coreano el verbo cambia según quién se queda y quién se va: 가다 es irse y 계시다, quedarse.",
+  "etimologia": "안녕 (安寧) significa paz y tranquilidad. Saludar con 안녕하세요 es desear bienestar a la otra persona.",
+  "orden": 3
+}

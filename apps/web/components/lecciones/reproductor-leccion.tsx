@@ -83,11 +83,22 @@ export function ReproductorLeccion({
     setErrorProgreso(false)
 
     try {
-      const enviados = leccion.ejercicios.map((item, posicion) => ({
-        ejercicioId: item.id,
-        puntaje: resultados[posicion]?.puntaje ?? 0,
-        correcto: resultados[posicion]?.correcto ?? false,
-      }))
+      const enviados = leccion.ejercicios
+        .map((item, posicion) => ({ ejercicio: item, resultado: resultados[posicion] }))
+        .filter(
+          (par): par is { ejercicio: EjercicioReproducible; resultado: ResultadoEjercicio } =>
+            par.resultado !== undefined,
+        )
+        .map((par) => ({
+          ejercicioId: par.ejercicio.id,
+          puntaje: par.resultado.puntaje,
+          correcto: par.resultado.correcto,
+        }))
+
+      if (enviados.length === 0) {
+        return
+      }
+
       const guardado =
         modo === 'repaso'
           ? await guardarProgresoRepaso(enviados)

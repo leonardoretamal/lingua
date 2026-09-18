@@ -7,19 +7,24 @@ import type { LanguageModel } from 'ai'
 import { obtenerVariableIaRequerida, variableIaDisponible, type VariableIa } from '../entorno'
 
 export const URL_GATEWAY_IA = 'https://ai-gateway.vercel.sh/v1'
+export const URL_NVIDIA_IA = 'https://integrate.api.nvidia.com/v1'
 
 export const MODELOS_IA: Record<ProveedorIA, string> = {
-  deepseek: 'deepseek/deepseek-v4.1-flash',
+  nvidia: 'nvidia/nemotron-3-super-120b-a12b',
   gemini: 'gemini-3.6-flash',
   groq: 'openai/gpt-oss-120b',
+  ling: 'inclusionai/ling-3.0-flash-sante',
+  deepseek: 'deepseek/deepseek-v4.1-flash',
 }
 
-export const ORDEN_PROVEEDORES_IA: ProveedorIA[] = ['deepseek', 'gemini', 'groq']
+export const ORDEN_PROVEEDORES_IA: ProveedorIA[] = ['nvidia', 'gemini', 'groq', 'ling']
 
 const VARIABLE_POR_PROVEEDOR: Record<ProveedorIA, VariableIa> = {
-  deepseek: 'AI_GATEWAY_API_KEY',
+  nvidia: 'NVIDIA_API_KEY',
   gemini: 'GOOGLE_AI_API_KEY',
   groq: 'GROQ_API_KEY',
+  ling: 'AI_GATEWAY_API_KEY',
+  deepseek: 'AI_GATEWAY_API_KEY',
 }
 
 export function proveedorConfigurado(proveedor: ProveedorIA): boolean {
@@ -34,11 +39,14 @@ export function crearModeloIa(proveedor: ProveedorIA): LanguageModel {
   const clave = obtenerVariableIaRequerida(VARIABLE_POR_PROVEEDOR[proveedor])
 
   switch (proveedor) {
-    case 'deepseek':
-      return createDeepSeek({ apiKey: clave, baseURL: URL_GATEWAY_IA })(MODELOS_IA.deepseek)
+    case 'nvidia':
+      return createDeepSeek({ apiKey: clave, baseURL: URL_NVIDIA_IA })(MODELOS_IA.nvidia)
     case 'gemini':
       return createGoogleGenerativeAI({ apiKey: clave })(MODELOS_IA.gemini)
     case 'groq':
       return createGroq({ apiKey: clave })(MODELOS_IA.groq)
+    case 'ling':
+    case 'deepseek':
+      return createDeepSeek({ apiKey: clave, baseURL: URL_GATEWAY_IA })(MODELOS_IA[proveedor])
   }
 }

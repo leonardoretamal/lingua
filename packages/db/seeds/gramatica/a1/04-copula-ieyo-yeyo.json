@@ -1,0 +1,35 @@
+{
+  "slug": "copula-ieyo-yeyo",
+  "nombre": "La cópula 이에요 / 예요",
+  "cefrLevel": "A1",
+  "formula": "sustantivo con consonante final + 이에요 · sustantivo con vocal final + 예요 = soy / es",
+  "ejemplos": [
+    {
+      "coreano": "저는 학생이에요.",
+      "romanizacion": "jeoneun haksaengieyo.",
+      "traduccion": "Soy estudiante."
+    },
+    {
+      "coreano": "제 이름은 레오예요.",
+      "romanizacion": "je ireumeun Reo-yeyo.",
+      "traduccion": "Mi nombre es Leo."
+    },
+    {
+      "coreano": "이건 뭐예요?",
+      "romanizacion": "igeon mwoyeyo?",
+      "traduccion": "¿Qué es esto?"
+    },
+    {
+      "coreano": "여기는 서울이에요.",
+      "romanizacion": "yeogineun Seourieoyo.",
+      "traduccion": "Aquí es Seúl."
+    }
+  ],
+  "excepciones": [
+    "La forma formal -입니다 se usa en presentaciones muy formales, como una entrevista.",
+    "Con nombres propios terminados en vocal se escribe 예요: 레오예요."
+  ],
+  "comparacionEs": "El español usa el verbo ser para todo. El coreano elige la terminación según el sonido final de la palabra anterior: consonante o vocal.",
+  "etimologia": "이다 es el verbo ser. La forma cortés 이에요/예요 nace de unir 이 y el sufijo de cortesía 어요.",
+  "orden": 4
+}

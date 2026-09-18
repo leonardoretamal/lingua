@@ -21,6 +21,7 @@ const esquemaServidor = z.object({
 export type EntornoServidor = z.infer<typeof esquemaServidor>
 
 export const VARIABLES_IA = [
+  'NVIDIA_API_KEY',
   'AI_GATEWAY_API_KEY',
   'GOOGLE_AI_API_KEY',
   'GROQ_API_KEY',

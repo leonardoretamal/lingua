@@ -1,0 +1,102 @@
+import { z } from 'zod'
+
+import {
+  esquemaCompletarHueco,
+  esquemaConstruirOracion,
+  esquemaConversacion,
+  esquemaDetectarError,
+  esquemaDictado,
+  esquemaEjemploGramatica,
+  esquemaEmparejar,
+  esquemaEscribirCoreano,
+  esquemaOpcionMultiple,
+  esquemaOrdenarPalabras,
+  esquemaPresentacion,
+  esquemaPronunciar,
+  esquemaTestMixto,
+} from './payloads'
+
+const CAMPOS_BASE = {
+  orden: z.number().int().min(1),
+  difficulty: z.number().int().min(1).max(5).optional(),
+  formality: z.enum(['formal', 'informal', 'a_mayor', 'a_amigo']).optional(),
+}
+
+export const esquemaEjercicioContenido = z.discriminatedUnion('tipo', [
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('presentacion'), payload: esquemaPresentacion }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('escuchar-elegir'), payload: esquemaOpcionMultiple }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('leer-elegir'), payload: esquemaOpcionMultiple }),
+  z.object({
+    ...CAMPOS_BASE,
+    tipo: z.literal('ordenar-palabras'),
+    payload: esquemaOrdenarPalabras,
+  }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('emparejar'), payload: esquemaEmparejar }),
+  z.object({
+    ...CAMPOS_BASE,
+    tipo: z.literal('escribir-coreano'),
+    payload: esquemaEscribirCoreano,
+  }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('completar-hueco'), payload: esquemaCompletarHueco }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('pronunciar'), payload: esquemaPronunciar }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('dictado'), payload: esquemaDictado }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('conversacion'), payload: esquemaConversacion }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('test-mixto'), payload: esquemaTestMixto }),
+  z.object({
+    ...CAMPOS_BASE,
+    tipo: z.literal('construir-oracion'),
+    payload: esquemaConstruirOracion,
+  }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('detectar-error'), payload: esquemaDetectarError }),
+])
+
+export const esquemaLeccionContenido = z.object({
+  slug: z.string().min(1).max(100),
+  titulo: z.string().min(1).max(200),
+  dificultad: z.number().int().min(1).max(5),
+  orden: z.number().int().min(0),
+  tipo: z.string().min(1).max(50).default('estandar'),
+  reglaSlug: z.string().min(1).max(100),
+  ejercicios: z.array(esquemaEjercicioContenido).min(1).max(30),
+})
+
+export const esquemaUnidadContenido = z.object({
+  slug: z.string().min(1).max(100),
+  titulo: z.string().min(1).max(200),
+  descripcion: z.string().max(500).optional(),
+  cefrLevel: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+  topikLevel: z.number().int().min(1).max(6),
+  orden: z.number().int().min(0),
+})
+
+export const esquemaCursoContenido = z.object({
+  slug: z.string().min(1).max(100),
+  titulo: z.string().min(1).max(200),
+  descripcion: z.string().max(500).optional(),
+  sourceLanguage: z.enum(['es', 'ko', 'ja', 'pt']),
+  targetLanguage: z.enum(['es', 'ko', 'ja', 'pt']),
+  targetLevel: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+  unidades: z.array(esquemaUnidadContenido).min(1),
+})
+
+export const esquemaLeccionesContenido = z.object({
+  cursoSlug: z.string().min(1).max(100),
+  unidadSlug: z.string().min(1).max(100),
+  lecciones: z.array(esquemaLeccionContenido).min(1),
+})
+
+export const esquemaReglaContenido = z.object({
+  slug: z.string().min(1).max(100),
+  nombre: z.string().min(1).max(200),
+  cefrLevel: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+  formula: z.string().min(1).max(300),
+  ejemplos: z.array(esquemaEjemploGramatica).min(3).max(5),
+  excepciones: z.array(z.string().max(300)),
+  comparacionEs: z.string().max(1000).optional(),
+  etimologia: z.string().max(1000).optional(),
+  orden: z.number().int().min(0),
+})
+
+export type CursoContenido = z.infer<typeof esquemaCursoContenido>
+export type LeccionesContenido = z.infer<typeof esquemaLeccionesContenido>
+export type ReglaContenido = z.infer<typeof esquemaReglaContenido>

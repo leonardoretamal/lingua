@@ -1,0 +1,35 @@
+{
+  "slug": "verbos-formales-hamnida",
+  "nombre": "Verbos formales en -합니다",
+  "cefrLevel": "A1",
+  "formula": "raíz del verbo + -ㅂ니다 / -습니다 = estilo formal (감사합니다, 죄송합니다)",
+  "ejemplos": [
+    {
+      "coreano": "감사합니다.",
+      "romanizacion": "gamsahamnida.",
+      "traduccion": "Gracias."
+    },
+    {
+      "coreano": "죄송합니다.",
+      "romanizacion": "joesonghamnida.",
+      "traduccion": "Lo siento."
+    },
+    {
+      "coreano": "괜찮습니다.",
+      "romanizacion": "gwaenchanseumnida.",
+      "traduccion": "Está bien, no hay problema."
+    },
+    {
+      "coreano": "알겠습니다.",
+      "romanizacion": "algesseumnida.",
+      "traduccion": "Entendido."
+    }
+  ],
+  "excepciones": [
+    "En el trato diario también se usa la forma cortés 감사해요, más cercana.",
+    "괜찮아요 es la respuesta habitual a una disculpa, menos formal que 괜찮습니다."
+  ],
+  "comparacionEs": "El español no cambia el verbo por cortesía. El coreano reserva -습니다 para situaciones formales, como hablar con desconocidos, en el trabajo o en una tienda.",
+  "etimologia": "감사 (感謝) significa agradecimiento y 합니다 es la forma formal del verbo 하다, hacer.",
+  "orden": 6
+}

@@ -12,9 +12,10 @@ export default async function PaginaAjustes() {
     : { metaDiariaMinutos: 5, modoGramaticaProfunda: false }
 
   const integraciones: EstadoIntegraciones = {
-    deepseek: variableIaDisponible('AI_GATEWAY_API_KEY'),
+    nvidia: variableIaDisponible('NVIDIA_API_KEY'),
     gemini: variableIaDisponible('GOOGLE_AI_API_KEY'),
     groq: variableIaDisponible('GROQ_API_KEY'),
+    ling: variableIaDisponible('AI_GATEWAY_API_KEY'),
     cohere: variableIaDisponible('COHERE_API_KEY'),
     tts: Boolean(process.env.VOICECAFE_TTS_URL),
   }

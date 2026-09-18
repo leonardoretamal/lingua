@@ -1,0 +1,34 @@
+{
+  "slug": "honorifico-si",
+  "nombre": "Honorífico -시- en preguntas corteses",
+  "cefrLevel": "A1",
+  "formula": "raíz del verbo + -시- + terminación = respeto hacia la persona de quien se habla",
+  "ejemplos": [
+    {
+      "coreano": "어디에서 오셨어요?",
+      "romanizacion": "eodieseo osyeosseoyo?",
+      "traduccion": "¿De dónde es usted?"
+    },
+    {
+      "coreano": "성함이 어떻게 되세요?",
+      "romanizacion": "seonghami eotteoke doeseyo?",
+      "traduccion": "¿Cómo se llama usted?"
+    },
+    {
+      "coreano": "선생님은 한국어를 가르치세요.",
+      "romanizacion": "seonsaengnimeun hangugeoreul gareuchiseyo.",
+      "traduccion": "El profesor enseña coreano."
+    },
+    {
+      "coreano": "부모님은 서울에 사세요.",
+      "romanizacion": "bumonimeun Seoure saseyo.",
+      "traduccion": "Mis padres viven en Seúl."
+    }
+  ],
+  "excepciones": [
+    "El honorífico se usa con el sujeto respetado, nunca con uno mismo.",
+    "Hay formas irregulares: 있다 cambia a 계시다, 먹다 a 드시다 y 자다 a 주무시다."
+  ],
+  "comparacionEs": "El español muestra respeto con 'usted'. El coreano, además, agrega -시- al verbo cuando el sujeto es una persona mayor o de respeto.",
+  "orden": 7
+}

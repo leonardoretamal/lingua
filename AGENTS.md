@@ -14,9 +14,9 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 
 ## Estado actual
 
-Última actualización: FASE 5 terminada.
+Última actualización: FASE 6 terminada.
 
-- FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a, FASE 3 en 2d38586 y FASE 4 en fc9fc54. El agente no ejecuta commit ni push de forma autónoma; al commitear cada fase, registrar el hash en esta sección.
+- FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a, FASE 3 en 2d38586, FASE 4 en fc9fc54 y FASE 5 en 851faaf. FASE 6 terminada y pendiente de commit. El agente no ejecuta commit ni push de forma autónoma; al commitear cada fase, registrar el hash en esta sección.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas, más ai_cache en FASE 4), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
 - FASE 2 incluye: layout principal con header, sidebar, navegación inferior móvil y footer; dashboard con racha, XP, meta diaria, próxima lección, repasos y gráfica de actividad; componentes EstadoCarga, EstadoVacio, EstadoError y EstadoExito; navegación con nuqs para el rango de la gráfica; animaciones con Motion en barras y estados.
 - FASE 3 incluye: reproductor de lección con las 6 fases y pestaña "Ver gramática"; BotonAudio (TTS del navegador como respaldo provisional); EtiquetaFormalidad con tooltip; PanelGramatica; y ejercicios offline 1 (escuchar y elegir), 3 (leer y elegir), 4 (ordenar palabras, toque y arrastre con Pragmatic DnD) y 8 (emparejar, toque y arrastre). Los payloads se validan con Zod en packages/db/src/validacion/payloads.ts y las fases se derivan con FASE_POR_TIPO de packages/config.
@@ -24,7 +24,10 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 - Los ejercicios 2, 5, 6, 7, 9, 10, 11 y 12 se construyeron en FASE 4 junto con las API Routes de IA y voz, tal como se acordó con la persona responsable. El reproductor ya no omite tipos.
 - FASE 5 incluye: persistencia de progreso en user_progress, XP por dificultad y puntaje (10 a 50), racha diaria con Temporal, SM-2 simplificado sobre review_cards (easeFactor, interval, repetitions, failureCount y nextReview), logros sembrados en seeds/logros.json y evaluados tras cada práctica, sesión de repaso en /repasos que sirve las tarjetas vencidas y las reprograma, pantalla /estadisticas con resumen, gráfica de 30 días y logros, pantalla /gramatica con búsqueda, filtro por nivel CEFR y paginación offset, y preferencias en Ajustes (meta diaria de 5, 10 o 15 minutos y modo Gramática profunda).
 - Decisiones de la FASE 5: el XP de una lección se otorga solo la primera vez que se completa (repetirla no toca user_progress, para no distorsionar el XP diario ni la gráfica); los repasos reprograman SM-2 y mantienen la racha pero no otorgan XP, porque el XP diario se calcula desde user_progress (si se quiere registrar ese XP, se propone una tabla de eventos en una fase futura); el logro de repaso cuenta tarjetas con repetitions >= 2 o failureCount >= 1, es decir un repaso efectivo y no la creación de la tarjeta; y la calidad SM-2 se deriva del puntaje (0 a 5) con recaída a intervalo 1 cuando es menor a 3.
-- Próxima fase: FASE 6 (contenido A1 Unidad 0 y 1). No iniciar sin confirmación de la persona responsable del proyecto.
+- Cambio de cascada de IA (18/09/2026, autorizado por la persona responsable): NVIDIA NIM con Nemotron 3 Super 120B pasa a proveedor primario (capa gratuita, 40 solicitudes por minuto) y Vercel AI Gateway queda como último respaldo con el modelo gratuito Ling 3.0 Flash Sante. Motivo: DeepSeek V4.1 Flash no está incluido en el plan gratuito de Vercel y NVIDIA no ofrece DeepSeek V4.1 gratis (su deepseek-v4-flash-0731 se retira el 21/09/2026). Se agregó NVIDIA_API_KEY, los proveedores 'nvidia' y 'ling' al tipo y al enum proveedor_ia (migración 0003) y la EtiquetaProveedorIa pasó a cuatro colores.
+- FASE 6 incluye: curso coreano-a1 con la Unidad 0 (Supervivencia, 2 lecciones) y la Unidad 1 (Saludos, 5 lecciones), 7 reglas gramaticales A1 y el sembrador de contenido (packages/db/src/seed-contenido.ts con esquemas Zod en validacion/contenido.ts, idempotente por slug y por orden de ejercicio para no perder las tarjetas de repaso existentes). Decisiones de contenido: cada lección cubre las 6 fases, enlaza una sola regla nueva y cierra con un test de 5 a 6 preguntas; el audio usa la cadena TTS con respaldo del navegador hasta que llegue el Worker en FASE 7.
+- Próxima fase: FASE 7 (despliegue MVP). No iniciar sin confirmación de la persona responsable del proyecto.
+- Verificación FASE 6: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se completó la lección supervivencia-1 de punta a punta (13 ejercicios, incluidos voz con el dispositivo de audio falso de Chrome, conversación y test mixto) y se recorrieron las demás lecciones comprobando su primera pantalla y la pestaña Ver gramática; /gramatica muestra las 7 reglas con búsqueda, filtro y candado de nivel. La verificación descubrió y corrigió cuatro fallos: el comparador de ordenar-palabras no ignoraba la puntuación final, el ref de montaje del hook de transcripción quedaba en falso con StrictMode (el botón de micrófono se trababa en "Transcribiendo..."), las presentaciones sin Comprobar generaban tarjetas de repaso falladas y el logro Primer repaso se desbloqueaba con la primera programación (se agregó reviewCount con la migración 0002). Capturas en /tmp/opencode/lingua-fase6.
 - Verificación FASE 5: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se completó una lección (100 XP, racha 1, nivel 2, 2 tarjetas programadas y logros Primera lección y Cien XP), se venció una tarjeta desde la base para probar /repasos (una respuesta correcta y una fallada: intervalo 6 con easeFactor 2.7 e intervalo 1 con failureCount 1), se verificó /estadisticas (3 de 7 logros), /gramatica (paginación de 2 páginas, búsqueda, filtro por nivel y candado de B1 o superior sin modo profundo) y Ajustes (meta diaria de 10 minutos y gramática profunda activada; el diálogo de regla pasó de ocultar a mostrar Origen). Sin errores de consola ni respuestas inesperadas; capturas en /tmp/opencode/lingua-fase5.
 - Verificación FASE 4: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se recorrió la lección escrita completa (presentación, escribir coreano, completar hueco, construir oración, detectar error con ruta de error y reintento, conversación, test mixto y escuchar y elegir) con llamadas reales a los proveedores y puntaje final 100. También se probó /ajustes con Probar conexión en los tres proveedores, la caché (segunda llamada idéntica servida desde ai_cache con latencyMs 0), /api/stt contra Cohere con un WAV sintético (200 y texto devuelto) y /api/tts sin VOICECAFE_TTS_URL (503 con respaldo a speechSynthesis). Capturas en escritorio y móvil guardadas en /tmp/opencode/lingua-fase4.
 - Estado real de los proveedores durante la verificación: DeepSeek V4.1 Flash vía Vercel AI Gateway rechaza las llamadas con "AI Gateway requires a valid credit card on file to service requests"; la cuenta de Vercel debe registrar una tarjeta para desbloquear los créditos gratuitos. Gemini respondió como respaldo con gemini-3.6-flash (gemini-2.5-flash quedó retirado para cuentas nuevas) y Groq respondió en las pruebas de conexión con openai/gpt-oss-120b. El badge "Respaldo: Gemini" se vio en la UI; el de Groq queda cubierto por el mismo componente.
@@ -57,6 +60,7 @@ Estas reglas son transversales y siempre aplican.
 
 - La IA puede ejecutar git add, inspección de historial y fusiones locales.
 - Prohibido commit, push, creación de Pull Request o merge definitivo en remoto de forma autónoma.
+- Al concluir cada fase, el reporte final incluye la secuencia exacta de comandos de git para copiar y pegar en la terminal: cd ~/dev/lingua, git status, git add ., git status, git commit -m "mensaje sugerido", git status, git push y git status final. La persona responsable commitea y mergea manualmente desde VS Code.
 - Hooks:
   - pre-commit: format sobre archivos staged (lint-staged), typecheck, lint.
   - pre-push: typecheck, lint, build, test.
@@ -469,11 +473,12 @@ Botón "Compartir mi progreso" con @vercel/og. FASE 9.
 
 ### Proveedores y cascada
 
-Cascada manual, nunca gateways externos ni OmniRoute:
+Cascada manual, nunca gateways externos ni OmniRoute. Todos los proveedores con timeout de 8 segundos:
 
-1. DeepSeek V4.1 Flash vía Vercel AI Gateway (SDK ai más @ai-sdk/deepseek), timeout 8 segundos. Modelo: deepseek/deepseek-v4.1-flash.
-2. Fallback 1: Google Gemini 3.6 Flash, timeout 8 segundos. Modelo: gemini-3.6-flash con pensamiento mínimo (gemini-2.5-flash quedó retirado para cuentas nuevas).
-3. Fallback 2: Groq con GPT OSS 120B, timeout 8 segundos. Modelo: openai/gpt-oss-120b con structuredOutputs desactivado y la palabra JSON en el prompt, porque Groq exige el modo json_object.
+1. NVIDIA NIM (SDK ai más @ai-sdk/deepseek con baseURL de NVIDIA, como cliente compatible con OpenAI): Nemotron 3 Super 120B, capa gratuita de 40 solicitudes por minuto. Modelo: nvidia/nemotron-3-super-120b-a12b. NVIDIA no ofrece DeepSeek V4.1 en su capa gratuita y el deepseek-v4-flash-0731 se retira el 21/09/2026.
+2. Fallback 1: Google Gemini 3.6 Flash, con pensamiento mínimo (gemini-2.5-flash quedó retirado para cuentas nuevas). Modelo: gemini-3.6-flash.
+3. Fallback 2: Groq con GPT OSS 120B, con structuredOutputs desactivado y la palabra JSON en el prompt, porque Groq exige el modo json_object. Modelo: openai/gpt-oss-120b.
+4. Fallback 3: Vercel AI Gateway con el modelo gratuito Ling 3.0 Flash Sante. Modelo: inclusionai/ling-3.0-flash-sante. DeepSeek V4.1 Flash vía Gateway queda fuera de la cascada porque el plan gratuito de Vercel no lo incluye; el proveedor 'deepseek' se conserva como valor histórico del enum.
 
 - Toda llamada a IA pasa por API Routes para no exponer llaves.
 - STT: Cohere Transcribe, con fallback a Web Speech API.
@@ -484,7 +489,7 @@ Cascada manual, nunca gateways externos ni OmniRoute:
 Metadata por respuesta:
 
 ```
-provider: 'deepseek' | 'gemini' | 'groq'
+provider: 'nvidia' | 'gemini' | 'groq' | 'ling' | 'deepseek' (histórico)
 isFallback: boolean
 fallbackReason?: string
 latencyMs: number
@@ -492,9 +497,10 @@ latencyMs: number
 
 Badges:
 
-- DeepSeek primario: punto verde discreto.
+- NVIDIA primario: punto verde discreto.
 - Gemini fallback: badge ámbar más "Respaldo: Gemini".
 - Groq fallback: badge naranja más "Respaldo: Groq".
+- Ling fallback: badge celeste más "Respaldo: Ling".
 - Todos fallan: mensaje amable y botón Reintentar.
 
 Cada respuesta queda registrada en ai_logs.
@@ -515,21 +521,22 @@ Las respuestas de IA se cachean en Supabase para evitar llamadas repetidas.
 
 Validación con Zod en apps/web/lib/entorno.ts (solo servidor) y apps/web/lib/entorno-publico.ts (público). La validación es perezosa para no romper el build sin secretos; se dispara al primer uso.
 
-| Variable                      | Ámbito  | Uso                         |
-| ----------------------------- | ------- | --------------------------- |
-| DATABASE_URL                  | secreto | Drizzle y Supabase          |
-| BETTER_AUTH_SECRET            | secreto | Better Auth                 |
-| BETTER_AUTH_URL               | secreto | Better Auth                 |
-| AI_GATEWAY_API_KEY            | secreto | DeepSeek vía Vercel Gateway |
-| GOOGLE_AI_API_KEY             | secreto | Gemini (respaldo)           |
-| GROQ_API_KEY                  | secreto | Groq (respaldo)             |
-| COHERE_API_KEY                | secreto | STT                         |
-| NEXT_PUBLIC_SUPABASE_URL      | público | Supabase                    |
-| NEXT_PUBLIC_SUPABASE_ANON_KEY | público | Supabase                    |
-| VOICECAFE_TTS_URL             | secreto | TTS en Cloudflare Workers   |
-| SENTRY_DSN                    | secreto | Sentry (FASE 11)            |
-| NEXT_PUBLIC_VAPID_PUBLIC_KEY  | público | Push (FASE 8)               |
-| VAPID_PRIVATE_KEY             | secreto | Push (FASE 8)               |
+| Variable                      | Ámbito  | Uso                               |
+| ----------------------------- | ------- | --------------------------------- |
+| DATABASE_URL                  | secreto | Drizzle y Supabase                |
+| BETTER_AUTH_SECRET            | secreto | Better Auth                       |
+| BETTER_AUTH_URL               | secreto | Better Auth                       |
+| NVIDIA_API_KEY                | secreto | NVIDIA NIM (DeepSeek V4 Pro)      |
+| AI_GATEWAY_API_KEY            | secreto | Vercel AI Gateway (Ling gratuito) |
+| GOOGLE_AI_API_KEY             | secreto | Gemini (respaldo)                 |
+| GROQ_API_KEY                  | secreto | Groq (respaldo)                   |
+| COHERE_API_KEY                | secreto | STT                               |
+| NEXT_PUBLIC_SUPABASE_URL      | público | Supabase                          |
+| NEXT_PUBLIC_SUPABASE_ANON_KEY | público | Supabase                          |
+| VOICECAFE_TTS_URL             | secreto | TTS en Cloudflare Workers         |
+| SENTRY_DSN                    | secreto | Sentry (FASE 11)                  |
+| NEXT_PUBLIC_VAPID_PUBLIC_KEY  | público | Push (FASE 8)                     |
+| VAPID_PRIVATE_KEY             | secreto | Push (FASE 8)                     |
 
 El archivo .env.example lista todas las variables sin valores reales. Las sensibles solo existen en el servidor.
 
@@ -728,15 +735,15 @@ Requiere reiniciar opencode para cargarse. El MCP debe usar el navegador de Wind
 
 ### FASE 6 - Contenido A1 Unidad 0 y 1
 
-- [ ] Unidad 0: Supervivencia
-- [ ] Unidad 1: Saludos (5 lecciones)
-- [ ] JSON en packages/db/seeds/
-- [ ] Reglas gramaticales en seeds/gramatica/
-- [ ] Validación Zod
-- [ ] Audio TTS
-- [ ] Tags de formalidad
-- [ ] Pestaña "Ver gramática" con contenido real
-- [ ] Test final y conversación
+- [x] Unidad 0: Supervivencia
+- [x] Unidad 1: Saludos (5 lecciones)
+- [x] JSON en packages/db/seeds/
+- [x] Reglas gramaticales en seeds/gramatica/
+- [x] Validación Zod
+- [x] Audio TTS (vía la cadena /api/tts con respaldo a speechSynthesis; el Worker llega en FASE 7)
+- [x] Tags de formalidad
+- [x] Pestaña "Ver gramática" con contenido real
+- [x] Test final y conversación
 
 ### FASE 7 - Despliegue MVP
 
@@ -825,9 +832,9 @@ Las fases 0 a 4 están commiteadas. El agente no ejecuta commit ni push de forma
 - [x] Racha diaria, XP y logros
 - [x] Pantalla /gramatica (índice buscable con paginación)
 - [x] Modo "Gramática profunda" en Ajustes
-- [ ] Contenido A1 Unidad 0 (Supervivencia)
-- [ ] Contenido A1 Unidad 1 (5 lecciones)
-- [ ] Reglas gramaticales en seeds/gramatica/
+- [x] Contenido A1 Unidad 0 (Supervivencia)
+- [x] Contenido A1 Unidad 1 (5 lecciones)
+- [x] Reglas gramaticales en seeds/gramatica/
 - [ ] Deploy en Vercel y Cloudflare Worker TTS
 - [ ] Link compartido
 

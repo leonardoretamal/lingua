@@ -4,7 +4,7 @@ export type NivelTOPIK = 1 | 2 | 3 | 4 | 5 | 6
 
 export type CodigoIdioma = 'es' | 'ko' | 'ja' | 'pt'
 
-export type ProveedorIA = 'deepseek' | 'gemini' | 'groq'
+export type ProveedorIA = 'nvidia' | 'gemini' | 'groq' | 'ling' | 'deepseek'
 
 export type EstadoCarga = 'inactivo' | 'cargando' | 'exito' | 'error'
 

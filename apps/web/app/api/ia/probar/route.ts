@@ -13,7 +13,7 @@ import { withErrorHandler } from '@/lib/with-error-handler'
 const LIMITE_POR_MINUTO = 10
 
 const esquemaSolicitudProbar = z.object({
-  proveedor: z.enum(['deepseek', 'gemini', 'groq']),
+  proveedor: z.enum(['nvidia', 'gemini', 'groq', 'ling']),
 })
 
 export const POST = withErrorHandler(async (peticion: Request) => {

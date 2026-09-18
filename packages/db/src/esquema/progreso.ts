@@ -73,6 +73,7 @@ export const reviewCards = pgTable(
     nextReview: timestamp('next_review', { withTimezone: true }).notNull().defaultNow(),
     repetitions: integer('repetitions').notNull().default(0),
     failureCount: integer('failure_count').notNull().default(0),
+    reviewCount: integer('review_count').notNull().default(0),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true })
       .notNull()

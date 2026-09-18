@@ -1,6 +1,5 @@
 'use client'
 
-import type { ProveedorIA } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
 import { Button } from '@lingua/ui/components/button'
 import {
@@ -17,9 +16,10 @@ import { useAccionAsincrona } from '@/hooks/use-accion-asincrona'
 import { probarProveedorIa } from '@/lib/ia/cliente'
 
 export interface EstadoIntegraciones {
-  deepseek: boolean
+  nvidia: boolean
   gemini: boolean
   groq: boolean
+  ling: boolean
   cohere: boolean
   tts: boolean
 }
@@ -29,19 +29,32 @@ interface PropsPanelProveedores {
 }
 
 interface DatosProveedor {
-  proveedor: ProveedorIA
+  proveedor: 'nvidia' | 'gemini' | 'groq' | 'ling'
   nombre: string
   descripcion: string
 }
 
 const PROVEEDORES: DatosProveedor[] = [
   {
-    proveedor: 'deepseek',
-    nombre: 'DeepSeek',
-    descripcion: 'Proveedor principal, vía Vercel AI Gateway.',
+    proveedor: 'nvidia',
+    nombre: 'NVIDIA',
+    descripcion: 'Proveedor principal: Nemotron 3 Super 120B vía NVIDIA NIM, capa gratuita.',
   },
-  { proveedor: 'gemini', nombre: 'Gemini', descripcion: 'Primer respaldo, con Gemini 3.6 Flash.' },
-  { proveedor: 'groq', nombre: 'Groq', descripcion: 'Segundo respaldo, con GPT OSS 120B.' },
+  {
+    proveedor: 'gemini',
+    nombre: 'Gemini',
+    descripcion: 'Primer respaldo, con Gemini 3.6 Flash.',
+  },
+  {
+    proveedor: 'groq',
+    nombre: 'Groq',
+    descripcion: 'Segundo respaldo, con GPT OSS 120B.',
+  },
+  {
+    proveedor: 'ling',
+    nombre: 'Ling (Vercel)',
+    descripcion: 'Tercer respaldo: modelo gratuito de Vercel AI Gateway.',
+  },
 ]
 
 function TarjetaProveedor({ datos, configurado }: { datos: DatosProveedor; configurado: boolean }) {

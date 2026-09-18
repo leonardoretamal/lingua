@@ -195,12 +195,7 @@ async function evaluarLogros(tx: Transaccion, usuarioId: string): Promise<LogroD
   const [filaRepasos] = await tx
     .select({ total: count() })
     .from(reviewCards)
-    .where(
-      and(
-        eq(reviewCards.userId, usuarioId),
-        sql`(${reviewCards.repetitions} >= 2 or ${reviewCards.failureCount} >= 1)`,
-      ),
-    )
+    .where(and(eq(reviewCards.userId, usuarioId), sql`${reviewCards.reviewCount} >= 1`))
 
   const metricas: Record<string, number> = {
     'lecciones-completadas': filaLecciones?.total ?? 0,
@@ -365,6 +360,7 @@ export async function registrarRepaso(
           repetitions: nuevo.repetitions,
           failureCount: nuevo.failureCount,
           nextReview: nuevo.nextReview,
+          reviewCount: tarjeta.reviewCount + 1,
         })
         .where(eq(reviewCards.id, tarjeta.id))
     }

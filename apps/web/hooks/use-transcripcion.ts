@@ -21,6 +21,8 @@ export function useTranscripcion() {
   const montadoRef = useRef(true)
 
   useEffect(() => {
+    montadoRef.current = true
+
     return () => {
       montadoRef.current = false
       grabacionRef.current?.cancelar()

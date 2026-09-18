@@ -27,7 +27,11 @@ export function esEjercicioVoz(ejercicio: EjercicioReproducible): ejercicio is E
 }
 
 function normalizarOracion(oracion: string): string {
-  return oracion.replace(/\s+/g, ' ').trim()
+  return oracion
+    .toLowerCase()
+    .replace(/[.,!?¿¡"'“”‘’]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 function normalizarVoz(texto: string): string {

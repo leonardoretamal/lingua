@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { crearClienteBaseDeDatos } from './cliente'
 import { achievements } from './esquema/progreso'
 import { featureFlags } from './esquema/sistema'
+import { sembrarContenido } from './seed-contenido'
 import { esquemaLogros } from './validacion/logros'
 
 const rutaEnv = new URL('../../../.env', import.meta.url)
@@ -57,6 +58,7 @@ async function sembrarLogros() {
 try {
   await sembrarBanderas()
   await sembrarLogros()
+  await sembrarContenido(baseDeDatos)
 } finally {
   await baseDeDatos.$client.end()
 }

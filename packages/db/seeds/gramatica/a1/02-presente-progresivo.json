@@ -1,0 +1,29 @@
+{
+  "slug": "presente-progresivo-go-isseoyo",
+  "nombre": "Presente progresivo -고 있어요",
+  "cefrLevel": "A1",
+  "formula": "raíz del verbo + -고 있어요 = estar haciendo algo ahora",
+  "ejemplos": [
+    {
+      "coreano": "한국어를 배우고 있어요.",
+      "romanizacion": "hangugeoreul baeugo isseoyo.",
+      "traduccion": "Estoy aprendiendo coreano."
+    },
+    {
+      "coreano": "지금 밥을 먹고 있어요.",
+      "romanizacion": "jigeum babeul meokgo isseoyo.",
+      "traduccion": "Ahora estoy comiendo."
+    },
+    {
+      "coreano": "친구를 기다리고 있어요.",
+      "romanizacion": "chingureul gidarigo isseoyo.",
+      "traduccion": "Estoy esperando a un amigo."
+    }
+  ],
+  "excepciones": [
+    "Con verbos de estado como 알다 (saber) o 좋아하다 (gustar) no se usa el progresivo.",
+    "있어요 se escribe siempre con ㅆ, aunque en el habla rápida suene suave."
+  ],
+  "comparacionEs": "Equivale al 'estar + gerundio' del español, pero el coreano agrega la partícula -고 antes del verbo auxiliar 있다.",
+  "orden": 2
+}

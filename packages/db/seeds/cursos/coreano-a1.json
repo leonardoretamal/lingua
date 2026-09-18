@@ -1,0 +1,26 @@
+{
+  "slug": "coreano-a1",
+  "titulo": "Coreano A1",
+  "descripcion": "Curso de coreano para hispanohablantes, de supervivencia a las primeras conversaciones.",
+  "sourceLanguage": "es",
+  "targetLanguage": "ko",
+  "targetLevel": "A1",
+  "unidades": [
+    {
+      "slug": "supervivencia",
+      "titulo": "Unidad 0: Supervivencia",
+      "descripcion": "Frases para resolver situaciones básicas en coreano.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 0
+    },
+    {
+      "slug": "saludos",
+      "titulo": "Unidad 1: Saludos",
+      "descripcion": "Saludar, presentarte y despedirte con cortesía.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 1
+    }
+  ]
+}

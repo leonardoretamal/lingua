@@ -1,0 +1,1059 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "saludos",
+  "lecciones": [
+    {
+      "slug": "saludos-1",
+      "titulo": "Hola y adiós",
+      "dificultad": 1,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "saludos-situacion",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "안녕하세요!",
+            "romanizacion": "annyeonghaseyo!",
+            "traduccion": "¡Hola!",
+            "nota": "Es el saludo que sirve a cualquier hora del día.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "안녕히 가세요.",
+            "romanizacion": "annyeonghi gaseyo.",
+            "traduccion": "Adiós (se lo dices a quien se va).",
+            "nota": "가세요 viene del verbo 가다, ir.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "안녕히 계세요.",
+            "romanizacion": "annyeonghi gyeseyo.",
+            "traduccion": "Adiós (se lo dices a quien se queda).",
+            "nota": "계세요 viene del verbo 계시다, quedarse.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "내일 봐요.",
+            "romanizacion": "naeil bwayo.",
+            "traduccion": "Nos vemos mañana.",
+            "nota": "봐요 viene del verbo 보다, ver.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "안녕히 계세요.",
+            "opciones": [
+              "Adiós (a quien se queda).",
+              "Adiós (a quien se va).",
+              "Nos vemos mañana."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "계세요 se usa cuando la otra persona se queda."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "내일 봐요.",
+            "opciones": ["Nos vemos mañana.", "¡Hola!", "Adiós (a quien se va)."],
+            "indiceCorrecto": 0,
+            "explicacion": "내일 significa mañana y 봐요, nos vemos."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "안녕하세요.",
+                "romanizacion": "annyeonghaseyo.",
+                "espanol": "¡Hola!"
+              },
+              {
+                "id": "p2",
+                "coreano": "안녕히 가세요.",
+                "romanizacion": "annyeonghi gaseyo.",
+                "espanol": "Adiós (a quien se va)."
+              },
+              {
+                "id": "p3",
+                "coreano": "안녕히 계세요.",
+                "romanizacion": "annyeonghi gyeseyo.",
+                "espanol": "Adiós (a quien se queda)."
+              },
+              {
+                "id": "p4",
+                "coreano": "내일 봐요.",
+                "romanizacion": "naeil bwayo.",
+                "espanol": "Nos vemos mañana."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "¡Hola!",
+            "coreano": "안녕하세요.",
+            "romanizacion": "annyeonghaseyo.",
+            "pista": "Empieza con 안녕 y termina con 하세요.",
+            "explicacion": "안녕하세요 se escribe junto, sin espacios."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "안녕히 ___.",
+            "traduccion": "Adiós (a quien se va).",
+            "respuesta": "가세요",
+            "explicacion": "가세요 corresponde a quien se marcha."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 10,
+          "payload": {
+            "traduccion": "Adiós, profesor (usted se queda).",
+            "palabras": ["안녕히", "계세요", "선생님"],
+            "oracionCorrecta": "안녕히 계세요, 선생님.",
+            "explicacion": "El saludo va primero y la persona al final, separada por coma."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "안녕하세요.",
+            "romanizacion": "annyeonghaseyo.",
+            "traduccion": "¡Hola!"
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "내일 봐요.",
+            "romanizacion": "naeil bwayo.",
+            "traduccion": "Nos vemos mañana."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Saludar a un vecino",
+            "situacion": "Te encuentras con un vecino en el ascensor.",
+            "apertura": {
+              "coreano": "안녕하세요! 오늘 잘 지내세요?",
+              "romanizacion": "annyeonghaseyo! oneul jal jinaeseyo?",
+              "traduccion": "¡Hola! ¿Cómo está hoy?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Responde el test de la lección",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "Tú te vas y la otra persona se queda. ¿Qué dices?",
+                "tipo": "elegir",
+                "opciones": ["안녕히 계세요.", "안녕히 가세요.", "내일 봐요."],
+                "respuesta": "안녕히 계세요."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Cómo se dice \"¡Hola!\"?",
+                "tipo": "elegir",
+                "opciones": ["안녕하세요.", "감사합니다.", "괜찮아요."],
+                "respuesta": "안녕하세요."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Nos vemos mañana\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "내일 봐요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 안녕히 ___, 선생님. (usted se va)",
+                "tipo": "escribir",
+                "respuesta": "가세요"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué significa 안녕히 가세요?",
+                "tipo": "elegir",
+                "opciones": ["Adiós (a quien se va).", "Adiós (a quien se queda).", "Gracias."],
+                "respuesta": "Adiós (a quien se va)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "saludos-2",
+      "titulo": "Me presento",
+      "dificultad": 1,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "copula-ieyo-yeyo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "저는 학생이에요.",
+            "romanizacion": "jeoneun haksaengieyo.",
+            "traduccion": "Soy estudiante.",
+            "nota": "저는 significa yo y marca el tema de la frase.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "제 이름은 레오예요.",
+            "romanizacion": "je ireumeun Reo-yeyo.",
+            "traduccion": "Mi nombre es Leo.",
+            "nota": "제 es la forma posesiva de 저.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "만나서 반가워요.",
+            "romanizacion": "mannaseo bangawoyo.",
+            "traduccion": "Mucho gusto.",
+            "nota": "Literalmente: me alegro de conocerle.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "만나서 반가워요.",
+            "opciones": ["Mucho gusto.", "Soy estudiante.", "Mi nombre es Leo."],
+            "indiceCorrecto": 0,
+            "explicacion": "반가워요 expresa alegría al conocer a alguien."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "저는 학생이에요.",
+            "opciones": ["Soy estudiante.", "Mucho gusto.", "Mi nombre es Leo."],
+            "indiceCorrecto": 0,
+            "explicacion": "학생 significa estudiante y 이에요, soy."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "저는 학생이에요.",
+                "romanizacion": "jeoneun haksaengieyo.",
+                "espanol": "Soy estudiante."
+              },
+              {
+                "id": "p2",
+                "coreano": "제 이름은 레오예요.",
+                "romanizacion": "je ireumeun Reo-yeyo.",
+                "espanol": "Mi nombre es Leo."
+              },
+              {
+                "id": "p3",
+                "coreano": "만나서 반가워요.",
+                "romanizacion": "mannaseo bangawoyo.",
+                "espanol": "Mucho gusto."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "Soy estudiante.",
+            "coreano": "저는 학생이에요.",
+            "romanizacion": "jeoneun haksaengieyo.",
+            "pista": "학생 termina en consonante, así que usa 이에요.",
+            "explicacion": "저는 presenta el tema de la frase."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "payload": {
+            "oracionConHueco": "저는 학생___.",
+            "traduccion": "Soy estudiante.",
+            "respuesta": "이에요",
+            "explicacion": "학생 termina en consonante, por eso lleva 이에요."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "La cópula 이에요 / 예요",
+            "reglaFormula": "sustantivo con consonante final + 이에요 · con vocal final + 예요",
+            "contexto": "Decir tu nombre en una presentación",
+            "palabras": ["제", "이름은", "레오예요"],
+            "oracionCorrecta": "제 이름은 레오예요.",
+            "explicacion": "레오 termina en vocal, por eso usa 예요."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "payload": {
+            "coreano": "만나서 반가워요.",
+            "romanizacion": "mannaseo bangawoyo.",
+            "traduccion": "Mucho gusto."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 11,
+          "payload": {
+            "coreano": "저는 학생이에요.",
+            "romanizacion": "jeoneun haksaengieyo.",
+            "traduccion": "Soy estudiante."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 12,
+          "payload": {
+            "tema": "Presentarte en clase",
+            "situacion": "Es tu primer día de clase de coreano.",
+            "apertura": {
+              "coreano": "안녕하세요! 이름이 뭐예요?",
+              "romanizacion": "annyeonghaseyo! ireumi mwoyeyo?",
+              "traduccion": "¡Hola! ¿Cómo te llamas?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "payload": {
+            "instrucciones": "Responde el test de la lección",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo se dice \"Soy estudiante\"?",
+                "tipo": "elegir",
+                "opciones": ["저는 학생이에요.", "제 이름은 레오예요.", "만나서 반가워요."],
+                "respuesta": "저는 학생이에요."
+              },
+              {
+                "id": "p2",
+                "enunciado": "Escribe \"Mucho gusto\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "만나서 반가워요."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Completa la frase: 저는 학생___.",
+                "tipo": "escribir",
+                "respuesta": "이에요"
+              },
+              {
+                "id": "p4",
+                "enunciado": "¿Qué significa 제 이름은 레오예요?",
+                "tipo": "elegir",
+                "opciones": ["Mi nombre es Leo.", "Soy estudiante.", "Mucho gusto."],
+                "respuesta": "Mi nombre es Leo."
+              },
+              {
+                "id": "p5",
+                "enunciado": "Para decir tu nombre en una presentación usas:",
+                "tipo": "elegir",
+                "opciones": ["제 이름은 ...예요.", "안녕히 계세요.", "얼마예요?"],
+                "respuesta": "제 이름은 ...예요."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "saludos-3",
+      "titulo": "De dónde soy",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "estandar",
+      "reglaSlug": "origen-eseyo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "저는 멕시코에서 왔어요.",
+            "romanizacion": "jeoneun Meksiko-eseo wasseoyo.",
+            "traduccion": "Soy de México.",
+            "nota": "-에서 marca el lugar de origen.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "저는 콜롬비아 사람이에요.",
+            "romanizacion": "jeoneun Kolombia saramieyo.",
+            "traduccion": "Soy colombiano.",
+            "nota": "사람 significa persona.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어디에서 오셨어요?",
+            "romanizacion": "eodieseo osyeosseoyo?",
+            "traduccion": "¿De dónde es? (formal)",
+            "nota": "오셨어요 usa el honorífico -시-.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "어디에서 오셨어요?",
+            "opciones": ["¿De dónde es? (formal)", "¿Cómo se llama? (formal)", "¿Cuánto cuesta?"],
+            "indiceCorrecto": 0,
+            "explicacion": "어디 significa dónde y 에서 marca el origen."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "저는 콜롬비아 사람이에요.",
+            "opciones": ["Soy colombiano.", "Soy de México.", "¿De dónde es?"],
+            "indiceCorrecto": 0,
+            "explicacion": "País + 사람이에요 expresa la nacionalidad."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "저는 멕시코에서 왔어요.",
+                "romanizacion": "jeoneun Meksiko-eseo wasseoyo.",
+                "espanol": "Soy de México."
+              },
+              {
+                "id": "p2",
+                "coreano": "저는 콜롬비아 사람이에요.",
+                "romanizacion": "jeoneun Kolombia saramieyo.",
+                "espanol": "Soy colombiano."
+              },
+              {
+                "id": "p3",
+                "coreano": "어디에서 오셨어요?",
+                "romanizacion": "eodieseo osyeosseoyo?",
+                "espanol": "¿De dónde es? (formal)"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "Soy de México.",
+            "coreano": "저는 멕시코에서 왔어요.",
+            "romanizacion": "jeoneun Meksiko-eseo wasseoyo.",
+            "pista": "Usa 에서 después del país.",
+            "explicacion": "왔어요 es el pasado cortés de 오다, venir."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 8,
+          "payload": {
+            "reglaNombre": "Origen con -에서",
+            "reglaFormula": "lugar + 에서 + 왔어요 = vengo de ...",
+            "contexto": "Decir de qué país eres",
+            "palabras": ["저는", "콜롬비아", "사람이에요"],
+            "oracionCorrecta": "저는 콜롬비아 사람이에요.",
+            "explicacion": "También puedes decir 저는 콜롬비아에서 왔어요."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 9,
+          "payload": {
+            "oracionConError": "저는 멕시코에 왔어요.",
+            "traduccion": "Soy de México.",
+            "reglaNombre": "Origen con -에서",
+            "reglaFormula": "lugar + 에서 + 왔어요",
+            "correccion": "저는 멕시코에서 왔어요.",
+            "explicacion": "에 marca destino; el origen necesita 에서."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "payload": {
+            "coreano": "저는 멕시코에서 왔어요.",
+            "romanizacion": "jeoneun Meksiko-eseo wasseoyo.",
+            "traduccion": "Soy de México."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 11,
+          "payload": {
+            "coreano": "저는 콜롬비아 사람이에요.",
+            "romanizacion": "jeoneun Kolombia saramieyo.",
+            "traduccion": "Soy colombiano."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 12,
+          "payload": {
+            "tema": "Conocer a alguien de otro país",
+            "situacion": "Estás en un intercambio de idiomas.",
+            "apertura": {
+              "coreano": "안녕하세요! 어디에서 오셨어요?",
+              "romanizacion": "annyeonghaseyo! eodieseo osyeosseoyo?",
+              "traduccion": "¡Hola! ¿De dónde es?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "payload": {
+            "instrucciones": "Responde el test de la lección",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo se dice \"Soy de México\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "저는 멕시코에서 왔어요.",
+                  "저는 콜롬비아 사람이에요.",
+                  "어디에서 오셨어요?"
+                ],
+                "respuesta": "저는 멕시코에서 왔어요."
+              },
+              {
+                "id": "p2",
+                "enunciado": "Completa la frase: 저는 콜롬비아 ___.",
+                "tipo": "escribir",
+                "respuesta": "사람이에요"
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"¿De dónde es?\" (formal) en coreano",
+                "tipo": "escribir",
+                "respuesta": "어디에서 오셨어요?"
+              },
+              {
+                "id": "p4",
+                "enunciado": "¿Qué partícula marca el origen?",
+                "tipo": "elegir",
+                "opciones": ["에서", "에", "를"],
+                "respuesta": "에서"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué significa 저는 콜롬비아 사람이에요?",
+                "tipo": "elegir",
+                "opciones": ["Soy colombiano.", "Soy de México.", "¿De dónde es?"],
+                "respuesta": "Soy colombiano."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "saludos-4",
+      "titulo": "Gracias y disculpas",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "estandar",
+      "reglaSlug": "verbos-formales-hamnida",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "감사합니다.",
+            "romanizacion": "gamsahamnida.",
+            "traduccion": "Gracias.",
+            "nota": "Es la forma más formal de agradecer.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "죄송합니다.",
+            "romanizacion": "joesonghamnida.",
+            "traduccion": "Lo siento.",
+            "nota": "Se usa para disculpas serias.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "괜찮아요.",
+            "romanizacion": "gwaenchanayo.",
+            "traduccion": "Está bien, no pasa nada.",
+            "nota": "Es la respuesta habitual a una disculpa.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "알겠습니다.",
+            "romanizacion": "algesseumnida.",
+            "traduccion": "Entendido.",
+            "nota": "Se usa para confirmar que comprendiste.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "죄송합니다.",
+            "opciones": ["Lo siento.", "Gracias.", "Entendido."],
+            "indiceCorrecto": 0,
+            "explicacion": "죄송합니다 se usa para disculparse."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "괜찮아요.",
+            "opciones": ["Está bien.", "Gracias.", "Lo siento."],
+            "indiceCorrecto": 0,
+            "explicacion": "괜찮아요 tranquiliza a la otra persona."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "감사합니다.",
+                "romanizacion": "gamsahamnida.",
+                "espanol": "Gracias."
+              },
+              {
+                "id": "p2",
+                "coreano": "죄송합니다.",
+                "romanizacion": "joesonghamnida.",
+                "espanol": "Lo siento."
+              },
+              {
+                "id": "p3",
+                "coreano": "괜찮아요.",
+                "romanizacion": "gwaenchanayo.",
+                "espanol": "Está bien."
+              },
+              {
+                "id": "p4",
+                "coreano": "알겠습니다.",
+                "romanizacion": "algesseumnida.",
+                "espanol": "Entendido."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Gracias.",
+            "coreano": "감사합니다.",
+            "romanizacion": "gamsahamnida.",
+            "pista": "Es la forma formal en -합니다.",
+            "explicacion": "감사 significa agradecimiento."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "죄송___.",
+            "traduccion": "Lo siento.",
+            "respuesta": "합니다",
+            "explicacion": "합니다 es la terminación formal del verbo 하다."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "payload": {
+            "reglaNombre": "Verbos formales en -합니다",
+            "reglaFormula": "raíz del verbo + -ㅂ니다 / -습니다",
+            "contexto": "Agradecer con énfasis",
+            "palabras": ["정말", "감사합니다"],
+            "oracionCorrecta": "정말 감사합니다.",
+            "explicacion": "정말 significa de verdad y refuerza el agradecimiento."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "감사합니다.",
+            "romanizacion": "gamsahamnida.",
+            "traduccion": "Gracias."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "괜찮아요.",
+            "romanizacion": "gwaenchanayo.",
+            "traduccion": "Está bien."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Disculparte por llegar tarde",
+            "situacion": "Llegas tarde a una reunión con una persona mayor.",
+            "apertura": {
+              "coreano": "괜찮아요! 자리에 앉으세요.",
+              "romanizacion": "gwaenchanayo! jarie anjeuseyo.",
+              "traduccion": "¡No pasa nada! Tome asiento."
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Responde el test de la lección",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo se dice \"Gracias\" en la forma más formal?",
+                "tipo": "elegir",
+                "opciones": ["감사합니다.", "괜찮아요.", "알겠습니다."],
+                "respuesta": "감사합니다."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 죄송합니다?",
+                "tipo": "elegir",
+                "opciones": ["Lo siento.", "Entendido.", "Gracias."],
+                "respuesta": "Lo siento."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Entendido\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "알겠습니다."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 죄송___.",
+                "tipo": "escribir",
+                "respuesta": "합니다"
+              },
+              {
+                "id": "p5",
+                "enunciado": "Si alguien se disculpa contigo, respondes:",
+                "tipo": "elegir",
+                "opciones": ["괜찮아요.", "감사합니다.", "안녕히 계세요."],
+                "respuesta": "괜찮아요."
+              },
+              {
+                "id": "p6",
+                "enunciado": "¿Cuál de estas formas es la más formal?",
+                "tipo": "elegir",
+                "opciones": ["감사합니다.", "감사해요.", "고마워."],
+                "respuesta": "감사합니다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "saludos-5",
+      "titulo": "Presentación formal",
+      "dificultad": 2,
+      "orden": 5,
+      "tipo": "estandar",
+      "reglaSlug": "honorifico-si",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "처음 뵙겠습니다.",
+            "romanizacion": "cheoeum boepgetseumnida.",
+            "traduccion": "Encantado de conocerle.",
+            "nota": "Se usa en la primera presentación formal.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "잘 부탁드립니다.",
+            "romanizacion": "jal butakdeurimnida.",
+            "traduccion": "Cuento con usted.",
+            "nota": "Cierra una presentación formal.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "성함이 어떻게 되세요?",
+            "romanizacion": "seonghami eotteoke doeseyo?",
+            "traduccion": "¿Cómo se llama usted?",
+            "nota": "성함 es la forma respetuosa de nombre.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "처음 뵙겠습니다.",
+            "opciones": ["Encantado de conocerle.", "Cuento con usted.", "¿Cómo se llama usted?"],
+            "indiceCorrecto": 0,
+            "explicacion": "처음 significa por primera vez."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "성함이 어떻게 되세요?",
+            "opciones": ["¿Cómo se llama usted?", "¿De dónde es?", "Encantado de conocerle."],
+            "indiceCorrecto": 0,
+            "explicacion": "되세요 es la forma honorífica de 되다."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "처음 뵙겠습니다.",
+                "romanizacion": "cheoeum boepgetseumnida.",
+                "espanol": "Encantado de conocerle."
+              },
+              {
+                "id": "p2",
+                "coreano": "잘 부탁드립니다.",
+                "romanizacion": "jal butakdeurimnida.",
+                "espanol": "Cuento con usted."
+              },
+              {
+                "id": "p3",
+                "coreano": "성함이 어떻게 되세요?",
+                "romanizacion": "seonghami eotteoke doeseyo?",
+                "espanol": "¿Cómo se llama usted?"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "Encantado de conocerle.",
+            "coreano": "처음 뵙겠습니다.",
+            "romanizacion": "cheoeum boepgetseumnida.",
+            "pista": "Empieza con 처음.",
+            "explicacion": "뵙겠습니다 es la forma honorífica de conocer."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 8,
+          "payload": {
+            "reglaNombre": "Honorífico -시- en preguntas corteses",
+            "reglaFormula": "raíz del verbo + -시- + terminación",
+            "contexto": "Preguntar de dónde es con respeto",
+            "palabras": ["어디에서", "오셨어요?"],
+            "oracionCorrecta": "어디에서 오셨어요?",
+            "explicacion": "오셨어요 lleva -시- para respetar al interlocutor."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "성함이 어떻게 ___?",
+            "traduccion": "¿Cómo se llama usted?",
+            "respuesta": "되세요",
+            "explicacion": "되세요 es la forma honorífica de 되다."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "payload": {
+            "coreano": "처음 뵙겠습니다.",
+            "romanizacion": "cheoeum boepgetseumnida.",
+            "traduccion": "Encantado de conocerle."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 11,
+          "payload": {
+            "coreano": "잘 부탁드립니다.",
+            "romanizacion": "jal butakdeurimnida.",
+            "traduccion": "Cuento con usted."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 12,
+          "payload": {
+            "tema": "Primera reunión de trabajo",
+            "situacion": "Conoces a un colega coreano en una reunión.",
+            "apertura": {
+              "coreano": "안녕하세요. 성함이 어떻게 되세요?",
+              "romanizacion": "annyeonghaseyo. seonghami eotteoke doeseyo?",
+              "traduccion": "Hola. ¿Cómo se llama usted?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "payload": {
+            "instrucciones": "Responde el test de la lección",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo se dice \"Encantado de conocerle\"?",
+                "tipo": "elegir",
+                "opciones": ["처음 뵙겠습니다.", "잘 부탁드립니다.", "성함이 어떻게 되세요?"],
+                "respuesta": "처음 뵙겠습니다."
+              },
+              {
+                "id": "p2",
+                "enunciado": "Escribe \"Cuento con usted\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "잘 부탁드립니다."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Completa la frase: 성함이 어떻게 ___?",
+                "tipo": "escribir",
+                "respuesta": "되세요"
+              },
+              {
+                "id": "p4",
+                "enunciado": "¿Qué significa 성함이 어떻게 되세요?",
+                "tipo": "elegir",
+                "opciones": ["¿Cómo se llama usted?", "¿De dónde es?", "Encantado de conocerle."],
+                "respuesta": "¿Cómo se llama usted?"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué elemento marca el respeto en 오셨어요?",
+                "tipo": "elegir",
+                "opciones": ["-시-", "-에서", "-요"],
+                "respuesta": "-시-"
+              },
+              {
+                "id": "p6",
+                "enunciado": "Para cerrar una presentación formal dices:",
+                "tipo": "elegir",
+                "opciones": ["잘 부탁드립니다.", "괜찮아요.", "내일 봐요."],
+                "respuesta": "잘 부탁드립니다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

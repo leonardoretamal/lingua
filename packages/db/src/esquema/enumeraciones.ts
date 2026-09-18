@@ -20,4 +20,4 @@ export const tipoEjercicio = pgEnum('tipo_ejercicio', [
 
 export const formalidad = pgEnum('formalidad', ['formal', 'informal', 'a_mayor', 'a_amigo'])
 
-export const proveedorIa = pgEnum('proveedor_ia', ['deepseek', 'gemini', 'groq'])
+export const proveedorIa = pgEnum('proveedor_ia', ['deepseek', 'gemini', 'groq', 'nvidia', 'ling'])

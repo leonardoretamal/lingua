@@ -1,0 +1,402 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "supervivencia",
+  "lecciones": [
+    {
+      "slug": "supervivencia-1",
+      "titulo": "Frases de emergencia",
+      "dificultad": 1,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "terminacion-cortes-yo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "화장실이 어디예요?",
+            "romanizacion": "hwajangsiri eodiyeyo?",
+            "traduccion": "¿Dónde está el baño?",
+            "nota": "Se usa para preguntar por cualquier lugar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이해가 안 돼요.",
+            "romanizacion": "ihaega an dwaeyo.",
+            "traduccion": "No entiendo.",
+            "nota": "안 antes del verbo niega la frase.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "천천히 다시 말해 주세요.",
+            "romanizacion": "cheoncheonhi dasi malhae juseyo.",
+            "traduccion": "¿Puede repetir más despacio?",
+            "nota": "주세요 agrega el matiz de pedir un favor.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "천천히 다시 말해 주세요.",
+            "opciones": ["¿Puede repetir más despacio?", "¿Dónde está el baño?", "No entiendo."],
+            "indiceCorrecto": 0,
+            "explicacion": "천천히 significa despacio y 다시, otra vez."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "이해가 안 돼요.",
+            "opciones": ["No entiendo.", "¿Cuánto cuesta?", "¿Dónde está el baño?"],
+            "indiceCorrecto": 0,
+            "explicacion": "이해 significa comprensión y 돼요, funcionar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "화장실이 어디예요?",
+                "romanizacion": "hwajangsiri eodiyeyo?",
+                "espanol": "¿Dónde está el baño?"
+              },
+              {
+                "id": "p2",
+                "coreano": "이해가 안 돼요.",
+                "romanizacion": "ihaega an dwaeyo.",
+                "espanol": "No entiendo."
+              },
+              {
+                "id": "p3",
+                "coreano": "천천히 다시 말해 주세요.",
+                "romanizacion": "cheoncheonhi dasi malhae juseyo.",
+                "espanol": "¿Puede repetir más despacio?"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "No entiendo.",
+            "coreano": "이해가 안 돼요.",
+            "romanizacion": "ihaega an dwaeyo.",
+            "pista": "Empieza con 이해가 y usa 안.",
+            "explicacion": "안 se coloca justo antes del verbo."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "payload": {
+            "oracionConHueco": "이해가 ___ 돼요.",
+            "traduccion": "No entiendo.",
+            "respuesta": "안",
+            "explicacion": "El adverbio 안 niega la frase y va antes del verbo."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 9,
+          "payload": {
+            "traduccion": "¿Puede repetir más despacio?",
+            "palabras": ["천천히", "다시", "말해", "주세요"],
+            "oracionCorrecta": "천천히 다시 말해 주세요.",
+            "explicacion": "El orden es adverbio, adverbio, verbo y petición."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "payload": {
+            "coreano": "화장실이 어디예요?",
+            "romanizacion": "hwajangsiri eodiyeyo?",
+            "traduccion": "¿Dónde está el baño?"
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 11,
+          "payload": {
+            "coreano": "이해가 안 돼요.",
+            "romanizacion": "ihaega an dwaeyo.",
+            "traduccion": "No entiendo."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 12,
+          "payload": {
+            "tema": "Pedir ayuda en la calle",
+            "situacion": "Estás en Seúl y necesitas encontrar el baño.",
+            "apertura": {
+              "coreano": "네, 무슨 일이세요?",
+              "romanizacion": "ne, museun iriseyo?",
+              "traduccion": "Sí, ¿qué necesita?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "payload": {
+            "instrucciones": "Responde el test de la lección",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo se dice \"No entiendo\"?",
+                "tipo": "elegir",
+                "opciones": ["이해가 안 돼요.", "얼마예요?", "천천히 다시 말해 주세요."],
+                "respuesta": "이해가 안 돼요."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 화장실이 어디예요?",
+                "tipo": "elegir",
+                "opciones": ["¿Dónde está el baño?", "¿Cuánto cuesta?", "Mucho gusto."],
+                "respuesta": "¿Dónde está el baño?"
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"¿Puede repetir más despacio?\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "천천히 다시 말해 주세요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 이해가 ___ 돼요.",
+                "tipo": "escribir",
+                "respuesta": "안"
+              },
+              {
+                "id": "p5",
+                "enunciado": "Si no entiendes, ¿qué dices?",
+                "tipo": "elegir",
+                "opciones": ["이해가 안 돼요.", "반갑습니다.", "얼마예요?"],
+                "respuesta": "이해가 안 돼요."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "supervivencia-2",
+      "titulo": "En la calle",
+      "dificultad": 1,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "presente-progresivo-go-isseoyo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "얼마예요?",
+            "romanizacion": "eolmayeyo?",
+            "traduccion": "¿Cuánto cuesta?",
+            "nota": "Sirve para preguntar el precio de cualquier cosa.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "영어 할 줄 아세요?",
+            "romanizacion": "yeongeo hal jul aseyo?",
+            "traduccion": "¿Habla inglés?",
+            "nota": "할 줄 아세요 significa saber hacer algo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어를 배우고 있어요.",
+            "romanizacion": "hangugeoreul baeugo isseoyo.",
+            "traduccion": "Estoy aprendiendo coreano.",
+            "nota": "-고 있어요 indica una acción en curso.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "얼마예요?",
+            "opciones": ["¿Cuánto cuesta?", "¿Habla inglés?", "Estoy aprendiendo coreano."],
+            "indiceCorrecto": 0,
+            "explicacion": "얼마 pregunta por la cantidad o el precio."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "한국어를 배우고 있어요.",
+            "opciones": ["Estoy aprendiendo coreano.", "¿Habla inglés?", "¿Cuánto cuesta?"],
+            "indiceCorrecto": 0,
+            "explicacion": "배우다 es aprender y 한국어, idioma coreano."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "얼마예요?",
+                "romanizacion": "eolmayeyo?",
+                "espanol": "¿Cuánto cuesta?"
+              },
+              {
+                "id": "p2",
+                "coreano": "영어 할 줄 아세요?",
+                "romanizacion": "yeongeo hal jul aseyo?",
+                "espanol": "¿Habla inglés?"
+              },
+              {
+                "id": "p3",
+                "coreano": "한국어를 배우고 있어요.",
+                "romanizacion": "hangugeoreul baeugo isseoyo.",
+                "espanol": "Estoy aprendiendo coreano."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "¿Cuánto cuesta?",
+            "coreano": "얼마예요?",
+            "romanizacion": "eolmayeyo?",
+            "pista": "Es una pregunta corta de tres sílabas.",
+            "explicacion": "얼마예요 termina en -예요, la forma cortés de ser."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 8,
+          "payload": {
+            "reglaNombre": "Presente progresivo -고 있어요",
+            "reglaFormula": "raíz del verbo + -고 있어요",
+            "contexto": "Decir que estás aprendiendo coreano",
+            "palabras": ["한국어를", "배우고", "있어요"],
+            "oracionCorrecta": "한국어를 배우고 있어요.",
+            "explicacion": "배우다 pierde -다 y recibe -고 있어요."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "영어 할 줄 ___?",
+            "traduccion": "¿Habla inglés?",
+            "respuesta": "아세요",
+            "explicacion": "아세요 es la forma cortés de saber."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "payload": {
+            "coreano": "한국어를 배우고 있어요.",
+            "romanizacion": "hangugeoreul baeugo isseoyo.",
+            "traduccion": "Estoy aprendiendo coreano."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 11,
+          "payload": {
+            "coreano": "얼마예요?",
+            "romanizacion": "eolmayeyo?",
+            "traduccion": "¿Cuánto cuesta?"
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 12,
+          "payload": {
+            "tema": "Comprar en un mercado",
+            "situacion": "Quieres saber el precio de una camiseta.",
+            "apertura": {
+              "coreano": "어서 오세요! 뭘 찾으세요?",
+              "romanizacion": "eoseo oseyo! mwol chajeuseyo?",
+              "traduccion": "¡Bienvenido! ¿Qué busca?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "payload": {
+            "instrucciones": "Responde el test de la lección",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo se dice \"¿Cuánto cuesta?\"",
+                "tipo": "elegir",
+                "opciones": ["얼마예요?", "영어 할 줄 아세요?", "한국어를 배우고 있어요."],
+                "respuesta": "얼마예요?"
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 영어 할 줄 아세요?",
+                "tipo": "elegir",
+                "opciones": ["¿Habla inglés?", "Estoy aprendiendo coreano.", "¿Cuánto cuesta?"],
+                "respuesta": "¿Habla inglés?"
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Estoy aprendiendo coreano\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "한국어를 배우고 있어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 한국어를 배우고 ___.",
+                "tipo": "escribir",
+                "respuesta": "있어요"
+              },
+              {
+                "id": "p5",
+                "enunciado": "Para preguntar el precio de algo dices:",
+                "tipo": "elegir",
+                "opciones": ["얼마예요?", "이해가 안 돼요.", "천천히 다시 말해 주세요."],
+                "respuesta": "얼마예요?"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

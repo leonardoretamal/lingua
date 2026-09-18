@@ -1,0 +1,34 @@
+{
+  "slug": "origen-eseyo",
+  "nombre": "Origen con -에서",
+  "cefrLevel": "A1",
+  "formula": "lugar + 에서 + 왔어요 = vengo de ... · país + 사람이에요 = soy de ...",
+  "ejemplos": [
+    {
+      "coreano": "저는 멕시코에서 왔어요.",
+      "romanizacion": "jeoneun Meksiko-eseo wasseoyo.",
+      "traduccion": "Soy de México."
+    },
+    {
+      "coreano": "한국에서 왔어요.",
+      "romanizacion": "hangugeseo wasseoyo.",
+      "traduccion": "Vengo de Corea."
+    },
+    {
+      "coreano": "저는 콜롬비아 사람이에요.",
+      "romanizacion": "jeoneun Kolombia saramieyo.",
+      "traduccion": "Soy colombiano."
+    },
+    {
+      "coreano": "어디에서 오셨어요?",
+      "romanizacion": "eodieseo osyeosseoyo?",
+      "traduccion": "¿De dónde es? (formal)"
+    }
+  ],
+  "excepciones": [
+    "-에서 marca el origen, no el destino. El destino usa -에: 한국에 가요 (voy a Corea).",
+    "사람이에요 sirve para cualquier país: 콜롬비아 사람이에요, 한국 사람이에요."
+  ],
+  "comparacionEs": "El español usa la preposición 'de' antes del lugar. El coreano pone -에서 después del lugar y el verbo 왔어요 al final.",
+  "orden": 5
+}
