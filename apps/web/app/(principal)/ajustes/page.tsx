@@ -17,7 +17,7 @@ export default async function PaginaAjustes() {
     groq: variableIaDisponible('GROQ_API_KEY'),
     ling: variableIaDisponible('AI_GATEWAY_API_KEY'),
     cohere: variableIaDisponible('COHERE_API_KEY'),
-    tts: Boolean(process.env.VOICECAFE_TTS_URL),
+    tts: variableIaDisponible('GOOGLE_AI_API_KEY'),
   }
 
   return (

@@ -140,11 +140,11 @@ export function PanelProveedores({ integraciones }: PropsPanelProveedores) {
             )}
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span>VoiceCafe (texto a voz)</span>
+            <span>Gemini TTS (texto a voz)</span>
             {integraciones.tts ? (
               <Badge variant="secondary">Configurado</Badge>
             ) : (
-              <Badge variant="outline">Llega en la FASE 7</Badge>
+              <Badge variant="outline">Sin configurar</Badge>
             )}
           </div>
           <p className="text-xs text-muted-foreground">

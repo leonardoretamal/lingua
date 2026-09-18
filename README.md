@@ -18,7 +18,6 @@ App web para aprender idiomas con IA.
   - [GROQ_API_KEY](#groq_api_key)
   - [COHERE_API_KEY](#cohere_api_key)
   - [NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY](#next_public_supabase_url-y-next_public_supabase_anon_key)
-  - [VOICECAFE_TTS_URL](#voicecafe_tts_url)
   - [SENTRY_DSN](#sentry_dsn)
   - [NEXT_PUBLIC_VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY](#next_public_vapid_public_key-y-vapid_private_key)
 - [Comandos útiles](#comandos-útiles)
@@ -105,8 +104,9 @@ Reglas:
 - **Dónde se obtiene**: entra a https://aistudio.google.com/apikey con una cuenta de Google, pulsa Create API key y elige el proyecto.
 - **Capa gratuita**: sí, con límites de uso.
 - **Modelo**: `gemini-3.6-flash` con pensamiento mínimo. `gemini-2.5-flash` quedó retirado para cuentas nuevas.
+- **También cubre el TTS**: `/api/tts` usa la misma clave con `gemini-3.1-flash-tts-preview` para sintetizar las frases en coreano (voz `Kore`). Sin la clave, `/api/tts` responde 503 y el cliente usa la voz del navegador.
 - **Obligatoria**: sí, para las rutas que usan IA.
-- **Cómo verificar**: en Ajustes, Probar conexión en la tarjeta de Gemini.
+- **Cómo verificar**: en Ajustes, Probar conexión en la tarjeta de Gemini. Para el TTS, reproduce el audio de una presentación.
 
 ### GROQ_API_KEY
 
@@ -132,13 +132,6 @@ Reglas:
 - **Dónde se obtienen**: en el mismo proyecto de Supabase, Project Settings, API. Copia Project URL y la clave `anon public`.
 - **Obligatorias**: sí.
 - **Nota**: son valores públicos por diseño; aun así se mantienen solo en `.env` y nunca se escriben en el código.
-
-### VOICECAFE_TTS_URL
-
-- **Qué es**: URL del Worker de Cloudflare que sintetiza voz (VoiceCafe).
-- **Dónde se obtiene**: llega con la FASE 7 del proyecto; se despliega como Worker propio y se copia su URL.
-- **Obligatoria**: no, hasta la FASE 7. Mientras falte, `/api/tts` responde 503 y el cliente usa `speechSynthesis` del navegador.
-- **Cómo verificar**: reproducir el audio de una presentación funciona aunque la variable esté vacía (con la voz del navegador).
 
 ### SENTRY_DSN
 
