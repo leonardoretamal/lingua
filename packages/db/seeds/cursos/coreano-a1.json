@@ -7,20 +7,28 @@
   "targetLevel": "A1",
   "unidades": [
     {
-      "slug": "supervivencia",
-      "titulo": "Unidad 0: Supervivencia",
-      "descripcion": "Frases para resolver situaciones básicas en coreano.",
+      "slug": "alfabeto-coreano",
+      "titulo": "Unidad 0: El alfabeto coreano",
+      "descripcion": "Aprende a leer y escribir hangul desde cero, antes de cualquier frase.",
       "cefrLevel": "A1",
       "topikLevel": 1,
       "orden": 0
     },
     {
-      "slug": "saludos",
-      "titulo": "Unidad 1: Saludos",
-      "descripcion": "Saludar, presentarte y despedirte con cortesía.",
+      "slug": "supervivencia",
+      "titulo": "Unidad 1: Supervivencia",
+      "descripcion": "Frases para resolver situaciones básicas en coreano.",
       "cefrLevel": "A1",
       "topikLevel": 1,
       "orden": 1
+    },
+    {
+      "slug": "saludos",
+      "titulo": "Unidad 2: Saludos",
+      "descripcion": "Saludar, presentarte y despedirte con cortesía.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 2
     }
   ]
 }

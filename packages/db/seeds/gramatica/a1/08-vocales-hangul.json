@@ -1,0 +1,30 @@
+{
+  "slug": "vocales-hangul",
+  "nombre": "Vocales del hangul",
+  "cefrLevel": "A1",
+  "formula": "vocal vertical + consonante a la izquierda · vocal horizontal + consonante arriba",
+  "ejemplos": [
+    {
+      "coreano": "아이",
+      "romanizacion": "ai",
+      "traduccion": "niño"
+    },
+    {
+      "coreano": "오이",
+      "romanizacion": "oi",
+      "traduccion": "pepino"
+    },
+    {
+      "coreano": "우유",
+      "romanizacion": "uyu",
+      "traduccion": "leche"
+    }
+  ],
+  "excepciones": [
+    "ㅓ no existe en español: queda entre la a y la o, con la boca relajada.",
+    "ㅡ se pronuncia con los labios estirados, entre la u y la i."
+  ],
+  "comparacionEs": "Son diez sonidos vocálicos contra cinco del español. La clave es la forma de la letra: los trazos cortos marcan si el sonido se abre hacia adelante, hacia atrás o hacia arriba.",
+  "etimologia": "Las vocales se construyeron con tres trazos: el cielo (punto), la tierra (línea horizontal) y el humano (línea vertical).",
+  "orden": 1
+}

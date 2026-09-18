@@ -1,3 +1,4 @@
+export * from './alfabeto'
 export * from './fases'
 export * from './fonts'
 export * from './languages'

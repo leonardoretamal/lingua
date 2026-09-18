@@ -1,17 +1,25 @@
 'use client'
 
+import type { MotorVoz } from '@lingua/types'
 import { Button } from '@lingua/ui/components/button'
+import { EtiquetaMotorVoz } from '@lingua/ui/components/etiqueta-motor-voz'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from 'cn'
 import { Volume2Icon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
+interface ResultadoAudio {
+  url: string
+  motor: MotorVoz
+}
+
 interface PropsBotonAudio {
   texto: string
   urlAudio?: string
-  obtenerAudio?: (texto: string) => Promise<string | null>
+  obtenerAudio?: (texto: string) => Promise<ResultadoAudio | null>
   etiqueta?: string
   className?: string
+  mostrarMotor?: boolean
 }
 
 export function BotonAudio({
@@ -20,8 +28,10 @@ export function BotonAudio({
   obtenerAudio,
   etiqueta = 'Reproducir audio',
   className,
+  mostrarMotor = false,
 }: PropsBotonAudio) {
   const [reproduciendo, setReproduciendo] = useState(false)
+  const [motor, setMotor] = useState<MotorVoz | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const urlObjetoRef = useRef<string | null>(null)
 
@@ -56,11 +66,12 @@ export function BotonAudio({
       }
 
       if (obtenerAudio) {
-        const url = await obtenerAudio(texto)
+        const resultado = await obtenerAudio(texto)
 
-        if (url) {
-          urlObjetoRef.current = url
-          const audio = new Audio(url)
+        if (resultado) {
+          urlObjetoRef.current = resultado.url
+          setMotor(resultado.motor)
+          const audio = new Audio(resultado.url)
           audioRef.current = audio
           audio.onended = () => {
             setReproduciendo(false)
@@ -81,6 +92,7 @@ export function BotonAudio({
         return
       }
 
+      setMotor('navegador')
       const locucion = new SpeechSynthesisUtterance(texto)
       locucion.lang = 'ko-KR'
       locucion.onend = () => setReproduciendo(false)
@@ -105,15 +117,17 @@ export function BotonAudio({
   }
 
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size="icon"
-      aria-label={etiqueta}
-      onClick={() => void reproducir()}
-      className={cn(className)}
-    >
-      <Volume2Icon className={cn(reproduciendo && 'animate-pulse text-primary')} />
-    </Button>
+    <div className={cn('flex items-center gap-2', className)}>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        aria-label={etiqueta}
+        onClick={() => void reproducir()}
+      >
+        <Volume2Icon className={cn(reproduciendo && 'animate-pulse text-primary')} />
+      </Button>
+      {mostrarMotor && motor ? <EtiquetaMotorVoz motor={motor} /> : null}
+    </div>
   )
 }

@@ -1,5 +1,6 @@
 import type {
   MetadataProveedorIa,
+  MotorVoz,
   ProveedorIA,
   ResultadoCorreccionIa,
   ResultadoTestIa,
@@ -90,7 +91,9 @@ export async function transcribirAudio(archivo: Blob): Promise<string> {
   return resultado.data.texto
 }
 
-export async function sintetizarAudio(texto: string): Promise<string | null> {
+export async function sintetizarAudio(
+  texto: string,
+): Promise<{ url: string; motor: MotorVoz } | null> {
   try {
     const respuesta = await fetch('/api/tts', {
       method: 'POST',
@@ -108,7 +111,7 @@ export async function sintetizarAudio(texto: string): Promise<string | null> {
       return null
     }
 
-    return URL.createObjectURL(await respuesta.blob())
+    return { url: URL.createObjectURL(await respuesta.blob()), motor: 'gemini' }
   } catch {
     return null
   }

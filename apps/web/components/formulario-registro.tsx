@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { z } from 'zod'
 
 import { Button } from '@lingua/ui/components/button'
+import { CampoContrasena } from '@lingua/ui/components/campo-contrasena'
 import { Input } from '@lingua/ui/components/input'
 import { Label } from '@lingua/ui/components/label'
 import { toast } from '@lingua/ui/components/toast'
@@ -97,9 +98,8 @@ export function FormularioRegistro() {
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="contrasena">Contraseña</Label>
-        <Input
+        <CampoContrasena
           id="contrasena"
-          type="password"
           autoComplete="new-password"
           value={contrasena}
           onChange={(evento) => setContrasena(evento.target.value)}
@@ -109,9 +109,8 @@ export function FormularioRegistro() {
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="confirmacion">Confirmar contraseña</Label>
-        <Input
+        <CampoContrasena
           id="confirmacion"
-          type="password"
           autoComplete="new-password"
           value={confirmacion}
           onChange={(evento) => setConfirmacion(evento.target.value)}

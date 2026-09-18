@@ -1,0 +1,30 @@
+{
+  "slug": "sistema-hangul",
+  "nombre": "El sistema del hangul",
+  "cefrLevel": "A1",
+  "formula": "consonante + vocal = sílaba; en bloque horizontal o vertical según la vocal",
+  "ejemplos": [
+    {
+      "coreano": "아",
+      "romanizacion": "a",
+      "traduccion": "sílaba a"
+    },
+    {
+      "coreano": "나",
+      "romanizacion": "na",
+      "traduccion": "sílaba na"
+    },
+    {
+      "coreano": "물",
+      "romanizacion": "mul",
+      "traduccion": "agua"
+    }
+  ],
+  "excepciones": [
+    "El ㅇ al inicio de sílaba no suena, solo marca que no hay consonante real.",
+    "Una sílaba nunca empieza con vocal escrita: siempre lleva una consonante, aunque sea muda."
+  ],
+  "comparacionEs": "El español une letras en una línea. El coreano las agrupa en bloques cuadrados de dos o tres piezas, uno por sílaba. Leer hangul es como desarmar cada cuadrado.",
+  "etimologia": "El hangul lo creó el rey Sejong en 1443. Sus formas copian la boca y la lengua al hablar, por eso es uno de los alfabetos más fáciles de aprender.",
+  "orden": 0
+}

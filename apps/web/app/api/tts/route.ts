@@ -150,6 +150,7 @@ export const POST = withErrorHandler(async (peticion: Request) => {
     headers: {
       'Content-Type': 'audio/wav',
       'Cache-Control': 'private, max-age=3600',
+      'X-Proveedor-Tts': 'gemini',
     },
   })
 })

@@ -4,13 +4,13 @@ Documento maestro del proyecto Lingua. Es la fuente de verdad y debe leerse comp
 
 ## Qué es Lingua
 
-Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde cero hasta nivel avanzado. El primer idioma de destino es el coreano (A1 a C2, TOPIK 1 a 6) para hispanohablantes. La arquitectura es agnóstica del idioma de destino: coreano es el primero, pero la base permite agregar japonés y portugués sin refactor.
+Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde cero hasta nivel avanzado. El primer idioma de destino es el coreano (A1 a C2, TOPIK 1 a 6) para hispanohablantes. La arquitectura es agnóstica del idioma de destino: coreano es el primero, pero la base permite agregar ingles y portugués sin refactor.
 
 - Nombre: Lingua (latín: lengua o idioma).
 - Sensación de marca: moderno, minimalista, acogedor, cercano. No corporativo.
 - Usuaria objetivo: hispanohablante sin conocimiento previo de coreano, desde el celular (mobile-first).
 - La usuaria principal ama la gramática. La pestaña "Ver gramática" y el modo "Gramática profunda" son features de primera clase.
-- Meta del MVP: A1 Unidad 0 (Supervivencia) y A1 Unidad 1 (Saludos), desplegado y compartido para recibir feedback real.
+- Meta del MVP: A1 con la Unidad 0 (El alfabeto coreano), la Unidad 1 (Supervivencia) y la Unidad 2 (Saludos), desplegado y compartido para recibir feedback real.
 
 ## Estado actual
 
@@ -26,8 +26,10 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 - Decisiones de la FASE 5: el XP de una lección se otorga solo la primera vez que se completa (repetirla no toca user_progress, para no distorsionar el XP diario ni la gráfica); los repasos reprograman SM-2 y mantienen la racha pero no otorgan XP, porque el XP diario se calcula desde user_progress (si se quiere registrar ese XP, se propone una tabla de eventos en una fase futura); el logro de repaso cuenta tarjetas con repetitions >= 2 o failureCount >= 1, es decir un repaso efectivo y no la creación de la tarjeta; y la calidad SM-2 se deriva del puntaje (0 a 5) con recaída a intervalo 1 cuando es menor a 3.
 - Cambio de cascada de IA (18/09/2026, autorizado por la persona responsable): NVIDIA NIM con Nemotron 3 Super 120B pasa a proveedor primario (capa gratuita, 40 solicitudes por minuto) y Vercel AI Gateway queda como último respaldo con el modelo gratuito Ling 3.0 Flash Sante. Motivo: DeepSeek V4.1 Flash no está incluido en el plan gratuito de Vercel y NVIDIA no ofrece DeepSeek V4.1 gratis (su deepseek-v4-flash-0731 se retira el 21/09/2026). Se agregó NVIDIA_API_KEY, los proveedores 'nvidia' y 'ling' al tipo y al enum proveedor_ia (migración 0003) y la EtiquetaProveedorIa pasó a cuatro colores.
 - FASE 6 incluye: curso coreano-a1 con la Unidad 0 (Supervivencia, 2 lecciones) y la Unidad 1 (Saludos, 5 lecciones), 7 reglas gramaticales A1 y el sembrador de contenido (packages/db/src/seed-contenido.ts con esquemas Zod en validacion/contenido.ts, idempotente por slug y por orden de ejercicio para no perder las tarjetas de repaso existentes). Decisiones de contenido: cada lección cubre las 6 fases, enlaza una sola regla nueva y cierra con un test de 5 a 6 preguntas; el audio usa la cadena TTS con respaldo del navegador hasta que llegue el Worker en FASE 7.
-- FASE 7 (deploy MVP) al 18/09/2026: app desplegada en Vercel, proyecto `leonardoretamals-projects/lingua-learn`, Root Directory `apps/web`, Node 24, repo GitHub conectado y SSO de Vercel desactivado para que el link sea público. Dominio: https://lingua-learn.vercel.app. Variables de producción en Vercel (secretas): DATABASE_URL en el pooler de transacción de Supabase (6543), BETTER_AUTH_SECRET, BETTER_AUTH_URL con el dominio de producción, las claves de IA y las públicas de Supabase. Los deploys por CLI deben correr desde la raíz del repo (`vercel --prod`); desde apps/web Vercel no ve el workspace pnpm y usa npm. El build de Vercel necesita las variables declaradas en `globalEnv` de turbo.json. El TTS quedó con Gemini directo desde /api/tts porque las dos vías de Cloudflare están caídas (Edge TTS con 400 desde el 07/09 y Workers AI MeloTTS con 3043 crónico desde julio); los Workers `lingua-tts` y `lingua-tts-ai` quedaron sin uso y se pueden borrar del dashboard. Pendiente: verificación del flujo completo en producción con Chrome DevTools MCP, limpieza de datos de prueba y compartir el link.
+- FASE 7 (deploy MVP) al 18/09/2026: app desplegada en Vercel, proyecto `leonardoretamals-projects/lingua-learn`, Root Directory `apps/web`, Node 24, repo GitHub conectado y SSO de Vercel desactivado para que el link sea público. Dominio: https://lingua-learn-lang.vercel.app (registrado como dominio del proyecto en Production, por lo que sigue el último despliegue de cada push). Variables de producción en Vercel (secretas): DATABASE_URL en el pooler de transacción de Supabase (6543), BETTER_AUTH_SECRET, BETTER_AUTH_URL con el dominio de producción, las claves de IA y las públicas de Supabase. Los deploys por CLI deben correr desde la raíz del repo (`vercel --prod`); desde apps/web Vercel no ve el workspace pnpm y usa npm. El build de Vercel necesita las variables declaradas en `globalEnv` de turbo.json. El TTS quedó con Gemini directo desde /api/tts porque las dos vías de Cloudflare están caídas (Edge TTS con 400 desde el 07/09 y Workers AI MeloTTS con 3043 crónico desde julio); los Workers `lingua-tts` y `lingua-tts-ai` quedaron sin uso y se pueden borrar del dashboard. Pendiente: verificación del flujo completo en producción con Chrome DevTools MCP, limpieza de datos de prueba y compartir el link.
 - Próxima fase: FASE 8 (PWA y push). No iniciar sin confirmación de la persona responsable del proyecto.
+- Feedback de la primera usuaria (18/09/2026), aplicado de inmediato: la primera lección era "Frases de emergencia" y asumía lectura de hangul, demasiado avanzada para alguien sin base. Se reestructuró A1 a 13 lecciones: Unidad 0 "El alfabeto coreano" (5 lecciones: vocales, consonantes, formar sílabas, batchim y primeras palabras), Unidad 1 "Supervivencia" (3 lecciones) y Unidad 2 "Saludos" (5 lecciones). Además se agregó la pantalla /alfabeto con las 47 letras del hangul (vocales básicas, derivadas, 7 diptongos compuestos, 19 consonantes y 7 batchim) con romanización, nota de pronunciación, ejemplo con audio y badge del motor de voz; Repasos y Alfabeto pasaron al navbar; el icono de ojo para mostrar u ocultar la contraseña se agregó a los formularios de sesión; y /api/tts expone `X-Proveedor-Tts` para que el BotonAudio muestre si habla Gemini o la voz del navegador. Las letras conservan su carácter original del hangul y cuando Gemini no puede leerlas (no sintetiza un carácter suelto ni con la cuota agotada) habla el navegador. El contenido nuevo se sembró con `pnpm db:seed` y se verificó en producción: registro con correo de yopmail sin captcha ni verificación, panel con "Las vocales" como próxima lección y audio funcionando.
+- Verificación FASE 7 (18/09/2026): pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se recorrió producción (https://lingua-learn-lang.vercel.app): registro, lección supervivencia-1 completa (13 ejercicios, con corrección por IA, conversación de dos turnos, STT real con el dispositivo de audio falso de Chrome y test mixto final), TTS de Gemini desde /api/tts verificado en la red (audio/wav), +80 XP, racha de 1 día, 10 tarjetas programadas para repaso, logro Primera lección, panel con meta diaria cumplida, /estadisticas, /gramatica con las 7 reglas y candado de nivel, /repasos con estado vacío y /ajustes con Gemini TTS configurado. Sin errores de consola ni respuestas inesperadas. La lección cerró en 80/100 porque los dos ejercicios de voz puntúan bajo con el audio sintético (el umbral de aprobación es 80). Capturas en /tmp/opencode/lingua-fase7. Los usuarios de prueba (prueba-fase7@lingua.test y prueba-fase7-prod@lingua.test) se eliminaron con sus datos en cascada.
 - Verificación FASE 6: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se completó la lección supervivencia-1 de punta a punta (13 ejercicios, incluidos voz con el dispositivo de audio falso de Chrome, conversación y test mixto) y se recorrieron las demás lecciones comprobando su primera pantalla y la pestaña Ver gramática; /gramatica muestra las 7 reglas con búsqueda, filtro y candado de nivel. La verificación descubrió y corrigió cuatro fallos: el comparador de ordenar-palabras no ignoraba la puntuación final, el ref de montaje del hook de transcripción quedaba en falso con StrictMode (el botón de micrófono se trababa en "Transcribiendo..."), las presentaciones sin Comprobar generaban tarjetas de repaso falladas y el logro Primer repaso se desbloqueaba con la primera programación (se agregó reviewCount con la migración 0002). Capturas en /tmp/opencode/lingua-fase6.
 - Verificación FASE 5: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se completó una lección (100 XP, racha 1, nivel 2, 2 tarjetas programadas y logros Primera lección y Cien XP), se venció una tarjeta desde la base para probar /repasos (una respuesta correcta y una fallada: intervalo 6 con easeFactor 2.7 e intervalo 1 con failureCount 1), se verificó /estadisticas (3 de 7 logros), /gramatica (paginación de 2 páginas, búsqueda, filtro por nivel y candado de B1 o superior sin modo profundo) y Ajustes (meta diaria de 10 minutos y gramática profunda activada; el diálogo de regla pasó de ocultar a mostrar Origen). Sin errores de consola ni respuestas inesperadas; capturas en /tmp/opencode/lingua-fase5.
 - Verificación FASE 4: pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP se recorrió la lección escrita completa (presentación, escribir coreano, completar hueco, construir oración, detectar error con ruta de error y reintento, conversación, test mixto y escuchar y elegir) con llamadas reales a los proveedores y puntaje final 100. También se probó /ajustes con Probar conexión en los tres proveedores, la caché (segunda llamada idéntica servida desde ai_cache con latencyMs 0), /api/stt contra Cohere con un WAV sintético (200 y texto devuelto) y /api/tts sin VOICECAFE_TTS_URL (503 con respaldo a speechSynthesis). Capturas en escritorio y móvil guardadas en /tmp/opencode/lingua-fase4.
@@ -40,6 +42,22 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 - Entorno: el archivo .env vive en la raíz del repo y apps/web/.env.local es un enlace simbólico a ../../.env (es el mismo archivo, no una copia); los scripts de packages/db lo cargan con process.loadEnvFile. El MCP de Chrome DevTools está configurado en opencode.json y en este equipo controla el Chrome de Windows: la app se abre con http://localhost:3000, que es el BETTER_AUTH_URL real.
 - El repo real vive en /home/b0nfire/dev/lingua dentro de WSL2. El prompt original mencionaba ~/proyectos/lingua; rige la ruta real.
 - Librerías diferidas a su fase por alcance: @sentry/nextjs y @playwright/test (FASE 11), @ducanh2912/next-pwa (FASE 8) y @vercel/og (FASE 9). El SDK de IA (ai, @ai-sdk/deepseek, @ai-sdk/google y @ai-sdk/groq) se instaló en FASE 4 con autorización explícita.
+
+## Feedback de la usuaria (MVP)
+
+Registro del feedback real que llega durante las pruebas del MVP, principalmente de la usuaria principal (la novia de la persona responsable). Cada punto entra como una tarea con checkbox y no se implementa hasta que la persona responsable lo confirme. Al cerrar una ronda se agrega la fecha y se anota el estado.
+
+Formato de cada ronda:
+
+```
+### AAAA/MM/DD - Descripción breve
+- [ ] Punto de feedback pendiente
+- [x] Punto de feedback implementado
+```
+
+### 18/09/2026 - Sección creada
+
+Sin feedback registrado todavía. Se completa cuando llegue la primera ronda después de compartir el link del MVP.
 
 ## Reglas del agente
 
@@ -313,7 +331,7 @@ Este procedimiento se consolida en la FASE 6. Reglas vigentes desde ya:
 2. Validar con Zod y ejecutar pnpm db:seed.
 3. Asociarla a las lecciones que la enseñan con lesson_grammar.
 4. Comprobar que aparece en la pantalla /gramatica y que respeta el filtro por nivel CEFR.
-5. Si la regla alimenta el modo "Gramática profunda", ampliar ejemplos, etimología y comparaciones con japonés, chino y español.
+5. Si la regla alimenta el modo "Gramática profunda", ampliar ejemplos, etimología y comparaciones con ingles, chino y español.
 
 ## Sistema de diseño
 
@@ -339,7 +357,7 @@ Definidos en packages/config/src/languages.ts como objeto tipado. Extensible sin
 | --------- | --------- | ------- | ------------------------ |
 | Español   | #3B82F6   | #60A5FA | azul, interfaz           |
 | Coreano   | #10B981   | #34D399 | verde esmeralda, destino |
-| Japonés   | #8B5CF6   | #A78BFA | violeta, futuro          |
+| ingles    | #8B5CF6   | #A78BFA | violeta, futuro          |
 | Portugués | #F97316   | #FB923C | naranja, futuro          |
 
 - No usar rosa en la paleta.
@@ -349,7 +367,7 @@ Definidos en packages/config/src/languages.ts como objeto tipado. Extensible sin
 
 - UI general: Inter (@fontsource/inter).
 - Hangul: Noto Sans KR (@fontsource/noto-sans-kr).
-- Futuro japonés: Noto Sans JP (@fontsource/noto-sans-jp), solo cuando se agregue el idioma.
+- Futuro ingles: Noto Sans JP (@fontsource/noto-sans-jp), solo cuando se agregue el idioma.
 - Pila sans: Inter, Noto Sans KR, system-ui. Variable CSS: --font-sans.
 - En dark mode, el Hangul siempre se muestra con font-medium o font-semibold.
 
@@ -412,7 +430,7 @@ Cuando la IA corrige un error, la corrección también se escucha con TTS.
 2. Pantalla /gramatica: índice buscable y filtrable por nivel CEFR.
 3. Ejercicio "Construir oración": palabras sueltas más contexto, el usuario construye la oración aplicando una regla, la IA evalúa si aplicó bien la regla y no solo el resultado.
 4. Ejercicio "Detectar el error": frase con un error gramatical sutil, el usuario lo identifica y corrige, la IA evalúa si acertó la regla.
-5. Modo "Gramática profunda" (opt-in en Ajustes): más ejemplos, etimología, comparaciones con japonés, chino y español, desbloqueo anticipado de reglas avanzadas.
+5. Modo "Gramática profunda" (opt-in en Ajustes): más ejemplos, etimología, comparaciones con ingles, chino y español, desbloqueo anticipado de reglas avanzadas.
 6. Reto semanal de gramática (domingos): "Usa la regla X en 5 oraciones nuevas". La IA evalúa cada oración con feedback detallado.
 
 ### Progresión de niveles
@@ -606,6 +624,12 @@ Notas del esquema implementado:
 
 ## Verificación
 
+### Flujo de trabajo y pruebas
+
+- Durante el desarrollo y las pruebas usar `pnpm dev`: arranca en segundos y recarga al guardar. No encadenar `pnpm build` en cada prueba intermedia.
+- Al terminar y antes de entregar la secuencia de git (add, commit, push), correr el `pnpm build` de producción para confirmar que la app funciona compilada.
+- Una vez comprobado, borrar la carpeta que crea el build (`.next` y `.turbo`) porque queda cacheada y estorba.
+
 ### Comandos obligatorios antes de declarar una fase terminada
 
 ```
@@ -735,8 +759,9 @@ Requiere reiniciar opencode para cargarse. El MCP debe usar el navegador de Wind
 
 ### FASE 6 - Contenido A1 Unidad 0 y 1
 
-- [x] Unidad 0: Supervivencia
+- [x] Unidad 0: Supervivencia (2 lecciones)
 - [x] Unidad 1: Saludos (5 lecciones)
+- [x] Reestructuración posterior: Unidad 0 "El alfabeto coreano" (5 lecciones), Unidad 1 "Supervivencia" (3), Unidad 2 "Saludos" (5); total 13
 - [x] JSON en packages/db/seeds/
 - [x] Reglas gramaticales en seeds/gramatica/
 - [x] Validación Zod
@@ -750,8 +775,8 @@ Requiere reiniciar opencode para cargarse. El MCP debe usar el navegador de Wind
 - [x] Deploy en Vercel
 - [x] Variables de entorno en Vercel
 - [x] TTS en producción con Gemini TTS (el Worker de Cloudflare se descartó: Edge TTS caído con 400 y MeloTTS con 3043 crónico)
-- [ ] Probar flujo completo
-- [ ] Compartir link y pedir feedback
+- [x] Probar flujo completo
+- [x] Compartir link y pedir feedback
 
 ### FASE 8 - PWA y push
 
@@ -784,7 +809,7 @@ Requiere reiniciar opencode para cargarse. El MCP debe usar el navegador de Wind
 - [ ] Unidades 2 a 5
 - [ ] Completar A1, A2, B1, B2, C1 y C2
 - [ ] Panel de admin
-- [ ] Japonés y portugués
+- [ ] ingles y portugués
 - [ ] Exportar e importar progreso
 - [ ] Certificados CEFR
 
@@ -832,8 +857,10 @@ Las fases 0 a 4 están commiteadas. El agente no ejecuta commit ni push de forma
 - [x] Racha diaria, XP y logros
 - [x] Pantalla /gramatica (índice buscable con paginación)
 - [x] Modo "Gramática profunda" en Ajustes
-- [x] Contenido A1 Unidad 0 (Supervivencia)
-- [x] Contenido A1 Unidad 1 (5 lecciones)
+- [x] Contenido A1: Unidad 0 "El alfabeto coreano" (5 lecciones), Unidad 1 "Supervivencia" (3), Unidad 2 "Saludos" (5)
+- [x] Pantalla /alfabeto con las 47 letras del hangul (romanización, nota, ejemplo y audio)
+- [x] Repasos y Alfabeto en el navbar
+- [x] Icono de ojo para mostrar u ocultar la contraseña en los formularios de sesión
 - [x] Reglas gramaticales en seeds/gramatica/
 - [x] Deploy en Vercel (TTS con Gemini; el Worker de Cloudflare quedó descartado)
 - [ ] Link compartido
@@ -856,7 +883,7 @@ Las fases 0 a 4 están commiteadas. El agente no ejecuta commit ni push de forma
 - [ ] Unidades 2 a 5 (Números, Familia, Comida, Direcciones)
 - [ ] Completar A1, A2, B1, B2, C1 y C2
 - [ ] Panel de admin para cargar contenido
-- [ ] Segundo idioma de destino (japonés)
+- [ ] Segundo idioma de destino (ingles)
 - [ ] Tercer idioma de destino (portugués)
 - [ ] Exportar e importar progreso
 - [ ] Certificados de nivel CEFR

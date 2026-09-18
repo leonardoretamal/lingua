@@ -397,6 +397,227 @@
           }
         }
       ]
+    },
+    {
+      "slug": "supervivencia-3",
+      "titulo": "Comprar y pedir",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "estandar",
+      "reglaSlug": "verbos-formales-hamnida",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "얼마예요?",
+            "romanizacion": "eolmayeyo?",
+            "traduccion": "¿Cuánto cuesta?",
+            "nota": "Se usa en tiendas y mercados.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이거 주세요.",
+            "romanizacion": "igeo juseyo.",
+            "traduccion": "Deme esto, por favor.",
+            "nota": "주세요 pide un favor con cortesía.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "카드 돼요?",
+            "romanizacion": "kadeu dwaeyo?",
+            "traduccion": "¿Acepta tarjeta?",
+            "nota": "La palabra 카드 viene del inglés card.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "감사합니다.",
+            "romanizacion": "gamsahamnida.",
+            "traduccion": "Gracias.",
+            "nota": "Forma formal de agradecer.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "얼마예요?",
+            "opciones": ["¿Cuánto cuesta?", "¿Dónde está?", "¿Qué es?"],
+            "indiceCorrecto": 0,
+            "explicacion": "얼마 pregunta por el precio."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이거 주세요.",
+            "opciones": ["Deme esto, por favor.", "Gracias.", "¿Acepta tarjeta?"],
+            "indiceCorrecto": 0,
+            "explicacion": "이거 es esto y 주세요 es por favor."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "이거 ___.",
+            "traduccion": "Deme esto, por favor.",
+            "respuesta": "주세요",
+            "alternativas": ["주세요"],
+            "explicacion": "주세요 pide algo con cortesía."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "얼마예요?",
+                "romanizacion": "eolmayeyo?",
+                "espanol": "¿Cuánto cuesta?"
+              },
+              {
+                "id": "p2",
+                "coreano": "이거 주세요.",
+                "romanizacion": "igeo juseyo.",
+                "espanol": "Deme esto, por favor."
+              },
+              {
+                "id": "p3",
+                "coreano": "카드 돼요?",
+                "romanizacion": "kadeu dwaeyo?",
+                "espanol": "¿Acepta tarjeta?"
+              },
+              {
+                "id": "p4",
+                "coreano": "감사합니다.",
+                "romanizacion": "gamsahamnida.",
+                "espanol": "Gracias."
+              }
+            ],
+            "explicacion": "Frases para comprar."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "¿Cuánto cuesta?",
+            "palabras": ["얼마", "예요?"],
+            "oracionCorrecta": "얼마예요?",
+            "explicacion": "얼마 más 예요."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Gracias.",
+            "coreano": "감사합니다.",
+            "romanizacion": "gamsahamnida.",
+            "pista": "Frase hecha, se escribe tal cual."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "coreano": "얼마예요?",
+            "romanizacion": "eolmayeyo?",
+            "traduccion": "¿Cuánto cuesta?"
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "tema": "Comprar en una tienda",
+            "situacion": "Estás en una tienda de Seúl y quieres comprar algo.",
+            "apertura": {
+              "coreano": "어서 오세요! 무엇을 찾으세요?",
+              "romanizacion": "eoseo oseyo! mueoseul chajeuseyo?",
+              "traduccion": "¡Bienvenido! ¿Qué busca?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa las frases para comprar.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo preguntas el precio?",
+                "tipo": "elegir",
+                "opciones": ["얼마예요?", "감사합니다.", "이거 주세요."],
+                "respuesta": "얼마예요?",
+                "explicacion": "얼마 pregunta el precio."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 감사합니다?",
+                "tipo": "elegir",
+                "opciones": ["Gracias.", "Hola.", "Adiós."],
+                "respuesta": "Gracias.",
+                "explicacion": "Es la forma formal de agradecer."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la frase Deme esto, por favor.",
+                "tipo": "escribir",
+                "respuesta": "이거 주세요.",
+                "explicacion": "이거 es esto y 주세요 es por favor."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Cómo preguntas si aceptan tarjeta?",
+                "tipo": "elegir",
+                "opciones": ["카드 돼요?", "얼마예요?", "주세요."],
+                "respuesta": "카드 돼요?",
+                "explicacion": "카드 es tarjeta y 돼요 pregunta si es posible."
+              },
+              {
+                "id": "q5",
+                "enunciado": "Escribe la palabra gracias.",
+                "tipo": "escribir",
+                "respuesta": "감사합니다.",
+                "explicacion": "감사합니다 es gracias en formal."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

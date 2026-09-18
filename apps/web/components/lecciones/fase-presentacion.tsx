@@ -25,6 +25,7 @@ export function FasePresentacion({ payload }: PropsFasePresentacion) {
             texto={payload.coreano}
             urlAudio={payload.audioUrl}
             obtenerAudio={sintetizarAudio}
+            mostrarMotor
           />
           {payload.formalidad ? <EtiquetaFormalidad formalidad={payload.formalidad} /> : null}
         </div>
