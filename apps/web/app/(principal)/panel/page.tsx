@@ -1,65 +1,51 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
-import { Suspense } from 'react'
 
+import { BarraProgreso } from '@/components/panel/barra-progreso'
+import { MapaRecorrido } from '@/components/panel/mapa-recorrido'
+import { obtenerMapaCurso } from '@/lib/panel'
 import { obtenerSesion } from '@/lib/sesion'
-
-import { TarjetaCargando } from '@/components/panel/tarjeta-cargando'
-import { TarjetaGrafica } from '@/components/panel/tarjeta-grafica'
-import { TarjetaMetaDiaria } from '@/components/panel/tarjeta-meta-diaria'
-import { TarjetaProximaLeccion } from '@/components/panel/tarjeta-proxima-leccion'
-import { TarjetaRacha } from '@/components/panel/tarjeta-racha'
-import { TarjetaRepasos } from '@/components/panel/tarjeta-repasos'
-import { TarjetaXp } from '@/components/panel/tarjeta-xp'
 
 export const metadata: Metadata = {
   title: 'Panel',
 }
 
-interface PropsPaginaPanel {
-  searchParams: Promise<{ rango?: string }>
-}
-
-export default async function PaginaPanel({ searchParams }: PropsPaginaPanel) {
-  const { rango } = await searchParams
-  const dias = rango === '30' ? 30 : 7
+export default async function PaginaPanel() {
   const sesion = await obtenerSesion()
 
   if (!sesion) {
     redirect('/iniciar-sesion')
   }
 
-  const usuarioId = sesion.user.id
+  const mapa = await obtenerMapaCurso(sesion.user.id)
+
+  if (!mapa) {
+    redirect('/iniciar-sesion')
+  }
+
+  const porcentaje =
+    mapa.leccionesTotales > 0 ? mapa.leccionesCompletadas / mapa.leccionesTotales : 0
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Hola, {sesion.user.name}</h1>
-        <p className="text-sm text-muted-foreground">Este es tu resumen de hoy.</p>
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl font-semibold tracking-tight">Hola, {sesion.user.name}</h1>
+          <p className="text-sm text-muted-foreground">
+            {mapa.cursoTitulo}: sigue tu recorrido y toca cualquier lección para repasarla.
+          </p>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <span>Avance del nivel {mapa.nivelCefr}</span>
+            <span>
+              {mapa.leccionesCompletadas} de {mapa.leccionesTotales} lecciones
+            </span>
+          </div>
+          <BarraProgreso progreso={porcentaje} />
+        </div>
       </div>
-      <section
-        aria-label="Resumen de progreso"
-        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
-      >
-        <Suspense fallback={<TarjetaCargando titulo="Racha" />}>
-          <TarjetaRacha usuarioId={usuarioId} />
-        </Suspense>
-        <Suspense fallback={<TarjetaCargando titulo="Experiencia" />}>
-          <TarjetaXp usuarioId={usuarioId} />
-        </Suspense>
-        <Suspense fallback={<TarjetaCargando titulo="Meta diaria" />}>
-          <TarjetaMetaDiaria usuarioId={usuarioId} />
-        </Suspense>
-        <Suspense fallback={<TarjetaCargando titulo="Próxima lección" />}>
-          <TarjetaProximaLeccion usuarioId={usuarioId} />
-        </Suspense>
-        <Suspense fallback={<TarjetaCargando titulo="Repasos" />}>
-          <TarjetaRepasos usuarioId={usuarioId} />
-        </Suspense>
-      </section>
-      <Suspense fallback={<TarjetaCargando titulo="Actividad" />}>
-        <TarjetaGrafica usuarioId={usuarioId} dias={dias} />
-      </Suspense>
+      <MapaRecorrido mapa={mapa} />
     </div>
   )
 }

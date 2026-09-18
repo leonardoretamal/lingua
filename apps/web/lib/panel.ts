@@ -1,7 +1,7 @@
-import { and, eq, gte, isNull, lte, notInArray, sql } from 'drizzle-orm'
+import { and, asc, eq, gte, isNull, lte, notInArray, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
-import { lessons, reviewCards, units, userProgress } from '@lingua/db'
+import { courses, lessons, reviewCards, units, userProgress } from '@lingua/db'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
 
@@ -23,6 +23,181 @@ export interface ProximaLeccion {
   slug: string
   dificultad: number
   unidadTitulo: string
+}
+
+export type EstadoLeccion = 'completada' | 'actual' | 'bloqueada'
+
+export interface NodoLeccion {
+  id: string
+  slug: string
+  titulo: string
+  orden: number
+  dificultad: number
+  tipo: string
+  estado: EstadoLeccion
+  esPruebaNivel: boolean
+  puntaje: number | null
+}
+
+export interface UnidadMapa {
+  id: string
+  slug: string
+  titulo: string
+  descripcion: string | null
+  nivelCefr: string
+  orden: number
+  lecciones: NodoLeccion[]
+  completadas: number
+  total: number
+  pruebaDesbloqueada: boolean
+}
+
+export interface MapaCurso {
+  cursoTitulo: string
+  nivelCefr: string
+  unidades: UnidadMapa[]
+  leccionesCompletadas: number
+  leccionesTotales: number
+}
+
+export async function obtenerMapaCurso(usuarioId: string): Promise<MapaCurso | null> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const [curso] = await baseDeDatos
+    .select({
+      id: courses.id,
+      titulo: courses.title,
+      nivelCefr: courses.targetLevel,
+    })
+    .from(courses)
+    .where(eq(courses.isActive, true))
+    .orderBy(asc(courses.createdAt))
+    .limit(1)
+
+  if (!curso) {
+    return null
+  }
+
+  const filasUnidades = await baseDeDatos
+    .select({
+      id: units.id,
+      slug: units.slug,
+      titulo: units.titulo,
+      descripcion: units.descripcion,
+      nivelCefr: units.cefrLevel,
+      orden: units.orden,
+    })
+    .from(units)
+    .where(eq(units.courseId, curso.id))
+    .orderBy(asc(units.orden))
+
+  const filasLecciones = await baseDeDatos
+    .select({
+      id: lessons.id,
+      unitId: lessons.unitId,
+      slug: lessons.slug,
+      titulo: lessons.titulo,
+      orden: lessons.orden,
+      dificultad: lessons.difficulty,
+      tipo: lessons.tipo,
+    })
+    .from(lessons)
+    .innerJoin(units, eq(lessons.unitId, units.id))
+    .where(and(eq(units.courseId, curso.id), isNull(lessons.deletedAt)))
+    .orderBy(asc(units.orden), asc(lessons.orden))
+
+  const filasProgreso = await baseDeDatos
+    .select({
+      lessonId: userProgress.lessonId,
+      completada: userProgress.completed,
+      puntaje: userProgress.score,
+    })
+    .from(userProgress)
+    .where(and(eq(userProgress.userId, usuarioId), eq(userProgress.completed, true)))
+
+  const progresoPorLeccion = new Map(filasProgreso.map((fila) => [fila.lessonId, fila.puntaje]))
+
+  const leccionesPorUnidad = new Map<string, typeof filasLecciones>()
+
+  for (const leccion of filasLecciones) {
+    const acumuladas = leccionesPorUnidad.get(leccion.unitId) ?? []
+    acumuladas.push(leccion)
+    leccionesPorUnidad.set(leccion.unitId, acumuladas)
+  }
+
+  let leccionesCompletadas = 0
+  let leccionesTotales = 0
+  let indiceActualConsumido = false
+  const unidadesMapa: UnidadMapa[] = []
+
+  for (const unidad of filasUnidades) {
+    const leccionesUnidad = leccionesPorUnidad.get(unidad.id) ?? []
+    const normales = leccionesUnidad.filter((leccion) => leccion.tipo !== 'prueba-nivel')
+
+    const completadasNormales = normales.filter((leccion) =>
+      progresoPorLeccion.has(leccion.id),
+    ).length
+    const pruebaDesbloqueada = normales.length > 0 && completadasNormales === normales.length
+
+    const nodos: NodoLeccion[] = []
+    let actualAsignada = false
+
+    for (const leccion of leccionesUnidad) {
+      const puntaje = progresoPorLeccion.get(leccion.id)
+      const completada = puntaje !== undefined
+      const esPrueba = leccion.tipo === 'prueba-nivel'
+      const desbloqueadaParaAvanzar = esPrueba ? pruebaDesbloqueada : true
+      let estado: EstadoLeccion
+
+      if (completada) {
+        estado = 'completada'
+      } else if (!indiceActualConsumido && !actualAsignada && desbloqueadaParaAvanzar) {
+        estado = 'actual'
+        actualAsignada = true
+        indiceActualConsumido = true
+      } else {
+        estado = 'bloqueada'
+      }
+
+      if (completada) {
+        leccionesCompletadas += 1
+      }
+
+      leccionesTotales += 1
+      nodos.push({
+        id: leccion.id,
+        slug: leccion.slug,
+        titulo: leccion.titulo,
+        orden: leccion.orden,
+        dificultad: leccion.dificultad,
+        tipo: leccion.tipo,
+        estado,
+        esPruebaNivel: esPrueba,
+        puntaje: puntaje ?? null,
+      })
+    }
+
+    unidadesMapa.push({
+      id: unidad.id,
+      slug: unidad.slug,
+      titulo: unidad.titulo,
+      descripcion: unidad.descripcion,
+      nivelCefr: unidad.nivelCefr,
+      orden: unidad.orden,
+      lecciones: nodos,
+      completadas: completadasNormales,
+      total: normales.length,
+      pruebaDesbloqueada,
+    })
+  }
+
+  return {
+    cursoTitulo: curso.titulo,
+    nivelCefr: curso.nivelCefr,
+    unidades: unidadesMapa,
+    leccionesCompletadas,
+    leccionesTotales,
+  }
 }
 
 export async function obtenerUsuarioXp(usuarioId: string): Promise<ResumenXp> {

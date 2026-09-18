@@ -12,10 +12,10 @@ import { redirect } from 'next/navigation'
 import { ListaLogros } from '@/components/estadisticas/lista-logros'
 import { TarjetasResumen } from '@/components/estadisticas/tarjetas-resumen'
 import { GraficaXp } from '@/components/panel/grafica-xp'
+import { TarjetaMetaDiaria } from '@/components/panel/tarjeta-meta-diaria'
 import { obtenerXpPorDia } from '@/lib/panel'
 import { obtenerEstadisticas } from '@/lib/progreso'
 import { obtenerSesion } from '@/lib/sesion'
-
 export const metadata: Metadata = {
   title: 'Estadísticas',
 }
@@ -39,6 +39,7 @@ export default async function PaginaEstadisticas() {
         <p className="text-sm text-muted-foreground">Tu progreso de los últimos 30 días.</p>
       </div>
       <TarjetasResumen estadisticas={estadisticas} />
+      <TarjetaMetaDiaria usuarioId={sesion.user.id} />
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
