@@ -22,6 +22,9 @@ export async function Encabezado() {
             <span className="hidden max-w-40 truncate text-sm text-muted-foreground sm:inline">
               {sesion.user.name}
             </span>
+            <Button size="sm" nativeButton={false} render={<Link href="/panel" />}>
+              Ir a la app
+            </Button>
             <BotonCerrarSesion />
           </>
         ) : (

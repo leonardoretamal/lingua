@@ -26,11 +26,11 @@ export default async function PaginaIniciarSesion({ searchParams }: PropsPaginaI
   const [sesion, { destino }] = await Promise.all([obtenerSesion(), searchParams])
 
   if (sesion) {
-    redirect('/')
+    redirect('/panel')
   }
 
   const destinoSeguro =
-    destino && destino.startsWith('/') && !destino.startsWith('//') ? destino : '/'
+    destino && destino.startsWith('/') && !destino.startsWith('//') ? destino : '/panel'
 
   return (
     <main className="flex min-h-dvh items-center justify-center px-4 py-10">

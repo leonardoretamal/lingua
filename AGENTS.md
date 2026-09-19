@@ -56,9 +56,10 @@ Formato de cada ronda:
 - [x] Punto de feedback implementado
 ```
 
-### 18/09/2026 - Sección creada
+### 18/09/2026 - Primera ronda
 
-Sin feedback registrado todavía. Se completa cuando llegue la primera ronda después de compartir el link del MVP.
+- [ ] Creación de usuario con correo y validación por enlace: quien se registra debe recibir un correo de verificación y confirmarlo antes de poder usar la app.
+- [x] Navegación de entrada: al registrarse o iniciar sesión se entra directo a /panel, y la portada muestra el botón "Ir a la app" cuando ya hay sesión (antes se quedaba en `/` sin forma clara de entrar).
 
 ## Reglas del agente
 

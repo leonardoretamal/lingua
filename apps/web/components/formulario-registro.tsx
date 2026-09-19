@@ -50,7 +50,7 @@ export function FormularioRegistro() {
       throw new Error(traducirErrorAutenticacion(errorAutenticacion.message ?? ''))
     }
 
-    enrutador.push('/')
+    enrutador.push('/panel')
     enrutador.refresh()
   })
 

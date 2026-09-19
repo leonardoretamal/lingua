@@ -1,6 +1,13 @@
-import { Encabezado } from '@/components/encabezado'
+import Link from 'next/link'
 
-export default function PaginaInicio() {
+import { Button } from '@lingua/ui/components/button'
+
+import { Encabezado } from '@/components/encabezado'
+import { obtenerSesion } from '@/lib/sesion'
+
+export default async function PaginaInicio() {
+  const sesion = await obtenerSesion()
+
   return (
     <div className="flex min-h-dvh flex-col">
       <Encabezado />
@@ -15,6 +22,15 @@ export default function PaginaInicio() {
           Frases útiles para el día a día y gramática explicada a fondo, pensadas para
           hispanohablantes.
         </p>
+        {sesion ? (
+          <Button nativeButton={false} render={<Link href="/panel" />}>
+            Ir a la app
+          </Button>
+        ) : (
+          <Button nativeButton={false} render={<Link href="/registro" />}>
+            Empieza ahora
+          </Button>
+        )}
       </main>
       <footer className="px-4 py-6 text-center text-xs text-muted-foreground sm:px-6">
         Lingua

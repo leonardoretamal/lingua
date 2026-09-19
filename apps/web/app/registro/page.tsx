@@ -22,7 +22,7 @@ export default async function PaginaRegistro() {
   const sesion = await obtenerSesion()
 
   if (sesion) {
-    redirect('/')
+    redirect('/panel')
   }
 
   return (
