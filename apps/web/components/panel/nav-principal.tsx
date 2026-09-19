@@ -80,7 +80,7 @@ export function NavPrincipal() {
       </aside>
       <nav
         aria-label="Navegación principal móvil"
-        className="fixed inset-x-0 bottom-0 z-40 flex border-t bg-background/95 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t bg-background/95 px-2 backdrop-blur md:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {ENLACES.map((enlace) => {
           const activo = ruta.startsWith(enlace.href)
@@ -90,7 +90,7 @@ export function NavPrincipal() {
               <span
                 key={enlace.href}
                 aria-disabled="true"
-                className="flex flex-1 flex-col items-center gap-1 py-2 text-xs text-muted-foreground"
+                className="flex min-w-16 shrink-0 grow basis-20 flex-col items-center gap-1 py-2 text-xs text-muted-foreground"
               >
                 <enlace.icono className="size-5" aria-hidden="true" />
                 {enlace.etiqueta}
@@ -104,7 +104,7 @@ export function NavPrincipal() {
               href={enlace.href}
               aria-current={activo ? 'page' : undefined}
               className={cn(
-                'flex flex-1 flex-col items-center gap-1 py-2 text-xs font-medium transition-colors',
+                'flex min-w-16 shrink-0 grow basis-20 flex-col items-center gap-1 py-2 text-xs font-medium transition-colors',
                 activo ? 'text-primary' : 'text-muted-foreground',
               )}
             >

@@ -28,13 +28,13 @@ export default function ErrorGlobal({ error, reset }: PropsErrorGlobal) {
           }}
         >
           <h1 style={{ fontSize: '1.25rem', fontWeight: 600 }}>Algo salió mal</h1>
-          <p style={{ color: '#71717a', maxWidth: '24rem' }}>
+          <p style={{ color: '#475569', maxWidth: '24rem' }}>
             Ocurrió un error inesperado. Intenta de nuevo.
           </p>
           <button
             onClick={reset}
             style={{
-              border: '1px solid #e4e4e7',
+              border: '1px solid #D1E7DD',
               borderRadius: '0.5rem',
               cursor: 'pointer',
               padding: '0.5rem 1rem',

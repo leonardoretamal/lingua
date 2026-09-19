@@ -2,6 +2,26 @@
 
 Documento maestro del proyecto Lingua. Es la fuente de verdad y debe leerse completo al inicio de cada sesión de trabajo. Su cumplimiento se hereda automáticamente a cualquier prompt que lo referencie. El agente debe consultarlo antes de tocar código, cargar las skills relevantes según el stack detectado y aplicar únicamente las reglas condicionales activas.
 
+## Lectura obligatoria
+
+Antes de escribir, modificar o revisar cualquier UI, el agente DEBE leer `design.md`.
+
+`design.md` es la única fuente de verdad del sistema de diseño visual de la app:
+
+- Paleta oficial de los modos White y Black en formato HSL para shadcn/ui.
+- Tokens semánticos de shadcn/ui.
+- Variables CSS de `packages/ui/src/styles/globals.css`.
+- Mapeo de Tailwind v4.
+- Reglas de contraste, proporción y uso semántico.
+
+Reglas no negociables:
+
+1. Leer `design.md` siempre antes de tocar UI.
+2. Usar solo tokens de shadcn y Tailwind (`bg-background`, `text-foreground`, `bg-primary`, etc.).
+3. No hardcodear HEX ni colores arbitrarios.
+4. Respetar el modo oscuro por clase `dark` en `<html>`.
+5. Si falta un color, proponerlo y actualizar `design.md` y `globals.css` antes de usarlo.
+
 ## Qué es Lingua
 
 Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde cero hasta nivel avanzado. El primer idioma de destino es el coreano (A1 a C2, TOPIK 1 a 6) para hispanohablantes. La arquitectura es agnóstica del idioma de destino: coreano es el primero, pero la base permite agregar ingles y portugués sin refactor.
@@ -346,9 +366,11 @@ Este procedimiento se consolida en la FASE 6. Reglas vigentes desde ya:
 ### Tema
 
 - Dark y light con next-themes (attribute class, default system).
-- Variables CSS en packages/ui/src/styles/globals.css (estilo shadcn).
-- Dark: fondo #0A0A0A, texto #FAFAFA.
-- Light: fondo #FAFAFA, texto #18181B.
+- Variables CSS en packages/ui/src/styles/globals.css (estilo shadcn), en formato HSL.
+- Los colores se rigen por `design.md`, que es la fuente de verdad.
+- Modo White (light): fondo #F7FBF8 y marca verde #15803D.
+- Modo Black (dark): fondo #0B0B0F y marca morada #7C3AED.
+- Tailwind es v4: no hay tailwind.config.ts. El mapeo de tokens a utilidades vive en `@theme inline` de globals.css y cada color se expone como `hsl(var(--token))`.
 - Motion: solo en transiciones, celebraciones y feedback. Nunca constante.
 
 ### Colores por idioma
