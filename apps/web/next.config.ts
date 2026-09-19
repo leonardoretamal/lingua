@@ -10,6 +10,7 @@ const conPwa = withSerwistInit({
   disable: process.env.NODE_ENV === 'development',
   cacheOnNavigation: false,
   additionalPrecacheEntries: [{ url: '/~offline', revision }],
+  exclude: [/^static\/media\//],
 })
 
 const configuracionNext: NextConfig = {
