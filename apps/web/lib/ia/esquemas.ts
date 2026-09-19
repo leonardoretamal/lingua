@@ -1,6 +1,8 @@
 import type {
   MetadataProveedorIa,
   ResultadoCorreccionIa,
+  ResultadoDiarioIa,
+  ResultadoRetoIa,
   ResultadoTestIa,
   RespuestaConversacion,
 } from '@lingua/types'
@@ -76,6 +78,29 @@ export const esquemaResultadoTestIa: z.ZodType<ResultadoTestIa> = z.object({
       feedback: z.string().min(1),
     }),
   ),
+})
+
+export const esquemaResultadoDiarioIa: z.ZodType<ResultadoDiarioIa> = z.object({
+  correction: z.string().min(1),
+  feedback: z.string().min(1),
+  score: z.number().int().min(0).max(100),
+  sugerencia: z.string().optional(),
+})
+
+export const esquemaResultadoRetoIa: z.ZodType<ResultadoRetoIa> = z.object({
+  oraciones: z
+    .array(
+      z.object({
+        indice: z.number().int().min(1),
+        correcto: z.boolean(),
+        puntaje: z.number().int().min(0).max(100),
+        feedback: z.string().min(1),
+      }),
+    )
+    .min(1)
+    .max(10),
+  resumen: z.string().min(1),
+  puntaje: z.number().int().min(0).max(100),
 })
 
 export const esquemaSolicitudConversacion = z.object({

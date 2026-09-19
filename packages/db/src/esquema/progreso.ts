@@ -48,6 +48,7 @@ export const userXp = pgTable('user_xp', {
   level: integer('level').notNull().default(1),
   streak: integer('streak').notNull().default(0),
   streakFreezes: integer('streak_freezes').notNull().default(0),
+  streakFreezeMonth: text('streak_freeze_month'),
   lastPracticeDate: date('last_practice_date'),
   dailyGoalMinutes: integer('daily_goal_minutes').notNull().default(5),
   deepGrammarMode: boolean('deep_grammar_mode').notNull().default(false),

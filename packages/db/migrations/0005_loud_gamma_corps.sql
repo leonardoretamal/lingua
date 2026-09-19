@@ -1,0 +1,1 @@
+ALTER TABLE "user_xp" ADD COLUMN "streak_freeze_month" text;

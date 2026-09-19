@@ -48,30 +48,58 @@ export interface RepasoPendiente {
   nivelCefr: NivelCEFR
 }
 
+export const CONGELADAS_POR_MES = 2
+
 function fechaUtcActual(): Temporal.PlainDate {
   return Temporal.Now.instant().toZonedDateTimeISO('UTC').toPlainDate()
+}
+
+function mesUtcActual(fecha: Temporal.PlainDate): string {
+  return `${fecha.year}-${String(fecha.month).padStart(2, '0')}`
+}
+
+interface ResumenXpRacha {
+  xpTotal: number
+  nivel: number
+  racha: number
+  congeladaUsada: boolean
 }
 
 async function actualizarXpYRacha(
   tx: Transaccion,
   usuarioId: string,
   xpOtorgado: number,
-): Promise<{ xpTotal: number; nivel: number; racha: number }> {
+): Promise<ResumenXpRacha> {
   const hoy = fechaUtcActual()
+  const mesActual = mesUtcActual(hoy)
   const fila = await tx.query.userXp.findFirst({
     where: (campos, operadores) => operadores.eq(campos.userId, usuarioId),
   })
 
   let racha = 1
+  let congeladas = CONGELADAS_POR_MES
+  let congeladaUsada = false
 
-  if (fila?.lastPracticeDate) {
-    const ultimaPractica = Temporal.PlainDate.from(fila.lastPracticeDate)
-    const diferencia = ultimaPractica.until(hoy).days
+  if (fila) {
+    congeladas = fila.streakFreezeMonth === mesActual ? fila.streakFreezes : CONGELADAS_POR_MES
 
-    if (diferencia === 0) {
-      racha = fila.streak
-    } else if (diferencia === 1) {
-      racha = fila.streak + 1
+    if (fila.lastPracticeDate) {
+      const ultimaPractica = Temporal.PlainDate.from(fila.lastPracticeDate)
+      const diferencia = ultimaPractica.until(hoy).days
+
+      if (diferencia === 0) {
+        racha = fila.streak
+      } else if (diferencia === 1) {
+        racha = fila.streak + 1
+      } else {
+        const necesarias = diferencia - 1
+
+        if (congeladas >= necesarias) {
+          congeladas -= necesarias
+          racha = fila.streak
+          congeladaUsada = true
+        }
+      }
     }
   }
 
@@ -82,6 +110,8 @@ async function actualizarXpYRacha(
     level: nivel,
     streak: racha,
     lastPracticeDate: hoy.toString(),
+    streakFreezes: congeladas,
+    streakFreezeMonth: mesActual,
   }
 
   if (fila) {
@@ -90,7 +120,7 @@ async function actualizarXpYRacha(
     await tx.insert(userXp).values({ userId: usuarioId, ...valores })
   }
 
-  return { xpTotal: totalXp, nivel, racha }
+  return { xpTotal: totalXp, nivel, racha, congeladaUsada }
 }
 
 async function actualizarTarjetasRepaso(
@@ -227,6 +257,33 @@ async function evaluarLogros(tx: Transaccion, usuarioId: string): Promise<LogroD
   return nuevos
 }
 
+export interface ResumenPractica {
+  xpGanado: number
+  xpTotal: number
+  nivel: number
+  racha: number
+  congeladaUsada: boolean
+  logros: LogroDesbloqueado[]
+}
+
+export async function otorgarPracticaEnTransaccion(
+  tx: Transaccion,
+  usuarioId: string,
+  xpOtorgado: number,
+): Promise<ResumenPractica> {
+  const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
+  const logros = await evaluarLogros(tx, usuarioId)
+
+  return {
+    xpGanado: xpOtorgado,
+    xpTotal: resumenXp.xpTotal,
+    nivel: resumenXp.nivel,
+    racha: resumenXp.racha,
+    congeladaUsada: resumenXp.congeladaUsada,
+    logros,
+  }
+}
+
 export async function registrarLeccionCompletada(
   usuarioId: string,
   leccionSlug: string,
@@ -316,6 +373,7 @@ export async function registrarLeccionCompletada(
       xpTotal: resumenXp.xpTotal,
       nivel: resumenXp.nivel,
       racha: resumenXp.racha,
+      congeladaUsada: resumenXp.congeladaUsada,
       tarjetasActualizadas,
       logros,
     }
@@ -373,6 +431,7 @@ export async function registrarRepaso(
       xpTotal: resumenXp.xpTotal,
       nivel: resumenXp.nivel,
       racha: resumenXp.racha,
+      congeladaUsada: resumenXp.congeladaUsada,
       tarjetasActualizadas: aRepasar.length,
       logros,
     }

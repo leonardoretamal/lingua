@@ -113,6 +113,14 @@ export function ReproductorLeccion({
           type: 'success',
         })
       }
+
+      if (guardado.congeladaUsada) {
+        toast.add({
+          title: 'Usaste una racha congelada',
+          description: 'Te saltaste un día, pero tu racha sigue viva.',
+          type: 'success',
+        })
+      }
     } catch (excepcion) {
       setErrorProgreso(true)
       toast.add({
@@ -185,6 +193,7 @@ export function ReproductorLeccion({
               {resumen.racha} {resumen.racha === 1 ? 'día' : 'días'} de racha
             </Badge>
             <Badge variant="outline">Nivel {resumen.nivel}</Badge>
+            {resumen.congeladaUsada ? <Badge variant="outline">Racha congelada usada</Badge> : null}
             {modo === 'leccion' ? (
               <span className="text-muted-foreground">
                 {resumen.tarjetasActualizadas} tarjetas programadas para repaso

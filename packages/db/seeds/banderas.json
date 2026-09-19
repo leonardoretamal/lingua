@@ -16,5 +16,17 @@
     "descripcion": "Recordatorio diario por notificaciones push",
     "habilitado": true,
     "metadatos": {}
+  },
+  {
+    "nombre": "diario",
+    "descripcion": "Diario en coreano con corrección por IA",
+    "habilitado": true,
+    "metadatos": {}
+  },
+  {
+    "nombre": "compartir-progreso",
+    "descripcion": "Compartir el progreso como imagen",
+    "habilitado": true,
+    "metadatos": {}
   }
 ]

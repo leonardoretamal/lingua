@@ -18,6 +18,18 @@ export interface EntradaConversacion {
   historial: MensajeConversacion[]
 }
 
+export interface EntradaDiario {
+  texto: string
+  nivel: NivelCEFR
+}
+
+export interface EntradaReto {
+  nivel: NivelCEFR
+  reglaNombre: string
+  reglaFormula: string
+  oraciones: string[]
+}
+
 const INSTRUCCION_JSON =
   'Responde únicamente con un objeto JSON válido, sin texto adicional ni bloques de código.'
 
@@ -107,6 +119,51 @@ export function promptConversacion(entrada: EntradaConversacion): {
   ]
     .filter((linea): linea is string => linea !== null)
     .join('\n')
+
+  return { sistema, usuario }
+}
+
+export function promptCorreccionDiario(entrada: EntradaDiario): {
+  sistema: string
+  usuario: string
+} {
+  const sistema = [
+    'Eres un profesor nativo de coreano que corrige el diario de estudiantes hispanohablantes.',
+    'Corrige la frase manteniendo la intención de la persona y su nivel.',
+    'Escribe el feedback en español neutro, breve y motivador.',
+    'En correction devuelve la versión corregida en coreano y en sugerencia una forma más natural si aplica.',
+    INSTRUCCION_JSON,
+  ].join(' ')
+
+  const usuario = [
+    `Nivel de la persona: ${entrada.nivel}`,
+    `Frase del diario: ${entrada.texto}`,
+    'Devuelve correction, feedback, score de 0 a 100 y sugerencia opcional.',
+  ].join('\n')
+
+  return { sistema, usuario }
+}
+
+export function promptReto(entrada: EntradaReto): { sistema: string; usuario: string } {
+  const sistema = [
+    'Eres un profesor nativo de coreano evaluando un reto semanal de gramática.',
+    'La persona debe usar la regla indicada en cada una de sus oraciones.',
+    'Evalúa por oración si aplicó bien la regla, no solo si la oración es correcta.',
+    'Escribe el feedback en español neutro, breve y motivador.',
+    INSTRUCCION_JSON,
+  ].join(' ')
+
+  const oraciones = entrada.oraciones
+    .map((oracion, indice) => `${indice + 1}. ${oracion}`)
+    .join('\n')
+
+  const usuario = [
+    `Nivel de la persona: ${entrada.nivel}`,
+    `Regla que debe practicar: ${entrada.reglaNombre} (${entrada.reglaFormula})`,
+    'Oraciones de la persona:',
+    oraciones,
+    'Devuelve el resultado por oración y un puntaje total de 0 a 100.',
+  ].join('\n')
 
   return { sistema, usuario }
 }

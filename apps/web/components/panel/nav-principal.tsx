@@ -29,7 +29,7 @@ const ENLACES: EnlaceNav[] = [
   { href: '/repasos', etiqueta: 'Repasos', icono: RotateCcwIcon, disponible: true },
   { href: '/gramatica', etiqueta: 'Gramática', icono: BookOpenIcon, disponible: true },
   { href: '/estadisticas', etiqueta: 'Estadísticas', icono: BarChart3Icon, disponible: true },
-  { href: '/diario', etiqueta: 'Diario', icono: NotebookPenIcon, disponible: false },
+  { href: '/diario', etiqueta: 'Diario', icono: NotebookPenIcon, disponible: true },
   { href: '/ajustes', etiqueta: 'Ajustes', icono: SettingsIcon, disponible: true },
 ]
 

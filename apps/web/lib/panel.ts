@@ -13,6 +13,7 @@ export interface ResumenXp {
   recordatorioHabilitado: boolean
   recordatorioHora: number
   recordatorioZona: string
+  rachasCongeladas: number
 }
 
 export interface XpPorDia {
@@ -217,6 +218,7 @@ export async function obtenerUsuarioXp(usuarioId: string): Promise<ResumenXp> {
     recordatorioHabilitado: fila?.reminderEnabled ?? true,
     recordatorioHora: fila?.reminderHour ?? 9,
     recordatorioZona: fila?.reminderTimezone ?? 'America/Lima',
+    rachasCongeladas: fila?.streakFreezes ?? 0,
   }
 }
 

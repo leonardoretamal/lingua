@@ -29,6 +29,7 @@ export const esquemaResumenProgreso = z.object({
   xpTotal: z.number().int(),
   nivel: z.number().int(),
   racha: z.number().int(),
+  congeladaUsada: z.boolean().optional(),
   tarjetasActualizadas: z.number().int(),
   logros: z.array(esquemaLogroDesbloqueado),
 })

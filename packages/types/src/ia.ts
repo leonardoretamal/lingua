@@ -46,3 +46,23 @@ export interface RespuestaConversacion {
   traduccion: string
   correccion?: string
 }
+
+export interface ResultadoDiarioIa {
+  correction: string
+  feedback: string
+  score: number
+  sugerencia?: string
+}
+
+export interface ResultadoRetoIaOracion {
+  indice: number
+  correcto: boolean
+  puntaje: number
+  feedback: string
+}
+
+export interface ResultadoRetoIa {
+  oraciones: ResultadoRetoIaOracion[]
+  resumen: string
+  puntaje: number
+}

@@ -3,13 +3,23 @@ import { generateObject } from 'ai'
 
 import {
   esquemaResultadoCorreccionIa,
+  esquemaResultadoDiarioIa,
+  esquemaResultadoRetoIa,
   esquemaResultadoTestIa,
   esquemaRespuestaConversacionIa,
   type SolicitudConversacion,
   type SolicitudCorreccionRespuesta,
   type SolicitudCorreccionTest,
 } from './esquemas'
-import { promptConversacion, promptCorreccionRespuesta, promptCorreccionTest } from './prompts'
+import {
+  promptConversacion,
+  promptCorreccionDiario,
+  promptCorreccionRespuesta,
+  promptCorreccionTest,
+  promptReto,
+  type EntradaDiario,
+  type EntradaReto,
+} from './prompts'
 
 const OPCIONES_PROVEEDOR = {
   google: { thinkingConfig: { thinkingLevel: 'minimal' } },
@@ -66,6 +76,44 @@ export async function generarConversacion(
     system: sistema,
     prompt: usuario,
     temperature: 0.7,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
+export async function generarCorreccionDiario(
+  modelo: LanguageModel,
+  entrada: EntradaDiario,
+  signal: AbortSignal,
+) {
+  const { sistema, usuario } = promptCorreccionDiario(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaResultadoDiarioIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.3,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
+export async function generarReto(
+  modelo: LanguageModel,
+  entrada: EntradaReto,
+  signal: AbortSignal,
+) {
+  const { sistema, usuario } = promptReto(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaResultadoRetoIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.3,
     abortSignal: signal,
     providerOptions: OPCIONES_PROVEEDOR,
   })
