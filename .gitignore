@@ -12,6 +12,11 @@ next-env.d.ts
 # Turborepo
 .turbo/
 
+# Serwist (service worker generado)
+apps/web/public/sw.js
+apps/web/public/sw.js.map
+apps/web/public/swe-worker*
+
 # Entorno
 .env
 .env.*

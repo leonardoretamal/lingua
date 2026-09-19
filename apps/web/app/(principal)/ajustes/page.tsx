@@ -1,15 +1,26 @@
+import { isFeatureEnabled } from '@/lib/feature-flags'
 import { variableIaDisponible } from '@/lib/entorno'
 import { obtenerUsuarioXp } from '@/lib/panel'
+import { contarSuscripciones } from '@/lib/push'
 import { obtenerSesion } from '@/lib/sesion'
 
 import { PanelProveedores, type EstadoIntegraciones } from '@/components/ajustes/panel-proveedores'
 import { PreferenciasEstudio } from '@/components/ajustes/preferencias-estudio'
+import { PreferenciasRecordatorio } from '@/components/ajustes/preferencias-recordatorio'
 
 export default async function PaginaAjustes() {
   const sesion = await obtenerSesion()
   const preferencias = sesion
     ? await obtenerUsuarioXp(sesion.user.id)
-    : { metaDiariaMinutos: 5, modoGramaticaProfunda: false }
+    : {
+        metaDiariaMinutos: 5,
+        modoGramaticaProfunda: false,
+        recordatorioHabilitado: true,
+        recordatorioHora: 9,
+        recordatorioZona: 'America/Lima',
+      }
+  const notificacionesPushActivas = await isFeatureEnabled('notificaciones-push')
+  const suscripcionesPush = sesion ? await contarSuscripciones(sesion.user.id) : 0
 
   const integraciones: EstadoIntegraciones = {
     nvidia: variableIaDisponible('NVIDIA_API_KEY'),
@@ -32,6 +43,14 @@ export default async function PaginaAjustes() {
         metaDiariaMinutos={preferencias.metaDiariaMinutos}
         modoGramaticaProfunda={preferencias.modoGramaticaProfunda}
       />
+      {notificacionesPushActivas ? (
+        <PreferenciasRecordatorio
+          clavePublica={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''}
+          habilitadoInicial={preferencias.recordatorioHabilitado && suscripcionesPush > 0}
+          horaInicial={preferencias.recordatorioHora}
+          zonaInicial={preferencias.recordatorioZona}
+        />
+      ) : null}
       <PanelProveedores integraciones={integraciones} />
     </div>
   )

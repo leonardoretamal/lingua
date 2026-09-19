@@ -20,6 +20,14 @@ export const metadata: Metadata = {
   },
   description: 'Aprende coreano desde cero, con gramática explicada para hispanohablantes.',
   applicationName: 'Lingua',
+  appleWebApp: {
+    capable: true,
+    title: 'Lingua',
+    statusBarStyle: 'default',
+  },
+  icons: {
+    apple: '/icons/apple-touch-icon.png',
+  },
 }
 
 export const viewport: Viewport = {

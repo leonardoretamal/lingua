@@ -10,5 +10,11 @@
     "descripcion": "Reto semanal de gramática de los domingos",
     "habilitado": false,
     "metadatos": {}
+  },
+  {
+    "nombre": "notificaciones-push",
+    "descripcion": "Recordatorio diario por notificaciones push",
+    "habilitado": true,
+    "metadatos": {}
   }
 ]

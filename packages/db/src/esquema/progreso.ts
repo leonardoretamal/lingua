@@ -51,6 +51,10 @@ export const userXp = pgTable('user_xp', {
   lastPracticeDate: date('last_practice_date'),
   dailyGoalMinutes: integer('daily_goal_minutes').notNull().default(5),
   deepGrammarMode: boolean('deep_grammar_mode').notNull().default(false),
+  reminderEnabled: boolean('reminder_enabled').notNull().default(true),
+  reminderHour: integer('reminder_hour').notNull().default(9),
+  reminderTimezone: text('reminder_timezone').notNull().default('America/Lima'),
+  lastReminderSentAt: timestamp('last_reminder_sent_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true })
     .notNull()

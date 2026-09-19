@@ -10,6 +10,9 @@ export interface ResumenXp {
   racha: number
   metaDiariaMinutos: number
   modoGramaticaProfunda: boolean
+  recordatorioHabilitado: boolean
+  recordatorioHora: number
+  recordatorioZona: string
 }
 
 export interface XpPorDia {
@@ -211,6 +214,9 @@ export async function obtenerUsuarioXp(usuarioId: string): Promise<ResumenXp> {
     racha: fila?.streak ?? 0,
     metaDiariaMinutos: fila?.dailyGoalMinutes ?? 5,
     modoGramaticaProfunda: fila?.deepGrammarMode ?? false,
+    recordatorioHabilitado: fila?.reminderEnabled ?? true,
+    recordatorioHora: fila?.reminderHour ?? 9,
+    recordatorioZona: fila?.reminderTimezone ?? 'America/Lima',
   }
 }
 
