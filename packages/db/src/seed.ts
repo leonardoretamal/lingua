@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 
+import { sql } from 'drizzle-orm'
 import { z } from 'zod'
 
 import { crearClienteBaseDeDatos } from './cliente'
@@ -36,9 +37,17 @@ async function sembrarBanderas() {
   const contenido: unknown = JSON.parse(readFileSync(ruta, 'utf8'))
   const banderas = esquemaBanderas.parse(contenido)
 
-  await baseDeDatos.insert(featureFlags).values(banderas).onConflictDoNothing({
-    target: featureFlags.nombre,
-  })
+  await baseDeDatos
+    .insert(featureFlags)
+    .values(banderas)
+    .onConflictDoUpdate({
+      target: featureFlags.nombre,
+      set: {
+        descripcion: sql`excluded.descripcion`,
+        habilitado: sql`excluded.habilitado`,
+        metadatos: sql`excluded.metadatos`,
+      },
+    })
 
   console.log(`Banderas sembradas: ${banderas.length}`)
 }

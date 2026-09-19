@@ -3,11 +3,13 @@
 import {
   BarChart3Icon,
   BookOpenIcon,
+  HeadphonesIcon,
   LayoutDashboardIcon,
   LanguagesIcon,
   NotebookPenIcon,
   RotateCcwIcon,
   SettingsIcon,
+  TrophyIcon,
   type LucideIcon,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -27,7 +29,9 @@ const ENLACES: EnlaceNav[] = [
   { href: '/panel', etiqueta: 'Panel', icono: LayoutDashboardIcon, disponible: true },
   { href: '/alfabeto', etiqueta: 'Alfabeto', icono: LanguagesIcon, disponible: true },
   { href: '/repasos', etiqueta: 'Repasos', icono: RotateCcwIcon, disponible: true },
+  { href: '/audio', etiqueta: 'Audio', icono: HeadphonesIcon, disponible: true },
   { href: '/gramatica', etiqueta: 'Gramática', icono: BookOpenIcon, disponible: true },
+  { href: '/reto', etiqueta: 'Reto', icono: TrophyIcon, disponible: true },
   { href: '/estadisticas', etiqueta: 'Estadísticas', icono: BarChart3Icon, disponible: true },
   { href: '/diario', etiqueta: 'Diario', icono: NotebookPenIcon, disponible: true },
   { href: '/ajustes', etiqueta: 'Ajustes', icono: SettingsIcon, disponible: true },

@@ -43,6 +43,13 @@
       "when": 1789847294367,
       "tag": "0005_loud_gamma_corps",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1789848243746,
+      "tag": "0006_cheerful_the_liberteens",
+      "breakpoints": true
     }
   ]
 }

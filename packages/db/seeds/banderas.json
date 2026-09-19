@@ -7,8 +7,8 @@
   },
   {
     "nombre": "reto-semanal",
-    "descripcion": "Reto semanal de gramática de los domingos",
-    "habilitado": false,
+    "descripcion": "Reto semanal de gramática",
+    "habilitado": true,
     "metadatos": {}
   },
   {
@@ -26,6 +26,12 @@
   {
     "nombre": "compartir-progreso",
     "descripcion": "Compartir el progreso como imagen",
+    "habilitado": true,
+    "metadatos": {}
+  },
+  {
+    "nombre": "modo-audio",
+    "descripcion": "Modo solo escuchar con Media Session",
     "habilitado": true,
     "metadatos": {}
   }

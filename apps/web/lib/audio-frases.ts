@@ -1,0 +1,74 @@
+import { obtenerLeccionPorSlug } from './lecciones'
+
+export interface FraseAudio {
+  coreano: string
+  romanizacion?: string
+  traduccion: string
+}
+
+export interface AudioLeccion {
+  titulo: string
+  frases: FraseAudio[]
+}
+
+export async function obtenerFrasesDeLeccion(slug: string): Promise<AudioLeccion | null> {
+  const leccion = await obtenerLeccionPorSlug(slug)
+
+  if (!leccion) {
+    return null
+  }
+
+  const frases: FraseAudio[] = []
+  const vistos = new Set<string>()
+
+  function agregar(frase: FraseAudio) {
+    const clave = frase.coreano.trim()
+
+    if (!clave || vistos.has(clave)) {
+      return
+    }
+
+    vistos.add(clave)
+    frases.push(frase)
+  }
+
+  for (const ejercicio of leccion.ejercicios) {
+    switch (ejercicio.tipo) {
+      case 'presentacion':
+      case 'pronunciar':
+      case 'dictado':
+        agregar({
+          coreano: ejercicio.payload.coreano,
+          romanizacion: ejercicio.payload.romanizacion,
+          traduccion: ejercicio.payload.traduccion,
+        })
+        break
+      case 'escuchar-elegir':
+        agregar({
+          coreano: ejercicio.payload.coreano,
+          romanizacion: ejercicio.payload.romanizacion,
+          traduccion: ejercicio.payload.opciones[ejercicio.payload.indiceCorrecto] ?? '',
+        })
+        break
+      case 'emparejar':
+        for (const par of ejercicio.payload.pares) {
+          agregar({
+            coreano: par.coreano,
+            romanizacion: par.romanizacion,
+            traduccion: par.espanol,
+          })
+        }
+        break
+    }
+  }
+
+  for (const ejemplo of leccion.regla?.ejemplos ?? []) {
+    agregar({
+      coreano: ejemplo.coreano,
+      romanizacion: ejemplo.romanizacion,
+      traduccion: ejemplo.traduccion,
+    })
+  }
+
+  return { titulo: leccion.titulo, frases }
+}

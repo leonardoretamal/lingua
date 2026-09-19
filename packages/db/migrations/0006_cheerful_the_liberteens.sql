@@ -1,0 +1,1 @@
+ALTER TABLE "weekly_challenges" ADD CONSTRAINT "weekly_challenges_user_week_unique" UNIQUE("user_id","week_start");
