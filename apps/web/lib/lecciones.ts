@@ -55,6 +55,11 @@ export type EjercicioReproducible =
   | { id: string; tipo: 'construir-oracion'; orden: number; payload: PayloadConstruirOracion }
   | { id: string; tipo: 'detectar-error'; orden: number; payload: PayloadDetectarError }
 
+export interface LeccionSiguiente {
+  slug: string
+  titulo: string
+}
+
 export interface LeccionCompleta {
   id: string
   titulo: string
@@ -65,6 +70,7 @@ export interface LeccionCompleta {
   unidadTitulo: string
   ejercicios: EjercicioReproducible[]
   regla: ReglaGramatical | null
+  siguiente: LeccionSiguiente | null
 }
 
 export interface FilaEjercicio {
@@ -184,6 +190,7 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
       nivelCefr: lessons.cefrLevel,
       topikLevel: units.topikLevel,
       unidadTitulo: units.titulo,
+      cursoId: units.courseId,
     })
     .from(lessons)
     .innerJoin(units, eq(lessons.unitId, units.id))
@@ -218,6 +225,9 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
       ejemplos: grammarRules.examples,
       excepciones: grammarRules.exceptions,
       comparacionEs: grammarRules.comparisonEs,
+      comparacionEn: grammarRules.comparisonEn,
+      comparacionZh: grammarRules.comparisonZh,
+      ejemplosAvanzados: grammarRules.advancedExamples,
       etimologia: grammarRules.etymology,
     })
     .from(lessonGrammar)
@@ -233,9 +243,14 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
         ejemplos: filaRegla.ejemplos,
         excepciones: filaRegla.excepciones,
         comparacionEs: filaRegla.comparacionEs ?? undefined,
+        comparacionEn: filaRegla.comparacionEn ?? undefined,
+        comparacionZh: filaRegla.comparacionZh ?? undefined,
+        ejemplosAvanzados: filaRegla.ejemplosAvanzados ?? undefined,
         etimologia: filaRegla.etimologia ?? undefined,
       })
     : null
+
+  const siguiente = await obtenerSiguienteLeccion(baseDeDatos, leccion.cursoId, leccion.id)
 
   return {
     id: leccion.id,
@@ -247,5 +262,29 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
     unidadTitulo: leccion.unidadTitulo,
     ejercicios,
     regla,
+    siguiente,
   }
+}
+
+async function obtenerSiguienteLeccion(
+  baseDeDatos: ReturnType<typeof obtenerBaseDeDatos>,
+  cursoId: string,
+  leccionId: string,
+): Promise<LeccionSiguiente | null> {
+  const filas = await baseDeDatos
+    .select({ id: lessons.id, slug: lessons.slug, titulo: lessons.titulo })
+    .from(lessons)
+    .innerJoin(units, eq(lessons.unitId, units.id))
+    .where(and(eq(units.courseId, cursoId), isNull(lessons.deletedAt)))
+    .orderBy(asc(units.orden), asc(lessons.orden))
+
+  const indice = filas.findIndex((fila) => fila.id === leccionId)
+
+  if (indice === -1) {
+    return null
+  }
+
+  const siguiente = filas[indice + 1]
+
+  return siguiente ? { slug: siguiente.slug, titulo: siguiente.titulo } : null
 }

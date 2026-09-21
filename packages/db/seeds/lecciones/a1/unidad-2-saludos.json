@@ -1109,6 +1109,22 @@
                 "explicacion": "ㅁ, ㅜ y ㄹ."
               },
               {
+                "id": "a6",
+                "enunciado": "Elige la palabra que significa niño",
+                "tipo": "elegir",
+                "opciones": ["아이", "우유", "물"],
+                "respuesta": "아이",
+                "explicacion": "아이 es niño."
+              },
+              {
+                "id": "a7",
+                "enunciado": "Elige la sílaba que se lee go",
+                "tipo": "elegir",
+                "opciones": ["고", "나", "마"],
+                "respuesta": "고",
+                "explicacion": "ㄱ más ㅗ forman 고."
+              },
+              {
                 "id": "b1",
                 "enunciado": "¿Qué significa 이해가 안 돼요?",
                 "tipo": "elegir",

@@ -30,6 +30,30 @@ export interface EntradaReto {
   oraciones: string[]
 }
 
+export interface EntradaRefutacion {
+  tipo: string
+  consigna: string
+  objetivo: string
+  alternativas?: string[]
+  regla?: string
+  respuesta: string
+  justificacion: string
+  resultadoPrevio: {
+    isCorrect: boolean
+    score: number
+    feedback: string
+    correction: string
+  }
+}
+
+export interface EntradaAclaracionDiario {
+  nivel: NivelCEFR
+  texto: string
+  correccion: string | null
+  mensaje: string
+  historial: { rol: 'usuario' | 'asistente'; texto: string }[]
+}
+
 const INSTRUCCION_JSON =
   'Responde únicamente con un objeto JSON válido, sin texto adicional ni bloques de código.'
 
@@ -140,6 +164,76 @@ export function promptCorreccionDiario(entrada: EntradaDiario): {
     `Frase del diario: ${entrada.texto}`,
     'Devuelve correction, feedback, score de 0 a 100 y sugerencia opcional.',
   ].join('\n')
+
+  return { sistema, usuario }
+}
+
+export function promptRefutacion(entrada: EntradaRefutacion): {
+  sistema: string
+  usuario: string
+} {
+  const sistema = [
+    'Eres un profesor nativo de coreano que revisa un reclamo de un estudiante hispanohablante.',
+    'La persona cree que la corrección anterior fue injusta. Vuelve a evaluar con calma y sin sesgo.',
+    'Si la respuesta original cumple el objetivo, aunque use sinónimos o variantes válidas, marcala como correcta y sube el score.',
+    'Si sigue habiendo un error real, explica con claridad por qué y mantén un score bajo.',
+    'Reconoce el error cuando la corrección anterior se equivocó.',
+    'Escribe el feedback en español neutro, breve y respetuoso.',
+    INSTRUCCION_JSON,
+  ].join(' ')
+
+  const lineas = [
+    `Tipo de ejercicio: ${entrada.tipo}`,
+    `Consigna: ${entrada.consigna}`,
+    `Objetivo esperado: ${entrada.objetivo}`,
+  ]
+
+  if (entrada.alternativas && entrada.alternativas.length > 0) {
+    lineas.push(`Respuestas alternativas aceptadas: ${entrada.alternativas.join(' | ')}`)
+  }
+
+  if (entrada.regla) {
+    lineas.push(`Regla que se practica: ${entrada.regla}`)
+  }
+
+  lineas.push(
+    `Respuesta de la persona: ${entrada.respuesta}`,
+    `Corrección anterior: ${entrada.resultadoPrevio.correction || '(sin corrección escrita)'}`,
+    `Feedback anterior: ${entrada.resultadoPrevio.feedback}`,
+    `Score anterior: ${entrada.resultadoPrevio.score}`,
+    `Reclamo de la persona: ${entrada.justificacion}`,
+    'Devuelve el resultado de la nueva evaluación con score de 0 a 100.',
+  )
+
+  return { sistema, usuario: lineas.join('\n') }
+}
+
+export function promptAclaracionDiario(entrada: EntradaAclaracionDiario): {
+  sistema: string
+  usuario: string
+} {
+  const sistema = [
+    'Eres un profesor nativo de coreano ayudando a una persona hispanohablante con su diario.',
+    'La persona quiere aclarar qué quería decir en realidad o comentar la corrección.',
+    'En correccion devuelve la frase en coreano que expresa su intención, natural y acorde a su nivel.',
+    'En explicacion comenta en español neutro, breve y cercano qué cambió y por qué.',
+    INSTRUCCION_JSON,
+  ].join(' ')
+
+  const historial = entrada.historial
+    .map((mensaje) => `${mensaje.rol === 'usuario' ? 'Persona' : 'Tú'}: ${mensaje.texto}`)
+    .join('\n')
+
+  const usuario = [
+    `Nivel de la persona: ${entrada.nivel}`,
+    `Frase original del diario: ${entrada.texto}`,
+    entrada.correccion ? `Corrección anterior: ${entrada.correccion}` : null,
+    historial ? `Conversación previa:\n${historial}` : null,
+    `Nuevo mensaje de la persona: ${entrada.mensaje}`,
+    'Devuelve correction y explicacion.',
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join('\n')
 
   return { sistema, usuario }
 }

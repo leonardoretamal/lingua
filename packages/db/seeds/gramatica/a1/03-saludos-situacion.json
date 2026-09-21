@@ -31,5 +31,24 @@
   ],
   "comparacionEs": "En español 'adiós' sirve para cualquier situación. En coreano el verbo cambia según quién se queda y quién se va: 가다 es irse y 계시다, quedarse.",
   "etimologia": "안녕 (安寧) significa paz y tranquilidad. Saludar con 안녕하세요 es desear bienestar a la otra persona.",
+  "comparacionEn": "English says goodbye either way. Korean picks the verb by who leaves: 안녕히 가세요 to the one leaving, 안녕히 계세요 to the one staying.",
+  "comparacionZh": "El chino usa 再见 en los dos casos. El coreano cambia según quién se queda, igual que el español distingue ir y quedarse.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "먼저 가세요.",
+      "romanizacion": "meonjeo gaseyo.",
+      "traduccion": "Vaya primero."
+    },
+    {
+      "coreano": "안녕히 주무세요.",
+      "romanizacion": "annyeonghi jumuseyo.",
+      "traduccion": "Buenas noches (a quien va a dormir)."
+    },
+    {
+      "coreano": "내일 또 봐요.",
+      "romanizacion": "naeil tto bwayo.",
+      "traduccion": "Nos vemos mañana otra vez."
+    }
+  ],
   "orden": 3
 }

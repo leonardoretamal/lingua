@@ -30,5 +30,25 @@
     "사람이에요 sirve para cualquier país: 콜롬비아 사람이에요, 한국 사람이에요."
   ],
   "comparacionEs": "El español usa la preposición 'de' antes del lugar. El coreano pone -에서 después del lugar y el verbo 왔어요 al final.",
+  "comparacionEn": "English uses from before the place (from Mexico). Korean puts -에서 after the place and leaves the verb 왔어요 at the end.",
+  "comparacionZh": "El chino usa 从 ... 来 (我从墨西哥来). El coreano marca el origen con -에서 y deja el verbo al final.",
+  "etimologia": "-에서 nace de 에 (en) más 서 (desde). 왔어요 es el pasado cortés del verbo 오다, venir.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "스페인에서 왔어요.",
+      "romanizacion": "seupeineseo wasseoyo.",
+      "traduccion": "Vengo de España."
+    },
+    {
+      "coreano": "저는 페루 사람이에요.",
+      "romanizacion": "jeoneun Peru saramieyo.",
+      "traduccion": "Soy peruano."
+    },
+    {
+      "coreano": "어느 나라에서 왔어요?",
+      "romanizacion": "eoneu naraeseo wasseoyo?",
+      "traduccion": "¿De qué país viene?"
+    }
+  ],
   "orden": 5
 }

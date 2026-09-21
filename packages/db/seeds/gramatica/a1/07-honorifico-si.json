@@ -30,5 +30,25 @@
     "Hay formas irregulares: 있다 cambia a 계시다, 먹다 a 드시다 y 자다 a 주무시다."
   ],
   "comparacionEs": "El español muestra respeto con 'usted'. El coreano, además, agrega -시- al verbo cuando el sujeto es una persona mayor o de respeto.",
+  "comparacionEn": "English marks respect with titles (Mr, sir). Korean adds -시- inside the verb when the subject deserves respect.",
+  "comparacionZh": "El chino marca el respeto con 您. El coreano lo agrega al verbo con -시-.",
+  "etimologia": "-시- viene del verbo 시다, existir con respeto, y quedó como marca fija del sujeto al que se honra.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "할머니께서 진지를 드세요.",
+      "romanizacion": "halmeonikkeseo jinjireul deuseyo.",
+      "traduccion": "La abuela come (con respeto)."
+    },
+    {
+      "coreano": "사장님은 지금 회의 중이세요.",
+      "romanizacion": "sajangnimeun jigeum hoeui jungiseyo.",
+      "traduccion": "El jefe está en una reunión ahora."
+    },
+    {
+      "coreano": "어머니는 어디에 계세요?",
+      "romanizacion": "eomeonineun eodie gyeseyo?",
+      "traduccion": "¿Dónde está su madre?"
+    }
+  ],
   "orden": 7
 }

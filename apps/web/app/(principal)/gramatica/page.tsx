@@ -1,4 +1,5 @@
 import type { NivelCEFR } from '@lingua/types'
+import { Badge } from '@lingua/ui/components/badge'
 import {
   Card,
   CardContent,
@@ -8,7 +9,7 @@ import {
 } from '@lingua/ui/components/card'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
 import { and, asc, count, eq, ilike, isNull, or, type SQL } from 'drizzle-orm'
-import { BookOpenIcon } from 'lucide-react'
+import { BookOpenIcon, SparklesIcon } from 'lucide-react'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
@@ -77,6 +78,9 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
         examples: grammarRules.examples,
         exceptions: grammarRules.exceptions,
         comparisonEs: grammarRules.comparisonEs,
+        comparisonEn: grammarRules.comparisonEn,
+        comparisonZh: grammarRules.comparisonZh,
+        advancedExamples: grammarRules.advancedExamples,
         etymology: grammarRules.etymology,
       })
       .from(grammarRules)
@@ -99,6 +103,9 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
       ejemplos: fila.examples,
       excepciones: fila.exceptions,
       comparacionEs: fila.comparisonEs ?? undefined,
+      comparacionEn: fila.comparisonEn ?? undefined,
+      comparacionZh: fila.comparisonZh ?? undefined,
+      ejemplosAvanzados: fila.advancedExamples ?? undefined,
       etimologia: fila.etymology ?? undefined,
     })
 
@@ -115,9 +122,19 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Gramática</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-2xl font-semibold tracking-tight">Gramática</h1>
+          {preferencias.modoGramaticaProfunda ? (
+            <Badge variant="secondary">
+              <SparklesIcon className="size-3" aria-hidden="true" />
+              Modo profundo activo
+            </Badge>
+          ) : null}
+        </div>
         <p className="text-sm text-muted-foreground">
-          Todas las reglas del curso, con ejemplos y comparaciones.
+          {preferencias.modoGramaticaProfunda
+            ? 'Modo profundo: más ejemplos, comparaciones con inglés y chino, y el origen de cada regla.'
+            : 'Todas las reglas del curso, con ejemplos y comparaciones.'}
         </p>
       </div>
       <FiltrosGramatica modoProfundo={preferencias.modoGramaticaProfunda} />

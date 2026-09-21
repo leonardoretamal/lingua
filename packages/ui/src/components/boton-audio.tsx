@@ -20,6 +20,7 @@ interface PropsBotonAudio {
   etiqueta?: string
   className?: string
   mostrarMotor?: boolean
+  autoReproducir?: boolean
 }
 
 export function BotonAudio({
@@ -29,11 +30,13 @@ export function BotonAudio({
   etiqueta = 'Reproducir audio',
   className,
   mostrarMotor = false,
+  autoReproducir = false,
 }: PropsBotonAudio) {
   const [reproduciendo, setReproduciendo] = useState(false)
   const [motor, setMotor] = useState<MotorVoz | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const urlObjetoRef = useRef<string | null>(null)
+  const reproducirRef = useRef<(automatico?: boolean) => Promise<void>>(async () => undefined)
 
   function liberarUrlObjeto() {
     if (urlObjetoRef.current) {
@@ -50,7 +53,7 @@ export function BotonAudio({
     }
   }, [])
 
-  async function reproducir() {
+  async function reproducir(automatico = false) {
     try {
       audioRef.current?.pause()
       window.speechSynthesis?.cancel()
@@ -84,11 +87,13 @@ export function BotonAudio({
       }
 
       if (!('speechSynthesis' in window)) {
-        toast.add({
-          title: 'Audio no disponible',
-          description: 'Tu navegador no permite reproducir audio.',
-          type: 'error',
-        })
+        if (!automatico) {
+          toast.add({
+            title: 'Audio no disponible',
+            description: 'Tu navegador no permite reproducir audio.',
+            type: 'error',
+          })
+        }
         return
       }
 
@@ -108,13 +113,30 @@ export function BotonAudio({
       window.speechSynthesis.speak(locucion)
     } catch {
       setReproduciendo(false)
-      toast.add({
-        title: 'No se pudo reproducir el audio',
-        description: 'Intenta de nuevo.',
-        type: 'error',
-      })
+
+      if (!automatico) {
+        toast.add({
+          title: 'No se pudo reproducir el audio',
+          description: 'Intenta de nuevo.',
+          type: 'error',
+        })
+      }
     }
   }
+
+  reproducirRef.current = reproducir
+
+  useEffect(() => {
+    if (!autoReproducir) {
+      return
+    }
+
+    const identificador = window.setTimeout(() => {
+      void reproducirRef.current(true)
+    }, 400)
+
+    return () => window.clearTimeout(identificador)
+  }, [autoReproducir])
 
   return (
     <div className={cn('flex items-center gap-2', className)}>

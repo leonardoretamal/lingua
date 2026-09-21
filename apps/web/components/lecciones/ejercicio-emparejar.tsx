@@ -5,11 +5,13 @@ import { cn } from '@lingua/ui/lib/utils'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { useArrastrable, useZonaSoltar, type DatosArrastre } from '@/hooks/use-arrastrable'
+import { barajar } from '@/lib/barajado'
 
 interface PropsEjercicioEmparejar {
   payload: PayloadEmparejar
   bloqueado: boolean
   reinicio: number
+  semilla: string
   onCambio: (valor: ValorPares) => void
 }
 
@@ -20,14 +22,22 @@ interface Carta {
   secundario?: string
 }
 
-function claveOrden(texto: string): number {
-  let suma = 0
+function construirCartas(pares: ParEmparejar[], semilla: string) {
+  const coreano = barajar(
+    pares.map((par) => ({
+      clave: `${par.id}-ko`,
+      parId: par.id,
+      texto: par.coreano,
+      secundario: par.romanizacion,
+    })),
+    `${semilla}-coreano`,
+  )
+  const espanol = barajar(
+    pares.map((par) => ({ clave: `${par.id}-es`, parId: par.id, texto: par.espanol })),
+    `${semilla}-espanol`,
+  )
 
-  for (let indice = 0; indice < texto.length; indice += 1) {
-    suma = (suma * 31 + texto.charCodeAt(indice)) % 100000
-  }
-
-  return suma
+  return { coreano, espanol }
 }
 
 interface PropsCarta {
@@ -77,7 +87,7 @@ function CartaEmparejar({
       disabled={bloqueado || emparejada}
       onClick={() => onTocar(carta.clave)}
       className={cn(
-        'flex min-h-20 flex-col items-center justify-center gap-1 rounded-lg border px-3 py-4 text-center text-sm transition-colors',
+        'flex min-h-20 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg border px-3 py-4 text-center text-sm transition-colors',
         emparejada
           ? 'border-success/50 bg-success/10 opacity-70'
           : 'border-border bg-card hover:bg-secondary/60',
@@ -99,6 +109,7 @@ export function EjercicioEmparejar({
   payload,
   bloqueado,
   reinicio,
+  semilla,
   onCambio,
 }: PropsEjercicioEmparejar) {
   const [coincidencias, setCoincidencias] = useState<string[]>([])
@@ -108,19 +119,8 @@ export function EjercicioEmparejar({
   const onCambioRef = useRef(onCambio)
   onCambioRef.current = onCambio
 
-  const cartas = useMemo(() => {
-    const base: Carta[] = payload.pares.flatMap((par: ParEmparejar) => [
-      {
-        clave: `${par.id}-ko`,
-        parId: par.id,
-        texto: par.coreano,
-        secundario: par.romanizacion,
-      },
-      { clave: `${par.id}-es`, parId: par.id, texto: par.espanol },
-    ])
-
-    return [...base].sort((a, b) => claveOrden(a.clave) - claveOrden(b.clave))
-  }, [payload.pares])
+  const cartas = useMemo(() => construirCartas(payload.pares, semilla), [payload.pares, semilla])
+  const todas = useMemo(() => [...cartas.coreano, ...cartas.espanol], [cartas])
 
   useEffect(() => {
     setCoincidencias([])
@@ -141,8 +141,8 @@ export function EjercicioEmparejar({
 
   const intentar = useCallback(
     (claveOrigen: string, claveDestino: string) => {
-      const origen = cartas.find((carta) => carta.clave === claveOrigen)
-      const destino = cartas.find((carta) => carta.clave === claveDestino)
+      const origen = todas.find((carta) => carta.clave === claveOrigen)
+      const destino = todas.find((carta) => carta.clave === claveDestino)
 
       if (!origen || !destino || origen.clave === destino.clave) {
         return
@@ -174,12 +174,12 @@ export function EjercicioEmparejar({
         intentosFallidos: nuevosIntentos,
       })
     },
-    [cartas, coincidencias, intentosFallidos],
+    [todas, coincidencias, intentosFallidos],
   )
 
   const tocarCarta = useCallback(
     (clave: string) => {
-      const carta = cartas.find((item) => item.clave === clave)
+      const carta = todas.find((item) => item.clave === clave)
 
       if (bloqueado || !carta || coincidencias.includes(carta.parId)) {
         return
@@ -192,7 +192,7 @@ export function EjercicioEmparejar({
 
       intentar(seleccionada, clave)
     },
-    [bloqueado, cartas, coincidencias, seleccionada, intentar],
+    [bloqueado, todas, coincidencias, seleccionada, intentar],
   )
 
   const soltarCarta = useCallback(
@@ -204,24 +204,34 @@ export function EjercicioEmparejar({
     [bloqueado, intentar],
   )
 
+  function propsCarta(carta: Carta) {
+    return {
+      carta,
+      bloqueado,
+      emparejada: coincidencias.includes(carta.parId),
+      seleccionada: seleccionada === carta.clave,
+      conError: clavesConError.includes(carta.clave),
+      onTocar: tocarCarta,
+      onSoltar: soltarCarta,
+    }
+  }
+
   return (
     <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
       <p className="text-center text-sm text-muted-foreground">
         Toca o arrastra cada palabra coreana con su traducción
       </p>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {cartas.map((carta) => (
-          <CartaEmparejar
-            key={carta.clave}
-            carta={carta}
-            bloqueado={bloqueado}
-            emparejada={coincidencias.includes(carta.parId)}
-            seleccionada={seleccionada === carta.clave}
-            conError={clavesConError.includes(carta.clave)}
-            onTocar={tocarCarta}
-            onSoltar={soltarCarta}
-          />
-        ))}
+      <div className="grid grid-cols-2 gap-3">
+        <div className="flex flex-col gap-3">
+          {cartas.espanol.map((carta) => (
+            <CartaEmparejar key={carta.clave} {...propsCarta(carta)} />
+          ))}
+        </div>
+        <div className="flex flex-col gap-3">
+          {cartas.coreano.map((carta) => (
+            <CartaEmparejar key={carta.clave} {...propsCarta(carta)} />
+          ))}
+        </div>
       </div>
       {clavesConError.length > 0 ? (
         <p role="status" className="text-center text-sm text-destructive">

@@ -16,6 +16,7 @@ import {
   esquemaRespuestaTranscripcion,
   type SolicitudConversacion,
   type SolicitudCorreccion,
+  type SolicitudRefutacion,
 } from './esquemas'
 
 export interface RespuestaCorreccion {
@@ -47,6 +48,19 @@ export async function solicitarCorreccion(
 
   if (!resultado.success) {
     throw new Error('El test no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
+export async function refutarCorreccion(
+  solicitud: SolicitudRefutacion,
+): Promise<{ resultado: ResultadoCorreccionIa; metadata: MetadataProveedorIa }> {
+  const datos = await peticionJson('/api/refutar', solicitud)
+  const resultado = esquemaRespuestaCorreccion.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('La re-evaluación no tuvo el formato esperado')
   }
 
   return resultado.data

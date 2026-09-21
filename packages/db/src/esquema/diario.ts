@@ -1,4 +1,5 @@
-import { index, integer, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
+import type { MensajeAclaracion } from '@lingua/types'
+import { index, integer, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
 
 import { users } from './autenticacion'
 
@@ -13,6 +14,7 @@ export const journalEntries = pgTable(
     correction: text('correction'),
     feedback: text('feedback'),
     score: integer('score'),
+    clarifications: jsonb('clarifications').$type<MensajeAclaracion[]>().notNull().default([]),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true })
       .notNull()

@@ -31,5 +31,24 @@
   ],
   "comparacionEs": "El español usa el verbo ser para todo. El coreano elige la terminación según el sonido final de la palabra anterior: consonante o vocal.",
   "etimologia": "이다 es el verbo ser. La forma cortés 이에요/예요 nace de unir 이 y el sufijo de cortesía 어요.",
+  "comparacionEn": "English uses am/is/are. Korean chooses 이에요 or 예요 by the final sound of the noun, not by the subject.",
+  "comparacionZh": "El chino usa 是 sin cambios. El coreano cambia la cópula según si la palabra anterior termina en consonante o vocal.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 사람은 제 친구예요.",
+      "romanizacion": "i sarameun je chinguyeyo.",
+      "traduccion": "Esta persona es mi amigo."
+    },
+    {
+      "coreano": "저는 회사원이에요.",
+      "romanizacion": "jeoneun hoesawonieyo.",
+      "traduccion": "Soy oficinista."
+    },
+    {
+      "coreano": "오늘은 월요일이에요.",
+      "romanizacion": "oneureun wollyoirieyo.",
+      "traduccion": "Hoy es lunes."
+    }
+  ],
   "orden": 4
 }

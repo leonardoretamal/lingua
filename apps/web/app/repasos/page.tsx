@@ -52,6 +52,7 @@ export default async function PaginaRepasos() {
     unidadTitulo: 'Repaso',
     ejercicios,
     regla: null,
+    siguiente: null,
   }
 
   return <ReproductorLeccion leccion={leccion} modo="repaso" />

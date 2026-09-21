@@ -26,5 +26,24 @@
   ],
   "comparacionEs": "El español termina sílabas en vocal, n, s o r. El coreano permite cerrar con k, t, p, m, n, l y ng, sin soltar el aire.",
   "etimologia": "Batchim significa soporte: es la consonante que sostiene la sílaba por debajo.",
+  "comparacionEn": "English syllables can end in many consonants. Korean allows only seven final sounds, so several letters share one pronunciation.",
+  "comparacionZh": "El chino casi no cierra sílabas con consonante. El coreano sí, pero reduce todos los finales a siete sonidos.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "국",
+      "romanizacion": "guk",
+      "traduccion": "sopa"
+    },
+    {
+      "coreano": "꽃",
+      "romanizacion": "kkot",
+      "traduccion": "flor"
+    },
+    {
+      "coreano": "옷",
+      "romanizacion": "ot",
+      "traduccion": "ropa"
+    }
+  ],
   "orden": 3
 }

@@ -26,5 +26,24 @@
   ],
   "comparacionEs": "El español une letras en una línea. El coreano las agrupa en bloques cuadrados de dos o tres piezas, uno por sílaba. Leer hangul es como desarmar cada cuadrado.",
   "etimologia": "El hangul lo creó el rey Sejong en 1443. Sus formas copian la boca y la lengua al hablar, por eso es uno de los alfabetos más fáciles de aprender.",
+  "comparacionEn": "English builds syllables as separate letters in a line (b-a-n-a-n-a). Korean packs each syllable into a square block, so reading means unpacking blocks instead of scanning letters.",
+  "comparacionZh": "El chino también agrupa trazos en un cuadrado, pero cada carácter es una palabra con significado. Cada bloque del hangul es solo una sílaba sin significado propio.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "한국어",
+      "romanizacion": "hangugeo",
+      "traduccion": "idioma coreano"
+    },
+    {
+      "coreano": "안녕하세요",
+      "romanizacion": "annyeonghaseyo",
+      "traduccion": "hola"
+    },
+    {
+      "coreano": "감사합니다",
+      "romanizacion": "gamsahamnida",
+      "traduccion": "gracias"
+    }
+  ],
   "orden": 0
 }

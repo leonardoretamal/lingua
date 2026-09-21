@@ -1,5 +1,7 @@
 import type {
+  MensajeAclaracion,
   MetadataProveedorIa,
+  ResultadoAclaracionIa,
   ResultadoCorreccionIa,
   ResultadoDiarioIa,
   ResultadoRetoIa,
@@ -48,6 +50,31 @@ export const esquemaSolicitudCorreccionTest = z.object({
     .max(12),
 })
 
+export const TIPOS_REFUTABLES_IA = [
+  'escribir-coreano',
+  'completar-hueco',
+  'construir-oracion',
+  'detectar-error',
+  'pronunciar',
+  'dictado',
+] as const
+
+export const esquemaSolicitudRefutacion = z.object({
+  tipo: z.enum(TIPOS_REFUTABLES_IA),
+  consigna: z.string().min(1).max(1000),
+  objetivo: z.string().min(1).max(1000),
+  alternativas: z.array(z.string().min(1).max(500)).max(10).optional(),
+  regla: z.string().max(500).optional(),
+  respuesta: z.string().min(1).max(1000),
+  justificacion: z.string().min(1).max(500),
+  resultadoPrevio: z.object({
+    isCorrect: z.boolean(),
+    score: z.number().int().min(0).max(100),
+    feedback: z.string().max(1000),
+    correction: z.string().max(1000),
+  }),
+})
+
 export const esquemaSolicitudCorreccion = z.discriminatedUnion('modo', [
   esquemaSolicitudCorreccionRespuesta,
   esquemaSolicitudCorreccionTest,
@@ -56,6 +83,30 @@ export const esquemaSolicitudCorreccion = z.discriminatedUnion('modo', [
 export type SolicitudCorreccion = z.infer<typeof esquemaSolicitudCorreccion>
 export type SolicitudCorreccionRespuesta = z.infer<typeof esquemaSolicitudCorreccionRespuesta>
 export type SolicitudCorreccionTest = z.infer<typeof esquemaSolicitudCorreccionTest>
+export type SolicitudRefutacion = z.infer<typeof esquemaSolicitudRefutacion>
+
+export const esquemaResultadoAclaracionIa: z.ZodType<ResultadoAclaracionIa> = z.object({
+  correccion: z.string().min(1),
+  explicacion: z.string().min(1),
+})
+
+export const esquemaMensajeAclaracion: z.ZodType<MensajeAclaracion> = z.object({
+  rol: z.enum(['usuario', 'asistente']),
+  texto: z.string(),
+  creadoEn: z.string(),
+})
+
+export const esquemaSolicitudAclaracion = z.object({
+  mensaje: z.string().trim().min(1).max(200),
+})
+
+export const esquemaRespuestaAclaracion = z.object({
+  respuesta: esquemaResultadoAclaracionIa,
+  metadata: esquemaMetadataProveedorIa,
+  aclaraciones: z.array(esquemaMensajeAclaracion),
+})
+
+export type RespuestaAclaracion = z.infer<typeof esquemaRespuestaAclaracion>
 
 export const esquemaResultadoCorreccionIa: z.ZodType<ResultadoCorreccionIa> = z.object({
   isCorrect: z.boolean(),

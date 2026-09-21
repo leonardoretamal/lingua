@@ -31,5 +31,11 @@ export default async function PaginaLeccion({ params }: PropsPaginaLeccion) {
     notFound()
   }
 
-  return <ReproductorLeccion leccion={leccion} modoProfundo={preferencias.modoGramaticaProfunda} />
+  return (
+    <ReproductorLeccion
+      key={leccion.slug}
+      leccion={leccion}
+      modoProfundo={preferencias.modoGramaticaProfunda}
+    />
+  )
 }

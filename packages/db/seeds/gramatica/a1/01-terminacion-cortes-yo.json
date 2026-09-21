@@ -31,5 +31,24 @@
   ],
   "comparacionEs": "El español usa el mismo presente para todos los registros. El coreano cambia la terminación según la cortesía: -요 es el registro cortés del día a día, cercano al trato de usted suave.",
   "etimologia": "El marcador -요 nació como una forma reducida del verbo 이다 (ser) y con el tiempo se volvió un sufijo general de cortesía.",
+  "comparacionEn": "English keeps one present tense for everything (I eat). Korean changes the ending with the listener, so politeness is built into the verb itself.",
+  "comparacionZh": "El chino no conjuga por cortesía, usa palabras como 请 para ser amable. El coreano la marca en la terminación del verbo.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "저도 한국어를 배워요.",
+      "romanizacion": "jeodo hangugeoreul baewoyo.",
+      "traduccion": "Yo también aprendo coreano."
+    },
+    {
+      "coreano": "오늘은 집에 있어요.",
+      "romanizacion": "oneureun jibe isseoyo.",
+      "traduccion": "Hoy estoy en casa."
+    },
+    {
+      "coreano": "이거는 조금 매워요.",
+      "romanizacion": "igeoneun jogeum maewoyo.",
+      "traduccion": "Esto pica un poco."
+    }
+  ],
   "orden": 1
 }

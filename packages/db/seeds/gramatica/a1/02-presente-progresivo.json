@@ -25,5 +25,25 @@
     "있어요 se escribe siempre con ㅆ, aunque en el habla rápida suene suave."
   ],
   "comparacionEs": "Equivale al 'estar + gerundio' del español, pero el coreano agrega la partícula -고 antes del verbo auxiliar 있다.",
+  "comparacionEn": "English uses am/are + -ing (I am eating). Korean puts -고 before the auxiliary 있다, literally 'I eat and I am'.",
+  "comparacionZh": "El chino usa 在 antes del verbo (我在吃饭). El coreano deja la marca para el final con -고 있어요.",
+  "etimologia": "El auxiliar 있다 significa haber o estar. Unido a -고 marca que la acción sigue en marcha.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "비가 오고 있어요.",
+      "romanizacion": "biga ogo isseoyo.",
+      "traduccion": "Está lloviendo."
+    },
+    {
+      "coreano": "지금 뭐 하고 있어요?",
+      "romanizacion": "jigeum mwo hago isseoyo?",
+      "traduccion": "¿Qué está haciendo ahora?"
+    },
+    {
+      "coreano": "한국어를 배우고 있어요.",
+      "romanizacion": "hangugeoreul baeugo isseoyo.",
+      "traduccion": "Estoy aprendiendo coreano."
+    }
+  ],
   "orden": 2
 }

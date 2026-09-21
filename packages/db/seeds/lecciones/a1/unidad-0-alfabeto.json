@@ -116,8 +116,21 @@
           }
         },
         {
-          "tipo": "emparejar",
+          "tipo": "leer-elegir",
           "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "direccion": "es-ko",
+            "espanol": "Elige la vocal que suena eo",
+            "coreano": "ㅓ",
+            "opciones": ["ㅓ", "ㅏ", "ㅗ"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅓ tiene el trazo corto hacia adentro y suena eo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 11,
           "formality": "formal",
           "payload": {
             "pares": [
@@ -131,7 +144,7 @@
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
+          "orden": 12,
           "formality": "formal",
           "payload": {
             "coreano": "아이",
@@ -141,7 +154,7 @@
         },
         {
           "tipo": "test-mixto",
-          "orden": 12,
+          "orden": 13,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa las vocales básicas.",
@@ -491,8 +504,21 @@
           }
         },
         {
-          "tipo": "ordenar-palabras",
+          "tipo": "leer-elegir",
           "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "direccion": "es-ko",
+            "espanol": "Elige la sílaba que se lee na",
+            "coreano": "나",
+            "opciones": ["나", "마", "고"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄴ suena n y la vocal es ㅏ, así que se lee na."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
           "formality": "formal",
           "payload": {
             "traduccion": "niño",
@@ -503,7 +529,7 @@
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 9,
           "formality": "formal",
           "payload": {
             "espanol": "sílaba go",
@@ -514,7 +540,7 @@
         },
         {
           "tipo": "completar-hueco",
-          "orden": 9,
+          "orden": 10,
           "formality": "formal",
           "payload": {
             "oracionConHueco": "ㅁ + ㅏ = ___",
@@ -526,7 +552,7 @@
         },
         {
           "tipo": "emparejar",
-          "orden": 10,
+          "orden": 11,
           "formality": "formal",
           "payload": {
             "pares": [
@@ -540,7 +566,7 @@
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
+          "orden": 12,
           "formality": "formal",
           "payload": {
             "coreano": "아이",
@@ -550,7 +576,7 @@
         },
         {
           "tipo": "test-mixto",
-          "orden": 12,
+          "orden": 13,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa cómo se arma una sílaba.",
@@ -665,11 +691,24 @@
           }
         },
         {
-          "tipo": "completar-hueco",
+          "tipo": "leer-elegir",
           "orden": 6,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "ㅁ + ㅏ + ㅂ = ___",
+            "direccion": "es-ko",
+            "espanol": "Elige la palabra que significa arroz",
+            "coreano": "밥",
+            "opciones": ["밥", "물", "강"],
+            "indiceCorrecto": 0,
+            "explicacion": "밥 cierra con el batchim ㅂ y significa arroz o comida."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "ㅂ + ㅏ + ㅂ = ___",
             "traduccion": "Arroz o comida",
             "respuesta": "밥",
             "alternativas": ["밥"],
@@ -678,7 +717,7 @@
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
+          "orden": 8,
           "formality": "formal",
           "payload": {
             "pares": [
@@ -692,7 +731,7 @@
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 9,
           "formality": "formal",
           "payload": {
             "espanol": "agua",
@@ -703,7 +742,7 @@
         },
         {
           "tipo": "pronunciar",
-          "orden": 9,
+          "orden": 10,
           "formality": "formal",
           "payload": {
             "coreano": "밥",
@@ -713,7 +752,7 @@
         },
         {
           "tipo": "dictado",
-          "orden": 10,
+          "orden": 11,
           "formality": "formal",
           "payload": {
             "coreano": "물",
@@ -723,7 +762,7 @@
         },
         {
           "tipo": "test-mixto",
-          "orden": 11,
+          "orden": 12,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa el batchim.",

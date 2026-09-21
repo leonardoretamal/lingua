@@ -11,5 +11,8 @@ export interface ReglaGramatical {
   ejemplos: EjemploGramatica[]
   excepciones: string[]
   comparacionEs?: string
+  comparacionEn?: string
+  comparacionZh?: string
+  ejemplosAvanzados?: EjemploGramatica[]
   etimologia?: string
 }

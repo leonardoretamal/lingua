@@ -4,6 +4,7 @@ import {
   type EntradaDiario,
   type RespuestaDiario,
 } from './diario-esquemas'
+import { esquemaRespuestaAclaracion, type RespuestaAclaracion } from './ia/esquemas'
 import { leerCuerpo, mensajeDeError, peticionJson } from './peticion-json'
 
 export interface ListaDiario {
@@ -35,6 +36,20 @@ export async function listarEntradasDiario(cursor: string | null): Promise<Lista
 
   if (!resultado.success) {
     throw new Error('El diario no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
+export async function aclararEntradaDiario(
+  id: string,
+  mensaje: string,
+): Promise<RespuestaAclaracion> {
+  const datos = await peticionJson(`/api/journal/${id}/aclarar`, { mensaje })
+  const resultado = esquemaRespuestaAclaracion.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('La aclaración no tuvo el formato esperado')
   }
 
   return resultado.data

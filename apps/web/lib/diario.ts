@@ -1,14 +1,14 @@
 import { XP_POR_DIARIO } from '@lingua/config'
 import { courses, journalEntries, type BaseDeDatos } from '@lingua/db'
-import type { NivelCEFR } from '@lingua/types'
+import type { MensajeAclaracion, MetadataProveedorIa, NivelCEFR } from '@lingua/types'
 import { and, asc, count, desc, eq, gte, isNull, lt } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
 import type { EntradaDiario, RespuestaDiario } from './diario-esquemas'
 import { ejecutarCascada } from './ia/cascada'
-import { esquemaResultadoDiarioIa } from './ia/esquemas'
-import { generarCorreccionDiario } from './ia/generar'
+import { esquemaResultadoAclaracionIa, esquemaResultadoDiarioIa } from './ia/esquemas'
+import { generarAclaracionDiario, generarCorreccionDiario } from './ia/generar'
 import { otorgarPracticaEnTransaccion } from './progreso'
 
 const ENTRADAS_POR_PAGINA = 10
@@ -35,6 +35,7 @@ function entradaDesdeFila(fila: {
   correction: string | null
   feedback: string | null
   score: number | null
+  clarifications: MensajeAclaracion[]
   createdAt: Date
 }): EntradaDiario {
   return {
@@ -43,6 +44,7 @@ function entradaDesdeFila(fila: {
     correccion: fila.correction,
     retroalimentacion: fila.feedback,
     puntaje: fila.score,
+    aclaraciones: fila.clarifications ?? [],
     creadoEn: fila.createdAt.toISOString(),
   }
 }
@@ -165,6 +167,75 @@ export async function crearEntradaDiario(
       yaExistia: false,
     }
   })
+}
+
+export interface RespuestaAclaracionDiario {
+  respuesta: { correccion: string; explicacion: string }
+  metadata: MetadataProveedorIa
+  aclaraciones: MensajeAclaracion[]
+}
+
+export async function agregarAclaracionDiario(
+  usuarioId: string,
+  id: string,
+  mensaje: string,
+): Promise<RespuestaAclaracionDiario | null> {
+  const baseDeDatos = obtenerBaseDeDatos()
+  const [fila] = await baseDeDatos
+    .select()
+    .from(journalEntries)
+    .where(
+      and(
+        eq(journalEntries.id, id),
+        eq(journalEntries.userId, usuarioId),
+        isNull(journalEntries.deletedAt),
+      ),
+    )
+    .limit(1)
+
+  if (!fila) {
+    return null
+  }
+
+  const nivel = await obtenerNivelCurso(baseDeDatos)
+  const historial = (fila.clarifications ?? []).map((item) => ({
+    rol: item.rol,
+    texto: item.texto,
+  }))
+
+  const { valor, metadata } = await ejecutarCascada({
+    endpoint: '/api/journal/aclarar',
+    userId: usuarioId,
+    entrada: { id, mensaje, mensajes: historial.length },
+    resumen: { longitud: mensaje.length, mensajes: historial.length },
+    validar: (valorBruto) => esquemaResultadoAclaracionIa.parse(valorBruto),
+    ejecutar: (modelo, signal) =>
+      generarAclaracionDiario(
+        modelo,
+        {
+          nivel,
+          texto: fila.content,
+          correccion: fila.correction,
+          mensaje,
+          historial,
+        },
+        signal,
+      ),
+  })
+
+  const creadoEn = new Date().toISOString()
+  const aclaraciones: MensajeAclaracion[] = [
+    ...(fila.clarifications ?? []),
+    { rol: 'usuario', texto: mensaje, creadoEn },
+    { rol: 'asistente', texto: `${valor.correccion}\n\n${valor.explicacion}`, creadoEn },
+  ]
+
+  await baseDeDatos
+    .update(journalEntries)
+    .set({ clarifications: aclaraciones })
+    .where(eq(journalEntries.id, id))
+
+  return { respuesta: valor, metadata, aclaraciones }
 }
 
 export async function eliminarEntradaDiario(usuarioId: string, id: string): Promise<boolean> {

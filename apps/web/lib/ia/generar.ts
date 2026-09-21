@@ -2,6 +2,7 @@ import type { LanguageModel } from 'ai'
 import { generateObject } from 'ai'
 
 import {
+  esquemaResultadoAclaracionIa,
   esquemaResultadoCorreccionIa,
   esquemaResultadoDiarioIa,
   esquemaResultadoRetoIa,
@@ -10,14 +11,19 @@ import {
   type SolicitudConversacion,
   type SolicitudCorreccionRespuesta,
   type SolicitudCorreccionTest,
+  type SolicitudRefutacion,
 } from './esquemas'
 import {
+  promptAclaracionDiario,
   promptConversacion,
   promptCorreccionDiario,
   promptCorreccionRespuesta,
   promptCorreccionTest,
+  promptRefutacion,
   promptReto,
+  type EntradaAclaracionDiario,
   type EntradaDiario,
+  type EntradaRefutacion,
   type EntradaReto,
 } from './prompts'
 
@@ -38,6 +44,54 @@ export async function generarCorreccion(
     system: sistema,
     prompt: usuario,
     temperature: 0.2,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
+export async function generarRefutacion(
+  modelo: LanguageModel,
+  solicitud: SolicitudRefutacion,
+  signal: AbortSignal,
+) {
+  const entrada: EntradaRefutacion = {
+    tipo: solicitud.tipo,
+    consigna: solicitud.consigna,
+    objetivo: solicitud.objetivo,
+    alternativas: solicitud.alternativas,
+    regla: solicitud.regla,
+    respuesta: solicitud.respuesta,
+    justificacion: solicitud.justificacion,
+    resultadoPrevio: solicitud.resultadoPrevio,
+  }
+  const { sistema, usuario } = promptRefutacion(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaResultadoCorreccionIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.2,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
+export async function generarAclaracionDiario(
+  modelo: LanguageModel,
+  entrada: EntradaAclaracionDiario,
+  signal: AbortSignal,
+) {
+  const { sistema, usuario } = promptAclaracionDiario(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaResultadoAclaracionIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.3,
     abortSignal: signal,
     providerOptions: OPCIONES_PROVEEDOR,
   })

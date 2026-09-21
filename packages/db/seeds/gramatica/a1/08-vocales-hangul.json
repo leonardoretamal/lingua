@@ -26,5 +26,24 @@
   ],
   "comparacionEs": "Son diez sonidos vocálicos contra cinco del español. La clave es la forma de la letra: los trazos cortos marcan si el sonido se abre hacia adelante, hacia atrás o hacia arriba.",
   "etimologia": "Las vocales se construyeron con tres trazos: el cielo (punto), la tierra (línea horizontal) y el humano (línea vertical).",
+  "comparacionEn": "English has many vowel letters but a fixed set of sounds. Korean has ten basic vowel letters, each with one stable sound.",
+  "comparacionZh": "El chino usa tonos para distinguir vocales. El coreano distingue por la forma de la letra y la posición del trazo corto.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "아이스크림",
+      "romanizacion": "aiseukeurim",
+      "traduccion": "helado"
+    },
+    {
+      "coreano": "어머니",
+      "romanizacion": "eomeoni",
+      "traduccion": "madre"
+    },
+    {
+      "coreano": "오늘",
+      "romanizacion": "oneul",
+      "traduccion": "hoy"
+    }
+  ],
   "orden": 1
 }

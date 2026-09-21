@@ -34,6 +34,10 @@ function normalizarOracion(oracion: string): string {
     .trim()
 }
 
+function sinEspacios(texto: string): string {
+  return texto.replace(/\s+/g, '')
+}
+
 function normalizarVoz(texto: string): string {
   return texto
     .toLowerCase()
@@ -92,7 +96,7 @@ export function corregirEjercicio(
 
       const propuesta = normalizarOracion(valor.palabras.join(' '))
       const correcta = normalizarOracion(ejercicio.payload.oracionCorrecta)
-      const correcto = propuesta === correcta
+      const correcto = propuesta === correcta || sinEspacios(propuesta) === sinEspacios(correcta)
 
       return {
         correcto,

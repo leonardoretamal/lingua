@@ -31,5 +31,24 @@
   ],
   "comparacionEs": "El español no cambia el verbo por cortesía. El coreano reserva -습니다 para situaciones formales, como hablar con desconocidos, en el trabajo o en una tienda.",
   "etimologia": "감사 (感謝) significa agradecimiento y 합니다 es la forma formal del verbo 하다, hacer.",
+  "comparacionEn": "English shows formality with word choice (please, sir). Korean builds it into the verb ending -습니다.",
+  "comparacionZh": "El chino usa 您 y 请 para el respeto. El coreano conjuga el verbo en -습니다.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "반갑습니다.",
+      "romanizacion": "bangapseumnida.",
+      "traduccion": "Mucho gusto."
+    },
+    {
+      "coreano": "잘 먹겠습니다.",
+      "romanizacion": "jal meokgetseumnida.",
+      "traduccion": "Que aproveche (antes de comer)."
+    },
+    {
+      "coreano": "다시 연락드리겠습니다.",
+      "romanizacion": "dasi yeollakdeurigetseumnida.",
+      "traduccion": "Le escribiré de nuevo."
+    }
+  ],
   "orden": 6
 }

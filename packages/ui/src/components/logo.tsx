@@ -7,13 +7,23 @@ interface PropsLogo {
 export function Logo({ className }: PropsLogo) {
   return (
     <span className={cn('inline-flex items-center gap-2 font-semibold tracking-tight', className)}>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 32 32"
-        fill="currentColor"
-        className="size-6 text-primary"
-      >
-        <path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-9l-6.2 4.8a1 1 0 0 1-1.8-.8V24H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" />
+      <svg aria-hidden="true" viewBox="0 0 32 32" className="size-6 text-primary">
+        <mask id="logo-lingua-burbuja">
+          <rect width="32" height="32" fill="black" />
+          <path
+            d="M8.5 5h15a4.5 4.5 0 0 1 4.5 4.5v8a4.5 4.5 0 0 1-4.5 4.5h-6.2l-4.4 4.1a1 1 0 0 1-1.7-.7V22H8.5A4.5 4.5 0 0 1 4 17.5v-8A4.5 4.5 0 0 1 8.5 5Z"
+            fill="white"
+          />
+          <path
+            d="M13 9.5V17.5h6"
+            fill="none"
+            stroke="black"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </mask>
+        <rect width="32" height="32" fill="currentColor" mask="url(#logo-lingua-burbuja)" />
       </svg>
       <span>Lingua</span>
     </span>

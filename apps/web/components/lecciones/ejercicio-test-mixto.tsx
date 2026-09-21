@@ -3,11 +3,15 @@
 import type { PayloadTestMixto, ValorTest } from '@lingua/types'
 import { Input } from '@lingua/ui/components/input'
 import { cn } from '@lingua/ui/lib/utils'
+import { useMemo } from 'react'
+
+import { barajar } from '@/lib/barajado'
 
 interface PropsEjercicioTestMixto {
   payload: PayloadTestMixto
   valor: ValorTest | null
   bloqueado: boolean
+  semilla: string
   onCambio: (valor: ValorTest) => void
 }
 
@@ -15,11 +19,26 @@ export function EjercicioTestMixto({
   payload,
   valor,
   bloqueado,
+  semilla,
   onCambio,
 }: PropsEjercicioTestMixto) {
   const respuestas = new Map(
     (valor?.respuestas ?? []).map((respuesta) => [respuesta.preguntaId, respuesta.respuesta]),
   )
+  const opcionesPorPregunta = useMemo(() => {
+    const mapa = new Map<string, string[]>()
+
+    for (const pregunta of payload.preguntas) {
+      if (pregunta.opciones) {
+        mapa.set(pregunta.id, barajar(pregunta.opciones, `${semilla}-${pregunta.id}`))
+      }
+    }
+
+    return mapa
+  }, [payload.preguntas, semilla])
+  const respondidas = payload.preguntas.filter(
+    (pregunta) => (respuestas.get(pregunta.id) ?? '').trim().length > 0,
+  ).length
 
   function actualizar(preguntaId: string, respuesta: string) {
     const copia = new Map(respuestas)
@@ -36,9 +55,14 @@ export function EjercicioTestMixto({
 
   return (
     <div className="mx-auto flex w-full max-w-lg flex-col gap-6">
-      <p className="text-center text-sm text-muted-foreground">
-        {payload.instrucciones ?? 'Responde todas las preguntas del test'}
-      </p>
+      <div className="flex flex-col items-center gap-1 text-center">
+        <p className="text-sm text-muted-foreground">
+          {payload.instrucciones ?? 'Responde todas las preguntas del test'}
+        </p>
+        <p className="text-xs text-muted-foreground">
+          Respondidas {respondidas} de {payload.preguntas.length}
+        </p>
+      </div>
       {payload.preguntas.map((pregunta, indice) => (
         <div key={pregunta.id} className="flex flex-col gap-3 rounded-lg border p-4">
           <p className="text-sm font-medium">
@@ -50,7 +74,7 @@ export function EjercicioTestMixto({
               aria-label={`Opciones de la pregunta ${indice + 1}`}
               className="flex flex-col gap-2"
             >
-              {(pregunta.opciones ?? []).map((opcion) => {
+              {(opcionesPorPregunta.get(pregunta.id) ?? pregunta.opciones ?? []).map((opcion) => {
                 const seleccionada = respuestas.get(pregunta.id) === opcion
 
                 return (

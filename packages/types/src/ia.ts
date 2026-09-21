@@ -54,6 +54,17 @@ export interface ResultadoDiarioIa {
   sugerencia?: string
 }
 
+export interface MensajeAclaracion {
+  rol: 'usuario' | 'asistente'
+  texto: string
+  creadoEn: string
+}
+
+export interface ResultadoAclaracionIa {
+  correccion: string
+  explicacion: string
+}
+
 export interface ResultadoRetoIaOracion {
   indice: number
   correcto: boolean

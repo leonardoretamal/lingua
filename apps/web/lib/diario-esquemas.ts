@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { esquemaMetadataProveedorIa } from './ia/esquemas'
+import { esquemaMensajeAclaracion, esquemaMetadataProveedorIa } from './ia/esquemas'
 import { esquemaResumenProgreso } from './progreso-esquemas'
 
 export const esquemaSolicitudDiario = z.object({
@@ -13,6 +13,7 @@ export const esquemaEntradaDiario = z.object({
   correccion: z.string().nullable(),
   retroalimentacion: z.string().nullable(),
   puntaje: z.number().int().nullable(),
+  aclaraciones: z.array(esquemaMensajeAclaracion),
   creadoEn: z.string(),
 })
 

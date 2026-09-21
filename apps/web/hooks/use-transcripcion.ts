@@ -14,11 +14,18 @@ import { transcribirAudio } from '@/lib/ia/cliente'
 
 export type EstadoTranscripcion = 'inactivo' | 'grabando' | 'transcribiendo'
 
-export function useTranscripcion() {
+export interface OpcionesTranscripcion {
+  onAutoDetener?: (texto: string | null) => void
+}
+
+export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
   const [estado, setEstado] = useState<EstadoTranscripcion>('inactivo')
   const grabacionRef = useRef<GrabacionEnCurso | null>(null)
   const reconocimientoRef = useRef<ReconocimientoEnCurso | null>(null)
   const montadoRef = useRef(true)
+  const autoDetenerRef = useRef(opciones.onAutoDetener)
+  autoDetenerRef.current = opciones.onAutoDetener
+  const detenerRef = useRef<() => Promise<string | null>>(async () => null)
 
   useEffect(() => {
     montadoRef.current = true
@@ -36,7 +43,15 @@ export function useTranscripcion() {
     }
 
     try {
-      grabacionRef.current = await iniciarGrabacion()
+      grabacionRef.current = await iniciarGrabacion(
+        autoDetenerRef.current
+          ? {
+              onSilencio: () => {
+                void detenerRef.current().then((texto) => autoDetenerRef.current?.(texto))
+              },
+            }
+          : {},
+      )
       setEstado('grabando')
     } catch (excepcion) {
       toast.add({
@@ -125,6 +140,8 @@ export function useTranscripcion() {
       return texto
     }
   }, [transcribirConNavegador])
+
+  detenerRef.current = detener
 
   const cancelar = useCallback(() => {
     grabacionRef.current?.cancelar()

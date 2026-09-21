@@ -3,13 +3,23 @@
 const TIPOS_GRABACION = ['audio/ogg;codecs=opus', 'audio/webm;codecs=opus', 'audio/webm']
 const DURACION_MAXIMA_GRABACION_MS = 15000
 const DURACION_RECONOCIMIENTO_MS = 8000
+const SILENCIO_AUTODETENCION_MS = 2500
+const HABLA_MINIMA_MS = 400
+const UMBRAL_RUIDO = 0.02
+const INTERVALO_SONDEO_MS = 150
 
 export interface GrabacionEnCurso {
   detener: () => Promise<Blob>
   cancelar: () => void
 }
 
-export async function iniciarGrabacion(): Promise<GrabacionEnCurso> {
+export interface OpcionesGrabacion {
+  onSilencio?: () => void
+}
+
+export async function iniciarGrabacion(
+  opciones: OpcionesGrabacion = {},
+): Promise<GrabacionEnCurso> {
   if (typeof MediaRecorder === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
     throw new Error('Tu navegador no permite grabar audio')
   }
@@ -45,6 +55,12 @@ export async function iniciarGrabacion(): Promise<GrabacionEnCurso> {
     resolverDetencion?.(new Blob(fragmentos, tipo ? { type: tipo.split(';')[0] } : undefined))
   }
 
+  const silencio = opciones.onSilencio ? monitorearSilencio(flujo, opciones.onSilencio) : null
+
+  function limpiar() {
+    silencio?.detener()
+  }
+
   grabadora.start()
 
   const temporizador = setTimeout(() => {
@@ -56,6 +72,7 @@ export async function iniciarGrabacion(): Promise<GrabacionEnCurso> {
   return {
     detener: async () => {
       clearTimeout(temporizador)
+      limpiar()
 
       if (grabadora.state !== 'inactive') {
         grabadora.stop()
@@ -65,6 +82,7 @@ export async function iniciarGrabacion(): Promise<GrabacionEnCurso> {
     },
     cancelar: () => {
       clearTimeout(temporizador)
+      limpiar()
       grabadora.onstop = null
 
       if (grabadora.state !== 'inactive') {
@@ -74,6 +92,63 @@ export async function iniciarGrabacion(): Promise<GrabacionEnCurso> {
       for (const pista of flujo.getTracks()) {
         pista.stop()
       }
+    },
+  }
+}
+
+interface MonitorSilencio {
+  detener: () => void
+}
+
+function monitorearSilencio(flujo: MediaStream, onSilencio: () => void): MonitorSilencio {
+  const contexto = new AudioContext()
+  const analizador = contexto.createAnalyser()
+  analizador.fftSize = 2048
+  const fuente = contexto.createMediaStreamSource(flujo)
+  fuente.connect(analizador)
+  const datos = new Float32Array(analizador.fftSize)
+
+  let inicioHabla: number | null = null
+  let ultimoSonido = Date.now()
+  let disparado = false
+  let detenido = false
+
+  const identificador = window.setInterval(() => {
+    if (detenido || disparado) {
+      return
+    }
+
+    analizador.getFloatTimeDomainData(datos)
+    let suma = 0
+
+    for (let indice = 0; indice < datos.length; indice += 1) {
+      const muestra = datos[indice] ?? 0
+      suma += muestra * muestra
+    }
+
+    const rms = Math.sqrt(suma / datos.length)
+    const ahora = Date.now()
+
+    if (rms > UMBRAL_RUIDO) {
+      inicioHabla = inicioHabla ?? ahora
+      ultimoSonido = ahora
+      return
+    }
+
+    const hablo = inicioHabla !== null && ahora - inicioHabla >= HABLA_MINIMA_MS
+
+    if (hablo && ahora - ultimoSonido >= SILENCIO_AUTODETENCION_MS) {
+      disparado = true
+      onSilencio()
+    }
+  }, INTERVALO_SONDEO_MS)
+
+  return {
+    detener: () => {
+      detenido = true
+      window.clearInterval(identificador)
+      fuente.disconnect()
+      void contexto.close()
     },
   }
 }

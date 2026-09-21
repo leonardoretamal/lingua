@@ -24,14 +24,15 @@ import { EstadoError } from '@lingua/ui/components/estado-error'
 import { EstadoExito } from '@lingua/ui/components/estado-exito'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
-import { BookOpenIcon, XIcon } from 'lucide-react'
+import { BookOpenIcon, MessageSquareWarningIcon, XIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { BarraProgreso } from '@/components/panel/barra-progreso'
 import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from '@/lib/correctores'
-import { solicitarCorreccion, sintetizarAudio } from '@/lib/ia/cliente'
+import { refutarCorreccion, solicitarCorreccion, sintetizarAudio } from '@/lib/ia/cliente'
+import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
 import { construirSolicitudCorreccion, esEjercicioIa, puedeComprobarIa } from '@/lib/ia/solicitudes'
 import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
 import { guardarProgresoLeccion, guardarProgresoRepaso } from '@/lib/progreso-cliente'
@@ -73,6 +74,9 @@ export function ReproductorLeccion({
   const [resumen, setResumen] = useState<ResumenProgreso | null>(null)
   const [guardandoProgreso, setGuardandoProgreso] = useState(false)
   const [errorProgreso, setErrorProgreso] = useState(false)
+  const [justificacion, setJustificacion] = useState('')
+  const [enviandoRefutacion, setEnviandoRefutacion] = useState(false)
+  const [refutacionAbierta, setRefutacionAbierta] = useState(false)
   const guardadoRef = useRef(false)
 
   const total = leccion.ejercicios.length
@@ -206,7 +210,18 @@ export function ReproductorLeccion({
             ) : null}
           </div>
         ) : null}
+        {modo === 'leccion' && leccion.siguiente ? (
+          <p className="text-sm text-muted-foreground">Siguiente: {leccion.siguiente.titulo}</p>
+        ) : null}
         <div className="flex flex-wrap justify-center gap-2">
+          {modo === 'leccion' && leccion.siguiente ? (
+            <Button
+              nativeButton={false}
+              render={<Link href={`/lecciones/${leccion.siguiente.slug}`} />}
+            >
+              Siguiente lección
+            </Button>
+          ) : null}
           {modo === 'leccion' ? (
             <Button
               variant="outline"
@@ -227,7 +242,11 @@ export function ReproductorLeccion({
               Repetir lección
             </Button>
           ) : null}
-          <Button nativeButton={false} render={<Link href="/panel" />}>
+          <Button
+            variant={modo === 'leccion' && leccion.siguiente ? 'outline' : 'default'}
+            nativeButton={false}
+            render={<Link href="/panel" />}
+          >
             Volver al panel
           </Button>
         </div>
@@ -237,6 +256,10 @@ export function ReproductorLeccion({
 
   const fase = FASE_POR_TIPO[ejercicio.tipo]
   const bloqueado = resultado !== null
+  const puedeRefutar =
+    resultado !== null &&
+    !resultado.correcto &&
+    ((esEjercicioIa(ejercicio) && ejercicio.tipo !== 'test-mixto') || esEjercicioVoz(ejercicio))
 
   function registrarResultado(nuevoResultado: ResultadoEjercicio) {
     setResultado(nuevoResultado)
@@ -350,6 +373,93 @@ export function ReproductorLeccion({
     setReinicio((actual) => actual + 1)
   }
 
+  function construirRefutacion(): SolicitudRefutacion | null {
+    if (!ejercicio || !valor || !resultado) {
+      return null
+    }
+
+    const texto = justificacion.trim()
+
+    if (!texto) {
+      return null
+    }
+
+    const previo = detalle?.tipo === 'correccion' ? detalle.datos : null
+    const resultadoPrevio = {
+      isCorrect: resultado.correcto,
+      score: resultado.puntaje,
+      feedback: previo?.feedback ?? resultado.explicacion ?? '',
+      correction: previo?.correction ?? '',
+    }
+
+    if (esEjercicioIa(ejercicio) && ejercicio.tipo !== 'test-mixto') {
+      const solicitud = construirSolicitudCorreccion(ejercicio, valor)
+
+      if (!solicitud || solicitud.modo !== 'respuesta') {
+        return null
+      }
+
+      return {
+        tipo: solicitud.tipo,
+        consigna: solicitud.consigna,
+        objetivo: solicitud.objetivo,
+        alternativas: solicitud.alternativas,
+        regla: solicitud.regla,
+        respuesta: solicitud.respuesta,
+        justificacion: texto,
+        resultadoPrevio,
+      }
+    }
+
+    if (esEjercicioVoz(ejercicio) && valor.tipo === 'voz') {
+      return {
+        tipo: ejercicio.tipo,
+        consigna: 'Escucha y repite la frase en coreano',
+        objetivo: ejercicio.payload.coreano,
+        respuesta: valor.transcripcion,
+        justificacion: texto,
+        resultadoPrevio,
+      }
+    }
+
+    return null
+  }
+
+  async function refutar() {
+    const solicitud = construirRefutacion()
+
+    if (!solicitud || enviandoRefutacion) {
+      return
+    }
+
+    setEnviandoRefutacion(true)
+
+    try {
+      const respuesta = await refutarCorreccion(solicitud)
+      setDetalle({ tipo: 'correccion', datos: respuesta.resultado })
+      setMetadata(respuesta.metadata)
+      registrarResultado({
+        correcto: respuesta.resultado.isCorrect,
+        puntaje: respuesta.resultado.score,
+      })
+      setRefutacionAbierta(false)
+      setJustificacion('')
+      toast.add({
+        title: respuesta.resultado.isCorrect ? 'Tenías razón' : 'La corrección se mantiene',
+        description: respuesta.resultado.feedback,
+        type: respuesta.resultado.isCorrect ? 'success' : 'info',
+      })
+    } catch (excepcion) {
+      toast.add({
+        title: 'No se pudo revisar tu reclamo',
+        description: excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo.',
+        type: 'error',
+      })
+    } finally {
+      setEnviandoRefutacion(false)
+    }
+  }
+
   function renderizarEjercicio(actual: EjercicioReproducible) {
     switch (actual.tipo) {
       case 'presentacion':
@@ -362,6 +472,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             valor={valor?.tipo === 'opcion' ? valor : null}
             bloqueado={bloqueado}
+            semilla={actual.id}
             onCambio={setValor}
           />
         )
@@ -373,6 +484,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             valor={valor?.tipo === 'opcion' ? valor : null}
             bloqueado={bloqueado}
+            semilla={actual.id}
             onCambio={setValor}
           />
         )
@@ -393,6 +505,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             bloqueado={bloqueado}
             reinicio={reinicio}
+            semilla={actual.id}
             onCambio={setValor}
           />
         )
@@ -479,6 +592,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             valor={valor?.tipo === 'test' ? valor : null}
             bloqueado={bloqueado}
+            semilla={actual.id}
             onCambio={setValor}
           />
         )
@@ -598,6 +712,45 @@ export function ReproductorLeccion({
             ) : null}
             {!detalle && resultado.explicacion ? (
               <p className="mt-1 text-muted-foreground">{resultado.explicacion}</p>
+            ) : null}
+            {puedeRefutar ? (
+              <div className="mt-2">
+                {refutacionAbierta ? (
+                  <div className="flex flex-col gap-2">
+                    <textarea
+                      value={justificacion}
+                      onChange={(evento) => setJustificacion(evento.target.value)}
+                      maxLength={500}
+                      rows={3}
+                      placeholder="Explica por qué crees que tu respuesta es correcta..."
+                      className="w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                      disabled={enviandoRefutacion}
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        size="sm"
+                        onClick={() => void refutar()}
+                        disabled={enviandoRefutacion || justificacion.trim().length === 0}
+                      >
+                        {enviandoRefutacion ? 'Revisando...' : 'Enviar reclamo'}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setRefutacionAbierta(false)}
+                        disabled={enviandoRefutacion}
+                      >
+                        Cancelar
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <Button size="sm" variant="outline" onClick={() => setRefutacionAbierta(true)}>
+                    <MessageSquareWarningIcon />
+                    No estoy de acuerdo
+                  </Button>
+                )}
+              </div>
             ) : null}
           </div>
         ) : null}

@@ -35,12 +35,31 @@ export function proveedoresDisponibles(): ProveedorIA[] {
   return ORDEN_PROVEEDORES_IA.filter((proveedor) => proveedorConfigurado(proveedor))
 }
 
+function fetchConCuerpoExtra(campos: Record<string, unknown>): typeof fetch {
+  return async (input, init) => {
+    if (typeof init?.body === 'string') {
+      try {
+        const cuerpo = JSON.parse(init.body) as Record<string, unknown>
+        init = { ...init, body: JSON.stringify({ ...cuerpo, ...campos }) }
+      } catch {
+        // Si el cuerpo no es JSON, se envia sin cambios.
+      }
+    }
+
+    return fetch(input, init)
+  }
+}
+
 export function crearModeloIa(proveedor: ProveedorIA): LanguageModel {
   const clave = obtenerVariableIaRequerida(VARIABLE_POR_PROVEEDOR[proveedor])
 
   switch (proveedor) {
     case 'nvidia':
-      return createDeepSeek({ apiKey: clave, baseURL: URL_NVIDIA_IA })(MODELOS_IA.nvidia)
+      return createDeepSeek({
+        apiKey: clave,
+        baseURL: URL_NVIDIA_IA,
+        fetch: fetchConCuerpoExtra({ chat_template_kwargs: { enable_thinking: false } }),
+      })(MODELOS_IA.nvidia)
     case 'gemini':
       return createGoogleGenerativeAI({ apiKey: clave })(MODELOS_IA.gemini)
     case 'groq':

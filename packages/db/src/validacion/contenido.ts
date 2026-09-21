@@ -93,6 +93,9 @@ export const esquemaReglaContenido = z.object({
   ejemplos: z.array(esquemaEjemploGramatica).min(3).max(5),
   excepciones: z.array(z.string().max(300)),
   comparacionEs: z.string().max(1000).optional(),
+  comparacionEn: z.string().max(1000).optional(),
+  comparacionZh: z.string().max(1000).optional(),
+  ejemplosAvanzados: z.array(esquemaEjemploGramatica).max(5).optional(),
   etimologia: z.string().max(1000).optional(),
   orden: z.number().int().min(0),
 })

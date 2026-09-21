@@ -29,6 +29,8 @@ export const esquemaOpcionMultiple: z.ZodType<PayloadOpcionMultiple> = z
   .object({
     coreano: z.string().min(1),
     romanizacion: z.string().optional(),
+    espanol: z.string().min(1).optional(),
+    direccion: z.enum(['ko-es', 'es-ko']).optional(),
     opciones: z.array(z.string().min(1)).min(2),
     indiceCorrecto: z.number().int().min(0),
     explicacion: z.string().optional(),
@@ -150,5 +152,8 @@ export const esquemaReglaGramatical: z.ZodType<ReglaGramatical> = z.object({
   ejemplos: z.array(esquemaEjemploGramatica).min(1),
   excepciones: z.array(z.string()),
   comparacionEs: z.string().optional(),
+  comparacionEn: z.string().optional(),
+  comparacionZh: z.string().optional(),
+  ejemplosAvanzados: z.array(esquemaEjemploGramatica).optional(),
   etimologia: z.string().optional(),
 })

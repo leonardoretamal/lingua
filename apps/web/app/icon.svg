@@ -1,7 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#15803D" />
+  <defs>
+    <linearGradient id="lingua-claro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22C55E" />
+      <stop offset="1" stop-color="#15803D" />
+    </linearGradient>
+    <linearGradient id="lingua-oscuro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A78BFA" />
+      <stop offset="1" stop-color="#7C3AED" />
+    </linearGradient>
+    <style>
+      .fondo { fill: url(#lingua-claro); }
+      .letra { stroke: #15803D; }
+      @media (prefers-color-scheme: dark) {
+        .fondo { fill: url(#lingua-oscuro); }
+        .letra { stroke: #7C3AED; }
+      }
+    </style>
+  </defs>
+  <rect class="fondo" width="32" height="32" rx="8" />
   <path
-    d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-9l-6.2 4.8a1 1 0 0 1-1.8-.8V24H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z"
+    d="M8.5 5h15a4.5 4.5 0 0 1 4.5 4.5v8a4.5 4.5 0 0 1-4.5 4.5h-6.2l-4.4 4.1a1 1 0 0 1-1.7-.7V22H8.5A4.5 4.5 0 0 1 4 17.5v-8A4.5 4.5 0 0 1 8.5 5Z"
     fill="#FFFFFF"
+  />
+  <path
+    class="letra"
+    d="M13 9.5V17.5h6"
+    fill="none"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
   />
 </svg>

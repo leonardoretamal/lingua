@@ -34,7 +34,7 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 
 ## Estado actual
 
-Última actualización: FASE 10 terminada y verificada en local; verificación en producción pendiente del deploy.
+Última actualización: ronda de feedback de la usuaria del 21/09/2026 implementada antes de FASE 11 (ver "Feedback de la usuaria"), con migración 0007.
 
 - FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a, FASE 3 en 2d38586, FASE 4 en fc9fc54, FASE 5 en 851faaf, FASE 6 en 21c9306, FASE 8 en 70dd67a, FASE 9 en 9ba7617 y FASE 10 en d27274e (FASE 7 con deploy hecho y verificación pendiente). El agente no ejecuta commit ni push de forma autónoma; al commitear cada fase, registrar el hash en esta sección. Los commits de FASE 8, 9 y 10 se hicieron con autorización explícita de la persona responsable, sin push, para acumular fases antes de gastar un deploy de Vercel.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas, más ai_cache en FASE 4), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
@@ -51,6 +51,7 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 - FASE 8 (PWA y push) al 19/09/2026: service worker con Serwist (`@serwist/next`, `serwist` y `@serwist/cli` 9.5.12) en lugar de @ducanh2912/next-pwa, porque el README de next-pwa pide migrar a Serwist por falta de mantenimiento; la persona responsable aprobó el cambio. `app/sw.ts` precachea con `defaultCache` más una regla `NetworkOnly` para `/api/**` (nunca cachea respuestas autenticadas), con `cacheOnNavigation` en false, `skipWaiting` y `clientsClaim`, y fallback de documento a `/~offline`. El registro está deshabilitado en desarrollo (`disable: NODE_ENV === 'development'`), así que la verificación PWA y de push se hace con `pnpm build` + `next start` o en producción. Manifest con `app/manifest.ts` (start_url `/panel`, tema `#15803D`), íconos de marca en `apps/web/public/icons` (192, 512, maskable 512 y apple-touch 180) y `app/icon.svg` pasa al verde de marca. Push con VAPID (`web-push`): tabla `push_subscriptions` (migración 0004) y campos de recordatorio en `user_xp` (`reminder_enabled` true, `reminder_hour` 9, `reminder_timezone` America/Lima, `last_reminder_sent_at`). Rutas `/api/push/suscribir`, `/api/push/desuscribir` y `/api/push/preferencias` con sesión, Zod y rate limit; UI en Ajustes (`preferencias-recordatorio.tsx`) con permiso del navegador, alta y baja de la suscripción y selector de hora, detrás de la bandera `notificaciones-push`. El envío corre en `/api/cron/recordatorios` (runtime Node, `dynamic force-dynamic`) protegido con `Authorization: Bearer $CRON_SECRET`: agrupa por usuario, compara la hora local con `Temporal` y su zona IANA, envía una vez al día por usuario y poda las suscripciones que devuelven 404/410. Decisión de scheduling aprobada: como el plan Hobby de Vercel solo permite un cron diario en UTC con precisión de ±59 min (una expresión horaria falla el deploy), el disparo horario lo hará un programador externo gratuito (cron-job.org) llamando la ruta con el secreto, en vez del cron de Vercel del roadmap. El subject de VAPID debe ser https o mailto; en local BETTER_AUTH_URL es http, así que `lib/push.ts` cae a `https://lingua-learn-lang.vercel.app`.
 - FASE 9 (engagement) al 19/09/2026: racha congelada automática (2 por mes) con `user_xp.streak_freeze_month` y `streak_freezes` (migración 0005); `actualizarXpYRacha` recarga las congeladas al cambiar de mes y, ante un hueco de días, consume las necesarias (`diferencia - 1`) si alcanzan y mantiene la racha; la respuesta de progreso incluye `congeladaUsada` y hay tarjeta propia en `/estadisticas`. Diario `GET/POST /api/journal` y `DELETE /api/journal/[id]` con corrección por IA (prompt `promptCorreccionDiario`, tabla `journal_entries`), una entrada por día UTC que otorga XP una sola vez (aunque se borre y reescriba), historial con paginación cursor-based y página `/diario`. Compartir progreso con `/api/og/progreso` usando el `ImageResponse` de `next/og` (sin dependencia nueva): imagen autenticada en español con racha, XP, nivel y lecciones, y botón con Web Share API o descarga. Banderas `diario` y `compartir-progreso` habilitadas.
 - FASE 10 (modo audio y retos) al 19/09/2026: modo solo escuchar en `/audio`, que reúne las frases de una lección (`lib/audio-frases.ts`: presentación, pronunciar, dictado, escuchar-elegir, emparejar y ejemplos de la gramática) y las reproduce en bucle con pausa configurable (3, 5 u 8 segundos), prefetch de la siguiente frase y Media Session API (`play`, `pause`, `previoustrack`, `nexttrack`) con limpieza de handlers al desmontar. Usa `/api/tts` con respaldo de `speechSynthesis`; las letras sueltas del alfabeto se saltan el TTS (Gemini no las sintetiza) y habla el navegador. Reto semanal `GET/POST /api/weekly-challenge` sobre `weekly_challenges` (índice único usuario + semana, migración 0006): cada lunes UTC se elige una regla A1 rotada por semana, la persona escribe 5 oraciones y la IA evalúa oración por oración si aplicó la regla (`promptReto`); otorga XP una vez y la página `/reto` está disponible toda la semana con énfasis el domingo. Banderas `modo-audio` y `reto-semanal` habilitadas. El seed de banderas pasó a `onConflictDoUpdate` para que el JSON sea la fuente de verdad.
+- Ronda de feedback 21/09/2026 (antes de FASE 11, migración 0007): chat de aclaración persistente en el diario (`journal_entries.clarifications`), botón "No estoy de acuerdo" que re-evalúa con IA en ejercicios corregidos por IA y de voz (`/api/refutar` y `promptRefutacion`), fix del comparador de ordenar palabras que unía `아이` como `아 이`, opciones barajadas en opción múltiple, test mixto y emparejar (dos columnas independientes), auto-detención de la grabación por silencio, "Siguiente lección" en la pantalla de completado, contador "Respondidas X de N" en el test mixto, etiqueta "Escucha y elige la transcripción" y modo inverso `direccion: "es-ko"` (enunciado en español, opciones en coreano), fix del batchim (`ㅂ + ㅏ + ㅂ`), pista de traducción y audio automático en dictado, y gramática profunda visible con contenido nuevo (badge, ejemplos avanzados, comparación con inglés y chino en las 11 reglas A1). Además se desactivó el razonamiento de Nemotron (`chat_template_kwargs.enable_thinking = false`) para bajar la latencia.
 - Próxima fase: FASE 11 (DevOps). No iniciar sin confirmación de la persona responsable del proyecto.
 - Feedback de la primera usuaria (18/09/2026), aplicado de inmediato: la primera lección era "Frases de emergencia" y asumía lectura de hangul, demasiado avanzada para alguien sin base. Se reestructuró A1 a 13 lecciones: Unidad 0 "El alfabeto coreano" (5 lecciones: vocales, consonantes, formar sílabas, batchim y primeras palabras), Unidad 1 "Supervivencia" (3 lecciones) y Unidad 2 "Saludos" (5 lecciones). Además se agregó la pantalla /alfabeto con las 47 letras del hangul (vocales básicas, derivadas, 7 diptongos compuestos, 19 consonantes y 7 batchim) con romanización, nota de pronunciación, ejemplo con audio y badge del motor de voz; Repasos y Alfabeto pasaron al navbar; el icono de ojo para mostrar u ocultar la contraseña se agregó a los formularios de sesión; y /api/tts expone `X-Proveedor-Tts` para que el BotonAudio muestre si habla Gemini o la voz del navegador. Las letras conservan su carácter original del hangul y cuando Gemini no puede leerlas (no sintetiza un carácter suelto ni con la cuota agotada) habla el navegador. El contenido nuevo se sembró con `pnpm db:seed` y se verificó en producción: registro con correo de yopmail sin captcha ni verificación, panel con "Las vocales" como próxima lección y audio funcionando.
 - Verificación FASE 9 y 10 (19/09/2026): pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP sobre `pnpm dev` se recorrió: el diario (frase escrita en coreano, corrección con score 100 y feedback, XP y racha otorgados, borrado con confirmación y reescritura sin volver a otorgar XP), la racha congelada (forzando un hueco de 2 días se consumió 1 congelada, la racha se mantuvo en 3 y se desbloqueó el logro Racha de tres; la tarjeta quedó en 1 de 2), compartir progreso (`/api/og/progreso` devuelve image/png de 41 KB y el botón está presente), el modo audio (página con selector de lección, bucle que avanza solo, anterior/siguiente, pausa configurable, Media Session con metadata y respaldo de voz del navegador) y el reto semanal (regla A1 rotada, 5 oraciones evaluadas con feedback por oración, puntaje 100 y +40 XP, estado completado persistente). Nota de la verificación: el TTS de Gemini devolvió 503 (cuota agotada en la sesión), así que el modo audio usó el respaldo `speechSynthesis`; las letras sueltas del alfabeto se saltan el TTS. El reencender el servidor de desarrollo con `.next` limpio evitó un error de hidratación causado por un compilado o service worker viejo, no por el código. Pendiente: verificar en producción tras el deploy y la prueba manual con micrófono real.
@@ -69,6 +70,17 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 - El repo real vive en /home/b0nfire/dev/lingua dentro de WSL2. El prompt original mencionaba ~/proyectos/lingua; rige la ruta real.
 - Librerías diferidas a su fase por alcance: @sentry/nextjs y @playwright/test (FASE 11). El SDK de IA (ai, @ai-sdk/deepseek, @ai-sdk/google y @ai-sdk/groq) se instaló en FASE 4 con autorización explícita. En FASE 8 se instalaron con autorización @serwist/next, serwist, @serwist/cli, web-push y @types/web-push; @ducanh2912/next-pwa quedó descartado. En FASE 9 se usó `next/og` (ImageResponse integrado) en vez de instalar @vercel/og.
 
+## Pendientes
+
+Estado al 19/09/2026. Lo que falta para cerrar el MVP y las fases 8 a 10. Cada punto indica si depende de la persona responsable o del agente.
+
+- [ ] Configurar el programador externo cron-job.org para el recordatorio push horario (responsable). Crear una cuenta gratis y llamar cada hora `GET https://lingua-learn-lang.vercel.app/api/cron/recordatorios` con la cabecera `Authorization: Bearer $CRON_SECRET`. Sin esto el push funciona, pero el recordatorio diario no se dispara solo, porque el plan Hobby de Vercel no permite cron por hora.
+- [ ] Recorrer en producción las fases 9 y 10 con Chrome DevTools MCP (diario, compartir progreso, modo audio y reto). El PWA ya quedó verificado en producción (manifest, íconos, service worker y precache liviano).
+- [ ] Prueba manual con micrófono real de los ejercicios de voz (pronunciar y dictado, y la lección de voz); la verificación se hizo con el audio sintético de Chrome.
+- [x] Desactivar el razonamiento de Nemotron para que no supere los 8 s y no caiga siempre a Gemini (ejecutado el 21/09/2026 con `chat_template_kwargs.enable_thinking = false`).
+- [ ] Compartir el link del MVP y pedir feedback real (FASE 7).
+- [ ] Registro con verificación por correo pedido por la primera usuaria; está anotado en "Feedback de la usuaria" y queda fuera del alcance de las fases 8 a 10.
+
 ## Feedback de la usuaria (MVP)
 
 Registro del feedback real que llega durante las pruebas del MVP, principalmente de la usuaria principal (la novia de la persona responsable). Cada punto entra como una tarea con checkbox y no se implementa hasta que la persona responsable lo confirme. Al cerrar una ronda se agrega la fecha y se anota el estado.
@@ -85,6 +97,20 @@ Formato de cada ronda:
 
 - [ ] Creación de usuario con correo y validación por enlace: quien se registra debe recibir un correo de verificación y confirmarlo antes de poder usar la app.
 - [x] Navegación de entrada: al registrarse o iniciar sesión se entra directo a /panel, y la portada muestra el botón "Ir a la app" cuando ya hay sesión (antes se quedaba en `/` sin forma clara de entrar).
+
+### 21/09/2026 - Segunda ronda (implementada antes de FASE 11)
+
+- [x] Diario con chat de aclaración: bajo la corrección hay un mensaje corto (máx. 200 caracteres) donde la persona cuenta qué quería decir en realidad y la IA devuelve la frase correcta. El hilo se guarda en `journal_entries.clarifications` (JSONB) y, como el diario es de una entrada por día UTC, al cambiar de día la entrada nueva aparece en blanco.
+- [x] Botón "No estoy de acuerdo" en ejercicios corregidos por IA (escribir coreano, completar hueco, construir oración, detectar error) y en los de voz (pronunciar, dictado). La persona explica su motivo y la IA re-evalúa; el puntaje y el estado se actualizan. No aplica al test mixto (es agregado).
+- [x] Corrección del comparador de ordenar palabras: unía las palabras con espacio, así que `아이` se comparaba como `아 이` y siempre daba 0. Ahora acepta la coincidencia con o sin espacios.
+- [x] Opciones surtidas: la opción múltiple y el test mixto barajan sus opciones con una semilla estable por ejercicio; el emparejar pasó a dos columnas (español y coreano) barajadas por separado para que los pares no queden alineados por posición.
+- [x] Auto-detención de la grabación por silencio: tras detectar habla y 2.5 s de silencio, la grabación se detiene y transcribe sola, además del tope de 15 s.
+- [x] Navegación al terminar: la pantalla de lección completada ofrece "Siguiente lección" (con el título de la siguiente) y el test mixto muestra "Respondidas X de N" para saber en qué ítem va.
+- [x] Etiqueta "Escucha y elige la transcripción" en escuchar y elegir (antes decía "traducción"), y ejercicios nuevos donde el enunciado está en español y hay que elegir la opción en coreano (`direccion: "es-ko"` en el payload de opción múltiple).
+- [x] Corrección de contenido del batchim: el ejercicio de completar hueco decía `ㅁ + ㅏ + ㅂ`, cuando 밥 se forma con `ㅂ + ㅏ + ㅂ`.
+- [x] Dictado con pista: se muestra la traducción, se reproduce el audio al entrar y se aclara que la frase en coreano aparece al comprobar.
+- [x] Gramática profunda visible y con contenido: badge "Modo profundo activo" en /gramatica y en cada regla, más ejemplos avanzados, comparación con inglés y comparación con chino en las 11 reglas A1 (`comparison_en`, `comparison_zh`, `advanced_examples`).
+- [x] Latencia de IA: se desactivó el razonamiento de Nemotron con `chat_template_kwargs.enable_thinking = false` en el cliente de NVIDIA, para que no supere los 8 s y no caiga siempre a Gemini.
 
 ## Reglas del agente
 
@@ -530,7 +556,7 @@ Botón "Compartir mi progreso" con @vercel/og. FASE 9.
 
 Cascada manual, nunca gateways externos ni OmniRoute. Todos los proveedores con timeout de 8 segundos:
 
-1. NVIDIA NIM (SDK ai más @ai-sdk/deepseek con baseURL de NVIDIA, como cliente compatible con OpenAI): Nemotron 3 Super 120B, capa gratuita de 40 solicitudes por minuto. Modelo: nvidia/nemotron-3-super-120b-a12b. NVIDIA no ofrece DeepSeek V4.1 en su capa gratuita y el deepseek-v4-flash-0731 se retira el 21/09/2026.
+1. NVIDIA NIM (SDK ai más @ai-sdk/deepseek con baseURL de NVIDIA, como cliente compatible con OpenAI): Nemotron 3 Super 120B, capa gratuita de 40 solicitudes por minuto. Modelo: nvidia/nemotron-3-super-120b-a12b. NVIDIA no ofrece DeepSeek V4.1 en su capa gratuita y el deepseek-v4-flash-0731 se retira el 21/09/2026. Desde el 21/09/2026 el cliente inyecta `chat_template_kwargs.enable_thinking = false` por un `fetch` propio para apagar el razonamiento y bajar la latencia; el parámetro está documentado por NVIDIA para Nemotron 3.
 2. Fallback 1: Google Gemini 3.6 Flash, con pensamiento mínimo (gemini-2.5-flash quedó retirado para cuentas nuevas). Modelo: gemini-3.6-flash.
 3. Fallback 2: Groq con GPT OSS 120B, con structuredOutputs desactivado y la palabra JSON en el prompt, porque Groq exige el modo json_object. Modelo: openai/gpt-oss-120b.
 4. Fallback 3: Vercel AI Gateway con el modelo gratuito Ling 3.0 Flash Sante. Modelo: inclusionai/ling-3.0-flash-sante. DeepSeek V4.1 Flash vía Gateway queda fuera de la cascada porque el plan gratuito de Vercel no lo incluye; el proveedor 'deepseek' se conserva como valor histórico del enum.
@@ -567,6 +593,10 @@ Corrección: profesor nativo del idioma de destino para hispanohablantes. Devuel
 Conversación: amigo nativo conversando. Responde en el idioma de destino simple, con traducción al español entre paréntesis. Corrige errores de forma natural.
 
 Reto semanal: evalúa 5 oraciones con la regla indicada. JSON con feedback por oración y resumen final con score.
+
+Refutación (`promptRefutacion`, `/api/refutar`): revisa el reclamo de la persona sobre una corrección previa; si la respuesta cumple el objetivo, la marca correcta y sube el score, y reconoce el error cuando la corrección anterior se equivocó. Devuelve el mismo JSON que la corrección.
+
+Aclaración del diario (`promptAclaracionDiario`, `/api/journal/[id]/aclarar`): la persona explica qué quería decir y la IA devuelve en correction la frase en coreano que expresa su intención y en explicacion un comentario breve.
 
 ### Caché
 
@@ -609,8 +639,8 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /iniciar-sesion y /registro: pantallas de Better Auth; validan la sesión y redirigen a / si es válida.
 - /panel: dashboard dentro del grupo (principal), con el layout de la aplicación.
 - /estadisticas: resumen, racha congelada, gráfica de XP de 30 días, logros y botón Compartir mi progreso.
-- /gramatica: índice buscable con filtro por nivel CEFR, paginación y candado de reglas avanzadas sin modo profundo.
-- /diario: diario en coreano con una frase al día corregida por IA e historial paginado.
+- /gramatica: índice buscable con filtro por nivel CEFR, paginación y candado de reglas avanzadas sin modo profundo; con modo profundo muestra badge, ejemplos avanzados y comparaciones con inglés y chino.
+- /diario: diario en coreano con una frase al día corregida por IA, chat de aclaración persistente por entrada e historial paginado.
 - /audio: modo solo escuchar de las frases de una lección, con bucle, pausa configurable y Media Session API.
 - /reto: reto semanal de gramática con 5 oraciones evaluadas por IA, disponible toda la semana.
 - /repasos: sesión de repaso a pantalla completa con las tarjetas SM-2 vencidas (fuera del layout principal).
@@ -628,6 +658,8 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /api/progreso: registra el fin de una lección o de una sesión de repaso (user_progress, XP, racha, SM-2 y logros) dentro de una transacción.
 - /api/preferencias: guarda la meta diaria y el modo Gramática profunda.
 - /api/journal (GET y POST) y /api/journal/[id] (DELETE): diario con corrección por IA, paginación cursor-based y soft delete.
+- /api/journal/[id]/aclarar (POST): chat de aclaración del diario; guarda el hilo en `journal_entries.clarifications` y devuelve la frase correcta para la intención.
+- /api/refutar (POST): re-evaluación con IA del reclamo de la persona sobre una corrección (ejercicios de respuesta por IA y de voz).
 - /api/og/progreso: imagen PNG del progreso con el ImageResponse de next/og (requiere sesión).
 - /api/weekly-challenge (GET y POST): reto semanal de gramática, crea el reto de la semana y evalúa las 5 oraciones.
 - /api/push/suscribir, /api/push/desuscribir y /api/push/preferencias: alta, baja y hora del recordatorio push (sesión, Zod y rate limit).
@@ -643,14 +675,15 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - units (courseId, cefrLevel, topikLevel, orden, título, slug).
 - lessons (unitId, cefrLevel, difficulty, orden, tipo, título).
 - exercises (lessonId, cefrLevel, tipo, formality, payload JSONB).
-- grammar_rules (cefrLevel, slug, name, formula, examples JSONB, exceptions JSONB, comparisonEs, etymology).
+- grammar_rules (cefrLevel, slug, name, formula, examples JSONB, exceptions JSONB, comparisonEs, comparisonEn, comparisonZh, advancedExamples JSONB, etymology); los campos de gramática profunda se agregaron el 21/09/2026 con la migración 0007.
 - lesson_grammar (lessonId, grammarRuleId).
 - user_progress (userId, lessonId, completed, score, xp).
 - user_xp (userId, totalXp, level, streak, streakFreezes, streakFreezeMonth, lastPracticeDate, dailyGoalMinutes, deepGrammarMode, reminderEnabled, reminderHour, reminderTimezone, lastReminderSentAt); `streak_freeze_month` se agregó en FASE 9 con la migración 0005.
 - push_subscriptions (userId, endpoint único, p256dh, auth, expirationTime, userAgent), agregada en FASE 8 con la migración 0004.
 - weekly_challenges con índice único (userId, weekStart), agregado en FASE 10 con la migración 0006.
 - review_cards (userId, exerciseId, easeFactor, interval, nextReview, repetitions, failureCount).
-- achievements, ai_logs, journal_entries, weekly_challenges.
+- achievements, ai_logs, weekly_challenges.
+- journal_entries (userId, content, correction, feedback, score, clarifications JSONB), con el chat de aclaración agregado el 21/09/2026 con la migración 0007.
 - ai_cache (cache_key único, endpoint, provider, is_fallback, fallback_reason, response, expires_at), agregada en FASE 4 con la migración 0001.
 - feature_flags, analytics_events.
 

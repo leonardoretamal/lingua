@@ -1,6 +1,6 @@
 'use client'
 
-import type { MetadataProveedorIa } from '@lingua/types'
+import type { MensajeAclaracion, MetadataProveedorIa } from '@lingua/types'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
 import {
@@ -11,14 +11,16 @@ import {
   CardTitle,
 } from '@lingua/ui/components/card'
 import { DialogoConfirmacion } from '@lingua/ui/components/dialogo-confirmacion'
+import { Input } from '@lingua/ui/components/input'
 import { toast } from '@lingua/ui/components/toast'
-import { NotebookPenIcon, Trash2Icon } from 'lucide-react'
+import { NotebookPenIcon, SendIcon, Trash2Icon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { useAccionAsincrona } from '@/hooks/use-accion-asincrona'
 import {
+  aclararEntradaDiario,
   crearEntradaDiario,
   eliminarEntradaDiario,
   formatearFechaDiario,
@@ -35,7 +37,12 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
   const [entrada, setEntrada] = useState<EntradaDiario | null>(entradaInicial)
   const [texto, setTexto] = useState('')
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
+  const [aclaraciones, setAclaraciones] = useState<MensajeAclaracion[]>(
+    entradaInicial?.aclaraciones ?? [],
+  )
+  const [mensaje, setMensaje] = useState('')
   const textoRef = useRef('')
+  const mensajeRef = useRef('')
 
   const guardar = useAccionAsincrona(async () => {
     try {
@@ -43,6 +50,7 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
 
       if (respuesta.yaExistia) {
         setEntrada(respuesta.entrada)
+        setAclaraciones(respuesta.entrada.aclaraciones)
         toast.add({
           title: 'Ya escribiste tu frase de hoy',
           description: 'Vuelve mañana para seguir con tu diario.',
@@ -52,6 +60,7 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
       }
 
       setEntrada(respuesta.entrada)
+      setAclaraciones(respuesta.entrada.aclaraciones)
       setMetadata(respuesta.metadata)
       toast.add({ title: 'Frase guardada y corregida', type: 'success' })
 
@@ -84,6 +93,32 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
     }
   })
 
+  const aclarar = useAccionAsincrona(async () => {
+    if (!entrada) {
+      return
+    }
+
+    const contenido = mensajeRef.current.trim()
+
+    if (contenido.length === 0) {
+      return
+    }
+
+    try {
+      const respuesta = await aclararEntradaDiario(entrada.id, contenido)
+      setAclaraciones(respuesta.aclaraciones)
+      setMensaje('')
+      router.refresh()
+    } catch (excepcion) {
+      toast.add({
+        title: 'No se pudo enviar tu mensaje',
+        description:
+          excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo en un momento.',
+        type: 'error',
+      })
+    }
+  })
+
   const borrar = useAccionAsincrona(async () => {
     if (!entrada) {
       return
@@ -94,6 +129,8 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
       setEntrada(null)
       setTexto('')
       setMetadata(null)
+      setAclaraciones([])
+      setMensaje('')
       toast.add({ title: 'Entrada borrada', type: 'success' })
       router.refresh()
     } catch (excepcion) {
@@ -113,6 +150,15 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
 
     textoRef.current = texto
     void guardar.ejecutar()
+  }
+
+  function enviarMensaje() {
+    if (mensaje.trim().length === 0) {
+      return
+    }
+
+    mensajeRef.current = mensaje
+    void aclarar.ejecutar()
   }
 
   if (entrada) {
@@ -146,6 +192,61 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
             <p className="text-sm text-muted-foreground">{entrada.retroalimentacion}</p>
           ) : null}
           {metadata ? <EtiquetaProveedorIa metadata={metadata} className="self-start" /> : null}
+
+          <div className="flex flex-col gap-3 rounded-lg border bg-secondary/40 p-3">
+            <div className="flex flex-col gap-1">
+              <p className="text-sm font-medium">Aclara lo que querías decir</p>
+              <p className="text-xs text-muted-foreground">
+                Cuéntale a la IA tu intención y te dará la frase correcta. Este chat se borra
+                mañana.
+              </p>
+            </div>
+            {aclaraciones.length > 0 ? (
+              <ul className="flex flex-col gap-2">
+                {aclaraciones.map((item, indice) => (
+                  <li
+                    key={`${item.creadoEn}-${indice}`}
+                    className={
+                      item.rol === 'usuario'
+                        ? 'ml-auto max-w-[85%] rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground'
+                        : 'mr-auto max-w-[85%] whitespace-pre-line rounded-lg border bg-background px-3 py-2 text-sm'
+                    }
+                  >
+                    {item.texto}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {aclarar.cargando ? (
+              <p className="text-xs text-muted-foreground">Pensando la respuesta...</p>
+            ) : null}
+            <div className="flex items-center gap-2">
+              <Input
+                value={mensaje}
+                maxLength={200}
+                placeholder="Quería decir..."
+                aria-label="Aclaración para la IA"
+                disabled={aclarar.cargando}
+                onChange={(evento) => setMensaje(evento.target.value)}
+                onKeyDown={(evento) => {
+                  if (evento.key === 'Enter') {
+                    evento.preventDefault()
+                    enviarMensaje()
+                  }
+                }}
+              />
+              <Button
+                type="button"
+                size="icon"
+                aria-label="Enviar aclaración"
+                disabled={aclarar.cargando || mensaje.trim().length === 0}
+                onClick={enviarMensaje}
+              >
+                <SendIcon />
+              </Button>
+            </div>
+          </div>
+
           <div className="flex justify-end">
             <DialogoConfirmacion
               titulo="Borrar la entrada de hoy"

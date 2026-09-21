@@ -1,9 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#15803D" />
-  <g transform="translate(96 112) scale(10)">
-    <path
-      d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-9l-6.2 4.8a1 1 0 0 1-1.8-.8V24H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z"
-      fill="#FFFFFF"
-    />
-  </g>
+  <defs>
+    <linearGradient id="lingua-claro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22C55E" />
+      <stop offset="1" stop-color="#15803D" />
+    </linearGradient>
+    <linearGradient id="lingua-oscuro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A78BFA" />
+      <stop offset="1" stop-color="#7C3AED" />
+    </linearGradient>
+    <style>
+      .fondo { fill: url(#lingua-claro); }
+      .letra { stroke: #15803D; }
+      @media (prefers-color-scheme: dark) {
+        .fondo { fill: url(#lingua-oscuro); }
+        .letra { stroke: #7C3AED; }
+      }
+    </style>
+  </defs>
+  <rect class="fondo" width="512" height="512" />
+  <path
+    d="M136 80h240a72 72 0 0 1 72 72v128a72 72 0 0 1-72 72h-99.2l-70.4 65.6a16 16 0 0 1-27.2-11.2V352H136A72 72 0 0 1 64 280v-128A72 72 0 0 1 136 80Z"
+    fill="#FFFFFF"
+  />
+  <path
+    class="letra"
+    d="M208 152V280h96"
+    fill="none"
+    stroke-width="41.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 </svg>

@@ -12,9 +12,13 @@ export interface PayloadPresentacion {
   audioUrl?: string
 }
 
+export type DireccionOpcionMultiple = 'ko-es' | 'es-ko'
+
 export interface PayloadOpcionMultiple {
   coreano: string
   romanizacion?: string
+  espanol?: string
+  direccion?: DireccionOpcionMultiple
   opciones: string[]
   indiceCorrecto: number
   explicacion?: string

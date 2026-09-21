@@ -5,6 +5,7 @@ import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
 import { cn } from '@lingua/ui/lib/utils'
 import { LoaderCircleIcon, MicIcon, SquareIcon } from 'lucide-react'
+import { useCallback } from 'react'
 
 import { useTranscripcion } from '@/hooks/use-transcripcion'
 import { sintetizarAudio } from '@/lib/ia/cliente'
@@ -18,7 +19,16 @@ interface PropsEjercicioVoz {
 }
 
 export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: PropsEjercicioVoz) {
-  const { estado, iniciar, detener } = useTranscripcion()
+  const alTranscribir = useCallback(
+    (texto: string | null) => {
+      if (texto) {
+        onCambio({ tipo: 'voz', transcripcion: texto })
+      }
+    },
+    [onCambio],
+  )
+
+  const { estado, iniciar, detener } = useTranscripcion({ onAutoDetener: alTranscribir })
   const grabando = estado === 'grabando'
   const transcribiendo = estado === 'transcribiendo'
   const mostrarTexto = modo === 'pronunciar' || bloqueado
@@ -51,7 +61,12 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
           <p className="text-base">{payload.traduccion}</p>
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">La frase se muestra al comprobar</p>
+        <div className="flex flex-col items-center gap-1">
+          <p className="text-base">Traducción: {payload.traduccion}</p>
+          <p className="text-xs text-muted-foreground">
+            La frase en coreano se muestra al comprobar
+          </p>
+        </div>
       )}
       <BotonAudio
         texto={payload.coreano}
@@ -59,6 +74,7 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
         obtenerAudio={sintetizarAudio}
         etiqueta="Reproducir la frase"
         className="size-14"
+        autoReproducir={!mostrarTexto}
       />
       <Button
         type="button"
