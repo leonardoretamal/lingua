@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 
+import { registrarEvento } from '@/lib/analytics'
 import { consumirLimite } from '@/lib/ia/limite'
 import { enviarReto, obtenerOCrearReto } from '@/lib/reto'
 import { esquemaSolicitudReto } from '@/lib/reto-esquemas'
@@ -35,6 +36,19 @@ export const POST = withErrorHandler(async (peticion: Request) => {
 
   const solicitud = esquemaSolicitudReto.parse(await peticion.json())
   const resultado = await enviarReto(sesion.user.id, solicitud.oraciones)
+
+  if (resultado.resumen) {
+    await registrarEvento({
+      userId: sesion.user.id,
+      evento: {
+        nombre: 'reto_completado',
+        propiedades: {
+          puntaje: resultado.reto.puntaje ?? 0,
+          xpGanado: resultado.resumen.xpGanado,
+        },
+      },
+    })
+  }
 
   return NextResponse.json(resultado)
 })

@@ -1,5 +1,6 @@
 'use client'
 
+import * as Sentry from '@sentry/nextjs'
 import { useEffect } from 'react'
 
 import { EstadoError } from '@lingua/ui/components/estado-error'
@@ -11,6 +12,7 @@ interface PropsError {
 
 export default function Error({ error, reset }: PropsError) {
   useEffect(() => {
+    Sentry.captureException(error)
     console.error(JSON.stringify({ evento: 'error_de_pagina', digest: error.digest ?? null }))
   }, [error])
 

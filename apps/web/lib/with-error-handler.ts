@@ -1,3 +1,4 @@
+import * as Sentry from '@sentry/nextjs'
 import { NextResponse } from 'next/server'
 import { ZodError } from 'zod'
 
@@ -27,6 +28,8 @@ export function withErrorHandler<Contexto = unknown>(
       }
 
       const traceId = crypto.randomUUID()
+
+      Sentry.captureException(excepcion, { tags: { traceId } })
 
       if (excepcion instanceof ErrorConfiguracionIa || excepcion instanceof ErrorProveedoresIa) {
         registrar('error', {

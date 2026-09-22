@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 
+import { registrarEvento } from '@/lib/analytics'
 import { crearEntradaDiario, listarEntradasDiario } from '@/lib/diario'
 import { esquemaSolicitudDiario } from '@/lib/diario-esquemas'
 import { consumirLimite } from '@/lib/ia/limite'
@@ -37,6 +38,14 @@ export const POST = withErrorHandler(async (peticion: Request) => {
 
   const solicitud = esquemaSolicitudDiario.parse(await peticion.json())
   const respuesta = await crearEntradaDiario(sesion.user.id, solicitud.texto)
+
+  await registrarEvento({
+    userId: sesion.user.id,
+    evento: {
+      nombre: 'diario_creado',
+      propiedades: { puntaje: respuesta.entrada.puntaje ?? 0 },
+    },
+  })
 
   return NextResponse.json(respuesta)
 })

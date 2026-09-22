@@ -21,6 +21,7 @@ App web para aprender idiomas con IA.
   - [SENTRY_DSN](#sentry_dsn)
   - [NEXT_PUBLIC_VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY](#next_public_vapid_public_key-y-vapid_private_key)
 - [Comandos útiles](#comandos-útiles)
+- [Observabilidad con Sentry](#observabilidad-con-sentry)
 - [Verificación](#verificación)
 
 ## Qué es Lingua
@@ -135,9 +136,13 @@ Reglas:
 
 ### SENTRY_DSN
 
-- **Qué es**: DSN de Sentry para reportar errores.
-- **Dónde se obtiene**: crea un proyecto en https://sentry.io y copia el DSN en Settings, Projects, Client Keys.
-- **Obligatoria**: no, hasta la FASE 11.
+- **Qué es**: DSN del proyecto de Sentry, la dirección a la que el SDK envía los errores de la app.
+- **Dónde se obtiene**: al crear el proyecto en https://sentry.io; el paso a paso completo está en Observabilidad con Sentry.
+- **Variables relacionadas**:
+  - `SENTRY_DSN`: lo usa el servidor y el runtime edge.
+  - `NEXT_PUBLIC_SENTRY_DSN`: lo usa el navegador (el mismo valor que `SENTRY_DSN`).
+  - `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` y `SENTRY_PROJECT`: solo para el build, permiten subir los source maps. Sin token, el build compila igual y no sube mapas.
+- **Obligatoria**: no. Sin DSN el SDK queda inactivo y la app funciona igual.
 
 ### NEXT_PUBLIC_VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY
 
@@ -156,7 +161,74 @@ pnpm db:generate    # genera una migración con drizzle-kit
 pnpm db:migrate     # aplica migraciones
 pnpm db:seed        # siembra banderas, logros y contenido
 pnpm db:studio      # explorador visual de la base
+pnpm --filter @lingua/web test:e2e     # E2E sin IA
+pnpm --filter @lingua/web test:e2e:ia  # E2E que usan IA
 ```
+
+## Observabilidad con Sentry
+
+Sentry recibe los errores de la app (servidor, edge y navegador) y los agrupa en un panel con el stack trace, la ruta y el traceId. El plan Developer es gratis para siempre: un usuario, 5.000 errores al mes y 30 días de retención, sin tarjeta. El aviso de 14 días es el trial opcional del plan Business y, al terminar, la cuenta baja sola al plan Developer sin cargo.
+
+Valores de este proyecto: organización `lingua-22`, proyecto `lingua-web`, región Estados Unidos.
+
+### Paso 1: crear el proyecto
+
+1. Entra a https://sentry.io, crea la cuenta y la organización.
+2. Abre Projects y pulsa Create Project.
+3. Elige la plataforma Next.js.
+4. Pon el nombre `lingua-web` y crea el proyecto.
+
+No ejecutes el wizard `@sentry/wizard`: el SDK ya está integrado a mano en el repositorio, y el wizard reescribiría archivos y agregaría una página de ejemplo.
+
+### Paso 2: copiar el DSN
+
+En Sentry, abre Settings, Projects, `lingua-web`, Client Keys (DSN) y copia la URL. Tiene esta forma:
+
+```
+https://<clave-publica>@o<id-organizacion>.ingest.us.sentry.io/<id-proyecto>
+```
+
+El DSN es semi-público, no es un secreto crítico.
+
+### Paso 3: crear el auth token
+
+Abre https://lingua-22.sentry.io/settings/account/api/auth-tokens/ (o Settings, Account, Developer Settings, Personal Tokens) y pulsa Create New Token.
+
+- Scopes: `project:read`, `project:releases` y `org:read`.
+- Copia el token al crearlo: Sentry no lo vuelve a mostrar.
+
+El token es secreto: solo va en el `.env` local y en las variables de Vercel.
+
+### Paso 4: cargar las variables en .env
+
+Edita el `.env` de la raíz y completa:
+
+```
+SENTRY_DSN=https://<clave-publica>@o<id-organizacion>.ingest.us.sentry.io/<id-proyecto>
+NEXT_PUBLIC_SENTRY_DSN=https://<clave-publica>@o<id-organizacion>.ingest.us.sentry.io/<id-proyecto>
+SENTRY_AUTH_TOKEN=<token>
+SENTRY_ORG=lingua-22
+SENTRY_PROJECT=lingua-web
+```
+
+`SENTRY_DSN` y `NEXT_PUBLIC_SENTRY_DSN` llevan el mismo valor: el primero lo usa el servidor y el runtime edge, el segundo el navegador. `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` y `SENTRY_PROJECT` los usa el build para subir los source maps.
+
+### Paso 5: probar en local
+
+1. Reinicia `pnpm dev`: Next no recarga el entorno en caliente.
+2. Provoca un error (por ejemplo en una API Route).
+3. Abre el panel de Sentry y confirma que el issue aparece con su traceId.
+
+Los eventos del navegador viajan por la ruta túnel `/monitoring` para evitar los bloqueadores de anuncios.
+
+### Paso 6: producción
+
+En Vercel, abre el proyecto `lingua`, entra a Settings, Environment Variables y carga las cinco variables en Production (y Preview si se quiere). Luego redepliega. `NEXT_PUBLIC_SENTRY_DSN` debe estar disponible en el build.
+
+### Notas
+
+- Sin `SENTRY_DSN` el SDK queda inactivo y la app funciona igual.
+- Sin `SENTRY_AUTH_TOKEN` el build compila, pero no sube source maps y los stack traces de producción salen minificados.
 
 ## Verificación
 
@@ -165,3 +237,22 @@ Al terminar un cambio con interfaz:
 1. `pnpm typecheck`, `pnpm lint` y `pnpm build` pasan.
 2. La app abre en http://localhost:3000 con la consola y la red limpias.
 3. En Ajustes, Probar conexión responde para cada proveedor de IA configurado.
+4. Con el DSN de Sentry cargado, un error de prueba aparece en el panel con su traceId.
+
+### Pruebas E2E
+
+Antes de la primera corrida, instala el navegador una sola vez:
+
+```
+pnpm --filter @lingua/web exec playwright install chromium
+```
+
+Los tests viven en `apps/web/e2e` y se corren a demanda (no en cada cambio ni en CI):
+
+```
+pnpm --filter @lingua/web test:e2e      # flujos sin IA
+pnpm --filter @lingua/web test:e2e:ia   # flujos que usan IA
+pnpm --filter @lingua/web test:e2e:ui   # modo interactivo
+```
+
+Usan el mismo Supabase del proyecto con un usuario fijo (`E2E_EMAIL` y `E2E_PASSWORD`, por defecto `usuario-e2e@lingua.test`) que el setup global crea o inicia sesión. Esos datos de prueba se borran a mano.

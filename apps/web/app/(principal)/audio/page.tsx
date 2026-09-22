@@ -75,8 +75,8 @@ export default async function PaginaAudio({ searchParams }: PropsPaginaAudio) {
           ))}
         </div>
       ) : null}
-      {leccion && leccion.frases.length > 0 ? (
-        <ReproductorAudio titulo={leccion.titulo} frases={leccion.frases} />
+      {leccion && slug && leccion.frases.length > 0 ? (
+        <ReproductorAudio titulo={leccion.titulo} leccionSlug={slug} frases={leccion.frases} />
       ) : (
         <Card>
           <CardHeader>

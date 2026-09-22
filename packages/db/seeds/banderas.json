@@ -34,5 +34,11 @@
     "descripcion": "Modo solo escuchar con Media Session",
     "habilitado": true,
     "metadatos": {}
+  },
+  {
+    "nombre": "analytics",
+    "descripcion": "Registro ligero de eventos en analytics_events",
+    "habilitado": true,
+    "metadatos": {}
   }
 ]

@@ -34,7 +34,7 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 
 ## Estado actual
 
-Última actualización: ronda de feedback de la usuaria del 21/09/2026 implementada antes de FASE 11 (ver "Feedback de la usuaria"), con migración 0007.
+Última actualización: FASE 11 (DevOps) implementada el 22/09/2026, sin migración nueva.
 
 - FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a, FASE 3 en 2d38586, FASE 4 en fc9fc54, FASE 5 en 851faaf, FASE 6 en 21c9306, FASE 8 en 70dd67a, FASE 9 en 9ba7617 y FASE 10 en d27274e (FASE 7 con deploy hecho y verificación pendiente). El agente no ejecuta commit ni push de forma autónoma; al commitear cada fase, registrar el hash en esta sección. Los commits de FASE 8, 9 y 10 se hicieron con autorización explícita de la persona responsable, sin push, para acumular fases antes de gastar un deploy de Vercel.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas, más ai_cache en FASE 4), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
@@ -52,7 +52,8 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 - FASE 9 (engagement) al 19/09/2026: racha congelada automática (2 por mes) con `user_xp.streak_freeze_month` y `streak_freezes` (migración 0005); `actualizarXpYRacha` recarga las congeladas al cambiar de mes y, ante un hueco de días, consume las necesarias (`diferencia - 1`) si alcanzan y mantiene la racha; la respuesta de progreso incluye `congeladaUsada` y hay tarjeta propia en `/estadisticas`. Diario `GET/POST /api/journal` y `DELETE /api/journal/[id]` con corrección por IA (prompt `promptCorreccionDiario`, tabla `journal_entries`), una entrada por día UTC que otorga XP una sola vez (aunque se borre y reescriba), historial con paginación cursor-based y página `/diario`. Compartir progreso con `/api/og/progreso` usando el `ImageResponse` de `next/og` (sin dependencia nueva): imagen autenticada en español con racha, XP, nivel y lecciones, y botón con Web Share API o descarga. Banderas `diario` y `compartir-progreso` habilitadas.
 - FASE 10 (modo audio y retos) al 19/09/2026: modo solo escuchar en `/audio`, que reúne las frases de una lección (`lib/audio-frases.ts`: presentación, pronunciar, dictado, escuchar-elegir, emparejar y ejemplos de la gramática) y las reproduce en bucle con pausa configurable (3, 5 u 8 segundos), prefetch de la siguiente frase y Media Session API (`play`, `pause`, `previoustrack`, `nexttrack`) con limpieza de handlers al desmontar. Usa `/api/tts` con respaldo de `speechSynthesis`; las letras sueltas del alfabeto se saltan el TTS (Gemini no las sintetiza) y habla el navegador. Reto semanal `GET/POST /api/weekly-challenge` sobre `weekly_challenges` (índice único usuario + semana, migración 0006): cada lunes UTC se elige una regla A1 rotada por semana, la persona escribe 5 oraciones y la IA evalúa oración por oración si aplicó la regla (`promptReto`); otorga XP una vez y la página `/reto` está disponible toda la semana con énfasis el domingo. Banderas `modo-audio` y `reto-semanal` habilitadas. El seed de banderas pasó a `onConflictDoUpdate` para que el JSON sea la fuente de verdad.
 - Ronda de feedback 21/09/2026 (antes de FASE 11, migración 0007): chat de aclaración persistente en el diario (`journal_entries.clarifications`), botón "No estoy de acuerdo" que re-evalúa con IA en ejercicios corregidos por IA y de voz (`/api/refutar` y `promptRefutacion`), fix del comparador de ordenar palabras que unía `아이` como `아 이`, opciones barajadas en opción múltiple, test mixto y emparejar (dos columnas independientes), auto-detención de la grabación por silencio, "Siguiente lección" en la pantalla de completado, contador "Respondidas X de N" en el test mixto, etiqueta "Escucha y elige la transcripción" y modo inverso `direccion: "es-ko"` (enunciado en español, opciones en coreano), fix del batchim (`ㅂ + ㅏ + ㅂ`), pista de traducción y audio automático en dictado, y gramática profunda visible con contenido nuevo (badge, ejemplos avanzados, comparación con inglés y chino en las 11 reglas A1). Además se desactivó el razonamiento de Nemotron (`chat_template_kwargs.enable_thinking = false`) para bajar la latencia.
-- Próxima fase: FASE 11 (DevOps). No iniciar sin confirmación de la persona responsable del proyecto.
+- FASE 11 (DevOps) al 22/09/2026: Sentry integrado con `@sentry/nextjs@10.75.2` (`instrumentation.ts`, `sentry.server.config.ts`, `sentry.edge.config.ts`, `instrumentation-client.ts` y `withSentryConfig` en `next.config.ts`, importado de `@sentry/nextjs/config`); captura errores desde `withErrorHandler` (con tag `traceId`), `app/error.tsx` y `app/global-error.tsx`; degrada limpio sin DSN. Cuenta del proyecto: organización `lingua-22`, proyecto `lingua-web`, región US; el plan Developer es gratis para siempre. Analytics ligero: helper `apps/web/lib/analytics.ts` con catálogo Zod, `registrarEvento` y bandera `analytics` (habilitada), ruta `/api/analytics` para eventos del cliente (`audio_iniciado` con `navigator.sendBeacon`) y eventos de servidor en progreso, diario, reto y preferencias más `databaseHooks` de Better Auth para `registro` e `inicio_sesion`. Playwright: `@playwright/test@1.63.0`, `apps/web/playwright.config.ts` con `webServer` que reutiliza `pnpm dev`, `storageState` de un usuario E2E fijo y 7 tests en `apps/web/e2e` (registro, panel, lección, diario `@ia`, repasos, gramática y navegación); se corren a demanda con `pnpm test:e2e` (sin E2E en CI). CI con GitHub Actions (`.github/workflows/ci.yml`): job de calidad (typecheck, lint, format) y job de build con variables de relleno, en push a main y pull requests. Decisiones: los E2E usan el MISMO Supabase de producción (usuario de prueba con limpieza pendiente) y se ejecutan a demanda, no en cada push.
+- Próxima fase: FASE 12 (Escalado). No iniciar sin confirmación de la persona responsable del proyecto.
 - Feedback de la primera usuaria (18/09/2026), aplicado de inmediato: la primera lección era "Frases de emergencia" y asumía lectura de hangul, demasiado avanzada para alguien sin base. Se reestructuró A1 a 13 lecciones: Unidad 0 "El alfabeto coreano" (5 lecciones: vocales, consonantes, formar sílabas, batchim y primeras palabras), Unidad 1 "Supervivencia" (3 lecciones) y Unidad 2 "Saludos" (5 lecciones). Además se agregó la pantalla /alfabeto con las 47 letras del hangul (vocales básicas, derivadas, 7 diptongos compuestos, 19 consonantes y 7 batchim) con romanización, nota de pronunciación, ejemplo con audio y badge del motor de voz; Repasos y Alfabeto pasaron al navbar; el icono de ojo para mostrar u ocultar la contraseña se agregó a los formularios de sesión; y /api/tts expone `X-Proveedor-Tts` para que el BotonAudio muestre si habla Gemini o la voz del navegador. Las letras conservan su carácter original del hangul y cuando Gemini no puede leerlas (no sintetiza un carácter suelto ni con la cuota agotada) habla el navegador. El contenido nuevo se sembró con `pnpm db:seed` y se verificó en producción: registro con correo de yopmail sin captcha ni verificación, panel con "Las vocales" como próxima lección y audio funcionando.
 - Verificación FASE 9 y 10 (19/09/2026): pnpm typecheck, pnpm lint y pnpm build pasan. Con Chrome DevTools MCP sobre `pnpm dev` se recorrió: el diario (frase escrita en coreano, corrección con score 100 y feedback, XP y racha otorgados, borrado con confirmación y reescritura sin volver a otorgar XP), la racha congelada (forzando un hueco de 2 días se consumió 1 congelada, la racha se mantuvo en 3 y se desbloqueó el logro Racha de tres; la tarjeta quedó en 1 de 2), compartir progreso (`/api/og/progreso` devuelve image/png de 41 KB y el botón está presente), el modo audio (página con selector de lección, bucle que avanza solo, anterior/siguiente, pausa configurable, Media Session con metadata y respaldo de voz del navegador) y el reto semanal (regla A1 rotada, 5 oraciones evaluadas con feedback por oración, puntaje 100 y +40 XP, estado completado persistente). Nota de la verificación: el TTS de Gemini devolvió 503 (cuota agotada en la sesión), así que el modo audio usó el respaldo `speechSynthesis`; las letras sueltas del alfabeto se saltan el TTS. El reencender el servidor de desarrollo con `.next` limpio evitó un error de hidratación causado por un compilado o service worker viejo, no por el código. Pendiente: verificar en producción tras el deploy y la prueba manual con micrófono real.
 - Verificación FASE 8 (19/09/2026): pnpm typecheck, pnpm lint y pnpm build pasan; el build genera `apps/web/public/sw.js` (ignorado en git). Como Serwist está deshabilitado en `pnpm dev`, la verificación PWA y de push se hizo con `pnpm build` + `pnpm start` (modo producción en localhost, contexto seguro) y Chrome DevTools MCP: `/manifest.webmanifest` 200 con los tres íconos y `/icons/*` 200; service worker `activated` y controlando la página, manifest enlazado y `apple-touch-icon` presente; en Ajustes la tarjeta "Recordatorio diario" arranca en Desactivado (la bandera `notificaciones-push` y la ausencia de suscripción), y al activar se crea la suscripción de FCM, se guarda en `push_subscriptions` y la hora y zona en `user_xp` (hora 16, America/Santiago). El cron `/api/cron/recordatorios` responde 401 sin token y 200 con el secreto; a la primera llamada `{"usuarios":1,"enviados":1,"eliminados":0}` y el service worker recibió el push (`registration.getNotifications()` devolvió la notificación con título "Lingua" y el cuerpo personalizado); una segunda llamada en la misma hora devolvió 0 (idempotencia por `last_reminder_sent_at`); el clic en la notificación abrió `/panel` (handler notificationclick). Al desactivar, la suscripción local se borra y `/api/push/desuscribir` responde 200. La poda se verificó forzando una suscripción con claves reales y un endpoint https que devuelve 404: `{"enviados":1,"eliminados":1}`. Para conceder el permiso de notificaciones sin poder tocar el diálogo nativo se pre-cargó la excepción en el perfil de Chrome de verificación y se restauró al terminar. Usuarios de prueba (prueba-fase8@yopmail.com y prueba-fase8b@yopmail.com) eliminados con sus datos en cascada. Captura en /tmp/opencode/lingua-fase8. Pendiente: verificar en producción tras el deploy y configurar el programador externo cron-job.org (GET a la ruta con `Authorization: Bearer $CRON_SECRET` cada hora).
@@ -63,23 +64,26 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 - Estado real de los proveedores durante la verificación: DeepSeek V4.1 Flash vía Vercel AI Gateway rechaza las llamadas con "AI Gateway requires a valid credit card on file to service requests"; la cuenta de Vercel debe registrar una tarjeta para desbloquear los créditos gratuitos. Gemini respondió como respaldo con gemini-3.6-flash (gemini-2.5-flash quedó retirado para cuentas nuevas) y Groq respondió en las pruebas de conexión con openai/gpt-oss-120b. El badge "Respaldo: Gemini" se vio en la UI; el de Groq queda cubierto por el mismo componente.
 - Ajustes de compatibilidad con proveedores en generateObject: providerOptions google.thinkingConfig.thinkingLevel = minimal y groq.structuredOutputs = false; los prompts de sistema piden explícitamente un objeto JSON porque el modo json_object de Groq lo exige.
 - La grabación con micrófono no se pudo verificar de punta a punta con el MCP: el permiso del navegador queda en prompt y el MCP no puede aceptarlo. Queda pendiente una prueba manual con micrófono de la lección de voz (pronunciar y dictado), que ya usa /api/stt con respaldo a Web Speech API.
-- Las variables de entorno de fases futuras (Sentry, VAPID) siguen opcionales; las claves de IA son obligatorias para las rutas que las usan (obtenerVariableIaRequerida) y su ausencia responde 503 con mensaje amable.
+- Las variables de Sentry y VAPID siguen opcionales; las claves de IA son obligatorias para las rutas que las usan (obtenerVariableIaRequerida) y su ausencia responde 503 con mensaje amable.
 - Verificación FASE 3 (histórico): se recorrió la lección offline completa y se usó una lección temporal con frases de supervivencia del contrato, eliminada al terminar junto con el usuario de prueba. La prueba de arrastre se hizo con toques (equivalentes móviles) porque el arrastre nativo de Pragmatic DnD no se puede simular con los eventos del MCP.
 - Corrección surgida de la verificación de FASE 3: el middleware solo protege /panel y /lecciones, y las páginas de inicio de sesión y registro validan la sesión real antes de redirigir a /. Con el esquema anterior, una cookie vencida dejaba a la persona atrapada en /.
 - Entorno: el archivo .env vive en la raíz del repo y apps/web/.env.local es un enlace simbólico a ../../.env (es el mismo archivo, no una copia); los scripts de packages/db lo cargan con process.loadEnvFile. El MCP de Chrome DevTools está configurado en opencode.json y en este equipo controla el Chrome de Windows: la app se abre con http://localhost:3000, que es el BETTER_AUTH_URL real.
 - El repo real vive en /home/b0nfire/dev/lingua dentro de WSL2. El prompt original mencionaba ~/proyectos/lingua; rige la ruta real.
-- Librerías diferidas a su fase por alcance: @sentry/nextjs y @playwright/test (FASE 11). El SDK de IA (ai, @ai-sdk/deepseek, @ai-sdk/google y @ai-sdk/groq) se instaló en FASE 4 con autorización explícita. En FASE 8 se instalaron con autorización @serwist/next, serwist, @serwist/cli, web-push y @types/web-push; @ducanh2912/next-pwa quedó descartado. En FASE 9 se usó `next/og` (ImageResponse integrado) en vez de instalar @vercel/og.
+- Librerías instaladas con autorización: el SDK de IA (ai, @ai-sdk/deepseek, @ai-sdk/google y @ai-sdk/groq) en FASE 4; @serwist/next, serwist, @serwist/cli, web-push y @types/web-push en FASE 8 (@ducanh2912/next-pwa quedó descartado); en FASE 9 se usó `next/og` (ImageResponse integrado) en vez de instalar @vercel/og; y en FASE 11 @sentry/nextjs y @playwright/test.
 
 ## Pendientes
 
-Estado al 19/09/2026. Lo que falta para cerrar el MVP y las fases 8 a 10. Cada punto indica si depende de la persona responsable o del agente.
+Estado al 22/09/2026. Lo que falta para cerrar el MVP y las fases 8 a 11. Cada punto indica si depende de la persona responsable o del agente.
 
+- [ ] Cargar las variables de Sentry en Vercel (responsable): `SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG=lingua-22` y `SENTRY_PROJECT=lingua-web` en Production, y redeployar. Sin el auth token el build compila igual pero no sube source maps.
+- [ ] Verificar en producción la captura de errores de Sentry y los eventos de analytics (responsable o agente).
+- [ ] Borrar los datos de prueba de los E2E en el Supabase compartido (responsable): el usuario fijo `usuario-e2e@lingua.test` y los usuarios `e2e-registro-*@yopmail.com` que crea el test de registro. La limpieza de `users` en cascada ya está probada; `analytics_events` queda con `user_id` null por diseño.
 - [ ] Configurar el programador externo cron-job.org para el recordatorio push horario (responsable). Crear una cuenta gratis y llamar cada hora `GET https://lingua-learn-lang.vercel.app/api/cron/recordatorios` con la cabecera `Authorization: Bearer $CRON_SECRET`. Sin esto el push funciona, pero el recordatorio diario no se dispara solo, porque el plan Hobby de Vercel no permite cron por hora.
 - [ ] Recorrer en producción las fases 9 y 10 con Chrome DevTools MCP (diario, compartir progreso, modo audio y reto). El PWA ya quedó verificado en producción (manifest, íconos, service worker y precache liviano).
 - [ ] Prueba manual con micrófono real de los ejercicios de voz (pronunciar y dictado, y la lección de voz); la verificación se hizo con el audio sintético de Chrome.
 - [x] Desactivar el razonamiento de Nemotron para que no supere los 8 s y no caiga siempre a Gemini (ejecutado el 21/09/2026 con `chat_template_kwargs.enable_thinking = false`).
 - [ ] Compartir el link del MVP y pedir feedback real (FASE 7).
-- [ ] Registro con verificación por correo pedido por la primera usuaria; está anotado en "Feedback de la usuaria" y queda fuera del alcance de las fases 8 a 10.
+- [ ] Registro con verificación por correo pedido por la primera usuaria; está anotado en "Feedback de la usuaria" y queda fuera del alcance de las fases 8 a 11.
 
 ## Feedback de la usuaria (MVP)
 
@@ -618,7 +622,11 @@ Validación con Zod en apps/web/lib/entorno.ts (solo servidor) y apps/web/lib/en
 | COHERE_API_KEY                | secreto | STT                               |
 | NEXT_PUBLIC_SUPABASE_URL      | público | Supabase                          |
 | NEXT_PUBLIC_SUPABASE_ANON_KEY | público | Supabase                          |
-| SENTRY_DSN                    | secreto | Sentry (FASE 11)                  |
+| SENTRY_DSN                    | secreto | Sentry servidor y edge (FASE 11)  |
+| NEXT_PUBLIC_SENTRY_DSN        | público | Sentry navegador (FASE 11)        |
+| SENTRY_AUTH_TOKEN             | secreto | Source maps de Sentry (FASE 11)   |
+| SENTRY_ORG                    | secreto | Organización de Sentry (FASE 11)  |
+| SENTRY_PROJECT                | secreto | Proyecto de Sentry (FASE 11)      |
 | NEXT_PUBLIC_VAPID_PUBLIC_KEY  | público | Push (FASE 8)                     |
 | VAPID_PRIVATE_KEY             | secreto | Push (FASE 8)                     |
 | CRON_SECRET                   | secreto | Autentica /api/cron/recordatorios |
@@ -657,6 +665,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /api/ia/probar: prueba de conexión de un proveedor de IA.
 - /api/progreso: registra el fin de una lección o de una sesión de repaso (user_progress, XP, racha, SM-2 y logros) dentro de una transacción.
 - /api/preferencias: guarda la meta diaria y el modo Gramática profunda.
+- /api/analytics (POST): registra un evento del cliente en analytics_events (hoy solo `audio_iniciado`), con sesión, Zod y rate limit; la bandera `analytics` habilita o desactiva todo el registro de eventos.
 - /api/journal (GET y POST) y /api/journal/[id] (DELETE): diario con corrección por IA, paginación cursor-based y soft delete.
 - /api/journal/[id]/aclarar (POST): chat de aclaración del diario; guarda el hilo en `journal_entries.clarifications` y devuelve la frase correcta para la intención.
 - /api/refutar (POST): re-evaluación con IA del reclamo de la persona sobre una corrección (ejercicios de respuesta por IA y de voz).
@@ -733,6 +742,13 @@ Al terminar cada fase con UI:
 7. Actualizar el checklist en AGENTS.md.
 
 Fase sin verificación es fase no terminada.
+
+### E2E con Playwright
+
+- Comando: `pnpm --filter @lingua/web test:e2e` (excluye los tests marcados `@ia`); los que usan IA se corren aparte con `pnpm --filter @lingua/web test:e2e:ia`, y `test:e2e:ui` abre el modo interactivo.
+- Cadencia: a demanda, antes de un push importante o de desplegar. NO se ejecutan en cada cambio ni en CI (la suite levanta navegador, servidor y base, y tarda minutos).
+- Base: usan el MISMO Supabase de producción, con un usuario fijo (`E2E_EMAIL` / `E2E_PASSWORD`, por defecto `usuario-e2e@lingua.test`) que el setup global crea o inicia sesión. El test de registro crea usuarios `e2e-registro-*@yopmail.com`. Esos datos se borran a mano (ver Pendientes).
+- El `webServer` de Playwright reutiliza tu `pnpm dev` si ya está corriendo; en frío la primera corrida tarda más porque Next compila las rutas. Los artefactos (traces, capturas y reporte) van al directorio temporal del sistema, no al repo, para no disparar Fast Refresh durante la prueba.
 
 ### MCP de Chrome DevTools
 
@@ -881,10 +897,10 @@ Requiere reiniciar opencode para cargarse. El MCP debe usar el navegador de Wind
 
 ### FASE 11 - DevOps
 
-- [ ] Sentry
-- [ ] Analytics ligero
-- [ ] Playwright (7 tests E2E)
-- [ ] CI con GitHub Actions
+- [x] Sentry
+- [x] Analytics ligero
+- [x] Playwright (7 tests E2E)
+- [x] CI con GitHub Actions
 
 ### FASE 12 - Escalado
 
@@ -960,10 +976,10 @@ Las fases 0 a 4 están commiteadas. El agente no ejecuta commit ni push de forma
 - [x] Modo "solo escuchar" (Media Session API)
 - [x] Reto semanal de gramática (disponible toda la semana, énfasis el domingo)
 - [x] API Route /api/weekly-challenge
-- [ ] Sentry (@sentry/nextjs)
-- [ ] Analytics ligero (analytics_events)
-- [ ] Playwright E2E (7 tests)
-- [ ] CI con GitHub Actions
+- [x] Sentry (@sentry/nextjs)
+- [x] Analytics ligero (analytics_events)
+- [x] Playwright E2E (7 tests)
+- [x] CI con GitHub Actions
 - [ ] Unidades 2 a 5 (Números, Familia, Comida, Direcciones)
 - [ ] Completar A1, A2, B1, B2, C1 y C2
 - [ ] Panel de admin para cargar contenido

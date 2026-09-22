@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 
+import { registrarEvento } from '@/lib/analytics'
 import { consumirLimite } from '@/lib/ia/limite'
 import { esquemaSolicitudProgreso } from '@/lib/progreso-esquemas'
 import { registrarLeccionCompletada, registrarRepaso } from '@/lib/progreso'
@@ -35,10 +36,26 @@ export const POST = withErrorHandler(async (peticion: Request) => {
       return NextResponse.json({ error: 'La lección no existe' }, { status: 404 })
     }
 
+    await registrarEvento({
+      userId: sesion.user.id,
+      evento: {
+        nombre: 'leccion_completada',
+        propiedades: { leccionSlug: solicitud.leccionSlug, xpGanado: resumen.xpGanado },
+      },
+    })
+
     return NextResponse.json({ resumen })
   }
 
   const resumen = await registrarRepaso(sesion.user.id, solicitud.resultados)
+
+  await registrarEvento({
+    userId: sesion.user.id,
+    evento: {
+      nombre: 'repaso_completado',
+      propiedades: { tarjetas: resumen.tarjetasActualizadas },
+    },
+  })
 
   return NextResponse.json({ resumen })
 })

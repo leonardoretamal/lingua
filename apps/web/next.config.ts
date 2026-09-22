@@ -1,3 +1,4 @@
+import { withSentryConfig } from '@sentry/nextjs/config'
 import withSerwistInit from '@serwist/next'
 import type { NextConfig } from 'next'
 
@@ -18,4 +19,14 @@ const configuracionNext: NextConfig = {
   transpilePackages: ['@lingua/ui', '@lingua/config', '@lingua/types', '@lingua/db'],
 }
 
-export default conPwa(configuracionNext)
+export default withSentryConfig(conPwa(configuracionNext), {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  widenClientFileUpload: true,
+  tunnelRoute: '/monitoring',
+  sourcemaps: {
+    disable: !process.env.SENTRY_AUTH_TOKEN,
+  },
+})

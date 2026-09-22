@@ -2,6 +2,7 @@ import { accounts, sessions, users, verifications } from '@lingua/db'
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 
+import { registrarEvento } from './analytics'
 import { obtenerBaseDeDatos } from './base-de-datos'
 import { obtenerEntornoServidor } from './entorno'
 
@@ -30,6 +31,22 @@ export const auth = betterAuth({
   advanced: {
     database: {
       generateId: () => crypto.randomUUID(),
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        after: async (usuario) => {
+          await registrarEvento({ userId: usuario.id, evento: { nombre: 'registro' } })
+        },
+      },
+    },
+    session: {
+      create: {
+        after: async (sesion) => {
+          await registrarEvento({ userId: sesion.userId, evento: { nombre: 'inicio_sesion' } })
+        },
+      },
     },
   },
   rateLimit: {

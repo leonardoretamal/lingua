@@ -11,18 +11,34 @@ import {
 import { EtiquetaMotorVoz } from '@lingua/ui/components/etiqueta-motor-voz'
 import { cn } from '@lingua/ui/lib/utils'
 import { HeadphonesIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from 'lucide-react'
+import { useRef } from 'react'
 
 import { PAUSAS_AUDIO, useLectorAudio } from '@/hooks/use-lector-audio'
 import type { FraseAudio } from '@/lib/audio-frases'
 
 interface PropsReproductorAudio {
   titulo: string
+  leccionSlug: string
   frases: FraseAudio[]
 }
 
-export function ReproductorAudio({ titulo, frases }: PropsReproductorAudio) {
+export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproductorAudio) {
   const lector = useLectorAudio({ titulo, frases })
+  const eventoEnviado = useRef(false)
   const frase = frases[lector.indice]
+
+  function alternar() {
+    if (!lector.reproduciendo && !eventoEnviado.current) {
+      eventoEnviado.current = true
+      const cuerpo = new Blob(
+        [JSON.stringify({ nombre: 'audio_iniciado', propiedades: { leccionSlug } })],
+        { type: 'application/json' },
+      )
+      navigator.sendBeacon('/api/analytics', cuerpo)
+    }
+
+    lector.alternar()
+  }
 
   if (!frase) {
     return (
@@ -73,7 +89,7 @@ export function ReproductorAudio({ titulo, frases }: PropsReproductorAudio) {
             type="button"
             size="icon"
             aria-label={lector.reproduciendo ? 'Pausar' : 'Reproducir'}
-            onClick={lector.alternar}
+            onClick={alternar}
           >
             {lector.reproduciendo ? <PauseIcon /> : <PlayIcon />}
           </Button>

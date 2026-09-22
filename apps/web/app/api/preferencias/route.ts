@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 
+import { registrarEvento } from '@/lib/analytics'
 import { consumirLimite } from '@/lib/ia/limite'
 import { esquemaSolicitudPreferencias } from '@/lib/progreso-esquemas'
 import { actualizarPreferencias } from '@/lib/progreso'
@@ -24,6 +25,17 @@ export const POST = withErrorHandler(async (peticion: Request) => {
 
   const solicitud = esquemaSolicitudPreferencias.parse(await peticion.json())
   const preferencias = await actualizarPreferencias(sesion.user.id, solicitud)
+
+  await registrarEvento({
+    userId: sesion.user.id,
+    evento: {
+      nombre: 'preferencias_cambiadas',
+      propiedades: {
+        metaDiariaMinutos: preferencias.metaDiariaMinutos,
+        modoGramaticaProfunda: preferencias.modoGramaticaProfunda,
+      },
+    },
+  })
 
   return NextResponse.json(preferencias)
 })
