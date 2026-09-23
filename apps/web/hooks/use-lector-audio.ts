@@ -29,6 +29,7 @@ export function useLectorAudio({ titulo, frases }: OpcionesLector) {
   const activoRef = useRef(false)
   const pausaRef = useRef<PausaAudio>(pausa)
   const indiceRef = useRef(0)
+  const solicitudRef = useRef(0)
   const frasesRef = useRef(frases)
   pausaRef.current = pausa
   frasesRef.current = frases
@@ -42,6 +43,7 @@ export function useLectorAudio({ titulo, frases }: OpcionesLector) {
 
   const detener = useCallback(() => {
     activoRef.current = false
+    solicitudRef.current += 1
     cancelarTimer()
     audioRef.current?.pause()
 
@@ -85,6 +87,9 @@ export function useLectorAudio({ titulo, frases }: OpcionesLector) {
         return
       }
 
+      const solicitud = solicitudRef.current + 1
+      solicitudRef.current = solicitud
+
       cancelarTimer()
       const normalizado = ((posicion % total) + total) % total
       setIndice(normalizado)
@@ -97,15 +102,17 @@ export function useLectorAudio({ titulo, frases }: OpcionesLector) {
       const url = esCaracterSuelto ? null : await cargarFrase(normalizado)
       setCargando(false)
 
-      if (!activoRef.current) {
+      if (!activoRef.current || solicitud !== solicitudRef.current) {
         return
       }
 
       if (url && audioRef.current) {
         setMotor('gemini')
         const audio = audioRef.current
+        audio.pause()
         audio.src = url
         audio.onended = () => manejarFinRef.current()
+        window.speechSynthesis?.cancel()
 
         try {
           await audio.play()

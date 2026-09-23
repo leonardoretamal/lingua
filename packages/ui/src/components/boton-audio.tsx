@@ -36,6 +36,7 @@ export function BotonAudio({
   const [motor, setMotor] = useState<MotorVoz | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const urlObjetoRef = useRef<string | null>(null)
+  const solicitudRef = useRef(0)
   const reproducirRef = useRef<(automatico?: boolean) => Promise<void>>(async () => undefined)
 
   function liberarUrlObjeto() {
@@ -54,6 +55,13 @@ export function BotonAudio({
   }, [])
 
   async function reproducir(automatico = false) {
+    const solicitud = solicitudRef.current + 1
+    solicitudRef.current = solicitud
+
+    function vigente() {
+      return solicitud === solicitudRef.current
+    }
+
     try {
       audioRef.current?.pause()
       window.speechSynthesis?.cancel()
@@ -71,6 +79,13 @@ export function BotonAudio({
       if (obtenerAudio) {
         const resultado = await obtenerAudio(texto)
 
+        if (!vigente()) {
+          if (resultado) {
+            URL.revokeObjectURL(resultado.url)
+          }
+          return
+        }
+
         if (resultado) {
           urlObjetoRef.current = resultado.url
           setMotor(resultado.motor)
@@ -81,9 +96,14 @@ export function BotonAudio({
             liberarUrlObjeto()
           }
           setReproduciendo(true)
+          window.speechSynthesis?.cancel()
           await audio.play()
           return
         }
+      }
+
+      if (!vigente()) {
+        return
       }
 
       if (!('speechSynthesis' in window)) {
@@ -110,6 +130,8 @@ export function BotonAudio({
         })
       }
       setReproduciendo(true)
+      audioRef.current?.pause()
+      window.speechSynthesis.cancel()
       window.speechSynthesis.speak(locucion)
     } catch {
       setReproduciendo(false)
