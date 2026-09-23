@@ -1,0 +1,514 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "vocales-basicas",
+  "lecciones": [
+    {
+      "slug": "a0-vocales-1-basicas",
+      "titulo": "Las vocales básicas",
+      "dificultad": 1,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "vocales-hangul",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅏ",
+            "romanizacion": "a",
+            "traduccion": "Vocal a",
+            "nota": "Como la a del español en casa. El trazo corto va hacia afuera, a la derecha.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅓ",
+            "romanizacion": "eo",
+            "traduccion": "Vocal eo",
+            "nota": "Entre la a y la o, con la boca relajada. El trazo corto va hacia adentro, a la izquierda.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅗ",
+            "romanizacion": "o",
+            "traduccion": "Vocal o",
+            "nota": "O con los labios bien redondeados. El trazo corto apunta hacia arriba.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅜ",
+            "romanizacion": "u",
+            "traduccion": "Vocal u",
+            "nota": "Como la u del español, con los labios redondeados y hacia adelante. El trazo corto apunta hacia abajo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅡ",
+            "romanizacion": "eu",
+            "traduccion": "Vocal eu",
+            "nota": "Con los labios estirados y sin redondear, entre la u y la i. Es una línea horizontal.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅣ",
+            "romanizacion": "i",
+            "traduccion": "Vocal i",
+            "nota": "Como la i del español. Es una línea vertical recta.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅏ",
+            "opciones": ["a", "eo", "o"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅏ con el trazo hacia afuera suena a."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅡ",
+            "opciones": ["eu", "u", "i"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅡ suena eu, con los labios estirados."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅓ",
+            "opciones": ["a", "o", "eo"],
+            "indiceCorrecto": 2,
+            "explicacion": "ㅓ con el trazo hacia adentro suena eo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "direccion": "es-ko",
+            "espanol": "Elige la vocal que suena eo",
+            "coreano": "ㅓ",
+            "opciones": ["ㅓ", "ㅏ", "ㅗ"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅓ tiene el trazo corto hacia adentro y suena eo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "ㅏ", "romanizacion": "a", "espanol": "a" },
+              { "id": "p2", "coreano": "ㅗ", "romanizacion": "o", "espanol": "o" },
+              { "id": "p3", "coreano": "ㅜ", "romanizacion": "u", "espanol": "u" },
+              { "id": "p4", "coreano": "ㅣ", "romanizacion": "i", "espanol": "i" }
+            ],
+            "explicacion": "Cada vocal vertical u horizontal tiene un sonido fijo."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아이",
+            "romanizacion": "ai",
+            "traduccion": "niño"
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa las vocales básicas.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué vocal suena como la a del español?",
+                "tipo": "elegir",
+                "opciones": ["ㅏ", "ㅓ", "ㅗ"],
+                "respuesta": "ㅏ",
+                "explicacion": "ㅏ abre la boca hacia adelante."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué vocal suena como la u?",
+                "tipo": "elegir",
+                "opciones": ["ㅡ", "ㅜ", "ㅣ"],
+                "respuesta": "ㅜ",
+                "explicacion": "ㅜ redondea los labios."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la vocal que suena eo",
+                "tipo": "escribir",
+                "respuesta": "ㅓ",
+                "explicacion": "ㅓ tiene el trazo corto hacia adentro."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la vocal eu, la de los labios estirados entre u e i",
+                "tipo": "escribir",
+                "respuesta": "ㅡ",
+                "explicacion": "ㅡ es una línea horizontal con los labios estirados."
+              },
+              {
+                "id": "q5",
+                "enunciado": "Escribe la vocal que suena i",
+                "tipo": "escribir",
+                "respuesta": "ㅣ",
+                "explicacion": "ㅣ es una línea vertical recta."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-vocales-2-verticales-horizontales",
+      "titulo": "Vocales verticales y horizontales",
+      "dificultad": 1,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "vocales-hangul",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅏ ㅓ ㅣ",
+            "romanizacion": "a · eo · i",
+            "traduccion": "Vocales verticales",
+            "nota": "Se escriben altas y delgadas. La consonante va a la izquierda del bloque.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅗ ㅜ ㅡ",
+            "romanizacion": "o · u · eu",
+            "traduccion": "Vocales horizontales",
+            "nota": "Se escriben anchas y bajas. La consonante va arriba del bloque.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅏ",
+            "opciones": ["vertical", "horizontal"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅏ es vertical: se abre hacia un lado."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅜ",
+            "opciones": ["vertical", "horizontal"],
+            "indiceCorrecto": 1,
+            "explicacion": "ㅜ es horizontal: se abre hacia abajo."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅓ",
+            "opciones": ["eo", "a", "eu"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅓ suena eo."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅗ",
+            "opciones": ["u", "o", "eu"],
+            "indiceCorrecto": 1,
+            "explicacion": "ㅗ suena o."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "ㅏ", "romanizacion": "a", "espanol": "vertical" },
+              { "id": "p2", "coreano": "ㅓ", "romanizacion": "eo", "espanol": "vertical" },
+              { "id": "p3", "coreano": "ㅗ", "romanizacion": "o", "espanol": "horizontal" },
+              { "id": "p4", "coreano": "ㅡ", "romanizacion": "eu", "espanol": "horizontal" }
+            ],
+            "explicacion": "La forma de la letra anticipa la posición en el bloque."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "la vocal o",
+            "coreano": "ㅗ",
+            "romanizacion": "o",
+            "pista": "Es horizontal, con el trazo corto hacia arriba."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우유",
+            "romanizacion": "uyu",
+            "traduccion": "leche"
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Distingue las vocales por su forma.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cuál de estas vocales es horizontal?",
+                "tipo": "elegir",
+                "opciones": ["ㅗ", "ㅏ", "ㅣ"],
+                "respuesta": "ㅗ",
+                "explicacion": "ㅗ se escribe ancha y baja."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cuál de estas vocales es vertical?",
+                "tipo": "elegir",
+                "opciones": ["ㅜ", "ㅓ", "ㅡ"],
+                "respuesta": "ㅓ",
+                "explicacion": "ㅓ se escribe alta y delgada."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la vocal que suena a",
+                "tipo": "escribir",
+                "respuesta": "ㅏ",
+                "explicacion": "ㅏ es la vocal a."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la vocal que suena u",
+                "tipo": "escribir",
+                "respuesta": "ㅜ",
+                "explicacion": "ㅜ es la vocal u."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-vocales-3-leer-con-vocales",
+      "titulo": "Leer sílabas con vocales",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "estandar",
+      "reglaSlug": "vocales-hangul",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아",
+            "romanizacion": "a",
+            "traduccion": "Sílaba a",
+            "nota": "La consonante muda ㅇ ocupa el lugar de la consonante, así que solo se oye la vocal.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어",
+            "romanizacion": "eo",
+            "traduccion": "Sílaba eo",
+            "nota": "La vocal ㅓ detrás de la consonante muda ㅇ.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "오",
+            "romanizacion": "o",
+            "traduccion": "Sílaba o",
+            "nota": "La consonante muda va arriba de la vocal horizontal.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우",
+            "romanizacion": "u",
+            "traduccion": "Sílaba u",
+            "nota": "ㅇ arriba de ㅜ: solo se oye la u.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아",
+            "opciones": ["a", "eo", "o"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅇ es muda, así que 아 se lee a."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우",
+            "opciones": ["o", "u", "eu"],
+            "indiceCorrecto": 1,
+            "explicacion": "ㅇ es muda, así que 우 se lee u."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "오",
+            "opciones": ["o", "u", "a"],
+            "indiceCorrecto": 0,
+            "explicacion": "오 se lee o."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "아", "romanizacion": "a", "espanol": "a" },
+              { "id": "p2", "coreano": "어", "romanizacion": "eo", "espanol": "eo" },
+              { "id": "p3", "coreano": "오", "romanizacion": "o", "espanol": "o" },
+              { "id": "p4", "coreano": "우", "romanizacion": "u", "espanol": "u" }
+            ],
+            "explicacion": "Con la consonante muda, la sílaba suena solo por la vocal."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "sílaba eo",
+            "coreano": "어",
+            "romanizacion": "eo",
+            "pista": "Consonante muda ㅇ más la vocal ㅓ."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Lee sílabas con la consonante muda.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se lee 아?",
+                "tipo": "elegir",
+                "opciones": ["a", "eo", "o"],
+                "respuesta": "a",
+                "explicacion": "ㅇ es muda."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cómo se lee 우?",
+                "tipo": "elegir",
+                "opciones": ["u", "o", "eu"],
+                "respuesta": "u",
+                "explicacion": "ㅇ es muda y ㅜ suena u."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la sílaba o",
+                "tipo": "escribir",
+                "respuesta": "오",
+                "explicacion": "Consonante muda ㅇ y vocal ㅗ."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la sílaba eo",
+                "tipo": "escribir",
+                "respuesta": "어",
+                "explicacion": "Consonante muda ㅇ y vocal ㅓ."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

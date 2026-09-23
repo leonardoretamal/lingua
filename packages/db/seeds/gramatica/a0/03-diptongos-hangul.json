@@ -1,0 +1,31 @@
+{
+  "slug": "diptongos-hangul",
+  "nombre": "Diptongos del hangul",
+  "cefrLevel": "A0",
+  "formula": "dos vocales escritas juntas forman un solo sonido que se desliza (ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ)",
+  "ejemplos": [
+    {
+      "coreano": "과자",
+      "romanizacion": "gwaja",
+      "traduccion": "galleta"
+    },
+    {
+      "coreano": "뭐",
+      "romanizacion": "mwo",
+      "traduccion": "qué"
+    },
+    {
+      "coreano": "의사",
+      "romanizacion": "uisa",
+      "traduccion": "médico"
+    }
+  ],
+  "excepciones": [
+    "ㅘ suena wa y ㅝ suena wo: el sonido empieza en u y termina en a u o.",
+    "ㅙ, ㅚ y ㅞ suenan todos parecidos a we, como en web.",
+    "ㅢ suena ui al inicio y i en medio de palabra, según el hablante."
+  ],
+  "comparacionEs": "Es el mismo deslizamiento de la u a la a en la palabra española agua, pero en coreano cada deslizamiento tiene su propia letra.",
+  "etimologia": "Combinan una vocal redondeada (ㅗ o ㅜ) con otra vocal: al unirlas, la boca se mueve de la u al segundo sonido.",
+  "orden": 3
+}

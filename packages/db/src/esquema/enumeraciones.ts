@@ -1,6 +1,6 @@
 import { pgEnum } from 'drizzle-orm/pg-core'
 
-export const nivelCefr = pgEnum('nivel_cefr', ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+export const nivelCefr = pgEnum('nivel_cefr', ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
 
 export const tipoEjercicio = pgEnum('tipo_ejercicio', [
   'presentacion',

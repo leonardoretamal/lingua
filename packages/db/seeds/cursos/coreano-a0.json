@@ -1,0 +1,82 @@
+{
+  "slug": "coreano-a0",
+  "titulo": "Coreano Introducción",
+  "descripcion": "El hangul desde cero absoluto: aprende a leer y escribir coreano antes de tu primera frase.",
+  "sourceLanguage": "es",
+  "targetLanguage": "ko",
+  "targetLevel": "A0",
+  "unidades": [
+    {
+      "slug": "vocales-basicas",
+      "titulo": "Unidad 1: Las vocales básicas",
+      "descripcion": "Las seis vocales simples que sostienen todo el hangul.",
+      "cefrLevel": "A0",
+      "topikLevel": 0,
+      "orden": 1
+    },
+    {
+      "slug": "vocales-derivadas",
+      "titulo": "Unidad 2: Vocales derivadas y diptongos",
+      "descripcion": "Vocales con trazos dobles y combinaciones de dos sonidos.",
+      "cefrLevel": "A0",
+      "topikLevel": 0,
+      "orden": 2
+    },
+    {
+      "slug": "consonantes-basicas",
+      "titulo": "Unidad 3: Las consonantes básicas",
+      "descripcion": "Las nueve consonantes base y su sonido estable.",
+      "cefrLevel": "A0",
+      "topikLevel": 0,
+      "orden": 3
+    },
+    {
+      "slug": "consonantes-aspiradas-tensas",
+      "titulo": "Unidad 4: Consonantes aspiradas y tensas",
+      "descripcion": "Los sonidos con aire y las consonantes dobles.",
+      "cefrLevel": "A0",
+      "topikLevel": 0,
+      "orden": 4
+    },
+    {
+      "slug": "formar-silabas",
+      "titulo": "Unidad 5: Formar sílabas",
+      "descripcion": "Cómo se combinan consonante y vocal en un bloque.",
+      "cefrLevel": "A0",
+      "topikLevel": 0,
+      "orden": 5
+    },
+    {
+      "slug": "batchim",
+      "titulo": "Unidad 6: El batchim",
+      "descripcion": "Las consonantes finales de sílaba y sus siete sonidos.",
+      "cefrLevel": "A0",
+      "topikLevel": 0,
+      "orden": 6
+    },
+    {
+      "slug": "reglas-pronunciacion",
+      "titulo": "Unidad 7: Reglas de pronunciación",
+      "descripcion": "Enlace, nasalización, tensificación y aspiración.",
+      "cefrLevel": "A0",
+      "topikLevel": 0,
+      "orden": 7
+    },
+    {
+      "slug": "primeras-palabras",
+      "titulo": "Unidad 8: Primeras palabras y lectura",
+      "descripcion": "Lee tus primeras palabras reales en coreano.",
+      "cefrLevel": "A0",
+      "topikLevel": 0,
+      "orden": 8
+    },
+    {
+      "slug": "prueba-nivel-a0",
+      "titulo": "Prueba de nivel Introducción",
+      "descripcion": "Evaluación final del nivel Introducción que cubre vocales, consonantes, sílabas, batchim y lectura.",
+      "cefrLevel": "A0",
+      "topikLevel": 0,
+      "orden": 100
+    }
+  ]
+}

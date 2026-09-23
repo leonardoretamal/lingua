@@ -4,6 +4,7 @@ import { FASE_POR_TIPO, NOMBRES_FASE } from '@lingua/config'
 import type {
   MetadataProveedorIa,
   ResultadoCorreccionIa,
+  ResultadoDiagnosticoIa,
   ResultadoEjercicio,
   ResultadoTestIa,
   ValorEjercicio,
@@ -31,12 +32,18 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { BarraProgreso } from '@/components/panel/barra-progreso'
 import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from '@/lib/correctores'
-import { refutarCorreccion, solicitarCorreccion, sintetizarAudio } from '@/lib/ia/cliente'
+import {
+  refutarCorreccion,
+  solicitarCorreccion,
+  solicitarDiagnostico,
+  sintetizarAudio,
+} from '@/lib/ia/cliente'
 import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
 import { construirSolicitudCorreccion, esEjercicioIa, puedeComprobarIa } from '@/lib/ia/solicitudes'
 import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
 import { guardarProgresoLeccion, guardarProgresoRepaso } from '@/lib/progreso-cliente'
 import type { ResumenProgreso } from '@/lib/progreso-esquemas'
+import { construirSolicitudDiagnostico } from '@/lib/repaso-diagnostico'
 
 import { EjercicioConversacion } from './ejercicio-conversacion'
 import { EjercicioEmparejar } from './ejercicio-emparejar'
@@ -51,6 +58,24 @@ import { PanelGramatica } from './panel-gramatica'
 type DetalleCorreccion =
   { tipo: 'correccion'; datos: ResultadoCorreccionIa } | { tipo: 'test'; datos: ResultadoTestIa }
 
+const MAX_INTENTOS_REPASO = 3
+
+const NOMBRES_EJERCICIO_REPASO: Record<string, string> = {
+  presentacion: 'una presentación',
+  'escuchar-elegir': 'escuchar y elegir',
+  'leer-elegir': 'leer y elegir',
+  'ordenar-palabras': 'ordenar palabras',
+  emparejar: 'emparejar pares',
+  'escribir-coreano': 'escribir en coreano',
+  'completar-hueco': 'completar el hueco',
+  'construir-oracion': 'construir una oración',
+  'detectar-error': 'detectar el error',
+  pronunciar: 'pronunciar',
+  dictado: 'dictado',
+  'test-mixto': 'test mixto',
+  conversacion: 'conversación',
+}
+
 interface PropsReproductorLeccion {
   leccion: LeccionCompleta
   modo?: 'leccion' | 'repaso'
@@ -62,7 +87,13 @@ export function ReproductorLeccion({
   modo = 'leccion',
   modoProfundo = false,
 }: PropsReproductorLeccion) {
-  const [indice, setIndice] = useState(0)
+  const [cola, setCola] = useState<number[]>(() =>
+    leccion.ejercicios.map((_, posicion) => posicion),
+  )
+  const [cursor, setCursor] = useState(0)
+  const [intentos, setIntentos] = useState<Record<number, number>>({})
+  const [diagnostico, setDiagnostico] = useState<ResultadoDiagnosticoIa | null>(null)
+  const [cargandoDiagnostico, setCargandoDiagnostico] = useState(false)
   const [valor, setValor] = useState<ValorEjercicio | null>(null)
   const [resultado, setResultado] = useState<ResultadoEjercicio | null>(null)
   const [resultados, setResultados] = useState<(ResultadoEjercicio | undefined)[]>([])
@@ -78,8 +109,10 @@ export function ReproductorLeccion({
   const [enviandoRefutacion, setEnviandoRefutacion] = useState(false)
   const [refutacionAbierta, setRefutacionAbierta] = useState(false)
   const guardadoRef = useRef(false)
+  const diagnosticoPedidoRef = useRef<number | null>(null)
 
-  const total = leccion.ejercicios.length
+  const indice = cola[cursor] ?? 0
+  const total = cola.length
   const ejercicio = leccion.ejercicios[indice]
 
   const guardarProgreso = useCallback(async () => {
@@ -147,6 +180,47 @@ export function ReproductorLeccion({
     void guardarProgreso()
   }, [completado, guardarProgreso])
 
+  useEffect(() => {
+    if (modo !== 'repaso' || !ejercicio || !resultado || resultado.correcto || !valor) {
+      return
+    }
+
+    if (diagnosticoPedidoRef.current === indice) {
+      return
+    }
+
+    const solicitud = construirSolicitudDiagnostico(ejercicio, valor, leccion.nivelCefr)
+
+    if (!solicitud) {
+      return
+    }
+
+    diagnosticoPedidoRef.current = indice
+    let cancelado = false
+    setCargandoDiagnostico(true)
+
+    solicitarDiagnostico(solicitud)
+      .then((respuesta) => {
+        if (!cancelado) {
+          setDiagnostico(respuesta.resultado)
+        }
+      })
+      .catch(() => {
+        if (!cancelado) {
+          setDiagnostico(null)
+        }
+      })
+      .finally(() => {
+        if (!cancelado) {
+          setCargandoDiagnostico(false)
+        }
+      })
+
+    return () => {
+      cancelado = true
+    }
+  }, [modo, ejercicio, resultado, valor, indice, leccion.nivelCefr])
+
   if (total === 0) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
@@ -166,6 +240,10 @@ export function ReproductorLeccion({
       registrados.reduce((suma, item) => suma + item.puntaje, 0) / Math.max(registrados.length, 1),
     )
     const aprobado = puntaje >= 80
+    const titulosRepasados = Object.keys(intentos)
+      .map((clave) => leccion.ejercicios[Number(clave)])
+      .filter((item): item is EjercicioReproducible => item !== undefined)
+      .map((item) => NOMBRES_EJERCICIO_REPASO[item.tipo] ?? item.tipo)
 
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-6 px-6">
@@ -213,6 +291,16 @@ export function ReproductorLeccion({
         {modo === 'leccion' && leccion.siguiente ? (
           <p className="text-sm text-muted-foreground">Siguiente: {leccion.siguiente.titulo}</p>
         ) : null}
+        {modo === 'repaso' && titulosRepasados.length > 0 ? (
+          <div className="flex max-w-md flex-col gap-1 text-center text-sm text-muted-foreground">
+            <p className="font-medium text-foreground">
+              {titulosRepasados.length === 1
+                ? 'Volviste a practicar hasta dominarlo:'
+                : 'Volviste a practicar hasta dominarlos:'}
+            </p>
+            <p>{titulosRepasados.join(', ')}</p>
+          </div>
+        ) : null}
         <div className="flex flex-wrap justify-center gap-2">
           {modo === 'leccion' && leccion.siguiente ? (
             <Button
@@ -226,7 +314,11 @@ export function ReproductorLeccion({
             <Button
               variant="outline"
               onClick={() => {
-                setIndice(0)
+                setCola(leccion.ejercicios.map((_, posicion) => posicion))
+                setCursor(0)
+                setIntentos({})
+                setDiagnostico(null)
+                setCargandoDiagnostico(false)
                 setValor(null)
                 setResultado(null)
                 setResultados([])
@@ -336,6 +428,9 @@ export function ReproductorLeccion({
     setResultado(null)
     setDetalle(null)
     setMetadata(null)
+    setDiagnostico(null)
+    setCargandoDiagnostico(false)
+    diagnosticoPedidoRef.current = null
   }
 
   function comprobacionPermitida(): boolean {
@@ -359,12 +454,26 @@ export function ReproductorLeccion({
   }
 
   function continuar() {
-    if (indice + 1 >= total) {
+    const resultadoActual = resultados[indice]
+    const esRepaso = modo === 'repaso'
+    let longitudCola = cola.length
+
+    if (esRepaso && resultadoActual && !resultadoActual.correcto) {
+      const intentosActuales = intentos[indice] ?? 0
+
+      if (intentosActuales < MAX_INTENTOS_REPASO - 1) {
+        setCola((actual) => [...actual, indice])
+        setIntentos((actual) => ({ ...actual, [indice]: intentosActuales + 1 }))
+        longitudCola += 1
+      }
+    }
+
+    if (cursor + 1 >= longitudCola) {
       setCompletado(true)
       return
     }
 
-    setIndice(indice + 1)
+    setCursor(cursor + 1)
     limpiarCorreccion()
   }
 
@@ -616,7 +725,7 @@ export function ReproductorLeccion({
               <span className="truncate text-sm font-medium">{leccion.titulo}</span>
               <span className="shrink-0 text-xs text-muted-foreground">{NOMBRES_FASE[fase]}</span>
             </div>
-            <BarraProgreso progreso={(indice + (resultado ? 1 : 0)) / total} className="h-1.5" />
+            <BarraProgreso progreso={(cursor + (resultado ? 1 : 0)) / total} className="h-1.5" />
           </div>
           {leccion.regla ? (
             <Dialog>
@@ -713,6 +822,18 @@ export function ReproductorLeccion({
             {!detalle && resultado.explicacion ? (
               <p className="mt-1 text-muted-foreground">{resultado.explicacion}</p>
             ) : null}
+            {modo === 'repaso' && !resultado.correcto ? (
+              <div className="mt-2 rounded-md border border-warning/40 bg-warning/10 p-3 text-xs">
+                {cargandoDiagnostico ? (
+                  <p className="text-muted-foreground">Analizando tu error...</p>
+                ) : diagnostico ? (
+                  <div className="flex flex-col gap-1">
+                    <p className="font-medium text-foreground">{diagnostico.diagnostico}</p>
+                    <p className="text-muted-foreground">{diagnostico.pista}</p>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
             {puedeRefutar ? (
               <div className="mt-2">
                 {refutacionAbierta ? (
@@ -758,19 +879,25 @@ export function ReproductorLeccion({
       <footer className="sticky bottom-0 border-t bg-background/95 px-4 py-4 backdrop-blur sm:px-6">
         <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
           <span className="text-xs text-muted-foreground">
-            Ejercicio {indice + 1} de {total}
+            Ejercicio {cursor + 1} de {total}
           </span>
           <div className="flex gap-2">
             {ejercicio.tipo === 'presentacion' ? (
               <Button onClick={continuar}>Continuar</Button>
             ) : resultado ? (
               <>
-                {!resultado.correcto ? (
+                {!resultado.correcto && modo === 'leccion' ? (
                   <Button variant="outline" onClick={reintentar}>
                     Reintentar
                   </Button>
                 ) : null}
-                <Button onClick={continuar}>Continuar</Button>
+                <Button onClick={continuar}>
+                  {!resultado.correcto &&
+                  modo === 'repaso' &&
+                  (intentos[indice] ?? 0) < MAX_INTENTOS_REPASO - 1
+                    ? 'Volver a practicar'
+                    : 'Continuar'}
+                </Button>
               </>
             ) : ejercicio.tipo === 'conversacion' ? null : (
               <Button

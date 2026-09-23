@@ -1,0 +1,510 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "consonantes-aspiradas-tensas",
+  "lecciones": [
+    {
+      "slug": "a0-consonantes-4-aspiradas",
+      "titulo": "Consonantes aspiradas",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "consonantes-aspiradas-tensas",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅋ",
+            "romanizacion": "k",
+            "traduccion": "Consonante kieuk",
+            "nota": "Como una k con un soplo de aire. Es ㄱ con un trazo extra.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅌ",
+            "romanizacion": "t",
+            "traduccion": "Consonante tieut",
+            "nota": "Como una t con aire. Es ㄷ con un trazo extra.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅍ",
+            "romanizacion": "p",
+            "traduccion": "Consonante pieup",
+            "nota": "Como una p con aire. Es ㅂ con un trazo extra.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅊ",
+            "romanizacion": "ch",
+            "traduccion": "Consonante chieut",
+            "nota": "Como la ch del español con aire. Es ㅈ con un trazo extra.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅎ",
+            "romanizacion": "h",
+            "traduccion": "Consonante hieut",
+            "nota": "Como la j suave del español, con aire desde la garganta.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "코",
+            "opciones": ["ko", "go", "kko"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅋ suelta aire, así que 코 suena ko con soplo."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "토끼",
+            "opciones": ["tokki", "doggi", "toki"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅌ suelta aire y ㄲ es tensa: to-kki."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "coreano": "커피",
+            "opciones": ["keopi", "geopi", "kope"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅋ suelta aire y ㅍ también: keopi."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "ㅋ", "romanizacion": "k", "espanol": "k con aire" },
+              { "id": "p2", "coreano": "ㅌ", "romanizacion": "t", "espanol": "t con aire" },
+              { "id": "p3", "coreano": "ㅍ", "romanizacion": "p", "espanol": "p con aire" },
+              { "id": "p4", "coreano": "ㅎ", "romanizacion": "h", "espanol": "j suave" }
+            ],
+            "explicacion": "Todas las aspiradas agregan un trazo que representa el aire."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "espanol": "sílaba ko",
+            "coreano": "코",
+            "romanizacion": "ko",
+            "pista": "Consonante ㅋ arriba de la vocal horizontal ㅗ."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa las consonantes aspiradas.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué consonante suena k con aire?",
+                "tipo": "elegir",
+                "opciones": ["ㅋ", "ㄱ", "ㄲ"],
+                "respuesta": "ㅋ",
+                "explicacion": "ㅋ es una k aspirada."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué consonante suena ch con aire?",
+                "tipo": "elegir",
+                "opciones": ["ㅈ", "ㅊ", "ㅅ"],
+                "respuesta": "ㅊ",
+                "explicacion": "ㅊ es una ch aspirada."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la consonante que suena t con aire",
+                "tipo": "escribir",
+                "respuesta": "ㅌ",
+                "explicacion": "ㅌ es la t aspirada."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la consonante que suena p con aire",
+                "tipo": "escribir",
+                "respuesta": "ㅍ",
+                "explicacion": "ㅍ es la p aspirada."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-consonantes-5-tensas",
+      "titulo": "Consonantes tensas",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "consonantes-aspiradas-tensas",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㄲ",
+            "romanizacion": "kk",
+            "traduccion": "Consonante ssanggiyeok",
+            "nota": "Dos ㄱ juntas. Se pronuncia con la garganta apretada, sin soltar aire.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㄸ",
+            "romanizacion": "tt",
+            "traduccion": "Consonante ssangdigeut",
+            "nota": "Dos ㄷ juntas. Suena tenso, como una t apretada.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅃ",
+            "romanizacion": "pp",
+            "traduccion": "Consonante ssangbieup",
+            "nota": "Dos ㅂ juntas. La boca se aprieta y no sale aire.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅆ",
+            "romanizacion": "ss",
+            "traduccion": "Consonante ssangsiot",
+            "nota": "Dos ㅅ juntas. Suena como una s más fuerte y silbada.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅉ",
+            "romanizacion": "jj",
+            "traduccion": "Consonante ssangjieut",
+            "nota": "Dos ㅈ juntas. Suena como una ch apretada, sin aire.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아빠",
+            "opciones": ["appa", "apa", "aba"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅃ es tensa: la boca se aprieta y no suelta aire."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "빵",
+            "opciones": ["ppang", "bang", "pang"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅃ es tensa y el batchim ㅇ suena ng."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "coreano": "따뜻해요",
+            "opciones": ["ttatteuthaeyo", "tateuthaeyo", "datteudaeyo"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄸ y ㄷ con ㅎ: dos tensas seguidas."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "ㄲ", "romanizacion": "kk", "espanol": "k tensa" },
+              { "id": "p2", "coreano": "ㄸ", "romanizacion": "tt", "espanol": "t tensa" },
+              { "id": "p3", "coreano": "ㅃ", "romanizacion": "pp", "espanol": "p tensa" },
+              { "id": "p4", "coreano": "ㅆ", "romanizacion": "ss", "espanol": "s tensa" }
+            ],
+            "explicacion": "Las tensas duplican la letra para mostrar la garganta apretada."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "ㅂ + ㅂ = ___",
+            "traduccion": "Une la consonante b con sigo misma",
+            "respuesta": "ㅃ",
+            "alternativas": ["ㅃ"],
+            "explicacion": "Dos ㅂ forman la tensa ㅃ."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa las consonantes tensas.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué consonante es tensa?",
+                "tipo": "elegir",
+                "opciones": ["ㄸ", "ㄷ", "ㅌ"],
+                "respuesta": "ㄸ",
+                "explicacion": "ㄸ es la versión tensa de ㄷ."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué consonante suena como una s fuerte?",
+                "tipo": "elegir",
+                "opciones": ["ㅅ", "ㅆ", "ㅈ"],
+                "respuesta": "ㅆ",
+                "explicacion": "ㅆ es la s tensa."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la b tensa (dos ㅂ)",
+                "tipo": "escribir",
+                "respuesta": "ㅃ",
+                "explicacion": "ㅃ es la b tensa."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la k tensa (dos ㄱ)",
+                "tipo": "escribir",
+                "respuesta": "ㄲ",
+                "explicacion": "ㄲ es la k tensa."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-consonantes-6-contraste",
+      "titulo": "Suave, con aire y tensa",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "reglaSlug": "consonantes-aspiradas-tensas",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㄱ ㅋ ㄲ",
+            "romanizacion": "g · k · kk",
+            "traduccion": "La serie de la g y la k",
+            "nota": "Sin aire (g), con aire (k) y tensa (kk). Las tres usan la misma parte de la boca.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㄷ ㅌ ㄸ",
+            "romanizacion": "d · t · tt",
+            "traduccion": "La serie de la d y la t",
+            "nota": "Básica (d), aspirada con aire (t) y tensa (tt).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅂ ㅍ ㅃ",
+            "romanizacion": "b · p · pp",
+            "traduccion": "La serie de la b y la p",
+            "nota": "Básica (b), aspirada con aire (p) y tensa (pp).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅈ ㅊ ㅉ",
+            "romanizacion": "j · ch · jj",
+            "traduccion": "La serie de la j y la ch",
+            "nota": "Básica (j), aspirada con aire (ch) y tensa (jj).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "달",
+            "opciones": ["dal", "tal", "ttal"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄷ es la básica, sin aire: dal."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "탈",
+            "opciones": ["tal", "dal", "ttal"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅌ suelta aire: tal, con soplo."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "딸",
+            "opciones": ["ttal", "tal", "dal"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄸ es tensa: ttal, con la garganta apretada."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "coreano": "자",
+            "opciones": ["ja", "cha", "jja"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅈ es la básica, sin aire."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "coreano": "차",
+            "opciones": ["cha", "ja", "jja"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅊ suelta aire: cha."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "ㄱ", "romanizacion": "g", "espanol": "suave" },
+              { "id": "p2", "coreano": "ㅋ", "romanizacion": "k", "espanol": "con aire" },
+              { "id": "p3", "coreano": "ㄲ", "romanizacion": "kk", "espanol": "tensa" },
+              { "id": "p4", "coreano": "ㅌ", "romanizacion": "t", "espanol": "con aire" }
+            ],
+            "explicacion": "Cada serie tiene tres grados: suave, con aire y tensa."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Distingue los tres grados de cada serie.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cuál de estas consonantes suelta aire?",
+                "tipo": "elegir",
+                "opciones": ["ㅋ", "ㄱ", "ㄲ"],
+                "respuesta": "ㅋ",
+                "explicacion": "ㅋ es la aspirada de su serie."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cuál de estas consonantes es tensa?",
+                "tipo": "elegir",
+                "opciones": ["ㅃ", "ㅂ", "ㅍ"],
+                "respuesta": "ㅃ",
+                "explicacion": "ㅃ es la tensa de su serie."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la t tensa (dos ㄷ)",
+                "tipo": "escribir",
+                "respuesta": "ㄸ",
+                "explicacion": "ㄸ es la t tensa."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la ch aspirada",
+                "tipo": "escribir",
+                "respuesta": "ㅊ",
+                "explicacion": "ㅊ es la ch con aire."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

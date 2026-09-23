@@ -1,0 +1,473 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "batchim",
+  "lecciones": [
+    {
+      "slug": "a0-batchim-1-siete-finales",
+      "titulo": "Los siete sonidos finales",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "batchim",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물",
+            "romanizacion": "mul",
+            "traduccion": "agua",
+            "nota": "Batchim ㄹ: suena l. La lengua toca el paladar y se queda ahí.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "밥",
+            "romanizacion": "bap",
+            "traduccion": "arroz, comida",
+            "nota": "Batchim ㅂ: cierra los labios y no suelta el sonido.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "강",
+            "romanizacion": "gang",
+            "traduccion": "río",
+            "nota": "Batchim ㅇ: suena ng, desde la nariz.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "옷",
+            "romanizacion": "ot",
+            "traduccion": "ropa",
+            "nota": "Batchim ㅅ: se reduce a t. Cierras la lengua y no la sueltas.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "산",
+            "romanizacion": "san",
+            "traduccion": "montaña",
+            "nota": "Batchim ㄴ: suena n, con la lengua tocando el paladar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "밥",
+            "opciones": ["bap", "bat", "ban"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㅂ cierra los labios: bap."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "옷",
+            "opciones": ["ot", "op", "os"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㅅ se reduce a t: ot."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "coreano": "강",
+            "opciones": ["gang", "gan", "gam"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㅇ suena ng."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "물", "romanizacion": "mul", "espanol": "l" },
+              { "id": "p2", "coreano": "밥", "romanizacion": "bap", "espanol": "p" },
+              { "id": "p3", "coreano": "강", "romanizacion": "gang", "espanol": "ng" },
+              { "id": "p4", "coreano": "옷", "romanizacion": "ot", "espanol": "t" }
+            ],
+            "explicacion": "Cada batchim cierra la sílaba de una forma distinta."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물",
+            "romanizacion": "mul",
+            "traduccion": "agua"
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa los sonidos finales.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se lee 밥?",
+                "tipo": "elegir",
+                "opciones": ["bap", "bat", "ban"],
+                "respuesta": "bap",
+                "explicacion": "El batchim ㅂ cierra los labios."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cómo se lee 강?",
+                "tipo": "elegir",
+                "opciones": ["gang", "gan", "gam"],
+                "respuesta": "gang",
+                "explicacion": "El batchim ㅇ suena ng."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la palabra agua",
+                "tipo": "escribir",
+                "respuesta": "물",
+                "explicacion": "Batchim ㄹ."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la palabra ropa",
+                "tipo": "escribir",
+                "respuesta": "옷",
+                "explicacion": "Batchim ㅅ, que se lee t."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-batchim-2-escribir",
+      "titulo": "Escribir con batchim",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "batchim",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "국",
+            "romanizacion": "guk",
+            "traduccion": "sopa",
+            "nota": "ㄱ + ㅜ + ㄱ: el batchim ㄱ se lee k sin soltar aire.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "꽃",
+            "romanizacion": "kkot",
+            "traduccion": "flor",
+            "nota": "ㅉ en la primera sílaba no cambia el batchim ㅅ, que se lee t.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "김치",
+            "romanizacion": "gimchi",
+            "traduccion": "kimchi",
+            "nota": "Batchim ㅁ en 김 y luego 치: gimchi.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "국",
+            "opciones": ["guk", "gup", "gun"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㄱ se lee k."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "김치",
+            "opciones": ["gimchi", "gimti", "gichii"],
+            "indiceCorrecto": 0,
+            "explicacion": "Batchim ㅁ y luego ㅊ aspirada."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "꽃",
+            "opciones": ["kkot", "kkop", "kkoh"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㅅ se reduce a t."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "ㄱ + ㅜ + ㄱ = ___",
+            "traduccion": "Arma la palabra sopa",
+            "respuesta": "국",
+            "alternativas": ["국"],
+            "explicacion": "La consonante ㄱ también cierra la sílaba."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "국", "romanizacion": "guk", "espanol": "sopa" },
+              { "id": "p2", "coreano": "꽃", "romanizacion": "kkot", "espanol": "flor" },
+              { "id": "p3", "coreano": "산", "romanizacion": "san", "espanol": "montaña" },
+              { "id": "p4", "coreano": "밥", "romanizacion": "bap", "espanol": "arroz" }
+            ],
+            "explicacion": "Distingue el batchim de cada palabra."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "la palabra sopa",
+            "coreano": "국",
+            "romanizacion": "guk",
+            "pista": "ㄱ, ㅜ y otra vez ㄱ abajo."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Escribe y lee con batchim.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se lee 국?",
+                "tipo": "elegir",
+                "opciones": ["guk", "gup", "gun"],
+                "respuesta": "guk",
+                "explicacion": "El batchim ㄱ se lee k."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cómo se lee 꽃?",
+                "tipo": "elegir",
+                "opciones": ["kkot", "kkos", "kkop"],
+                "respuesta": "kkot",
+                "explicacion": "El batchim ㅅ se lee t."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la palabra kimchi",
+                "tipo": "escribir",
+                "respuesta": "김치",
+                "explicacion": "김 con batchim ㅁ y 치."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la palabra montaña",
+                "tipo": "escribir",
+                "respuesta": "산",
+                "explicacion": "Batchim ㄴ."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-batchim-3-dobles",
+      "titulo": "Batchim doble",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "reglaSlug": "batchim",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "닭",
+            "romanizacion": "dak",
+            "traduccion": "gallina",
+            "nota": "Dos consonantes abajo, ㄹ y ㄱ. Solo suena la segunda: dak.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "값",
+            "romanizacion": "gap",
+            "traduccion": "precio",
+            "nota": "Batchim ㅄ: suena la segunda, ㅂ. Se lee gap.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "많다",
+            "romanizacion": "manta",
+            "traduccion": "mucho",
+            "nota": "Batchim ㅎ en 많 se aspira con la ㄷ siguiente: manta.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "닭",
+            "opciones": ["dak", "dalk", "dal"],
+            "indiceCorrecto": 0,
+            "explicacion": "En un batchim doble suena la segunda consonante."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "값",
+            "opciones": ["gap", "gaps", "gas"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㅄ suena p."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "많다",
+            "opciones": ["manta", "manhda", "manda"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㅎ aspira la consonante siguiente."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "닭", "romanizacion": "dak", "espanol": "gallina" },
+              { "id": "p2", "coreano": "값", "romanizacion": "gap", "espanol": "precio" },
+              { "id": "p3", "coreano": "물", "romanizacion": "mul", "espanol": "agua" },
+              { "id": "p4", "coreano": "밥", "romanizacion": "bap", "espanol": "arroz" }
+            ],
+            "explicacion": "El batchim simple suena entero; el doble reduce a un sonido."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "la palabra gallina",
+            "coreano": "닭",
+            "romanizacion": "dak",
+            "pista": "ㄷ, ㅏ y abajo ㄹ con ㄱ."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa el batchim doble.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se lee 닭?",
+                "tipo": "elegir",
+                "opciones": ["dak", "dalk", "dal"],
+                "respuesta": "dak",
+                "explicacion": "Suena la segunda consonante del batchim."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cómo se lee 값?",
+                "tipo": "elegir",
+                "opciones": ["gap", "gab", "gas"],
+                "respuesta": "gap",
+                "explicacion": "El batchim ㅄ suena p."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la palabra precio",
+                "tipo": "escribir",
+                "respuesta": "값",
+                "explicacion": "Batchim ㅄ."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la palabra gallina",
+                "tipo": "escribir",
+                "respuesta": "닭",
+                "explicacion": "Batchim ㄺ."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

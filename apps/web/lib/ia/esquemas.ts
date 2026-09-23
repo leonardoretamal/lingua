@@ -4,6 +4,7 @@ import type {
   ResultadoAclaracionIa,
   ResultadoCorreccionIa,
   ResultadoDiarioIa,
+  ResultadoDiagnosticoIa,
   ResultadoRetoIa,
   ResultadoTestIa,
   RespuestaConversacion,
@@ -166,7 +167,7 @@ export const esquemaSolicitudConversacion = z.object({
     )
     .min(1)
     .max(20),
-  nivel: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+  nivel: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
   tema: z.string().min(1).max(200),
   situacion: z.string().max(300).optional(),
 })
@@ -204,4 +205,25 @@ export const esquemaRespuestaProbar = z.object({
   proveedor: z.enum(['nvidia', 'gemini', 'groq', 'ling', 'deepseek']),
   latenciaMs: z.number().int().min(0),
   respuesta: z.string(),
+})
+
+export const esquemaResultadoDiagnosticoIa: z.ZodType<ResultadoDiagnosticoIa> = z.object({
+  diagnostico: z.string().min(1),
+  pista: z.string().min(1),
+})
+
+export const esquemaSolicitudDiagnostico = z.object({
+  tipo: z.string().min(1).max(50),
+  consigna: z.string().min(1).max(1000),
+  objetivo: z.string().min(1).max(1000),
+  respuesta: z.string().max(1000),
+  explicacion: z.string().max(1000).optional(),
+  nivel: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+})
+
+export type SolicitudDiagnostico = z.infer<typeof esquemaSolicitudDiagnostico>
+
+export const esquemaRespuestaDiagnostico = z.object({
+  resultado: esquemaResultadoDiagnosticoIa,
+  metadata: esquemaMetadataProveedorIa,
 })

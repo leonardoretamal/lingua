@@ -3,6 +3,7 @@ import type {
   MotorVoz,
   ProveedorIA,
   ResultadoCorreccionIa,
+  ResultadoDiagnosticoIa,
   ResultadoTestIa,
   RespuestaConversacion,
 } from '@lingua/types'
@@ -11,11 +12,13 @@ import { leerCuerpo, mensajeDeError, peticionJson } from '../peticion-json'
 import {
   esquemaRespuestaConversacion,
   esquemaRespuestaCorreccion,
+  esquemaRespuestaDiagnostico,
   esquemaRespuestaProbar,
   esquemaRespuestaTest,
   esquemaRespuestaTranscripcion,
   type SolicitudConversacion,
   type SolicitudCorreccion,
+  type SolicitudDiagnostico,
   type SolicitudRefutacion,
 } from './esquemas'
 
@@ -142,4 +145,17 @@ export async function probarProveedorIa(
   }
 
   return { latenciaMs: resultado.data.latenciaMs, respuesta: resultado.data.respuesta }
+}
+
+export async function solicitarDiagnostico(
+  solicitud: SolicitudDiagnostico,
+): Promise<{ resultado: ResultadoDiagnosticoIa; metadata: MetadataProveedorIa }> {
+  const datos = await peticionJson('/api/repaso/diagnostico', solicitud)
+  const resultado = esquemaRespuestaDiagnostico.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('El diagnóstico no tuvo el formato esperado')
+  }
+
+  return resultado.data
 }

@@ -1,0 +1,476 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "reglas-pronunciacion",
+  "lecciones": [
+    {
+      "slug": "a0-pronunciacion-1-enlace",
+      "titulo": "Enlace de sonidos",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "reglas-pronunciacion",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어",
+            "romanizacion": "hangugeo",
+            "traduccion": "idioma coreano",
+            "nota": "El batchim ㄱ se corre a la sílaba siguiente y suena con ella: 한구거.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "음악",
+            "romanizacion": "eumak",
+            "traduccion": "música",
+            "nota": "음악 se lee 으막: el batchim ㅁ se enlaza con la vocal siguiente.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "옷이",
+            "romanizacion": "osi",
+            "traduccion": "la ropa (con partícula)",
+            "nota": "El batchim ㅅ se corre a la vocal y suena s: 오시.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어",
+            "opciones": ["hangugeo", "hangugo", "hanguk-eo"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㄱ se enlaza: 한구거."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "음악",
+            "opciones": ["eumak", "eum-ag", "euak"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㅁ se enlaza con la vocal."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "옷이",
+            "opciones": ["osi", "oti", "ochi"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㅅ se enlaza y suena s."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "한국어",
+                "romanizacion": "hangugeo",
+                "espanol": "idioma coreano"
+              },
+              { "id": "p2", "coreano": "음악", "romanizacion": "eumak", "espanol": "música" },
+              { "id": "p3", "coreano": "옷이", "romanizacion": "osi", "espanol": "la ropa" },
+              { "id": "p4", "coreano": "물이", "romanizacion": "muri", "espanol": "el agua" }
+            ],
+            "explicacion": "Cuando la sílaba siguiente empieza con vocal, el batchim se corre."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "idioma coreano",
+            "coreano": "한국어",
+            "romanizacion": "hangugeo",
+            "pista": "한 + 국 + 어, con el batchim ㄱ enlazado."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Practica el enlace de sonidos.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se pronuncia 한국어?",
+                "tipo": "elegir",
+                "opciones": ["hangugeo", "hangugo", "hangukeo"],
+                "respuesta": "hangugeo",
+                "explicacion": "El batchim se corre a la vocal siguiente."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cómo se pronuncia 음악?",
+                "tipo": "elegir",
+                "opciones": ["eumak", "eum-ak", "euak"],
+                "respuesta": "eumak",
+                "explicacion": "El batchim ㅁ se enlaza."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la palabra idioma coreano",
+                "tipo": "escribir",
+                "respuesta": "한국어",
+                "explicacion": "한, 국 y 어."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la palabra música",
+                "tipo": "escribir",
+                "respuesta": "음악",
+                "explicacion": "음 y 악."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-pronunciacion-2-nasalizacion-tension",
+      "titulo": "Nasalización y tensión",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "reglas-pronunciacion",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "합니다",
+            "romanizacion": "hamnida",
+            "traduccion": "hago (formal)",
+            "nota": "Nasalización: el batchim ㅂ antes de ㄴ se vuelve m. Se lee hamnida.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "학교",
+            "romanizacion": "hakgyo",
+            "traduccion": "escuela",
+            "nota": "Tensificación: el batchim ㄱ tensa la ㄱ siguiente. Se lee hak-kyo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "좋다",
+            "romanizacion": "jota",
+            "traduccion": "ser bueno",
+            "nota": "Aspiración: el batchim ㅎ se junta con ㄷ y suelta aire. Se lee jota.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "합니다",
+            "opciones": ["hamnida", "hapnida", "habnida"],
+            "indiceCorrecto": 0,
+            "explicacion": "Nasalización: ㅂ antes de ㄴ suena m."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "학교",
+            "opciones": ["hakgyo", "hakkyo", "hagyo"],
+            "indiceCorrecto": 0,
+            "explicacion": "Tensificación: la consonante siguiente se aprieta."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "좋다",
+            "opciones": ["jota", "johda", "joda"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㅎ aspira la consonante siguiente."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "합니다",
+                "romanizacion": "hamnida",
+                "espanol": "nasalización"
+              },
+              {
+                "id": "p2",
+                "coreano": "학교",
+                "romanizacion": "hakgyo",
+                "espanol": "tensificación"
+              },
+              { "id": "p3", "coreano": "좋다", "romanizacion": "jota", "espanol": "aspiración" },
+              { "id": "p4", "coreano": "한국어", "romanizacion": "hangugeo", "espanol": "enlace" }
+            ],
+            "explicacion": "Cada regla cambia el sonido del batchim según la consonante siguiente."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "합 + 니 + 다 se pronuncia ___",
+            "traduccion": "Escribe la pronunciación con nasalización",
+            "respuesta": "hamnida",
+            "alternativas": ["hamnida"],
+            "explicacion": "El batchim ㅂ se vuelve m antes de ㄴ."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa nasalización, tensión y aspiración.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se pronuncia 합니다?",
+                "tipo": "elegir",
+                "opciones": ["hamnida", "hapnida", "habnida"],
+                "respuesta": "hamnida",
+                "explicacion": "Nasalización del batchim ㅂ."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cómo se pronuncia 학교?",
+                "tipo": "elegir",
+                "opciones": ["hakgyo", "hagyo", "hakgyu"],
+                "respuesta": "hakgyo",
+                "explicacion": "Tensificación de la consonante siguiente."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la palabra escuela",
+                "tipo": "escribir",
+                "respuesta": "학교",
+                "explicacion": "학 y 교."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la palabra hago (formal)",
+                "tipo": "escribir",
+                "respuesta": "합니다",
+                "explicacion": "합, 니 y 다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-pronunciacion-3-practica",
+      "titulo": "Leer con reglas",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "reglaSlug": "reglas-pronunciacion",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "감사합니다",
+            "romanizacion": "gamsahamnida",
+            "traduccion": "gracias (formal)",
+            "nota": "감사 + 합니다: el batchim ㅂ se nasaliza y suena hamnida.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "반갑습니다",
+            "romanizacion": "bangapseumnida",
+            "traduccion": "mucho gusto",
+            "nota": "Nasalización: el batchim ㅂ antes de ㅅ... aquí ㅂ pasa a m y la ㅅ se tensa: bangapseumnida.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "괜찮아요",
+            "romanizacion": "gwaenchanayo",
+            "traduccion": "está bien",
+            "nota": "El batchim ㄴ antes de ㅎ se aspira: 괜찮아요 suena gwaenchanayo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "감사합니다",
+            "opciones": ["gamsahamnida", "gamsahabnida", "gamsahapnida"],
+            "indiceCorrecto": 0,
+            "explicacion": "Nasalización al final: hamnida."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "괜찮아요",
+            "opciones": ["gwaenchanayo", "gwaenchana", "gwaenchanhayo"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㄴ se aspira con ㅎ."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "direccion": "es-ko",
+            "espanol": "Elige la frase que significa mucho gusto",
+            "coreano": "반갑습니다",
+            "opciones": ["반갑습니다", "감사합니다", "괜찮아요"],
+            "indiceCorrecto": 0,
+            "explicacion": "반갑습니다 es mucho gusto."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "감사합니다",
+                "romanizacion": "gamsahamnida",
+                "espanol": "gracias"
+              },
+              {
+                "id": "p2",
+                "coreano": "반갑습니다",
+                "romanizacion": "bangapseumnida",
+                "espanol": "mucho gusto"
+              },
+              {
+                "id": "p3",
+                "coreano": "괜찮아요",
+                "romanizacion": "gwaenchanayo",
+                "espanol": "está bien"
+              },
+              {
+                "id": "p4",
+                "coreano": "안녕하세요",
+                "romanizacion": "annyeonghaseyo",
+                "espanol": "hola"
+              }
+            ],
+            "explicacion": "Las reglas de pronunciación aparecen en las frases más comunes."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "gracias (formal)",
+            "coreano": "감사합니다",
+            "romanizacion": "gamsahamnida",
+            "pista": "감사 más 합니다."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Practica las reglas en frases reales.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se pronuncia 감사합니다?",
+                "tipo": "elegir",
+                "opciones": ["gamsahamnida", "gamsahabnida", "gamsahapnida"],
+                "respuesta": "gamsahamnida",
+                "explicacion": "El batchim ㅂ se nasaliza en hamnida."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 반갑습니다?",
+                "tipo": "elegir",
+                "opciones": ["Mucho gusto", "Gracias", "Está bien"],
+                "respuesta": "Mucho gusto",
+                "explicacion": "반갑습니다 es la frase de presentación."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la frase hola",
+                "tipo": "escribir",
+                "respuesta": "안녕하세요",
+                "explicacion": "안녕하세요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la frase gracias (formal)",
+                "tipo": "escribir",
+                "respuesta": "감사합니다",
+                "explicacion": "감사합니다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

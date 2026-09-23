@@ -1,0 +1,517 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "formar-silabas",
+  "lecciones": [
+    {
+      "slug": "a0-silabas-1-bloques",
+      "titulo": "El bloque de sílaba",
+      "dificultad": 2,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "formar-silabas",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아",
+            "romanizacion": "a",
+            "traduccion": "Sílaba a",
+            "nota": "Vocal vertical: la consonante va a la izquierda. Aquí la consonante es ㅇ, que no suena.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "오",
+            "romanizacion": "o",
+            "traduccion": "Sílaba o",
+            "nota": "Vocal horizontal: la consonante va arriba, también muda.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "나",
+            "romanizacion": "na",
+            "traduccion": "Sílaba na",
+            "nota": "ㄴ a la izquierda de la vocal vertical.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "고",
+            "romanizacion": "go",
+            "traduccion": "Sílaba go",
+            "nota": "ㄱ arriba de la vocal horizontal.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "고",
+            "opciones": ["go", "no", "do"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄱ suena g y la vocal es ㅗ."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "나",
+            "opciones": ["ma", "na", "da"],
+            "indiceCorrecto": 1,
+            "explicacion": "ㄴ suena n y la vocal es ㅏ."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "direccion": "es-ko",
+            "espanol": "Elige la sílaba que se lee na",
+            "coreano": "나",
+            "opciones": ["나", "마", "고"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄴ suena n y la vocal es ㅏ, así que se lee na."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "niño",
+            "palabras": ["이", "아"],
+            "oracionCorrecta": "아이",
+            "explicacion": "아 va primero y luego 이."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "sílaba go",
+            "coreano": "고",
+            "romanizacion": "go",
+            "pista": "Consonante ㄱ arriba de la vocal ㅗ."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "ㅁ + ㅏ = ___",
+            "traduccion": "Combina la consonante m con la vocal a",
+            "respuesta": "마",
+            "alternativas": ["마"],
+            "explicacion": "ㅁ suena m y ㅏ suena a, así que el bloque es 마."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "아", "romanizacion": "a", "espanol": "a" },
+              { "id": "p2", "coreano": "나", "romanizacion": "na", "espanol": "na" },
+              { "id": "p3", "coreano": "고", "romanizacion": "go", "espanol": "go" },
+              { "id": "p4", "coreano": "마", "romanizacion": "ma", "espanol": "ma" }
+            ],
+            "explicacion": "Desarma cada bloque para leerlo."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아이",
+            "romanizacion": "ai",
+            "traduccion": "niño"
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa cómo se arma una sílaba.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se lee 나?",
+                "tipo": "elegir",
+                "opciones": ["na", "da", "ma"],
+                "respuesta": "na",
+                "explicacion": "ㄴ suena n."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cómo se lee 고?",
+                "tipo": "elegir",
+                "opciones": ["go", "ko", "no"],
+                "respuesta": "go",
+                "explicacion": "ㄱ suena g."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la sílaba ma",
+                "tipo": "escribir",
+                "respuesta": "마",
+                "explicacion": "ㅁ más ㅏ forman 마."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué sílaba se lee a?",
+                "tipo": "elegir",
+                "opciones": ["아", "오", "이"],
+                "respuesta": "아",
+                "explicacion": "아 es la vocal ㅏ sin consonante real."
+              },
+              {
+                "id": "q5",
+                "enunciado": "Escribe la sílaba na",
+                "tipo": "escribir",
+                "respuesta": "나",
+                "explicacion": "ㄴ más ㅏ forman 나."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-silabas-2-segun-la-vocal",
+      "titulo": "La consonante se acomoda",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "formar-silabas",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "가",
+            "romanizacion": "ga",
+            "traduccion": "Vocal vertical: consonante al lado",
+            "nota": "Con vocales verticales como ㅏ ㅓ ㅣ, la consonante se escribe a la izquierda.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "구",
+            "romanizacion": "gu",
+            "traduccion": "Vocal horizontal: consonante arriba",
+            "nota": "Con vocales horizontales como ㅗ ㅜ ㅡ, la consonante se escribe arriba.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "므",
+            "romanizacion": "meu",
+            "traduccion": "Sílaba meu",
+            "nota": "ㅁ con la vocal horizontal ㅡ: la consonante va arriba.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "개",
+            "opciones": ["gae", "ge", "gwa"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄱ más ㅐ se lee gae."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "너",
+            "opciones": ["neo", "na", "no"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄴ más ㅓ se lee neo."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "두",
+            "opciones": ["du", "do", "deu"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄷ arriba de ㅜ se lee du."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "가", "romanizacion": "ga", "espanol": "ga" },
+              { "id": "p2", "coreano": "구", "romanizacion": "gu", "espanol": "gu" },
+              { "id": "p3", "coreano": "너", "romanizacion": "neo", "espanol": "neo" },
+              { "id": "p4", "coreano": "두", "romanizacion": "du", "espanol": "du" }
+            ],
+            "explicacion": "La posición de la consonante cambia según la vocal."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "sílaba gu",
+            "coreano": "구",
+            "romanizacion": "gu",
+            "pista": "Consonante ㄱ arriba de la vocal horizontal ㅜ."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "ㄴ + ㅓ = ___",
+            "traduccion": "Combina la consonante n con la vocal eo",
+            "respuesta": "너",
+            "alternativas": ["너"],
+            "explicacion": "La vocal vertical va al lado de la consonante."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Practica la posición de la consonante.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "En una vocal vertical, ¿dónde va la consonante?",
+                "tipo": "elegir",
+                "opciones": ["A la izquierda", "Arriba", "Abajo"],
+                "respuesta": "A la izquierda",
+                "explicacion": "Vocales como ㅏ ㅓ ㅣ van al lado."
+              },
+              {
+                "id": "q2",
+                "enunciado": "En una vocal horizontal, ¿dónde va la consonante?",
+                "tipo": "elegir",
+                "opciones": ["Arriba", "A la derecha", "Al lado"],
+                "respuesta": "Arriba",
+                "explicacion": "Vocales como ㅗ ㅜ ㅡ van arriba."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la sílaba gu",
+                "tipo": "escribir",
+                "respuesta": "구",
+                "explicacion": "ㄱ arriba de ㅜ."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la sílaba neo",
+                "tipo": "escribir",
+                "respuesta": "너",
+                "explicacion": "ㄴ al lado de ㅓ."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-silabas-3-armar",
+      "titulo": "Armar sílabas",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "estandar",
+      "reglaSlug": "formar-silabas",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한",
+            "romanizacion": "han",
+            "traduccion": "Sílaba han",
+            "nota": "ㅎ + ㅏ + ㄴ: consonante, vocal y batchim en tres pisos.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "글",
+            "romanizacion": "geul",
+            "traduccion": "Sílaba geul",
+            "nota": "ㄱ + ㅡ + ㄹ: la vocal horizontal arriba y el batchim abajo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한글",
+            "romanizacion": "hangeul",
+            "traduccion": "el alfabeto coreano",
+            "nota": "Dos bloques unidos: 한 más 글.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한글",
+            "opciones": ["hangeul", "hangul", "haneul"],
+            "indiceCorrecto": 0,
+            "explicacion": "한 se lee han y 글 se lee geul."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람",
+            "opciones": ["saram", "sadam", "salam"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅅ suena s, ㅏ suena a, ㅁ es batchim m."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물",
+            "opciones": ["mul", "mun", "mur"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅁ + ㅜ + ㄹ."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "한", "romanizacion": "han", "espanol": "han" },
+              { "id": "p2", "coreano": "글", "romanizacion": "geul", "espanol": "geul" },
+              { "id": "p3", "coreano": "물", "romanizacion": "mul", "espanol": "mul" },
+              { "id": "p4", "coreano": "밥", "romanizacion": "bap", "espanol": "bap" }
+            ],
+            "explicacion": "Cada bloque tiene dos o tres piezas."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "la palabra agua",
+            "coreano": "물",
+            "romanizacion": "mul",
+            "pista": "ㅁ con ㅜ y el batchim ㄹ abajo."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "ㅎ + ㅏ + ㄴ = ___",
+            "traduccion": "Arma la sílaba con consonante, vocal y batchim",
+            "respuesta": "한",
+            "alternativas": ["한"],
+            "explicacion": "ㅎ arriba, ㅏ al lado y ㄴ abajo: 한."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Arma y lee sílabas completas.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se lee 물?",
+                "tipo": "elegir",
+                "opciones": ["mul", "mun", "mur"],
+                "respuesta": "mul",
+                "explicacion": "El batchim ㄹ suena l."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cómo se lee 한글?",
+                "tipo": "elegir",
+                "opciones": ["hangeul", "hangul", "haneul"],
+                "respuesta": "hangeul",
+                "explicacion": "한 es han y 글 es geul."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la sílaba han",
+                "tipo": "escribir",
+                "respuesta": "한",
+                "explicacion": "ㅎ, ㅏ y ㄴ."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la palabra agua",
+                "tipo": "escribir",
+                "respuesta": "물",
+                "explicacion": "ㅁ, ㅜ y ㄹ."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

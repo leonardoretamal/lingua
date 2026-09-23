@@ -1,0 +1,32 @@
+{
+  "slug": "reglas-pronunciacion",
+  "nombre": "Reglas de pronunciación",
+  "cefrLevel": "A0",
+  "formula": "enlace · nasalización · tensificación · aspiración",
+  "ejemplos": [
+    {
+      "coreano": "한국어",
+      "romanizacion": "hangugeo",
+      "traduccion": "idioma coreano"
+    },
+    {
+      "coreano": "합니다",
+      "romanizacion": "hamnida",
+      "traduccion": "hago, formal"
+    },
+    {
+      "coreano": "학교",
+      "romanizacion": "hakgyo",
+      "traduccion": "escuela"
+    }
+  ],
+  "excepciones": [
+    "Enlace: si la sílaba siguiente empieza con vocal, el batchim se corre y suena con ella. 한국어 se lee 한구거.",
+    "Nasalización: un batchim k, t o p antes de n o m se vuelve nasal. 합니다 se lee hamnida.",
+    "Tensificación: un batchim k, t o p antes de ㄱ, ㄷ, ㅂ, ㅅ o ㅈ tensa la consonante siguiente. 학교 se lee hakgyo con k tensa.",
+    "Aspiración: un batchim con ㅎ se junta con la consonante y suelta aire."
+  ],
+  "comparacionEs": "Es parecido a la sinalefa del español, cuando una palabra termina en vocal y la siguiente empieza en vocal y se unen al hablar. En coreano pasa con las consonantes finales.",
+  "etimologia": "Estas reglas nacen de la comodidad de la boca: mover el sonido final hacia la vocal siguiente es más fácil que pronunciar dos cierres seguidos.",
+  "orden": 8
+}

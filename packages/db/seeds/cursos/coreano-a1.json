@@ -7,14 +7,6 @@
   "targetLevel": "A1",
   "unidades": [
     {
-      "slug": "alfabeto-coreano",
-      "titulo": "Unidad 0: El alfabeto coreano",
-      "descripcion": "Aprende a leer y escribir hangul desde cero, antes de cualquier frase.",
-      "cefrLevel": "A1",
-      "topikLevel": 1,
-      "orden": 0
-    },
-    {
       "slug": "supervivencia",
       "titulo": "Unidad 1: Supervivencia",
       "descripcion": "Frases para resolver situaciones básicas en coreano.",
@@ -105,10 +97,10 @@
     {
       "slug": "prueba-nivel-a1",
       "titulo": "Prueba de nivel A1",
-      "descripcion": "Evaluación final del nivel A1 que cubre alfabeto, supervivencia, saludos y cosas.",
+      "descripcion": "Evaluación final del nivel A1 que cubre todo el curso: supervivencia, saludos, cosas, hora y clima, fin de semana, gustos, compras, transporte, viajes, salud y reuniones.",
       "cefrLevel": "A1",
       "topikLevel": 1,
-      "orden": 9
+      "orden": 100
     }
   ]
 }

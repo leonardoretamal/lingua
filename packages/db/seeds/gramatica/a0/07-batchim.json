@@ -1,7 +1,7 @@
 {
   "slug": "batchim",
   "nombre": "Batchim: la consonante final",
-  "cefrLevel": "A1",
+  "cefrLevel": "A0",
   "formula": "sílaba = consonante + vocal + (consonante final)",
   "ejemplos": [
     {
@@ -21,8 +21,9 @@
     }
   ],
   "excepciones": [
-    "Aunque el batchim se escriba con muchas consonantes, solo suenan siete.",
-    "El batchim nunca lleva vocal: se pronuncia cerrando la boca o la garganta."
+    "Aunque el batchim se escriba con muchas consonantes, solo suenan siete: k, t, p, m, n, l y ng.",
+    "El batchim nunca lleva vocal: se pronuncia cerrando la boca o la garganta.",
+    "Combinaciones como ㄳ, ㄵ o ㄼ se leen solo por su primer sonido o por uno de ellos."
   ],
   "comparacionEs": "El español termina sílabas en vocal, n, s o r. El coreano permite cerrar con k, t, p, m, n, l y ng, sin soltar el aire.",
   "etimologia": "Batchim significa soporte: es la consonante que sostiene la sílaba por debajo.",
@@ -45,5 +46,5 @@
       "traduccion": "ropa"
     }
   ],
-  "orden": 3
+  "orden": 7
 }

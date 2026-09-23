@@ -1,0 +1,31 @@
+{
+  "slug": "formar-silabas",
+  "nombre": "Formar sílabas",
+  "cefrLevel": "A0",
+  "formula": "vocal vertical: consonante a la izquierda · vocal horizontal: consonante arriba · con batchim, tercer piso abajo",
+  "ejemplos": [
+    {
+      "coreano": "아",
+      "romanizacion": "a",
+      "traduccion": "sílaba a"
+    },
+    {
+      "coreano": "고",
+      "romanizacion": "go",
+      "traduccion": "sílaba go"
+    },
+    {
+      "coreano": "물",
+      "romanizacion": "mul",
+      "traduccion": "agua"
+    }
+  ],
+  "excepciones": [
+    "La vocal decide la forma del bloque: vertical (ㅏ ㅓ ㅣ) va al lado, horizontal (ㅗ ㅜ ㅡ) va debajo.",
+    "Si la sílaba empieza con sonido de vocal, se escribe ㅇ en el lugar de la consonante.",
+    "El batchim, cuando existe, siempre ocupa el piso de abajo del bloque."
+  ],
+  "comparacionEs": "En español escribes c-a-s-a en fila. En coreano agrupas cada sílaba en un cuadrado, así que una palabra se ve como varios cuadrados seguidos.",
+  "etimologia": "El bloque imita una sílaba hablada: el ataque arriba o a la izquierda, el sonido en el medio y el cierre abajo.",
+  "orden": 6
+}

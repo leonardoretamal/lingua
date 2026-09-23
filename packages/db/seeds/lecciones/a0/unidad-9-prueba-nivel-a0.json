@@ -1,0 +1,178 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "prueba-nivel-a0",
+  "lecciones": [
+    {
+      "slug": "prueba-nivel-a0",
+      "titulo": "Prueba de nivel Introducción",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "prueba-nivel",
+      "reglaSlug": "primeras-palabras",
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Prueba del nivel Introducción: demuestra que lees y escribes hangul. Responde todo lo que aprendiste.",
+            "preguntas": [
+              {
+                "id": "v1",
+                "enunciado": "¿Qué vocal suena como la a del español?",
+                "tipo": "elegir",
+                "opciones": ["ㅏ", "ㅓ", "ㅗ"],
+                "respuesta": "ㅏ",
+                "explicacion": "ㅏ es la vocal a."
+              },
+              {
+                "id": "v2",
+                "enunciado": "Escribe la vocal que suena eu, con los labios estirados",
+                "tipo": "escribir",
+                "respuesta": "ㅡ",
+                "explicacion": "ㅡ es la vocal eu."
+              },
+              {
+                "id": "v3",
+                "enunciado": "¿Qué vocal suena yu?",
+                "tipo": "elegir",
+                "opciones": ["ㅜ", "ㅠ", "ㅛ"],
+                "respuesta": "ㅠ",
+                "explicacion": "ㅠ es la vocal u con y delante."
+              },
+              {
+                "id": "v4",
+                "enunciado": "Escribe el diptongo wa",
+                "tipo": "escribir",
+                "respuesta": "ㅘ",
+                "explicacion": "ㅘ combina ㅗ y ㅏ."
+              },
+              {
+                "id": "c1",
+                "enunciado": "¿Qué consonante no suena al inicio de sílaba?",
+                "tipo": "elegir",
+                "opciones": ["ㅇ", "ㄱ", "ㄹ"],
+                "respuesta": "ㅇ",
+                "explicacion": "ㅇ es muda al inicio."
+              },
+              {
+                "id": "c2",
+                "enunciado": "Escribe la consonante que suelta aire y suena k",
+                "tipo": "escribir",
+                "respuesta": "ㅋ",
+                "explicacion": "ㅋ es la k aspirada."
+              },
+              {
+                "id": "c3",
+                "enunciado": "¿Qué consonante es tensa?",
+                "tipo": "elegir",
+                "opciones": ["ㄸ", "ㄷ", "ㅌ"],
+                "respuesta": "ㄸ",
+                "explicacion": "ㄸ es la t tensa."
+              },
+              {
+                "id": "s1",
+                "enunciado": "¿Cómo se lee 나?",
+                "tipo": "elegir",
+                "opciones": ["na", "da", "ma"],
+                "respuesta": "na",
+                "explicacion": "ㄴ suena n."
+              },
+              {
+                "id": "s2",
+                "enunciado": "Escribe la sílaba go",
+                "tipo": "escribir",
+                "respuesta": "고",
+                "explicacion": "ㄱ con ㅗ forman 고."
+              },
+              {
+                "id": "s3",
+                "enunciado": "En una vocal horizontal, ¿dónde va la consonante?",
+                "tipo": "elegir",
+                "opciones": ["Arriba", "A la izquierda", "Al lado"],
+                "respuesta": "Arriba",
+                "explicacion": "Vocales como ㅗ y ㅜ llevan la consonante arriba."
+              },
+              {
+                "id": "s4",
+                "enunciado": "Escribe la sílaba han",
+                "tipo": "escribir",
+                "respuesta": "한",
+                "explicacion": "ㅎ, ㅏ y el batchim ㄴ."
+              },
+              {
+                "id": "b1",
+                "enunciado": "¿Cómo se lee 밥?",
+                "tipo": "elegir",
+                "opciones": ["bap", "bat", "ban"],
+                "respuesta": "bap",
+                "explicacion": "El batchim ㅂ cierra los labios."
+              },
+              {
+                "id": "b2",
+                "enunciado": "¿Cómo se lee 옷?",
+                "tipo": "elegir",
+                "opciones": ["ot", "op", "os"],
+                "respuesta": "ot",
+                "explicacion": "El batchim ㅅ se reduce a t."
+              },
+              {
+                "id": "b3",
+                "enunciado": "Escribe la palabra agua",
+                "tipo": "escribir",
+                "respuesta": "물",
+                "explicacion": "ㅁ, ㅜ y el batchim ㄹ."
+              },
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo se pronuncia 한국어?",
+                "tipo": "elegir",
+                "opciones": ["hangugeo", "hangugo", "hangukeo"],
+                "respuesta": "hangugeo",
+                "explicacion": "El batchim ㄱ se enlaza con la vocal siguiente."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Cómo se pronuncia 합니다?",
+                "tipo": "elegir",
+                "opciones": ["hamnida", "hapnida", "habnida"],
+                "respuesta": "hamnida",
+                "explicacion": "Nasalización: ㅂ antes de ㄴ suena m."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe la palabra escuela",
+                "tipo": "escribir",
+                "respuesta": "학교",
+                "explicacion": "학과 교, con tensificación."
+              },
+              {
+                "id": "w1",
+                "enunciado": "¿Qué significa 사과?",
+                "tipo": "elegir",
+                "opciones": ["Manzana", "Agua", "Cielo"],
+                "respuesta": "Manzana",
+                "explicacion": "사과 es manzana."
+              },
+              {
+                "id": "w2",
+                "enunciado": "¿Qué significa 사람?",
+                "tipo": "elegir",
+                "opciones": ["Persona", "Árbol", "Leche"],
+                "respuesta": "Persona",
+                "explicacion": "사람 es persona."
+              },
+              {
+                "id": "w3",
+                "enunciado": "Escribe la palabra idioma coreano",
+                "tipo": "escribir",
+                "respuesta": "한국어",
+                "explicacion": "한국어."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

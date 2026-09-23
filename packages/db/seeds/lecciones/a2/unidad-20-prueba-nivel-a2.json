@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Prueba de nivel A2: responde lo que aprendiste en el curso.",
+            "instrucciones": "Prueba de nivel A2: demuestra que dominas todo el curso. Responde lo que aprendiste en las doce unidades.",
             "preguntas": [
               {
-                "id": "a1",
+                "id": "u0a",
                 "enunciado": "¿Cómo preguntas cómo se llama algo?",
                 "tipo": "elegir",
                 "opciones": ["이거 뭐라고 해요?", "이거 얼마예요?", "이거 뭐예요?"],
@@ -26,15 +26,15 @@
                 "explicacion": "뭐라고 해요 pregunta el nombre."
               },
               {
-                "id": "a2",
-                "enunciado": "Escribe \"Tomo café o té\" en coreano",
+                "id": "u0b",
+                "enunciado": "Escribe Tomo café o té en coreano",
                 "tipo": "escribir",
                 "respuesta": "커피나 차를 마셔요.",
                 "explicacion": "(이)나 da opciones."
               },
               {
-                "id": "a3",
-                "enunciado": "¿Cómo dices \"Como y voy a la escuela\"?",
+                "id": "u1a",
+                "enunciado": "¿Cómo dices Como y voy a la escuela?",
                 "tipo": "elegir",
                 "opciones": [
                   "밥을 먹고 학교에 가요.",
@@ -45,14 +45,14 @@
                 "explicacion": "-고 enumera acciones."
               },
               {
-                "id": "a4",
-                "enunciado": "Escribe \"todos los días\" en coreano",
+                "id": "u1b",
+                "enunciado": "Escribe todos los días en coreano",
                 "tipo": "escribir",
                 "respuesta": "날마다",
                 "explicacion": "마다 significa cada."
               },
               {
-                "id": "b1",
+                "id": "u2a",
                 "enunciado": "¿Qué significa 오늘은 운동하지 않아요?",
                 "tipo": "elegir",
                 "opciones": [
@@ -64,29 +64,48 @@
                 "explicacion": "-지 않다 es negación simple."
               },
               {
-                "id": "b2",
-                "enunciado": "Escribe \"Hago ejercicio mientras escucho música\" en coreano",
+                "id": "u2b",
+                "enunciado": "Escribe No puedo comer comida picante en coreano",
+                "tipo": "escribir",
+                "respuesta": "매운 음식을 먹지 못해요.",
+                "explicacion": "못 expresa incapacidad."
+              },
+              {
+                "id": "u3a",
+                "enunciado": "Escribe Hago ejercicio mientras escucho música en coreano",
                 "tipo": "escribir",
                 "respuesta": "음악을 들으면서 운동해요.",
                 "explicacion": "-(으)면서 marca simultaneidad."
               },
               {
-                "id": "b3",
-                "enunciado": "¿Cómo dices \"Parece que está lloviendo\"?",
+                "id": "u3b",
+                "enunciado": "¿Cómo dices Parece que está lloviendo?",
                 "tipo": "elegir",
                 "opciones": ["비가 오는 것 같아요.", "비가 와요.", "비가 왔어요."],
                 "respuesta": "비가 오는 것 같아요.",
                 "explicacion": "것 같다 expresa suposición."
               },
               {
-                "id": "b4",
-                "enunciado": "Escribe \"Me gusta más el té que el café\" en coreano",
+                "id": "u4a",
+                "enunciado": "Escribe Me gusta más el té que el café en coreano",
                 "tipo": "escribir",
                 "respuesta": "커피보다 차를 더 좋아해요.",
                 "explicacion": "보다 marca la comparación."
               },
               {
-                "id": "c1",
+                "id": "u4b",
+                "enunciado": "¿Qué significa 내일부터 운동하려고 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Desde mañana pienso hacer ejercicio.",
+                  "Ayer hice ejercicio.",
+                  "No puedo hacer ejercicio."
+                ],
+                "respuesta": "Desde mañana pienso hacer ejercicio.",
+                "explicacion": "-(으)려고 하다 expresa intención."
+              },
+              {
+                "id": "u5a",
                 "enunciado": "¿Qué significa 내일 만나기로 했어요?",
                 "tipo": "elegir",
                 "opciones": ["Quedamos en vernos mañana.", "Nos vimos ayer.", "No nos veremos."],
@@ -94,15 +113,15 @@
                 "explicacion": "-기로 했어요 marca un acuerdo."
               },
               {
-                "id": "c2",
-                "enunciado": "Escribe \"He ido a Corea alguna vez\" en coreano",
+                "id": "u5b",
+                "enunciado": "Escribe He ido a Corea alguna vez en coreano",
                 "tipo": "escribir",
                 "respuesta": "한국에 가 본 적이 있어요.",
                 "explicacion": "적이 있어요 marca experiencia."
               },
               {
-                "id": "c3",
-                "enunciado": "¿Cómo dices \"El coreano es difícil pero divertido\"?",
+                "id": "u6a",
+                "enunciado": "¿Cómo dices El coreano es difícil pero divertido?",
                 "tipo": "elegir",
                 "opciones": [
                   "한국어는 어렵지만 재미있어요.",
@@ -113,11 +132,94 @@
                 "explicacion": "-지만 marca contraste."
               },
               {
-                "id": "c4",
-                "enunciado": "Escribe \"Estudié durante dos horas\" en coreano",
+                "id": "u6b",
+                "enunciado": "Escribe Mañana probablemente llueva en coreano",
+                "tipo": "escribir",
+                "respuesta": "내일 비가 오겠어요.",
+                "explicacion": "-겠- expresa probabilidad."
+              },
+              {
+                "id": "u7a",
+                "enunciado": "Escribe Estudié durante dos horas en coreano",
                 "tipo": "escribir",
                 "respuesta": "두 시간 동안 공부했어요.",
                 "explicacion": "동안 marca duración."
+              },
+              {
+                "id": "u7b",
+                "enunciado": "¿Qué significa 시간이 있을 때 청소해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cuando tengo tiempo, limpio.",
+                  "Limpio todo el tiempo.",
+                  "No tengo tiempo para limpiar."
+                ],
+                "respuesta": "Cuando tengo tiempo, limpio.",
+                "explicacion": "-(으)ㄹ 때 significa cuando."
+              },
+              {
+                "id": "u8a",
+                "enunciado": "Escribe Ábrame la puerta, por favor en coreano",
+                "tipo": "escribir",
+                "respuesta": "문을 열어 주세요.",
+                "explicacion": "-아/어 주세요 pide un favor."
+              },
+              {
+                "id": "u8b",
+                "enunciado": "¿Cómo ofreces ayuda?",
+                "tipo": "elegir",
+                "opciones": ["도와 드릴까요?", "도와 주세요.", "도와줬어요."],
+                "respuesta": "도와 드릴까요?",
+                "explicacion": "-아/어 드릴까요? ofrece ayuda."
+              },
+              {
+                "id": "u9a",
+                "enunciado": "¿Qué significa 한국어를 배운 지 일 년 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hace un año que aprendo coreano.",
+                  "Aprendí coreano hace un año.",
+                  "Aprenderé coreano en un año."
+                ],
+                "respuesta": "Hace un año que aprendo coreano.",
+                "explicacion": "-(으)ㄴ 지 marca desde cuándo."
+              },
+              {
+                "id": "u9b",
+                "enunciado": "Escribe Feliz cumpleaños en coreano",
+                "tipo": "escribir",
+                "respuesta": "생일 축하해요!",
+                "explicacion": "축하하다 significa felicitar."
+              },
+              {
+                "id": "u10a",
+                "enunciado": "Escribe Como llovía, me quedé en casa en coreano",
+                "tipo": "escribir",
+                "respuesta": "비가 와서 집에 있었어요.",
+                "explicacion": "-아서/어서 marca la causa."
+              },
+              {
+                "id": "u10b",
+                "enunciado": "¿Qué significa 피곤해 보여요?",
+                "tipo": "elegir",
+                "opciones": ["Te ves cansado.", "Estás cansado.", "Estabas cansado."],
+                "respuesta": "Te ves cansado.",
+                "explicacion": "-아/어 보이다 expresa apariencia."
+              },
+              {
+                "id": "u11a",
+                "enunciado": "¿Cómo sugieres un plan?",
+                "tipo": "elegir",
+                "opciones": ["내일 만나는 게 어때요?", "내일 만나요.", "내일 만났어요."],
+                "respuesta": "내일 만나는 게 어때요?",
+                "explicacion": "-는 게 어때요? sugiere algo."
+              },
+              {
+                "id": "u11b",
+                "enunciado": "Escribe Es coreano, ¿verdad? en coreano",
+                "tipo": "escribir",
+                "respuesta": "한국 사람이지요?",
+                "explicacion": "-지요? busca confirmación."
               }
             ]
           }

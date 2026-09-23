@@ -1,0 +1,30 @@
+{
+  "slug": "primeras-palabras",
+  "nombre": "Tus primeras palabras",
+  "cefrLevel": "A0",
+  "formula": "leer bloque por bloque y unir los sonidos en una palabra",
+  "ejemplos": [
+    {
+      "coreano": "물",
+      "romanizacion": "mul",
+      "traduccion": "agua"
+    },
+    {
+      "coreano": "불",
+      "romanizacion": "bul",
+      "traduccion": "fuego"
+    },
+    {
+      "coreano": "사과",
+      "romanizacion": "sagwa",
+      "traduccion": "manzana"
+    }
+  ],
+  "excepciones": [
+    "Al leer, no separes letra por letra: lee cada bloque completo y une los bloques.",
+    "Una letra muda al inicio, como el ㅇ, no cambia el sonido de la palabra."
+  ],
+  "comparacionEs": "Ya puedes leer palabras coreanas reales sin saber gramática, igual que un niño lee en voz alta antes de entender todas las oraciones.",
+  "etimologia": "Muchas palabras básicas del coreano son nativas y cortas, de una o dos sílabas, como 물 o 불.",
+  "orden": 9
+}

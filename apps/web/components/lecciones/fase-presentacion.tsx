@@ -4,6 +4,7 @@ import type { PayloadPresentacion } from '@lingua/types'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Card, CardContent } from '@lingua/ui/components/card'
 import { EtiquetaFormalidad } from '@lingua/ui/components/etiqueta-formalidad'
+import { InfoIcon } from 'lucide-react'
 
 import { sintetizarAudio } from '@/lib/ia/cliente'
 
@@ -30,7 +31,10 @@ export function FasePresentacion({ payload }: PropsFasePresentacion) {
           {payload.formalidad ? <EtiquetaFormalidad formalidad={payload.formalidad} /> : null}
         </div>
         {payload.nota ? (
-          <p className="max-w-sm text-sm text-muted-foreground">{payload.nota}</p>
+          <div className="flex w-full items-start gap-3 rounded-lg border border-border bg-muted/60 px-4 py-3 text-left">
+            <InfoIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+            <p className="text-sm text-foreground">{payload.nota}</p>
+          </div>
         ) : null}
       </CardContent>
     </Card>

@@ -1,0 +1,506 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "primeras-palabras",
+  "lecciones": [
+    {
+      "slug": "a0-palabras-1-leer",
+      "titulo": "Leer palabras",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "primeras-palabras",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물",
+            "romanizacion": "mul",
+            "traduccion": "agua",
+            "nota": "Una sola sílaba con batchim ㄹ.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "불",
+            "romanizacion": "bul",
+            "traduccion": "fuego",
+            "nota": "Cambia la primera consonante de 물: ㅁ por ㅂ.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사과",
+            "romanizacion": "sagwa",
+            "traduccion": "manzana",
+            "nota": "Dos sílabas: 사 más 과, con el diptongo ㅘ.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "바다",
+            "romanizacion": "bada",
+            "traduccion": "mar",
+            "nota": "Dos sílabas sin batchim: 바 y 다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "하늘",
+            "romanizacion": "haneul",
+            "traduccion": "cielo",
+            "nota": "하 + 늘, con la vocal ㅡ y el batchim ㄹ.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사과",
+            "opciones": ["sagwa", "saga", "sakwa"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅅ suena s y ㅘ suena wa."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "하늘",
+            "opciones": ["haneul", "haneul", "haneu"],
+            "indiceCorrecto": 0,
+            "explicacion": "하 + 늘: el batchim ㄹ suena l."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "coreano": "바다",
+            "opciones": ["bada", "pada", "mada"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅂ suena b y ㄷ suena d."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "물", "romanizacion": "mul", "espanol": "agua" },
+              { "id": "p2", "coreano": "불", "romanizacion": "bul", "espanol": "fuego" },
+              { "id": "p3", "coreano": "사과", "romanizacion": "sagwa", "espanol": "manzana" },
+              { "id": "p4", "coreano": "하늘", "romanizacion": "haneul", "espanol": "cielo" }
+            ],
+            "explicacion": "Lee cada palabra completa, bloque por bloque."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사과",
+            "romanizacion": "sagwa",
+            "traduccion": "manzana"
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Lee tus primeras palabras.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 물?",
+                "tipo": "elegir",
+                "opciones": ["Agua", "Fuego", "Cielo"],
+                "respuesta": "Agua",
+                "explicacion": "물 es agua."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 사과?",
+                "tipo": "elegir",
+                "opciones": ["Manzana", "Mar", "Flor"],
+                "respuesta": "Manzana",
+                "explicacion": "사과 es manzana."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la palabra fuego",
+                "tipo": "escribir",
+                "respuesta": "불",
+                "explicacion": "불 es fuego."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la palabra cielo",
+                "tipo": "escribir",
+                "respuesta": "하늘",
+                "explicacion": "하늘 es cielo."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-palabras-2-escribir",
+      "titulo": "Escribir palabras",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "primeras-palabras",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람",
+            "romanizacion": "saram",
+            "traduccion": "persona",
+            "nota": "사 + 람, con batchim ㅁ al final.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "나무",
+            "romanizacion": "namu",
+            "traduccion": "árbol",
+            "nota": "나 + 무, sin batchim.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우유",
+            "romanizacion": "uyu",
+            "traduccion": "leche",
+            "nota": "Dos sílabas con la vocal ㅜ y la muda ㅇ.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람",
+            "opciones": ["saram", "salam", "sadram"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㅁ suena m."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "나무",
+            "opciones": ["namu", "namo", "ramu"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄴ suena n y ㅜ suena u."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "direccion": "es-ko",
+            "espanol": "Elige la palabra que significa leche",
+            "coreano": "우유",
+            "opciones": ["우유", "나무", "사람"],
+            "indiceCorrecto": 0,
+            "explicacion": "우유 es leche."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "사람", "romanizacion": "saram", "espanol": "persona" },
+              { "id": "p2", "coreano": "나무", "romanizacion": "namu", "espanol": "árbol" },
+              { "id": "p3", "coreano": "우유", "romanizacion": "uyu", "espanol": "leche" },
+              { "id": "p4", "coreano": "불", "romanizacion": "bul", "espanol": "fuego" }
+            ],
+            "explicacion": "Relaciona cada palabra con su significado."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "la palabra persona",
+            "coreano": "사람",
+            "romanizacion": "saram",
+            "pista": "사 más 람, con batchim ㅁ."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "la palabra árbol",
+            "coreano": "나무",
+            "romanizacion": "namu",
+            "pista": "나 más 무."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Escribe y reconoce palabras.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 나무?",
+                "tipo": "elegir",
+                "opciones": ["Árbol", "Persona", "Leche"],
+                "respuesta": "Árbol",
+                "explicacion": "나무 es árbol."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 사람?",
+                "tipo": "elegir",
+                "opciones": ["Persona", "Cielo", "Agua"],
+                "respuesta": "Persona",
+                "explicacion": "사람 es persona."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la palabra leche",
+                "tipo": "escribir",
+                "respuesta": "우유",
+                "explicacion": "우유 es leche."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la palabra persona",
+                "tipo": "escribir",
+                "respuesta": "사람",
+                "explicacion": "사람 es persona."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-palabras-3-frases-cortas",
+      "titulo": "Tus primeras frases cortas",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "reglaSlug": "primeras-palabras",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물이에요",
+            "romanizacion": "murieyo",
+            "traduccion": "Es agua.",
+            "nota": "물 más 이에요. El batchim ㄹ se enlaza con la vocal siguiente.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사과예요",
+            "romanizacion": "sagwayeyo",
+            "traduccion": "Es una manzana.",
+            "nota": "사과 más 예요, la forma que sigue a una vocal.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어",
+            "romanizacion": "hangugeo",
+            "traduccion": "idioma coreano",
+            "nota": "Ya puedes leer el nombre del idioma que estudias.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물이에요",
+            "opciones": ["murieyo", "mulieyo", "mureyo"],
+            "indiceCorrecto": 0,
+            "explicacion": "El batchim ㄹ se enlaza: 무리예요 suena murieyo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "direccion": "es-ko",
+            "espanol": "Elige la frase que significa Es una manzana",
+            "coreano": "사과예요",
+            "opciones": ["사과예요", "물이에요", "한국어"],
+            "indiceCorrecto": 0,
+            "explicacion": "사과예요 es Es una manzana."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Es agua.",
+            "palabras": ["물", "이에요"],
+            "oracionCorrecta": "물이에요",
+            "explicacion": "Primero el sustantivo y después 이에요."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "물이에요",
+                "romanizacion": "murieyo",
+                "espanol": "Es agua."
+              },
+              {
+                "id": "p2",
+                "coreano": "사과예요",
+                "romanizacion": "sagwayeyo",
+                "espanol": "Es una manzana."
+              },
+              {
+                "id": "p3",
+                "coreano": "우유예요",
+                "romanizacion": "uyuyeyo",
+                "espanol": "Es leche."
+              },
+              {
+                "id": "p4",
+                "coreano": "나무예요",
+                "romanizacion": "namuyeyo",
+                "espanol": "Es un árbol."
+              }
+            ],
+            "explicacion": "이에요 y 예요 significan es, según cómo termine la palabra."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Es agua.",
+            "coreano": "물이에요",
+            "romanizacion": "murieyo",
+            "pista": "물 más 이에요, con el batchim enlazado."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물이에요",
+            "romanizacion": "murieyo",
+            "traduccion": "Es agua."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Lee tus primeras frases completas.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 물이에요?",
+                "tipo": "elegir",
+                "opciones": ["Es agua.", "Es leche.", "Es un árbol."],
+                "respuesta": "Es agua.",
+                "explicacion": "물 es agua e 이에요 es es."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 사과예요?",
+                "tipo": "elegir",
+                "opciones": ["Es una manzana.", "Es agua.", "Es persona."],
+                "respuesta": "Es una manzana.",
+                "explicacion": "사과 es manzana."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la frase Es una manzana.",
+                "tipo": "escribir",
+                "respuesta": "사과예요",
+                "explicacion": "사과 más 예요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la palabra idioma coreano",
+                "tipo": "escribir",
+                "respuesta": "한국어",
+                "explicacion": "한국어."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

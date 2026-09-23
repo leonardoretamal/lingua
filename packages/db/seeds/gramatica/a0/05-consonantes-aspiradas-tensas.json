@@ -1,0 +1,31 @@
+{
+  "slug": "consonantes-aspiradas-tensas",
+  "nombre": "Consonantes aspiradas y tensas",
+  "cefrLevel": "A0",
+  "formula": "aspiradas ㅊ ㅋ ㅌ ㅍ ㅎ · tensas ㄲ ㄸ ㅃ ㅆ ㅉ",
+  "ejemplos": [
+    {
+      "coreano": "코",
+      "romanizacion": "ko",
+      "traduccion": "nariz"
+    },
+    {
+      "coreano": "토끼",
+      "romanizacion": "tokki",
+      "traduccion": "conejo"
+    },
+    {
+      "coreano": "아빠",
+      "romanizacion": "appa",
+      "traduccion": "papá"
+    }
+  ],
+  "excepciones": [
+    "Las aspiradas sueltan aire: ㅋ suena k con un soplo de aire, ㅌ suena t con aire.",
+    "Las tensas se pronuncian con la garganta apretada, sin soltar aire: ㄲ, ㄸ, ㅃ, ㅆ y ㅉ.",
+    "ㅎ suena como la j suave del español, con aire desde la garganta."
+  ],
+  "comparacionEs": "El español tiene un solo sonido para k y t. El coreano tiene tres: suave (ㄱ, ㄷ), con aire (ㅋ, ㅌ) y tenso (ㄲ, ㄸ).",
+  "etimologia": "Las aspiradas agregan un trazo a la consonante básica: ese trazo es el aire que sale. Las tensas duplican la letra para mostrar la tensión de la garganta.",
+  "orden": 5
+}

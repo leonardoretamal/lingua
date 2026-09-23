@@ -1,0 +1,1 @@
+ALTER TYPE "public"."nivel_cefr" ADD VALUE 'A0' BEFORE 'A1';

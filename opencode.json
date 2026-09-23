@@ -2,9 +2,15 @@
   "$schema": "https://opencode.ai/config.json",
   "instructions": ["AGENTS.md"],
   "mcp": {
-    "chrome-devtools": {
+    "playwright": {
       "type": "local",
-      "command": ["/home/b0nfire/bin/chrome-devtools-mcp-windows.sh"],
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--output-dir",
+        "/home/b0nfire/.cache/playwright-mcp"
+      ],
       "enabled": true
     }
   }

@@ -1,8 +1,8 @@
 {
   "slug": "consonantes-hangul",
-  "nombre": "Consonantes del hangul",
-  "cefrLevel": "A1",
-  "formula": "consonante + vocal = sílaba · tres series: básicas, aspiradas y tensas",
+  "nombre": "Consonantes básicas del hangul",
+  "cefrLevel": "A0",
+  "formula": "nueve consonantes base: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ",
   "ejemplos": [
     {
       "coreano": "가방",
@@ -10,19 +10,20 @@
       "traduccion": "bolso"
     },
     {
-      "coreano": "커피",
-      "romanizacion": "keopi",
-      "traduccion": "café"
+      "coreano": "나무",
+      "romanizacion": "namu",
+      "traduccion": "árbol"
     },
     {
-      "coreano": "빵",
-      "romanizacion": "ppang",
-      "traduccion": "pan"
+      "coreano": "바다",
+      "romanizacion": "bada",
+      "traduccion": "mar"
     }
   ],
   "excepciones": [
     "ㄱ, ㄷ, ㅂ y ㅈ suenan suaves entre vocales y más fuertes al inicio.",
-    "ㅇ al inicio no suena; al final de sílaba suena como ng."
+    "ㅇ al inicio no suena; al final de sílaba suena como ng.",
+    "ㄹ suena entre r y l, con la lengua tocando el paladar una sola vez."
   ],
   "comparacionEs": "El español distingue sonidos por la voz (p contra b). El coreano los distingue por la fuerza del aire: sin aire, con aire y con la garganta tensa.",
   "etimologia": "Las consonantes dibujan la boca: ㄱ es la lengua al fondo, ㄴ la lengua tocando el paladar y ㅁ los labios cerrados.",
@@ -45,5 +46,5 @@
       "traduccion": "Está tibio."
     }
   ],
-  "orden": 2
+  "orden": 4
 }

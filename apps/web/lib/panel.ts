@@ -1,7 +1,9 @@
 import { and, asc, eq, gte, isNull, lte, notInArray, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
+import { NIVELES_CEFR } from '@lingua/config'
 import { courses, lessons, reviewCards, units, userProgress } from '@lingua/db'
+import type { NivelCEFR } from '@lingua/types'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
 
@@ -31,6 +33,8 @@ export interface ProximaLeccion {
 
 export type EstadoLeccion = 'completada' | 'actual' | 'bloqueada'
 
+export type EstadoNivel = 'completado' | 'actual' | 'disponible' | 'bloqueado'
+
 export interface NodoLeccion {
   id: string
   slug: string
@@ -48,190 +52,329 @@ export interface UnidadMapa {
   slug: string
   titulo: string
   descripcion: string | null
-  nivelCefr: string
+  nivelCefr: NivelCEFR
   orden: number
   lecciones: NodoLeccion[]
   completadas: number
   total: number
-  pruebaDesbloqueada: boolean
+}
+
+export interface NivelMapa {
+  id: string | null
+  slug: string | null
+  titulo: string
+  nivelCefr: NivelCEFR
+  unidades: UnidadMapa[]
+  leccionesCompletadas: number
+  leccionesTotales: number
+  estado: EstadoNivel
+  esFuturo: boolean
+}
+
+export interface MapaNiveles {
+  niveles: NivelMapa[]
+  nivelActual: NivelMapa | null
 }
 
 export interface MapaCurso {
   cursoTitulo: string
-  nivelCefr: string
+  nivelCefr: NivelCEFR
   unidades: UnidadMapa[]
   leccionesCompletadas: number
   leccionesTotales: number
 }
 
-export async function obtenerMapaCurso(usuarioId: string): Promise<MapaCurso | null> {
+const ETIQUETAS_NIVEL: Record<NivelCEFR, string> = {
+  A0: 'Introducción',
+  A1: 'Principiante inicial',
+  A2: 'Principiante',
+  B1: 'Intermedio inicial',
+  B2: 'Intermedio',
+  C1: 'Avanzado',
+  C2: 'Dominio',
+}
+
+interface FilaLeccionMapa {
+  id: string
+  unitId: string
+  slug: string
+  titulo: string
+  orden: number
+  dificultad: number
+  tipo: string
+}
+
+interface FilaUnidadMapa {
+  id: string
+  courseId: string
+  slug: string
+  titulo: string
+  descripcion: string | null
+  nivelCefr: NivelCEFR
+  orden: number
+}
+
+interface NivelCrudo {
+  nivelCefr: NivelCEFR
+  esFuturo: boolean
+  curso: { id: string; slug: string; titulo: string } | null
+  unidades: FilaUnidadMapa[]
+  lecciones: FilaLeccionMapa[]
+  normalCompleto: boolean
+  todoCompleto: boolean
+  iniciado: boolean
+  estado: EstadoNivel
+}
+
+export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles> {
   const baseDeDatos = obtenerBaseDeDatos()
 
-  const cursos = await baseDeDatos
-    .select({
-      id: courses.id,
-      titulo: courses.title,
-      nivelCefr: courses.targetLevel,
-    })
-    .from(courses)
-    .where(eq(courses.isActive, true))
-    .orderBy(asc(courses.targetLevel), asc(courses.createdAt))
-
-  if (cursos.length === 0) {
-    return null
-  }
-
-  const conteos = await baseDeDatos
-    .select({
-      courseId: units.courseId,
-      total: sql<number>`count(${lessons.id})::int`,
-      completadas: sql<number>`count(${userProgress.lessonId})::int`,
-    })
-    .from(units)
-    .innerJoin(lessons, eq(lessons.unitId, units.id))
-    .leftJoin(
-      userProgress,
-      and(
-        eq(userProgress.lessonId, lessons.id),
-        eq(userProgress.userId, usuarioId),
-        eq(userProgress.completed, true),
-      ),
-    )
-    .where(isNull(lessons.deletedAt))
-    .groupBy(units.courseId)
-
-  const conteoPorCurso = new Map(conteos.map((fila) => [fila.courseId, fila]))
-
-  const incompleto = cursos.find((fila) => {
-    const conteo = conteoPorCurso.get(fila.id)
-    return conteo ? conteo.completadas < conteo.total : false
-  })
-  const conLecciones = [...cursos].reverse().find((fila) => conteoPorCurso.has(fila.id))
-  const curso = incompleto ?? conLecciones ?? cursos[0]
-
-  if (!curso) {
-    return null
-  }
-
-  const filasUnidades = await baseDeDatos
-    .select({
-      id: units.id,
-      slug: units.slug,
-      titulo: units.titulo,
-      descripcion: units.descripcion,
-      nivelCefr: units.cefrLevel,
-      orden: units.orden,
-    })
-    .from(units)
-    .where(eq(units.courseId, curso.id))
-    .orderBy(asc(units.orden))
-
-  const filasLecciones = await baseDeDatos
-    .select({
-      id: lessons.id,
-      unitId: lessons.unitId,
-      slug: lessons.slug,
-      titulo: lessons.titulo,
-      orden: lessons.orden,
-      dificultad: lessons.difficulty,
-      tipo: lessons.tipo,
-    })
-    .from(lessons)
-    .innerJoin(units, eq(lessons.unitId, units.id))
-    .where(and(eq(units.courseId, curso.id), isNull(lessons.deletedAt)))
-    .orderBy(asc(units.orden), asc(lessons.orden))
-
-  const filasProgreso = await baseDeDatos
-    .select({
-      lessonId: userProgress.lessonId,
-      completada: userProgress.completed,
-      puntaje: userProgress.score,
-    })
-    .from(userProgress)
-    .where(and(eq(userProgress.userId, usuarioId), eq(userProgress.completed, true)))
+  const [filasCursos, filasUnidades, filasLecciones, filasProgreso] = await Promise.all([
+    baseDeDatos
+      .select({
+        id: courses.id,
+        slug: courses.slug,
+        titulo: courses.title,
+        nivelCefr: courses.targetLevel,
+      })
+      .from(courses)
+      .where(eq(courses.isActive, true)),
+    baseDeDatos
+      .select({
+        id: units.id,
+        courseId: units.courseId,
+        slug: units.slug,
+        titulo: units.titulo,
+        descripcion: units.descripcion,
+        nivelCefr: units.cefrLevel,
+        orden: units.orden,
+      })
+      .from(units)
+      .orderBy(asc(units.orden)),
+    baseDeDatos
+      .select({
+        id: lessons.id,
+        unitId: lessons.unitId,
+        slug: lessons.slug,
+        titulo: lessons.titulo,
+        orden: lessons.orden,
+        dificultad: lessons.difficulty,
+        tipo: lessons.tipo,
+      })
+      .from(lessons)
+      .where(isNull(lessons.deletedAt))
+      .orderBy(asc(lessons.orden)),
+    baseDeDatos
+      .select({ lessonId: userProgress.lessonId, puntaje: userProgress.score })
+      .from(userProgress)
+      .where(and(eq(userProgress.userId, usuarioId), eq(userProgress.completed, true))),
+  ])
 
   const progresoPorLeccion = new Map(filasProgreso.map((fila) => [fila.lessonId, fila.puntaje]))
 
-  const leccionesPorUnidad = new Map<string, typeof filasLecciones>()
-
+  const leccionesPorUnidad = new Map<string, FilaLeccionMapa[]>()
   for (const leccion of filasLecciones) {
     const acumuladas = leccionesPorUnidad.get(leccion.unitId) ?? []
     acumuladas.push(leccion)
     leccionesPorUnidad.set(leccion.unitId, acumuladas)
   }
 
-  let leccionesCompletadas = 0
-  let leccionesTotales = 0
-  let indiceActualConsumido = false
-  const unidadesMapa: UnidadMapa[] = []
-
+  const unidadesPorCurso = new Map<string, FilaUnidadMapa[]>()
   for (const unidad of filasUnidades) {
-    const leccionesUnidad = leccionesPorUnidad.get(unidad.id) ?? []
-    const normales = leccionesUnidad.filter((leccion) => leccion.tipo !== 'prueba-nivel')
+    const acumuladas = unidadesPorCurso.get(unidad.courseId) ?? []
+    acumuladas.push(unidad)
+    unidadesPorCurso.set(unidad.courseId, acumuladas)
+  }
 
+  const cursosPorNivel = new Map<NivelCEFR, (typeof filasCursos)[number]>()
+  for (const curso of filasCursos) {
+    cursosPorNivel.set(curso.nivelCefr, curso)
+  }
+
+  const crudos: NivelCrudo[] = NIVELES_CEFR.map((nivelCefr) => {
+    const curso = cursosPorNivel.get(nivelCefr)
+
+    if (!curso) {
+      return {
+        nivelCefr,
+        esFuturo: true,
+        curso: null,
+        unidades: [],
+        lecciones: [],
+        normalCompleto: false,
+        todoCompleto: false,
+        iniciado: false,
+        estado: 'bloqueado' as EstadoNivel,
+      }
+    }
+
+    const unidadesCurso = unidadesPorCurso.get(curso.id) ?? []
+    const leccionesCurso = unidadesCurso.flatMap(
+      (unidad) => leccionesPorUnidad.get(unidad.id) ?? [],
+    )
+    const normales = leccionesCurso.filter((leccion) => leccion.tipo !== 'prueba-nivel')
     const completadasNormales = normales.filter((leccion) =>
       progresoPorLeccion.has(leccion.id),
     ).length
-    const pruebaDesbloqueada = normales.length > 0 && completadasNormales === normales.length
+    const completadasTotales = leccionesCurso.filter((leccion) =>
+      progresoPorLeccion.has(leccion.id),
+    ).length
+    const normalCompleto = normales.length === 0 || completadasNormales === normales.length
+    const todoCompleto = leccionesCurso.length > 0 && completadasTotales === leccionesCurso.length
 
-    const nodos: NodoLeccion[] = []
-    let actualAsignada = false
+    return {
+      nivelCefr,
+      esFuturo: false,
+      curso: { id: curso.id, slug: curso.slug, titulo: curso.titulo },
+      unidades: unidadesCurso,
+      lecciones: leccionesCurso,
+      normalCompleto,
+      todoCompleto,
+      iniciado: completadasTotales > 0,
+      estado: 'bloqueado' as EstadoNivel,
+    }
+  })
 
-    for (const leccion of leccionesUnidad) {
-      const puntaje = progresoPorLeccion.get(leccion.id)
-      const completada = puntaje !== undefined
-      const esPrueba = leccion.tipo === 'prueba-nivel'
-      const desbloqueadaParaAvanzar = esPrueba ? pruebaDesbloqueada : true
-      let estado: EstadoLeccion
+  let anteriorCompleto = true
+  let nivelActualCefr: NivelCEFR | null = null
 
-      if (completada) {
-        estado = 'completada'
-      } else if (!indiceActualConsumido && !actualAsignada && desbloqueadaParaAvanzar) {
-        estado = 'actual'
-        actualAsignada = true
-        indiceActualConsumido = true
-      } else {
-        estado = 'bloqueada'
+  for (const crudo of crudos) {
+    if (crudo.esFuturo) {
+      crudo.estado = 'bloqueado'
+      continue
+    }
+
+    const desbloqueado = anteriorCompleto || crudo.iniciado
+
+    if (crudo.todoCompleto) {
+      crudo.estado = 'completado'
+    } else if (!desbloqueado) {
+      crudo.estado = 'bloqueado'
+    } else if (!nivelActualCefr) {
+      crudo.estado = 'actual'
+      nivelActualCefr = crudo.nivelCefr
+    } else {
+      crudo.estado = 'disponible'
+    }
+
+    anteriorCompleto = anteriorCompleto && crudo.todoCompleto
+  }
+
+  const niveles: NivelMapa[] = crudos.map((crudo) => {
+    const hayAcceso = crudo.estado !== 'bloqueado'
+
+    const unidadesOrdenadas = [...crudo.unidades].sort((a, b) => {
+      const pruebaA = (leccionesPorUnidad.get(a.id) ?? []).some(
+        (leccion) => leccion.tipo === 'prueba-nivel',
+      )
+      const pruebaB = (leccionesPorUnidad.get(b.id) ?? []).some(
+        (leccion) => leccion.tipo === 'prueba-nivel',
+      )
+
+      if (pruebaA !== pruebaB) {
+        return pruebaA ? 1 : -1
       }
 
-      if (completada) {
-        leccionesCompletadas += 1
+      return a.orden - b.orden
+    })
+
+    let actualAsignado = false
+    let completadasNivel = 0
+    let totalNivel = 0
+    const unidades: UnidadMapa[] = []
+
+    for (const unidad of unidadesOrdenadas) {
+      const leccionesUnidad = (leccionesPorUnidad.get(unidad.id) ?? []).sort(
+        (a, b) => a.orden - b.orden,
+      )
+      const normalesUnidad = leccionesUnidad.filter((leccion) => leccion.tipo !== 'prueba-nivel')
+      const completadasUnidad = normalesUnidad.filter((leccion) =>
+        progresoPorLeccion.has(leccion.id),
+      ).length
+
+      const nodos: NodoLeccion[] = []
+
+      for (const leccion of leccionesUnidad) {
+        const puntaje = progresoPorLeccion.get(leccion.id)
+        const completada = puntaje !== undefined
+        const esPrueba = leccion.tipo === 'prueba-nivel'
+        let estado: EstadoLeccion
+
+        if (completada) {
+          estado = 'completada'
+        } else if (hayAcceso && !actualAsignado && (!esPrueba || crudo.normalCompleto)) {
+          estado = 'actual'
+          actualAsignado = true
+        } else {
+          estado = 'bloqueada'
+        }
+
+        if (completada) {
+          completadasNivel += 1
+        }
+
+        totalNivel += 1
+        nodos.push({
+          id: leccion.id,
+          slug: leccion.slug,
+          titulo: leccion.titulo,
+          orden: leccion.orden,
+          dificultad: leccion.dificultad,
+          tipo: leccion.tipo,
+          estado,
+          esPruebaNivel: esPrueba,
+          puntaje: puntaje ?? null,
+        })
       }
 
-      leccionesTotales += 1
-      nodos.push({
-        id: leccion.id,
-        slug: leccion.slug,
-        titulo: leccion.titulo,
-        orden: leccion.orden,
-        dificultad: leccion.dificultad,
-        tipo: leccion.tipo,
-        estado,
-        esPruebaNivel: esPrueba,
-        puntaje: puntaje ?? null,
+      unidades.push({
+        id: unidad.id,
+        slug: unidad.slug,
+        titulo: unidad.titulo,
+        descripcion: unidad.descripcion,
+        nivelCefr: unidad.nivelCefr,
+        orden: unidad.orden,
+        lecciones: nodos,
+        completadas: completadasUnidad,
+        total: normalesUnidad.length,
       })
     }
 
-    unidadesMapa.push({
-      id: unidad.id,
-      slug: unidad.slug,
-      titulo: unidad.titulo,
-      descripcion: unidad.descripcion,
-      nivelCefr: unidad.nivelCefr,
-      orden: unidad.orden,
-      lecciones: nodos,
-      completadas: completadasNormales,
-      total: normales.length,
-      pruebaDesbloqueada,
-    })
+    const esFuturo = crudo.esFuturo
+    const curso = crudo.curso
+
+    return {
+      id: curso?.id ?? null,
+      slug: curso?.slug ?? null,
+      titulo: curso?.titulo ?? `Coreano ${crudo.nivelCefr} · ${ETIQUETAS_NIVEL[crudo.nivelCefr]}`,
+      nivelCefr: crudo.nivelCefr,
+      unidades,
+      leccionesCompletadas: completadasNivel,
+      leccionesTotales: totalNivel,
+      estado: crudo.estado,
+      esFuturo,
+    }
+  })
+
+  return {
+    niveles,
+    nivelActual: niveles.find((nivel) => nivel.estado === 'actual') ?? null,
+  }
+}
+
+export async function obtenerMapaCurso(usuarioId: string): Promise<MapaCurso | null> {
+  const { nivelActual } = await obtenerMapaNiveles(usuarioId)
+
+  if (!nivelActual) {
+    return null
   }
 
   return {
-    cursoTitulo: curso.titulo,
-    nivelCefr: curso.nivelCefr,
-    unidades: unidadesMapa,
-    leccionesCompletadas,
-    leccionesTotales,
+    cursoTitulo: nivelActual.titulo,
+    nivelCefr: nivelActual.nivelCefr,
+    unidades: nivelActual.unidades,
+    leccionesCompletadas: nivelActual.leccionesCompletadas,
+    leccionesTotales: nivelActual.leccionesTotales,
   }
 }
 

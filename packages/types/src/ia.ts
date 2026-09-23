@@ -65,6 +65,11 @@ export interface ResultadoAclaracionIa {
   explicacion: string
 }
 
+export interface ResultadoDiagnosticoIa {
+  diagnostico: string
+  pista: string
+}
+
 export interface ResultadoRetoIaOracion {
   indice: number
   correcto: boolean

@@ -54,6 +54,15 @@ export interface EntradaAclaracionDiario {
   historial: { rol: 'usuario' | 'asistente'; texto: string }[]
 }
 
+export interface EntradaDiagnosticoRepaso {
+  tipo: string
+  consigna: string
+  objetivo: string
+  respuesta: string
+  explicacion?: string
+  nivel: NivelCEFR
+}
+
 const INSTRUCCION_JSON =
   'Responde únicamente con un objeto JSON válido, sin texto adicional ni bloques de código.'
 
@@ -258,6 +267,33 @@ export function promptReto(entrada: EntradaReto): { sistema: string; usuario: st
     oraciones,
     'Devuelve el resultado por oración y un puntaje total de 0 a 100.',
   ].join('\n')
+
+  return { sistema, usuario }
+}
+
+export function promptDiagnosticoRepaso(entrada: EntradaDiagnosticoRepaso): {
+  sistema: string
+  usuario: string
+} {
+  const sistema = [
+    'Eres un profesor nativo de coreano ayudando a una persona hispanohablante que se equivocó en un repaso.',
+    'Explica en diagnostico el error concreto que cometió, comparando su respuesta con la correcta.',
+    'En pista da una regla corta o un truco para no volver a fallar ese punto.',
+    'Sé muy breve, claro y motivador. Escribe en español neutro. No repitas toda la teoría.',
+    INSTRUCCION_JSON,
+  ].join(' ')
+
+  const usuario = [
+    `Nivel de la persona: ${entrada.nivel}`,
+    `Tipo de ejercicio: ${entrada.tipo}`,
+    `Consigna: ${entrada.consigna}`,
+    `Respuesta correcta: ${entrada.objetivo}`,
+    `Respuesta de la persona: ${entrada.respuesta || '(en blanco)'}`,
+    entrada.explicacion ? `Explicación disponible: ${entrada.explicacion}` : null,
+    'Devuelve diagnostico y pista.',
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join('\n')
 
   return { sistema, usuario }
 }

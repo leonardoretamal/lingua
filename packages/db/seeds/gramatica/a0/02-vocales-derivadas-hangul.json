@@ -1,0 +1,31 @@
+{
+  "slug": "vocales-derivadas-hangul",
+  "nombre": "Vocales derivadas del hangul",
+  "cefrLevel": "A0",
+  "formula": "vocal básica + un trazo extra = vocal derivada (ㅑ ㅕ ㅛ ㅠ ㅒ ㅖ)",
+  "ejemplos": [
+    {
+      "coreano": "야구",
+      "romanizacion": "yagu",
+      "traduccion": "béisbol"
+    },
+    {
+      "coreano": "여기",
+      "romanizacion": "yeogi",
+      "traduccion": "aquí"
+    },
+    {
+      "coreano": "요리",
+      "romanizacion": "yori",
+      "traduccion": "cocina"
+    }
+  ],
+  "excepciones": [
+    "ㅑ suena ya: agrega el sonido y de yate delante de ㅏ.",
+    "ㅕ suena yeo y ㅠ suena yu: siempre llevan el sonido y delante.",
+    "ㅒ y ㅖ empiezan con y suave: se parecen a ye del español."
+  ],
+  "comparacionEs": "Es como si la vocal básica recibiera una y delante. El español no marca esta diferencia por escrito, pero en coreano cambia la palabra.",
+  "etimologia": "Se formaron duplicando el trazo corto de la vocal básica: un trazo más significa un sonido con y delante.",
+  "orden": 2
+}

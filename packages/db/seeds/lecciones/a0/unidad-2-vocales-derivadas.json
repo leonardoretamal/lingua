@@ -1,0 +1,487 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "vocales-derivadas",
+  "lecciones": [
+    {
+      "slug": "a0-vocales-4-derivadas",
+      "titulo": "Vocales con sonido y",
+      "dificultad": 2,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "vocales-derivadas-hangul",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅑ",
+            "romanizacion": "ya",
+            "traduccion": "Vocal ya",
+            "nota": "Es ㅏ con dos trazos cortos. Suena como ya, de yate.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅕ",
+            "romanizacion": "yeo",
+            "traduccion": "Vocal yeo",
+            "nota": "ㅓ con dos trazos cortos. Suena yeo, con y delante.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅛ",
+            "romanizacion": "yo",
+            "traduccion": "Vocal yo",
+            "nota": "ㅗ con dos trazos cortos hacia arriba. Suena yo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅠ",
+            "romanizacion": "yu",
+            "traduccion": "Vocal yu",
+            "nota": "ㅜ con dos trazos cortos hacia abajo. Suena yu.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅑ",
+            "opciones": ["ya", "a", "yeo"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅑ es ㅏ con y delante."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅠ",
+            "opciones": ["u", "yu", "yo"],
+            "indiceCorrecto": 1,
+            "explicacion": "ㅠ es ㅜ con y delante."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅕ",
+            "opciones": ["yeo", "eo", "yo"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅕ es ㅓ con y delante."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "ㅑ", "romanizacion": "ya", "espanol": "ya" },
+              { "id": "p2", "coreano": "ㅕ", "romanizacion": "yeo", "espanol": "yeo" },
+              { "id": "p3", "coreano": "ㅛ", "romanizacion": "yo", "espanol": "yo" },
+              { "id": "p4", "coreano": "ㅠ", "romanizacion": "yu", "espanol": "yu" }
+            ],
+            "explicacion": "Un trazo corto extra agrega el sonido y."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "la vocal yo",
+            "coreano": "ㅛ",
+            "romanizacion": "yo",
+            "pista": "Es ㅗ con dos trazos cortos."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa las vocales con sonido y.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué vocal suena ya?",
+                "tipo": "elegir",
+                "opciones": ["ㅑ", "ㅏ", "ㅕ"],
+                "respuesta": "ㅑ",
+                "explicacion": "ㅑ es ㅏ con y delante."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué vocal suena yu?",
+                "tipo": "elegir",
+                "opciones": ["ㅜ", "ㅠ", "ㅛ"],
+                "respuesta": "ㅠ",
+                "explicacion": "ㅠ es ㅜ con y delante."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la vocal yeo",
+                "tipo": "escribir",
+                "respuesta": "ㅕ",
+                "explicacion": "ㅕ es ㅓ con y delante."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la vocal yo",
+                "tipo": "escribir",
+                "respuesta": "ㅛ",
+                "explicacion": "ㅛ es ㅗ con y delante."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-vocales-5-e-abierta",
+      "titulo": "Las vocales ㅐ y ㅔ",
+      "dificultad": 2,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "vocales-derivadas-hangul",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅐ",
+            "romanizacion": "ae",
+            "traduccion": "Vocal ae",
+            "nota": "Suena como la e abierta de perro. Se escribe ㅏ con un trazo vertical pegado.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅔ",
+            "romanizacion": "e",
+            "traduccion": "Vocal e",
+            "nota": "Suena como la e del español. Se escribe ㅓ con un trazo vertical pegado.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅒ",
+            "romanizacion": "yae",
+            "traduccion": "Vocal yae",
+            "nota": "Es ㅐ con y delante. Suena como ye abierta.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅖ",
+            "romanizacion": "ye",
+            "traduccion": "Vocal ye",
+            "nota": "Es ㅔ con y delante. Suena como ye del español.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅐ",
+            "opciones": ["ae", "e", "ya"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅐ suena ae, una e abierta."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅖ",
+            "opciones": ["e", "ye", "yae"],
+            "indiceCorrecto": 1,
+            "explicacion": "ㅖ suena ye."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅔ",
+            "opciones": ["e", "ae", "ye"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅔ suena e."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "ㅐ", "romanizacion": "ae", "espanol": "e abierta" },
+              { "id": "p2", "coreano": "ㅔ", "romanizacion": "e", "espanol": "e" },
+              { "id": "p3", "coreano": "ㅒ", "romanizacion": "yae", "espanol": "ye abierta" },
+              { "id": "p4", "coreano": "ㅖ", "romanizacion": "ye", "espanol": "ye" }
+            ],
+            "explicacion": "En coreano moderno ㅐ y ㅔ suenan casi igual, pero se escriben distinto."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "ㅓ + ㅣ = ___",
+            "traduccion": "Une la vocal eo con la i",
+            "respuesta": "ㅔ",
+            "alternativas": ["ㅔ"],
+            "explicacion": "ㅓ con un trazo vertical pegado forma ㅔ."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa las vocales e.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué vocal suena e?",
+                "tipo": "elegir",
+                "opciones": ["ㅔ", "ㅐ", "ㅕ"],
+                "respuesta": "ㅔ",
+                "explicacion": "ㅔ suena e."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué vocal suena ye?",
+                "tipo": "elegir",
+                "opciones": ["ㅔ", "ㅖ", "ㅒ"],
+                "respuesta": "ㅖ",
+                "explicacion": "ㅖ es ㅔ con y delante."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la vocal ae",
+                "tipo": "escribir",
+                "respuesta": "ㅐ",
+                "explicacion": "ㅐ es ㅏ con un trazo pegado."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la vocal e",
+                "tipo": "escribir",
+                "respuesta": "ㅔ",
+                "explicacion": "ㅔ es ㅓ con un trazo pegado."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-vocales-6-diptongos",
+      "titulo": "Los diptongos",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "estandar",
+      "reglaSlug": "diptongos-hangul",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅘ",
+            "romanizacion": "wa",
+            "traduccion": "Diptongo wa",
+            "nota": "ㅗ más ㅏ. La boca empieza en u y termina en a, como en agua.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅝ",
+            "romanizacion": "wo",
+            "traduccion": "Diptongo wo",
+            "nota": "ㅜ más ㅓ. Empieza en u y termina en eo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅙ ㅚ ㅞ",
+            "romanizacion": "wae · oe · we",
+            "traduccion": "Los tres diptongos con e",
+            "nota": "Los tres suenan muy parecido a we, como en web. Cambian solo en la escritura.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅟ",
+            "romanizacion": "wi",
+            "traduccion": "Diptongo wi",
+            "nota": "ㅜ más ㅣ. Empieza en u y termina en i, como en whisky.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅢ",
+            "romanizacion": "ui",
+            "traduccion": "Diptongo ui",
+            "nota": "ㅡ más ㅣ. Al inicio suena ui; en medio de palabra suele sonar i.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "과",
+            "opciones": ["gwa", "ga", "go"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄱ más ㅘ se lee gwa."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "뭐",
+            "opciones": ["mwo", "mo", "mu"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅁ más ㅝ se lee mwo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "coreano": "ㅢ",
+            "opciones": ["ui", "wi", "wa"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅢ combina ㅡ y ㅣ."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "ㅘ", "romanizacion": "wa", "espanol": "wa" },
+              { "id": "p2", "coreano": "ㅝ", "romanizacion": "wo", "espanol": "wo" },
+              { "id": "p3", "coreano": "ㅟ", "romanizacion": "wi", "espanol": "wi" },
+              { "id": "p4", "coreano": "ㅢ", "romanizacion": "ui", "espanol": "ui" }
+            ],
+            "explicacion": "Dos vocales se dibujan juntas y la boca se desliza entre las dos."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "espanol": "la sílaba gwa",
+            "coreano": "과",
+            "romanizacion": "gwa",
+            "pista": "Consonante ㄱ más el diptongo ㅘ."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa los diptongos.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué diptongo suena wa?",
+                "tipo": "elegir",
+                "opciones": ["ㅘ", "ㅝ", "ㅟ"],
+                "respuesta": "ㅘ",
+                "explicacion": "ㅘ es ㅗ más ㅏ."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué diptongo suena wi?",
+                "tipo": "elegir",
+                "opciones": ["ㅢ", "ㅟ", "ㅙ"],
+                "respuesta": "ㅟ",
+                "explicacion": "ㅟ es ㅜ más ㅣ."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe el diptongo wo",
+                "tipo": "escribir",
+                "respuesta": "ㅝ",
+                "explicacion": "ㅝ es ㅜ más ㅓ."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe el diptongo ui",
+                "tipo": "escribir",
+                "respuesta": "ㅢ",
+                "explicacion": "ㅢ es ㅡ más ㅣ."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
