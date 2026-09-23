@@ -1,0 +1,36 @@
+{
+  "slug": "a2-mientras-myeonseo",
+  "nombre": "Hacer dos cosas a la vez: -(으)면서",
+  "cefrLevel": "A2",
+  "formula": "raíz + -(으)면서 (mientras, a la vez que)",
+  "ejemplos": [
+    {
+      "coreano": "음악을 들으면서 운동해요.",
+      "romanizacion": "eumageul deureumyeonseo undonghaeyo.",
+      "traduccion": "Hago ejercicio mientras escucho música."
+    },
+    {
+      "coreano": "커피를 마시면서 이야기해요.",
+      "romanizacion": "keopireul masimyeonseo iyagihaeyo.",
+      "traduccion": "Conversamos mientras tomamos café."
+    },
+    {
+      "coreano": "걸으면서 전화해요.",
+      "romanizacion": "georeumyeonseo jeonhwahaeyo.",
+      "traduccion": "Hablo por teléfono mientras camino."
+    },
+    {
+      "coreano": "텔레비전을 보면서 밥을 먹어요.",
+      "romanizacion": "tellebijeoneul bomyeonseo babeul meogeoyo.",
+      "traduccion": "Como mientras veo televisión."
+    }
+  ],
+  "excepciones": [
+    "Tras consonante se usa -으면서 y tras vocal -면서.",
+    "Los dos verbos comparten el mismo sujeto.",
+    "No se usa con verbos de estado como 있다 en el primer verbo."
+  ],
+  "comparacionEs": "El español usa mientras o gerundio. El coreano usa -(으)면서 en el primer verbo.",
+  "etimologia": "-면서 marca simultaneidad de dos acciones del mismo sujeto.",
+  "orden": 6
+}

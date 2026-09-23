@@ -1,0 +1,446 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "viaje-agradable",
+  "lecciones": [
+    {
+      "slug": "a2-viaje-1",
+      "titulo": "Quedamos en...",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "a2-decidir-giro-hada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "내일 만나기로 했어요.",
+            "romanizacion": "naeil mannagiro haesseoyo.",
+            "traduccion": "Quedamos en vernos mañana.",
+            "nota": "-기로 하다 expresa decisión o acuerdo.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "운동하기로 했어요.",
+            "romanizacion": "undonghagiro haesseoyo.",
+            "traduccion": "Decidí hacer ejercicio.",
+            "nota": "En pasado marca una decisión tomada.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "한국어를 배우기로 했어요.",
+            "romanizacion": "hangugeoreul baeugiro haesseoyo.",
+            "traduccion": "Decidí aprender coreano.",
+            "nota": "배우다 más -기로 하다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "우리 같이 가기로 해요.",
+            "romanizacion": "uri gachi gagiro haeyo.",
+            "traduccion": "Quedemos en ir juntos.",
+            "nota": "En presente propone decidir.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "내일 만나기로 했어요.",
+            "opciones": [
+              "Quedamos en vernos mañana.",
+              "Decidí hacer ejercicio.",
+              "Decidí aprender coreano."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-기로 했어요 es quedamos en."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "한국어를 배우기로 했어요.",
+            "opciones": [
+              "Decidí aprender coreano.",
+              "Quedamos en vernos.",
+              "Quedemos en ir juntos."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "배우기로 했어요 es decidí aprender."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "내일 만나기로 했어요.",
+                "romanizacion": "naeil mannagiro haesseoyo.",
+                "espanol": "Quedamos en vernos mañana."
+              },
+              {
+                "id": "p2",
+                "coreano": "운동하기로 했어요.",
+                "romanizacion": "undonghagiro haesseoyo.",
+                "espanol": "Decidí hacer ejercicio."
+              },
+              {
+                "id": "p3",
+                "coreano": "한국어를 배우기로 했어요.",
+                "romanizacion": "hangugeoreul baeugiro haesseoyo.",
+                "espanol": "Decidí aprender coreano."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Quedamos en vernos mañana.",
+            "coreano": "내일 만나기로 했어요.",
+            "romanizacion": "naeil mannagiro haesseoyo.",
+            "pista": "만나다 más -기로 하다.",
+            "explicacion": "-기로 했어요 marca el acuerdo."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "Decidir o prometer: -기로 하다",
+            "reglaFormula": "raíz + -기로 했어요",
+            "contexto": "Decir que decidiste aprender coreano",
+            "palabras": ["한국어를", "배우기로", "했어요"],
+            "oracionCorrecta": "한국어를 배우기로 했어요.",
+            "explicacion": "배우다 toma -기로 했어요."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "payload": {
+            "oracionConHueco": "운동하___ 했어요.",
+            "traduccion": "Decidí hacer ejercicio.",
+            "respuesta": "기로",
+            "explicacion": "-기로 marca la decisión."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "내일 만나기로 했어요.",
+            "romanizacion": "naeil mannagiro haesseoyo.",
+            "traduccion": "Quedamos en vernos mañana."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "한국어를 배우기로 했어요.",
+            "romanizacion": "hangugeoreul baeugiro haesseoyo.",
+            "traduccion": "Decidí aprender coreano."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Acuerdos y decisiones",
+            "situacion": "Cuentas una decisión que tomaste o un plan que acordaron.",
+            "apertura": {
+              "coreano": "주말에 뭐 하기로 했어요?",
+              "romanizacion": "jumare mwo hagiro haesseoyo?",
+              "traduccion": "¿En qué quedaron para el fin de semana?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo expresar decisiones.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Decidí aprender coreano\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국어를 배우기로 했어요.",
+                  "한국어를 배워요.",
+                  "한국어를 배우고 싶어요."
+                ],
+                "respuesta": "한국어를 배우기로 했어요.",
+                "explicacion": "-기로 했어요 marca la decisión."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 내일 만나기로 했어요?",
+                "tipo": "elegir",
+                "opciones": ["Quedamos en vernos mañana.", "Nos vimos ayer.", "No nos veremos."],
+                "respuesta": "Quedamos en vernos mañana.",
+                "explicacion": "-기로 했어요 es un acuerdo."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Decidí hacer ejercicio\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "운동하기로 했어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 운동하___ 했어요.",
+                "tipo": "escribir",
+                "respuesta": "기로"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué verbo acompaña a -기로?",
+                "tipo": "elegir",
+                "opciones": ["하다", "있다", "보다"],
+                "respuesta": "하다",
+                "explicacion": "-기로 하다 es la estructura fija."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a2-viaje-2",
+      "titulo": "Alguna vez he...",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "a2-experiencia-eun-jeogi",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "한국에 가 본 적이 있어요.",
+            "romanizacion": "hanguge ga bon jeogi isseoyo.",
+            "traduccion": "He ido a Corea alguna vez.",
+            "nota": "-아/어 본 적이 있어요 expresa experiencia.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "김치를 먹은 적이 있어요.",
+            "romanizacion": "gimchireul meogeun jeogi isseoyo.",
+            "traduccion": "He comido kimchi alguna vez.",
+            "nota": "먹다 en pasado más 적이 있어요.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "그 영화를 본 적이 없어요.",
+            "romanizacion": "geu yeonghwareul bon jeogi eopseoyo.",
+            "traduccion": "Nunca he visto esa película.",
+            "nota": "적이 없어요 es nunca.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "한국어로 말한 적이 있어요?",
+            "romanizacion": "hangugeoro malhan jeogi isseoyo?",
+            "traduccion": "¿Has hablado en coreano alguna vez?",
+            "nota": "Sirve para preguntar experiencias.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "한국에 가 본 적이 있어요.",
+            "opciones": [
+              "He ido a Corea alguna vez.",
+              "Nunca he visto esa película.",
+              "He comido kimchi alguna vez."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "적이 있어요 marca experiencia."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "그 영화를 본 적이 없어요.",
+            "opciones": [
+              "Nunca he visto esa película.",
+              "He ido a Corea alguna vez.",
+              "He comido kimchi alguna vez."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "적이 없어요 es nunca."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "한국에 가 본 적이 있어요.",
+                "romanizacion": "hanguge ga bon jeogi isseoyo.",
+                "espanol": "He ido a Corea alguna vez."
+              },
+              {
+                "id": "p2",
+                "coreano": "김치를 먹은 적이 있어요.",
+                "romanizacion": "gimchireul meogeun jeogi isseoyo.",
+                "espanol": "He comido kimchi alguna vez."
+              },
+              {
+                "id": "p3",
+                "coreano": "그 영화를 본 적이 없어요.",
+                "romanizacion": "geu yeonghwareul bon jeogi eopseoyo.",
+                "espanol": "Nunca he visto esa película."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "He ido a Corea alguna vez.",
+            "coreano": "한국에 가 본 적이 있어요.",
+            "romanizacion": "hanguge ga bon jeogi isseoyo.",
+            "pista": "가다 más -아 본 적이 있어요.",
+            "explicacion": "-아/어 본 적이 있어요 expresa experiencia."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "김치를 먹은 적이 ___.",
+            "traduccion": "He comido kimchi alguna vez.",
+            "respuesta": "있어요",
+            "explicacion": "있어요 indica que sí lo has hecho."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "payload": {
+            "coreano": "한국에 가 본 적이 있어요.",
+            "romanizacion": "hanguge ga bon jeogi isseoyo.",
+            "traduccion": "He ido a Corea alguna vez."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 11,
+          "payload": {
+            "coreano": "김치를 먹은 적이 있어요.",
+            "romanizacion": "gimchireul meogeun jeogi isseoyo.",
+            "traduccion": "He comido kimchi alguna vez."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 12,
+          "payload": {
+            "tema": "Experiencias de viaje",
+            "situacion": "Preguntas y cuentas experiencias que has tenido.",
+            "apertura": {
+              "coreano": "한국에 가 본 적이 있어요?",
+              "romanizacion": "hanguge ga bon jeogi isseoyo?",
+              "traduccion": "¿Has ido a Corea alguna vez?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "payload": {
+            "instrucciones": "Repasa cómo hablar de experiencias.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"He ido a Corea alguna vez\"?",
+                "tipo": "elegir",
+                "opciones": ["한국에 가 본 적이 있어요.", "한국에 가요.", "한국에 갈 거예요."],
+                "respuesta": "한국에 가 본 적이 있어요.",
+                "explicacion": "적이 있어요 marca experiencia."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 그 영화를 본 적이 없어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Nunca he visto esa película.",
+                  "Vi esa película.",
+                  "Voy a ver esa película."
+                ],
+                "respuesta": "Nunca he visto esa película.",
+                "explicacion": "적이 없어요 es nunca."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"He comido kimchi alguna vez\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "김치를 먹은 적이 있어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 김치를 먹은 적이 ___.",
+                "tipo": "escribir",
+                "respuesta": "있어요"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿En qué tiempo va el verbo antes de 적이?",
+                "tipo": "elegir",
+                "opciones": ["Pasado", "Presente", "Futuro"],
+                "respuesta": "Pasado",
+                "explicacion": "Siempre se usa -(으)ㄴ 적이."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

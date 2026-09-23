@@ -1,0 +1,36 @@
+{
+  "slug": "a2-enumerar-go",
+  "nombre": "Enumerar acciones: -고",
+  "cefrLevel": "A2",
+  "formula": "raíz del verbo + -고 (y, y luego)",
+  "ejemplos": [
+    {
+      "coreano": "아침에 일어나고 세수를 해요.",
+      "romanizacion": "achime ireonago sesureul haeyo.",
+      "traduccion": "En la mañana me levanto y me lavo la cara."
+    },
+    {
+      "coreano": "밥을 먹고 학교에 가요.",
+      "romanizacion": "babeul meokgo hakgyoe gayo.",
+      "traduccion": "Como y voy a la escuela."
+    },
+    {
+      "coreano": "음악을 듣고 공부해요.",
+      "romanizacion": "eumageul deutgo gongbuhaeyo.",
+      "traduccion": "Escucho música y estudio."
+    },
+    {
+      "coreano": "주말에 친구를 만나고 영화를 봤어요.",
+      "romanizacion": "jumare chingureul mannago yeonghwareul bwassoyo.",
+      "traduccion": "El fin de semana me encontré con un amigo y vi una película."
+    }
+  ],
+  "excepciones": [
+    "-고 une acciones sin marcar el tiempo en el primer verbo.",
+    "-고 puede unir adjetivos también: 예쁘고 좋아요.",
+    "Para secuencia con matiz de después se usa -고 나서."
+  ],
+  "comparacionEs": "El español usa y para unir acciones. El coreano usa -고 en la raíz del primer verbo.",
+  "etimologia": "-고 es una terminación de conexión que solo enlaza, sin expresar causa ni contraste.",
+  "orden": 2
+}

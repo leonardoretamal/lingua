@@ -1,0 +1,36 @@
+{
+  "slug": "a2-negacion-ji-anta",
+  "nombre": "Negación: -지 않다 y -지 못하다",
+  "cefrLevel": "A2",
+  "formula": "raíz + -지 않아요 (no hago) / raíz + -지 못해요 (no puedo hacer)",
+  "ejemplos": [
+    {
+      "coreano": "오늘은 운동하지 않아요.",
+      "romanizacion": "oneureun undonghaji anayo.",
+      "traduccion": "Hoy no hago ejercicio."
+    },
+    {
+      "coreano": "매운 음식을 먹지 못해요.",
+      "romanizacion": "maeun eumsigeul meokji motaeyo.",
+      "traduccion": "No puedo comer comida picante."
+    },
+    {
+      "coreano": "주말에는 일하지 않아요.",
+      "romanizacion": "jumareneun ilhaji anayo.",
+      "traduccion": "El fin de semana no trabajo."
+    },
+    {
+      "coreano": "어제 잠을 자지 못했어요.",
+      "romanizacion": "eoje jameul jaji motaesseoyo.",
+      "traduccion": "Ayer no pude dormir."
+    }
+  ],
+  "excepciones": [
+    "-지 않다 es una negación neutra; -지 못하다 implica no poder.",
+    "La forma corta de -지 않다 es 안 + verbo: 안 가요.",
+    "Con 하다: 공부하지 않아요 o 공부를 안 해요."
+  ],
+  "comparacionEs": "El español distingue no hago de no puedo. El coreano usa -지 않다 y -지 못하다.",
+  "etimologia": "않다 es la negación de 하다 y 못 significa no poder.",
+  "orden": 5
+}

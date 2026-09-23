@@ -1,0 +1,446 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "mis-favoritos",
+  "lecciones": [
+    {
+      "slug": "a2-favorito-1",
+      "titulo": "Cuál me gusta más",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "a2-comparar-boda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "여름보다 겨울이 더 추워요.",
+            "romanizacion": "yeoreumboda gyeouri deo chuwoyo.",
+            "traduccion": "El invierno es más frío que el verano.",
+            "nota": "보다 marca la base de comparación.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "커피보다 차를 더 좋아해요.",
+            "romanizacion": "keopiboda chareul deo joahaeyo.",
+            "traduccion": "Me gusta más el té que el café.",
+            "nota": "더 significa más.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "오늘은 어제보다 더워요.",
+            "romanizacion": "oneureun eojeboda deowoyo.",
+            "traduccion": "Hoy hace más calor que ayer.",
+            "nota": "어제보다 es que ayer.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "이게 저거보다 좋아요.",
+            "romanizacion": "ige jeogeoboda joayo.",
+            "traduccion": "Esto es mejor que aquello.",
+            "nota": "El superlativo usa 제일 o 가장.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "커피보다 차를 더 좋아해요.",
+            "opciones": [
+              "Me gusta más el té que el café.",
+              "Me gusta más el café que el té.",
+              "Me gustan el té y el café."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "보다 marca lo que queda atrás en la comparación."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "오늘은 어제보다 더워요.",
+            "opciones": [
+              "Hoy hace más calor que ayer.",
+              "Ayer hizo más calor.",
+              "Hoy y ayer hace calor."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "어제보다 es más que ayer."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "여름보다 겨울이 더 추워요.",
+                "romanizacion": "yeoreumboda gyeouri deo chuwoyo.",
+                "espanol": "El invierno es más frío que el verano."
+              },
+              {
+                "id": "p2",
+                "coreano": "커피보다 차를 더 좋아해요.",
+                "romanizacion": "keopiboda chareul deo joahaeyo.",
+                "espanol": "Me gusta más el té que el café."
+              },
+              {
+                "id": "p3",
+                "coreano": "오늘은 어제보다 더워요.",
+                "romanizacion": "oneureun eojeboda deowoyo.",
+                "espanol": "Hoy hace más calor que ayer."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Me gusta más el té que el café.",
+            "coreano": "커피보다 차를 더 좋아해요.",
+            "romanizacion": "keopiboda chareul deo joahaeyo.",
+            "pista": "La base lleva 보다.",
+            "explicacion": "보다 se pega a lo que queda en segundo lugar."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "Comparar: -보다 y 더",
+            "reglaFormula": "A + 보다 + B가 더 + adjetivo",
+            "contexto": "Decir que hoy hace más calor que ayer",
+            "palabras": ["오늘은", "어제보다", "더워요"],
+            "oracionCorrecta": "오늘은 어제보다 더워요.",
+            "explicacion": "어제보다 es la base de comparación."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "payload": {
+            "oracionConHueco": "커피___ 차를 더 좋아해요.",
+            "traduccion": "Me gusta más el té que el café.",
+            "respuesta": "보다",
+            "explicacion": "보다 marca lo comparado."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "커피보다 차를 더 좋아해요.",
+            "romanizacion": "keopiboda chareul deo joahaeyo.",
+            "traduccion": "Me gusta más el té que el café."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "오늘은 어제보다 더워요.",
+            "romanizacion": "oneureun eojeboda deowoyo.",
+            "traduccion": "Hoy hace más calor que ayer."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Comparar preferencias",
+            "situacion": "Comparas dos cosas que te gustan.",
+            "apertura": {
+              "coreano": "커피와 차 중에 뭐가 더 좋아요?",
+              "romanizacion": "keopiwa cha junge mwoga deo joayo?",
+              "traduccion": "Entre café y té, ¿cuál te gusta más?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo comparar.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Me gusta más el té que el café\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "커피보다 차를 더 좋아해요.",
+                  "차보다 커피를 더 좋아해요.",
+                  "커피와 차를 좋아해요."
+                ],
+                "respuesta": "커피보다 차를 더 좋아해요.",
+                "explicacion": "보다 marca la base."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 오늘은 어제보다 더워요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hoy hace más calor que ayer.",
+                  "Ayer hizo más calor.",
+                  "Hoy hace menos calor."
+                ],
+                "respuesta": "Hoy hace más calor que ayer.",
+                "explicacion": "어제보다 es que ayer."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"El invierno es más frío que el verano\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "여름보다 겨울이 더 추워요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 커피___ 차를 더 좋아해요.",
+                "tipo": "escribir",
+                "respuesta": "보다"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Cómo se dice el superlativo \"el mejor\"?",
+                "tipo": "elegir",
+                "opciones": ["제일 좋아요", "더 좋아요", "보다 좋아요"],
+                "respuesta": "제일 좋아요",
+                "explicacion": "제일 o 가장 marcan el superlativo."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a2-favorito-2",
+      "titulo": "Lo que pienso hacer",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "a2-intencion-ryeogo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "내일부터 운동하려고 해요.",
+            "romanizacion": "naeilbuteo undongharyeogo haeyo.",
+            "traduccion": "Desde mañana pienso hacer ejercicio.",
+            "nota": "-(으)려고 하다 expresa intención.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "한국어를 더 공부하려고 해요.",
+            "romanizacion": "hangugeoreul deo gongbuharyeogo haeyo.",
+            "traduccion": "Pienso estudiar más coreano.",
+            "nota": "공부하다 toma -려고 하다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "주말에 여행하려고 해요.",
+            "romanizacion": "jumare yeohaengharyeogo haeyo.",
+            "traduccion": "Pienso viajar el fin de semana.",
+            "nota": "여행하다 es viajar.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "뭐 하려고 해요?",
+            "romanizacion": "mwo haryeogo haeyo?",
+            "traduccion": "¿Qué piensas hacer?",
+            "nota": "하다 toma -려고 하다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "내일부터 운동하려고 해요.",
+            "opciones": [
+              "Desde mañana pienso hacer ejercicio.",
+              "Pienso estudiar más coreano.",
+              "Pienso viajar el fin de semana."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-(으)려고 하다 expresa intención."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "한국어를 더 공부하려고 해요.",
+            "opciones": ["Pienso estudiar más coreano.", "Pienso viajar.", "¿Qué piensas hacer?"],
+            "indiceCorrecto": 0,
+            "explicacion": "공부하려고 해요 es pienso estudiar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "내일부터 운동하려고 해요.",
+                "romanizacion": "naeilbuteo undongharyeogo haeyo.",
+                "espanol": "Desde mañana pienso hacer ejercicio."
+              },
+              {
+                "id": "p2",
+                "coreano": "한국어를 더 공부하려고 해요.",
+                "romanizacion": "hangugeoreul deo gongbuharyeogo haeyo.",
+                "espanol": "Pienso estudiar más coreano."
+              },
+              {
+                "id": "p3",
+                "coreano": "주말에 여행하려고 해요.",
+                "romanizacion": "jumare yeohaengharyeogo haeyo.",
+                "espanol": "Pienso viajar el fin de semana."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Pienso estudiar más coreano.",
+            "coreano": "한국어를 더 공부하려고 해요.",
+            "romanizacion": "hangugeoreul deo gongbuharyeogo haeyo.",
+            "pista": "공부하다 más -려고 하다.",
+            "explicacion": "La raíz termina en vocal, así que lleva 려고."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "주말에 여행하___ 해요.",
+            "traduccion": "Pienso viajar el fin de semana.",
+            "respuesta": "려고",
+            "explicacion": "려고 marca la intención."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "payload": {
+            "coreano": "내일부터 운동하려고 해요.",
+            "romanizacion": "naeilbuteo undongharyeogo haeyo.",
+            "traduccion": "Desde mañana pienso hacer ejercicio."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 11,
+          "payload": {
+            "coreano": "주말에 여행하려고 해요.",
+            "romanizacion": "jumare yeohaengharyeogo haeyo.",
+            "traduccion": "Pienso viajar el fin de semana."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 12,
+          "payload": {
+            "tema": "Intenciones",
+            "situacion": "Cuentas qué piensas hacer próximamente.",
+            "apertura": {
+              "coreano": "이번 주에 뭐 하려고 해요?",
+              "romanizacion": "ibeon jue mwo haryeogo haeyo?",
+              "traduccion": "¿Qué piensas hacer esta semana?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "payload": {
+            "instrucciones": "Repasa cómo expresar intención.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Pienso viajar el fin de semana\"?",
+                "tipo": "elegir",
+                "opciones": ["주말에 여행하려고 해요.", "주말에 여행했어요.", "주말에 여행해요."],
+                "respuesta": "주말에 여행하려고 해요.",
+                "explicacion": "-(으)려고 하다 expresa intención."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 한국어를 더 공부하려고 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Pienso estudiar más coreano.",
+                  "Estudié más coreano.",
+                  "Quiero comer."
+                ],
+                "respuesta": "Pienso estudiar más coreano.",
+                "explicacion": "려고 해요 es pienso."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Desde mañana pienso hacer ejercicio\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "내일부터 운동하려고 해요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 주말에 여행하___ 해요.",
+                "tipo": "escribir",
+                "respuesta": "려고"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué forma se usa tras consonante?",
+                "tipo": "elegir",
+                "opciones": ["-으려고", "-려고", "-으면서"],
+                "respuesta": "-으려고",
+                "explicacion": "Tras consonante se usa -으려고."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

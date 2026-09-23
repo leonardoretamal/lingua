@@ -1,0 +1,36 @@
+{
+  "slug": "a2-contexto-neunde",
+  "nombre": "Dar contexto: -는데 / -(으)ㄴ데",
+  "cefrLevel": "A2",
+  "formula": "raíz + -는데 (tras vocal) o -(으)ㄴ데 (tras consonante): introduce contexto o contraste",
+  "ejemplos": [
+    {
+      "coreano": "지금 바쁜데 나중에 전화해 주세요.",
+      "romanizacion": "jigeum bappeunde najunge jeonhwahae juseyo.",
+      "traduccion": "Ahora estoy ocupado, llámame más tarde."
+    },
+    {
+      "coreano": "이 집은 조용한데 좋아요.",
+      "romanizacion": "i jibeun joyonghande joayo.",
+      "traduccion": "Esta casa es tranquila y me gusta."
+    },
+    {
+      "coreano": "비가 오는데 우산이 없어요.",
+      "romanizacion": "biga oneunde usani eopseoyo.",
+      "traduccion": "Está lloviendo y no tengo paraguas."
+    },
+    {
+      "coreano": "한국 음식은 매운데 맛있어요.",
+      "romanizacion": "hanguk eumsigeun maeunde masisseoyo.",
+      "traduccion": "La comida coreana es picante pero rica."
+    }
+  ],
+  "excepciones": [
+    "Con adjetivos en pasado se usa -았/었는데: 바빴는데.",
+    "Sirve para dar contexto y luego contrastar con la frase siguiente.",
+    "En preguntas puede pedir contexto: 왜요? 뭐 하는데요?"
+  ],
+  "comparacionEs": "El español usa y, pero o una coma de contexto. El coreano marca ese contexto con -는데.",
+  "etimologia": "-(으)ㄴ데 proviene de la forma nominalizadora que presenta una situación como fondo.",
+  "orden": 4
+}

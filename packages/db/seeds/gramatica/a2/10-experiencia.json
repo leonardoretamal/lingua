@@ -1,0 +1,36 @@
+{
+  "slug": "a2-experiencia-eun-jeogi",
+  "nombre": "Experiencia: -(으)ㄴ 적이 있다",
+  "cefrLevel": "A2",
+  "formula": "raíz + -(으)ㄴ 적이 있어요 (he hecho alguna vez) / 없어요 (nunca lo he hecho)",
+  "ejemplos": [
+    {
+      "coreano": "한국에 가 본 적이 있어요.",
+      "romanizacion": "hanguge ga bon jeogi isseoyo.",
+      "traduccion": "He ido a Corea alguna vez."
+    },
+    {
+      "coreano": "김치를 먹은 적이 있어요.",
+      "romanizacion": "gimchireul meogeun jeogi isseoyo.",
+      "traduccion": "He comido kimchi alguna vez."
+    },
+    {
+      "coreano": "그 영화를 본 적이 없어요.",
+      "romanizacion": "geu yeonghwareul bon jeogi eopseoyo.",
+      "traduccion": "Nunca he visto esa película."
+    },
+    {
+      "coreano": "한국어로 말한 적이 있어요?",
+      "romanizacion": "hangugeoro malhan jeogi isseoyo?",
+      "traduccion": "¿Has hablado en coreano alguna vez?"
+    }
+  ],
+  "excepciones": [
+    "Siempre va en pasado: -(으)ㄴ 적이.",
+    "Con -아/어 보다 queda la experiencia de haber probado: 가 본 적이 있어요.",
+    "없어요 indica que nunca se ha hecho."
+  ],
+  "comparacionEs": "El español usa he... alguna vez o nunca he. El coreano usa 적이 있다/없다.",
+  "etimologia": "적 significa ocasión o vez; 적이 있다 es haber tenido la ocasión.",
+  "orden": 10
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "a2-decidir-giro-hada",
+  "nombre": "Decidir o prometer: -기로 하다",
+  "cefrLevel": "A2",
+  "formula": "raíz + -기로 했어요 (decidí, quedamos en)",
+  "ejemplos": [
+    {
+      "coreano": "내일 만나기로 했어요.",
+      "romanizacion": "naeil mannagiro haesseoyo.",
+      "traduccion": "Quedamos en vernos mañana."
+    },
+    {
+      "coreano": "운동하기로 했어요.",
+      "romanizacion": "undonghagiro haesseoyo.",
+      "traduccion": "Decidí hacer ejercicio."
+    },
+    {
+      "coreano": "한국어를 배우기로 했어요.",
+      "romanizacion": "hangugeoreul baeugiro haesseoyo.",
+      "traduccion": "Decidí aprender coreano."
+    },
+    {
+      "coreano": "우리 같이 가기로 해요.",
+      "romanizacion": "uri gachi gagiro haeyo.",
+      "traduccion": "Quedemos en ir juntos."
+    }
+  ],
+  "excepciones": [
+    "-기로 하다 sirve para decisiones y acuerdos.",
+    "En presente -기로 해요 propone decidir; en pasado, ya se decidió.",
+    "Con 하다 se conjuga regular: 했어요, 해요."
+  ],
+  "comparacionEs": "El español usa decidir o quedar en. El coreano usa -기로 하다.",
+  "etimologia": "-기 nominaliza el verbo y 로 marca la decisión; 하다 la ejecuta.",
+  "orden": 9
+}

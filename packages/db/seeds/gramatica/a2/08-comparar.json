@@ -1,0 +1,36 @@
+{
+  "slug": "a2-comparar-boda",
+  "nombre": "Comparar: -보다 y 더",
+  "cefrLevel": "A2",
+  "formula": "A + 보다 + B가 더 + adjetivo (B es más... que A)",
+  "ejemplos": [
+    {
+      "coreano": "여름보다 겨울이 더 추워요.",
+      "romanizacion": "yeoreumboda gyeouri deo chuwoyo.",
+      "traduccion": "El invierno es más frío que el verano."
+    },
+    {
+      "coreano": "커피보다 차를 더 좋아해요.",
+      "romanizacion": "keopiboda chareul deo joahaeyo.",
+      "traduccion": "Me gusta más el té que el café."
+    },
+    {
+      "coreano": "오늘은 어제보다 더워요.",
+      "romanizacion": "oneureun eojeboda deowoyo.",
+      "traduccion": "Hoy hace más calor que ayer."
+    },
+    {
+      "coreano": "이게 저거보다 좋아요.",
+      "romanizacion": "ige jeogeoboda joayo.",
+      "traduccion": "Esto es mejor que aquello."
+    }
+  ],
+  "excepciones": [
+    "보다 se pega al sustantivo que sirve de base de comparación.",
+    "더 significa más; puede omitirse si el contexto es claro.",
+    "El superlativo usa 제일 o 가장: 제일 좋아요."
+  ],
+  "comparacionEs": "El español usa más... que. El coreano marca la base con 보다 y usa 더.",
+  "etimologia": "보다 viene del verbo ver: comparar es mirar respecto de algo.",
+  "orden": 8
+}

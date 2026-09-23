@@ -1,0 +1,454 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "mi-espacio",
+  "lecciones": [
+    {
+      "slug": "a2-casa-1",
+      "titulo": "Mi casa",
+      "dificultad": 2,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "a2-contexto-neunde",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "이 집은 조용한데 좋아요.",
+            "romanizacion": "i jibeun joyonghande joayo.",
+            "traduccion": "Esta casa es tranquila y me gusta.",
+            "nota": "-는데 da contexto.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "방이 넓은데 깨끗해요.",
+            "romanizacion": "bangi neolbeunde kkaekkeuthaeyo.",
+            "traduccion": "El cuarto es amplio y está limpio.",
+            "nota": "넓다 es amplio.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "지금 바쁜데 나중에 전화해 주세요.",
+            "romanizacion": "jigeum bappeunde najunge jeonhwahae juseyo.",
+            "traduccion": "Ahora estoy ocupado, llámame más tarde.",
+            "nota": "Sirve para dar contexto y pedir algo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "한국 음식은 매운데 맛있어요.",
+            "romanizacion": "hanguk eumsigeun maeunde masisseoyo.",
+            "traduccion": "La comida coreana es picante pero rica.",
+            "nota": "Puede expresar contraste.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "이 집은 조용한데 좋아요.",
+            "opciones": [
+              "Esta casa es tranquila y me gusta.",
+              "El cuarto es amplio y limpio.",
+              "La comida es picante pero rica."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-는데 presenta el contexto."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "한국 음식은 매운데 맛있어요.",
+            "opciones": [
+              "La comida coreana es picante pero rica.",
+              "Esta casa es tranquila.",
+              "Ahora estoy ocupado."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-는데 da el contraste."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "이 집은 조용한데 좋아요.",
+                "romanizacion": "i jibeun joyonghande joayo.",
+                "espanol": "Esta casa es tranquila y me gusta."
+              },
+              {
+                "id": "p2",
+                "coreano": "방이 넓은데 깨끗해요.",
+                "romanizacion": "bangi neolbeunde kkaekkeuthaeyo.",
+                "espanol": "El cuarto es amplio y está limpio."
+              },
+              {
+                "id": "p3",
+                "coreano": "지금 바쁜데 나중에 전화해 주세요.",
+                "romanizacion": "jigeum bappeunde najunge jeonhwahae juseyo.",
+                "espanol": "Ahora estoy ocupado, llámame más tarde."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Esta casa es tranquila y me gusta.",
+            "coreano": "이 집은 조용한데 좋아요.",
+            "romanizacion": "i jibeun joyonghande joayo.",
+            "pista": "조용하다 toma -(으)ㄴ데.",
+            "explicacion": "El adjetivo lleva -(으)ㄴ데."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "이 집은 조용하___ 좋아요.",
+            "traduccion": "Esta casa es tranquila y me gusta.",
+            "respuesta": "ㄴ데",
+            "explicacion": "조용하다 termina en vocal, así que lleva ㄴ데."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "payload": {
+            "coreano": "이 집은 조용한데 좋아요.",
+            "romanizacion": "i jibeun joyonghande joayo.",
+            "traduccion": "Esta casa es tranquila y me gusta."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 11,
+          "payload": {
+            "coreano": "한국 음식은 매운데 맛있어요.",
+            "romanizacion": "hanguk eumsigeun maeunde masisseoyo.",
+            "traduccion": "La comida coreana es picante pero rica."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 12,
+          "payload": {
+            "tema": "Describir tu casa",
+            "situacion": "Describes cómo es tu casa o tu cuarto.",
+            "apertura": {
+              "coreano": "집이 어때요?",
+              "romanizacion": "jibi eottaeyo?",
+              "traduccion": "¿Cómo es tu casa?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "payload": {
+            "instrucciones": "Repasa cómo dar contexto.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Esta casa es tranquila y me gusta\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 집은 조용한데 좋아요.",
+                  "이 집은 조용하고 좋아요.",
+                  "이 집은 조용해서 좋아요."
+                ],
+                "respuesta": "이 집은 조용한데 좋아요.",
+                "explicacion": "-는데 da contexto o contraste."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 지금 바쁜데 나중에 전화해 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ahora estoy ocupado, llámame más tarde.",
+                  "Ahora estoy libre, llámame.",
+                  "No estoy ocupado."
+                ],
+                "respuesta": "Ahora estoy ocupado, llámame más tarde.",
+                "explicacion": "-는데 presenta la situación."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"El cuarto es amplio y está limpio\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "방이 넓은데 깨끗해요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 이 집은 조용하___ 좋아요.",
+                "tipo": "escribir",
+                "respuesta": "ㄴ데"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué forma se usa tras consonante?",
+                "tipo": "elegir",
+                "opciones": ["-은데", "-는데", "-으면서"],
+                "respuesta": "-은데",
+                "explicacion": "Tras consonante se usa -은데."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a2-casa-2",
+      "titulo": "Lo que no hago",
+      "dificultad": 2,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "a2-negacion-ji-anta",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "오늘은 운동하지 않아요.",
+            "romanizacion": "oneureun undonghaji anayo.",
+            "traduccion": "Hoy no hago ejercicio.",
+            "nota": "-지 않다 niega sin implicar incapacidad.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "매운 음식을 먹지 못해요.",
+            "romanizacion": "maeun eumsigeul meokji motaeyo.",
+            "traduccion": "No puedo comer comida picante.",
+            "nota": "-지 못하다 implica no poder.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "주말에는 일하지 않아요.",
+            "romanizacion": "jumareneun ilhaji anayo.",
+            "traduccion": "El fin de semana no trabajo.",
+            "nota": "일하다 más -지 않다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "어제 잠을 자지 못했어요.",
+            "romanizacion": "eoje jameul jaji motaesseoyo.",
+            "traduccion": "Ayer no pude dormir.",
+            "nota": "En pasado: -지 못했어요.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "오늘은 운동하지 않아요.",
+            "opciones": [
+              "Hoy no hago ejercicio.",
+              "No puedo comer picante.",
+              "Ayer no pude dormir."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-지 않다 es negación neutra."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "매운 음식을 먹지 못해요.",
+            "opciones": [
+              "No puedo comer comida picante.",
+              "Hoy no hago ejercicio.",
+              "El fin de semana no trabajo."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-지 못하다 es no poder."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "오늘은 운동하지 않아요.",
+                "romanizacion": "oneureun undonghaji anayo.",
+                "espanol": "Hoy no hago ejercicio."
+              },
+              {
+                "id": "p2",
+                "coreano": "매운 음식을 먹지 못해요.",
+                "romanizacion": "maeun eumsigeul meokji motaeyo.",
+                "espanol": "No puedo comer comida picante."
+              },
+              {
+                "id": "p3",
+                "coreano": "어제 잠을 자지 못했어요.",
+                "romanizacion": "eoje jameul jaji motaesseoyo.",
+                "espanol": "Ayer no pude dormir."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Hoy no hago ejercicio.",
+            "coreano": "오늘은 운동하지 않아요.",
+            "romanizacion": "oneureun undonghaji anayo.",
+            "pista": "운동하다 más -지 않다.",
+            "explicacion": "La negación se pega a la raíz."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "Negación: -지 않다 y -지 못하다",
+            "reglaFormula": "raíz + -지 않아요 / -지 못해요",
+            "contexto": "Decir que no puedes comer comida picante",
+            "palabras": ["매운", "음식을", "먹지", "못해요"],
+            "oracionCorrecta": "매운 음식을 먹지 못해요.",
+            "explicacion": "못하다 expresa no poder."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "payload": {
+            "oracionConHueco": "오늘은 운동하지 ___.",
+            "traduccion": "Hoy no hago ejercicio.",
+            "respuesta": "않아요",
+            "explicacion": "않아요 niega el verbo."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "오늘은 운동하지 않아요.",
+            "romanizacion": "oneureun undonghaji anayo.",
+            "traduccion": "Hoy no hago ejercicio."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "매운 음식을 먹지 못해요.",
+            "romanizacion": "maeun eumsigeul meokji motaeyo.",
+            "traduccion": "No puedo comer comida picante."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Lo que no haces o no puedes hacer",
+            "situacion": "Cuentas qué no haces normalmente y qué no puedes hacer.",
+            "apertura": {
+              "coreano": "매운 음식을 잘 먹어요?",
+              "romanizacion": "maeun eumsigeul jal meogeoyo?",
+              "traduccion": "¿Comes bien la comida picante?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa las dos negaciones.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"No puedo comer comida picante\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "매운 음식을 먹지 못해요.",
+                  "매운 음식을 먹지 않아요.",
+                  "매운 음식을 안 먹어요."
+                ],
+                "respuesta": "매운 음식을 먹지 못해요.",
+                "explicacion": "못하다 es no poder."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 오늘은 운동하지 않아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hoy no hago ejercicio.",
+                  "No puedo hacer ejercicio.",
+                  "Hoy sí hago ejercicio."
+                ],
+                "respuesta": "Hoy no hago ejercicio.",
+                "explicacion": "-지 않다 es negación simple."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Ayer no pude dormir\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "어제 잠을 자지 못했어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 오늘은 운동하지 ___.",
+                "tipo": "escribir",
+                "respuesta": "않아요"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Cuál implica no poder?",
+                "tipo": "elegir",
+                "opciones": ["-지 못하다", "-지 않다", "안"],
+                "respuesta": "-지 못하다",
+                "explicacion": "-지 못하다 expresa incapacidad."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

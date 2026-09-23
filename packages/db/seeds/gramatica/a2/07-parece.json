@@ -1,0 +1,36 @@
+{
+  "slug": "a2-parece-geot-gata",
+  "nombre": "Parece que: -(으)ㄴ/는 것 같다",
+  "cefrLevel": "A2",
+  "formula": "raíz + -(으)ㄴ 것 같아요 (parece que, creo que) / -는 것 같아요 (presente)",
+  "ejemplos": [
+    {
+      "coreano": "비가 오는 것 같아요.",
+      "romanizacion": "biga oneun geot gatayo.",
+      "traduccion": "Parece que está lloviendo."
+    },
+    {
+      "coreano": "이 음식이 맛있는 것 같아요.",
+      "romanizacion": "i eumsigi masinneun geot gatayo.",
+      "traduccion": "Parece que esta comida está rica."
+    },
+    {
+      "coreano": "그 사람은 학생인 것 같아요.",
+      "romanizacion": "geu sarameun haksaengin geot gatayo.",
+      "traduccion": "Parece que esa persona es estudiante."
+    },
+    {
+      "coreano": "오늘은 추운 것 같아요.",
+      "romanizacion": "oneureun chuun geot gatayo.",
+      "traduccion": "Parece que hoy hace frío."
+    }
+  ],
+  "excepciones": [
+    "Con adjetivos se usa -(으)ㄴ 것 같다; con verbos, -는 것 같다.",
+    "Con sustantivos se usa 인 것 같다: 학생인 것 같아요.",
+    "Es una forma suave de expresar una suposición."
+  ],
+  "comparacionEs": "El español usa parece que o creo que. El coreano usa 것 같다 con la forma verbal correspondiente.",
+  "etimologia": "것 같다 es literalmente ser como algo, de ahí el sentido de parecerse.",
+  "orden": 7
+}

@@ -1,0 +1,446 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "vida-saludable",
+  "lecciones": [
+    {
+      "slug": "a2-saludable-1",
+      "titulo": "Dos cosas a la vez",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "a2-mientras-myeonseo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "음악을 들으면서 운동해요.",
+            "romanizacion": "eumageul deureumyeonseo undonghaeyo.",
+            "traduccion": "Hago ejercicio mientras escucho música.",
+            "nota": "-(으)면서 indica dos acciones a la vez.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "커피를 마시면서 이야기해요.",
+            "romanizacion": "keopireul masimyeonseo iyagihaeyo.",
+            "traduccion": "Conversamos mientras tomamos café.",
+            "nota": "마시다 toma -면서.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "걸으면서 전화해요.",
+            "romanizacion": "georeumyeonseo jeonhwahaeyo.",
+            "traduccion": "Hablo por teléfono mientras camino.",
+            "nota": "걷다 es irregular: 걸으면서.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "텔레비전을 보면서 밥을 먹어요.",
+            "romanizacion": "tellebijeoneul bomyeonseo babeul meogeoyo.",
+            "traduccion": "Como mientras veo televisión.",
+            "nota": "Los dos verbos comparten sujeto.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "음악을 들으면서 운동해요.",
+            "opciones": [
+              "Hago ejercicio mientras escucho música.",
+              "Conversamos mientras tomamos café.",
+              "Como mientras veo televisión."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-으면서 marca simultaneidad."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "텔레비전을 보면서 밥을 먹어요.",
+            "opciones": [
+              "Como mientras veo televisión.",
+              "Hablo por teléfono mientras camino.",
+              "Hago ejercicio mientras escucho música."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "보면서 es viendo y."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "음악을 들으면서 운동해요.",
+                "romanizacion": "eumageul deureumyeonseo undonghaeyo.",
+                "espanol": "Hago ejercicio mientras escucho música."
+              },
+              {
+                "id": "p2",
+                "coreano": "커피를 마시면서 이야기해요.",
+                "romanizacion": "keopireul masimyeonseo iyagihaeyo.",
+                "espanol": "Conversamos mientras tomamos café."
+              },
+              {
+                "id": "p3",
+                "coreano": "텔레비전을 보면서 밥을 먹어요.",
+                "romanizacion": "tellebijeoneul bomyeonseo babeul meogeoyo.",
+                "espanol": "Como mientras veo televisión."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Hago ejercicio mientras escucho música.",
+            "coreano": "음악을 들으면서 운동해요.",
+            "romanizacion": "eumageul deureumyeonseo undonghaeyo.",
+            "pista": "듣다 toma -으면서.",
+            "explicacion": "El primer verbo lleva -(으)면서."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "Hacer dos cosas a la vez: -(으)면서",
+            "reglaFormula": "raíz + -(으)면서",
+            "contexto": "Decir que conversas mientras tomas café",
+            "palabras": ["커피를", "마시면서", "이야기해요"],
+            "oracionCorrecta": "커피를 마시면서 이야기해요.",
+            "explicacion": "마시다 termina en vocal, así que lleva 면서."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "payload": {
+            "oracionConHueco": "음악을 들으___ 운동해요.",
+            "traduccion": "Hago ejercicio mientras escucho música.",
+            "respuesta": "면서",
+            "explicacion": "들으면서 indica simultaneidad."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "음악을 들으면서 운동해요.",
+            "romanizacion": "eumageul deureumyeonseo undonghaeyo.",
+            "traduccion": "Hago ejercicio mientras escucho música."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "텔레비전을 보면서 밥을 먹어요.",
+            "romanizacion": "tellebijeoneul bomyeonseo babeul meogeoyo.",
+            "traduccion": "Como mientras veo televisión."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Hábitos saludables",
+            "situacion": "Cuentas qué haces mientras realizas otras actividades.",
+            "apertura": {
+              "coreano": "운동할 때 뭐 들어요?",
+              "romanizacion": "undonghal ttae mwo deureoyo?",
+              "traduccion": "¿Qué escuchas cuando haces ejercicio?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo decir dos acciones a la vez.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Hago ejercicio mientras escucho música\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "음악을 들으면서 운동해요.",
+                  "음악을 듣고 운동해요.",
+                  "음악을 들으니까 운동해요."
+                ],
+                "respuesta": "음악을 들으면서 운동해요.",
+                "explicacion": "-(으)면서 marca simultaneidad."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 커피를 마시면서 이야기해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Conversamos mientras tomamos café.",
+                  "Conversamos después del café.",
+                  "Solo tomamos café."
+                ],
+                "respuesta": "Conversamos mientras tomamos café.",
+                "explicacion": "-면서 une acciones simultáneas."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Como mientras veo televisión\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "텔레비전을 보면서 밥을 먹어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 음악을 들으___ 운동해요.",
+                "tipo": "escribir",
+                "respuesta": "면서"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué comparten los dos verbos?",
+                "tipo": "elegir",
+                "opciones": ["El sujeto", "El objeto", "El tiempo"],
+                "respuesta": "El sujeto",
+                "explicacion": "Con -(으)면서 el sujeto es el mismo."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a2-saludable-2",
+      "titulo": "Parece que...",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "a2-parece-geot-gata",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "비가 오는 것 같아요.",
+            "romanizacion": "biga oneun geot gatayo.",
+            "traduccion": "Parece que está lloviendo.",
+            "nota": "Con verbos se usa -는 것 같다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "이 음식이 맛있는 것 같아요.",
+            "romanizacion": "i eumsigi masinneun geot gatayo.",
+            "traduccion": "Parece que esta comida está rica.",
+            "nota": "Con adjetivos se usa -(으)ㄴ 것 같다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "그 사람은 학생인 것 같아요.",
+            "romanizacion": "geu sarameun haksaengin geot gatayo.",
+            "traduccion": "Parece que esa persona es estudiante.",
+            "nota": "Con sustantivos se usa 인 것 같다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "오늘은 추운 것 같아요.",
+            "romanizacion": "oneureun chuun geot gatayo.",
+            "traduccion": "Parece que hoy hace frío.",
+            "nota": "춥다 irregular: 추운 것 같아요.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "비가 오는 것 같아요.",
+            "opciones": [
+              "Parece que está lloviendo.",
+              "Parece que esta comida está rica.",
+              "Parece que hace frío."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "것 같다 expresa suposición."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "그 사람은 학생인 것 같아요.",
+            "opciones": [
+              "Parece que esa persona es estudiante.",
+              "Parece que está lloviendo.",
+              "Parece que hace frío."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "인 것 같다 se usa con sustantivos."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "비가 오는 것 같아요.",
+                "romanizacion": "biga oneun geot gatayo.",
+                "espanol": "Parece que está lloviendo."
+              },
+              {
+                "id": "p2",
+                "coreano": "이 음식이 맛있는 것 같아요.",
+                "romanizacion": "i eumsigi masinneun geot gatayo.",
+                "espanol": "Parece que esta comida está rica."
+              },
+              {
+                "id": "p3",
+                "coreano": "오늘은 추운 것 같아요.",
+                "romanizacion": "oneureun chuun geot gatayo.",
+                "espanol": "Parece que hoy hace frío."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Parece que está lloviendo.",
+            "coreano": "비가 오는 것 같아요.",
+            "romanizacion": "biga oneun geot gatayo.",
+            "pista": "Con verbos se usa -는 것 같다.",
+            "explicacion": "오다 toma -는 것 같아요."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "비가 오는 것 ___.",
+            "traduccion": "Parece que está lloviendo.",
+            "respuesta": "같아요",
+            "explicacion": "같아요 completa parece que."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 10,
+          "payload": {
+            "coreano": "비가 오는 것 같아요.",
+            "romanizacion": "biga oneun geot gatayo.",
+            "traduccion": "Parece que está lloviendo."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 11,
+          "payload": {
+            "coreano": "오늘은 추운 것 같아요.",
+            "romanizacion": "oneureun chuun geot gatayo.",
+            "traduccion": "Parece que hoy hace frío."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 12,
+          "payload": {
+            "tema": "Suposiciones",
+            "situacion": "Das tu impresión sobre una situación sin estar seguro.",
+            "apertura": {
+              "coreano": "밖에 비가 와요?",
+              "romanizacion": "bakke biga wayo?",
+              "traduccion": "¿Está lloviendo afuera?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 13,
+          "payload": {
+            "instrucciones": "Repasa cómo expresar suposiciones.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Parece que está lloviendo\"?",
+                "tipo": "elegir",
+                "opciones": ["비가 오는 것 같아요.", "비가 와요.", "비가 왔어요."],
+                "respuesta": "비가 오는 것 같아요.",
+                "explicacion": "것 같다 es parece que."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 오늘은 추운 것 같아요?",
+                "tipo": "elegir",
+                "opciones": ["Parece que hoy hace frío.", "Hoy hace frío.", "Parece que llueve."],
+                "respuesta": "Parece que hoy hace frío.",
+                "explicacion": "춥다 toma -ㄴ 것 같아요."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Parece que esta comida está rica\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "이 음식이 맛있는 것 같아요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 비가 오는 것 ___.",
+                "tipo": "escribir",
+                "respuesta": "같아요"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué forma se usa con sustantivos?",
+                "tipo": "elegir",
+                "opciones": ["인 것 같다", "-는 것 같다", "-(으)ㄴ 것 같다"],
+                "respuesta": "인 것 같다",
+                "explicacion": "Con sustantivos se usa 인 것 같다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

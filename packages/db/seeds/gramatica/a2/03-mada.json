@@ -1,0 +1,36 @@
+{
+  "slug": "a2-mada",
+  "nombre": "Frecuencia: 마다 (cada)",
+  "cefrLevel": "A2",
+  "formula": "sustantivo + 마다 (cada, todos los)",
+  "ejemplos": [
+    {
+      "coreano": "날마다 한국어를 공부해요.",
+      "romanizacion": "nalmada hangugeoreul gongbuhaeyo.",
+      "traduccion": "Estudio coreano todos los días."
+    },
+    {
+      "coreano": "주말마다 운동해요.",
+      "romanizacion": "jumalmada undonghaeyo.",
+      "traduccion": "Hago ejercicio cada fin de semana."
+    },
+    {
+      "coreano": "아침마다 커피를 마셔요.",
+      "romanizacion": "achimmada keopireul masyeoyo.",
+      "traduccion": "Tomo café cada mañana."
+    },
+    {
+      "coreano": "사람마다 달라요.",
+      "romanizacion": "sarammada dallayo.",
+      "traduccion": "Cada persona es diferente."
+    }
+  ],
+  "excepciones": [
+    "마다 se pega directamente al sustantivo, sin partícula.",
+    "매일 y 날마다 significan lo mismo; 매일 es más formal.",
+    "Con personas: 사람마다, 학생마다."
+  ],
+  "comparacionEs": "El español usa cada o todos los. El coreano añade 마다 al sustantivo.",
+  "etimologia": "마다 proviene de una palabra antigua que significaba cada uno.",
+  "orden": 3
+}

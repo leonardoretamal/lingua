@@ -1,0 +1,36 @@
+{
+  "slug": "a2-intencion-ryeogo",
+  "nombre": "Intención: -(으)려고 하다",
+  "cefrLevel": "A2",
+  "formula": "raíz + -(으)려고 해요 (pienso, tengo la intención de)",
+  "ejemplos": [
+    {
+      "coreano": "내일부터 운동하려고 해요.",
+      "romanizacion": "naeilbuteo undongharyeogo haeyo.",
+      "traduccion": "Desde mañana pienso hacer ejercicio."
+    },
+    {
+      "coreano": "한국어를 더 공부하려고 해요.",
+      "romanizacion": "hangugeoreul deo gongbuharyeogo haeyo.",
+      "traduccion": "Pienso estudiar más coreano."
+    },
+    {
+      "coreano": "주말에 여행하려고 해요.",
+      "romanizacion": "jumare yeohaengharyeogo haeyo.",
+      "traduccion": "Pienso viajar el fin de semana."
+    },
+    {
+      "coreano": "뭐 하려고 해요?",
+      "romanizacion": "mwo haryeogo haeyo?",
+      "traduccion": "¿Qué piensas hacer?"
+    }
+  ],
+  "excepciones": [
+    "Tras vocal se usa -려고 하다 y tras consonante -으려고 하다.",
+    "Expresa intención o plan inmediato, más suave que -(으)ㄹ 거예요.",
+    "El sujeto suele ser la primera persona."
+  ],
+  "comparacionEs": "El español usa pensar o tener la intención de. El coreano usa -(으)려고 하다.",
+  "etimologia": "-려고 marca el propósito y 하다 lo ejecuta como intención.",
+  "orden": 11
+}

@@ -13,6 +13,46 @@
       "cefrLevel": "A2",
       "topikLevel": 2,
       "orden": 0
+    },
+    {
+      "slug": "mi-rutina",
+      "titulo": "Unidad 1: Mi rutina",
+      "descripcion": "Contar tu día, enumerar acciones y hablar de la frecuencia.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 1
+    },
+    {
+      "slug": "mi-espacio",
+      "titulo": "Unidad 2: Mi espacio",
+      "descripcion": "Describir tu casa y decir lo que no haces o no puedes hacer.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 2
+    },
+    {
+      "slug": "vida-saludable",
+      "titulo": "Unidad 3: Vida saludable",
+      "descripcion": "Hablar de hábitos, hacer dos cosas a la vez y expresar suposiciones.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 3
+    },
+    {
+      "slug": "mis-favoritos",
+      "titulo": "Unidad 4: Mis favoritos",
+      "descripcion": "Comparar gustos y expresar lo que piensas hacer.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 4
+    },
+    {
+      "slug": "viaje-agradable",
+      "titulo": "Unidad 5: Viaje agradable",
+      "descripcion": "Quedar en algo y contar experiencias de viaje.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 5
     }
   ]
 }
