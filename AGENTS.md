@@ -750,9 +750,11 @@ Al terminar cada fase con UI:
 3. Verificar la consola sin errores (`browser_console_messages`).
 4. Verificar la red sin respuestas 4xx o 5xx inesperadas (`browser_network_requests`).
 5. Correr tests E2E con Playwright cuando existan (FASE 11).
-6. Tomar capturas de escritorio y 390x600 con `browser_take_screenshot` (`scale: "css"` y ruta absoluta en ~/.cache/playwright-mcp), abrirlas y revisarlas antes de adjuntarlas al reporte.
+6. Si el cambio toca DISEÑO visual, tomar capturas de escritorio y 390x600 con `browser_take_screenshot` (`scale: "css"` y ruta absoluta en ~/.cache/playwright-mcp), abrirlas y revisarlas antes de adjuntarlas al reporte.
 7. Borrar las capturas y los `page-*.yml` y `console-*.log` de la sesión.
 8. Actualizar el checklist en AGENTS.md.
+
+Eficiencia de verificación (23/09/2026, pedido de la persona responsable): el MCP de Playwright es más pesado que chrome-devtools (levanta su propio Chromium y devuelve snapshots grandes). Para verificar FUNCIONALIDAD (que una ruta cargue, que un dato aparezca, que no haya errores de consola) usar comprobaciones livianas: `browser_evaluate` o `browser_find` que naveguen y afirmen en una sola llamada, y `browser_console_messages` para la consola. Guardar `browser_snapshot` y `browser_take_screenshot` solo para cambios de DISEÑO o para adjuntar evidencia visual. Además, reusar un mismo usuario de prueba durante toda la sesión de trabajo en vez de registrarlo y borrarlo en cada verificación (borrarlo una sola vez al cerrar).
 
 Fase sin verificación es fase no terminada.
 
