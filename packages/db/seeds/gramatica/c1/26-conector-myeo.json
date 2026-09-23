@@ -1,0 +1,39 @@
+{
+  "slug": "c1-conector-myeo",
+  "nombre": "Conector escrito: -(으)며",
+  "cefrLevel": "C1",
+  "formula": "verbo o adjetivo + -(으)며 = y (a la vez), mientras",
+  "orden": 26,
+  "ejemplos": [
+    {
+      "coreano": "그는 회사원이며 학생입니다.",
+      "romanizacion": "geuneun hoesawonimyeo haksaengimnida",
+      "traduccion": "Él es empleado y estudiante."
+    },
+    {
+      "coreano": "경제가 발전하며 국제 관계도 좋아졌습니다.",
+      "romanizacion": "gyeongjega baljeonhamye gukje gwangyedo joajyeotseumnida",
+      "traduccion": "La economía se desarrolló y las relaciones internacionales también mejoraron."
+    },
+    {
+      "coreano": "그는 노래하며 걸었습니다.",
+      "romanizacion": "geuneun noraehamye georeotseumnida",
+      "traduccion": "Caminó mientras cantaba."
+    }
+  ],
+  "excepciones": [
+    "Registro escrito; en habla se usa -고 o -면서.",
+    "Puede unir hechos o acciones simultáneas.",
+    "Con 이다 se usa 이며."
+  ],
+  "comparacionEs": "Es el y o mientras del español, en registro formal y escrito.",
+  "comparacionEn": "It is a written connector meaning and or while.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 제품은 싸며 성능도 좋습니다.",
+      "romanizacion": "i jepumeun ssamyeo seongneungdo joseumnida",
+      "traduccion": "Este producto es barato y además tiene buen rendimiento."
+    }
+  ],
+  "etimologia": "-며 es la forma escrita del conector -면서, más breve y culta."
+}

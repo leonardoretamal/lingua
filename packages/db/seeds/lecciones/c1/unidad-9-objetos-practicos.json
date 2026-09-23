@@ -1,0 +1,420 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "objetos-practicos",
+  "lecciones": [
+    {
+      "slug": "c1-objetos-1-desde-que",
+      "titulo": "Desde que",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-desde-irae",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 일을 겪은 이래로 생각이 바뀌었어요.",
+            "romanizacion": "geu ireul gyeokkeun iraero saenggagi bakkwieosseoyo",
+            "traduccion": "Desde que pasé por eso, cambié de opinión.",
+            "nota": "-(으)ㄴ 이래로 = desde que.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 회사에 온 이래로 한 번도 지각한 적이 없어요.",
+            "romanizacion": "i hoesae on iraero han beondo jigakhan jeogi eopseoyo",
+            "traduccion": "Desde que llegué a esta empresa, nunca he llegado tarde.",
+            "nota": "Registro más bien escrito.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "스마트폰이 생긴 이래로 생활이 편해졌습니다.",
+            "romanizacion": "seumateuponi saenggin iraero saenghwari pyeonhaejyeotseumnida",
+            "traduccion": "Desde que apareció el smartphone, la vida se volvió cómoda.",
+            "nota": "생기다 = aparecer, surgir.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그날 이후로 연락이 없어요.",
+            "opciones": [
+              "Desde ese día no hay contacto.",
+              "Hay contacto todos los días.",
+              "Se contactaron ayer."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "이후로 = desde entonces."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "인터넷이 발명된 이래로 세상이 달라졌습니다.",
+            "opciones": [
+              "Desde que se inventó internet, el mundo cambió.",
+              "Internet no cambió nada.",
+              "Internet es reciente."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "발명되다 = ser inventado."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "겪은 이래로",
+                "romanizacion": "gyeokkeun iraero",
+                "espanol": "desde que lo viví"
+              },
+              {
+                "id": "p2",
+                "coreano": "온 이래로",
+                "romanizacion": "on iraero",
+                "espanol": "desde que llegué"
+              },
+              {
+                "id": "p3",
+                "coreano": "생긴 이래로",
+                "romanizacion": "saenggin iraero",
+                "espanol": "desde que apareció"
+              },
+              {
+                "id": "p4",
+                "coreano": "발명된 이래로",
+                "romanizacion": "balmyeongdoen iraero",
+                "espanol": "desde que se inventó"
+              }
+            ],
+            "explicacion": "Verbo en pasado + 이래로."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "스마트폰이 생긴 ___ 생활이 편해졌습니다.",
+            "traduccion": "Desde que apareció el smartphone, la vida se volvió cómoda.",
+            "respuesta": "이래로",
+            "alternativas": ["이래로"],
+            "explicacion": "생기다 + -(으)ㄴ 이래로."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Desde que llegué a esta empresa, nunca he llegado tarde.",
+            "coreano": "이 회사에 온 이래로 한 번도 지각한 적이 없어요.",
+            "romanizacion": "i hoesae on iraero han beondo jigakhan jeogi eopseoyo",
+            "pista": "오다 + -(으)ㄴ 이래로."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La vida con inventos",
+            "texto": "전자 레인지가 생긴 이래로 요리가 쉬워졌습니다.\n스마트폰이 발명된 이래로 정보를 빨리 얻습니다.\n이런 물건들이 우리 생활을 바꾸었습니다.",
+            "traduccion": "Desde que apareció el microondas, cocinar se volvió fácil.\nDesde que se inventó el smartphone, obtenemos información rápido.\nEstos objetos cambiaron nuestra vida.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué se volvió fácil desde el microondas?",
+                "opciones": ["Cocinar", "Limpiar", "Estudiar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 요리가 쉬워졌습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué obtenemos rápido gracias al smartphone?",
+                "opciones": ["Información", "Dinero", "Comida"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 정보를 빨리 얻습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄴ 이래로.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 스마트폰이 생긴 이래로 생활이 편해졌습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Desde que apareció el smartphone, la vida se volvió cómoda.",
+                  "El smartphone no cambió nada.",
+                  "La vida es igual."
+                ],
+                "respuesta": "Desde que apareció el smartphone, la vida se volvió cómoda.",
+                "explicacion": "Punto de partida duradero."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이 회사에 온 ___ 한 번도 지각한 적이 없어요",
+                "tipo": "escribir",
+                "respuesta": "이래로",
+                "explicacion": "-(으)ㄴ 이래로."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Desde que se inventó internet, el mundo cambió en coreano",
+                "tipo": "escribir",
+                "respuesta": "인터넷이 발명된 이래로 세상이 달라졌습니다.",
+                "explicacion": "발명되다 + -(으)ㄴ 이래로."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그 일을 겪은 이래로 생각이 바뀌었어요.",
+                  "그 일을 겪는 이래로 생각이 바뀌었어요.",
+                  "그 일을 겪을 이래로 생각이 바뀌었어요."
+                ],
+                "respuesta": "그 일을 겪은 이래로 생각이 바뀌었어요.",
+                "explicacion": "Verbo en pasado + 이래로."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-objetos-2-alrededor-de",
+      "titulo": "Alrededor de",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-alrededor-muryeop",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "해가 질 무렵 집에 도착했어요.",
+            "romanizacion": "haega jil muryeop jibe dochakhaesseoyo",
+            "traduccion": "Llegué a casa alrededor del atardecer.",
+            "nota": "-(으)ㄹ 무렵 = alrededor del momento en que.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그를 만난 것은 스무 살 무렵이었어요.",
+            "romanizacion": "geureul mannan geoseun seumu sal muryeobieosseoyo",
+            "traduccion": "Lo conocí alrededor de los veinte años.",
+            "nota": "Con sustantivo de tiempo: N 무렵.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아침 무렵에는 공기가 좋습니다.",
+            "romanizacion": "achim muryeobeneun gonggiga joseumnida",
+            "traduccion": "Alrededor de la mañana el aire es bueno.",
+            "nota": "Momento aproximado.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "시험이 끝날 무렵 비가 내리기 시작했어요.",
+            "opciones": [
+              "Alrededor del fin del examen empezó a llover.",
+              "Antes del examen llovió.",
+              "Nunca llovió."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "끝나다 + -(으)ㄹ 무렵."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "저녁 무렵에 사람이 많아집니다.",
+            "opciones": [
+              "Alrededor de la tarde se llena de gente.",
+              "En la mañana hay gente.",
+              "Nunca hay gente."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "저녁 무렵 = alrededor de la tarde."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "질 무렵",
+                "romanizacion": "jil muryeop",
+                "espanol": "alrededor de ponerse (el sol)"
+              },
+              {
+                "id": "p2",
+                "coreano": "스무 살 무렵",
+                "romanizacion": "seumu sal muryeop",
+                "espanol": "alrededor de los veinte"
+              },
+              {
+                "id": "p3",
+                "coreano": "아침 무렵",
+                "romanizacion": "achim muryeop",
+                "espanol": "alrededor de la mañana"
+              },
+              {
+                "id": "p4",
+                "coreano": "끝날 무렵",
+                "romanizacion": "kkeutnal muryeop",
+                "espanol": "alrededor del final"
+              }
+            ],
+            "explicacion": "-(으)ㄹ 무렵 con verbos y N 무렵 con sustantivos."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "해가 질 ___ 집에 도착했어요.",
+            "traduccion": "Llegué a casa alrededor del atardecer.",
+            "respuesta": "무렵",
+            "alternativas": ["무렵"],
+            "explicacion": "지다 + -(으)ㄹ 무렵."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Lo conocí alrededor de los veinte años.",
+            "coreano": "그를 만난 것은 스무 살 무렵이었어요.",
+            "romanizacion": "geureul mannan geoseun seumu sal muryeobieosseoyo",
+            "pista": "스무 살 + 무렵."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un recuerdo",
+            "texto": "그 일은 스무 살 무렵에 있었습니다.\n해가 질 무렵 우리는 강가에 앉아 있었습니다.\n저녁 무렵의 공기가 아직도 기억납니다.",
+            "traduccion": "Eso ocurrió alrededor de los veinte años.\nAlrededor del atardecer estábamos sentados junto al río.\nAún recuerdo el aire de alrededor de la tarde.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cuándo ocurrió?",
+                "opciones": ["Alrededor de los veinte años", "Alrededor de los treinta", "De niño"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 스무 살 무렵에."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Dónde estaban sentados?",
+                "opciones": ["Junto al río", "En la escuela", "En un café"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 강가에 앉아 있었습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 무렵.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 해가 질 무렵 집에 도착했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Llegué a casa alrededor del atardecer.",
+                  "Llegué de noche.",
+                  "Llegué al mediodía."
+                ],
+                "respuesta": "Llegué a casa alrededor del atardecer.",
+                "explicacion": "Momento aproximado."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 시험이 끝날 ___ 비가 내리기 시작했어요",
+                "tipo": "escribir",
+                "respuesta": "무렵",
+                "explicacion": "-(으)ㄹ 무렵."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Alrededor de la tarde hay mucha gente en coreano",
+                "tipo": "escribir",
+                "respuesta": "저녁 무렵에 사람이 많아집니다.",
+                "explicacion": "저녁 + 무렵."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그를 만난 것은 스무 살 무렵이었어요.",
+                  "그를 만난 것은 스무 살 이었어요.",
+                  "그를 만난 것은 스무 살쯤이었어요."
+                ],
+                "respuesta": "그를 만난 것은 스무 살 무렵이었어요.",
+                "explicacion": "스무 살 + 무렵."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

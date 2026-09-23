@@ -1,0 +1,415 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "cultura-y-patrimonio",
+  "lecciones": [
+    {
+      "slug": "c1-cultura-1-registro-formal",
+      "titulo": "Registro formal",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-registro-formal",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국은 경제가 발전하며 문화도 성장했습니다.",
+            "romanizacion": "hangugeun gyeongjega baljeonhamye munhwado seongjanghaetseumnida",
+            "traduccion": "Corea desarrolló su economía y también creció en cultura.",
+            "nota": "-(으)며 conecta en registro formal.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 정책은 효과가 있으므로 계속해야 합니다.",
+            "romanizacion": "i jeongchaekeun hyogwaga isseumeuro gyesokhaeya hamnida",
+            "traduccion": "Como esta política es eficaz, debe continuar.",
+            "nota": "-(으)므로 = porque (formal).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 유산은 세계적으로 알려져 있습니다.",
+            "romanizacion": "i yusaneun segyejeogeuro allyeojyeo itseumnida",
+            "traduccion": "Este patrimonio es conocido mundialmente.",
+            "nota": "유산 = patrimonio.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "저는 이 문제를 해결하고자 합니다.",
+            "opciones": [
+              "Deseo resolver este problema.",
+              "No quiero resolverlo.",
+              "Ya está resuelto."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-고자 합니다 = deseo (formal)."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국 문화는 다양하며 깊은 역사를 지닙니다.",
+            "opciones": [
+              "La cultura coreana es diversa y tiene una historia profunda.",
+              "La cultura coreana es simple.",
+              "No tiene historia."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-(으)며 conecta cualidades."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "발전하며",
+                "romanizacion": "baljeonhamye",
+                "espanol": "y se desarrolla"
+              },
+              {
+                "id": "p2",
+                "coreano": "있으므로",
+                "romanizacion": "isseumeuro",
+                "espanol": "como hay/tiene"
+              },
+              {
+                "id": "p3",
+                "coreano": "해결하고자",
+                "romanizacion": "haegyeolhagoja",
+                "espanol": "deseando resolver"
+              },
+              {
+                "id": "p4",
+                "coreano": "다양하며",
+                "romanizacion": "dayanghamye",
+                "espanol": "y es diverso"
+              }
+            ],
+            "explicacion": "Conectores del registro formal escrito."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "이 정책은 효과가 있___ 계속해야 합니다.",
+            "traduccion": "Como esta política es eficaz, debe continuar.",
+            "respuesta": "으므로",
+            "alternativas": ["으므로"],
+            "explicacion": "있다 termina en consonante: -으므로."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Deseo resolver este problema.",
+            "coreano": "저는 이 문제를 해결하고자 합니다.",
+            "romanizacion": "jeoneun i munjereul haegyeolhagoja hamnida",
+            "pista": "해결하다 + -고자 하다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El patrimonio coreano",
+            "texto": "한국에는 소중한 문화유산이 많습니다.\n이 유산들은 역사를 보여 주며 우리에게 교훈을 줍니다.\n그러므로 우리는 이를 잘 보존해야 합니다.",
+            "traduccion": "En Corea hay muchos patrimonios culturales valiosos.\nEstos patrimonios muestran la historia y nos dan lecciones.\nPor eso debemos conservarlos bien.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué muestran los patrimonios?",
+                "opciones": ["La historia", "El futuro", "El clima"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 역사를 보여 주며."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué debemos hacer con ellos?",
+                "opciones": ["Conservarlos", "Venderlos", "Olvidarlos"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 보존해야 합니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa el registro formal.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이 정책은 효과가 있으므로 계속해야 합니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como esta política es eficaz, debe continuar.",
+                  "La política no es eficaz.",
+                  "La política terminó."
+                ],
+                "respuesta": "Como esta política es eficaz, debe continuar.",
+                "explicacion": "-(으)므로 = como, porque."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 효과가 있___ 계속해야 합니다",
+                "tipo": "escribir",
+                "respuesta": "으므로",
+                "explicacion": "있다 + -으므로."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Deseo resolver este problema en coreano",
+                "tipo": "escribir",
+                "respuesta": "저는 이 문제를 해결하고자 합니다.",
+                "explicacion": "-고자 하다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국 문화는 다양하며 깊은 역사를 지닙니다.",
+                  "한국 문화는 다양하고 깊은 역사를 지닙니다요.",
+                  "한국 문화는 다양하으며 깊은 역사를 지닙니다."
+                ],
+                "respuesta": "한국 문화는 다양하며 깊은 역사를 지닙니다.",
+                "explicacion": "다양하다 + -며."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-cultura-2-pasiva",
+      "titulo": "Voz pasiva",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-pasiva-doeada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "문이 열렸어요.",
+            "romanizacion": "muni yeollyeosseoyo",
+            "traduccion": "La puerta se abrió (fue abierta).",
+            "nota": "열다 → 열리다 (pasiva).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 건물은 작년에 지어졌습니다.",
+            "romanizacion": "geu geonmureun jaknyeone jieojyeotseumnida",
+            "traduccion": "Ese edificio fue construido el año pasado.",
+            "nota": "짓다 → 지어지다 (pasiva).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 책은 많이 읽혀요.",
+            "romanizacion": "i chaegeun mani ilkhyeoyo",
+            "traduccion": "Este libro se lee mucho.",
+            "nota": "읽다 → 읽히다 (pasiva).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 문제는 쉽게 해결되었습니다.",
+            "opciones": [
+              "Este problema se resolvió con facilidad.",
+              "El problema sigue igual.",
+              "Nadie resolvió nada."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "해결되다 = ser resuelto."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "문화유산은 잘 보존되어야 합니다.",
+            "opciones": [
+              "El patrimonio cultural debe ser bien conservado.",
+              "El patrimonio se puede destruir.",
+              "No importa el patrimonio."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "보존되다 = ser conservado."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "열렸어요",
+                "romanizacion": "yeollyeosseoyo",
+                "espanol": "se abrió"
+              },
+              {
+                "id": "p2",
+                "coreano": "지어졌습니다",
+                "romanizacion": "jieojyeotseumnida",
+                "espanol": "fue construido"
+              },
+              { "id": "p3", "coreano": "읽혀요", "romanizacion": "ilkhyeoyo", "espanol": "se lee" },
+              {
+                "id": "p4",
+                "coreano": "보존되어야",
+                "romanizacion": "bojondeoeoya",
+                "espanol": "debe ser conservado"
+              }
+            ],
+            "explicacion": "Formas pasivas."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "문이 열___.",
+            "traduccion": "La puerta se abrió.",
+            "respuesta": "렸어요",
+            "alternativas": ["렸어요"],
+            "explicacion": "열리다 → 열렸어요."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Ese edificio fue construido el año pasado.",
+            "coreano": "그 건물은 작년에 지어졌습니다.",
+            "romanizacion": "geu geonmureun jaknyeone jieojyeotseumnida",
+            "pista": "짓다 → 지어지다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Patrimonio protegido",
+            "texto": "옛 건물들은 지금도 잘 보존되고 있습니다.\n이곳은 유네스코에 등록되었습니다.\n그래서 많은 사람들이 방문하고 있습니다.",
+            "traduccion": "Los edificios antiguos siguen siendo bien conservados.\nEste lugar fue registrado en la UNESCO.\nPor eso mucha gente lo visita.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo están los edificios antiguos?",
+                "opciones": ["Bien conservados", "Abandonados", "Demolidos"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 잘 보존되고 있습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Dónde fue registrado el lugar?",
+                "opciones": ["En la UNESCO", "En un museo", "En una escuela"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 유네스코에 등록되었습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la voz pasiva.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 그 건물은 작년에 지어졌습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ese edificio fue construido el año pasado.",
+                  "Ese edificio se derrumbó.",
+                  "Ese edificio es nuevo."
+                ],
+                "respuesta": "Ese edificio fue construido el año pasado.",
+                "explicacion": "지어지다 = ser construido."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 문이 열___.",
+                "tipo": "escribir",
+                "respuesta": "렸어요",
+                "explicacion": "열리다 → 열렸어요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe El patrimonio debe ser conservado en coreano",
+                "tipo": "escribir",
+                "respuesta": "문화유산은 보존되어야 합니다.",
+                "explicacion": "보존되다 + -어야 하다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 책은 많이 읽혀요.",
+                  "이 책은 많이 읽어요요.",
+                  "이 책은 많이 읽어졌어요."
+                ],
+                "respuesta": "이 책은 많이 읽혀요.",
+                "explicacion": "읽히다 es la pasiva de 읽다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

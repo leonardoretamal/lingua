@@ -1,0 +1,420 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "vida-sin-arrepentimientos",
+  "lecciones": [
+    {
+      "slug": "c1-vida-1-cuanto-mas",
+      "titulo": "Cuanto más",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-cuanto-mas-lsurok",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "공부할수록 재미있어요.",
+            "romanizacion": "gongbuhalsurok jaemiisseoyo",
+            "traduccion": "Cuanto más estudio, más divertido es.",
+            "nota": "-(으)ㄹ수록 = cuanto más.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "시간이 지날수록 보고 싶어요.",
+            "romanizacion": "sigani jinalsurok bogo sipeoyo",
+            "traduccion": "A medida que pasa el tiempo, más quiero verlo.",
+            "nota": "지나다 + -ㄹ수록.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "나이가 들수록 지혜로워집니다.",
+            "romanizacion": "naiga deulsurok jihyerowojimnida",
+            "traduccion": "A medida que uno envejece, se vuelve más sabio.",
+            "nota": "Expresa una correlación creciente.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "생각할수록 어려워요.",
+            "opciones": [
+              "Cuanto más lo pienso, más difícil es.",
+              "Es fácil pensarlo.",
+              "No lo pienso."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "생각하다 + -ㄹ수록."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "살아갈수록 후회가 줄어듭니다.",
+            "opciones": [
+              "A medida que uno vive, los arrepentimientos disminuyen.",
+              "Los arrepentimientos aumentan con la edad.",
+              "No hay arrepentimientos."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "살아가다 + -ㄹ수록."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "공부할수록",
+                "romanizacion": "gongbuhalsurok",
+                "espanol": "cuanto más estudio"
+              },
+              {
+                "id": "p2",
+                "coreano": "지날수록",
+                "romanizacion": "jinalsurok",
+                "espanol": "a medida que pasa"
+              },
+              {
+                "id": "p3",
+                "coreano": "들수록",
+                "romanizacion": "deulsurok",
+                "espanol": "a medida que entra/sube"
+              },
+              {
+                "id": "p4",
+                "coreano": "생각할수록",
+                "romanizacion": "saenggakhalsurok",
+                "espanol": "cuanto más pienso"
+              }
+            ],
+            "explicacion": "Verbo + -(으)ㄹ수록."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "공부할___ 재미있어요.",
+            "traduccion": "Cuanto más estudio, más divertido es.",
+            "respuesta": "수록",
+            "alternativas": ["수록"],
+            "explicacion": "공부하다 + -ㄹ수록."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "A medida que pasa el tiempo, más quiero verlo.",
+            "coreano": "시간이 지날수록 보고 싶어요.",
+            "romanizacion": "sigani jinalsurok bogo sipeoyo",
+            "pista": "지나다 + -ㄹ수록."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una vida sin arrepentimientos",
+            "texto": "나이가 들수록 후회하는 일이 줄어듭니다.\n경험이 많아질수록 선택이 쉬워집니다.\n그래서 지금 하는 일에 최선을 다해야 합니다.",
+            "traduccion": "A medida que uno envejece, disminuyen los arrepentimientos.\nCuanta más experiencia, más fáciles las decisiones.\nPor eso hay que dar lo mejor en lo que uno hace ahora.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué pasa con la edad?",
+                "opciones": [
+                  "Disminuyen los arrepentimientos",
+                  "Aumentan los arrepentimientos",
+                  "Nada cambia"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 나이가 들수록 후회하는 일이 줄어듭니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué pasa con más experiencia?",
+                "opciones": [
+                  "Las decisiones se hacen más fáciles",
+                  "Se vuelve más difícil",
+                  "No cambia"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 선택이 쉬워집니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ수록.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 공부할수록 재미있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cuanto más estudio, más divertido es.",
+                  "Estudiar es aburrido.",
+                  "No estudio."
+                ],
+                "respuesta": "Cuanto más estudio, más divertido es.",
+                "explicacion": "Correlación creciente."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 시간이 지날___ 보고 싶어요",
+                "tipo": "escribir",
+                "respuesta": "수록",
+                "explicacion": "-ㄹ수록."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Cuanto más lo pienso, más difícil es en coreano",
+                "tipo": "escribir",
+                "respuesta": "생각할수록 어려워요.",
+                "explicacion": "생각하다 + -ㄹ수록."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "나이가 들수록 지혜로워집니다.",
+                  "나이가 들으수록 지혜로워집니다.",
+                  "나이가 든수록 지혜로워집니다."
+                ],
+                "respuesta": "나이가 들수록 지혜로워집니다.",
+                "explicacion": "들다 termina en consonante: -ㄹ수록."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-vida-2-por-miedo-a",
+      "titulo": "Por miedo a",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-duda-lkka-bwa",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "늦을까 봐 일찍 출발했어요.",
+            "romanizacion": "neujeulkka bwa iljjik chulbalhaesseoyo",
+            "traduccion": "Salí temprano por miedo a llegar tarde.",
+            "nota": "-(으)ㄹ까 봐 = por miedo a que.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 올까 봐 우산을 챙겼어요.",
+            "romanizacion": "biga olkka bwa usaneul chaenggyeosseoyo",
+            "traduccion": "Llevé paraguas por miedo a que llueva.",
+            "nota": "오다 + -ㄹ까 봐.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "실수할까 봐 조심했어요.",
+            "romanizacion": "silsuhalkka bwa josimhaesseoyo",
+            "traduccion": "Tuve cuidado por miedo a equivocarme.",
+            "nota": "실수하다 = equivocarse.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "잊어버릴까 봐 메모했어요.",
+            "opciones": ["Anoté por miedo a olvidarlo.", "No anoté nada.", "Olvidé todo."],
+            "indiceCorrecto": 0,
+            "explicacion": "잊다 + -(으)ㄹ까 봐."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "후회할까 봐 신중하게 결정했어요.",
+            "opciones": [
+              "Decidí con cuidado por miedo a arrepentirme.",
+              "Decidí rápido.",
+              "No decidí."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "후회하다 + -(으)ㄹ까 봐."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "늦을까 봐",
+                "romanizacion": "neujeulkka bwa",
+                "espanol": "por miedo a llegar tarde"
+              },
+              {
+                "id": "p2",
+                "coreano": "올까 봐",
+                "romanizacion": "olkka bwa",
+                "espanol": "por miedo a que venga"
+              },
+              {
+                "id": "p3",
+                "coreano": "실수할까 봐",
+                "romanizacion": "silsuhalkka bwa",
+                "espanol": "por miedo a equivocarme"
+              },
+              {
+                "id": "p4",
+                "coreano": "후회할까 봐",
+                "romanizacion": "huhoehalkka bwa",
+                "espanol": "por miedo a arrepentirme"
+              }
+            ],
+            "explicacion": "-(으)ㄹ까 봐 con verbos y adjetivos."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "늦을까 ___ 일찍 출발했어요.",
+            "traduccion": "Salí temprano por miedo a llegar tarde.",
+            "respuesta": "봐",
+            "alternativas": ["봐"],
+            "explicacion": "-(으)ㄹ까 봐."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Tuve cuidado por miedo a equivocarme.",
+            "coreano": "실수할까 봐 조심했어요.",
+            "romanizacion": "silsuhalkka bwa josimhaesseoyo",
+            "pista": "실수하다 + -ㄹ까 봐."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Decisiones con cuidado",
+            "texto": "후회할까 봐 신중하게 결정했습니다.\n실수할까 봐 여러 번 확인했어요.\n그래서 지금은 후회가 없습니다.",
+            "traduccion": "Decidí con cuidado por miedo a arrepentirme.\nLo revisé varias veces por miedo a equivocarme.\nPor eso ahora no tengo arrepentimientos.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo decidió?",
+                "opciones": ["Con cuidado", "Con prisa", "Al azar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 신중하게 결정했습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo se siente ahora?",
+                "opciones": ["Sin arrepentimientos", "Arrepentido", "Confundido"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 지금은 후회가 없습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ까 봐.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 늦을까 봐 일찍 출발했어요?",
+                "tipo": "elegir",
+                "opciones": ["Salí temprano por miedo a llegar tarde.", "Salí tarde.", "No salí."],
+                "respuesta": "Salí temprano por miedo a llegar tarde.",
+                "explicacion": "Miedo preventivo."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 비가 올까 ___ 우산을 챙겼어요",
+                "tipo": "escribir",
+                "respuesta": "봐",
+                "explicacion": "-(으)ㄹ까 봐."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Anoté por miedo a olvidarlo en coreano",
+                "tipo": "escribir",
+                "respuesta": "잊어버릴까 봐 메모했어요.",
+                "explicacion": "잊다 + -(으)ㄹ까 봐."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "후회할까 봐 신중하게 결정했어요.",
+                  "후회하을까 봐 신중하게 결정했어요.",
+                  "후회했까 봐 신중하게 결정했어요."
+                ],
+                "respuesta": "후회할까 봐 신중하게 결정했어요.",
+                "explicacion": "후회하다 + -ㄹ까 봐."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

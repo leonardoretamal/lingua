@@ -1,0 +1,114 @@
+{
+  "slug": "coreano-c1",
+  "titulo": "Coreano C1",
+  "descripcion": "Coreano avanzado para hispanohablantes, en la línea de Sejong 5A y 5B (TOPIK 5).",
+  "sourceLanguage": "es",
+  "targetLanguage": "ko",
+  "targetLevel": "C1",
+  "unidades": [
+    {
+      "slug": "cambios-en-el-ocio",
+      "titulo": "Unidad 1: Cambios en el ocio",
+      "descripcion": "Analizar cómo cambia el tiempo libre en la sociedad moderna.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 1
+    },
+    {
+      "slug": "poblacion-y-hogares",
+      "titulo": "Unidad 2: Población y hogares",
+      "descripcion": "Hablar de demografía, familias y tipos de hogar.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 2
+    },
+    {
+      "slug": "donde-vivir",
+      "titulo": "Unidad 3: Dónde vivir",
+      "descripcion": "Comparar lugares para vivir y sus condiciones.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 3
+    },
+    {
+      "slug": "arquitectura-urbana",
+      "titulo": "Unidad 4: Arquitectura urbana",
+      "descripcion": "Describir edificios y el espacio de la ciudad.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 4
+    },
+    {
+      "slug": "ritos-de-paso",
+      "titulo": "Unidad 5: Ritos de paso",
+      "descripcion": "Hablar de ceremonias y etapas de la vida.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 5
+    },
+    {
+      "slug": "vida-sin-arrepentimientos",
+      "titulo": "Unidad 6: Una vida sin arrepentimientos",
+      "descripcion": "Reflexionar sobre decisiones y satisfacción personal.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 6
+    },
+    {
+      "slug": "el-ensayo-coreano",
+      "titulo": "Unidad 7: El ensayo coreano",
+      "descripcion": "Leer y comentar textos de opinión y ensayo.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 7
+    },
+    {
+      "slug": "palabras-que-cambian",
+      "titulo": "Unidad 8: Palabras que nacen y mueren",
+      "descripcion": "Hablar de neologismos y cambios en la lengua.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 8
+    },
+    {
+      "slug": "objetos-practicos",
+      "titulo": "Unidad 9: Objetos prácticos",
+      "descripcion": "Explicar inventos y objetos de la vida diaria.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 9
+    },
+    {
+      "slug": "ciencia-cotidiana",
+      "titulo": "Unidad 10: Ciencia cotidiana",
+      "descripcion": "Explicar fenómenos científicos con lenguaje claro.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 10
+    },
+    {
+      "slug": "economia-y-sociedad",
+      "titulo": "Unidad 11: Economía y sociedad",
+      "descripcion": "Comentar temas económicos y sociales actuales.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 11
+    },
+    {
+      "slug": "cultura-y-patrimonio",
+      "titulo": "Unidad 12: Cultura y patrimonio",
+      "descripcion": "Presentar patrimonio y tradiciones con registro formal.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 12
+    },
+    {
+      "slug": "prueba-nivel-c1",
+      "titulo": "Prueba de nivel C1",
+      "descripcion": "Evaluación final del nivel C1 que cubre todo el curso.",
+      "cefrLevel": "C1",
+      "topikLevel": 5,
+      "orden": 100
+    }
+  ]
+}

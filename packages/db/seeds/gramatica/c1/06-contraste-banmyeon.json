@@ -1,0 +1,39 @@
+{
+  "slug": "c1-contraste-banmyeon",
+  "nombre": "Mientras que: -는 반면(에)",
+  "cefrLevel": "C1",
+  "formula": "verbo + -는 반면(에) · adjetivo + -(으)ㄴ 반면(에) = mientras que",
+  "orden": 6,
+  "ejemplos": [
+    {
+      "coreano": "이 제품은 비싼 반면에 품질이 좋아요.",
+      "romanizacion": "i jepumeun bissan banmyeone pumjiri joayo",
+      "traduccion": "Este producto es caro, mientras que su calidad es buena."
+    },
+    {
+      "coreano": "도시는 편리한 반면에 시끄러워요.",
+      "romanizacion": "dosineun pyeollihan banmyeone sikkeureowoyo",
+      "traduccion": "La ciudad es cómoda, mientras que es ruidosa."
+    },
+    {
+      "coreano": "그는 말이 적은 반면에 행동이 빨라요.",
+      "romanizacion": "geuneun mari jeogeun banmyeone haengdongi ballayo",
+      "traduccion": "Él habla poco, mientras que actúa rápido."
+    }
+  ],
+  "excepciones": [
+    "Contrasta dos aspectos del mismo tema o de dos temas.",
+    "Registro más bien formal.",
+    "Con 이다 se usa -인 반면에."
+  ],
+  "comparacionEs": "Es el mientras que del español, contrastando dos caras.",
+  "comparacionEn": "It marks contrast: whereas, on the other hand.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 약은 효과가 빠른 반면에 부작용도 있어요.",
+      "romanizacion": "i yageun hyogwaga ppareun banmyeone bujagyongdo isseoyo",
+      "traduccion": "Este medicamento actúa rápido, mientras que también tiene efectos secundarios."
+    }
+  ],
+  "etimologia": "반면 viene del chino 反面 (otra cara): el otro lado del asunto."
+}

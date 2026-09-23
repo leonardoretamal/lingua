@@ -1,0 +1,39 @@
+{
+  "slug": "c1-segun-ttara",
+  "nombre": "Conforme a, a medida que: -에 따라",
+  "cefrLevel": "C1",
+  "formula": "sustantivo + 에 따라 = según, conforme a, a medida que",
+  "orden": 14,
+  "ejemplos": [
+    {
+      "coreano": "날씨에 따라 기분이 달라져요.",
+      "romanizacion": "nalssie ttara gibuni dallajyeoyo",
+      "traduccion": "Según el clima, cambia el ánimo."
+    },
+    {
+      "coreano": "시간이 지남에 따라 생각이 변했어요.",
+      "romanizacion": "sigani jiname ttara saenggagi byeonhaesseoyo",
+      "traduccion": "A medida que pasó el tiempo, cambió mi opinión."
+    },
+    {
+      "coreano": "규칙에 따라 행동하세요.",
+      "romanizacion": "gyuchige ttara haengdonghaseyo",
+      "traduccion": "Actúe conforme a las reglas."
+    }
+  ],
+  "excepciones": [
+    "Puede indicar consecuencia (a medida que) o conformidad (conforme a).",
+    "Con -에 따라도 se añade el matiz de también.",
+    "No confundir con -에 따르면, que cita una fuente."
+  ],
+  "comparacionEs": "Es el según o conforme a del español, según cambie o disponga algo.",
+  "comparacionEn": "It means according to or as something changes.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "경제가 발전함에 따라 생활도 나아졌습니다.",
+      "romanizacion": "gyeongjega baljeonhame ttara saenghwaldo naajyeotseumnida",
+      "traduccion": "A medida que la economía se desarrolló, la vida mejoró."
+    }
+  ],
+  "etimologia": "따르다 (seguir) con 에: siguiendo a ese criterio o cambio."
+}

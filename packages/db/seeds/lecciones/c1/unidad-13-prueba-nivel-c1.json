@@ -1,0 +1,254 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "prueba-nivel-c1",
+  "lecciones": [
+    {
+      "slug": "prueba-nivel-c1",
+      "titulo": "Prueba de nivel C1",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "prueba-nivel",
+      "reglaSlug": "c1-registro-formal",
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Prueba de nivel C1: demuestra que dominas todo el curso. Responde lo que aprendiste en las doce unidades.",
+            "preguntas": [
+              {
+                "id": "u1a",
+                "enunciado": "¿Qué significa 그 사람이 거짓말을 할 리가 없어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No puede ser que esa persona mienta.",
+                  "Esa persona miente siempre.",
+                  "Esa persona dice la verdad."
+                ],
+                "respuesta": "No puede ser que esa persona mienta.",
+                "explicacion": "-(으)ㄹ 리가 없다."
+              },
+              {
+                "id": "u1b",
+                "enunciado": "Escribe Parece que está lloviendo en coreano",
+                "tipo": "escribir",
+                "respuesta": "비가 오나 봐요.",
+                "explicacion": "-나 보다."
+              },
+              {
+                "id": "u2a",
+                "enunciado": "¿Qué significa 인구가 줄어들지도 몰라요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Puede que la población disminuya.",
+                  "La población aumentó.",
+                  "No hay población."
+                ],
+                "respuesta": "Puede que la población disminuya.",
+                "explicacion": "-(으)ㄹ지도 모르다."
+              },
+              {
+                "id": "u2b",
+                "enunciado": "Completa: 이제 기다릴 수밖에 ___",
+                "tipo": "escribir",
+                "respuesta": "없어요",
+                "explicacion": "-을 수밖에 없다."
+              },
+              {
+                "id": "u3a",
+                "enunciado": "¿Qué significa 기다리다 못해 먼저 갔어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "De tanto esperar, me fui primero.",
+                  "Esperé y me quedé.",
+                  "No esperé."
+                ],
+                "respuesta": "De tanto esperar, me fui primero.",
+                "explicacion": "-다 못해."
+              },
+              {
+                "id": "u3b",
+                "enunciado": "Escribe Parece que ese barrio es tranquilo en coreano",
+                "tipo": "escribir",
+                "respuesta": "그 동네는 조용한 듯해요.",
+                "explicacion": "-(으)ㄴ 듯하다."
+              },
+              {
+                "id": "u4a",
+                "enunciado": "¿Qué significa 도시는 편리한 반면에 시끄러워요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La ciudad es cómoda, mientras que es ruidosa.",
+                  "La ciudad es cómoda y silenciosa.",
+                  "La ciudad no es cómoda."
+                ],
+                "respuesta": "La ciudad es cómoda, mientras que es ruidosa.",
+                "explicacion": "-는 반면(에)."
+              },
+              {
+                "id": "u4b",
+                "enunciado": "Escribe Debido al incendio el edificio se derrumbó en coreano",
+                "tipo": "escribir",
+                "respuesta": "화재로 인해 건물이 무너졌습니다.",
+                "explicacion": "(으)로 인해."
+              },
+              {
+                "id": "u5a",
+                "enunciado": "¿Qué significa 고맙기는커녕 화를 냈어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Lejos de agradecer, se enojó.",
+                  "Agradeció y se enojó.",
+                  "No pasó nada."
+                ],
+                "respuesta": "Lejos de agradecer, se enojó.",
+                "explicacion": "-기는커녕."
+              },
+              {
+                "id": "u5b",
+                "enunciado": "Completa: 눈물이 날 ___ 웃었어요",
+                "tipo": "escribir",
+                "respuesta": "정도로",
+                "explicacion": "-(으)ㄹ 정도로."
+              },
+              {
+                "id": "u6a",
+                "enunciado": "¿Qué significa 공부할수록 재미있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cuanto más estudio, más divertido es.",
+                  "Estudiar es aburrido.",
+                  "No estudio."
+                ],
+                "respuesta": "Cuanto más estudio, más divertido es.",
+                "explicacion": "-(으)ㄹ수록."
+              },
+              {
+                "id": "u6b",
+                "enunciado": "Escribe Salí temprano por miedo a llegar tarde en coreano",
+                "tipo": "escribir",
+                "respuesta": "늦을까 봐 일찍 출발했어요.",
+                "explicacion": "-(으)ㄹ까 봐."
+              },
+              {
+                "id": "u7a",
+                "enunciado": "¿Qué significa 노력했음에도 불구하고 실패했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A pesar de que me esforcé, fracasé.",
+                  "Me esforcé y triunfé.",
+                  "No me esforcé."
+                ],
+                "respuesta": "A pesar de que me esforcé, fracasé.",
+                "explicacion": "-음에도 불구하고."
+              },
+              {
+                "id": "u7b",
+                "enunciado": "Escribe Que nazcan palabras nuevas es natural en coreano",
+                "tipo": "escribir",
+                "respuesta": "새로운 말이 생겨남은 자연스러운 일입니다.",
+                "explicacion": "-(으)ㅁ."
+              },
+              {
+                "id": "u8a",
+                "enunciado": "¿Qué significa 뉴스에 따르면 내일 비가 온다고 합니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Según las noticias, mañana lloverá.",
+                  "Las noticias no hablan del clima.",
+                  "Mañana no lloverá."
+                ],
+                "respuesta": "Según las noticias, mañana lloverá.",
+                "explicacion": "-에 따르면."
+              },
+              {
+                "id": "u8b",
+                "enunciado": "Completa: 시간이 지남에 ___ 생각이 변했어요",
+                "tipo": "escribir",
+                "respuesta": "따라",
+                "explicacion": "-에 따라."
+              },
+              {
+                "id": "u9a",
+                "enunciado": "¿Qué significa 스마트폰이 생긴 이래로 생활이 편해졌습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Desde que apareció el smartphone, la vida se volvió cómoda.",
+                  "El smartphone no cambió nada.",
+                  "La vida es igual."
+                ],
+                "respuesta": "Desde que apareció el smartphone, la vida se volvió cómoda.",
+                "explicacion": "-(으)ㄴ 이래로."
+              },
+              {
+                "id": "u9b",
+                "enunciado": "Completa: 해가 질 ___ 집에 도착했어요",
+                "tipo": "escribir",
+                "respuesta": "무렵",
+                "explicacion": "-(으)ㄹ 무렵."
+              },
+              {
+                "id": "u10a",
+                "enunciado": "¿Qué significa 인터넷을 통해서 정보를 얻어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Obtengo información a través de internet.",
+                  "No uso internet.",
+                  "La información llega sola."
+                ],
+                "respuesta": "Obtengo información a través de internet.",
+                "explicacion": "-을 통해(서)."
+              },
+              {
+                "id": "u10b",
+                "enunciado": "Escribe Decidimos con base en los resultados del estudio en coreano",
+                "tipo": "escribir",
+                "respuesta": "조사 결과를 토대로 결정했습니다.",
+                "explicacion": "-을 토대로."
+              },
+              {
+                "id": "u11a",
+                "enunciado": "¿Qué significa 경제가 좋아지기는 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La economía mejoró, sí (pero...).",
+                  "La economía no mejoró.",
+                  "La economía empeoró."
+                ],
+                "respuesta": "La economía mejoró, sí (pero...).",
+                "explicacion": "-기는 하다."
+              },
+              {
+                "id": "u11b",
+                "enunciado": "Escribe Cualquiera puede participar en coreano",
+                "tipo": "escribir",
+                "respuesta": "누구든지 참가할 수 있습니다.",
+                "explicacion": "-든지."
+              },
+              {
+                "id": "u12a",
+                "enunciado": "¿Qué significa 이 정책은 효과가 있으므로 계속해야 합니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como esta política es eficaz, debe continuar.",
+                  "La política no es eficaz.",
+                  "La política terminó."
+                ],
+                "respuesta": "Como esta política es eficaz, debe continuar.",
+                "explicacion": "-(으)므로."
+              },
+              {
+                "id": "u12b",
+                "enunciado": "Escribe Ese edificio fue construido el año pasado en coreano",
+                "tipo": "escribir",
+                "respuesta": "그 건물은 작년에 지어졌습니다.",
+                "explicacion": "Pasiva 지어지다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

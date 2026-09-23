@@ -1,0 +1,39 @@
+{
+  "slug": "c1-inferencia-na-boda",
+  "nombre": "Deducción a partir de indicios: -나 보다",
+  "cefrLevel": "C1",
+  "formula": "verbo + -나 보다 · adjetivo + -(으)ㄴ가 보다 = parece que, por lo visto",
+  "orden": 1,
+  "ejemplos": [
+    {
+      "coreano": "비가 오나 봐요.",
+      "romanizacion": "biga ona bwayo",
+      "traduccion": "Parece que está lloviendo."
+    },
+    {
+      "coreano": "그 사람은 바쁜가 봐요.",
+      "romanizacion": "geu sarameun bappeunga bwayo",
+      "traduccion": "Por lo visto está ocupado."
+    },
+    {
+      "coreano": "학생이 많이 왔나 봐요.",
+      "romanizacion": "haksaengi mani wana bwayo",
+      "traduccion": "Parece que vinieron muchos estudiantes."
+    }
+  ],
+  "excepciones": [
+    "Con verbos se usa -나 보다 y con adjetivos -(으)ㄴ가 보다.",
+    "Expresa una deducción por lo que se observa, no una certeza.",
+    "No confundir con -는 것 같다, más general."
+  ],
+  "comparacionEs": "Es el parece que o por lo visto del español, deducido de los indicios.",
+  "comparacionEn": "It marks an inference from evidence: it seems that, apparently.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "요즘 일이 많은가 봐요.",
+      "romanizacion": "yojeum iri manheunga bwayo",
+      "traduccion": "Por lo visto estos días tiene mucho trabajo."
+    }
+  ],
+  "etimologia": "보다 significa ver; -나 보다 es ver que algo parece ser así."
+}

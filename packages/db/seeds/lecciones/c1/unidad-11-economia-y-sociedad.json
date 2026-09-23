@@ -1,0 +1,416 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "economia-y-sociedad",
+  "lecciones": [
+    {
+      "slug": "c1-economia-1-si-pero",
+      "titulo": "Sí, pero",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-enfasis-gineun",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "경제가 좋아지기는 했어요.",
+            "romanizacion": "gyeongjega joajigineun haesseoyo",
+            "traduccion": "La economía mejoró, sí (pero...).",
+            "nota": "-기는 하다 concede con reserva.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물가가 오르기는 했지만 소득은 그대로예요.",
+            "romanizacion": "mulgaga oreugineun haetjiman sodeukeun geudaeroyeyo",
+            "traduccion": "Los precios subieron, sí, pero el ingreso sigue igual.",
+            "nota": "물가 = precios, 소득 = ingreso.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "정책이 효과가 있기는 합니다.",
+            "romanizacion": "jeongchaegi hyogwaga itgineun hamnida",
+            "traduccion": "La política tiene efecto, sí.",
+            "nota": "Reconoce antes de matizar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "성장하기는 했는데 빈부 격차가 큽니다.",
+            "opciones": [
+              "Creció, sí, pero la brecha es grande.",
+              "Creció y no hay problemas.",
+              "No creció."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Concede y contrasta."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "일자리가 늘기는 했지만 질이 낮습니다.",
+            "opciones": [
+              "Los empleos aumentaron, sí, pero su calidad es baja.",
+              "No hay empleos.",
+              "La calidad es buena."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "질 = calidad."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "좋아지기는",
+                "romanizacion": "joajigineun",
+                "espanol": "mejoró, sí"
+              },
+              {
+                "id": "p2",
+                "coreano": "오르기는",
+                "romanizacion": "oreugineun",
+                "espanol": "subió, sí"
+              },
+              {
+                "id": "p3",
+                "coreano": "있기는",
+                "romanizacion": "itgineun",
+                "espanol": "hay/tiene, sí"
+              },
+              {
+                "id": "p4",
+                "coreano": "늘기는",
+                "romanizacion": "neulgineun",
+                "espanol": "aumentó, sí"
+              }
+            ],
+            "explicacion": "Verbo o adjetivo + -기는 하다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "경제가 좋아지___ 했어요.",
+            "traduccion": "La economía mejoró, sí.",
+            "respuesta": "기는",
+            "alternativas": ["기는"],
+            "explicacion": "좋아지다 + -기는 하다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Los precios subieron, sí, pero el ingreso sigue igual.",
+            "coreano": "물가가 오르기는 했지만 소득은 그대로예요.",
+            "romanizacion": "mulgaga oreugineun haetjiman sodeukeun geudaeroyeyo",
+            "pista": "오르다 + -기는 했지만."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La economía actual",
+            "texto": "한국 경제는 성장하기는 했습니다.\n그러나 청년 실업이 여전히 심각합니다.\n정책이 효과가 있기는 하지만 더 필요합니다.",
+            "traduccion": "La economía coreana creció, sí.\nSin embargo, el desempleo juvenil sigue siendo grave.\nLa política tiene efecto, sí, pero se necesita más.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué pasó con la economía?",
+                "opciones": ["Creció", "Se estancó", "Cayó"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 성장하기는 했습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué sigue siendo grave?",
+                "opciones": ["El desempleo juvenil", "El clima", "La cultura"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 청년 실업이 심각합니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -기는 하다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 경제가 좋아지기는 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La economía mejoró, sí (pero...).",
+                  "La economía no mejoró.",
+                  "La economía empeoró."
+                ],
+                "respuesta": "La economía mejoró, sí (pero...).",
+                "explicacion": "Concede con reserva."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 물가가 오르___ 했지만 소득은 그대로예요",
+                "tipo": "escribir",
+                "respuesta": "기는",
+                "explicacion": "-기는 하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe La política tiene efecto, sí en coreano",
+                "tipo": "escribir",
+                "respuesta": "정책이 효과가 있기는 합니다.",
+                "explicacion": "있다 + -기는 하다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "일자리가 늘기는 했지만 질이 낮습니다.",
+                  "일자리가 늘기기는 했지만 질이 낮습니다.",
+                  "일자리가 늘기는 질이 낮습니다."
+                ],
+                "respuesta": "일자리가 늘기는 했지만 질이 낮습니다.",
+                "explicacion": "늘다 + -기는 하다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-economia-2-cualquiera",
+      "titulo": "Cualquiera que",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-cualquiera-deunji",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 오든지 안 오든지 갈 거예요.",
+            "romanizacion": "biga odeunji an odeunji gal geoyeyo",
+            "traduccion": "Llueva o no, iré.",
+            "nota": "-든지 = ya sea que, cualquiera.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "누구든지 참가할 수 있습니다.",
+            "romanizacion": "nugudeunji chamgahal su itseumnida",
+            "traduccion": "Cualquiera puede participar.",
+            "nota": "누구든지 = cualquiera.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "무엇을 먹든지 괜찮아요.",
+            "romanizacion": "mueoseul meokdeunji gwaenchanayo",
+            "traduccion": "No importa qué coma.",
+            "nota": "Indiferencia ante la opción.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어디에 가든지 연락하세요.",
+            "opciones": ["Vaya donde vaya, avise.", "No avise nunca.", "Solo avise en casa."],
+            "indiceCorrecto": 0,
+            "explicacion": "어디든지 = donde sea."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "경제가 좋든지 나쁘든지 국민은 영향을 받습니다.",
+            "opciones": [
+              "Sea la economía buena o mala, el pueblo recibe el impacto.",
+              "La economía no importa.",
+              "El pueblo no cambia."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Opción admitida."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "오든지",
+                "romanizacion": "odeunji",
+                "espanol": "venga o no"
+              },
+              {
+                "id": "p2",
+                "coreano": "누구든지",
+                "romanizacion": "nugudeunji",
+                "espanol": "cualquiera"
+              },
+              {
+                "id": "p3",
+                "coreano": "먹든지",
+                "romanizacion": "meokdeunji",
+                "espanol": "coma lo que coma"
+              },
+              {
+                "id": "p4",
+                "coreano": "가든지",
+                "romanizacion": "gadeunji",
+                "espanol": "vaya donde vaya"
+              }
+            ],
+            "explicacion": "Verbo + -든지."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "비가 오든지 안 ___ 갈 거예요.",
+            "traduccion": "Llueva o no, iré.",
+            "respuesta": "오든지",
+            "alternativas": ["오든지"],
+            "explicacion": "오다 + -든지 (repetido)."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Cualquiera puede participar.",
+            "coreano": "누구든지 참가할 수 있습니다.",
+            "romanizacion": "nugudeunji chamgahal su itseumnida",
+            "pista": "누구 + 든지."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La sociedad",
+            "texto": "경제가 좋든지 나쁘든지 사람들은 살아갑니다.\n누구든지 어려운 시기를 겪습니다.\n그러나 무엇이든지 노력하면 길이 있습니다.",
+            "traduccion": "Sea la economía buena o mala, la gente sigue viviendo.\nCualquiera pasa por tiempos difíciles.\nPero pase lo que pase, si uno se esfuerza hay camino.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué pasa aunque la economía cambie?",
+                "opciones": ["La gente sigue viviendo", "Nadie trabaja", "Todo se detiene"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 사람들은 살아갑니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hay si uno se esfuerza?",
+                "opciones": ["Un camino", "Un premio", "Un descanso"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 길이 있습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -든지.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 누구든지 참가할 수 있습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cualquiera puede participar.",
+                  "Solo los expertos participan.",
+                  "Nadie participa."
+                ],
+                "respuesta": "Cualquiera puede participar.",
+                "explicacion": "Indiferencia ante la opción."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 무엇을 먹___ 괜찮아요",
+                "tipo": "escribir",
+                "respuesta": "든지",
+                "explicacion": "Verbo + -든지."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Vaya donde vaya, avise en coreano",
+                "tipo": "escribir",
+                "respuesta": "어디에 가든지 연락하세요.",
+                "explicacion": "가다 + -든지."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "비가 오든지 안 오든지 갈 거예요.",
+                  "비가 오든지 안 오든 갈 거예요.",
+                  "비가 왔든지 안 왔든지 갈 거예요."
+                ],
+                "respuesta": "비가 오든지 안 오든지 갈 거예요.",
+                "explicacion": "Verbo en presente + -든지."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

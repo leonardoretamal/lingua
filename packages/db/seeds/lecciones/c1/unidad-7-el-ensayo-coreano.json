@@ -1,0 +1,415 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "el-ensayo-coreano",
+  "lecciones": [
+    {
+      "slug": "c1-ensayo-1-a-pesar-de",
+      "titulo": "A pesar de",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-concesion-eum-edo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "노력했음에도 불구하고 실패했어요.",
+            "romanizacion": "noryeokhaesseumedo bulguhago silpaehaesseoyo",
+            "traduccion": "A pesar de que me esforcé, fracasé.",
+            "nota": "-음에도 불구하고 = a pesar de (formal).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 왔음에도 불구하고 경기는 계속됐습니다.",
+            "romanizacion": "biga wasseumedo bulguhago gyeonggineun gyesokdwaetseumnida",
+            "traduccion": "A pesar de que llovió, el partido continuó.",
+            "nota": "경기 = partido.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "여러 문제에도 불구하고 일정이 유지됐습니다.",
+            "romanizacion": "yeoreo munjedo bulguhago iljeongi yujidwaetseumnida",
+            "traduccion": "A pesar de varios problemas, el plan se mantuvo.",
+            "nota": "Con sustantivos: N에도 불구하고.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어려움에도 불구하고 성공했어요.",
+            "opciones": [
+              "A pesar de las dificultades, tuvo éxito.",
+              "No tuvo éxito.",
+              "No hubo dificultades."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "N에도 불구하고."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "많은 반대에도 불구하고 결정을 밀어붙였습니다.",
+            "opciones": [
+              "A pesar de mucha oposición, impuso la decisión.",
+              "No hubo oposición.",
+              "Cambió de decisión."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "반대 = oposición."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "노력했음에도",
+                "romanizacion": "noryeokhaesseumedo",
+                "espanol": "a pesar de que me esforcé"
+              },
+              {
+                "id": "p2",
+                "coreano": "비가 왔음에도",
+                "romanizacion": "biga wasseumedo",
+                "espanol": "a pesar de que llovió"
+              },
+              {
+                "id": "p3",
+                "coreano": "문제에도",
+                "romanizacion": "munjedo",
+                "espanol": "a pesar de los problemas"
+              },
+              {
+                "id": "p4",
+                "coreano": "반대에도",
+                "romanizacion": "bandaedo",
+                "espanol": "a pesar de la oposición"
+              }
+            ],
+            "explicacion": "-음에도 불구하고 con verbos y N에도 불구하고 con sustantivos."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "노력했음에도 ___ 실패했어요.",
+            "traduccion": "A pesar de que me esforcé, fracasé.",
+            "respuesta": "불구하고",
+            "alternativas": ["불구하고"],
+            "explicacion": "-음에도 불구하고."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "A pesar de las dificultades, tuvo éxito.",
+            "coreano": "어려움에도 불구하고 성공했어요.",
+            "romanizacion": "eoryeoumedo bulguhago seonggonghaesseoyo",
+            "pista": "어려움 + 에도 불구하고."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un ensayo",
+            "texto": "한국은 자원이 부족함에도 불구하고 빠르게 성장했습니다.\n어려운 역사에도 불구하고 국민들은 희망을 잃지 않았습니다.\n이 점이 매우 인상적입니다.",
+            "traduccion": "Corea creció rápidamente a pesar de que tiene pocos recursos.\nA pesar de una historia difícil, el pueblo no perdió la esperanza.\nEste punto es muy impresionante.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué pasó a pesar de la falta de recursos?",
+                "opciones": ["Creció rápido", "Se estancó", "Perdió todo"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 빠르게 성장했습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué no perdió el pueblo?",
+                "opciones": ["La esperanza", "El trabajo", "La casa"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 희망을 잃지 않았습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -음에도 불구하고.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 노력했음에도 불구하고 실패했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A pesar de que me esforcé, fracasé.",
+                  "Me esforcé y triunfé.",
+                  "No me esforcé."
+                ],
+                "respuesta": "A pesar de que me esforcé, fracasé.",
+                "explicacion": "Concesión formal."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 노력했음에도 ___ 실패했어요",
+                "tipo": "escribir",
+                "respuesta": "불구하고",
+                "explicacion": "-음에도 불구하고."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe A pesar de que llovió, el partido continuó en coreano",
+                "tipo": "escribir",
+                "respuesta": "비가 왔음에도 불구하고 경기는 계속됐습니다.",
+                "explicacion": "왔다 + -음에도 불구하고."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "어려움에도 불구하고 성공했어요.",
+                  "어려움음에도 불구하고 성공했어요.",
+                  "어려웠음에도 불구하고 성공했어요."
+                ],
+                "respuesta": "어려움에도 불구하고 성공했어요.",
+                "explicacion": "Sustantivo + 에도 불구하고."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-ensayo-2-nominalizacion-formal",
+      "titulo": "Nominalización formal",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-nominal-eum",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그의 성공은 노력의 결과임이 분명합니다.",
+            "romanizacion": "geuui seonggongeun noryeogui gyeolgwaimi bunmyeonghamnida",
+            "traduccion": "Es claro que su éxito es resultado del esfuerzo.",
+            "nota": "-(으)ㅁ nominaliza en registro escrito.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "경제가 발전함에 따라 생활이 나아졌습니다.",
+            "romanizacion": "gyeongjega baljeonhame ttara saenghwari naajyeotseumnida",
+            "traduccion": "A medida que la economía se desarrolló, la vida mejoró.",
+            "nota": "-(으)ㅁ에 따라.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 사실이 중요함을 강조하고 싶습니다.",
+            "romanizacion": "i sasiri jungyohameul gangjohago sipeumnida",
+            "traduccion": "Quiero enfatizar que este hecho es importante.",
+            "nota": "중요하다 → 중요함.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "연구 결과가 발표됨에 따라 논의가 시작됐습니다.",
+            "opciones": [
+              "Al anunciarse los resultados, comenzó el debate.",
+              "La investigación no terminó.",
+              "No hubo debate."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "발표되다 + -ㅁ에 따라."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그가 떠남을 모두가 아쉬워했습니다.",
+            "opciones": ["Todos lamentaron que se fuera.", "Nadie notó su partida.", "Se quedó."],
+            "indiceCorrecto": 0,
+            "explicacion": "떠나다 → 떠남."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "중요함",
+                "romanizacion": "jungyoham",
+                "espanol": "el que sea importante"
+              },
+              {
+                "id": "p2",
+                "coreano": "발전함",
+                "romanizacion": "baljeonham",
+                "espanol": "el desarrollo"
+              },
+              { "id": "p3", "coreano": "떠남", "romanizacion": "tteonam", "espanol": "la partida" },
+              {
+                "id": "p4",
+                "coreano": "결과임",
+                "romanizacion": "gyeolgwaim",
+                "espanol": "el ser resultado"
+              }
+            ],
+            "explicacion": "-(으)ㅁ crea sustantivos formales."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "경제가 발전함에 ___ 생활이 나아졌습니다.",
+            "traduccion": "A medida que la economía se desarrolló, la vida mejoró.",
+            "respuesta": "따라",
+            "alternativas": ["따라"],
+            "explicacion": "-음에 따라."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Quiero enfatizar que este hecho es importante.",
+            "coreano": "이 사실이 중요함을 강조하고 싶습니다.",
+            "romanizacion": "i sasiri jungyohameul gangjohago sipeumnida",
+            "pista": "중요하다 + -ㅁ을."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Ensayo sobre el cambio",
+            "texto": "사회가 변함에 따라 언어도 변합니다.\n새로운 말이 생겨남은 자연스러운 일입니다.\n그러나 옛말이 사라짐을 아쉬워하는 사람도 많습니다.",
+            "traduccion": "A medida que la sociedad cambia, la lengua también.\nQue nazcan palabras nuevas es algo natural.\nPero muchos lamentan que las palabras antiguas desaparezcan.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué cambia junto con la sociedad?",
+                "opciones": ["La lengua", "El clima", "La economía"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 언어도 변합니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué lamentan algunas personas?",
+                "opciones": [
+                  "Que desaparezcan palabras antiguas",
+                  "Que nazcan palabras",
+                  "Que cambie la sociedad"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 옛말이 사라짐을 아쉬워합니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㅁ.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 그의 성공은 노력의 결과임이 분명합니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Es claro que su éxito es resultado del esfuerzo.",
+                  "Su éxito fue casualidad.",
+                  "No tuvo éxito."
+                ],
+                "respuesta": "Es claro que su éxito es resultado del esfuerzo.",
+                "explicacion": "Nominalización formal."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 경제가 발전함에 ___ 생활이 나아졌습니다",
+                "tipo": "escribir",
+                "respuesta": "따라",
+                "explicacion": "-음에 따라."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Que nazcan palabras nuevas es natural en coreano",
+                "tipo": "escribir",
+                "respuesta": "새로운 말이 생겨남은 자연스러운 일입니다.",
+                "explicacion": "생겨나다 + -ㅁ."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그가 떠남을 모두가 아쉬워했습니다.",
+                  "그가 떠나음을 모두가 아쉬워했습니다.",
+                  "그가 떠났음을 모두가 아쉬워했습니다."
+                ],
+                "respuesta": "그가 떠남을 모두가 아쉬워했습니다.",
+                "explicacion": "떠나다 → 떠남."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

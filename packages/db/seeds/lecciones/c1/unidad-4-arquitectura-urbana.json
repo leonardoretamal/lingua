@@ -1,0 +1,420 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "arquitectura-urbana",
+  "lecciones": [
+    {
+      "slug": "c1-ciudad-1-mientras-que",
+      "titulo": "Mientras que",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-contraste-banmyeon",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 건물은 오래된 반면에 잘 관리되어 있어요.",
+            "romanizacion": "i geonmureun oraedoen banmyeone jal gwallidoeeo isseoyo",
+            "traduccion": "Este edificio es antiguo, mientras que está bien cuidado.",
+            "nota": "-는 반면(에) contrasta dos caras.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "도시는 편리한 반면에 시끄러워요.",
+            "romanizacion": "dosineun pyeollihan banmyeone sikkeureowoyo",
+            "traduccion": "La ciudad es cómoda, mientras que es ruidosa.",
+            "nota": "편리하다 = cómodo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 제품은 비싼 반면에 품질이 좋아요.",
+            "romanizacion": "i jepumeun bissan banmyeone pumjiri joayo",
+            "traduccion": "Este producto es caro, mientras que su calidad es buena.",
+            "nota": "품질 = calidad.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 다리는 짧은 반면에 튼튼합니다.",
+            "opciones": [
+              "Este puente es corto, mientras que es resistente.",
+              "El puente es largo y frágil.",
+              "El puente se cayó."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "짧다 + -(으)ㄴ 반면에."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아파트는 편한 반면에 이웃과 멀어요.",
+            "opciones": [
+              "El apartamento es cómodo, mientras que uno se aleja de los vecinos.",
+              "El apartamento es incómodo.",
+              "Los vecinos son cercanos."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Contraste entre comodidad y distancia."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "오래된 반면에",
+                "romanizacion": "oraedoen banmyeone",
+                "espanol": "es antiguo, mientras que"
+              },
+              {
+                "id": "p2",
+                "coreano": "편리한 반면에",
+                "romanizacion": "pyeollihan banmyeone",
+                "espanol": "es cómodo, mientras que"
+              },
+              {
+                "id": "p3",
+                "coreano": "비싼 반면에",
+                "romanizacion": "bissan banmyeone",
+                "espanol": "es caro, mientras que"
+              },
+              {
+                "id": "p4",
+                "coreano": "조용한 반면에",
+                "romanizacion": "joyonghan banmyeone",
+                "espanol": "es tranquilo, mientras que"
+              }
+            ],
+            "explicacion": "Adjetivo + -(으)ㄴ 반면(에)."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "이 건물은 오래된 ___ 잘 관리되어 있어요.",
+            "traduccion": "Este edificio es antiguo, mientras que está bien cuidado.",
+            "respuesta": "반면에",
+            "alternativas": ["반면에"],
+            "explicacion": "오래되다 + -(으)ㄴ 반면에."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "La ciudad es cómoda, mientras que es ruidosa.",
+            "coreano": "도시는 편리한 반면에 시끄러워요.",
+            "romanizacion": "dosineun pyeollihan banmyeone sikkeureowoyo",
+            "pista": "편리하다 + -(으)ㄴ 반면에."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La ciudad y el campo",
+            "texto": "도시는 편리한 반면에 공기가 나쁩니다.\n시골은 조용한 반면에 교통이 불편합니다.\n저는 두 곳의 장점을 모두 누리고 싶습니다.",
+            "traduccion": "La ciudad es cómoda, mientras que el aire es malo.\nEl campo es tranquilo, mientras que el transporte es incómodo.\nQuiero disfrutar las ventajas de ambos lugares.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué lado negativo tiene la ciudad?",
+                "opciones": ["El aire malo", "El ruido del campo", "La falta de trabajo"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 공기가 나쁩니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué lado negativo tiene el campo?",
+                "opciones": ["El transporte incómodo", "El aire malo", "El ruido"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 교통이 불편합니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -는 반면(에).",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 도시는 편리한 반면에 시끄러워요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La ciudad es cómoda, mientras que es ruidosa.",
+                  "La ciudad es cómoda y silenciosa.",
+                  "La ciudad no es cómoda."
+                ],
+                "respuesta": "La ciudad es cómoda, mientras que es ruidosa.",
+                "explicacion": "Contraste."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이 건물은 오래된 ___ 잘 관리되어 있어요",
+                "tipo": "escribir",
+                "respuesta": "반면에",
+                "explicacion": "-(으)ㄴ 반면에."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Este producto es caro, mientras que su calidad es buena en coreano",
+                "tipo": "escribir",
+                "respuesta": "이 제품은 비싼 반면에 품질이 좋아요.",
+                "explicacion": "비싸다 + -(으)ㄴ 반면에."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "아파트는 편한 반면에 이웃과 멀어요.",
+                  "아파트는 편리한 반면에 이웃과 멀어요.",
+                  "아파트는 편하은 반면에 이웃과 멀어요."
+                ],
+                "respuesta": "아파트는 편한 반면에 이웃과 멀어요.",
+                "explicacion": "편하다 → 편한 반면에."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-ciudad-2-debido-a",
+      "titulo": "Debido a",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-causa-ro-inhae",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "폭설로 인해서 많은 피해가 발생했습니다.",
+            "romanizacion": "pokseollo Inhaeseo manheun pihaega balsaenghaetseumnida",
+            "traduccion": "Debido a las nevadas fuertes se produjeron muchos daños.",
+            "nota": "(으)로 인해(서) = debido a (registro formal).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 사고로 인해 교통이 막혔어요.",
+            "romanizacion": "geu sagoro inhae gyotongi makhyeosseoyo",
+            "traduccion": "A causa de ese accidente se atascó el tráfico.",
+            "nota": "사고 = accidente.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "화재로 인해 건물이 무너졌습니다.",
+            "romanizacion": "hwajaero inhae geonmuri muneojyeotseumnida",
+            "traduccion": "Debido al incendio el edificio se derrumbó.",
+            "nota": "화재 = incendio.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "공사로 인해서 길이 막혔습니다.",
+            "opciones": [
+              "Debido a las obras la calle se atascó.",
+              "La calle está libre.",
+              "Las obras terminaron."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "공사 = obras."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "개발로 인해 예전 건물들이 사라졌어요.",
+            "opciones": [
+              "Debido al desarrollo desaparecieron edificios antiguos.",
+              "Los edificios antiguos se conservaron.",
+              "No hubo desarrollo."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "개발 = desarrollo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "폭설로 인해",
+                "romanizacion": "pokseollo inhae",
+                "espanol": "debido a la nevada"
+              },
+              {
+                "id": "p2",
+                "coreano": "사고로 인해",
+                "romanizacion": "sagoro inhae",
+                "espanol": "a causa del accidente"
+              },
+              {
+                "id": "p3",
+                "coreano": "화재로 인해",
+                "romanizacion": "hwajaero inhae",
+                "espanol": "debido al incendio"
+              },
+              {
+                "id": "p4",
+                "coreano": "공사로 인해",
+                "romanizacion": "gongsaro inhae",
+                "espanol": "por las obras"
+              }
+            ],
+            "explicacion": "Sustantivo + (으)로 인해."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "그 사고로 ___ 교통이 막혔어요.",
+            "traduccion": "A causa de ese accidente se atascó el tráfico.",
+            "respuesta": "인해",
+            "alternativas": ["인해"],
+            "explicacion": "(으)로 인해."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Debido al incendio el edificio se derrumbó.",
+            "coreano": "화재로 인해 건물이 무너졌습니다.",
+            "romanizacion": "hwajaero inhae geonmuri muneojyeotseumnida",
+            "pista": "화재 + 로 인해."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La ciudad que cambia",
+            "texto": "이 도시는 재개발로 인해 많이 변했습니다.\n옛 건물들이 사라진 대신 높은 빌딩이 들어섰습니다.\n공사로 인한 불편도 컸습니다.",
+            "traduccion": "Esta ciudad cambió mucho debido a la reurbanización.\nEn lugar de los edificios viejos que desaparecieron, se levantaron rascacielos.\nLa incomodidad por las obras también fue grande.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Por qué cambió la ciudad?",
+                "opciones": ["Por la reurbanización", "Por el clima", "Por la población"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 재개발로 인해."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué se levantó en lugar de los edificios viejos?",
+                "opciones": ["Rascacielos", "Parques", "Casas bajas"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 높은 빌딩이 들어섰습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)로 인해(서).",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 폭설로 인해서 많은 피해가 발생했습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Debido a las nevadas fuertes se produjeron muchos daños.",
+                  "No hubo daños.",
+                  "Las nevadas fueron leves."
+                ],
+                "respuesta": "Debido a las nevadas fuertes se produjeron muchos daños.",
+                "explicacion": "Causa formal."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그 사고로 ___ 교통이 막혔어요",
+                "tipo": "escribir",
+                "respuesta": "인해",
+                "explicacion": "(으)로 인해."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Debido al incendio el edificio se derrumbó en coreano",
+                "tipo": "escribir",
+                "respuesta": "화재로 인해 건물이 무너졌습니다.",
+                "explicacion": "화재 + 로 인해."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "공사로 인해서 길이 막혔습니다.",
+                  "공사으로 인해서 길이 막혔습니다.",
+                  "공사를 인해서 길이 막혔습니다."
+                ],
+                "respuesta": "공사로 인해서 길이 막혔습니다.",
+                "explicacion": "공사 termina en vocal: 로 인해."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

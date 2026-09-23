@@ -1,0 +1,39 @@
+{
+  "slug": "c1-habito-gon-hada",
+  "nombre": "Solía, acostumbraba: -곤 하다",
+  "cefrLevel": "C1",
+  "formula": "verbo + -곤 하다 = solía hacer, solía pasar",
+  "orden": 21,
+  "ejemplos": [
+    {
+      "coreano": "어릴 때는 여기에서 놀곤 했어요.",
+      "romanizacion": "eoril ttaeneun yeogieseo nolgwan haesseoyo",
+      "traduccion": "De niño solía jugar aquí."
+    },
+    {
+      "coreano": "주말에는 친구를 만나곤 해요.",
+      "romanizacion": "jumareneun chingureul mannagon haeyo",
+      "traduccion": "Los fines de semana suelo encontrarme con amigos."
+    },
+    {
+      "coreano": "비가 오면 집에 있곤 했습니다.",
+      "romanizacion": "biga omyeon jibe itgon haetseumnida",
+      "traduccion": "Cuando llovía, solía quedarme en casa."
+    }
+  ],
+  "excepciones": [
+    "Indica un hábito repetido en el pasado, o una costumbre ocasional en presente.",
+    "No implica regularidad estricta como 마다.",
+    "Con frecuencia aparece con 때 o 면."
+  ],
+  "comparacionEs": "Es el solía o acostumbraba del español.",
+  "comparacionEn": "It marks a habitual past action: used to.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "예전에는 자주 여행하곤 했어요.",
+      "romanizacion": "yejeneun jaju yeohaenghagon haesseoyo",
+      "traduccion": "Antes solía viajar seguido."
+    }
+  ],
+  "etimologia": "-곤 es la contracción de -고는, que marca la acción repetida con 하다."
+}

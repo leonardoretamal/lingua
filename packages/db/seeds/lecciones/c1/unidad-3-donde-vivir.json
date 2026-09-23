@@ -1,0 +1,400 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "donde-vivir",
+  "lecciones": [
+    {
+      "slug": "c1-vivir-1-de-tanto",
+      "titulo": "De tanto",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-demasiado-da-motae",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "기다리다 못해 먼저 갔어요.",
+            "romanizacion": "gidarida motae meonjeo gasseoyo",
+            "traduccion": "De tanto esperar, me fui primero.",
+            "nota": "-다 못해 marca el límite de una acción.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "집값이 비싸다 못해 살 수가 없어요.",
+            "romanizacion": "jipgapsi bissada motae sal suga eopseoyo",
+            "traduccion": "Los precios de la vivienda son tan caros que no se puede vivir.",
+            "nota": "집값 = precio de la vivienda.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "참다 못해 화를 냈어요.",
+            "romanizacion": "chamda motae hwareul naesseoyo",
+            "traduccion": "De tanto aguantar, me enojé.",
+            "nota": "참다 = aguantar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "너무 웃다 못해 배가 아팠어요.",
+            "opciones": ["De tanto reír, me dolió la barriga.", "Me reí poco.", "No me reí."],
+            "indiceCorrecto": 0,
+            "explicacion": "Límite alcanzado."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "걱정하다 못해 잠을 못 잤어요.",
+            "opciones": ["De tanto preocuparme, no pude dormir.", "Dormí bien.", "No me preocupé."],
+            "indiceCorrecto": 0,
+            "explicacion": "걱정하다 + -다 못해."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "기다리다 못해",
+                "romanizacion": "gidarida motae",
+                "espanol": "de tanto esperar"
+              },
+              {
+                "id": "p2",
+                "coreano": "참다 못해",
+                "romanizacion": "chamda motae",
+                "espanol": "de tanto aguantar"
+              },
+              {
+                "id": "p3",
+                "coreano": "웃다 못해",
+                "romanizacion": "utda motae",
+                "espanol": "de tanto reír"
+              },
+              {
+                "id": "p4",
+                "coreano": "걱정하다 못해",
+                "romanizacion": "geokjeonghada motae",
+                "espanol": "de tanto preocuparse"
+              }
+            ],
+            "explicacion": "Verbo en forma base + -다 못해."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "기다리다 ___ 먼저 갔어요.",
+            "traduccion": "De tanto esperar, me fui primero.",
+            "respuesta": "못해",
+            "alternativas": ["못해"],
+            "explicacion": "-다 못해."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "De tanto aguantar, me enojé.",
+            "coreano": "참다 못해 화를 냈어요.",
+            "romanizacion": "chamda motae hwareul naesseoyo",
+            "pista": "참다 + -다 못해."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Elegir dónde vivir",
+            "texto": "도시의 집값이 비싸다 못해 젊은 사람들이 떠나고 있습니다.\n월세도 올라서 참다 못해 이사를 결정했어요.\n저는 조용한 곳에서 살고 싶습니다.",
+            "traduccion": "Los precios de la vivienda en la ciudad son tan caros que los jóvenes se están yendo.\nTambién subió el alquiler, así que de tanto aguantar decidí mudarme.\nQuiero vivir en un lugar tranquilo.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Por qué se van los jóvenes?",
+                "opciones": ["Por los precios de la vivienda", "Por el clima", "Por el trabajo"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 집값이 비싸다 못해."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué decidió el hablante?",
+                "opciones": ["Mudarse", "Comprar una casa", "Quedarse"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 이사를 결정했어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -다 못해.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 기다리다 못해 먼저 갔어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "De tanto esperar, me fui primero.",
+                  "Esperé y luego me quedé.",
+                  "No esperé nada."
+                ],
+                "respuesta": "De tanto esperar, me fui primero.",
+                "explicacion": "Límite alcanzado."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 참다 ___ 화를 냈어요",
+                "tipo": "escribir",
+                "respuesta": "못해",
+                "explicacion": "-다 못해."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe De tanto reír, me dolió la barriga en coreano",
+                "tipo": "escribir",
+                "respuesta": "너무 웃다 못해 배가 아팠어요.",
+                "explicacion": "웃다 + -다 못해."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "걱정하다 못해 잠을 못 잤어요.",
+                  "걱정하 못해 잠을 못 잤어요.",
+                  "걱정했다 못해 잠을 못 잤어요."
+                ],
+                "respuesta": "걱정하다 못해 잠을 못 잤어요.",
+                "explicacion": "Verbo en forma base + -다 못해."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-vivir-2-como-si",
+      "titulo": "Como si",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-parece-deut-hada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 모든 것을 아는 듯했어요.",
+            "romanizacion": "geuneun modeun geoseul aneun deuthaesseoyo",
+            "traduccion": "Parecía que lo sabía todo.",
+            "nota": "-는 듯하다 = parece que, como si.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 동네는 조용한 듯해요.",
+            "romanizacion": "geu dongneneun joyonghan deuthaeyo",
+            "traduccion": "Parece que ese barrio es tranquilo.",
+            "nota": "Adjetivo + -(으)ㄴ 듯하다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람이 많은 듯해요.",
+            "romanizacion": "sarami maneun deuthaeyo",
+            "traduccion": "Parece que hay mucha gente.",
+            "nota": "많다 + -은 듯하다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 그친 듯해요.",
+            "opciones": ["Parece que paró de llover.", "Sigue lloviendo.", "Va a llover."],
+            "indiceCorrecto": 0,
+            "explicacion": "그치다 + -(으)ㄴ 듯하다."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 동네가 살기 좋은 듯해요.",
+            "opciones": [
+              "Parece que este barrio es bueno para vivir.",
+              "Este barrio es malo.",
+              "No conozco el barrio."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "좋다 + -(으)ㄴ 듯하다."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "아는 듯해요",
+                "romanizacion": "aneun deuthaeyo",
+                "espanol": "parece que sabe"
+              },
+              {
+                "id": "p2",
+                "coreano": "조용한 듯해요",
+                "romanizacion": "joyonghan deuthaeyo",
+                "espanol": "parece que es tranquilo"
+              },
+              {
+                "id": "p3",
+                "coreano": "그친 듯해요",
+                "romanizacion": "geuchin deuthaeyo",
+                "espanol": "parece que paró"
+              },
+              {
+                "id": "p4",
+                "coreano": "많은 듯해요",
+                "romanizacion": "manheun deuthaeyo",
+                "espanol": "parece que hay mucho"
+              }
+            ],
+            "explicacion": "-는 듯하다 con verbos y -(으)ㄴ 듯하다 con adjetivos."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "그 동네는 조용___ 듯해요.",
+            "traduccion": "Parece que ese barrio es tranquilo.",
+            "respuesta": "한",
+            "alternativas": ["한"],
+            "explicacion": "조용하다 + -(으)ㄴ 듯하다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Parece que hay mucha gente.",
+            "coreano": "사람이 많은 듯해요.",
+            "romanizacion": "sarami maneun deuthaeyo",
+            "pista": "많다 + -은 듯하다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Buscando dónde vivir",
+            "texto": "이 동네는 조용한 듯해요.\n공기도 좋은 듯하고 교통도 편한 듯해요.\n여기에서 살면 좋을 듯합니다.",
+            "traduccion": "Parece que este barrio es tranquilo.\nParece que el aire también es bueno y el transporte es cómodo.\nParece que sería bueno vivir aquí.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo parece el barrio?",
+                "opciones": ["Tranquilo", "Ruidoso", "Peligroso"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 조용한 듯해요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué parece sobre el transporte?",
+                "opciones": ["Que es cómodo", "Que es malo", "Que no hay"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 교통도 편한 듯해요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -는 듯하다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 그는 모든 것을 아는 듯했어요?",
+                "tipo": "elegir",
+                "opciones": ["Parecía que lo sabía todo.", "No sabía nada.", "Sabía una parte."],
+                "respuesta": "Parecía que lo sabía todo.",
+                "explicacion": "Impresión, no certeza."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그 동네는 조용___ 듯해요",
+                "tipo": "escribir",
+                "respuesta": "한",
+                "explicacion": "조용하다 + -(으)ㄴ 듯하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Parece que paró de llover en coreano",
+                "tipo": "escribir",
+                "respuesta": "비가 그친 듯해요.",
+                "explicacion": "그치다 + -(으)ㄴ 듯하다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": ["사람이 많은 듯해요.", "사람이 많는 듯해요.", "사람이 많아 듯해요."],
+                "respuesta": "사람이 많은 듯해요.",
+                "explicacion": "많다 + -은 듯하다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

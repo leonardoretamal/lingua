@@ -1,0 +1,420 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "palabras-que-cambian",
+  "lecciones": [
+    {
+      "slug": "c1-palabras-1-segun",
+      "titulo": "Según",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-segun-ddamyeon",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "뉴스에 따르면 내일 비가 온다고 합니다.",
+            "romanizacion": "nyuseue ttareumyeon naeil biga ondago hamnida",
+            "traduccion": "Según las noticias, mañana lloverá.",
+            "nota": "-에 따르면 cita una fuente.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "조사에 따르면 신조어가 빠르게 늘고 있습니다.",
+            "romanizacion": "josae ttareumyeon sinjoeoga ppareuge neulgo itseumnida",
+            "traduccion": "Según la investigación, los neologismos aumentan rápido.",
+            "nota": "신조어 = neologismo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "전문가에 따르면 언어는 계속 변합니다.",
+            "romanizacion": "jeonmungae ttareumyeon eoneoneun gyesok byeonnida",
+            "traduccion": "Según los expertos, la lengua cambia continuamente.",
+            "nota": "전문가 = experto.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "보고서에 따르면 신조어 사용이 늘었습니다.",
+            "opciones": [
+              "Según el informe, aumentó el uso de neologismos.",
+              "El informe dice que disminuyó.",
+              "No hay informe."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "보고서 = informe."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "통계에 따르면 젊은 층이 신조어를 많이 씁니다.",
+            "opciones": [
+              "Según las estadísticas, los jóvenes usan muchos neologismos.",
+              "Los jóvenes no usan neologismos.",
+              "Las estadísticas no existen."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "통계 = estadística."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "뉴스에 따르면",
+                "romanizacion": "nyuseue ttareumyeon",
+                "espanol": "según las noticias"
+              },
+              {
+                "id": "p2",
+                "coreano": "조사에 따르면",
+                "romanizacion": "josae ttareumyeon",
+                "espanol": "según la investigación"
+              },
+              {
+                "id": "p3",
+                "coreano": "전문가에 따르면",
+                "romanizacion": "jeonmungae ttareumyeon",
+                "espanol": "según los expertos"
+              },
+              {
+                "id": "p4",
+                "coreano": "통계에 따르면",
+                "romanizacion": "tonggyee ttareumyeon",
+                "espanol": "según las estadísticas"
+              }
+            ],
+            "explicacion": "Sustantivo + 에 따르면."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "뉴스에 ___ 내일 비가 온다고 합니다.",
+            "traduccion": "Según las noticias, mañana lloverá.",
+            "respuesta": "따르면",
+            "alternativas": ["따르면"],
+            "explicacion": "-에 따르면."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Según los expertos, la lengua cambia continuamente.",
+            "coreano": "전문가에 따르면 언어는 계속 변합니다.",
+            "romanizacion": "jeonmungae ttareumyeon eoneoneun gyesok byeonnida",
+            "pista": "전문가 + 에 따르면."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Palabras nuevas",
+            "texto": "언어는 살아 있는 유기체와 같습니다.\n통계에 따르면 매년 수많은 신조어가 생겨납니다.\n반대로 쓰이지 않게 되어 사라지는 말도 많습니다.",
+            "traduccion": "La lengua es como un organismo vivo.\nSegún las estadísticas, cada año nacen muchísimos neologismos.\nAl contrario, también hay muchas palabras que dejan de usarse y desaparecen.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿A qué se compara la lengua?",
+                "opciones": ["A un organismo vivo", "A una máquina", "A un edificio"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 살아 있는 유기체와 같습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué pasa cada año?",
+                "opciones": ["Nacen neologismos", "No cambia nada", "Desaparecen todas"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 신조어가 생겨납니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -에 따르면.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 뉴스에 따르면 내일 비가 온다고 합니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Según las noticias, mañana lloverá.",
+                  "Las noticias no hablan del clima.",
+                  "Mañana no lloverá."
+                ],
+                "respuesta": "Según las noticias, mañana lloverá.",
+                "explicacion": "Cita la fuente."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 조사에 ___ 신조어가 늘고 있습니다",
+                "tipo": "escribir",
+                "respuesta": "따르면",
+                "explicacion": "-에 따르면."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Según los expertos, la lengua cambia en coreano",
+                "tipo": "escribir",
+                "respuesta": "전문가에 따르면 언어는 변합니다.",
+                "explicacion": "전문가 + 에 따르면."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "통계에 따르면 젊은 층이 신조어를 씁니다.",
+                  "통계를 따르면 젊은 층이 신조어를 씁니다.",
+                  "통계가 따르면 젊은 층이 신조어를 씁니다."
+                ],
+                "respuesta": "통계에 따르면 젊은 층이 신조어를 씁니다.",
+                "explicacion": "Sustantivo + 에 따르면."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-palabras-2-conforme",
+      "titulo": "Conforme, a medida que",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-segun-ttara",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "날씨에 따라 기분이 달라져요.",
+            "romanizacion": "nalssie ttara gibuni dallajyeoyo",
+            "traduccion": "Según el clima, cambia el ánimo.",
+            "nota": "-에 따라 = según, a medida que.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "시간이 지남에 따라 생각이 변했어요.",
+            "romanizacion": "sigani jiname ttara saenggagi byeonhaesseoyo",
+            "traduccion": "A medida que pasó el tiempo, cambió mi opinión.",
+            "nota": "지나다 + -ㅁ에 따라.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "규칙에 따라 행동하세요.",
+            "romanizacion": "gyuchige ttara haengdonghaseyo",
+            "traduccion": "Actúe conforme a las reglas.",
+            "nota": "Aquí significa conforme a.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람에 따라 생각이 다릅니다.",
+            "opciones": [
+              "Según la persona, la opinión cambia.",
+              "Todos piensan igual.",
+              "Nadie tiene opinión."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Correspondencia con cada caso."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "시대에 따라 언어 사용이 달라집니다.",
+            "opciones": [
+              "Según la época, cambia el uso de la lengua.",
+              "La lengua no cambia.",
+              "El uso es siempre igual."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "시대 = época."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "날씨에 따라",
+                "romanizacion": "nalssie ttara",
+                "espanol": "según el clima"
+              },
+              {
+                "id": "p2",
+                "coreano": "시간이 지남에 따라",
+                "romanizacion": "sigani jiname ttara",
+                "espanol": "a medida que pasa el tiempo"
+              },
+              {
+                "id": "p3",
+                "coreano": "규칙에 따라",
+                "romanizacion": "gyuchige ttara",
+                "espanol": "conforme a las reglas"
+              },
+              {
+                "id": "p4",
+                "coreano": "시대에 따라",
+                "romanizacion": "sidaee ttara",
+                "espanol": "según la época"
+              }
+            ],
+            "explicacion": "-에 따라 marca correspondencia o cambio."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "시간이 지남에 ___ 생각이 변했어요.",
+            "traduccion": "A medida que pasó el tiempo, cambió mi opinión.",
+            "respuesta": "따라",
+            "alternativas": ["따라"],
+            "explicacion": "-ㅁ에 따라."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Según el clima, cambia el ánimo.",
+            "coreano": "날씨에 따라 기분이 달라져요.",
+            "romanizacion": "nalssie ttara gibuni dallajyeoyo",
+            "pista": "날씨 + 에 따라."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La lengua cambia",
+            "texto": "시대에 따라 언어 사용이 달라집니다.\n세대에 따라 같은 말도 다르게 들립니다.\n그래서 규칙에 따라 판단하기 어려울 때도 있습니다.",
+            "traduccion": "Según la época cambia el uso de la lengua.\nSegún la generación, la misma palabra se oye distinto.\nPor eso a veces es difícil juzgar conforme a las reglas.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué cambia según la época?",
+                "opciones": ["El uso de la lengua", "El clima", "La escritura"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 언어 사용이 달라집니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué se oye distinto según la generación?",
+                "opciones": ["La misma palabra", "Solo los números", "El alfabeto"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 같은 말도 다르게 들립니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -에 따라.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 날씨에 따라 기분이 달라져요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Según el clima, cambia el ánimo.",
+                  "El ánimo no cambia.",
+                  "El clima es siempre igual."
+                ],
+                "respuesta": "Según el clima, cambia el ánimo.",
+                "explicacion": "Correspondencia."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 시간이 지남에 ___ 생각이 변했어요",
+                "tipo": "escribir",
+                "respuesta": "따라",
+                "explicacion": "-ㅁ에 따라."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Actúe conforme a las reglas en coreano",
+                "tipo": "escribir",
+                "respuesta": "규칙에 따라 행동하세요.",
+                "explicacion": "규칙 + 에 따라."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "사람에 따라 생각이 다릅니다.",
+                  "사람을 따라 생각이 다릅니다.",
+                  "사람이 따라 생각이 다릅니다."
+                ],
+                "respuesta": "사람에 따라 생각이 다릅니다.",
+                "explicacion": "-에 따라."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

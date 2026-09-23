@@ -1,0 +1,39 @@
+{
+  "slug": "c1-causa-ro-inhae",
+  "nombre": "Debido a: -(으)로 인해(서)",
+  "cefrLevel": "C1",
+  "formula": "sustantivo + (으)로 인해(서) = debido a, a causa de",
+  "orden": 7,
+  "ejemplos": [
+    {
+      "coreano": "폭설로 인해서 많은 피해가 발생했습니다.",
+      "romanizacion": "pokseollo Inhaeseo manheun pihaega balsaenghaetseumnida",
+      "traduccion": "Debido a las nevadas fuertes se produjeron muchos daños."
+    },
+    {
+      "coreano": "그 사고로 인해 교통이 막혔어요.",
+      "romanizacion": "geu sagoro inhae gyotongi makhyeosseoyo",
+      "traduccion": "A causa de ese accidente se atascó el tráfico."
+    },
+    {
+      "coreano": "경제 위기로 인해서 실업자가 늘었습니다.",
+      "romanizacion": "gyeongje wigi ro Inhaeseo sil eopjaga neureotseumnida",
+      "traduccion": "Debido a la crisis económica aumentaron los desempleados."
+    }
+  ],
+  "excepciones": [
+    "Registro formal y escrito, típico de noticias e informes.",
+    "Con consonante se usa 으로 인해.",
+    "No se usa en conversación casual."
+  ],
+  "comparacionEs": "Es el debido a del español en registro formal.",
+  "comparacionEn": "It is a formal cause marker: due to, owing to.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "화재로 인해 건물이 무너졌습니다.",
+      "romanizacion": "hwajaero inhae geonmuri muneojyeotseumnida",
+      "traduccion": "Debido al incendio el edificio se derrumbó."
+    }
+  ],
+  "etimologia": "인하다 significa deberse a; con (으)로 marca la causa."
+}

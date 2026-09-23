@@ -1,0 +1,424 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "ciencia-cotidiana",
+  "lecciones": [
+    {
+      "slug": "c1-ciencia-1-a-traves-de",
+      "titulo": "A través de",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-mediante-tonghae",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "인터넷을 통해서 정보를 얻어요.",
+            "romanizacion": "inteoneseul tonghaeseo jeongboreul eodeoyo",
+            "traduccion": "Obtengo información a través de internet.",
+            "nota": "-을 통해(서) = mediante, a través de.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 실험을 통해 많은 것을 배웠습니다.",
+            "romanizacion": "i silheomeul tonghae manheun geoseul baewotseumnida",
+            "traduccion": "Aprendí mucho mediante este experimento.",
+            "nota": "실험 = experimento.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "과학을 통해 세상을 이해합니다.",
+            "romanizacion": "gwahageul tonghae sesangeul ihaehamnida",
+            "traduccion": "Entendemos el mundo a través de la ciencia.",
+            "nota": "과학 = ciencia.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "대화를 통해서 오해를 풀었어요.",
+            "opciones": [
+              "Resolví el malentendido mediante la conversación.",
+              "No hablamos.",
+              "El malentendido creció."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Medio o vía."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "관찰을 통해 가설을 세웁니다.",
+            "opciones": [
+              "Se formula una hipótesis a través de la observación.",
+              "No se observa nada.",
+              "La hipótesis es un hecho."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "관찰 = observación."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "인터넷을 통해",
+                "romanizacion": "inteoneseul tonghae",
+                "espanol": "a través de internet"
+              },
+              {
+                "id": "p2",
+                "coreano": "실험을 통해",
+                "romanizacion": "silheomeul tonghae",
+                "espanol": "mediante el experimento"
+              },
+              {
+                "id": "p3",
+                "coreano": "과학을 통해",
+                "romanizacion": "gwahageul tonghae",
+                "espanol": "a través de la ciencia"
+              },
+              {
+                "id": "p4",
+                "coreano": "대화를 통해",
+                "romanizacion": "daehwareul tonghae",
+                "espanol": "mediante la conversación"
+              }
+            ],
+            "explicacion": "N을/를 통해(서)."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "인터넷을 ___ 정보를 얻어요.",
+            "traduccion": "Obtengo información a través de internet.",
+            "respuesta": "통해서",
+            "alternativas": ["통해서", "통해"],
+            "explicacion": "인터넷 + 을 통해(서)."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Aprendí mucho mediante este experimento.",
+            "coreano": "이 실험을 통해 많은 것을 배웠습니다.",
+            "romanizacion": "i silheomeul tonghae manheun geoseul baewotseumnida",
+            "pista": "실험 + 을 통해."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Ciencia en la vida",
+            "texto": "우리는 과학을 통해 세상을 이해합니다.\n작은 실험을 통해서 원리를 배웁니다.\n생활 속에서 과학을 찾는 것은 재미있습니다.",
+            "traduccion": "Entendemos el mundo a través de la ciencia.\nAprendemos los principios mediante pequeños experimentos.\nEs divertido encontrar la ciencia en la vida diaria.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo entendemos el mundo?",
+                "opciones": ["A través de la ciencia", "Sin pensar", "Solo con libros"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 과학을 통해 세상을 이해합니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo aprendemos principios?",
+                "opciones": ["Con pequeños experimentos", "De memoria", "Sin práctica"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 실험을 통해서 원리를 배웁니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -을 통해(서).",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 인터넷을 통해서 정보를 얻어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Obtengo información a través de internet.",
+                  "No uso internet.",
+                  "La información llega sola."
+                ],
+                "respuesta": "Obtengo información a través de internet.",
+                "explicacion": "Medio o vía."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 대화를 ___ 오해를 풀었어요",
+                "tipo": "escribir",
+                "respuesta": "통해서",
+                "explicacion": "N을 통해(서)."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Entendemos el mundo a través de la ciencia en coreano",
+                "tipo": "escribir",
+                "respuesta": "과학을 통해 세상을 이해합니다.",
+                "explicacion": "과학 + 을 통해."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 실험을 통해 많이 배웠습니다.",
+                  "이 실험에 통해 많이 배웠습니다.",
+                  "이 실험이 통해 많이 배웠습니다."
+                ],
+                "respuesta": "이 실험을 통해 많이 배웠습니다.",
+                "explicacion": "Sustantivo + 을 통해."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-ciencia-2-con-base-en",
+      "titulo": "Con base en",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-base-todae",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "조사 결과를 토대로 결정했습니다.",
+            "romanizacion": "josa gyeolgwareul todaero gyeoljeonghaetseumnida",
+            "traduccion": "Decidimos con base en los resultados del estudio.",
+            "nota": "-을 토대로 = con base en.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 자료를 토대로 발표하겠습니다.",
+            "romanizacion": "i jaryoreul todaero balpyohagetseumnida",
+            "traduccion": "Presentaré con base en este material.",
+            "nota": "자료 = material, datos.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "경험을 토대로 조언해 주세요.",
+            "romanizacion": "gyeongheomeul todaero jonehae juseyo",
+            "traduccion": "Aconséjeme con base en su experiencia.",
+            "nota": "조언하다 = aconsejar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "신뢰를 토대로 관계가 발전했습니다.",
+            "opciones": [
+              "La relación se desarrolló sobre la base de la confianza.",
+              "No hay confianza.",
+              "La relación terminó."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "신뢰 = confianza."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "실험 결과를 토대로 결론을 내렸습니다.",
+            "opciones": [
+              "Se sacó una conclusión con base en los resultados del experimento.",
+              "No hubo conclusión.",
+              "El experimento falló."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "결론 = conclusión."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "결과를 토대로",
+                "romanizacion": "gyeolgwareul todaero",
+                "espanol": "con base en los resultados"
+              },
+              {
+                "id": "p2",
+                "coreano": "자료를 토대로",
+                "romanizacion": "jaryoreul todaero",
+                "espanol": "con base en los datos"
+              },
+              {
+                "id": "p3",
+                "coreano": "경험을 토대로",
+                "romanizacion": "gyeongheomeul todaero",
+                "espanol": "con base en la experiencia"
+              },
+              {
+                "id": "p4",
+                "coreano": "신뢰를 토대로",
+                "romanizacion": "sinnoereul todaero",
+                "espanol": "sobre la base de la confianza"
+              }
+            ],
+            "explicacion": "N을/를 토대로."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "조사 결과를 ___ 결정했습니다.",
+            "traduccion": "Decidimos con base en los resultados del estudio.",
+            "respuesta": "토대로",
+            "alternativas": ["토대로"],
+            "explicacion": "결과 + 를 토대로."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Presentaré con base en este material.",
+            "coreano": "이 자료를 토대로 발표하겠습니다.",
+            "romanizacion": "i jaryoreul todaero balpyohagetseumnida",
+            "pista": "자료 + 를 토대로."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un informe",
+            "texto": "과학자들은 실험 결과를 토대로 결론을 내립니다.\n관찰 자료를 토대로 이론을 만듭니다.\n그래서 과학은 신뢰할 수 있습니다.",
+            "traduccion": "Los científicos sacan conclusiones con base en los resultados del experimento.\nCrean teorías con base en los datos de observación.\nPor eso la ciencia es confiable.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Con base en qué sacan conclusiones?",
+                "opciones": [
+                  "En los resultados del experimento",
+                  "En la imaginación",
+                  "En rumores"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 실험 결과를 토대로."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué es confiable la ciencia?",
+                "opciones": ["Porque se basa en datos", "Porque es popular", "Porque es antigua"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 과학은 신뢰할 수 있습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -을 토대로.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 조사 결과를 토대로 결정했습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decidimos con base en los resultados del estudio.",
+                  "Decidimos al azar.",
+                  "No decidimos."
+                ],
+                "respuesta": "Decidimos con base en los resultados del estudio.",
+                "explicacion": "Con base en."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이 자료를 ___ 발표하겠습니다",
+                "tipo": "escribir",
+                "respuesta": "토대로",
+                "explicacion": "N을 토대로."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Aconséjeme con base en su experiencia en coreano",
+                "tipo": "escribir",
+                "respuesta": "경험을 토대로 조언해 주세요.",
+                "explicacion": "경험 + 을 토대로."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "신뢰를 토대로 관계가 발전했습니다.",
+                  "신뢰에 토대로 관계가 발전했습니다.",
+                  "신뢰가 토대로 관계가 발전했습니다."
+                ],
+                "respuesta": "신뢰를 토대로 관계가 발전했습니다.",
+                "explicacion": "Sustantivo + 을 토대로."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

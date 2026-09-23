@@ -1,0 +1,39 @@
+{
+  "slug": "c1-pasiva-doeada",
+  "nombre": "Voz pasiva: 피동",
+  "cefrLevel": "C1",
+  "formula": "verbo + -이/-히/-리/-기 (pasiva) = ser (hecho) por otro",
+  "orden": 24,
+  "ejemplos": [
+    {
+      "coreano": "문이 열렸어요.",
+      "romanizacion": "muni yeollyeosseoyo",
+      "traduccion": "La puerta se abrió (fue abierta)."
+    },
+    {
+      "coreano": "이 책은 많이 읽혀요.",
+      "romanizacion": "i chaegeun mani ilkhyeoyo",
+      "traduccion": "Este libro se lee mucho."
+    },
+    {
+      "coreano": "그 건물은 작년에 지어졌습니다.",
+      "romanizacion": "geu geonmureun jaknyeone jieojyeotseumnida",
+      "traduccion": "Ese edificio fue construido el año pasado."
+    }
+  ],
+  "excepciones": [
+    "Sufijos -이, -히, -리, -기 o la forma -아/어지다.",
+    "Solo algunos verbos admiten pasiva morfológica.",
+    "No siempre equivale al se pasivo del español."
+  ],
+  "comparacionEs": "Es la pasiva del español: la puerta fue abierta, el edificio fue construido.",
+  "comparacionEn": "It is the passive voice, with suffixes or -아/어지다.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 문제는 쉽게 해결되었습니다.",
+      "romanizacion": "i munjeneun swipge haegyeoldoeeotseumnida",
+      "traduccion": "Este problema se resolvió con facilidad."
+    }
+  ],
+  "etimologia": "피동 viene del chino 被動 (ser movido): la acción recae sobre el sujeto."
+}

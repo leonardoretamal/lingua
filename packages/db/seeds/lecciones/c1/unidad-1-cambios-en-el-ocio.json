@@ -1,0 +1,420 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "cambios-en-el-ocio",
+  "lecciones": [
+    {
+      "slug": "c1-ocio-1-no-puede-ser",
+      "titulo": "No puede ser",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-duda-riga-eopda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 사람이 거짓말을 할 리가 없어요.",
+            "romanizacion": "geu sarami geojinmareul hal riga eopseoyo",
+            "traduccion": "No puede ser que esa persona mienta.",
+            "nota": "-(으)ㄹ 리가 없다 rechaza una posibilidad.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이렇게 쉬운 문제를 틀릴 리가 없어요.",
+            "romanizacion": "ireoke swiun munjereul teullil riga eopseoyo",
+            "traduccion": "No puede ser que falle un problema tan fácil.",
+            "nota": "틀리다 = equivocarse, fallar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "여가 시간이 늘어날 리가 없어요.",
+            "romanizacion": "yeoga sigani neureonal riga eopseoyo",
+            "traduccion": "No puede ser que aumente el tiempo libre.",
+            "nota": "여가 = tiempo libre.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그가 벌써 도착했을 리가 없어요.",
+            "opciones": [
+              "Es imposible que ya haya llegado.",
+              "Seguro ya llegó.",
+              "Llegará pronto."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Pasado + -(으)ㄹ 리가 없다."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 영화가 재미없을 리가 없어요.",
+            "opciones": [
+              "No puede ser que esta película sea aburrida.",
+              "Esta película es aburrida.",
+              "No vi la película."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "재미없다 + -(으)ㄹ 리가 없다."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "할 리가 없어요",
+                "romanizacion": "hal riga eopseoyo",
+                "espanol": "no puede hacerlo"
+              },
+              {
+                "id": "p2",
+                "coreano": "틀릴 리가 없어요",
+                "romanizacion": "teullil riga eopseoyo",
+                "espanol": "no puede fallar"
+              },
+              {
+                "id": "p3",
+                "coreano": "올 리가 없어요",
+                "romanizacion": "ol riga eopseoyo",
+                "espanol": "no puede venir"
+              },
+              {
+                "id": "p4",
+                "coreano": "모를 리가 없어요",
+                "romanizacion": "moreul riga eopseoyo",
+                "espanol": "no puede no saberlo"
+              }
+            ],
+            "explicacion": "-(으)ㄹ 리가 없다 con cualquier verbo o adjetivo."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "그 사람이 거짓말을 할 ___ 없어요.",
+            "traduccion": "No puede ser que esa persona mienta.",
+            "respuesta": "리가",
+            "alternativas": ["리가"],
+            "explicacion": "할 리가 없다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "No puede ser que falle un problema tan fácil.",
+            "coreano": "이렇게 쉬운 문제를 틀릴 리가 없어요.",
+            "romanizacion": "ireoke swiun munjereul teullil riga eopseoyo",
+            "pista": "틀리다 + -(으)ㄹ 리가 없다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El tiempo libre",
+            "texto": "사람들이 여가 시간을 즐기는 방식이 바뀌고 있습니다.\n그런데 여가 시간이 무한히 늘어날 리가 없습니다.\n그래서 우리는 시간을 잘 써야 합니다.",
+            "traduccion": "La forma en que la gente disfruta su tiempo libre está cambiando.\nSin embargo, no puede ser que el tiempo libre aumente sin límite.\nPor eso debemos usar bien el tiempo.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué está cambiando?",
+                "opciones": ["La forma de disfrutar el tiempo libre", "El clima", "El trabajo"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 여가 시간을 즐기는 방식이 바뀌고 있습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué es imposible según el texto?",
+                "opciones": [
+                  "Que el tiempo libre aumente sin límite",
+                  "Que cambie el ocio",
+                  "Que la gente trabaje"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 무한히 늘어날 리가 없습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 리가 없다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 그 사람이 거짓말을 할 리가 없어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No puede ser que esa persona mienta.",
+                  "Esa persona miente siempre.",
+                  "Esa persona dice la verdad."
+                ],
+                "respuesta": "No puede ser que esa persona mienta.",
+                "explicacion": "Rechaza la posibilidad."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이렇게 쉬운 문제를 틀릴 ___ 없어요",
+                "tipo": "escribir",
+                "respuesta": "리가",
+                "explicacion": "-(으)ㄹ 리가 없다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe No puede ser que esta película sea aburrida en coreano",
+                "tipo": "escribir",
+                "respuesta": "이 영화가 재미없을 리가 없어요.",
+                "explicacion": "재미없다 + -(으)ㄹ 리가 없다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그가 벌써 도착했을 리가 없어요.",
+                  "그가 벌써 도착할 리가 없었어요.",
+                  "그가 벌써 도착하리가 없어요."
+                ],
+                "respuesta": "그가 벌써 도착했을 리가 없어요.",
+                "explicacion": "Pasado + -(으)ㄹ 리가 없다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-ocio-2-por-lo-visto",
+      "titulo": "Por lo visto",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-inferencia-na-boda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 오나 봐요.",
+            "romanizacion": "biga ona bwayo",
+            "traduccion": "Parece que está lloviendo.",
+            "nota": "-나 보다 deduce de lo que se ve u oye.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 사람은 바쁜가 봐요.",
+            "romanizacion": "geu sarameun bappeunga bwayo",
+            "traduccion": "Por lo visto está ocupado.",
+            "nota": "Adjetivo + -(으)ㄴ가 보다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "요즘 사람들은 바쁜가 봐요.",
+            "romanizacion": "yojeum saramdeureun bappeunga bwayo",
+            "traduccion": "Por lo visto, hoy en día la gente está ocupada.",
+            "nota": "Deducción a partir de indicios.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "학생이 많이 왔나 봐요.",
+            "opciones": [
+              "Parece que vinieron muchos estudiantes.",
+              "No vino ningún estudiante.",
+              "Los estudiantes se fueron."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "왔나 봐요 = parece que vinieron."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 식당은 인기가 많은가 봐요.",
+            "opciones": [
+              "Por lo visto este restaurante es popular.",
+              "Este restaurante está vacío.",
+              "El restaurante cerró."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "많은가 봐요 = por lo visto es mucho."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "오나 봐요",
+                "romanizacion": "ona bwayo",
+                "espanol": "parece que viene/llueve"
+              },
+              {
+                "id": "p2",
+                "coreano": "바쁜가 봐요",
+                "romanizacion": "bappeunga bwayo",
+                "espanol": "por lo visto está ocupado"
+              },
+              {
+                "id": "p3",
+                "coreano": "왔나 봐요",
+                "romanizacion": "wana bwayo",
+                "espanol": "parece que vino"
+              },
+              {
+                "id": "p4",
+                "coreano": "많은가 봐요",
+                "romanizacion": "manheunga bwayo",
+                "espanol": "por lo visto es mucho"
+              }
+            ],
+            "explicacion": "-나 보다 con verbos, -(으)ㄴ가 보다 con adjetivos."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "비가 오___ 봐요.",
+            "traduccion": "Parece que está lloviendo.",
+            "respuesta": "나",
+            "alternativas": ["나"],
+            "explicacion": "오다 + -나 보다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Por lo visto está ocupado.",
+            "coreano": "그 사람은 바쁜가 봐요.",
+            "romanizacion": "geu sarameun bappeunga bwayo",
+            "pista": "바쁘다 + -(으)ㄴ가 보다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Observando",
+            "texto": "요즘 사람들은 여가를 즐기는 방법이 다양한가 봐요.\n공원에 사람이 많나 봐요. 날씨도 좋은가 봐요.\n저도 산책을 나가야겠어요.",
+            "traduccion": "Por lo visto, hoy la gente tiene diversas formas de disfrutar el tiempo libre.\nParece que hay mucha gente en el parque. Por lo visto el clima también está bueno.\nYo también debería salir a caminar.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué parece sobre el ocio?",
+                "opciones": ["Que hay formas diversas", "Que es aburrido", "Que desapareció"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 다양한가 봐요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué parece sobre el parque?",
+                "opciones": ["Que hay mucha gente", "Que está vacío", "Que está cerrado"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 공원에 사람이 많나 봐요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -나 보다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 비가 오나 봐요?",
+                "tipo": "elegir",
+                "opciones": ["Parece que está lloviendo.", "Seguro llueve.", "No llueve."],
+                "respuesta": "Parece que está lloviendo.",
+                "explicacion": "Deducción por indicios."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그 사람은 바쁜___ 봐요",
+                "tipo": "escribir",
+                "respuesta": "가",
+                "explicacion": "Adjetivo + -(으)ㄴ가 보다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Parece que vinieron muchos estudiantes en coreano",
+                "tipo": "escribir",
+                "respuesta": "학생이 많이 왔나 봐요.",
+                "explicacion": "왔다 + -나 보다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 식당은 인기가 많은가 봐요.",
+                  "이 식당은 인기가 많나 봐요.",
+                  "이 식당은 인기가 많아 보나 봐요."
+                ],
+                "respuesta": "이 식당은 인기가 많은가 봐요.",
+                "explicacion": "Adjetivo + -(으)ㄴ가 보다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "c1-duda-riga-eopda",
+  "nombre": "No puede ser que: -(으)ㄹ 리가 없다",
+  "cefrLevel": "C1",
+  "formula": "verbo o adjetivo + -(으)ㄹ 리가 없다 = no puede ser que, es imposible que",
+  "orden": 0,
+  "ejemplos": [
+    {
+      "coreano": "그 사람이 거짓말을 할 리가 없어요.",
+      "romanizacion": "geu sarami geojinmareul hal riga eopseoyo",
+      "traduccion": "No puede ser que esa persona mienta."
+    },
+    {
+      "coreano": "이렇게 쉬운 문제를 틀릴 리가 없어요.",
+      "romanizacion": "ireoke swiun munjereul teullil riga eopseoyo",
+      "traduccion": "No puede ser que falle un problema tan fácil."
+    },
+    {
+      "coreano": "그가 벌써 도착했을 리가 없어요.",
+      "romanizacion": "geuga beolsseo dochakhaesseul riga eopseoyo",
+      "traduccion": "Es imposible que ya haya llegado."
+    }
+  ],
+  "excepciones": [
+    "Afirma lo contrario: existe 리가 있다, poco frecuente.",
+    "Se usa para rechazar una posibilidad con seguridad.",
+    "Con pasado se usa -았/었을 리가 없다."
+  ],
+  "comparacionEs": "Es el no puede ser que del español, negando una posibilidad con convicción.",
+  "comparacionEn": "It expresses impossibility: there is no way that.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그 영화가 재미없을 리가 없어요.",
+      "romanizacion": "geu yeonghwaga jaemieopseul riga eopseoyo",
+      "traduccion": "No puede ser que esa película sea aburrida."
+    }
+  ],
+  "etimologia": "리 es una palabra dependiente que significa razón o posibilidad; 없다 la niega."
+}

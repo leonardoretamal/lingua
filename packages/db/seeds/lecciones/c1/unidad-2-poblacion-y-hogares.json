@@ -1,0 +1,416 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "poblacion-y-hogares",
+  "lecciones": [
+    {
+      "slug": "c1-poblacion-1-quiza",
+      "titulo": "Puede que",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c1-suposicion-ljido-moreuda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "내일 비가 올지도 몰라요.",
+            "romanizacion": "naeil biga oljido mollayo",
+            "traduccion": "Quizá llueva mañana.",
+            "nota": "-(으)ㄹ지도 모르다 expresa posibilidad incierta.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "인구가 줄어들지도 몰라요.",
+            "romanizacion": "inguga jureodeuljido mollayo",
+            "traduccion": "Puede que la población disminuya.",
+            "nota": "인구 = población.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이미 끝났을지도 몰라요.",
+            "romanizacion": "imi kkeutnasseuljido mollayo",
+            "traduccion": "Puede que ya haya terminado.",
+            "nota": "Pasado + -(으)ㄹ지도 모르다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 사람이 올지도 몰라요.",
+            "opciones": ["Puede que venga esa persona.", "Seguro viene.", "No viene nunca."],
+            "indiceCorrecto": 0,
+            "explicacion": "Posibilidad incierta."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "1인 가구가 늘어날지도 몰라요.",
+            "opciones": [
+              "Puede que aumenten los hogares unipersonales.",
+              "Los hogares unipersonales disminuyen.",
+              "No hay hogares unipersonales."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "1인 가구 = hogar de una persona."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "올지도 몰라요",
+                "romanizacion": "oljido mollayo",
+                "espanol": "puede que venga"
+              },
+              {
+                "id": "p2",
+                "coreano": "줄어들지도 몰라요",
+                "romanizacion": "jureodeuljido mollayo",
+                "espanol": "puede que disminuya"
+              },
+              {
+                "id": "p3",
+                "coreano": "끝났을지도 몰라요",
+                "romanizacion": "kkeutnasseuljido mollayo",
+                "espanol": "puede que haya terminado"
+              },
+              {
+                "id": "p4",
+                "coreano": "바뀔지도 몰라요",
+                "romanizacion": "bakkwiljido mollayo",
+                "espanol": "puede que cambie"
+              }
+            ],
+            "explicacion": "-(으)ㄹ지도 모르다 con verbos y adjetivos."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "내일 비가 올지도 ___.",
+            "traduccion": "Quizá llueva mañana.",
+            "respuesta": "몰라요",
+            "alternativas": ["몰라요"],
+            "explicacion": "올지도 몰라요."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Puede que la población disminuya.",
+            "coreano": "인구가 줄어들지도 몰라요.",
+            "romanizacion": "inguga jureodeuljido mollayo",
+            "pista": "줄어들다 + -(으)ㄹ지도 모르다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Hogares que cambian",
+            "texto": "요즘 1인 가구가 많아지고 있습니다.\n앞으로 가족의 모습이 더 바뀔지도 모릅니다.\n그래서 정책도 달라져야 할 것입니다.",
+            "traduccion": "Últimamente aumentan los hogares unipersonales.\nPuede que en el futuro la familia cambie aún más.\nPor eso las políticas también deberán cambiar.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué está aumentando?",
+                "opciones": ["Los hogares unipersonales", "Las familias numerosas", "La población"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 1인 가구가 많아지고 있습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué puede pasar en el futuro?",
+                "opciones": [
+                  "Que cambie la familia",
+                  "Que no cambie nada",
+                  "Que desaparezca la familia"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 가족의 모습이 더 바뀔지도 모릅니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ지도 모르다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 내일 비가 올지도 몰라요?",
+                "tipo": "elegir",
+                "opciones": ["Quizá llueva mañana.", "Seguro llueve mañana.", "No lloverá."],
+                "respuesta": "Quizá llueva mañana.",
+                "explicacion": "Posibilidad incierta."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 인구가 줄어들지도 ___",
+                "tipo": "escribir",
+                "respuesta": "몰라요",
+                "explicacion": "-(으)ㄹ지도 모르다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Puede que ya haya terminado en coreano",
+                "tipo": "escribir",
+                "respuesta": "이미 끝났을지도 몰라요.",
+                "explicacion": "Pasado + -(으)ㄹ지도 모르다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그 사람이 올지도 몰라요.",
+                  "그 사람이 오지도 몰라요.",
+                  "그 사람이 왔지도 몰라요."
+                ],
+                "respuesta": "그 사람이 올지도 몰라요.",
+                "explicacion": "Con vocal: -ㄹ지도 모르다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c1-poblacion-2-no-queda-otra",
+      "titulo": "No queda otra",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c1-necesidad-su-bakke",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이제 기다릴 수밖에 없어요.",
+            "romanizacion": "ije gidaril subakke eopseoyo",
+            "traduccion": "Ahora no queda más remedio que esperar.",
+            "nota": "-(으)ㄹ 수밖에 없다 = no queda otra.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "인구 문제를 해결할 수밖에 없습니다.",
+            "romanizacion": "ingu munjereul haegyeolhal subakke eopseumnida",
+            "traduccion": "No queda otra que resolver el problema de población.",
+            "nota": "해결하다 = resolver.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그렇게 할 수밖에 없었어요.",
+            "romanizacion": "geureoke hal subakke eopseosseoyo",
+            "traduccion": "No tuve más remedio que hacerlo así.",
+            "nota": "En pasado marca la obligación ya cumplida.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "택시를 탈 수밖에 없어요.",
+            "opciones": [
+              "No me queda otra que tomar un taxi.",
+              "Puedo caminar.",
+              "No tomaré taxi."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Sin alternativa."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "정책을 바꿀 수밖에 없습니다.",
+            "opciones": [
+              "No queda otra que cambiar la política.",
+              "La política no cambiará.",
+              "Es fácil cambiar la política."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "바꾸다 + -(으)ㄹ 수밖에 없다."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "기다릴 수밖에",
+                "romanizacion": "gidaril subakke",
+                "espanol": "no queda otra que esperar"
+              },
+              {
+                "id": "p2",
+                "coreano": "해결할 수밖에",
+                "romanizacion": "haegyeolhal subakke",
+                "espanol": "no queda otra que resolver"
+              },
+              {
+                "id": "p3",
+                "coreano": "바꿀 수밖에",
+                "romanizacion": "bakkwil subakke",
+                "espanol": "no queda otra que cambiar"
+              },
+              {
+                "id": "p4",
+                "coreano": "인정할 수밖에",
+                "romanizacion": "injeonghal subakke",
+                "espanol": "no queda otra que admitir"
+              }
+            ],
+            "explicacion": "-(으)ㄹ 수밖에 없다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "이제 기다릴 수밖에 ___.",
+            "traduccion": "Ahora no queda más remedio que esperar.",
+            "respuesta": "없어요",
+            "alternativas": ["없어요"],
+            "explicacion": "수밖에 없다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "No queda otra que resolver el problema de población.",
+            "coreano": "인구 문제를 해결할 수밖에 없습니다.",
+            "romanizacion": "ingu munjereul haegyeolhal subakke eopseumnida",
+            "pista": "해결하다 + -(으)ㄹ 수밖에 없다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una conclusión obligada",
+            "texto": "인구가 줄어들고 있습니다.\n이 문제를 해결할 수밖에 없습니다.\n시간이 걸리더라도 정책을 바꿀 수밖에 없어요.",
+            "traduccion": "La población está disminuyendo.\nNo queda otra que resolver este problema.\nAunque lleve tiempo, no queda otra que cambiar la política.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué está pasando con la población?",
+                "opciones": ["Está disminuyendo", "Está aumentando", "No cambia"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 인구가 줄어들고 있습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué no queda otra que hacer?",
+                "opciones": ["Cambiar la política", "Esperar", "Ignorar el problema"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 정책을 바꿀 수밖에 없어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 수밖에 없다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이제 기다릴 수밖에 없어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ahora no queda más remedio que esperar.",
+                  "Puedo elegir esperar.",
+                  "No esperaré."
+                ],
+                "respuesta": "Ahora no queda más remedio que esperar.",
+                "explicacion": "Sin alternativa."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 인구 문제를 해결할 수밖에 ___",
+                "tipo": "escribir",
+                "respuesta": "없습니다",
+                "explicacion": "수밖에 없다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe No me queda otra que tomar un taxi en coreano",
+                "tipo": "escribir",
+                "respuesta": "택시를 탈 수밖에 없어요.",
+                "explicacion": "타다 + -ㄹ 수밖에 없다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "정책을 바꿀 수밖에 없습니다.",
+                  "정책을 바꾸을 수밖에 없습니다.",
+                  "정책을 바꾸기 수밖에 없습니다."
+                ],
+                "respuesta": "정책을 바꿀 수밖에 없습니다.",
+                "explicacion": "바꾸다 + -ㄹ 수밖에 없다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

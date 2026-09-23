@@ -1,0 +1,39 @@
+{
+  "slug": "c1-suposicion-ljido-moreuda",
+  "nombre": "Quizá, no sé si: -(으)ㄹ지도 모르다",
+  "cefrLevel": "C1",
+  "formula": "verbo o adjetivo + -(으)ㄹ지도 모르다 = quizá, puede que",
+  "orden": 2,
+  "ejemplos": [
+    {
+      "coreano": "내일 비가 올지도 몰라요.",
+      "romanizacion": "naeil biga oljido mollayo",
+      "traduccion": "Quizá llueva mañana."
+    },
+    {
+      "coreano": "그 사람이 올지도 몰라요.",
+      "romanizacion": "geu sarami oljido mollayo",
+      "traduccion": "Puede que venga esa persona."
+    },
+    {
+      "coreano": "이미 끝났을지도 몰라요.",
+      "romanizacion": "imi kkeutnasseuljido mollayo",
+      "traduccion": "Puede que ya haya terminado."
+    }
+  ],
+  "excepciones": [
+    "Se puede omitir 도: -(으)ㄹ지 모르다.",
+    "Expresa posibilidad incierta, más débil que -(으)ㄹ 거예요.",
+    "También admite -(으)ㄹ지 알다 para una suposición positiva."
+  ],
+  "comparacionEs": "Es el quizá o puede que del español, con incertidumbre.",
+  "comparacionEn": "It marks a possibility the speaker is unsure about.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "길이 막힐지도 모르니까 일찍 출발하세요.",
+      "romanizacion": "giri makhiljido moreunikka iljjik chulbalhaseyo",
+      "traduccion": "Salga temprano, no sea que haya tráfico."
+    }
+  ],
+  "etimologia": "모르다 significa no saber; -ㄹ지 모르다 es no saber si será así."
+}
