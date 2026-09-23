@@ -1,0 +1,55 @@
+{
+  "slug": "adjetivos-b-irregular",
+  "nombre": "Adjetivos ㅂ irregular: 덥다 y 춥다",
+  "cefrLevel": "A1",
+  "formula": "raíz terminada en ㅂ + terminación con vocal → ㅂ se convierte en 우: 덥다 → 더워요, 춥다 → 추워요",
+  "ejemplos": [
+    {
+      "coreano": "날씨가 더워요.",
+      "romanizacion": "nalssiga deowoyo.",
+      "traduccion": "El clima está caluroso."
+    },
+    {
+      "coreano": "오늘은 추워요.",
+      "romanizacion": "oneureun chuwoyo.",
+      "traduccion": "Hoy hace frío."
+    },
+    {
+      "coreano": "여름은 더워요.",
+      "romanizacion": "yeoreumeun deowoyo.",
+      "traduccion": "El verano es caluroso."
+    },
+    {
+      "coreano": "겨울은 아주 추워요.",
+      "romanizacion": "gyeoureun aju chuwoyo.",
+      "traduccion": "El invierno es muy frío."
+    }
+  ],
+  "excepciones": [
+    "No todos los verbos con ㅂ son irregulares: 입다 (vestirse) → 입어요, 잡다 (agarrar) → 잡아요.",
+    "El cambio aparece ante terminaciones que empiezan con vocal, como -아요/어요.",
+    "덥다 es caluroso (clima) y 뜨겁다 es caliente (objeto); se conjugan distinto."
+  ],
+  "comparacionEs": "El español no cambia la raíz del adjetivo al conjugarlo. En coreano, algunos adjetivos en ㅂ transforman esa consonante, así que hay que memorizar el grupo irregular.",
+  "comparacionEn": "Es parecido a los verbos irregulares del inglés (go, went), pero aquí la irregularidad es solo ortográfica ante vocal.",
+  "comparacionZh": "El chino no conjuga adjetivos, así que este cambio de raíz es nuevo para quien viene del chino.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "오늘은 덥지 않아요.",
+      "romanizacion": "oneureun deopji anayo.",
+      "traduccion": "Hoy no hace calor."
+    },
+    {
+      "coreano": "어제는 추웠어요.",
+      "romanizacion": "eojeneun chuwosseoyo.",
+      "traduccion": "Ayer hizo frío."
+    },
+    {
+      "coreano": "날씨가 어때요?",
+      "romanizacion": "nalssiga eottaeyo?",
+      "traduccion": "¿Cómo está el clima?"
+    }
+  ],
+  "etimologia": "La ㅂ final de 덥- y 춥- se vocaliza como 우 antes de terminaciones vocálicas, un cambio fonético antiguo del coreano.",
+  "orden": 11
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "sugerencia-eulkkayo",
+  "nombre": "Proponer algo: -(으)ㄹ까요?",
+  "cefrLevel": "A1",
+  "formula": "raíz + -을까요? (tras consonante) o -ㄹ까요? (tras vocal)",
+  "ejemplos": [
+    {
+      "coreano": "같이 갈까요?",
+      "romanizacion": "gachi galkkayo?",
+      "traduccion": "¿Vamos juntos?"
+    },
+    {
+      "coreano": "뭐 먹을까요?",
+      "romanizacion": "mwo meogeulkkayo?",
+      "traduccion": "¿Qué comemos?"
+    },
+    {
+      "coreano": "영화 볼까요?",
+      "romanizacion": "yeonghwa bolkkayo?",
+      "traduccion": "¿Vemos una película?"
+    },
+    {
+      "coreano": "내일 만날까요?",
+      "romanizacion": "naeil mannalkkayo?",
+      "traduccion": "¿Nos vemos mañana?"
+    }
+  ],
+  "excepciones": [
+    "Tras vocal se usa -ㄹ까요? y tras consonante -을까요?.",
+    "Sirve para proponer o para preguntar la opinión, con entonación ascendente.",
+    "La respuesta cortés para aceptar es 좋아요 o 네, 좋아요."
+  ],
+  "comparacionEs": "El español usa ¿vamos? o ¿qué te parece si...? El coreano tiene una terminación propia para proponer, sin verbo auxiliar.",
+  "comparacionEn": "Equivale a shall we o what about en inglés.",
+  "comparacionZh": "El chino usa 吧 o 怎么样; el coreano lo resuelve con la terminación -(으)ㄹ까요?.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "우리 같이 점심을 먹을까요?",
+      "romanizacion": "uri gachi jeomsimeul meogeulkkayo?",
+      "traduccion": "¿Comemos juntos el almuerzo?"
+    },
+    {
+      "coreano": "주말에 뭐 할까요?",
+      "romanizacion": "jumare mwo halkkayo?",
+      "traduccion": "¿Qué hacemos el fin de semana?"
+    },
+    {
+      "coreano": "여기에서 만날까요?",
+      "romanizacion": "yeogieseo mannalkkayo?",
+      "traduccion": "¿Nos vemos aquí?"
+    }
+  ],
+  "etimologia": "까요 es una terminación interrogativa cortés que pide confirmación o propone; -ㄹ/을 marca la posibilidad futura.",
+  "orden": 14
+}

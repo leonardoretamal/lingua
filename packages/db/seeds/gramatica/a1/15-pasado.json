@@ -1,0 +1,56 @@
+{
+  "slug": "pasado-asseo-eosseo",
+  "nombre": "Pasado cortés: -았어요 / -었어요",
+  "cefrLevel": "A1",
+  "formula": "raíz con vocal ㅏ o ㅗ + -았어요; otras vocales + -었어요; 하다 → 했어요",
+  "ejemplos": [
+    {
+      "coreano": "주말에 영화를 봤어요.",
+      "romanizacion": "jumare yeonghwareul bwassoyo.",
+      "traduccion": "El fin de semana vi una película."
+    },
+    {
+      "coreano": "친구를 만났어요.",
+      "romanizacion": "chingureul mannassoyo.",
+      "traduccion": "Me encontré con un amigo."
+    },
+    {
+      "coreano": "어제 학교에 갔어요.",
+      "romanizacion": "eoje hakgyoe gassoyo.",
+      "traduccion": "Ayer fui a la escuela."
+    },
+    {
+      "coreano": "한국어를 공부했어요.",
+      "romanizacion": "hangugeoreul gongbuhaesseoyo.",
+      "traduccion": "Estudié coreano."
+    }
+  ],
+  "excepciones": [
+    "Las raíces con vocal ㅏ o ㅗ toman -았어요; el resto toma -었어요.",
+    "Los verbos 하다 se conjugan como 했어요 en pasado.",
+    "Las raíces que ya terminan en vocal se contraen: 보다 → 봤어요, 가다 → 갔어요.",
+    "La pregunta se forma igual, solo cambia la entonación: 봤어요? (¿viste?)."
+  ],
+  "comparacionEs": "El español tiene muchos tiempos de pasado. En A1 el coreano usa uno solo, -았/었-, que cubre tanto el pretérito como el imperfecto según el contexto.",
+  "comparacionEn": "Equivale al past simple del inglés: una sola forma para acciones terminadas.",
+  "comparacionZh": "El chino marca el pasado con partículas como 了, no conjugando el verbo; el coreano sí cambia la terminación.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "주말에 뭐 했어요?",
+      "romanizacion": "jumare mwo haesseoyo?",
+      "traduccion": "¿Qué hiciste el fin de semana?"
+    },
+    {
+      "coreano": "어제 비가 왔어요.",
+      "romanizacion": "eoje biga wasseoyo.",
+      "traduccion": "Ayer llovió."
+    },
+    {
+      "coreano": "아침에 커피를 마셨어요.",
+      "romanizacion": "achime keopireul masyeosseoyo.",
+      "traduccion": "En la mañana tomé café."
+    }
+  ],
+  "etimologia": "La terminación -았/었- proviene del verbo antiguo 이시- (estar) y marcaba el estado resultante, de ahí su uso como pasado.",
+  "orden": 12
+}

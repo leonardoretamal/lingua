@@ -6,7 +6,7 @@ import {
   type RespuestaEnvioReto,
 } from './reto-esquemas'
 
-export async function obtenerReto(): Promise<Reto> {
+export async function obtenerReto(): Promise<Reto | null> {
   const respuesta = await fetch('/api/weekly-challenge', { credentials: 'same-origin' })
   const datos = await leerCuerpo(respuesta)
 

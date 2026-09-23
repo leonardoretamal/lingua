@@ -1,5 +1,15 @@
 import { Badge } from '@lingua/ui/components/badge'
+import { buttonVariants } from '@lingua/ui/components/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@lingua/ui/components/card'
+import { LockIcon } from 'lucide-react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Temporal } from 'temporal-polyfill'
 
@@ -35,7 +45,27 @@ export default async function PaginaReto() {
       <p className="text-sm text-muted-foreground">
         Cada semana practicas una regla nueva con 5 oraciones. La IA evalúa si la aplicaste bien.
       </p>
-      <RetoSemanal retoInicial={reto} />
+      {reto ? (
+        <RetoSemanal retoInicial={reto} />
+      ) : (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <LockIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+              Todavía no se desbloquea
+            </CardTitle>
+            <CardDescription>
+              El reto se abre cuando completas tu primera lección con gramática. Así practicas solo
+              reglas que ya aprendiste, paso a paso.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/panel" className={buttonVariants()}>
+              Ir a mis lecciones
+            </Link>
+          </CardContent>
+        </Card>
+      )}
     </div>
   )
 }

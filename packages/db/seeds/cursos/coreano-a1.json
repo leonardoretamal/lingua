@@ -29,6 +29,38 @@
       "cefrLevel": "A1",
       "topikLevel": 1,
       "orden": 2
+    },
+    {
+      "slug": "cosas-y-acciones",
+      "titulo": "Unidad 3: Cosas y acciones",
+      "descripcion": "Señalar objetos, preguntar qué son y expresar lo que hay o lo que tienes, en la línea de Sejong 1A.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 3
+    },
+    {
+      "slug": "tiempo-y-clima",
+      "titulo": "Unidad 4: Hora y clima",
+      "descripcion": "Preguntar la hora, decirla y hablar del clima, en la línea de Sejong 1A.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 4
+    },
+    {
+      "slug": "fin-de-semana",
+      "titulo": "Unidad 5: El fin de semana",
+      "descripcion": "Contar lo que hiciste y expresar lo que quieres hacer, en la línea de Sejong 1A.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 5
+    },
+    {
+      "slug": "prueba-nivel-a1",
+      "titulo": "Prueba de nivel A1",
+      "descripcion": "Evaluación final del nivel A1 que cubre alfabeto, supervivencia, saludos y cosas.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 9
     }
   ]
 }

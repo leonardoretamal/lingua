@@ -1,0 +1,56 @@
+{
+  "slug": "hora-si-bun",
+  "nombre": "La hora: ○시 ○분",
+  "cefrLevel": "A1",
+  "formula": "número nativo + 시 (hora) + número sino-coreano + 분 (minutos)",
+  "ejemplos": [
+    {
+      "coreano": "지금 몇 시예요?",
+      "romanizacion": "jigeum myeot siyeyo?",
+      "traduccion": "¿Qué hora es ahora?"
+    },
+    {
+      "coreano": "두 시예요.",
+      "romanizacion": "du siyeyo.",
+      "traduccion": "Son las dos."
+    },
+    {
+      "coreano": "세 시 삼십 분이에요.",
+      "romanizacion": "se si samsip bunieyo.",
+      "traduccion": "Son las tres y treinta."
+    },
+    {
+      "coreano": "아홉 시에 만나요.",
+      "romanizacion": "ahop sie mannayo.",
+      "traduccion": "Nos vemos a las nueve."
+    }
+  ],
+  "excepciones": [
+    "Las horas usan números nativos (한, 두, 세, 네) y los minutos números sino-coreanos (일, 이, 삼).",
+    "La hora 1 es 한 시 y la 2 es 두 시, no 일 시 ni 이 시.",
+    "La partícula 에 marca el momento: 아홉 시에 (a las nueve).",
+    "Para la media hora se dice 삼십 분 o 반: 세 시 반 (las tres y media)."
+  ],
+  "comparacionEs": "El español dice la hora con un solo sistema de números. El coreano mezcla dos: nativos para la hora y sino-coreanos para los minutos, igual que en muchas situaciones de conteo.",
+  "comparacionEn": "El inglés y el coreano coinciden en preguntar qué hora es; la diferencia está en los dos sistemas numéricos del coreano.",
+  "comparacionZh": "El chino usa un solo sistema numérico para la hora, así que el doble sistema del coreano requiere práctica extra.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "지금 오후 세 시예요.",
+      "romanizacion": "jigeum ohu se siyeyo.",
+      "traduccion": "Ahora son las tres de la tarde."
+    },
+    {
+      "coreano": "몇 시에 시작해요?",
+      "romanizacion": "myeot sie sijakaeyo?",
+      "traduccion": "¿A qué hora empieza?"
+    },
+    {
+      "coreano": "일곱 시 십오 분에 만나요.",
+      "romanizacion": "ilgop si sibo bune mannayo.",
+      "traduccion": "Nos vemos a las siete y cuarto."
+    }
+  ],
+  "etimologia": "시 viene del chino 時 (tiempo) y 분 de 分 (dividir, minuto).",
+  "orden": 10
+}

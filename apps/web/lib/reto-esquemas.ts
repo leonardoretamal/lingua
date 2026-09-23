@@ -24,7 +24,7 @@ export const esquemaSolicitudReto = z.object({
   oraciones: z.array(z.string().trim().min(1).max(200)).length(5),
 })
 
-export const esquemaRespuestaReto = z.object({ reto: esquemaReto })
+export const esquemaRespuestaReto = z.object({ reto: esquemaReto.nullable() })
 
 export const esquemaRespuestaEnvioReto = z.object({
   reto: esquemaReto,

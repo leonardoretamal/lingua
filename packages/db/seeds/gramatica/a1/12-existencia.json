@@ -1,0 +1,56 @@
+{
+  "slug": "existencia-isseoyo-eopsseoyo",
+  "nombre": "Existencia y posesión: 있어요 / 없어요",
+  "cefrLevel": "A1",
+  "formula": "N이/가 있어요 (hay o tengo) / N이/가 없어요 (no hay o no tengo)",
+  "ejemplos": [
+    {
+      "coreano": "시간이 있어요?",
+      "romanizacion": "sigani isseoyo?",
+      "traduccion": "¿Tiene tiempo?"
+    },
+    {
+      "coreano": "시간이 없어요.",
+      "romanizacion": "sigani eopsseoyo.",
+      "traduccion": "No tengo tiempo."
+    },
+    {
+      "coreano": "물이 있어요.",
+      "romanizacion": "muri isseoyo.",
+      "traduccion": "Hay agua."
+    },
+    {
+      "coreano": "친구가 없어요.",
+      "romanizacion": "chinguga eopsseoyo.",
+      "traduccion": "No tengo amigos."
+    }
+  ],
+  "excepciones": [
+    "La partícula 이 se usa después de consonante y 가 después de vocal: 시간이, 친구가.",
+    "있어요 y 없어요 sirven para existencia (hay) y para posesión (tengo) al mismo tiempo.",
+    "Con lugares, la forma 에 있어요 significa estar o encontrarse: 화장실이 어디에 있어요?",
+    "En presente cortés, 없어요 se escribe con ㅆ doble por la raíz 없-."
+  ],
+  "comparacionEs": "El español separa haber (existencia) y tener (posesión). El coreano usa el mismo verbo 있어요 para las dos ideas, y el contexto aclara cuál es.",
+  "comparacionEn": "El inglés distingue there is de have; el coreano, igual que el chino, no lo hace.",
+  "comparacionZh": "El chino usa 有 para existencia y posesión, igual que 있어요 en coreano.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "근처에 편의점이 있어요?",
+      "romanizacion": "geuncheoe pyeonuijeomi isseoyo?",
+      "traduccion": "¿Hay una tienda de conveniencia cerca?"
+    },
+    {
+      "coreano": "돈이 없어서 못 가요.",
+      "romanizacion": "doni eopseoseo mot gayo.",
+      "traduccion": "No puedo ir porque no tengo dinero."
+    },
+    {
+      "coreano": "질문이 있어요.",
+      "romanizacion": "jilmuni isseoyo.",
+      "traduccion": "Tengo una pregunta."
+    }
+  ],
+  "etimologia": "있- viene del verbo antiguo 이시- (estar) y 없- es su negación con la partícula 없 (no existente).",
+  "orden": 9
+}

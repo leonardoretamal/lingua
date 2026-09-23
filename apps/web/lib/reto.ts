@@ -1,5 +1,13 @@
 import { XP_POR_RETO } from '@lingua/config'
-import { courses, grammarRules, weeklyChallenges, type BaseDeDatos } from '@lingua/db'
+import {
+  courses,
+  grammarRules,
+  lessonGrammar,
+  lessons,
+  userProgress,
+  weeklyChallenges,
+  type BaseDeDatos,
+} from '@lingua/db'
 import type { MetadataProveedorIa, NivelCEFR } from '@lingua/types'
 import { and, asc, eq, isNull } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
@@ -36,21 +44,42 @@ interface ReglaResumen {
   formula: string
 }
 
-async function obtenerReglaDeLaSemana(
+async function obtenerReglasAprendidas(
   baseDeDatos: BaseDeDatos,
-  semana: string,
-  nivel: NivelCEFR,
-): Promise<ReglaResumen> {
-  const reglas = await baseDeDatos
-    .select({ id: grammarRules.id, name: grammarRules.name, formula: grammarRules.formula })
-    .from(grammarRules)
-    .where(and(eq(grammarRules.cefrLevel, nivel), isNull(grammarRules.deletedAt)))
+  usuarioId: string,
+): Promise<ReglaResumen[]> {
+  const filas = await baseDeDatos
+    .select({
+      id: grammarRules.id,
+      name: grammarRules.name,
+      formula: grammarRules.formula,
+      orden: grammarRules.orden,
+    })
+    .from(userProgress)
+    .innerJoin(lessons, eq(userProgress.lessonId, lessons.id))
+    .innerJoin(lessonGrammar, eq(lessonGrammar.lessonId, lessons.id))
+    .innerJoin(grammarRules, eq(lessonGrammar.grammarRuleId, grammarRules.id))
+    .where(
+      and(
+        eq(userProgress.userId, usuarioId),
+        eq(userProgress.completed, true),
+        isNull(grammarRules.deletedAt),
+      ),
+    )
     .orderBy(asc(grammarRules.orden), asc(grammarRules.name))
 
-  if (reglas.length === 0) {
-    throw new Error('Todavía no hay reglas de gramática para el reto')
+  const unicas = new Map<string, ReglaResumen>()
+
+  for (const fila of filas) {
+    if (!unicas.has(fila.id)) {
+      unicas.set(fila.id, { id: fila.id, name: fila.name, formula: fila.formula })
+    }
   }
 
+  return [...unicas.values()]
+}
+
+function elegirReglaDeLaSemana(semana: string, reglas: ReglaResumen[]): ReglaResumen {
   const dias = Temporal.PlainDate.from(semana).since(Temporal.PlainDate.from(ORIGEN_SEMANAS)).days
   const indice = ((Math.floor(dias / 7) % reglas.length) + reglas.length) % reglas.length
   return reglas[indice] as ReglaResumen
@@ -113,7 +142,7 @@ async function filaDeLaSemana(
   return fila ?? null
 }
 
-export async function obtenerOCrearReto(usuarioId: string): Promise<Reto> {
+export async function obtenerOCrearReto(usuarioId: string): Promise<Reto | null> {
   const baseDeDatos = obtenerBaseDeDatos()
   const semana = semanaActualUtc()
   const existente = await filaDeLaSemana(baseDeDatos, usuarioId, semana)
@@ -123,8 +152,13 @@ export async function obtenerOCrearReto(usuarioId: string): Promise<Reto> {
     return mapearReto(existente, regla)
   }
 
-  const nivel = await obtenerNivelCurso(baseDeDatos)
-  const regla = await obtenerReglaDeLaSemana(baseDeDatos, semana, nivel)
+  const reglasAprendidas = await obtenerReglasAprendidas(baseDeDatos, usuarioId)
+
+  if (reglasAprendidas.length === 0) {
+    return null
+  }
+
+  const regla = elegirReglaDeLaSemana(semana, reglasAprendidas)
 
   await baseDeDatos
     .insert(weeklyChallenges)

@@ -1,0 +1,55 @@
+{
+  "slug": "demostrativos-igeo",
+  "nombre": "Demostrativos 이거, 그거, 저거",
+  "cefrLevel": "A1",
+  "formula": "이거 (esto, cerca de mí) / 그거 (eso, cerca de ti) / 저거 (aquello, lejos de los dos) + 뭐예요? (¿qué es?)",
+  "ejemplos": [
+    {
+      "coreano": "이거 뭐예요?",
+      "romanizacion": "igeo mwoyeyo?",
+      "traduccion": "¿Qué es esto?"
+    },
+    {
+      "coreano": "그거 주세요.",
+      "romanizacion": "geugeo juseyo.",
+      "traduccion": "Deme eso, por favor."
+    },
+    {
+      "coreano": "저거는 뭐예요?",
+      "romanizacion": "jeogeoneun mwoyeyo?",
+      "traduccion": "¿Qué es aquello?"
+    },
+    {
+      "coreano": "이거는 책이에요.",
+      "romanizacion": "igeoneun chaegieyo.",
+      "traduccion": "Esto es un libro."
+    }
+  ],
+  "excepciones": [
+    "En el habla coloquial 이거, 그거 y 저거 pueden llevar la partícula de objeto y sonar 이걸, 그걸, 저걸.",
+    "Cuando el demostrativo va seguido de un sustantivo se usa 이, 그, 저 sin 거: 이 책 (este libro), 저 사람 (aquella persona).",
+    "La partícula 은/는 después de 거 se escribe 는: 이거는 o 줄여서 이건."
+  ],
+  "comparacionEs": "El español y el coreano comparten tres distancias (esto, eso, aquello). La diferencia es que el coreano decide según la distancia al hablante y al oyente a la vez: 그거 es lo que está cerca de la persona con quien hablas, no de ti.",
+  "comparacionEn": "El inglés usa this y that para dos distancias. El coreano tiene tres, como el español.",
+  "comparacionZh": "El chino también tiene tres demostrativos (这, 那, 那 lejano) y funciona de forma parecida al coreano.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이건 뭐예요?",
+      "romanizacion": "igeon mwoyeyo?",
+      "traduccion": "¿Qué es esto? (forma contraída)"
+    },
+    {
+      "coreano": "그건 제 가방이에요.",
+      "romanizacion": "geugeon je gabangieyo.",
+      "traduccion": "Eso es mi bolso."
+    },
+    {
+      "coreano": "저기 보세요. 저거 뭐예요?",
+      "romanizacion": "jeogi boseyo. jeogeo mwoyeyo?",
+      "traduccion": "Mire allá. ¿Qué es aquello?"
+    }
+  ],
+  "etimologia": "거 es la forma corta de 것, que significa cosa. 이거 es literalmente esta cosa.",
+  "orden": 8
+}

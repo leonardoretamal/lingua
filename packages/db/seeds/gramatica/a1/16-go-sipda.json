@@ -1,0 +1,55 @@
+{
+  "slug": "querer-go-sipda",
+  "nombre": "Querer hacer algo: -고 싶다",
+  "cefrLevel": "A1",
+  "formula": "raíz del verbo + -고 싶어요 (quiero hacer algo)",
+  "ejemplos": [
+    {
+      "coreano": "한국에 가고 싶어요.",
+      "romanizacion": "hanguge gago sipeoyo.",
+      "traduccion": "Quiero ir a Corea."
+    },
+    {
+      "coreano": "물을 마시고 싶어요.",
+      "romanizacion": "mureul masigo sipeoyo.",
+      "traduccion": "Quiero beber agua."
+    },
+    {
+      "coreano": "쉬고 싶어요.",
+      "romanizacion": "swigo sipeoyo.",
+      "traduccion": "Quiero descansar."
+    },
+    {
+      "coreano": "뭐 하고 싶어요?",
+      "romanizacion": "mwo hago sipeoyo?",
+      "traduccion": "¿Qué quieres hacer?"
+    }
+  ],
+  "excepciones": [
+    "La partícula de objeto 을/를 se usa con lo que se quiere hacer: 물을 마시고 싶어요.",
+    "El sujeto de -고 싶다 suele ser la primera persona; para preguntar a otra se usa la misma forma.",
+    "En pasado queda -고 싶었어요 (quería)."
+  ],
+  "comparacionEs": "El español usa querer más infinitivo. El coreano pega -고 싶다 a la raíz del verbo, sin infinitivo aparte.",
+  "comparacionEn": "Equivale a want to más verbo.",
+  "comparacionZh": "El chino usa 想 más verbo, muy parecido al -고 싶다 coreano.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "한국 음식을 먹고 싶어요.",
+      "romanizacion": "hanguk eumsigeul meokgo sipeoyo.",
+      "traduccion": "Quiero comer comida coreana."
+    },
+    {
+      "coreano": "집에 가고 싶어요.",
+      "romanizacion": "jibe gago sipeoyo.",
+      "traduccion": "Quiero ir a casa."
+    },
+    {
+      "coreano": "내일 쉬고 싶어요.",
+      "romanizacion": "naeil swigo sipeoyo.",
+      "traduccion": "Mañana quiero descansar."
+    }
+  ],
+  "etimologia": "싶다 significa querer o desear; -고 une el verbo principal con ese deseo.",
+  "orden": 13
+}
