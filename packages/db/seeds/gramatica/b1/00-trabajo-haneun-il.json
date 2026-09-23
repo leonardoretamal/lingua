@@ -1,0 +1,45 @@
+{
+  "slug": "b1-trabajo-haneun-il",
+  "nombre": "Lo que hago: -는 일",
+  "cefrLevel": "B1",
+  "formula": "verbo + -는 + 일 = el trabajo o la actividad de hacer algo",
+  "orden": 0,
+  "ejemplos": [
+    {
+      "coreano": "저는 프로그램 만드는 일을 해요.",
+      "romanizacion": "jeoneun peurogeuraem mandeuneun ireul haeyo",
+      "traduccion": "Programo (hago el trabajo de crear programas)."
+    },
+    {
+      "coreano": "사람들을 가르치는 일을 해요.",
+      "romanizacion": "saramdeureul gareuchineun ireul haeyo",
+      "traduccion": "Enseño a personas."
+    },
+    {
+      "coreano": "무슨 일을 하세요?",
+      "romanizacion": "museun ireul haseyo",
+      "traduccion": "¿En qué trabaja?"
+    }
+  ],
+  "excepciones": [
+    "Con verbos en presente se usa -는; con adjetivos se usa -(으)ㄴ.",
+    "일 puede significar trabajo, asunto o cosa: según el contexto cambia la traducción.",
+    "El verbo ha- (hacer) cierra la frase: 일을 하다 es trabajar."
+  ],
+  "comparacionEs": "El español dice el trabajo de crear programas con un infinitivo. El coreano usa el verbo en forma de relativo -는 delante de 일, como si dijera el crear-programas trabajo.",
+  "comparacionEn": "English often uses a gerund (programming) or a relative clause (the work that I do); Korean uses the -는 relative form before 일.",
+  "comparacionZh": "El chino nominaliza con 的 o 工作; el coreano marca el verbo con -는 antes de 일.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "저는 아이들을 돌보는 일을 해요.",
+      "romanizacion": "jeoneun aideureul dolboneun ireul haeyo",
+      "traduccion": "Cuido niños (mi trabajo es cuidar niños)."
+    },
+    {
+      "coreano": "번역하는 일은 어려워요.",
+      "romanizacion": "beonyeokhaneun ireun eoryeowoyo",
+      "traduccion": "El trabajo de traducir es difícil."
+    }
+  ],
+  "etimologia": "일 es palabra nativa coreana para trabajo o asunto; unida a un verbo con -는 forma la expresión de la actividad que uno realiza."
+}

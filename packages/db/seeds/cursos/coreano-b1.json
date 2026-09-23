@@ -1,0 +1,114 @@
+{
+  "slug": "coreano-b1",
+  "titulo": "Coreano B1",
+  "descripcion": "Coreano intermedio para hispanohablantes, en la línea del Instituto Rey Sejong 3A y 3B.",
+  "sourceLanguage": "es",
+  "targetLanguage": "ko",
+  "targetLevel": "B1",
+  "unidades": [
+    {
+      "slug": "trabajo-y-rutina",
+      "titulo": "Unidad 1: Trabajo y rutina",
+      "descripcion": "Hablar de tu trabajo, de lo que haces y de tu día, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 1
+    },
+    {
+      "slug": "gustos-y-aficiones",
+      "titulo": "Unidad 2: Gustos y aficiones",
+      "descripcion": "Expresar lo que te gusta hacer y las cosas que eliges, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 2
+    },
+    {
+      "slug": "celebraciones",
+      "titulo": "Unidad 3: Celebraciones",
+      "descripcion": "Felicitar, dar razones y agradecer, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 3
+    },
+    {
+      "slug": "tareas-de-casa",
+      "titulo": "Unidad 4: Tareas de casa",
+      "descripcion": "Hablar de lo que estás haciendo, de lo que cuesta y de lo que hay que hacer, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 4
+    },
+    {
+      "slug": "planes-de-vacaciones",
+      "titulo": "Unidad 5: Planes de vacaciones",
+      "descripcion": "Hablar de la duración y de lo que decides hacer, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 5
+    },
+    {
+      "slug": "compras-y-objetos",
+      "titulo": "Unidad 6: Compras y objetos",
+      "descripcion": "Elegir entre opciones y expresar lo que te parece, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 6
+    },
+    {
+      "slug": "viajes-y-visitas",
+      "titulo": "Unidad 7: Viajes y visitas",
+      "descripcion": "Expresar posibilidades y describir lugares y experiencias, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 7
+    },
+    {
+      "slug": "etiqueta-publica",
+      "titulo": "Unidad 8: Etiqueta pública",
+      "descripcion": "Decir lo que se puede y lo que no se puede hacer, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 8
+    },
+    {
+      "slug": "habitos-y-salud",
+      "titulo": "Unidad 9: Hábitos y salud",
+      "descripcion": "Hablar de la frecuencia y de lo que haces antes de algo, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 9
+    },
+    {
+      "slug": "objetos-y-clima",
+      "titulo": "Unidad 10: Objetos y clima",
+      "descripcion": "Describir objetos y estados, y hablar de planes y cambios del clima, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 10
+    },
+    {
+      "slug": "casa-y-suenos",
+      "titulo": "Unidad 11: Casa y sueños",
+      "descripcion": "Describir cómo te gustaría vivir y hablar de tus sueños, en la línea de Sejong 3A.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 11
+    },
+    {
+      "slug": "favores-y-situaciones",
+      "titulo": "Unidad 12: Favores y situaciones",
+      "descripcion": "Pedir favores y explicar la situación con naturalidad, en la línea de Sejong 3B.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 12
+    },
+    {
+      "slug": "prueba-nivel-b1",
+      "titulo": "Prueba de nivel B1",
+      "descripcion": "Evaluación final del nivel B1 que cubre todo el curso.",
+      "cefrLevel": "B1",
+      "topikLevel": 3,
+      "orden": 100
+    }
+  ]
+}

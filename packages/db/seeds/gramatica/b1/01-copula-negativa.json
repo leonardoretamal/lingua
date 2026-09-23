@@ -1,0 +1,44 @@
+{
+  "slug": "b1-copula-negativa",
+  "nombre": "No ser: N이/가 아니다",
+  "cefrLevel": "B1",
+  "formula": "sustantivo + 이/가 + 아니다 = no soy / no es / no son",
+  "orden": 1,
+  "ejemplos": [
+    {
+      "coreano": "저는 의사가 아니에요.",
+      "romanizacion": "jeoneun uisaga anieyo",
+      "traduccion": "No soy médico."
+    },
+    {
+      "coreano": "이건 제 가방이 아니에요.",
+      "romanizacion": "igeon je gabangi anieyo",
+      "traduccion": "Esta no es mi bolso."
+    },
+    {
+      "coreano": "학생이 아닙니다.",
+      "romanizacion": "haksaengi animnida",
+      "traduccion": "No soy estudiante (formal)."
+    }
+  ],
+  "excepciones": [
+    "Se usa 이 después de consonante y 가 después de vocal: 의사가, 학생이.",
+    "En habla cotidiana se acorta a 아니에요; en formal, 아닙니다.",
+    "No confundir con 없다 (no haber o no tener), que es otro verbo."
+  ],
+  "comparacionEs": "Es el negativo exacto de 이에요/예요. Si 이에요 afirma, 이/가 아니에요 niega: no es.",
+  "comparacionEn": "It is the negative counterpart of to be: is not, using the same 이/가 particle pattern.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "저는 부자가 아니지만 행복해요.",
+      "romanizacion": "jeoneun bujaga anijiman haengbokhaeyo",
+      "traduccion": "No soy rico, pero soy feliz."
+    },
+    {
+      "coreano": "그건 문제가 아니에요.",
+      "romanizacion": "geugeon munjega anieyo",
+      "traduccion": "Eso no es un problema."
+    }
+  ],
+  "etimologia": "아니다 es el verbo nativo que significa no ser; se conjuga igual que otros verbos, por eso nunca lleva 이에요."
+}
