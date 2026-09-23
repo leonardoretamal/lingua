@@ -1,0 +1,408 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "favores-y-situaciones",
+  "lecciones": [
+    {
+      "slug": "b1-favores-1-me-ayudas",
+      "titulo": "¿Me ayudas?",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b1-pedir-julrae-yo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "문을 닫아 줄래요?",
+            "romanizacion": "muneul dada jullaeyo",
+            "traduccion": "¿Me cierras la puerta?",
+            "nota": "닫다 + -아 줄래요?.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이거 도와 줄래요?",
+            "romanizacion": "igeo dowa jullaeyo",
+            "traduccion": "¿Me ayudas con esto?",
+            "nota": "돕다 → 도와 (ㅂ irregular).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "전화해 줄래요?",
+            "romanizacion": "jeonhwahae jullaeyo",
+            "traduccion": "¿Me llamas?",
+            "nota": "전화하다 + -여 줄래요 → 전화해 줄래요.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "창문을 열어 줄래요?",
+            "opciones": ["¿Me abres la ventana?", "¿Cierras la ventana?", "¿Limpio la ventana?"],
+            "indiceCorrecto": 0,
+            "explicacion": "열어 줄래요? = ¿me abres?"
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물 좀 가져다 줄래요?",
+            "opciones": ["¿Me traes agua?", "¿Bebes agua?", "¿Compras agua?"],
+            "indiceCorrecto": 0,
+            "explicacion": "가져다 주다 = traer para alguien."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "닫아 줄래요?",
+                "romanizacion": "dada jullaeyo",
+                "espanol": "¿me cierras?"
+              },
+              {
+                "id": "p2",
+                "coreano": "도와 줄래요?",
+                "romanizacion": "dowa jullaeyo",
+                "espanol": "¿me ayudas?"
+              },
+              {
+                "id": "p3",
+                "coreano": "열어 줄래요?",
+                "romanizacion": "yeoreo jullaeyo",
+                "espanol": "¿me abres?"
+              },
+              {
+                "id": "p4",
+                "coreano": "전화해 줄래요?",
+                "romanizacion": "jeonhwahae jullaeyo",
+                "espanol": "¿me llamas?"
+              }
+            ],
+            "explicacion": "Verbo + -아/어 줄래요? pide un favor."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "문을 닫___ 줄래요?",
+            "traduccion": "¿Me cierras la puerta?",
+            "respuesta": "아",
+            "alternativas": ["아"],
+            "explicacion": "닫다 termina en consonante: -아 줄래요."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "¿Me ayudas con esto?",
+            "coreano": "이거 도와 줄래요?",
+            "romanizacion": "igeo dowa jullaeyo",
+            "pista": "돕다 → 도와 + 줄래요."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Pidiendo ayuda",
+            "texto": "민수: 지수야, 이거 도와 줄래요?\n지수: 네, 도와 드릴게요.\n민수: 고마워요. 그리고 창문도 열어 줄래요?",
+            "traduccion": "Minsu: Jisu, ¿me ayudas con esto?\nJisu: Sí, le ayudo.\nMinsu: Gracias. Y ¿también me abres la ventana?",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué le pide Minsu a Jisu al inicio?",
+                "opciones": ["Que le ayude con algo", "Que le llame", "Que le traiga agua"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 이거 도와 줄래요?"
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué otra cosa le pide?",
+                "opciones": ["Que abra la ventana", "Que cierre la puerta", "Que traiga café"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 창문도 열어 줄래요?"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -아/어 줄래요?.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 문을 닫아 줄래요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Me cierras la puerta?",
+                  "¿Abres la puerta?",
+                  "Cierra la puerta (tú)."
+                ],
+                "respuesta": "¿Me cierras la puerta?",
+                "explicacion": "Pide un favor."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이거 도___ 줄래요?",
+                "tipo": "escribir",
+                "respuesta": "와",
+                "explicacion": "돕다 → 도와."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe ¿Me llamas? en coreano",
+                "tipo": "escribir",
+                "respuesta": "전화해 줄래요?",
+                "explicacion": "전화하다 + -여 줄래요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": ["창문을 열어 줄래요?", "창문을 열어 주래요?", "창문을 열으 줄래요?"],
+                "respuesta": "창문을 열어 줄래요?",
+                "explicacion": "열다 + -어 줄래요."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b1-favores-2-la-situacion",
+      "titulo": "Explicar la situación",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b1-contexto-neunde",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지금 바쁜데 나중에 전화해 주세요.",
+            "romanizacion": "jigeum bappeunde najunge jeonhwahae juseyo",
+            "traduccion": "Ahora estoy ocupado, llámame más tarde.",
+            "nota": "바쁘다 + -(으)ㄴ데 = 바쁜데.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 집은 조용한데 좋아요.",
+            "romanizacion": "i jibeun joyonghande joayo",
+            "traduccion": "Esta casa es tranquila y me gusta.",
+            "nota": "조용하다 + -ㄴ데 = 조용한데.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 오는데 우산이 없어요.",
+            "romanizacion": "biga oneunde usani eopseoyo",
+            "traduccion": "Está lloviendo y no tengo paraguas.",
+            "nota": "오다 + -는데 = 오는데.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국 음식은 매운데 맛있어요.",
+            "opciones": [
+              "La comida coreana es picante pero rica.",
+              "La comida coreana no es picante.",
+              "No me gusta la comida coreana."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-는데 presenta contraste o contexto."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지금 바쁜데 이따가 만나요.",
+            "opciones": [
+              "Ahora estoy ocupado, nos vemos luego.",
+              "No estoy ocupado.",
+              "Nos vimos luego."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "바쁜데 da el contexto."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "바쁜데",
+                "romanizacion": "bappeunde",
+                "espanol": "estoy ocupado y..."
+              },
+              {
+                "id": "p2",
+                "coreano": "조용한데",
+                "romanizacion": "joyonghande",
+                "espanol": "es tranquilo y..."
+              },
+              {
+                "id": "p3",
+                "coreano": "오는데",
+                "romanizacion": "oneunde",
+                "espanol": "está viniendo/lloviendo y..."
+              },
+              {
+                "id": "p4",
+                "coreano": "매운데",
+                "romanizacion": "maeunde",
+                "espanol": "es picante pero..."
+              }
+            ],
+            "explicacion": "Presenta el fondo antes de la idea principal."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "지금 바쁘___ 나중에 전화해 주세요.",
+            "traduccion": "Ahora estoy ocupado, llámame más tarde.",
+            "respuesta": "ㄴ데",
+            "alternativas": ["ㄴ데"],
+            "explicacion": "바쁘다 + -ㄴ데 = 바쁜데."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Esta casa es tranquila y me gusta.",
+            "coreano": "이 집은 조용한데 좋아요.",
+            "romanizacion": "i jibeun joyonghande joayo",
+            "pista": "조용하다 + -ㄴ데."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un mensaje",
+            "texto": "지금 회사에 있는데 사람이 많아요.\n바쁜데 오후에 전화할게요.\n비가 오는데 우산을 챙기세요.",
+            "traduccion": "Ahora estoy en la oficina y hay mucha gente.\nEstoy ocupado, te llamaré en la tarde.\nEstá lloviendo, lleve paraguas.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Dónde está la persona ahora?",
+                "opciones": ["En la oficina", "En casa", "En la calle"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 지금 회사에 있는데."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hará en la tarde?",
+                "opciones": ["Llamar", "Dormir", "Cocinar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 오후에 전화할게요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -는데/(으)ㄴ데.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이 집은 조용한데 좋아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esta casa es tranquila y me gusta.",
+                  "Esta casa no es tranquila.",
+                  "No me gusta esta casa."
+                ],
+                "respuesta": "Esta casa es tranquila y me gusta.",
+                "explicacion": "-ㄴ데 presenta el contexto."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 지금 바쁘___ 나중에 만나요",
+                "tipo": "escribir",
+                "respuesta": "ㄴ데",
+                "explicacion": "바쁘다 + -ㄴ데."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Está lloviendo y no tengo paraguas en coreano",
+                "tipo": "escribir",
+                "respuesta": "비가 오는데 우산이 없어요.",
+                "explicacion": "오다 + -는데."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국 음식은 매운데 맛있어요.",
+                  "한국 음식은 매운은데 맛있어요.",
+                  "한국 음식은 맵은데 맛있어요."
+                ],
+                "respuesta": "한국 음식은 매운데 맛있어요.",
+                "explicacion": "맵다 (ㅂ irregular) + -ㄴ데 = 매운데."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

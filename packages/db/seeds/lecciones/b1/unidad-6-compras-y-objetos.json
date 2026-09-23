@@ -1,0 +1,404 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "compras-y-objetos",
+  "lecciones": [
+    {
+      "slug": "b1-compras-1-eso-no-este",
+      "titulo": "Eso, no esto",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b1-exclusion-malgo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "커피 말고 차를 주세요.",
+            "romanizacion": "keopi malgo chareul juseyo",
+            "traduccion": "Deme té, no café.",
+            "nota": "말고 excluye la primera opción.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이거 말고 저거를 사요.",
+            "romanizacion": "igeo malgo jeogeoreul sayo",
+            "traduccion": "Compro eso, no esto.",
+            "nota": "이거 esto, 저거 aquello.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "오늘 말고 내일에 만나요.",
+            "romanizacion": "oneul malgo naeire mannayo",
+            "traduccion": "Nos vemos mañana, no hoy.",
+            "nota": "También se usa con tiempo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이거 말고 저거를 보여 주세요.",
+            "opciones": ["Muéstreme eso, no esto.", "Muéstreme esto.", "No me muestre nada."],
+            "indiceCorrecto": 0,
+            "explicacion": "말고 excluye 이거."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지하철 말고 버스를 타요.",
+            "opciones": ["Tomo el bus, no el metro.", "Tomo el metro.", "No tomo nada."],
+            "indiceCorrecto": 0,
+            "explicacion": "말고 excluye el metro."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "커피 말고 차",
+                "romanizacion": "keopi malgo cha",
+                "espanol": "té, no café"
+              },
+              {
+                "id": "p2",
+                "coreano": "이거 말고 저거",
+                "romanizacion": "igeo malgo jeogeo",
+                "espanol": "eso, no esto"
+              },
+              {
+                "id": "p3",
+                "coreano": "오늘 말고 내일",
+                "romanizacion": "oneul malgo naeil",
+                "espanol": "mañana, no hoy"
+              },
+              {
+                "id": "p4",
+                "coreano": "버스 말고 지하철",
+                "romanizacion": "beoseu malgo jihacheol",
+                "espanol": "metro, no bus"
+              }
+            ],
+            "explicacion": "말고 separa lo descartado de lo elegido."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "커피 ___ 차를 주세요.",
+            "traduccion": "Deme té, no café.",
+            "respuesta": "말고",
+            "alternativas": ["말고"],
+            "explicacion": "말고 excluye la opción anterior."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Deme té, no café.",
+            "coreano": "커피 말고 차를 주세요.",
+            "romanizacion": "keopi malgo chareul juseyo",
+            "pista": "커피 + 말고 + 차를 주세요."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "En la tienda",
+            "texto": "손님: 이거 말고 저거를 보여 주세요.\n점원: 네, 여기 있어요.\n손님: 감사합니다. 이거 말고 다른 색도 있어요?",
+            "traduccion": "Cliente: Muéstreme eso, no esto.\nDependiente: Sí, aquí está.\nCliente: Gracias. ¿Hay otro color, no este?",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué pide el cliente al inicio?",
+                "opciones": [
+                  "Que le muestren eso, no esto",
+                  "Que le muestren esto",
+                  "Que le den un descuento"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 이거 말고 저거를 보여 주세요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué pregunta al final?",
+                "opciones": ["Si hay otro color", "Si es barato", "Si hay talla"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 다른 색도 있어요?"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa 말고.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 커피 말고 차를 주세요?",
+                "tipo": "elegir",
+                "opciones": ["Deme té, no café.", "Deme café y té.", "No quiero nada."],
+                "respuesta": "Deme té, no café.",
+                "explicacion": "말고 excluye el café."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이거 ___ 저거를 사요",
+                "tipo": "escribir",
+                "respuesta": "말고",
+                "explicacion": "말고 excluye."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Tomo el bus, no el metro en coreano",
+                "tipo": "escribir",
+                "respuesta": "지하철 말고 버스를 타요.",
+                "explicacion": "지하철 말고 버스."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "오늘 말고 내일에 만나요.",
+                  "오늘 안 말고 내일 만나요.",
+                  "오늘 말고는 내일 만나요."
+                ],
+                "respuesta": "오늘 말고 내일에 만나요.",
+                "explicacion": "말고 va pegado al sustantivo descartado."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b1-compras-2-como-esta",
+      "titulo": "Cómo está",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b1-estado-ah-eo-itda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "문이 열려 있어요.",
+            "romanizacion": "muni yeollyeo isseoyo",
+            "traduccion": "La puerta está abierta.",
+            "nota": "열리다 + -아 있어요: estado que dura.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "벽에 그림이 걸려 있어요.",
+            "romanizacion": "byeoge geurimi geollyeo isseoyo",
+            "traduccion": "En la pared hay un cuadro colgado.",
+            "nota": "걸리다 + -어 있어요.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "불이 꺼져 있어요.",
+            "romanizacion": "buri kkeojyeo isseoyo",
+            "traduccion": "La luz está apagada.",
+            "nota": "꺼지다 + -어 있어요.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "창문이 닫혀 있어요.",
+            "opciones": [
+              "La ventana está cerrada.",
+              "Estoy cerrando la ventana.",
+              "La ventana se cerró."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-아/어 있다 describe el estado resultante."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "의자에 앉아 있어요.",
+            "opciones": ["Estoy sentado en la silla.", "Me estoy sentando.", "Me levanté."],
+            "indiceCorrecto": 0,
+            "explicacion": "앉아 있다 = estar sentado."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "열려 있어요",
+                "romanizacion": "yeollyeo isseoyo",
+                "espanol": "está abierto"
+              },
+              {
+                "id": "p2",
+                "coreano": "닫혀 있어요",
+                "romanizacion": "dachyeo isseoyo",
+                "espanol": "está cerrado"
+              },
+              {
+                "id": "p3",
+                "coreano": "걸려 있어요",
+                "romanizacion": "geollyeo isseoyo",
+                "espanol": "está colgado"
+              },
+              {
+                "id": "p4",
+                "coreano": "꺼져 있어요",
+                "romanizacion": "kkeojyeo isseoyo",
+                "espanol": "está apagado"
+              }
+            ],
+            "explicacion": "Estados que permanecen tras la acción."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "문이 열려 ___.",
+            "traduccion": "La puerta está abierta.",
+            "respuesta": "있어요",
+            "alternativas": ["있어요"],
+            "explicacion": "-아/어 + 있다 forma el estado."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "La luz está apagada.",
+            "coreano": "불이 꺼져 있어요.",
+            "romanizacion": "buri kkeojyeo isseoyo",
+            "pista": "꺼지다 + -어 있어요."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La habitación",
+            "texto": "제 방 창문이 열려 있어요. 바람이 들어와요.\n벽에는 예쁜 그림이 걸려 있어요.\n책상 위에 책이 놓여 있어요.",
+            "traduccion": "La ventana de mi cuarto está abierta. Entra viento.\nEn la pared hay un cuadro bonito colgado.\nSobre el escritorio hay un libro puesto.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo está la ventana?",
+                "opciones": ["Abierta", "Cerrada", "Rota"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 창문이 열려 있어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hay colgado en la pared?",
+                "opciones": ["Un cuadro", "Un reloj", "Una lámpara"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 그림이 걸려 있어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -아/어 있다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 문이 열려 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La puerta está abierta.",
+                  "Estoy abriendo la puerta.",
+                  "La puerta se abrirá."
+                ],
+                "respuesta": "La puerta está abierta.",
+                "explicacion": "-아/어 있다 describe estado."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 불이 꺼져 ___",
+                "tipo": "escribir",
+                "respuesta": "있어요",
+                "explicacion": "꺼지다 + -어 있어요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe La puerta está cerrada en coreano",
+                "tipo": "escribir",
+                "respuesta": "문이 닫혀 있어요.",
+                "explicacion": "닫히다 + -여 있어요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": ["의자에 앉아 있어요.", "의자에 앉고 있어요.", "의자에 앉히 있어요."],
+                "respuesta": "의자에 앉아 있어요.",
+                "explicacion": "앉아 있다 = estar sentado."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

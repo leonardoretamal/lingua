@@ -1,0 +1,39 @@
+{
+  "slug": "b1-suposicion-geot-gatda",
+  "nombre": "Parece que: -는/(으)ㄴ 것 같다",
+  "cefrLevel": "B1",
+  "formula": "verbo + -는 것 같다 · adjetivo + -(으)ㄴ 것 같다 = parece que",
+  "orden": 26,
+  "ejemplos": [
+    {
+      "coreano": "비가 오는 것 같아요.",
+      "romanizacion": "biga oneun geot gatayo",
+      "traduccion": "Parece que está lloviendo."
+    },
+    {
+      "coreano": "이 음식이 맛있는 것 같아요.",
+      "romanizacion": "i eumsigi masinneun geot gatayo",
+      "traduccion": "Parece que esta comida está rica."
+    },
+    {
+      "coreano": "그 사람은 학생인 것 같아요.",
+      "romanizacion": "geu sarameun haksaengin geot gatayo",
+      "traduccion": "Parece que esa persona es estudiante."
+    }
+  ],
+  "excepciones": [
+    "Con verbos -는 것 같다, con adjetivos -(으)ㄴ 것 같다 y con 이다 -인 것 같다.",
+    "Es una suposición basada en lo que se percibe.",
+    "Se puede acortar a 것 같아 → 같아 en habla informal."
+  ],
+  "comparacionEs": "Es el parece que del español, una conjetura suave sin afirmar del todo.",
+  "comparacionEn": "It means it seems or it looks like, a hedged guess.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "오늘은 추운 것 같아요.",
+      "romanizacion": "oneureun chuwon geot gatayo",
+      "traduccion": "Parece que hoy hace frío."
+    }
+  ],
+  "etimologia": "같다 significa ser igual o parecido; con 것 같다 se compara lo percibido con la realidad."
+}

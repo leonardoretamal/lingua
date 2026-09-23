@@ -1,0 +1,39 @@
+{
+  "slug": "b1-cambio-ajida",
+  "nombre": "Cambios: -아지다/어지다",
+  "cefrLevel": "B1",
+  "formula": "adjetivo + -아지다/어지다 = volverse, ponerse (más)",
+  "orden": 19,
+  "ejemplos": [
+    {
+      "coreano": "날씨가 따뜻해졌어요.",
+      "romanizacion": "nalssiga ttatteuthaejyeosseoyo",
+      "traduccion": "El clima se puso cálido."
+    },
+    {
+      "coreano": "한국어가 재미있어졌어요.",
+      "romanizacion": "hangugeoga jaemiisseojyeosseoyo",
+      "traduccion": "El coreano se volvió divertido."
+    },
+    {
+      "coreano": "요즘 날씨가 더워졌어요.",
+      "romanizacion": "yojeum nalssiga deowojyeosseoyo",
+      "traduccion": "Estos días el clima se puso más caluroso."
+    }
+  ],
+  "excepciones": [
+    "Con ㅎ irregular, como 따뜻하다, cambia a 따뜻해지다.",
+    "El pasado -아/어졌어요 marca que el cambio ya ocurrió.",
+    "No confundir con -게 되다, que es llegar a hacer algo."
+  ],
+  "comparacionEs": "Es el ponerse o volverse del español: se puso frío, se volvió interesante.",
+  "comparacionEn": "It means to become or get, a change of state over time.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "가을이 되면 날씨가 시원해져요.",
+      "romanizacion": "gaeuri doemyeon nalssiga siwonhaejyeoyo",
+      "traduccion": "Cuando llega el otoño, el clima se vuelve fresco."
+    }
+  ],
+  "etimologia": "지다 aporta el sentido de volverse; unido a un adjetivo marca el cambio gradual."
+}

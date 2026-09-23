@@ -1,0 +1,39 @@
+{
+  "slug": "b1-prohibicion-myeon-an-doeda",
+  "nombre": "Prohibición: -(으)면 안 되다",
+  "cefrLevel": "B1",
+  "formula": "verbo + -(으)면 안 되다 = no se debe, no se puede",
+  "orden": 14,
+  "ejemplos": [
+    {
+      "coreano": "여기에서 사진을 찍으면 안 돼요.",
+      "romanizacion": "yeogieseo sajineul jjigeumyeon an dwaeyo",
+      "traduccion": "Aquí no se pueden tomar fotos."
+    },
+    {
+      "coreano": "도서관에서 떠들면 안 돼요.",
+      "romanizacion": "doseogwaneseo tteodeulmyeon an dwaeyo",
+      "traduccion": "No se debe hacer ruido en la biblioteca."
+    },
+    {
+      "coreano": "술을 마시면 안 돼요.",
+      "romanizacion": "sureul masimyeon an dwaeyo",
+      "traduccion": "No se debe beber alcohol."
+    }
+  ],
+  "excepciones": [
+    "Es una prohibición, no un simple no puedo.",
+    "Para prohibiciones más tajantes se usa -지 마세요.",
+    "En preguntas pide permiso: 여기 앉으면 안 돼요? ¿Puedo sentarme aquí?"
+  ],
+  "comparacionEs": "Marca reglas y prohibiciones, como no se puede en un cartel.",
+  "comparacionEn": "It states prohibitions and rules: you must not, it is not allowed.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "박물관에서는 만지면 안 돼요.",
+      "romanizacion": "bangmulgwaneseoneun manjimyeon an dwaeyo",
+      "traduccion": "En el museo no se debe tocar."
+    }
+  ],
+  "etimologia": "되다 significa resultar bien o estar permitido; con 면 y 안 forma no está bien si haces eso, es decir, está prohibido."
+}

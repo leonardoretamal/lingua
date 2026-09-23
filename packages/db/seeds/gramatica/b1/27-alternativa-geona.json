@@ -1,0 +1,39 @@
+{
+  "slug": "b1-alternativa-geona",
+  "nombre": "Alternativa entre acciones: -거나",
+  "cefrLevel": "B1",
+  "formula": "verbo + -거나 = o (entre acciones)",
+  "orden": 27,
+  "ejemplos": [
+    {
+      "coreano": "주말에 영화를 보거나 친구를 만나요.",
+      "romanizacion": "jumare yeonghwareul bogеона chingureul mannayo",
+      "traduccion": "El fin de semana veo una película o me encuentro con amigos."
+    },
+    {
+      "coreano": "걷거나 버스를 타요.",
+      "romanizacion": "geotgeona beoseureul tayo",
+      "traduccion": "Camino o tomo el bus."
+    },
+    {
+      "coreano": "커피를 마시거나 차를 마셔요.",
+      "romanizacion": "keopireul masigeona chareul masyeoyo",
+      "traduccion": "Tomo café o té."
+    }
+  ],
+  "excepciones": [
+    "Une acciones; para sustantivos se usa (이)나.",
+    "Puede repetirse con varios verbos: 보거나 듣거나.",
+    "El tiempo verbal suele marcarse solo en el último verbo."
+  ],
+  "comparacionEs": "Es la o entre acciones, como camino o tomo el bus; con sustantivos cambia a (이)나.",
+  "comparacionEn": "It links alternative actions with or, unlike (이)나 which links nouns.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "아침에 운동하거나 산책을 해요.",
+      "romanizacion": "achime undonghageona sanchaegeul haeyo",
+      "traduccion": "En la mañana hago ejercicio o camino."
+    }
+  ],
+  "etimologia": "-거나 es la terminación que ofrece acciones alternativas en pie de igualdad."
+}

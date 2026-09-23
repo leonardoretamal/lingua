@@ -1,0 +1,39 @@
+{
+  "slug": "b1-estado-ah-eo-itda",
+  "nombre": "Estado que dura: -아/어 있다",
+  "cefrLevel": "B1",
+  "formula": "verbo + -아/어 있다 = estar en ese estado (resultado de una acción)",
+  "orden": 11,
+  "ejemplos": [
+    {
+      "coreano": "문이 열려 있어요.",
+      "romanizacion": "muni yeollyeo isseoyo",
+      "traduccion": "La puerta está abierta."
+    },
+    {
+      "coreano": "벽에 그림이 걸려 있어요.",
+      "romanizacion": "byeoge geurimi geollyeo isseoyo",
+      "traduccion": "En la pared hay un cuadro colgado."
+    },
+    {
+      "coreano": "앉아 있어요.",
+      "romanizacion": "anja isseoyo",
+      "traduccion": "Estoy sentado."
+    }
+  ],
+  "excepciones": [
+    "No confundir con -고 있다 (acción en curso): 문을 열고 있어요 es estoy abriendo.",
+    "-아/어 있다 describe el resultado, no el movimiento.",
+    "El verbo suele ser transitivo convertido en estado, como 열리다, 걸리다."
+  ],
+  "comparacionEs": "Como la puerta está abierta en español: no se está abriendo, sino que quedó abierta.",
+  "comparacionEn": "It describes a resulting state (the door is open), unlike the ongoing action of -고 있다.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "불이 꺼져 있어요.",
+      "romanizacion": "buri kkeojyeo isseoyo",
+      "traduccion": "La luz está apagada."
+    }
+  ],
+  "etimologia": "La forma -아/어 deja el verbo en estado y 있다 lo mantiene: el resultado permanece."
+}

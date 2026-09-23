@@ -1,0 +1,39 @@
+{
+  "slug": "b1-plan-futuro-geos-eyo",
+  "nombre": "Plan o suposición: -(으)ㄹ 거예요",
+  "cefrLevel": "B1",
+  "formula": "verbo + -(으)ㄹ 거예요 = voy a / probablemente",
+  "orden": 18,
+  "ejemplos": [
+    {
+      "coreano": "내일 여행할 거예요.",
+      "romanizacion": "naeil yeohaenghal geoyeyo",
+      "traduccion": "Mañana voy a viajar."
+    },
+    {
+      "coreano": "주말에 친구를 만날 거예요.",
+      "romanizacion": "jumare chingureul mannal geoyeyo",
+      "traduccion": "El fin de semana me voy a encontrar con un amigo."
+    },
+    {
+      "coreano": "아마 비가 올 거예요.",
+      "romanizacion": "ama biga ol geoyeyo",
+      "traduccion": "Probablemente llueva."
+    }
+  ],
+  "excepciones": [
+    "Con vocal -ㄹ 거예요 y con consonante -을 거예요.",
+    "Marca plan o suposición; con 아마 suena a conjetura.",
+    "La forma formal es -(으)ㄹ 것입니다."
+  ],
+  "comparacionEs": "Es el ir a del español para planes futuros y también el probablemente.",
+  "comparacionEn": "It covers future plans (going to) and predictions (probably).",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "다음 주에 고향에 갈 거예요.",
+      "romanizacion": "daeum jue gohyange gal geoyeyo",
+      "traduccion": "La próxima semana voy a ir a mi ciudad natal."
+    }
+  ],
+  "etimologia": "것이다 es el hecho de ser; con -ㄹ se proyecta al futuro: será."
+}

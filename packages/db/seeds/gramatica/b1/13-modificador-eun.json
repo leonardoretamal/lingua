@@ -1,0 +1,40 @@
+{
+  "slug": "b1-modificador-eun",
+  "nombre": "Describir con el pasado: -(으)ㄴ",
+  "cefrLevel": "B1",
+  "formula": "verbo + -(으)ㄴ + sustantivo = el/la que (ya) hizo",
+  "orden": 13,
+  "ejemplos": [
+    {
+      "coreano": "어제 본 영화가 재미있었어요.",
+      "romanizacion": "eoje bon yeonghwaga jaemiisseosseoyo",
+      "traduccion": "La película que vi ayer fue divertida."
+    },
+    {
+      "coreano": "제가 만든 김치예요.",
+      "romanizacion": "jega mandeun gimchi-yeyo",
+      "traduccion": "Es el kimchi que hice."
+    },
+    {
+      "coreano": "어제 온 사람이 누구예요?",
+      "romanizacion": "eoje on sarami nuguyeyo",
+      "traduccion": "¿Quién es la persona que vino ayer?"
+    }
+  ],
+  "excepciones": [
+    "Para acciones en presente se usa -는 y para el pasado -은/-ㄴ.",
+    "Con adjetivos -(으)ㄴ describe estado: 예쁜 꽃.",
+    "Algunos verbos irregulares cambian: 듣다 → 들은, 살다 → 산."
+  ],
+  "comparacionEs": "Es el relativo del español: la película que vi, el kimchi que hice.",
+  "comparacionEn": "It is the relative modifier, like the movie I saw before a noun.",
+  "comparacionZh": "Cumple una función parecida a 的 antes del sustantivo en chino.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "지난주에 읽은 책을 추천해 주세요.",
+      "romanizacion": "jinanjue ilgeun chaegeul chucheonhae juseyo",
+      "traduccion": "Recomiéndeme el libro que leyó la semana pasada."
+    }
+  ],
+  "etimologia": "-은/-ㄴ nace del participio de pasado; al ir delante del sustantivo lo describe con una acción ya ocurrida."
+}

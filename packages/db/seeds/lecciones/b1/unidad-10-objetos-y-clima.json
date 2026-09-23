@@ -1,0 +1,404 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "objetos-y-clima",
+  "lecciones": [
+    {
+      "slug": "b1-objetos-1-planes",
+      "titulo": "Planes y suposiciones",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b1-plan-futuro-geos-eyo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "내일 여행할 거예요.",
+            "romanizacion": "naeil yeohaenghal geoyeyo",
+            "traduccion": "Mañana voy a viajar.",
+            "nota": "여행하다 + -ㄹ 거예요.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "주말에 친구를 만날 거예요.",
+            "romanizacion": "jumare chingureul mannal geoyeyo",
+            "traduccion": "El fin de semana me voy a encontrar con un amigo.",
+            "nota": "만나다 + -ㄹ 거예요.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아마 비가 올 거예요.",
+            "romanizacion": "ama biga ol geoyeyo",
+            "traduccion": "Probablemente llueva.",
+            "nota": "Con 아마 marca suposición.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "집에서 쉴 거예요.",
+            "opciones": ["Voy a descansar en casa.", "Descansé en casa.", "No descanso."],
+            "indiceCorrecto": 0,
+            "explicacion": "쉴 거예요 = voy a descansar."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "뭐 먹을 거예요?",
+            "opciones": ["¿Qué vas a comer?", "¿Qué comiste?", "¿Qué comes siempre?"],
+            "indiceCorrecto": 0,
+            "explicacion": "먹을 거예요? = ¿vas a comer?"
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "갈 거예요",
+                "romanizacion": "gal geoyeyo",
+                "espanol": "voy a ir"
+              },
+              {
+                "id": "p2",
+                "coreano": "먹을 거예요",
+                "romanizacion": "meogeul geoyeyo",
+                "espanol": "voy a comer"
+              },
+              {
+                "id": "p3",
+                "coreano": "볼 거예요",
+                "romanizacion": "bol geoyeyo",
+                "espanol": "voy a ver"
+              },
+              {
+                "id": "p4",
+                "coreano": "할 거예요",
+                "romanizacion": "hal geoyeyo",
+                "espanol": "voy a hacer"
+              }
+            ],
+            "explicacion": "-ㄹ/-을 거예요 según la terminación."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "내일 여행하___ 거예요.",
+            "traduccion": "Mañana voy a viajar.",
+            "respuesta": "ㄹ",
+            "alternativas": ["ㄹ"],
+            "explicacion": "여행하다 termina en vocal: -ㄹ 거예요."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Voy a descansar en casa.",
+            "coreano": "집에서 쉴 거예요.",
+            "romanizacion": "jibeseo swil geoyeyo",
+            "pista": "쉬다 + -ㄹ 거예요."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Planes del fin de semana",
+            "texto": "이번 주말에 저는 부산에 갈 거예요.\n친구를 만날 거예요. 그리고 바다를 볼 거예요.\n아마 날씨가 좋을 거예요.",
+            "traduccion": "Este fin de semana voy a ir a Busan.\nVoy a encontrarme con un amigo. Y voy a ver el mar.\nProbablemente el clima esté bien.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿A dónde va a ir este fin de semana?",
+                "opciones": ["A Busan", "A Jeju", "A Seúl"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 부산에 갈 거예요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué va a ver?",
+                "opciones": ["El mar", "Una película", "Una montaña"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 바다를 볼 거예요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 거예요.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 내일 여행할 거예요?",
+                "tipo": "elegir",
+                "opciones": ["Mañana voy a viajar.", "Viajé ayer.", "Viajo siempre."],
+                "respuesta": "Mañana voy a viajar.",
+                "explicacion": "-(으)ㄹ 거예요 marca plan futuro."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 집에서 쉬___ 거예요",
+                "tipo": "escribir",
+                "respuesta": "ㄹ",
+                "explicacion": "쉬다 termina en vocal: -ㄹ 거예요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Voy a comer en coreano",
+                "tipo": "escribir",
+                "respuesta": "먹을 거예요.",
+                "explicacion": "먹다 termina en consonante: -을 거예요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "아마 비가 올 거예요.",
+                  "아마 비가 오을 거예요.",
+                  "아마 비가 왔을 거예요."
+                ],
+                "respuesta": "아마 비가 올 거예요.",
+                "explicacion": "오다 termina en vocal: -ㄹ 거예요."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b1-objetos-2-el-clima-cambia",
+      "titulo": "El clima cambia",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b1-cambio-ajida",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "날씨가 따뜻해졌어요.",
+            "romanizacion": "nalssiga ttatteuthaejyeosseoyo",
+            "traduccion": "El clima se puso cálido.",
+            "nota": "따뜻하다 (ㅎ irregular) → 따뜻해지다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "요즘 날씨가 더워졌어요.",
+            "romanizacion": "yojeum nalssiga deowojyeosseoyo",
+            "traduccion": "Estos días el clima se puso más caluroso.",
+            "nota": "덥다 → 더워지다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "가을이 되면 시원해져요.",
+            "romanizacion": "gaeuri doemyeon siwonhaejyeoyo",
+            "traduccion": "Cuando llega el otoño, se vuelve fresco.",
+            "nota": "시원하다 → 시원해지다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "겨울이 되면 추워져요.",
+            "opciones": [
+              "Cuando llega el invierno, se vuelve frío.",
+              "El invierno es cálido.",
+              "Ya pasó el invierno."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "추워지다 = volverse frío."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "요즘 한국어가 재미있어졌어요.",
+            "opciones": [
+              "Estos días el coreano se volvió divertido.",
+              "El coreano es aburrido.",
+              "El coreano siempre fue igual."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "재미있어지다 = volverse divertido."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "따뜻해졌어요",
+                "romanizacion": "ttatteuthaejyeosseoyo",
+                "espanol": "se puso cálido"
+              },
+              {
+                "id": "p2",
+                "coreano": "추워졌어요",
+                "romanizacion": "chuwojyeosseoyo",
+                "espanol": "se puso frío"
+              },
+              {
+                "id": "p3",
+                "coreano": "더워졌어요",
+                "romanizacion": "deowojyeosseoyo",
+                "espanol": "se puso caluroso"
+              },
+              {
+                "id": "p4",
+                "coreano": "시원해졌어요",
+                "romanizacion": "siwonhaejyeosseoyo",
+                "espanol": "se puso fresco"
+              }
+            ],
+            "explicacion": "Adjetivo + -아/어지다 = cambio de estado."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "날씨가 따뜻___ 졌어요.",
+            "traduccion": "El clima se puso cálido.",
+            "respuesta": "해",
+            "alternativas": ["해"],
+            "explicacion": "따뜻하다 es ㅎ irregular: 따뜻해지다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "El clima se puso más caluroso.",
+            "coreano": "날씨가 더워졌어요.",
+            "romanizacion": "nalssiga deowojyeosseoyo",
+            "pista": "덥다 → 더워지다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El clima de Seúl",
+            "texto": "서울의 봄은 따뜻해졌어요.\n여름에는 아주 더워져요. 겨울에는 추워져요.\n가을이 되면 날씨가 시원해져요.",
+            "traduccion": "La primavera de Seúl se volvió cálida.\nEn verano se pone muy caluroso. En invierno se pone frío.\nCuando llega el otoño, el clima se vuelve fresco.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo se pone el verano?",
+                "opciones": ["Muy caluroso", "Frío", "Fresco"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 여름에는 아주 더워져요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo queda el clima en otoño?",
+                "opciones": ["Fresco", "Caluroso", "Lluvioso"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 날씨가 시원해져요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -아/어지다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 날씨가 따뜻해졌어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El clima se puso cálido.",
+                  "El clima está cálido siempre.",
+                  "El clima fue cálido."
+                ],
+                "respuesta": "El clima se puso cálido.",
+                "explicacion": "-아/어지다 marca cambio."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 겨울에는 추___ 졌어요",
+                "tipo": "escribir",
+                "respuesta": "워",
+                "explicacion": "춥다 → 추워지다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe El coreano se volvió divertido en coreano",
+                "tipo": "escribir",
+                "respuesta": "한국어가 재미있어졌어요.",
+                "explicacion": "재미있다 → 재미있어지다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": ["날씨가 시원해졌어요.", "날씨가 시원해졌워요.", "날씨가 시원졌어요."],
+                "respuesta": "날씨가 시원해졌어요.",
+                "explicacion": "시원하다 → 시원해지다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

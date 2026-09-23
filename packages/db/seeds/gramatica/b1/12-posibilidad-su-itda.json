@@ -1,0 +1,39 @@
+{
+  "slug": "b1-posibilidad-su-itda",
+  "nombre": "Poder o no poder: -(으)ㄹ 수 있다/없다",
+  "cefrLevel": "B1",
+  "formula": "verbo + -(으)ㄹ 수 있다 = poder hacer · -(으)ㄹ 수 없다 = no poder",
+  "orden": 12,
+  "ejemplos": [
+    {
+      "coreano": "한국어를 할 수 있어요.",
+      "romanizacion": "hangugeoreul hal su isseoyo",
+      "traduccion": "Puedo hablar coreano."
+    },
+    {
+      "coreano": "오늘은 갈 수 없어요.",
+      "romanizacion": "oneureun gal su eopseoyo",
+      "traduccion": "Hoy no puedo ir."
+    },
+    {
+      "coreano": "여기에서 사진을 찍을 수 있어요?",
+      "romanizacion": "yeogieseo sajineul jjigeul su isseoyo",
+      "traduccion": "¿Se pueden tomar fotos aquí?"
+    }
+  ],
+  "excepciones": [
+    "Con consonante se usa -을 수, con vocal -ㄹ 수.",
+    "없다 para incapacidad y 못 para incapacidad por circunstancias.",
+    "No confundir con -을 줄 알다, que es saber cómo hacer algo."
+  ],
+  "comparacionEs": "Es el poder del español: capacidad o posibilidad de hacer algo.",
+  "comparacionEn": "It is the can or be able to construction, positive and negative.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "내일은 올 수 없어요.",
+      "romanizacion": "naeireun ol su eopseoyo",
+      "traduccion": "Mañana no puedo venir."
+    }
+  ],
+  "etimologia": "수 es una palabra dependiente que significa manera o posibilidad; 있다/없다 indican si esa posibilidad existe."
+}

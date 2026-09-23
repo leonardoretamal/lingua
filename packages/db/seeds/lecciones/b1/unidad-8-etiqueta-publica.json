@@ -1,0 +1,404 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "etiqueta-publica",
+  "lecciones": [
+    {
+      "slug": "b1-etiqueta-1-no-se-puede",
+      "titulo": "Aquí no se puede",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b1-prohibicion-myeon-an-doeda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "여기에서 사진을 찍으면 안 돼요.",
+            "romanizacion": "yeogieseo sajineul jjigeumyeon an dwaeyo",
+            "traduccion": "Aquí no se pueden tomar fotos.",
+            "nota": "찍다 + -(으)면 안 되다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "도서관에서 떠들면 안 돼요.",
+            "romanizacion": "doseogwaneseo tteodeulmyeon an dwaeyo",
+            "traduccion": "No se debe hacer ruido en la biblioteca.",
+            "nota": "떠들다 + -면 안 되다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "술을 마시면 안 돼요.",
+            "romanizacion": "sureul masimyeon an dwaeyo",
+            "traduccion": "No se debe beber alcohol.",
+            "nota": "마시다 + -면 안 되다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "박물관에서는 만지면 안 돼요.",
+            "opciones": [
+              "En el museo no se debe tocar.",
+              "En el museo se puede tocar.",
+              "El museo está cerrado."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "만지면 안 돼요 = no se debe tocar."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "여기에서 담배를 피우면 안 돼요.",
+            "opciones": ["Aquí no se puede fumar.", "Aquí se puede fumar.", "Aquí venden tabaco."],
+            "indiceCorrecto": 0,
+            "explicacion": "피우면 안 돼요 = no se debe fumar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "찍으면 안 돼요",
+                "romanizacion": "jjigeumyeon an dwaeyo",
+                "espanol": "no se puede tomar"
+              },
+              {
+                "id": "p2",
+                "coreano": "떠들면 안 돼요",
+                "romanizacion": "tteodeulmyeon an dwaeyo",
+                "espanol": "no se puede hacer ruido"
+              },
+              {
+                "id": "p3",
+                "coreano": "만지면 안 돼요",
+                "romanizacion": "manjimyeon an dwaeyo",
+                "espanol": "no se puede tocar"
+              },
+              {
+                "id": "p4",
+                "coreano": "피우면 안 돼요",
+                "romanizacion": "piumyeon an dwaeyo",
+                "espanol": "no se puede fumar"
+              }
+            ],
+            "explicacion": "Prohibiciones con -(으)면 안 되다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "여기에서 사진을 찍___ 안 돼요.",
+            "traduccion": "Aquí no se pueden tomar fotos.",
+            "respuesta": "으면",
+            "alternativas": ["으면"],
+            "explicacion": "찍다 termina en consonante: -으면."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "No se debe hacer ruido en la biblioteca.",
+            "coreano": "도서관에서 떠들면 안 돼요.",
+            "romanizacion": "doseogwaneseo tteodeulmyeon an dwaeyo",
+            "pista": "떠들다 termina en consonante: -면."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Reglas del lugar",
+            "texto": "도서관에서는 떠들면 안 돼요. 조용히 해야 해요.\n박물관에서는 만지면 안 돼요. 하지만 사진은 찍을 수 있어요.\n지하철에서 음식을 먹으면 안 돼요.",
+            "traduccion": "En la biblioteca no se debe hacer ruido. Hay que estar en silencio.\nEn el museo no se debe tocar. Pero se pueden tomar fotos.\nEn el metro no se debe comer.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué no se debe hacer en la biblioteca?",
+                "opciones": ["Hacer ruido", "Leer", "Estudiar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 떠들면 안 돼요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué no se debe hacer en el museo?",
+                "opciones": ["Tocar", "Tomar fotos", "Caminar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 만지면 안 돼요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la prohibición.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 여기에서 사진을 찍으면 안 돼요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aquí no se pueden tomar fotos.",
+                  "Aquí se pueden tomar fotos.",
+                  "Toma una foto, por favor."
+                ],
+                "respuesta": "Aquí no se pueden tomar fotos.",
+                "explicacion": "-(으)면 안 되다 prohíbe."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 떠들___ 안 돼요",
+                "tipo": "escribir",
+                "respuesta": "면",
+                "explicacion": "떠들다 termina en consonante: -면."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe No se debe beber alcohol en coreano",
+                "tipo": "escribir",
+                "respuesta": "술을 마시면 안 돼요.",
+                "explicacion": "마시다 + -면 안 되다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": ["만지면 안 돼요.", "만지으면 안 돼요.", "만져면 안 돼요."],
+                "respuesta": "만지면 안 돼요.",
+                "explicacion": "만지다 termina en vocal: -면."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b1-etiqueta-2-si-se-puede",
+      "titulo": "Aquí sí se puede",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b1-permiso-ado-doeda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "여기 앉아도 돼요?",
+            "romanizacion": "yeogi anjado dwaeyo",
+            "traduccion": "¿Puedo sentarme aquí?",
+            "nota": "앉다 + -아도 되다, en pregunta pide permiso.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "내일 와도 돼요.",
+            "romanizacion": "naeil wado dwaeyo",
+            "traduccion": "Puede venir mañana.",
+            "nota": "오다 + -아도 되다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이거 먹어도 돼요.",
+            "romanizacion": "igeo meogeodo dwaeyo",
+            "traduccion": "Puede comer esto.",
+            "nota": "먹다 + -어도 되다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "여기에서 기다려도 돼요.",
+            "opciones": ["Puede esperar aquí.", "No puede esperar aquí.", "Váyase, por favor."],
+            "indiceCorrecto": 0,
+            "explicacion": "-아도 되다 da permiso."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사진을 찍어도 돼요?",
+            "opciones": ["¿Puedo tomar fotos?", "No puedo tomar fotos.", "Prohibido tomar fotos."],
+            "indiceCorrecto": 0,
+            "explicacion": "En pregunta -아도 돼요? pide permiso."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "앉아도 돼요",
+                "romanizacion": "anjado dwaeyo",
+                "espanol": "puedo sentarme"
+              },
+              {
+                "id": "p2",
+                "coreano": "와도 돼요",
+                "romanizacion": "wado dwaeyo",
+                "espanol": "puedo venir"
+              },
+              {
+                "id": "p3",
+                "coreano": "먹어도 돼요",
+                "romanizacion": "meogeodo dwaeyo",
+                "espanol": "puedo comer"
+              },
+              {
+                "id": "p4",
+                "coreano": "찍어도 돼요",
+                "romanizacion": "jjigeodo dwaeyo",
+                "espanol": "puedo tomar"
+              }
+            ],
+            "explicacion": "Permiso con -아도/어도 되다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "여기 앉___ 돼요?",
+            "traduccion": "¿Puedo sentarme aquí?",
+            "respuesta": "아도",
+            "alternativas": ["아도"],
+            "explicacion": "앉다 termina en vocal: -아도."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Puede venir mañana.",
+            "coreano": "내일 와도 돼요.",
+            "romanizacion": "naeil wado dwaeyo",
+            "pista": "오다 termina en vocal: -아도 되다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Preguntas en el lugar",
+            "texto": "손님: 여기 앉아도 돼요?\n직원: 네, 앉아도 돼요.\n손님: 사진을 찍어도 돼요? 직원: 물론이죠.",
+            "traduccion": "Cliente: ¿Puedo sentarme aquí?\nEmpleado: Sí, puede sentarse.\nCliente: ¿Puedo tomar fotos? Empleado: Claro.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué permiso pide el cliente primero?",
+                "opciones": ["Sentarse", "Comer", "Fumar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 여기 앉아도 돼요?"
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué dice el empleado sobre las fotos?",
+                "opciones": ["Que sí se puede", "Que no se puede", "No responde"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 물론이죠 (claro)."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa el permiso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 여기 앉아도 돼요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Puedo sentarme aquí?",
+                  "No puedo sentarme aquí.",
+                  "Siéntese, por favor."
+                ],
+                "respuesta": "¿Puedo sentarme aquí?",
+                "explicacion": "-아도 돼요? pide permiso."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 내일 와___ 돼요",
+                "tipo": "escribir",
+                "respuesta": "도",
+                "explicacion": "오다 + -아도 되다 = 와도 되다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Puede comer esto en coreano",
+                "tipo": "escribir",
+                "respuesta": "이거 먹어도 돼요.",
+                "explicacion": "먹다 + -어도 되다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase que da permiso",
+                "tipo": "elegir",
+                "opciones": [
+                  "여기에서 기다려도 돼요.",
+                  "여기에서 기다리면 안 돼요.",
+                  "여기에서 기다리지 마세요."
+                ],
+                "respuesta": "여기에서 기다려도 돼요.",
+                "explicacion": "-아도 되다 da permiso."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

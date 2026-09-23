@@ -1,0 +1,39 @@
+{
+  "slug": "b1-deseo-asseumyeon",
+  "nombre": "Desear: -았으면/었으면 좋겠다",
+  "cefrLevel": "B1",
+  "formula": "verbo + -았으면/었으면 좋겠다 = me gustaría que, ojalá",
+  "orden": 20,
+  "ejemplos": [
+    {
+      "coreano": "한국에 가면 좋겠어요.",
+      "romanizacion": "hanguge gamyeon jokesseoyo",
+      "traduccion": "Me gustaría ir a Corea."
+    },
+    {
+      "coreano": "날씨가 좋았으면 좋겠어요.",
+      "romanizacion": "nalssiga joasseumyeon jokesseoyo",
+      "traduccion": "Ojalá hiciera buen tiempo."
+    },
+    {
+      "coreano": "내일 비가 안 왔으면 좋겠어요.",
+      "romanizacion": "naeil biga an wasseumyeon jokesseoyo",
+      "traduccion": "Ojalá no llueva mañana."
+    }
+  ],
+  "excepciones": [
+    "Es una expresión de deseo, no una condición real.",
+    "Se traduce como ojalá o me gustaría.",
+    "Con -면 좋겠다 el matiz es más presente; con -았/었으면, más hipotético."
+  ],
+  "comparacionEs": "Expresa un deseo con matiz de ojalá, muy frecuente en cartas y mensajes.",
+  "comparacionEn": "It expresses a wish: I hope, I wish, it would be nice if.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "우리 같이 여행할 수 있었으면 좋겠어요.",
+      "romanizacion": "uri gachi yeohaenghal su isseosseumyeon jokesseoyo",
+      "traduccion": "Ojalá pudiéramos viajar juntos."
+    }
+  ],
+  "etimologia": "좋겠다 significa sería bueno; la cláusula con -았/었으면 plantea la situación deseada."
+}

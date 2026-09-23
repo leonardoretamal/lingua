@@ -1,0 +1,39 @@
+{
+  "slug": "b1-exclusion-malgo",
+  "nombre": "Excluir: 말고",
+  "cefrLevel": "B1",
+  "formula": "sustantivo + 말고 = no (esto), sino (aquello)",
+  "orden": 10,
+  "ejemplos": [
+    {
+      "coreano": "커피 말고 차를 주세요.",
+      "romanizacion": "keopi malgo chareul juseyo",
+      "traduccion": "Deme té, no café."
+    },
+    {
+      "coreano": "오늘 말고 내일에 만나요.",
+      "romanizacion": "oneul malgo naeire mannayo",
+      "traduccion": "Nos vemos mañana, no hoy."
+    },
+    {
+      "coreano": "이거 말고 저거를 사요.",
+      "romanizacion": "igeo malgo jeogeoreul sayo",
+      "traduccion": "Compro eso, no esto."
+    }
+  ],
+  "excepciones": [
+    "말고 se traduce según el contexto: en vez de, no esto sino.",
+    "Se une a sustantivos o pronombres; para verbos se usa -지 말고.",
+    "Puede parecer una orden: 말고 va seguido de la alternativa elegida."
+  ],
+  "comparacionEs": "Equivale a no esto sino aquello, muy útil al pedir en una tienda o restaurante.",
+  "comparacionEn": "It is the not X but Y pattern for nouns, like instead of.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "지하철 말고 버스를 타요.",
+      "romanizacion": "jihacheol malgo beoseureul tayo",
+      "traduccion": "Tomo el bus, no el metro."
+    }
+  ],
+  "etimologia": "말고 viene de 말다 (cesar); expresa dejar de lado una opción y tomar otra."
+}

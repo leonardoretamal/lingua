@@ -1,0 +1,412 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "viajes-y-visitas",
+  "lecciones": [
+    {
+      "slug": "b1-viajes-1-se-puede",
+      "titulo": "Se puede o no se puede",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b1-posibilidad-su-itda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어를 할 수 있어요.",
+            "romanizacion": "hangugeoreul hal su isseoyo",
+            "traduccion": "Puedo hablar coreano.",
+            "nota": "하다 + -ㄹ 수 있다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "오늘은 갈 수 없어요.",
+            "romanizacion": "oneureun gal su eopseoyo",
+            "traduccion": "Hoy no puedo ir.",
+            "nota": "-ㄹ 수 없다 es no poder.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "여기에서 사진을 찍을 수 있어요?",
+            "romanizacion": "yeogieseo sajineul jjigeul su isseoyo",
+            "traduccion": "¿Se pueden tomar fotos aquí?",
+            "nota": "찍다 + -을 수 있다 (consonante).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "내일 올 수 있어요.",
+            "opciones": ["Puedo venir mañana.", "No puedo venir mañana.", "Vine ayer."],
+            "indiceCorrecto": 0,
+            "explicacion": "올 수 있어요 = puedo venir."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "주말에는 쉴 수 없어요.",
+            "opciones": [
+              "El fin de semana no puedo descansar.",
+              "El fin de semana descanso.",
+              "Puedo descansar el fin de semana."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "쉴 수 없어요 = no puedo descansar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "할 수 있어요",
+                "romanizacion": "hal su isseoyo",
+                "espanol": "puedo hacer"
+              },
+              {
+                "id": "p2",
+                "coreano": "갈 수 없어요",
+                "romanizacion": "gal su eopseoyo",
+                "espanol": "no puedo ir"
+              },
+              {
+                "id": "p3",
+                "coreano": "먹을 수 있어요",
+                "romanizacion": "meogeul su isseoyo",
+                "espanol": "puedo comer"
+              },
+              {
+                "id": "p4",
+                "coreano": "볼 수 없어요",
+                "romanizacion": "bol su eopseoyo",
+                "espanol": "no puedo ver"
+              }
+            ],
+            "explicacion": "-ㄹ 수 con vocal y -을 수 con consonante."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "한국어를 ___ 수 있어요.",
+            "traduccion": "Puedo hablar coreano.",
+            "respuesta": "할",
+            "alternativas": ["할"],
+            "explicacion": "하다 + -ㄹ 수 있다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Hoy no puedo ir.",
+            "coreano": "오늘은 갈 수 없어요.",
+            "romanizacion": "oneureun gal su eopseoyo",
+            "pista": "가다 + -ㄹ 수 없다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "En el museo",
+            "texto": "박물관에서는 사진을 찍을 수 있어요.\n하지만 음식을 먹을 수 없어요.\n저는 오늘 박물관에 갈 수 있어요.",
+            "traduccion": "En el museo se pueden tomar fotos.\nPero no se puede comer.\nHoy puedo ir al museo.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué se puede hacer en el museo?",
+                "opciones": ["Tomar fotos", "Comer", "Gritar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 사진을 찍을 수 있어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué no se puede hacer?",
+                "opciones": ["Comer", "Mirar", "Caminar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 음식을 먹을 수 없어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa poder y no poder.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국어를 할 수 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Puedo hablar coreano.",
+                  "No puedo hablar coreano.",
+                  "Estudio coreano."
+                ],
+                "respuesta": "Puedo hablar coreano.",
+                "explicacion": "-ㄹ 수 있다 = poder."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 오늘은 가___ 수 없어요",
+                "tipo": "escribir",
+                "respuesta": "ㄹ",
+                "explicacion": "가다 termina en vocal: -ㄹ 수."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Puedo venir mañana en coreano",
+                "tipo": "escribir",
+                "respuesta": "내일 올 수 있어요.",
+                "explicacion": "오다 + -ㄹ 수 있다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "여기에서 사진을 찍을 수 있어요?",
+                  "여기에서 사진을 찍수 있어요?",
+                  "여기에서 사진을 찍을 수 없어요?"
+                ],
+                "respuesta": "여기에서 사진을 찍을 수 있어요?",
+                "explicacion": "찍다 termina en consonante: -을 수."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b1-viajes-2-como-era",
+      "titulo": "Cómo era",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b1-modificador-eun",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어제 본 영화가 재미있었어요.",
+            "romanizacion": "eoje bon yeonghwaga jaemiisseosseoyo",
+            "traduccion": "La película que vi ayer fue divertida.",
+            "nota": "보다 + -(으)ㄴ = 본, antes del sustantivo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "제가 만든 김치예요.",
+            "romanizacion": "jega mandeun gimchiyeyo",
+            "traduccion": "Es el kimchi que hice.",
+            "nota": "만들다 + -(으)ㄴ = 만든.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어제 온 사람이 누구예요?",
+            "romanizacion": "eoje on sarami nuguyeyo",
+            "traduccion": "¿Quién es la persona que vino ayer?",
+            "nota": "오다 + -ㄴ = 온.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지난주에 간 곳이 좋았어요.",
+            "opciones": [
+              "El lugar al que fui la semana pasada fue bueno.",
+              "Voy a un lugar bueno.",
+              "No fui a ningún lugar."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "간 곳 = el lugar al que fui."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "제가 산 책이에요.",
+            "opciones": [
+              "Es el libro que compré.",
+              "Voy a comprar un libro.",
+              "Es un libro prestado."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "산 책 = el libro que compré."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "본 영화",
+                "romanizacion": "bon yeonghwa",
+                "espanol": "la película que vi"
+              },
+              {
+                "id": "p2",
+                "coreano": "만든 음식",
+                "romanizacion": "mandeun eumsik",
+                "espanol": "la comida que hice"
+              },
+              {
+                "id": "p3",
+                "coreano": "간 곳",
+                "romanizacion": "gan got",
+                "espanol": "el lugar al que fui"
+              },
+              {
+                "id": "p4",
+                "coreano": "온 사람",
+                "romanizacion": "on saram",
+                "espanol": "la persona que vino"
+              }
+            ],
+            "explicacion": "El verbo en pasado describe al sustantivo."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "어제 ___ 영화가 재미있었어요.",
+            "traduccion": "La película que vi ayer fue divertida.",
+            "respuesta": "본",
+            "alternativas": ["본"],
+            "explicacion": "보다 + -(으)ㄴ = 본."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Es el kimchi que hice.",
+            "coreano": "제가 만든 김치예요.",
+            "romanizacion": "jega mandeun gimchiyeyo",
+            "pista": "만들다 + -(으)ㄴ = 만든."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El viaje del que hablo",
+            "texto": "작년에 간 곳은 제주도예요.\n그때 본 바다가 아주 예뻤어요.\n제가 찍은 사진을 보여 드릴게요.",
+            "traduccion": "El lugar al que fui el año pasado es Jeju.\nEl mar que vi entonces era muy bonito.\nLe mostraré la foto que tomé.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿A qué lugar fue el año pasado?",
+                "opciones": ["Jeju", "Seúl", "Busan"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 작년에 간 곳은 제주도예요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué le mostrará?",
+                "opciones": ["La foto que tomó", "El mar", "Un libro"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 제가 찍은 사진."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa el modificador -(으)ㄴ.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 어제 본 영화?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La película que vi ayer",
+                  "La película de ayer",
+                  "Voy a ver una película"
+                ],
+                "respuesta": "La película que vi ayer.",
+                "explicacion": "본 es el pasado de 보다 como modificador."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 제가 ___ 김치예요 (hacer)",
+                "tipo": "escribir",
+                "respuesta": "만든",
+                "explicacion": "만들다 + -(으)ㄴ = 만든."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe La persona que vino ayer en coreano",
+                "tipo": "escribir",
+                "respuesta": "어제 온 사람",
+                "explicacion": "오다 + -ㄴ = 온."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la forma correcta para 'el lugar al que fui'",
+                "tipo": "elegir",
+                "opciones": ["간 곳", "가은 곳", "가곤 곳"],
+                "respuesta": "간 곳",
+                "explicacion": "가다 + -ㄴ = 간."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

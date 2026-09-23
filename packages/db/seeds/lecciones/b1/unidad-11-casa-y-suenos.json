@@ -1,0 +1,420 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "casa-y-suenos",
+  "lecciones": [
+    {
+      "slug": "b1-casa-1-como-quisiera",
+      "titulo": "Cómo me gustaría",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b1-deseo-asseumyeon",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "바다가 보이는 집에 살았으면 좋겠어요.",
+            "romanizacion": "badaga boineun jibe sarasseumyeon jokesseoyo",
+            "traduccion": "Me gustaría vivir en una casa con vista al mar.",
+            "nota": "-았으면 좋겠어요 expresa un deseo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "날씨가 좋았으면 좋겠어요.",
+            "romanizacion": "nalssiga joasseumyeon jokesseoyo",
+            "traduccion": "Ojalá hiciera buen tiempo.",
+            "nota": "좋다 → 좋았으면.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국에 가면 좋겠어요.",
+            "romanizacion": "hanguge gamyeon jokesseoyo",
+            "traduccion": "Me gustaría ir a Corea.",
+            "nota": "Con -면 좋겠다 el deseo es más presente.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "내일 비가 안 왔으면 좋겠어요.",
+            "opciones": [
+              "Ojalá no llueva mañana.",
+              "Ojalá llueva mañana.",
+              "Mañana llueve seguro."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "왔으면 좋겠어요 = ojalá."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "큰 집에 살았으면 좋겠어요.",
+            "opciones": [
+              "Me gustaría vivir en una casa grande.",
+              "Ya vivo en una casa grande.",
+              "No quiero una casa grande."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "살았으면 좋겠어요 = me gustaría vivir."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "살았으면 좋겠어요",
+                "romanizacion": "sarasseumyeon jokesseoyo",
+                "espanol": "me gustaría vivir"
+              },
+              {
+                "id": "p2",
+                "coreano": "갔으면 좋겠어요",
+                "romanizacion": "gasseumyeon jokesseoyo",
+                "espanol": "me gustaría ir"
+              },
+              {
+                "id": "p3",
+                "coreano": "좋았으면 좋겠어요",
+                "romanizacion": "joasseumyeon jokesseoyo",
+                "espanol": "ojalá fuera bueno"
+              },
+              {
+                "id": "p4",
+                "coreano": "만났으면 좋겠어요",
+                "romanizacion": "mannasseumyeon jokesseoyo",
+                "espanol": "me gustaría encontrarme"
+              }
+            ],
+            "explicacion": "Verbo o adjetivo + -았/었으면 좋겠다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "한국에 가___ 좋겠어요.",
+            "traduccion": "Me gustaría ir a Corea.",
+            "respuesta": "면",
+            "alternativas": ["면"],
+            "explicacion": "가다 + -면 좋겠다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Me gustaría vivir en una casa grande.",
+            "coreano": "큰 집에 살았으면 좋겠어요.",
+            "romanizacion": "keun jibe sarasseumyeon jokesseoyo",
+            "pista": "살다 + -았으면 좋겠다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Mi casa ideal",
+            "texto": "저는 바다가 보이는 집에 살았으면 좋겠어요.\n방이 세 개 있었으면 좋겠어요. 정원도 있었으면 좋겠어요.\n그리고 가족과 같이 살면 좋겠어요.",
+            "traduccion": "Me gustaría vivir en una casa con vista al mar.\nMe gustaría que tuviera tres cuartos. Y también un jardín.\nY me gustaría vivir con mi familia.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo quiere su casa ideal?",
+                "opciones": ["Con vista al mar", "En el centro", "Muy pequeña"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 바다가 보이는 집."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Con quién le gustaría vivir?",
+                "opciones": ["Con su familia", "Solo", "Con amigos"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 가족과 같이 살면 좋겠어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -았/었으면 좋겠다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 큰 집에 살았으면 좋겠어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me gustaría vivir en una casa grande.",
+                  "Vivo en una casa grande.",
+                  "Viví en una casa grande."
+                ],
+                "respuesta": "Me gustaría vivir en una casa grande.",
+                "explicacion": "Expresa un deseo."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 한국에 가___ 좋겠어요",
+                "tipo": "escribir",
+                "respuesta": "면",
+                "explicacion": "가다 + -면 좋겠다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Ojalá hiciera buen tiempo en coreano",
+                "tipo": "escribir",
+                "respuesta": "날씨가 좋았으면 좋겠어요.",
+                "explicacion": "좋다 + -았으면 좋겠다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국에 갔으면 좋겠어요.",
+                  "한국에 가았으면 좋겠어요.",
+                  "한국에 가었으면 좋겠어요."
+                ],
+                "respuesta": "한국에 갔으면 좋겠어요.",
+                "explicacion": "가다 + -았으면 = 갔으면."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b1-casa-2-porque",
+      "titulo": "Porque",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b1-causa-gi-ttaemune",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 오기 때문에 집에 있어요.",
+            "romanizacion": "biga ogi ttaemune jibe isseoyo",
+            "traduccion": "Como llueve, me quedo en casa.",
+            "nota": "오다 + -기 때문에.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "바쁘기 때문에 못 가요.",
+            "romanizacion": "bappeugi ttaemune mot gayo",
+            "traduccion": "Como estoy ocupado, no puedo ir.",
+            "nota": "바쁘다 + -기 때문에.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "교통 때문에 늦었어요.",
+            "romanizacion": "gyotong ttaemune neujeosseoyo",
+            "traduccion": "Llegué tarde por el tráfico.",
+            "nota": "Con sustantivos se usa N 때문에.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "시험 때문에 스트레스를 받았어요.",
+            "opciones": ["Me estresé por el examen.", "Aprobé el examen.", "No hice el examen."],
+            "indiceCorrecto": 0,
+            "explicacion": "N 때문에 marca la causa."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "날씨가 좋기 때문에 산책해요.",
+            "opciones": [
+              "Como el clima está bueno, camino.",
+              "Aunque el clima está malo, camino.",
+              "No camino."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "좋기 때문에 = como está bueno."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "비가 오기 때문에",
+                "romanizacion": "biga ogi ttaemune",
+                "espanol": "como llueve"
+              },
+              {
+                "id": "p2",
+                "coreano": "바쁘기 때문에",
+                "romanizacion": "bappeugi ttaemune",
+                "espanol": "como estoy ocupado"
+              },
+              {
+                "id": "p3",
+                "coreano": "교통 때문에",
+                "romanizacion": "gyotong ttaemune",
+                "espanol": "por el tráfico"
+              },
+              {
+                "id": "p4",
+                "coreano": "감기 때문에",
+                "romanizacion": "gamgi ttaemune",
+                "espanol": "por el resfriado"
+              }
+            ],
+            "explicacion": "Causa con verbo (-기 때문에) o sustantivo (때문에)."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "비가 오___ 때문에 집에 있어요.",
+            "traduccion": "Como llueve, me quedo en casa.",
+            "respuesta": "기",
+            "alternativas": ["기"],
+            "explicacion": "오다 + -기 때문에."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Llegué tarde por el tráfico.",
+            "coreano": "교통 때문에 늦었어요.",
+            "romanizacion": "gyotong ttaemune neujeosseoyo",
+            "pista": "Sustantivo + 때문에."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un día ocupado",
+            "texto": "오늘은 바쁘기 때문에 아침을 못 먹었어요.\n교통 때문에 회사에 늦었어요.\n일이 많기 때문에 오늘은 집에 일찍 못 가요.",
+            "traduccion": "Hoy, como estoy ocupado, no pude desayunar.\nPor el tráfico llegué tarde a la oficina.\nComo hay mucho trabajo, hoy no puedo ir temprano a casa.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Por qué no desayunó?",
+                "opciones": [
+                  "Porque estaba ocupado",
+                  "Porque no tenía hambre",
+                  "Porque no había comida"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 바쁘기 때문에."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué llegó tarde a la oficina?",
+                "opciones": ["Por el tráfico", "Por el clima", "Por dormir demasiado"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 교통 때문에."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la causa con -기 때문에.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 비가 오기 때문에 집에 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como llueve, me quedo en casa.",
+                  "Aunque llueve, salgo.",
+                  "No llueve."
+                ],
+                "respuesta": "Como llueve, me quedo en casa.",
+                "explicacion": "-기 때문에 da la causa."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 바쁘___ 때문에 못 가요",
+                "tipo": "escribir",
+                "respuesta": "기",
+                "explicacion": "바쁘다 + -기 때문에."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Llegué tarde por el tráfico en coreano",
+                "tipo": "escribir",
+                "respuesta": "교통 때문에 늦었어요.",
+                "explicacion": "Sustantivo + 때문에."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "날씨가 좋기 때문에 산책해요.",
+                  "날씨가 좋은 때문에 산책해요.",
+                  "날씨가 좋기 때문 산책해요."
+                ],
+                "respuesta": "날씨가 좋기 때문에 산책해요.",
+                "explicacion": "Adjetivo + -기 때문에."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

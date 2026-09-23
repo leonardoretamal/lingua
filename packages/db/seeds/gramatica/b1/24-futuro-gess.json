@@ -1,0 +1,39 @@
+{
+  "slug": "b1-futuro-gess",
+  "nombre": "Suposición o intención: -겠-",
+  "cefrLevel": "B1",
+  "formula": "verbo o adjetivo + -겠- = probablemente / voy a / debe de",
+  "orden": 24,
+  "ejemplos": [
+    {
+      "coreano": "맛있겠어요.",
+      "romanizacion": "masitgesseoyo",
+      "traduccion": "Debe de estar rico."
+    },
+    {
+      "coreano": "내일 비가 오겠어요.",
+      "romanizacion": "naeil biga ogesseoyo",
+      "traduccion": "Mañana probablemente llueva."
+    },
+    {
+      "coreano": "제가 하겠어요.",
+      "romanizacion": "jega hagesseoyo",
+      "traduccion": "Yo lo haré."
+    }
+  ],
+  "excepciones": [
+    "Puede ser suposición (debe de) o intención firme (lo haré).",
+    "En primera persona suele marcar voluntad; en tercera, conjetura.",
+    "Con solo -겠- sin 요 es formal: 알겠습니다."
+  ],
+  "comparacionEs": "Cubre el debe de estar y el lo haré del español, según la persona.",
+  "comparacionEn": "It marks supposition (must be) or intention (I will).",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "많이 피곤하겠어요.",
+      "romanizacion": "mani pigonhagesseoyo",
+      "traduccion": "Debe de estar muy cansado."
+    }
+  ],
+  "etimologia": "-겠- es un sufijo modal que añade conjetura o determinación del hablante."
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "b1-decision-giro-hada",
+  "nombre": "Decidir hacer algo: -기로 하다",
+  "cefrLevel": "B1",
+  "formula": "verbo + -기로 하다 = decidir hacer / quedar en hacer",
+  "orden": 9,
+  "ejemplos": [
+    {
+      "coreano": "내일 만나기로 했어요.",
+      "romanizacion": "naeil mannagiro haesseoyo",
+      "traduccion": "Quedamos en vernos mañana."
+    },
+    {
+      "coreano": "운동하기로 했어요.",
+      "romanizacion": "undonghagiro haesseoyo",
+      "traduccion": "Decidí hacer ejercicio."
+    },
+    {
+      "coreano": "한국어를 배우기로 했어요.",
+      "romanizacion": "hangugeoreul baeugiro haesseoyo",
+      "traduccion": "Decidí aprender coreano."
+    }
+  ],
+  "excepciones": [
+    "En pasado -기로 했어요 marca la decisión ya tomada o el acuerdo.",
+    "En presente -기로 해요 se usa para proponer: 우리 같이 가기로 해요.",
+    "No confundir con -기로 유명하다, que es otra estructura."
+  ],
+  "comparacionEs": "Marca una decisión o un pacto, como quedamos en vernos o decidí estudiar.",
+  "comparacionEn": "It expresses a decision or arrangement: decided to, agreed to.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "주말에 여행하기로 했어요.",
+      "romanizacion": "jumare yeohaenghagiro haesseoyo",
+      "traduccion": "Decidí viajar el fin de semana."
+    }
+  ],
+  "etimologia": "-기 nominaliza la acción y 로 marca el modo: hacer las cosas de ese modo, es decir, decidirlo."
+}

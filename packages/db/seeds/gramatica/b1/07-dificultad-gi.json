@@ -1,0 +1,39 @@
+{
+  "slug": "b1-dificultad-gi",
+  "nombre": "Lo que cuesta o gusta hacer: -기가",
+  "cefrLevel": "B1",
+  "formula": "verbo + -기가 + 싫다 / 힘들다 / 쉽다 / 어렵다",
+  "orden": 7,
+  "ejemplos": [
+    {
+      "coreano": "청소하기가 싫어요.",
+      "romanizacion": "cheongsohagiga sireoyo",
+      "traduccion": "No me gusta limpiar (limpiar me desagrada)."
+    },
+    {
+      "coreano": "한국어를 배우기가 어려워요.",
+      "romanizacion": "hangugeoreul baeugiga eoryeowoyo",
+      "traduccion": "Aprender coreano es difícil."
+    },
+    {
+      "coreano": "요리하기가 쉽지 않아요.",
+      "romanizacion": "yorihagiga swipji anayo",
+      "traduccion": "Cocinar no es fácil."
+    }
+  ],
+  "excepciones": [
+    "La partícula 가 se puede omitir: 청소하기 싫어요.",
+    "El sujeto psicológico es la acción, no la persona.",
+    "Con 다른 사람과 비교 se añade 보다: 생각하기가 더 어려워요."
+  ],
+  "comparacionEs": "El español dice me cuesta limpiar; el coreano pone la acción como sujeto y le aplica el adjetivo: limpiar es odioso.",
+  "comparacionEn": "The action becomes the grammatical subject: cleaning is hard, rather than I find cleaning hard.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "아침에 일찍 일어나기가 힘들어요.",
+      "romanizacion": "achime iljjik ireonagiga himdeureoyo",
+      "traduccion": "Levantarme temprano me cuesta."
+    }
+  ],
+  "etimologia": "-기 nominaliza la acción y 가 marca el sujeto de la evaluación."
+}

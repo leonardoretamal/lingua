@@ -1,0 +1,400 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "tareas-de-casa",
+  "lecciones": [
+    {
+      "slug": "b1-tareas-1-que-estoy-haciendo",
+      "titulo": "Qué estoy haciendo",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b1-progresivo-go-itda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지금 청소하고 있어요.",
+            "romanizacion": "jigeum cheongsohago isseoyo",
+            "traduccion": "Ahora estoy limpiando.",
+            "nota": "Verbo + -고 있다 = acción en curso.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "빨래하고 있어요.",
+            "romanizacion": "ppallaehago isseoyo",
+            "traduccion": "Estoy lavando la ropa.",
+            "nota": "빨래는 la colada; 빨래하다 es lavar la ropa.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "뭐 하고 있어요?",
+            "romanizacion": "mwo hago isseoyo",
+            "traduccion": "¿Qué estás haciendo?",
+            "nota": "Pregunta típica con -고 있다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "설거지하고 있어요.",
+            "opciones": ["Estoy lavando los platos.", "Estoy cocinando.", "Estoy barriendo."],
+            "indiceCorrecto": 0,
+            "explicacion": "설거지 es lavar los platos."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "방을 청소하고 있어요.",
+            "opciones": ["Estoy limpiando el cuarto.", "Estoy durmiendo.", "Estoy estudiando."],
+            "indiceCorrecto": 0,
+            "explicacion": "청소하다 es limpiar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "청소하고 있어요",
+                "romanizacion": "cheongsohago isseoyo",
+                "espanol": "Estoy limpiando"
+              },
+              {
+                "id": "p2",
+                "coreano": "빨래하고 있어요",
+                "romanizacion": "ppallaehago isseoyo",
+                "espanol": "Estoy lavando la ropa"
+              },
+              {
+                "id": "p3",
+                "coreano": "요리하고 있어요",
+                "romanizacion": "yorihago isseoyo",
+                "espanol": "Estoy cocinando"
+              },
+              {
+                "id": "p4",
+                "coreano": "설거지하고 있어요",
+                "romanizacion": "seolgeojihago isseoyo",
+                "espanol": "Estoy lavando platos"
+              }
+            ],
+            "explicacion": "Todas las tareas de casa con -고 있다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "지금 청소___ 있어요.",
+            "traduccion": "Ahora estoy limpiando.",
+            "respuesta": "하고",
+            "alternativas": ["하고"],
+            "explicacion": "청소하다 + -고 있다 = 청소하고 있어요."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Estoy lavando la ropa.",
+            "coreano": "빨래하고 있어요.",
+            "romanizacion": "ppallaehago isseoyo",
+            "pista": "빨래하다 + -고 있다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "En casa",
+            "texto": "지금 저는 빨래하고 있어요.\n엄마는 요리하고 있어요. 아버지는 설거지하고 있어요.\n우리는 주말에 집안일을 해요.",
+            "traduccion": "Ahora estoy lavando la ropa.\nMamá está cocinando. Papá está lavando los platos.\nLos fines de semana hacemos las tareas de casa.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué está haciendo la persona?",
+                "opciones": ["Lavando la ropa", "Cocinando", "Lavando platos"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 빨래하고 있어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué está haciendo el padre?",
+                "opciones": ["Lavando los platos", "Cocinando", "Limpiando"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 설거지하고 있어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -고 있다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 지금 청소하고 있어요?",
+                "tipo": "elegir",
+                "opciones": ["Ahora estoy limpiando.", "Ya limpié.", "Voy a limpiar."],
+                "respuesta": "Ahora estoy limpiando.",
+                "explicacion": "-고 있다 marca la acción en curso."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 빨래___ 있어요",
+                "tipo": "escribir",
+                "respuesta": "하고",
+                "explicacion": "빨래하다 + -고 있다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Estoy cocinando en coreano",
+                "tipo": "escribir",
+                "respuesta": "요리하고 있어요.",
+                "explicacion": "요리하다 + -고 있다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": ["뭐 하고 있어요?", "뭐 하아 있어요?", "뭐 하은 있어요?"],
+                "respuesta": "뭐 하고 있어요?",
+                "explicacion": "하다 + -고 있다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b1-tareas-2-lo-que-cuesta",
+      "titulo": "Lo que cuesta",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b1-dificultad-gi",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "청소하기가 싫어요.",
+            "romanizacion": "cheongsohagiga sireoyo",
+            "traduccion": "No me gusta limpiar.",
+            "nota": "La acción es el sujeto: limpiar me desagrada.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어를 배우기가 어려워요.",
+            "romanizacion": "hangugeoreul baeugiga eoryeowoyo",
+            "traduccion": "Aprender coreano es difícil.",
+            "nota": "배우다 + -기가 어렵다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "요리하기가 쉽지 않아요.",
+            "romanizacion": "yorihagiga swipji anayo",
+            "traduccion": "Cocinar no es fácil.",
+            "nota": "쉽지 않다 es la negación de fácil.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아침에 일어나기가 힘들어요.",
+            "opciones": [
+              "Levantarme en la mañana me cuesta.",
+              "Me levanto temprano.",
+              "Duermo bien."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "힘들다 expresa que cuesta esfuerzo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "설거지하기가 싫어요.",
+            "opciones": [
+              "No me gusta lavar los platos.",
+              "Me gusta lavar los platos.",
+              "Es fácil lavar los platos."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "싫다 expresa desagrado."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "하기가 싫어요",
+                "romanizacion": "hagiga sireoyo",
+                "espanol": "no me gusta hacerlo"
+              },
+              {
+                "id": "p2",
+                "coreano": "하기가 힘들어요",
+                "romanizacion": "hagiga himdeureoyo",
+                "espanol": "me cuesta hacerlo"
+              },
+              {
+                "id": "p3",
+                "coreano": "하기가 쉬워요",
+                "romanizacion": "hagiga swiwoyo",
+                "espanol": "es fácil hacerlo"
+              },
+              {
+                "id": "p4",
+                "coreano": "하기가 어려워요",
+                "romanizacion": "hagiga eoryeowoyo",
+                "espanol": "es difícil hacerlo"
+              }
+            ],
+            "explicacion": "La acción con -기가 seguida de un adjetivo."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "청소하기___ 싫어요.",
+            "traduccion": "No me gusta limpiar.",
+            "respuesta": "가",
+            "alternativas": ["가"],
+            "explicacion": "La partícula 가 marca el sujeto de la evaluación."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Levantarme temprano me cuesta.",
+            "coreano": "아침에 일찍 일어나기가 힘들어요.",
+            "romanizacion": "achime iljjik ireonagiga himdeureoyo",
+            "pista": "일어나다 + -기가 힘들다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Las tareas de la casa",
+            "texto": "저는 청소하기가 싫어요. 하지만 설거지하기는 쉬워요.\n제 친구는 요리하기를 좋아해요. 요리하기가 재미있어요.",
+            "traduccion": "No me gusta limpiar. Pero lavar los platos es fácil.\nA mi amigo le gusta cocinar. Cocinar es divertido.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué no le gusta hacer?",
+                "opciones": ["Limpiar", "Lavar platos", "Cocinar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 청소하기가 싫어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué le parece fácil al hablante?",
+                "opciones": ["Lavar los platos", "Limpiar", "Estudiar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 설거지하기는 쉬워요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -기가 con adjetivos.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국어를 배우기가 어려워요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aprender coreano es difícil.",
+                  "Aprendo coreano fácilmente.",
+                  "No aprendo coreano."
+                ],
+                "respuesta": "Aprender coreano es difícil.",
+                "explicacion": "La acción es el sujeto."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 청소하기___ 싫어요",
+                "tipo": "escribir",
+                "respuesta": "가",
+                "explicacion": "La partícula 가."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe No me gusta limpiar en coreano",
+                "tipo": "escribir",
+                "respuesta": "청소하기가 싫어요.",
+                "explicacion": "청소하다 + -기가 싫다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige el adjetivo que significa que algo cuesta esfuerzo",
+                "tipo": "elegir",
+                "opciones": ["힘들다", "쉽다", "재미있다"],
+                "respuesta": "힘들다",
+                "explicacion": "힘들다 indica esfuerzo o dificultad."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

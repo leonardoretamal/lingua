@@ -1,0 +1,39 @@
+{
+  "slug": "b1-pedir-julrae-yo",
+  "nombre": "Pedir un favor: -아/어 줄래요",
+  "cefrLevel": "B1",
+  "formula": "verbo + -아/어 줄래요? = ¿me haces el favor de...?",
+  "orden": 22,
+  "ejemplos": [
+    {
+      "coreano": "문을 닫아 줄래요?",
+      "romanizacion": "muneul dada jullaeyo",
+      "traduccion": "¿Me cierras la puerta?"
+    },
+    {
+      "coreano": "이거 도와 줄래요?",
+      "romanizacion": "igeo dowa jullaeyo",
+      "traduccion": "¿Me ayudas con esto?"
+    },
+    {
+      "coreano": "전화해 줄래요?",
+      "romanizacion": "jeonhwahae jullaeyo",
+      "traduccion": "¿Me llamas?"
+    }
+  ],
+  "excepciones": [
+    "Es una petición amable y coloquial; la versión formal es -아/어 주시겠어요?",
+    "No se usa con personas a las que se debe mucho respeto sin subir el registro.",
+    "La respuesta positiva es (네), 그럴게요 o 드릴게요."
+  ],
+  "comparacionEs": "Es el ¿me haces el favor de...? del español, cercano y cortés.",
+  "comparacionEn": "It is a polite spoken request for a favor: would you do... for me?",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "창문을 열어 줄래요?",
+      "romanizacion": "changmuneul yeoreo jullaeyo",
+      "traduccion": "¿Me abres la ventana?"
+    }
+  ],
+  "etimologia": "주다 significa dar; la forma pregunta si el otro está dispuesto a darme el favor."
+}

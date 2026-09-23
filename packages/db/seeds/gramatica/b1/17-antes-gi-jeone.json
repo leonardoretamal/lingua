@@ -1,0 +1,39 @@
+{
+  "slug": "b1-antes-gi-jeone",
+  "nombre": "Antes de: -기 전에",
+  "cefrLevel": "B1",
+  "formula": "verbo + -기 전에 = antes de (hacer algo)",
+  "orden": 17,
+  "ejemplos": [
+    {
+      "coreano": "여행 가기 전에 짐을 싸요.",
+      "romanizacion": "yeohaeng gagi jeone jimeul ssayo",
+      "traduccion": "Antes de viajar, hago la maleta."
+    },
+    {
+      "coreano": "자기 전에 책을 읽어요.",
+      "romanizacion": "jagi jeone chaegeul ilgeoyo",
+      "traduccion": "Antes de dormir, leo un libro."
+    },
+    {
+      "coreano": "밥을 먹기 전에 손을 씻어요.",
+      "romanizacion": "babeul meokgi jeone soneul ssiseoyo",
+      "traduccion": "Antes de comer, me lavo las manos."
+    }
+  ],
+  "excepciones": [
+    "전에 significa antes; -기 전에 une la acción anterior.",
+    "Lo contrario es -(으)ㄴ 후에: después de.",
+    "El sujeto de las dos acciones suele ser el mismo."
+  ],
+  "comparacionEs": "Es el antes de hacer algo del español, con el verbo en forma nominal -기.",
+  "comparacionEn": "It is before doing something, the counterpart of after.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "수업이 끝나기 전에 만나요.",
+      "romanizacion": "sueobi kkeutnagi jeone mannayo",
+      "traduccion": "Nos vemos antes de que termine la clase."
+    }
+  ],
+  "etimologia": "전 viene del chino 前 (antes); -기 nominaliza el verbo que ocurre antes."
+}

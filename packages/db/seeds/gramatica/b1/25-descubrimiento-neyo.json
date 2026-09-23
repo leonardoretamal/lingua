@@ -1,0 +1,39 @@
+{
+  "slug": "b1-descubrimiento-neyo",
+  "nombre": "Descubrimiento o sorpresa: -네요",
+  "cefrLevel": "B1",
+  "formula": "verbo o adjetivo + -네요 = ¡ah, con que...! / veo que...",
+  "orden": 25,
+  "ejemplos": [
+    {
+      "coreano": "한국어를 잘하시네요!",
+      "romanizacion": "hangugeoreul jalhasineyo",
+      "traduccion": "¡Habla muy bien coreano!"
+    },
+    {
+      "coreano": "날씨가 좋네요.",
+      "romanizacion": "nalssiga jonneoyo",
+      "traduccion": "El clima está lindo, qué bien."
+    },
+    {
+      "coreano": "여기 사람이 많네요.",
+      "romanizacion": "yeogi sarami manneyo",
+      "traduccion": "Hay mucha gente aquí, vaya."
+    }
+  ],
+  "excepciones": [
+    "Expresa lo que el hablante acaba de notar, con sorpresa o admiración.",
+    "No confundir con -군요, que también expresa descubrimiento.",
+    "En adjetivos irregulares se ajusta: 좋다 → 좋네요."
+  ],
+  "comparacionEs": "Es el vaya, qué... del español cuando uno descubre algo en el momento.",
+  "comparacionEn": "It marks a fresh realization or mild surprise: oh, I see that...",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "생각보다 어렵네요.",
+      "romanizacion": "saenggakboda eoryeopneyo",
+      "traduccion": "Es más difícil de lo que pensaba, vaya."
+    }
+  ],
+  "etimologia": "-네 marca que la información llega al hablante en el momento de hablar."
+}

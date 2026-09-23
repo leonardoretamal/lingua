@@ -1,0 +1,39 @@
+{
+  "slug": "b1-progresivo-go-itda",
+  "nombre": "Acción en curso: -고 있다",
+  "cefrLevel": "B1",
+  "formula": "verbo + -고 있다 = estar haciendo algo ahora",
+  "orden": 6,
+  "ejemplos": [
+    {
+      "coreano": "지금 밥을 먹고 있어요.",
+      "romanizacion": "jigeum babeul meokgo isseoyo",
+      "traduccion": "Ahora estoy comiendo."
+    },
+    {
+      "coreano": "책을 읽고 있어요.",
+      "romanizacion": "chaegeul ilgo isseoyo",
+      "traduccion": "Estoy leyendo un libro."
+    },
+    {
+      "coreano": "뭐 하고 있어요?",
+      "romanizacion": "mwo hago isseoyo",
+      "traduccion": "¿Qué estás haciendo?"
+    }
+  ],
+  "excepciones": [
+    "No confundir con -아/어 있다, que describe un estado que dura tras una acción.",
+    "Con ropa, 입고 있다 significa llevar puesto, no estar poniéndose.",
+    "El verbo 있다 aquí es auxiliar, no el 있다 de existir."
+  ],
+  "comparacionEs": "Equivale al presente progresivo del español: estoy comiendo, estoy leyendo.",
+  "comparacionEn": "It matches the English present continuous: I am eating.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "요즘 한국어를 배우고 있어요.",
+      "romanizacion": "yojeum hangugeoreul baeugo isseoyo",
+      "traduccion": "Estos días estoy aprendiendo coreano."
+    }
+  ],
+  "etimologia": "고 une la acción y 있다 aporta el sentido de permanecer en ese estado."
+}

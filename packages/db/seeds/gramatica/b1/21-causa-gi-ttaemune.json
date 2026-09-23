@@ -1,0 +1,39 @@
+{
+  "slug": "b1-causa-gi-ttaemune",
+  "nombre": "Causa con sustantivo o verbo: -기 때문에",
+  "cefrLevel": "B1",
+  "formula": "verbo + -기 때문에 · sustantivo + 때문에 = porque, debido a",
+  "orden": 21,
+  "ejemplos": [
+    {
+      "coreano": "비가 오기 때문에 집에 있어요.",
+      "romanizacion": "biga ogi ttaemune jibe isseoyo",
+      "traduccion": "Como llueve, me quedo en casa."
+    },
+    {
+      "coreano": "바쁘기 때문에 못 가요.",
+      "romanizacion": "bappeugi ttaemune mot gayo",
+      "traduccion": "Como estoy ocupado, no puedo ir."
+    },
+    {
+      "coreano": "교통 때문에 늦었어요.",
+      "romanizacion": "gyotong ttaemune neujeosseoyo",
+      "traduccion": "Llegué tarde por el tráfico."
+    }
+  ],
+  "excepciones": [
+    "Con sustantivos se usa N 때문에; con verbos, -기 때문에.",
+    "Es más formal y escriturario que -(으)니까.",
+    "때문에 nunca lleva 요 antes de la segunda cláusula."
+  ],
+  "comparacionEs": "Da la causa de forma objetiva, como debido a o por culpa de.",
+  "comparacionEn": "It gives a cause or reason, from a noun directly or from a verb with -기.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "시험 때문에 스트레스를 받았어요.",
+      "romanizacion": "siheom ttaemune seuteureseureul badasseoyo",
+      "traduccion": "Me estresé por el examen."
+    }
+  ],
+  "etimologia": "때문 significa motivo o causa; la estructura marca aquello que la provoca."
+}
