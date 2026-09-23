@@ -1,0 +1,412 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "reservas-y-tramites",
+  "lecciones": [
+    {
+      "slug": "b2-reservas-1-como-sabe",
+      "titulo": "Como usted sabe",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b2-como-sabes-dasipi",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "알다시피 예약은 필요해요.",
+            "romanizacion": "aldasipi yeyageun piryohaeyo",
+            "traduccion": "Como sabe, hace falta reservar.",
+            "nota": "-다시피 = como (sabes/viste).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "보다시피 지금 자리가 없어요.",
+            "romanizacion": "bodasipi jigeum jariga eopseoyo",
+            "traduccion": "Como ve, ahora no hay lugar.",
+            "nota": "보다 + -다시피.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "듣다시피 이번 주는 모두 예약됐어요.",
+            "romanizacion": "deutdasipi ibeon juneun modu yeyakdwaesseoyo",
+            "traduccion": "Como oyó, esta semana está todo reservado.",
+            "nota": "듣다 + -다시피.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아시다시피 오늘은 문을 일찍 닫아요.",
+            "opciones": [
+              "Como sabe, hoy cerramos temprano.",
+              "Hoy abrimos más tarde.",
+              "Hoy no abrimos."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "아시다시피 = como sabe."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "보시다시피 줄이 길어요.",
+            "opciones": ["Como ve, la fila es larga.", "No hay fila.", "La fila es corta."],
+            "indiceCorrecto": 0,
+            "explicacion": "보시다시피 = como ve (formal)."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "알다시피",
+                "romanizacion": "aldasipi",
+                "espanol": "como sabes"
+              },
+              {
+                "id": "p2",
+                "coreano": "보다시피",
+                "romanizacion": "bodasipi",
+                "espanol": "como ves"
+              },
+              {
+                "id": "p3",
+                "coreano": "듣다시피",
+                "romanizacion": "deutdasipi",
+                "espanol": "como oíste"
+              },
+              {
+                "id": "p4",
+                "coreano": "아시다시피",
+                "romanizacion": "asidasipi",
+                "espanol": "como sabe (formal)"
+              }
+            ],
+            "explicacion": "-다시피 apela a lo que ambos saben."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "알___ 예약은 필요해요.",
+            "traduccion": "Como sabe, hace falta reservar.",
+            "respuesta": "다시피",
+            "alternativas": ["다시피"],
+            "explicacion": "알다 + -다시피."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Como ve, ahora no hay lugar.",
+            "coreano": "보다시피 지금 자리가 없어요.",
+            "romanizacion": "bodasipi jigeum jariga eopseoyo",
+            "pista": "보다 + -다시피."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "En la recepción",
+            "texto": "손님: 방을 예약하고 싶어요.\n직원: 아시다시피 이번 주는 모두 예약됐어요. 보시다시피 자리가 없어요.\n손님: 그럼 다음 주는 어때요?",
+            "traduccion": "Cliente: Quiero reservar un cuarto.\nEmpleado: Como sabe, esta semana está todo reservado. Como ve, no hay lugar.\nCliente: Entonces, ¿qué tal la próxima semana?",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué quiere el cliente?",
+                "opciones": ["Reservar un cuarto", "Cancelar una reserva", "Pagar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 방을 예약하고 싶어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo está esta semana?",
+                "opciones": ["Todo reservado", "Vacía", "Cerrada"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 이번 주는 모두 예약됐어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -다시피.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 알다시피 예약은 필요해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como sabe, hace falta reservar.",
+                  "No hace falta reservar.",
+                  "Ya reservé."
+                ],
+                "respuesta": "Como sabe, hace falta reservar.",
+                "explicacion": "알다시피 = como sabes."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 보___ 지금 자리가 없어요",
+                "tipo": "escribir",
+                "respuesta": "다시피",
+                "explicacion": "보다 + -다시피."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Como oyó, esta semana está todo reservado en coreano",
+                "tipo": "escribir",
+                "respuesta": "듣다시피 이번 주는 모두 예약됐어요.",
+                "explicacion": "듣다 + -다시피."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "아시다시피 오늘은 문을 일찍 닫아요.",
+                  "아시다시피 오늘은 문을 일찍 닫으세요.",
+                  "아시다시피 오늘은 문을 일찍 닫았어요."
+                ],
+                "respuesta": "아시다시피 오늘은 문을 일찍 닫아요.",
+                "explicacion": "아시다시피 apela al conocimiento compartido."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-reservas-2-en-calidad-de",
+      "titulo": "En calidad de",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b2-como-oseo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "학생으로서 열심히 공부해야 해요.",
+            "romanizacion": "haksaengeuroseo yeolsimhi gongbuhaeya haeyo",
+            "traduccion": "Como estudiante, debo estudiar con esfuerzo.",
+            "nota": "으로서 = en calidad de (con consonante).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "대표로서 인사드리겠습니다.",
+            "romanizacion": "daepyoroseo insadeurigetseumnida",
+            "traduccion": "Les saludo en calidad de representante.",
+            "nota": "대표 termina en vocal: 로서.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "부모로서 책임이 있어요.",
+            "romanizacion": "bumoroseo chaegimi isseoyo",
+            "traduccion": "Como padre, tengo responsabilidad.",
+            "nota": "부모 termina en vocal: 로서.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국 사람으로서 자랑스러워요.",
+            "opciones": ["Como coreano, me siento orgulloso.", "No soy coreano.", "Me da igual."],
+            "indiceCorrecto": 0,
+            "explicacion": "으로서 marca el rol."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "직원으로서 최선을 다하겠습니다.",
+            "opciones": [
+              "Como empleado, daré lo mejor de mí.",
+              "Voy a renunciar.",
+              "No soy empleado."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "직원으로서 = en calidad de empleado."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "학생으로서",
+                "romanizacion": "haksaengeuroseo",
+                "espanol": "como estudiante"
+              },
+              {
+                "id": "p2",
+                "coreano": "대표로서",
+                "romanizacion": "daepyoroseo",
+                "espanol": "como representante"
+              },
+              {
+                "id": "p3",
+                "coreano": "부모로서",
+                "romanizacion": "bumoroseo",
+                "espanol": "como padre"
+              },
+              {
+                "id": "p4",
+                "coreano": "직원으로서",
+                "romanizacion": "jigwoneuroseo",
+                "espanol": "como empleado"
+              }
+            ],
+            "explicacion": "(으)로서 señala el rol desde el que se actúa."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "학생___ 열심히 공부해야 해요.",
+            "traduccion": "Como estudiante, debo estudiar con esfuerzo.",
+            "respuesta": "으로서",
+            "alternativas": ["으로서"],
+            "explicacion": "학생 termina en consonante: 으로서."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Les saludo en calidad de representante.",
+            "coreano": "대표로서 인사드리겠습니다.",
+            "romanizacion": "daepyoroseo insadeurigetseumnida",
+            "pista": "대표 termina en vocal: 로서."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un discurso",
+            "texto": "안녕하십니까? 저는 이 회사의 대표로서 인사드립니다.\n직원으로서 최선을 다하겠습니다.\n한국 사람으로서 이 일이 자랑스러워요.",
+            "traduccion": "¿Cómo están? Les saludo en calidad de representante de esta empresa.\nComo empleado, daré lo mejor de mí.\nComo coreano, este trabajo me llena de orgullo.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿En calidad de qué habla la persona?",
+                "opciones": ["De representante", "De cliente", "De estudiante"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 대표로서 인사드립니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo se siente por el trabajo?",
+                "opciones": ["Orgulloso", "Cansado", "Indiferente"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 자랑스러워요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa (으)로서.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 학생으로서 열심히 공부해야 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como estudiante, debo estudiar con esfuerzo.",
+                  "Estudio porque me obligan.",
+                  "No soy estudiante."
+                ],
+                "respuesta": "Como estudiante, debo estudiar con esfuerzo.",
+                "explicacion": "으로서 = en calidad de."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 부모___ 책임이 있어요",
+                "tipo": "escribir",
+                "respuesta": "로서",
+                "explicacion": "부모 termina en vocal: 로서."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Como empleado, daré lo mejor de mí en coreano",
+                "tipo": "escribir",
+                "respuesta": "직원으로서 최선을 다하겠습니다.",
+                "explicacion": "직원 termina en consonante: 으로서."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국 사람으로서 자랑스러워요.",
+                  "한국 사람로서 자랑스러워요.",
+                  "한국 사람으로써 자랑스러워요."
+                ],
+                "respuesta": "한국 사람으로서 자랑스러워요.",
+                "explicacion": "사람 termina en consonante: 으로서."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

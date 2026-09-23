@@ -1,0 +1,39 @@
+{
+  "slug": "b2-contexto-neunde",
+  "nombre": "Fondo y contraste: -는데",
+  "cefrLevel": "B2",
+  "formula": "verbo + -는데 · adjetivo + -(으)ㄴ데 = ...y / pero / como fondo",
+  "orden": 8,
+  "ejemplos": [
+    {
+      "coreano": "지금 밖에 비가 오는데 나가요?",
+      "romanizacion": "jigeum bakke biga oneunde nagayo",
+      "traduccion": "Está lloviendo afuera, ¿vas a salir?"
+    },
+    {
+      "coreano": "한국 음식은 매운데 맛있어요.",
+      "romanizacion": "hanguk eumsigeun maeunde matisseoyo",
+      "traduccion": "La comida coreana es picante pero rica."
+    },
+    {
+      "coreano": "이 옷은 예쁜데 조금 비싸요.",
+      "romanizacion": "i oseun yeppeunde jogeum bissayo",
+      "traduccion": "Esta ropa es linda pero algo cara."
+    }
+  ],
+  "excepciones": [
+    "Puede expresar contraste o simplemente dar el fondo.",
+    "Con 이다 se usa -인데.",
+    "En preguntas da un tono de sorpresa o comprobación."
+  ],
+  "comparacionEs": "Funciona como el y o el pero del español según el contexto que sigue.",
+  "comparacionEn": "It sets up background or contrast before the main clause.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "어제는 비가 왔는데 오늘은 맑아요.",
+      "romanizacion": "eojeneun biga wasneunde oneureun malgayo",
+      "traduccion": "Ayer llovió, pero hoy está despejado."
+    }
+  ],
+  "etimologia": "La terminación -는데 presenta una situación sobre la que se comenta algo."
+}

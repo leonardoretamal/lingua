@@ -1,0 +1,39 @@
+{
+  "slug": "b2-modo-ge",
+  "nombre": "Manera: -게",
+  "cefrLevel": "B2",
+  "formula": "adjetivo + -게 + verbo = de manera (adverbial)",
+  "orden": 1,
+  "ejemplos": [
+    {
+      "coreano": "글씨를 크게 써 주세요.",
+      "romanizacion": "geulssireul keuge sseo juseyo",
+      "traduccion": "Escriba la letra grande, por favor."
+    },
+    {
+      "coreano": "천천히 걷게 해 주세요.",
+      "romanizacion": "cheoncheonhi geotge hae juseyo",
+      "traduccion": "Haga que camine despacio."
+    },
+    {
+      "coreano": "방을 깨끗하게 청소했어요.",
+      "romanizacion": "bangeul kkaekkeuthage cheongsohaesseoyo",
+      "traduccion": "Limpié el cuarto de forma limpia."
+    }
+  ],
+  "excepciones": [
+    "Convierte el adjetivo en adverbio, como -mente.",
+    "Con -게 하다 significa hacer que otro haga algo.",
+    "Algunos adjetivos tienen adverbio propio: 많다 → 많이."
+  ],
+  "comparacionEs": "Es el modo del español: grande se vuelve de manera grande, o el adverbio en -mente.",
+  "comparacionEn": "It turns an adjective into a manner adverb, or combines with 하다 for causative meaning.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "조용하게 이야기해 주세요.",
+      "romanizacion": "joyonghage iyagihae juseyo",
+      "traduccion": "Hable en voz baja, por favor."
+    }
+  ],
+  "etimologia": "-게 es la terminación adverbial que describe cómo se realiza la acción."
+}

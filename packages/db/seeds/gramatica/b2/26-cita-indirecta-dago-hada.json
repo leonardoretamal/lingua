@@ -1,0 +1,39 @@
+{
+  "slug": "b2-cita-indirecta-dago-hada",
+  "nombre": "Cita indirecta: -다고 하다",
+  "cefrLevel": "B2",
+  "formula": "verbo + -ㄴ/는다고 하다 · adjetivo + -다고 하다 = decir que",
+  "orden": 26,
+  "ejemplos": [
+    {
+      "coreano": "민수가 내일 온다고 했어요.",
+      "romanizacion": "minsuga naeil ondago haesseoyo",
+      "traduccion": "Minsu dijo que vendrá mañana."
+    },
+    {
+      "coreano": "날씨가 춥다고 해요.",
+      "romanizacion": "nalssiga chupdago haeyo",
+      "traduccion": "Dicen que hace frío."
+    },
+    {
+      "coreano": "이거 맛있다고 했어요.",
+      "romanizacion": "igeo masitdago haesseoyo",
+      "traduccion": "Dijo que esto estaba rico."
+    }
+  ],
+  "excepciones": [
+    "Con adjetivos y 이다 se usa -다고; con verbos, -ㄴ/는다고.",
+    "Para preguntas -냐고 하다 y para órdenes -(으)라고 하다.",
+    "En habla coloquial se acorta a -대요."
+  ],
+  "comparacionEs": "Es el decir que del español, reproduciendo lo que otra persona dijo.",
+  "comparacionEn": "It is indirect speech: to say that, to be said that.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그 사람이 바쁘다고 했어요.",
+      "romanizacion": "geu sarami bappeudago haesseoyo",
+      "traduccion": "Él dijo que estaba ocupado."
+    }
+  ],
+  "etimologia": "다고 es la terminación de cita y 하다 el verbo decir: dice que..."
+}

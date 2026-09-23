@@ -1,0 +1,39 @@
+{
+  "slug": "b2-casi-ppeonhada",
+  "nombre": "Casi ocurre: -(으)ㄹ 뻔하다",
+  "cefrLevel": "B2",
+  "formula": "verbo + -(으)ㄹ 뻔하다 = casi (pasa algo), por poco",
+  "orden": 10,
+  "ejemplos": [
+    {
+      "coreano": "넘어질 뻔했어요.",
+      "romanizacion": "neomeojil ppeonhaesseoyo",
+      "traduccion": "Casi me caigo."
+    },
+    {
+      "coreano": "버스를 놓칠 뻔했어요.",
+      "romanizacion": "beoseureul nochil ppeonhaesseoyo",
+      "traduccion": "Por poco pierdo el bus."
+    },
+    {
+      "coreano": "약속을 잊을 뻔했어요.",
+      "romanizacion": "yaksogeul ijeul ppeonhaesseoyo",
+      "traduccion": "Casi olvidé la cita."
+    }
+  ],
+  "excepciones": [
+    "Casi siempre expresa algo negativo que no llegó a pasar.",
+    "Suele ir en pasado: -(으)ㄹ 뻔했어요.",
+    "No confundir con -을 뻔하다 en presente, poco frecuente."
+  ],
+  "comparacionEs": "Es el por poco o casi del español cuando algo malo estuvo a punto de pasar.",
+  "comparacionEn": "It means almost happened, usually with relief that it did not.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "지각할 뻔했어요.",
+      "romanizacion": "jigakhal ppeonhaesseoyo",
+      "traduccion": "Por poco llego tarde."
+    }
+  ],
+  "etimologia": "뻔하다 indica algo que estuvo a punto de ocurrir sin llegar a suceder."
+}

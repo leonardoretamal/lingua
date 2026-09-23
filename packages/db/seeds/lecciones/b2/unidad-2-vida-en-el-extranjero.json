@@ -1,0 +1,416 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "vida-en-el-extranjero",
+  "lecciones": [
+    {
+      "slug": "b2-extranjero-1-cuanto-tiempo",
+      "titulo": "Cuánto tiempo",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b2-desde-eunji",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어를 배운 지 일 년 됐어요.",
+            "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo",
+            "traduccion": "Hace un año que aprendo coreano.",
+            "nota": "El verbo va en pasado antes de 지.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "여기에서 산 지 두 달 됐어요.",
+            "romanizacion": "yeogieseo san ji du dal dwaesseoyo",
+            "traduccion": "Hace dos meses que vivo aquí.",
+            "nota": "살다 → 산 지.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국에 온 지 얼마나 됐어요?",
+            "romanizacion": "hanguge on ji eolmana dwaesseoyo",
+            "traduccion": "¿Cuánto tiempo hace que llegó a Corea?",
+            "nota": "Pregunta típica para medir estancia.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 회사에서 일한 지 삼 년 됐어요.",
+            "opciones": [
+              "Hace tres años que trabajo en esta empresa.",
+              "Trabajé tres años aquí y me fui.",
+              "Trabajaré tres años."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "일한 지... 됐어요 = hace... que trabajo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "결혼한 지 오 년 됐어요.",
+            "opciones": [
+              "Hace cinco años que se casaron.",
+              "Se casarán en cinco años.",
+              "Se casaron hace mucho."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "결혼한 지 marca desde cuándo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "배운 지",
+                "romanizacion": "baeun ji",
+                "espanol": "desde que aprendo"
+              },
+              {
+                "id": "p2",
+                "coreano": "산 지",
+                "romanizacion": "san ji",
+                "espanol": "desde que vivo"
+              },
+              {
+                "id": "p3",
+                "coreano": "온 지",
+                "romanizacion": "on ji",
+                "espanol": "desde que llegué"
+              },
+              {
+                "id": "p4",
+                "coreano": "일한 지",
+                "romanizacion": "ilhan ji",
+                "espanol": "desde que trabajo"
+              }
+            ],
+            "explicacion": "Verbo en pasado + 지."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "한국어를 배운 ___ 일 년 됐어요.",
+            "traduccion": "Hace un año que aprendo coreano.",
+            "respuesta": "지",
+            "alternativas": ["지"],
+            "explicacion": "배운 지 + tiempo + 됐어요."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Hace dos meses que vivo aquí.",
+            "coreano": "여기에서 산 지 두 달 됐어요.",
+            "romanizacion": "yeogieseo san ji du dal dwaesseoyo",
+            "pista": "살다 → 산 지."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Vivir en Seúl",
+            "texto": "저는 서울에 온 지 육 개월 됐어요.\n한국어를 배운 지 일 년 됐어요. 처음에는 어려웠어요.\n이제는 한국 생활이 재미있어요.",
+            "traduccion": "Hace seis meses que llegué a Seúl.\nHace un año que aprendo coreano. Al principio era difícil.\nAhora la vida en Corea es divertida.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cuánto tiempo hace que llegó a Seúl?",
+                "opciones": ["Seis meses", "Un año", "Dos años"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 서울에 온 지 육 개월 됐어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cuánto tiempo hace que aprende coreano?",
+                "opciones": ["Un año", "Seis meses", "Tres meses"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 배운 지 일 년 됐어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄴ 지.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국어를 배운 지 일 년 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hace un año que aprendo coreano.",
+                  "Aprendí coreano en un año.",
+                  "Aprenderé coreano en un año."
+                ],
+                "respuesta": "Hace un año que aprendo coreano.",
+                "explicacion": "-(으)ㄴ 지 mide tiempo transcurrido."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 여기에서 산 ___ 두 달 됐어요",
+                "tipo": "escribir",
+                "respuesta": "지",
+                "explicacion": "산 지 + tiempo."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Hace tres años que trabajo en esta empresa en coreano",
+                "tipo": "escribir",
+                "respuesta": "이 회사에서 일한 지 삼 년 됐어요.",
+                "explicacion": "일한 지 삼 년 됐어요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국에 온 지 얼마나 됐어요?",
+                  "한국에 오는 지 얼마나 됐어요?",
+                  "한국에 와는 지 얼마나 됐어요?"
+                ],
+                "respuesta": "한국에 온 지 얼마나 됐어요?",
+                "explicacion": "오다 en pasado: 온 지."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-extranjero-2-llegue-a",
+      "titulo": "Llegué a",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b2-llegar-a-ge-doeda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국에 가게 됐어요.",
+            "romanizacion": "hanguge gage dwaesseoyo",
+            "traduccion": "Terminé yendo a Corea.",
+            "nota": "-게 되다 = llegar a, por circunstancias.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어를 배우게 됐어요.",
+            "romanizacion": "hangugeoreul baeuge dwaesseoyo",
+            "traduccion": "Llegué a aprender coreano.",
+            "nota": "배우다 + -게 되다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "서울에 살게 됐어요.",
+            "romanizacion": "seoure salge dwaesseoyo",
+            "traduccion": "Terminé viviendo en Seúl.",
+            "nota": "살다 + -게 되다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 회사에서 일하게 됐어요.",
+            "opciones": [
+              "Terminé trabajando en esta empresa.",
+              "Dejé esta empresa.",
+              "Busco trabajo."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-게 되다 marca un cambio por circunstancias."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 사람을 자주 만나게 돼요.",
+            "opciones": [
+              "Termino viendo a esa persona seguido.",
+              "Nunca veo a esa persona.",
+              "Voy a dejar de verla."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-게 되다 en presente: termino haciendo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "가게 됐어요",
+                "romanizacion": "gage dwaesseoyo",
+                "espanol": "terminé yendo"
+              },
+              {
+                "id": "p2",
+                "coreano": "배우게 됐어요",
+                "romanizacion": "baeuge dwaesseoyo",
+                "espanol": "llegué a aprender"
+              },
+              {
+                "id": "p3",
+                "coreano": "살게 됐어요",
+                "romanizacion": "salge dwaesseoyo",
+                "espanol": "terminé viviendo"
+              },
+              {
+                "id": "p4",
+                "coreano": "일하게 됐어요",
+                "romanizacion": "ilhage dwaesseoyo",
+                "espanol": "terminé trabajando"
+              }
+            ],
+            "explicacion": "-게 되다 con verbos de acción."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "한국어를 배우___ 됐어요.",
+            "traduccion": "Llegué a aprender coreano.",
+            "respuesta": "게",
+            "alternativas": ["게"],
+            "explicacion": "배우다 + -게 되다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Terminé viviendo en Seúl.",
+            "coreano": "서울에 살게 됐어요.",
+            "romanizacion": "seoure salge dwaesseoyo",
+            "pista": "살다 + -게 됐어요."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Cómo llegué aquí",
+            "texto": "처음에는 한국에 갈 계획이 없었어요.\n그런데 일 때문에 한국에 가게 됐어요. 그리고 한국어를 배우게 됐어요.\n지금은 서울에 살게 됐어요.",
+            "traduccion": "Al principio no tenía plan de ir a Corea.\nPero por el trabajo terminé yendo a Corea. Y llegué a aprender coreano.\nAhora terminé viviendo en Seúl.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Por qué terminó yendo a Corea?",
+                "opciones": ["Por el trabajo", "Por estudio", "Por viaje"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 일 때문에 한국에 가게 됐어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Dónde vive ahora?",
+                "opciones": ["En Seúl", "En Busan", "En el extranjero"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 서울에 살게 됐어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -게 되다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국어를 배우게 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Llegué a aprender coreano.",
+                  "Aprendí coreano a propósito.",
+                  "No aprendo coreano."
+                ],
+                "respuesta": "Llegué a aprender coreano.",
+                "explicacion": "-게 되다 = llegar a, por circunstancias."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 서울에 살___ 됐어요",
+                "tipo": "escribir",
+                "respuesta": "게",
+                "explicacion": "살다 + -게 되다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Terminé trabajando en esta empresa en coreano",
+                "tipo": "escribir",
+                "respuesta": "이 회사에서 일하게 됐어요.",
+                "explicacion": "일하다 + -게 됐어요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": ["한국에 가게 됐어요.", "한국에 가게 했어요.", "한국에 감게 됐어요."],
+                "respuesta": "한국에 가게 됐어요.",
+                "explicacion": "가다 + -게 되다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

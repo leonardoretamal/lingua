@@ -1,0 +1,39 @@
+{
+  "slug": "b2-suposicion-temnikka",
+  "nombre": "Como supongo que: -(으)ㄹ 테니까",
+  "cefrLevel": "B2",
+  "formula": "verbo + -(으)ㄹ 테니까 = como supongo que..., así que...",
+  "orden": 5,
+  "ejemplos": [
+    {
+      "coreano": "제가 준비할 테니까 걱정하지 마세요.",
+      "romanizacion": "jega junbihal tenikka geokjeonghaji maseyo",
+      "traduccion": "Yo lo preparo, así que no se preocupe."
+    },
+    {
+      "coreano": "비가 올 테니까 우산을 챙기세요.",
+      "romanizacion": "biga ol tenikka usaneul chaenggiseyo",
+      "traduccion": "Como supongo que lloverá, lleve paraguas."
+    },
+    {
+      "coreano": "늦을 테니까 먼저 가세요.",
+      "romanizacion": "neujeul tenikka meonjeo gaseyo",
+      "traduccion": "Como voy a llegar tarde, váyase primero."
+    }
+  ],
+  "excepciones": [
+    "Une suposición con una indicación para el otro.",
+    "No se usa con la primera persona para acciones del interlocutor.",
+    "El matiz es similar a -(으)ㄹ 거니까."
+  ],
+  "comparacionEs": "Es como supongo que X, así que haz Y: combina conjetura y consejo.",
+  "comparacionEn": "It links an assumption with a suggestion for the listener.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "제가 먼저 갈 테니까 나중에 오세요.",
+      "romanizacion": "jega meonjeo gal tenikka najunge oseyo",
+      "traduccion": "Yo voy primero, así que venga después."
+    }
+  ],
+  "etimologia": "터 es una palabra dependiente de intención o suposición; con 니까 une la razón."
+}

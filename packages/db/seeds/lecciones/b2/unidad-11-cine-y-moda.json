@@ -1,0 +1,408 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "cine-y-moda",
+  "lecciones": [
+    {
+      "slug": "b2-cine-1-para-eso",
+      "titulo": "Para eso",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b2-en-el-proceso-neun-de-e",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어를 배우는 데에 시간이 걸려요.",
+            "romanizacion": "hangugeoreul baeuneun dee sigani geollyeoyo",
+            "traduccion": "Aprender coreano lleva tiempo.",
+            "nota": "-는 데에 = en el proceso de, para.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 앱은 공부하는 데에 유용해요.",
+            "romanizacion": "i aebeun gongbuhaneun dee yuyonghaeyo",
+            "traduccion": "Esta app es útil para estudiar.",
+            "nota": "유용하다 = útil.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "드라마를 보는 데에 도움이 돼요.",
+            "romanizacion": "deuramareul boneun dee doumi dwaeyo",
+            "traduccion": "Ver dramas ayuda.",
+            "nota": "도움이 되다 = ayudar, ser de ayuda.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 영화는 이해하는 데에 어려워요.",
+            "opciones": [
+              "Esta película es difícil de entender.",
+              "Esta película es fácil.",
+              "No vi la película."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-는 데에 señala el ámbito."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "옷을 고르는 데에 시간이 걸려요.",
+            "opciones": ["Elegir ropa lleva tiempo.", "Elijo ropa rápido.", "No me gusta la ropa."],
+            "indiceCorrecto": 0,
+            "explicacion": "고르다 + -는 데에."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "배우는 데에",
+                "romanizacion": "baeuneun dee",
+                "espanol": "para aprender"
+              },
+              {
+                "id": "p2",
+                "coreano": "공부하는 데에",
+                "romanizacion": "gongbuhaneun dee",
+                "espanol": "para estudiar"
+              },
+              {
+                "id": "p3",
+                "coreano": "보는 데에",
+                "romanizacion": "boneun dee",
+                "espanol": "para ver"
+              },
+              {
+                "id": "p4",
+                "coreano": "고르는 데에",
+                "romanizacion": "goreuneun dee",
+                "espanol": "para elegir"
+              }
+            ],
+            "explicacion": "-는 데에 indica el ámbito o el proceso."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "한국어를 배우___ 데에 시간이 걸려요.",
+            "traduccion": "Aprender coreano lleva tiempo.",
+            "respuesta": "는",
+            "alternativas": ["는"],
+            "explicacion": "배우다 + -는 데에."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Esta app es útil para estudiar.",
+            "coreano": "이 앱은 공부하는 데에 유용해요.",
+            "romanizacion": "i aebeun gongbuhaneun dee yuyonghaeyo",
+            "pista": "공부하다 + -는 데에."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Ver dramas",
+            "texto": "드라마를 보는 데에 시간이 많이 걸려요.\n그런데 한국어를 배우는 데에 도움이 돼요.\n새 표현을 외우는 데에도 좋아요.",
+            "traduccion": "Ver dramas lleva mucho tiempo.\nPero ayuda a aprender coreano.\nTambién es bueno para memorizar expresiones nuevas.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Para qué ayuda ver dramas?",
+                "opciones": ["Para aprender coreano", "Para dormir", "Para cocinar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 한국어를 배우는 데에 도움이 돼요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Para qué más es bueno?",
+                "opciones": ["Para memorizar expresiones", "Para viajar", "Para ahorrar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 새 표현을 외우는 데에도 좋아요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -는 데에.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국어를 배우는 데에 시간이 걸려요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aprender coreano lleva tiempo.",
+                  "Aprender coreano es rápido.",
+                  "No estudio coreano."
+                ],
+                "respuesta": "Aprender coreano lleva tiempo.",
+                "explicacion": "-는 데에 señala el proceso."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 공부하___ 데에 유용해요",
+                "tipo": "escribir",
+                "respuesta": "는",
+                "explicacion": "공부하다 + -는 데에."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Ver dramas ayuda en coreano",
+                "tipo": "escribir",
+                "respuesta": "드라마를 보는 데에 도움이 돼요.",
+                "explicacion": "보다 + -는 데에."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 영화는 이해하는 데에 어려워요.",
+                  "이 영화는 이해한 데에 어려워요.",
+                  "이 영화는 이해하은 데에 어려워요."
+                ],
+                "respuesta": "이 영화는 이해하는 데에 어려워요.",
+                "explicacion": "이해하다 + -는 데에."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-cine-2-aunque-sabiendolo",
+      "titulo": "Aunque sabiéndolo",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b2-aunque-myeonseodo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "알면서도 모르는 척했어요.",
+            "romanizacion": "almyeonseodo moreuneun cheokhaesseoyo",
+            "traduccion": "Aunque lo sabía, fingí no saberlo.",
+            "nota": "-면서도 = aunque, con contradicción.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비싸면서도 잘 팔려요.",
+            "romanizacion": "bissamyeonseodo jal pallyeoyo",
+            "traduccion": "Aunque es caro, se vende bien.",
+            "nota": "비싸다 → 비싸면서도.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "힘들면서도 계속했어요.",
+            "romanizacion": "himdeumyeonseodo gyesokhaesseoyo",
+            "traduccion": "Aunque era difícil, seguí.",
+            "nota": "Contradicción interna.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "싫으면서도 참았어요.",
+            "opciones": [
+              "Aunque no me gustaba, lo aguanté.",
+              "Me gustaba y lo dejé.",
+              "No lo aguanté."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-면서도 marca la contradicción."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "바쁘면서도 시간을 내요.",
+            "opciones": [
+              "Aunque está ocupado, hace tiempo.",
+              "No tiene tiempo nunca.",
+              "No está ocupado."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "바쁘다 → 바쁘면서도."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "알면서도",
+                "romanizacion": "almyeonseodo",
+                "espanol": "aunque lo sé"
+              },
+              {
+                "id": "p2",
+                "coreano": "비싸면서도",
+                "romanizacion": "bissamyeonseodo",
+                "espanol": "aunque es caro"
+              },
+              {
+                "id": "p3",
+                "coreano": "힘들면서도",
+                "romanizacion": "himdeumyeonseodo",
+                "espanol": "aunque es duro"
+              },
+              {
+                "id": "p4",
+                "coreano": "싫으면서도",
+                "romanizacion": "sireumyeonseodo",
+                "espanol": "aunque no me gusta"
+              }
+            ],
+            "explicacion": "-면서도 con adjetivos y verbos."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "알___ 모르는 척했어요.",
+            "traduccion": "Aunque lo sabía, fingí no saberlo.",
+            "respuesta": "면서도",
+            "alternativas": ["면서도"],
+            "explicacion": "알다 + -면서도."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Aunque es caro, se vende bien.",
+            "coreano": "비싸면서도 잘 팔려요.",
+            "romanizacion": "bissamyeonseodo jal pallyeoyo",
+            "pista": "비싸다 + -면서도."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una reseña",
+            "texto": "이 드라마는 길면서도 재미있어요.\n주인공은 바쁘면서도 가족을 챙겨요.\n저는 알면서도 매번 울어요.",
+            "traduccion": "Este drama es largo y aun así entretenido.\nEl protagonista, aunque ocupado, cuida de su familia.\nAunque lo sé, lloro cada vez.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo es el drama?",
+                "opciones": ["Largo pero entretenido", "Corto y aburrido", "Corto y entretenido"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 길면서도 재미있어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hace el hablante aunque lo sabe?",
+                "opciones": ["Llora", "Ríe", "Duerme"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 알면서도 매번 울어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)면서도.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 알면서도 모르는 척했어요?",
+                "tipo": "elegir",
+                "opciones": ["Aunque lo sabía, fingí no saberlo.", "No lo sabía.", "Lo aprendí."],
+                "respuesta": "Aunque lo sabía, fingí no saberlo.",
+                "explicacion": "-면서도 marca contradicción."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 비싸___ 잘 팔려요",
+                "tipo": "escribir",
+                "respuesta": "면서도",
+                "explicacion": "비싸다 + -면서도."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Aunque es difícil, seguí en coreano",
+                "tipo": "escribir",
+                "respuesta": "힘들면서도 계속했어요.",
+                "explicacion": "힘들다 + -면서도."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": ["싫으면서도 참았어요.", "싫면면서도 참았어요.", "싫으면서 참았어요."],
+                "respuesta": "싫으면서도 참았어요.",
+                "explicacion": "싫다 + -으면서도."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

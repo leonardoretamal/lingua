@@ -1,0 +1,39 @@
+{
+  "slug": "b2-conforme-daero",
+  "nombre": "Conforme a, tal como: -는 대로",
+  "cefrLevel": "B2",
+  "formula": "verbo + -는 대로 = tal como, en cuanto, conforme",
+  "orden": 11,
+  "ejemplos": [
+    {
+      "coreano": "안내문에 쓰인 대로 하세요.",
+      "romanizacion": "annaemune sseuin daero haseyo",
+      "traduccion": "Haga tal como está escrito en el aviso."
+    },
+    {
+      "coreano": "도착하는 대로 전화해 주세요.",
+      "romanizacion": "dochakhaneun daero jeonhwahae juseyo",
+      "traduccion": "En cuanto llegue, llámeme."
+    },
+    {
+      "coreano": "제가 말하는 대로 따라 하세요.",
+      "romanizacion": "jega malhaneun daero ttara haseyo",
+      "traduccion": "Siga tal como le digo."
+    }
+  ],
+  "excepciones": [
+    "Con sustantivos se usa N대로.",
+    "Puede significar conforme o en cuanto, según el verbo.",
+    "No confundir con -는 데로, que es otra combinación."
+  ],
+  "comparacionEs": "Equivale a tal como o en cuanto del español.",
+  "comparacionEn": "It means as or according to, or as soon as.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "계획한 대로 여행했어요.",
+      "romanizacion": "gyehoekhan daero yeohaenghaesseoyo",
+      "traduccion": "Viajé tal como lo planeé."
+    }
+  ],
+  "etimologia": "대로 significa camino o manera; con el verbo marca el modo en que se hace."
+}

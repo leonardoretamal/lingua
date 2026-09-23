@@ -1,0 +1,39 @@
+{
+  "slug": "b2-simultaneidad-myeonseo",
+  "nombre": "Dos acciones a la vez: -(으)면서",
+  "cefrLevel": "B2",
+  "formula": "verbo + -(으)면서 = mientras (hace algo)",
+  "orden": 0,
+  "ejemplos": [
+    {
+      "coreano": "음악을 들으면서 운동해요.",
+      "romanizacion": "eumageul deureumyeonseo undonghaeyo",
+      "traduccion": "Hago ejercicio mientras escucho música."
+    },
+    {
+      "coreano": "커피를 마시면서 이야기해요.",
+      "romanizacion": "keopireul masimyeonseo iyagihaeyo",
+      "traduccion": "Conversamos mientras tomamos café."
+    },
+    {
+      "coreano": "걸으면서 전화해요.",
+      "romanizacion": "georeumyeonseo jeonhwahaeyo",
+      "traduccion": "Hablo por teléfono mientras camino."
+    }
+  ],
+  "excepciones": [
+    "El sujeto de las dos acciones debe ser el mismo.",
+    "Con consonante se usa -으면서: 먹으면서.",
+    "No confundir con -면서도, que añade concesión."
+  ],
+  "comparacionEs": "Equivale al mientras del español cuando una misma persona hace dos cosas a la vez.",
+  "comparacionEn": "It marks two simultaneous actions by the same subject: while doing.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "텔레비전을 보면서 밥을 먹어요.",
+      "romanizacion": "tellebijeoneul bomyeonseo babeul meogeoyo",
+      "traduccion": "Como mientras veo televisión."
+    }
+  ],
+  "etimologia": "-면서 une dos verbos que ocurren en el mismo tramo de tiempo."
+}

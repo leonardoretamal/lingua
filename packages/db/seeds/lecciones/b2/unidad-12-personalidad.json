@@ -1,0 +1,416 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "personalidad",
+  "lecciones": [
+    {
+      "slug": "b2-personalidad-1-a-juzgar",
+      "titulo": "A juzgar por",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b2-a-juzgar-gie",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "날씨가 좋기에 산책했어요.",
+            "romanizacion": "nalssiga jokie sanchaeghaesseoyo",
+            "traduccion": "Como el clima estaba bueno, caminé.",
+            "nota": "-기에 = causa (registro formal).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람이 많기에 일찍 갔어요.",
+            "romanizacion": "sarami mankie iljjik gasseoyo",
+            "traduccion": "Como había mucha gente, fui temprano.",
+            "nota": "많다 → 많기에.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 성실하기에 믿을 수 있어요.",
+            "romanizacion": "geuneun seongsilhagie mideul su isseoyo",
+            "traduccion": "Como es diligente, se puede confiar en él.",
+            "nota": "성실하다 = diligente.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "반응이 좋기에 계속하기로 했어요.",
+            "opciones": [
+              "Como la reacción fue buena, decidí continuar.",
+              "La reacción fue mala.",
+              "No decidí nada."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-기에 da la causa."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 사람은 착하기에 인기가 많아요.",
+            "opciones": ["Como es bueno, es popular.", "Es antipático.", "No tiene amigos."],
+            "indiceCorrecto": 0,
+            "explicacion": "착하다 + -기에."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "좋기에",
+                "romanizacion": "jokie",
+                "espanol": "como es bueno"
+              },
+              {
+                "id": "p2",
+                "coreano": "많기에",
+                "romanizacion": "mankie",
+                "espanol": "como hay mucho"
+              },
+              {
+                "id": "p3",
+                "coreano": "성실하기에",
+                "romanizacion": "seongsilhagie",
+                "espanol": "como es diligente"
+              },
+              {
+                "id": "p4",
+                "coreano": "착하기에",
+                "romanizacion": "chakhagie",
+                "espanol": "como es bondadoso"
+              }
+            ],
+            "explicacion": "-기에 une causa y consecuencia."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "날씨가 좋___ 산책했어요.",
+            "traduccion": "Como el clima estaba bueno, caminé.",
+            "respuesta": "기에",
+            "alternativas": ["기에"],
+            "explicacion": "좋다 + -기에."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Como había mucha gente, fui temprano.",
+            "coreano": "사람이 많기에 일찍 갔어요.",
+            "romanizacion": "sarami mankie iljjik gasseoyo",
+            "pista": "많다 + -기에."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Sobre una persona",
+            "texto": "제 친구는 성실해요.\n성실하기에 회사에서 인기가 많아요. 그리고 착하기에 친구가 많아요.\n저는 그런 친구가 좋기에 자주 만나요.",
+            "traduccion": "Mi amigo es diligente.\nComo es diligente, es popular en la empresa. Y como es bondadoso, tiene muchos amigos.\nComo me gusta ese amigo, lo veo seguido.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Por qué es popular en la empresa?",
+                "opciones": ["Porque es diligente", "Porque es rico", "Porque es famoso"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 성실하기에 인기가 많아요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué tiene muchos amigos?",
+                "opciones": ["Porque es bondadoso", "Porque trabaja mucho", "Porque es callado"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 착하기에 친구가 많아요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -기에.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 날씨가 좋기에 산책했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como el clima estaba bueno, caminé.",
+                  "Aunque el clima era malo, caminé.",
+                  "No caminé."
+                ],
+                "respuesta": "Como el clima estaba bueno, caminé.",
+                "explicacion": "-기에 = causa formal."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 사람이 많___ 일찍 갔어요",
+                "tipo": "escribir",
+                "respuesta": "기에",
+                "explicacion": "많다 + -기에."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Como es bondadoso, tiene muchos amigos en coreano",
+                "tipo": "escribir",
+                "respuesta": "착하기에 친구가 많아요.",
+                "explicacion": "착하다 + -기에."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그는 성실하기에 믿을 수 있어요.",
+                  "그는 성실하므로 믿을 수 있어요.",
+                  "그는 성실하니까 믿을 수 있어요."
+                ],
+                "respuesta": "그는 성실하기에 믿을 수 있어요.",
+                "explicacion": "-기에 en registro escrito."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-personalidad-2-no-solo",
+      "titulo": "No solo sino también",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b2-no-solo-ppunman-anira",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어를 잘할 뿐만 아니라 영어도 잘해요.",
+            "romanizacion": "hangugeoreul jalhal ppunman anira yeongeodo jalhaeyo",
+            "traduccion": "No solo habla bien coreano, sino también inglés.",
+            "nota": "-(으)ㄹ 뿐만 아니라 = no solo... sino también.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 배우일 뿐만 아니라 감독이에요.",
+            "romanizacion": "geuneun baeu-il ppunman anira gamdogieyo",
+            "traduccion": "Él no solo es actor, sino también director.",
+            "nota": "Con 이다: 일 뿐만 아니라.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 똑똑할 뿐만 아니라 친절해요.",
+            "romanizacion": "geuneun ttokttokhal ppunman anira chinjeolhaeyo",
+            "traduccion": "Él no solo es inteligente, sino también amable.",
+            "nota": "똑똑하다 = inteligente.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 식당은 싸고 맛있을 뿐만 아니라 친절해요.",
+            "opciones": [
+              "Este restaurante no solo es barato y rico, sino también amable.",
+              "El restaurante es caro.",
+              "El servicio es malo."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "La estructura suma cualidades."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국은 경제뿐만 아니라 문화도 발전했어요.",
+            "opciones": [
+              "Corea no solo creció en economía, sino también en cultura.",
+              "Corea solo creció en economía.",
+              "Corea no cambió."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "뿐만 아니라 suma un segundo aspecto."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "잘할 뿐만 아니라",
+                "romanizacion": "jalhal ppunman anira",
+                "espanol": "no solo lo hace bien"
+              },
+              {
+                "id": "p2",
+                "coreano": "똑똑할 뿐만 아니라",
+                "romanizacion": "ttokttokhal ppunman anira",
+                "espanol": "no solo es inteligente"
+              },
+              {
+                "id": "p3",
+                "coreano": "배우일 뿐만 아니라",
+                "romanizacion": "baeu-il ppunman anira",
+                "espanol": "no solo es actor"
+              },
+              {
+                "id": "p4",
+                "coreano": "경제뿐만 아니라",
+                "romanizacion": "gyeongjepunman anira",
+                "espanol": "no solo la economía"
+              }
+            ],
+            "explicacion": "뿐만 아니라 añade información."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "한국어를 잘할 뿐만 ___ 영어도 잘해요.",
+            "traduccion": "No solo habla bien coreano, sino también inglés.",
+            "respuesta": "아니라",
+            "alternativas": ["아니라"],
+            "explicacion": "뿐만 아니라."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Él no solo es inteligente, sino también amable.",
+            "coreano": "그는 똑똑할 뿐만 아니라 친절해요.",
+            "romanizacion": "geuneun ttokttokhal ppunman anira chinjeolhaeyo",
+            "pista": "똑똑하다 + -ㄹ 뿐만 아니라."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un buen candidato",
+            "texto": "김 선생님은 성실할 뿐만 아니라 똑똑해요.\n한국어뿐만 아니라 영어도 잘해요.\n그래서 회사에서 인기가 많아요.",
+            "traduccion": "El señor Kim no solo es diligente, sino también inteligente.\nNo solo habla coreano, sino también inglés.\nPor eso es popular en la empresa.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo es el señor Kim?",
+                "opciones": ["Diligente e inteligente", "Perezoso", "Callado"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 성실할 뿐만 아니라 똑똑해요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué idiomas habla bien?",
+                "opciones": ["Coreano e inglés", "Solo coreano", "Solo inglés"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 한국어뿐만 아니라 영어도 잘해요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 뿐만 아니라.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국어를 잘할 뿐만 아니라 영어도 잘해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No solo habla bien coreano, sino también inglés.",
+                  "Solo habla coreano.",
+                  "No habla idiomas."
+                ],
+                "respuesta": "No solo habla bien coreano, sino también inglés.",
+                "explicacion": "뿐만 아니라 suma."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그는 똑똑할 뿐만 ___ 친절해요",
+                "tipo": "escribir",
+                "respuesta": "아니라",
+                "explicacion": "뿐만 아니라."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Él no solo es actor, sino también director en coreano",
+                "tipo": "escribir",
+                "respuesta": "그는 배우일 뿐만 아니라 감독이에요.",
+                "explicacion": "이다 → 일 뿐만 아니라."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그는 똑똑할 뿐만 아니라 친절해요.",
+                  "그는 똑똑하을 뿐만 아니라 친절해요.",
+                  "그는 똑똑한 뿐만 아니라 친절해요."
+                ],
+                "respuesta": "그는 똑똑할 뿐만 아니라 친절해요.",
+                "explicacion": "똑똑하다 + -ㄹ 뿐만 아니라."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "invitaciones",
+  "lecciones": [
+    {
+      "slug": "b2-invitaciones-1-pienso-invitar",
+      "titulo": "Pienso invitarlos",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b2-intencion-lkkahada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이번 주말에 영화를 볼까 해요.",
+            "romanizacion": "ibeon jumare yeonghwareul bolkka haeyo",
+            "traduccion": "Estoy pensando ver una película este fin de semana.",
+            "nota": "Intención todavía no decidida.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "친구를 초대할까 해요.",
+            "romanizacion": "chingureul chodaehalkka haeyo",
+            "traduccion": "Estoy pensando invitar a un amigo.",
+            "nota": "초대하다 = invitar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "집에서 파티를 할까 해요.",
+            "romanizacion": "jibeseo patireul halkka haeyo",
+            "traduccion": "Estoy pensando hacer una fiesta en casa.",
+            "nota": "파티 = fiesta.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "내일 쉴까 해요.",
+            "opciones": ["Pienso descansar mañana.", "Trabajé mañana.", "No descanso nunca."],
+            "indiceCorrecto": 0,
+            "explicacion": "-ㄹ까 하다 = pienso."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "새 컴퓨터를 살까 해요.",
+            "opciones": [
+              "Estoy pensando comprar una computadora nueva.",
+              "Ya compré una computadora.",
+              "No quiero computadora."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "살까 해요 = pienso comprar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "볼까 해요",
+                "romanizacion": "bolkka haeyo",
+                "espanol": "pienso ver"
+              },
+              {
+                "id": "p2",
+                "coreano": "초대할까 해요",
+                "romanizacion": "chodaehalkka haeyo",
+                "espanol": "pienso invitar"
+              },
+              {
+                "id": "p3",
+                "coreano": "할까 해요",
+                "romanizacion": "halkka haeyo",
+                "espanol": "pienso hacer"
+              },
+              {
+                "id": "p4",
+                "coreano": "쉴까 해요",
+                "romanizacion": "swilkka haeyo",
+                "espanol": "pienso descansar"
+              }
+            ],
+            "explicacion": "Verbo + -(으)ㄹ까 하다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "영화를 보___ 해요.",
+            "traduccion": "Estoy pensando ver una película.",
+            "respuesta": "ㄹ까",
+            "alternativas": ["ㄹ까"],
+            "explicacion": "보다 termina en vocal: -ㄹ까 하다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Estoy pensando invitar a un amigo.",
+            "coreano": "친구를 초대할까 해요.",
+            "romanizacion": "chingureul chodaehalkka haeyo",
+            "pista": "초대하다 termina en consonante: -을까 하다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una invitación",
+            "texto": "이번 주말에 집에서 파티를 할까 해요.\n친구들을 초대할까 해요. 그리고 맛있는 음식을 만들까 해요.\n친구들도 올까요?",
+            "traduccion": "Este fin de semana estoy pensando hacer una fiesta en casa.\nEstoy pensando invitar a mis amigos. Y pensar preparar comida rica.\n¿Vendrán los amigos?",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué piensa hacer este fin de semana?",
+                "opciones": ["Una fiesta en casa", "Un viaje", "Una comida fuera"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 집에서 파티를 할까 해요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué piensa preparar?",
+                "opciones": ["Comida rica", "Café", "Postres"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 맛있는 음식을 만들까 해요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ까 하다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 영화를 볼까 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estoy pensando ver una película.",
+                  "Ya vi una película.",
+                  "No quiero ver películas."
+                ],
+                "respuesta": "Estoy pensando ver una película.",
+                "explicacion": "Intención tentativa."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 친구를 초대하___ 해요",
+                "tipo": "escribir",
+                "respuesta": "ㄹ까",
+                "explicacion": "초대하다 termina en vocal: -ㄹ까 하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Pienso descansar mañana en coreano",
+                "tipo": "escribir",
+                "respuesta": "내일 쉴까 해요.",
+                "explicacion": "쉬다 + -ㄹ까 하다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "집에서 파티를 할까 해요.",
+                  "집에서 파티를 하을까 해요.",
+                  "집에서 파티를 했까 해요."
+                ],
+                "respuesta": "집에서 파티를 할까 해요.",
+                "explicacion": "하다 termina en vocal: -ㄹ까 하다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-invitaciones-2-yo-lo-preparo",
+      "titulo": "Yo lo preparo",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b2-suposicion-temnikka",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "제가 준비할 테니까 걱정하지 마세요.",
+            "romanizacion": "jega junbihal tenikka geokjeonghaji maseyo",
+            "traduccion": "Yo lo preparo, así que no se preocupe.",
+            "nota": "-(으)ㄹ 테니까 = como supongo que / yo me encargo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 올 테니까 우산을 챙기세요.",
+            "romanizacion": "biga ol tenikka usaneul chaenggiseyo",
+            "traduccion": "Como supongo que lloverá, lleve paraguas.",
+            "nota": "오다 + -ㄹ 테니까.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "제가 먼저 갈 테니까 나중에 오세요.",
+            "romanizacion": "jega meonjeo gal tenikka najunge oseyo",
+            "traduccion": "Yo voy primero, así que venga después.",
+            "nota": "Combina suposición y consejo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "늦을 테니까 먼저 가세요.",
+            "opciones": [
+              "Como voy a llegar tarde, váyase primero.",
+              "Llegué tarde.",
+              "No llegaré tarde."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-을 테니까 da la razón al otro."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "제가 음식을 만들 테니까 준비해 주세요.",
+            "opciones": [
+              "Yo preparo la comida, así que prepará lo demás.",
+              "No preparo comida.",
+              "Ya comimos."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "만들 테니까 = yo me encargo de hacerlo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "준비할 테니까",
+                "romanizacion": "junbihal tenikka",
+                "espanol": "yo lo preparo, así que"
+              },
+              {
+                "id": "p2",
+                "coreano": "올 테니까",
+                "romanizacion": "ol tenikka",
+                "espanol": "como vendrá"
+              },
+              {
+                "id": "p3",
+                "coreano": "갈 테니까",
+                "romanizacion": "gal tenikka",
+                "espanol": "yo iré, así que"
+              },
+              {
+                "id": "p4",
+                "coreano": "만들 테니까",
+                "romanizacion": "mandeul tenikka",
+                "espanol": "yo prepararé, así que"
+              }
+            ],
+            "explicacion": "-(으)ㄹ 테니까 une suposición y consejo."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "제가 준비할 ___ 걱정하지 마세요.",
+            "traduccion": "Yo lo preparo, así que no se preocupe.",
+            "respuesta": "테니까",
+            "alternativas": ["테니까"],
+            "explicacion": "준비하다 + -(으)ㄹ 테니까."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Como supongo que lloverá, lleve paraguas.",
+            "coreano": "비가 올 테니까 우산을 챙기세요.",
+            "romanizacion": "biga ol tenikka usaneul chaenggiseyo",
+            "pista": "오다 + -ㄹ 테니까."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Organizando la fiesta",
+            "texto": "제가 음식을 준비할 테니까 걱정하지 마세요.\n민수 씨는 음료수를 사 올 테니까 같이 준비해요.\n파티는 여섯 시에 시작할 테니까 일찍 오세요.",
+            "traduccion": "Yo preparo la comida, así que no se preocupen.\nMinsu traerá las bebidas, así que preparemos juntos.\nLa fiesta empezará a las seis, así que vengan temprano.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué hará el hablante?",
+                "opciones": ["Preparar la comida", "Comprar bebidas", "Limpiar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 제가 음식을 준비할 테니까."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿A qué hora empieza la fiesta?",
+                "opciones": ["A las seis", "A las siete", "A las cinco"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 여섯 시에 시작할 테니까."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 테니까.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 제가 준비할 테니까 걱정하지 마세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Yo lo preparo, así que no se preocupe.",
+                  "Usted lo prepara.",
+                  "Nadie lo prepara."
+                ],
+                "respuesta": "Yo lo preparo, así que no se preocupe.",
+                "explicacion": "-(으)ㄹ 테니까."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 비가 오___ 우산을 챙기세요",
+                "tipo": "escribir",
+                "respuesta": "ㄹ 테니까",
+                "explicacion": "오다 + -ㄹ 테니까."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Yo voy primero, así que venga después en coreano",
+                "tipo": "escribir",
+                "respuesta": "제가 먼저 갈 테니까 나중에 오세요.",
+                "explicacion": "가다 + -ㄹ 테니까."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "제가 준비할 테니까 걱정하지 마세요.",
+                  "제가 준비하을 테니까 걱정하지 마세요.",
+                  "제가 준비했을 테니까 걱정하지 마세요."
+                ],
+                "respuesta": "제가 준비할 테니까 걱정하지 마세요.",
+                "explicacion": "준비하다 + -ㄹ 테니까."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

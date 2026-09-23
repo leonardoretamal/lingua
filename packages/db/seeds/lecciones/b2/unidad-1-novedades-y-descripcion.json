@@ -1,0 +1,407 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "novedades-y-descripcion",
+  "lecciones": [
+    {
+      "slug": "b2-novedades-1-como-te-va",
+      "titulo": "¿Cómo te va?",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b2-simultaneidad-myeonseo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "요즘 어떻게 지내요?",
+            "romanizacion": "yojeum eotteoke jinaeyo",
+            "traduccion": "¿Cómo te va estos días?",
+            "nota": "지내다 es pasar la vida o estar (de salud, de ánimo).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "음악을 들으면서 운동해요.",
+            "romanizacion": "eumageul deureumyeonseo undonghaeyo",
+            "traduccion": "Hago ejercicio mientras escucho música.",
+            "nota": "Mismo sujeto, dos acciones a la vez.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "커피를 마시면서 이야기해요.",
+            "romanizacion": "keopireul masimyeonseo iyagihaeyo",
+            "traduccion": "Conversamos mientras tomamos café.",
+            "nota": "마시다 + -면서.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "걸으면서 전화해요.",
+            "opciones": [
+              "Hablo por teléfono mientras camino.",
+              "Camino y luego llamo.",
+              "No camino."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-면서 marca simultaneidad."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "노래를 들으면서 청소해요.",
+            "opciones": [
+              "Limpio mientras escucho música.",
+              "Limpio y después escucho.",
+              "No limpio."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Las dos acciones ocurren juntas."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "들으면서",
+                "romanizacion": "deureumyeonseo",
+                "espanol": "mientras escucho"
+              },
+              {
+                "id": "p2",
+                "coreano": "마시면서",
+                "romanizacion": "masimyeonseo",
+                "espanol": "mientras tomo"
+              },
+              {
+                "id": "p3",
+                "coreano": "걸으면서",
+                "romanizacion": "georeumyeonseo",
+                "espanol": "mientras camino"
+              },
+              {
+                "id": "p4",
+                "coreano": "보면서",
+                "romanizacion": "bomyeonseo",
+                "espanol": "mientras veo"
+              }
+            ],
+            "explicacion": "-면서 con el mismo sujeto."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "음악을 들으___ 운동해요.",
+            "traduccion": "Hago ejercicio mientras escucho música.",
+            "respuesta": "면서",
+            "alternativas": ["면서"],
+            "explicacion": "듣다 ante -면서: 들으면서."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Conversamos mientras tomamos café.",
+            "coreano": "커피를 마시면서 이야기해요.",
+            "romanizacion": "keopireul masimyeonseo iyagihaeyo",
+            "pista": "마시다 + -면서."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Novedades de Jisu",
+            "texto": "요즘 저는 아침에 음악을 들으면서 운동해요.\n친구와 커피를 마시면서 이야기해요. 그리고 밤에는 책을 보면서 쉬어요.",
+            "traduccion": "Estos días, en la mañana hago ejercicio mientras escucho música.\nConversamos mientras tomo café con amigos. Y de noche descanso mientras leo un libro.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué hace mientras hace ejercicio?",
+                "opciones": ["Escucha música", "Toma café", "Lee"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 음악을 들으면서 운동해요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hace de noche?",
+                "opciones": ["Descansa mientras lee", "Corre", "Trabaja"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 책을 보면서 쉬어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)면서.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 음악을 들으면서 운동해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hago ejercicio mientras escucho música.",
+                  "Escucho música y luego hago ejercicio.",
+                  "No hago ejercicio."
+                ],
+                "respuesta": "Hago ejercicio mientras escucho música.",
+                "explicacion": "Simultaneidad."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 커피를 마시___ 이야기해요",
+                "tipo": "escribir",
+                "respuesta": "면서",
+                "explicacion": "마시다 + -면서."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Hablo por teléfono mientras camino en coreano",
+                "tipo": "escribir",
+                "respuesta": "걸으면서 전화해요.",
+                "explicacion": "걷다 → 걸으면서."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "텔레비전을 보면서 밥을 먹어요.",
+                  "텔레비전을 보으면서 밥을 먹어요.",
+                  "텔레비전을 봐면서 밥을 먹어요."
+                ],
+                "respuesta": "텔레비전을 보면서 밥을 먹어요.",
+                "explicacion": "보다 termina en vocal: -면서."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-novedades-2-como-es",
+      "titulo": "Cómo es",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b2-modo-ge",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "글씨를 크게 써 주세요.",
+            "romanizacion": "geulssireul keuge sseo juseyo",
+            "traduccion": "Escriba la letra grande, por favor.",
+            "nota": "크다 → 크게 (adverbio de modo).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "방을 깨끗하게 청소했어요.",
+            "romanizacion": "bangeul kkaekkeuthage cheongsohaesseoyo",
+            "traduccion": "Limpié el cuarto de forma limpia.",
+            "nota": "깨끗하다 → 깨끗하게.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 사람은 항상 밝게 웃어요.",
+            "romanizacion": "geu sarameun hangsang balkge useoyo",
+            "traduccion": "Esa persona siempre sonríe de forma alegre.",
+            "nota": "밝다 → 밝게.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "천천히 말하게 해 주세요.",
+            "opciones": ["Haga que hable despacio.", "Hable usted despacio.", "No hable."],
+            "indiceCorrecto": 0,
+            "explicacion": "-게 하다 = hacer que otro haga."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "조용하게 이야기해 주세요.",
+            "opciones": ["Hable en voz baja, por favor.", "Hable fuerte, por favor.", "No hable."],
+            "indiceCorrecto": 0,
+            "explicacion": "조용하다 → 조용하게."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "크게",
+                "romanizacion": "keuge",
+                "espanol": "grande, fuerte"
+              },
+              {
+                "id": "p2",
+                "coreano": "깨끗하게",
+                "romanizacion": "kkaekkeuthage",
+                "espanol": "limpiamente"
+              },
+              {
+                "id": "p3",
+                "coreano": "조용하게",
+                "romanizacion": "joyonghage",
+                "espanol": "en silencio"
+              },
+              { "id": "p4", "coreano": "밝게", "romanizacion": "balkge", "espanol": "alegremente" }
+            ],
+            "explicacion": "Adjetivo + -게 = adverbio de modo."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "글씨를 크___ 써 주세요.",
+            "traduccion": "Escriba la letra grande, por favor.",
+            "respuesta": "게",
+            "alternativas": ["게"],
+            "explicacion": "크다 → 크게."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Limpié el cuarto de forma limpia.",
+            "coreano": "방을 깨끗하게 청소했어요.",
+            "romanizacion": "bangeul kkaekkeuthage cheongsohaesseoyo",
+            "pista": "깨끗하다 → 깨끗하게."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Descripción de una amiga",
+            "texto": "제 친구는 항상 밝게 웃어요.\n그리고 천천히 말해요. 저는 친구처럼 크게 웃고 싶어요.",
+            "traduccion": "Mi amiga siempre sonríe de forma alegre.\nY habla despacio. Yo quiero reír fuerte como mi amiga.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo sonríe la amiga?",
+                "opciones": ["De forma alegre", "Con timidez", "Con enojo"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 밝게 웃어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo habla la amiga?",
+                "opciones": ["Despacio", "Rápido", "Fuerte"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 천천히 말해요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -게.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 글씨를 크게 써 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Escriba la letra grande.",
+                  "Escriba la letra pequeña.",
+                  "No escriba."
+                ],
+                "respuesta": "Escriba la letra grande.",
+                "explicacion": "크게 es el modo."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 방을 깨끗하___ 청소했어요",
+                "tipo": "escribir",
+                "respuesta": "게",
+                "explicacion": "깨끗하다 + -게."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Hable en voz baja en coreano",
+                "tipo": "escribir",
+                "respuesta": "조용하게 이야기해 주세요.",
+                "explicacion": "조용하다 + -게."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "천천히 말하게 해 주세요.",
+                  "천천히 말게 해 주세요.",
+                  "천천히 말하개 해 주세요."
+                ],
+                "respuesta": "천천히 말하게 해 주세요.",
+                "explicacion": "말하다 + -게 하다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

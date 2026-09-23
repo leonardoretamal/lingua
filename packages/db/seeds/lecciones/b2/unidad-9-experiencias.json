@@ -1,0 +1,420 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "experiencias",
+  "lecciones": [
+    {
+      "slug": "b2-experiencias-1-vale-la-pena",
+      "titulo": "Vale la pena",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b2-merece-manhada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 영화는 볼 만해요.",
+            "romanizacion": "i yeonghwaneun bol manhaeyo",
+            "traduccion": "Esta película vale la pena verla.",
+            "nota": "-ㄹ 만하다 = vale la pena.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 식당은 갈 만해요.",
+            "romanizacion": "geu sikdangeun gal manhaeyo",
+            "traduccion": "Vale la pena ir a ese restaurante.",
+            "nota": "가다 + -ㄹ 만하다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국은 여행할 만해요.",
+            "romanizacion": "hangugeun yeohaenghal manhaeyo",
+            "traduccion": "Corea vale la pena para viajar.",
+            "nota": "여행하다 + -ㄹ 만하다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 책은 읽을 만해요.",
+            "opciones": [
+              "Este libro vale la pena leerlo.",
+              "Este libro es aburrido.",
+              "No leí el libro."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "읽을 만해요 = vale la pena leerlo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그곳은 참을 만해요.",
+            "opciones": [
+              "Ese lugar es tolerable.",
+              "Ese lugar es insoportable.",
+              "No fui a ese lugar."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "만하다 también indica tolerancia."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "볼 만해요",
+                "romanizacion": "bol manhaeyo",
+                "espanol": "vale la pena verlo"
+              },
+              {
+                "id": "p2",
+                "coreano": "갈 만해요",
+                "romanizacion": "gal manhaeyo",
+                "espanol": "vale la pena ir"
+              },
+              {
+                "id": "p3",
+                "coreano": "읽을 만해요",
+                "romanizacion": "ilgeul manhaeyo",
+                "espanol": "vale la pena leerlo"
+              },
+              {
+                "id": "p4",
+                "coreano": "여행할 만해요",
+                "romanizacion": "yeohaenghal manhaeyo",
+                "espanol": "vale la pena viajar"
+              }
+            ],
+            "explicacion": "-(으)ㄹ 만하다 en recomendaciones."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "이 영화는 볼 ___ 해요.",
+            "traduccion": "Esta película vale la pena verla.",
+            "respuesta": "만",
+            "alternativas": ["만"],
+            "explicacion": "보다 + -ㄹ 만하다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Vale la pena ir a ese restaurante.",
+            "coreano": "그 식당은 갈 만해요.",
+            "romanizacion": "geu sikdangeun gal manhaeyo",
+            "pista": "가다 + -ㄹ 만하다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Recomendaciones",
+            "texto": "이 영화는 정말 볼 만해요.\n제주도는 꼭 가 볼 만해요. 바다가 아름다워요.\n이 식당도 먹을 만해요.",
+            "traduccion": "Esta película realmente vale la pena.\nJeju vale la pena visitarlo. El mar es hermoso.\nEste restaurante también vale la pena para comer.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué opina de la película?",
+                "opciones": ["Que vale la pena verla", "Que es mala", "Que es larga"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 볼 만해요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué vale la pena Jeju?",
+                "opciones": ["Por el mar hermoso", "Por la comida", "Por las compras"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 바다가 아름다워요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 만하다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이 영화는 볼 만해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esta película vale la pena verla.",
+                  "Esta película es malísima.",
+                  "No hay película."
+                ],
+                "respuesta": "Esta película vale la pena verla.",
+                "explicacion": "-(으)ㄹ 만하다 = vale la pena."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그 식당은 가___ 만해요",
+                "tipo": "escribir",
+                "respuesta": "ㄹ",
+                "explicacion": "가다 termina en vocal: -ㄹ 만하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Este libro vale la pena leerlo en coreano",
+                "tipo": "escribir",
+                "respuesta": "이 책은 읽을 만해요.",
+                "explicacion": "읽다 termina en consonante: -을 만하다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국은 여행할 만해요.",
+                  "한국은 여행하을 만해요.",
+                  "한국은 여행만 해요."
+                ],
+                "respuesta": "한국은 여행할 만해요.",
+                "explicacion": "여행하다 termina en vocal: -ㄹ 만하다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-experiencias-2-decian-que",
+      "titulo": "Decían que",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b2-rumor-dadeoni",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "맛있다더니 정말 맛있어요.",
+            "romanizacion": "masitdadeoni jeongmal masisseoyo",
+            "traduccion": "Decían que estaba rico y de verdad lo está.",
+            "nota": "-다더니 = decían que... y.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "바쁘다더니 지금 시간이 있어요.",
+            "romanizacion": "bappeudadeoni jigeum sigani isseoyo",
+            "traduccion": "Decía que estaba ocupado y ahora tiene tiempo.",
+            "nota": "Contraste entre lo dicho y lo real.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어렵다더니 생각보다 쉬웠어요.",
+            "romanizacion": "eoryeopdadeoni saenggakboda swiwosseoyo",
+            "traduccion": "Decían que era difícil y fue más fácil de lo esperado.",
+            "nota": "생각보다 = de lo que pensaba.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 온다더니 안 왔어요.",
+            "opciones": ["Decían que llovería y no llovió.", "Llovió mucho.", "Nadie lo dijo."],
+            "indiceCorrecto": 0,
+            "explicacion": "-다더니 contrasta lo dicho con lo real."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 영화가 좋다더니 정말 좋았어요.",
+            "opciones": [
+              "Decían que esa película era buena y de verdad lo fue.",
+              "La película fue mala.",
+              "No vi la película."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Confirma lo que decían."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "맛있다더니",
+                "romanizacion": "masitdadeoni",
+                "espanol": "decían que estaba rico"
+              },
+              {
+                "id": "p2",
+                "coreano": "바쁘다더니",
+                "romanizacion": "bappeudadeoni",
+                "espanol": "decía que estaba ocupado"
+              },
+              {
+                "id": "p3",
+                "coreano": "어렵다더니",
+                "romanizacion": "eoryeopdadeoni",
+                "espanol": "decían que era difícil"
+              },
+              {
+                "id": "p4",
+                "coreano": "좋다더니",
+                "romanizacion": "jotdadeoni",
+                "espanol": "decían que era bueno"
+              }
+            ],
+            "explicacion": "-다더니 recuerda lo que se decía."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "맛있___ 정말 맛있어요.",
+            "traduccion": "Decían que estaba rico y de verdad lo está.",
+            "respuesta": "다더니",
+            "alternativas": ["다더니"],
+            "explicacion": "맛있다 + -다더니."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Decían que era difícil y fue más fácil de lo esperado.",
+            "coreano": "어렵다더니 생각보다 쉬웠어요.",
+            "romanizacion": "eoryeopdadeoni saenggakboda swiwosseoyo",
+            "pista": "어렵다 + -다더니."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Lo que decían",
+            "texto": "친구가 이 식당이 맛있다더니 정말 맛있어요.\n그리고 여기가 유명하다더니 사람이 많아요.\n기대보다 좋았어요.",
+            "traduccion": "Mi amigo decía que este restaurante era rico y de verdad lo es.\nY decían que aquí era famoso y hay mucha gente.\nFue mejor de lo esperado.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué decía el amigo?",
+                "opciones": [
+                  "Que el restaurante era rico",
+                  "Que el restaurante era caro",
+                  "Que el restaurante estaba cerrado"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 맛있다더니."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo resultó el lugar?",
+                "opciones": ["Mejor de lo esperado", "Peor de lo esperado", "Igual"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 기대보다 좋았어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -다더니.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 맛있다더니 정말 맛있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decían que estaba rico y de verdad lo está.",
+                  "Nadie lo dijo.",
+                  "No está rico."
+                ],
+                "respuesta": "Decían que estaba rico y de verdad lo está.",
+                "explicacion": "Recuerda lo dicho y lo confirma."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 바쁘___ 지금 시간이 있어요",
+                "tipo": "escribir",
+                "respuesta": "다더니",
+                "explicacion": "바쁘다 + -다더니."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Decían que llovería y no llovió en coreano",
+                "tipo": "escribir",
+                "respuesta": "비가 온다더니 안 왔어요.",
+                "explicacion": "오다 + -ㄴ다더니."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 식당이 맛있다더니 정말 맛있어요.",
+                  "이 식당이 맛있더니 정말 맛있어요.",
+                  "이 식당이 맛있었다더니 정말 맛있어요."
+                ],
+                "respuesta": "이 식당이 맛있다더니 정말 맛있어요.",
+                "explicacion": "Adjetivo + -다더니."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

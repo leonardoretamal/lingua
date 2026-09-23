@@ -1,0 +1,416 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "diferencias-culturales",
+  "lecciones": [
+    {
+      "slug": "b2-cultura-1-a-diferencia",
+      "titulo": "En cuanto a",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "b2-contraste-eunneun",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "고기는 안 먹지만 생선은 먹어요.",
+            "romanizacion": "gogineun an meokjiman saengseoneun meogeoyo",
+            "traduccion": "No como carne, pero pescado sí.",
+            "nota": "은/는 contrasta.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국에서는 인사할 때 고개를 숙여요.",
+            "romanizacion": "hangugeseoneun insahal ttae gogaereul sugyeoyo",
+            "traduccion": "En Corea, al saludar, se inclina la cabeza.",
+            "nota": "에서는 marca el tema del lugar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "서울은 인구가 많지만 시골은 조용해요.",
+            "romanizacion": "seoureun inguga manchiman sigoreun joyonghaeyo",
+            "traduccion": "Seúl tiene mucha población, pero el campo es tranquilo.",
+            "nota": "Contraste entre dos lugares.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국 음식은 매워요.",
+            "opciones": [
+              "En cuanto a la comida coreana, es picante.",
+              "La comida coreana no pica.",
+              "No me gusta la comida coreana."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "은 marca el tema."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "저는 커피는 마셔요.",
+            "opciones": ["En cuanto al café, sí lo tomo.", "No tomo café.", "Nunca tomo nada."],
+            "indiceCorrecto": 0,
+            "explicacion": "는 contrasta con lo esperado."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "생선은",
+                "romanizacion": "saengseoneun",
+                "espanol": "en cuanto al pescado"
+              },
+              {
+                "id": "p2",
+                "coreano": "서울은",
+                "romanizacion": "seoureun",
+                "espanol": "en cuanto a Seúl"
+              },
+              {
+                "id": "p3",
+                "coreano": "한국에서는",
+                "romanizacion": "hangugeseoneun",
+                "espanol": "en Corea"
+              },
+              {
+                "id": "p4",
+                "coreano": "저는",
+                "romanizacion": "jeoneun",
+                "espanol": "en cuanto a mí"
+              }
+            ],
+            "explicacion": "은/는 marca el tema o el contraste."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "고기___ 안 먹지만 생선은 먹어요.",
+            "traduccion": "No como carne, pero pescado sí.",
+            "respuesta": "는",
+            "alternativas": ["는"],
+            "explicacion": "고기 termina en vocal: 는."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "En cuanto al café, sí lo tomo.",
+            "coreano": "저는 커피는 마셔요.",
+            "romanizacion": "jeoneun keopineun masyeoyo",
+            "pista": "커피 + 는."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Costumbres",
+            "texto": "한국에서는 어른에게 두 손으로 물건을 드려요.\n저는 고기는 안 먹지만 채소는 많이 먹어요.\n서울은 바쁘지만 시골은 조용해요.",
+            "traduccion": "En Corea se da un objeto a un adulto con las dos manos.\nYo no como carne, pero verdura como mucha.\nSeúl es ajetreada, pero el campo es tranquilo.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo se da un objeto a un adulto en Corea?",
+                "opciones": ["Con las dos manos", "Con una mano", "No se da"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 두 손으로 물건을 드려요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué come el hablante?",
+                "opciones": ["Verdura", "Carne", "Nada"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 채소는 많이 먹어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa el contraste con 은/는.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 고기는 안 먹지만 생선은 먹어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No como carne, pero pescado sí.",
+                  "Como carne y pescado.",
+                  "No como nada."
+                ],
+                "respuesta": "No como carne, pero pescado sí.",
+                "explicacion": "은/는 contrasta."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 고기___ 안 먹어요",
+                "tipo": "escribir",
+                "respuesta": "는",
+                "explicacion": "고기 termina en vocal: 는."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe En Corea, al saludar, se inclina la cabeza en coreano",
+                "tipo": "escribir",
+                "respuesta": "한국에서는 인사할 때 고개를 숙여요.",
+                "explicacion": "한국에서는 marca el lugar."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "서울은 인구가 많아요.",
+                  "서울가 인구가 많아요.",
+                  "서울를 인구가 많아요."
+                ],
+                "respuesta": "서울은 인구가 많아요.",
+                "explicacion": "서울 termina en vocal: 는."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-cultura-2-pero-contexto",
+      "titulo": "Pero y contexto",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "b2-contexto-neunde",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국 음식은 매운데 맛있어요.",
+            "romanizacion": "hanguk eumsigeun maeunde matisseoyo",
+            "traduccion": "La comida coreana es picante pero rica.",
+            "nota": "맵다 (ㅂ irregular) → 매운데.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지금 밖에 비가 오는데 나가요?",
+            "romanizacion": "jigeum bakke biga oneunde nagayo",
+            "traduccion": "Está lloviendo afuera, ¿vas a salir?",
+            "nota": "오는데 da el contexto.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 옷은 예쁜데 조금 비싸요.",
+            "romanizacion": "i oseun yeppeunde jogeum bissayo",
+            "traduccion": "Esta ropa es linda pero algo cara.",
+            "nota": "예쁘다 → 예쁜데.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어제는 비가 왔는데 오늘은 맑아요.",
+            "opciones": [
+              "Ayer llovió, pero hoy está despejado.",
+              "Ayer y hoy llueve.",
+              "Hoy llueve más."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-는데 contrasta ayer y hoy."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 식당은 유명한데 사람이 별로 없어요.",
+            "opciones": [
+              "Este restaurante es famoso, pero no hay mucha gente.",
+              "El restaurante está lleno.",
+              "No conozco el restaurante."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-ㄴ데 da contraste."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "매운데",
+                "romanizacion": "maeunde",
+                "espanol": "es picante pero"
+              },
+              {
+                "id": "p2",
+                "coreano": "오는데",
+                "romanizacion": "oneunde",
+                "espanol": "está lloviendo y"
+              },
+              {
+                "id": "p3",
+                "coreano": "예쁜데",
+                "romanizacion": "yeppeunde",
+                "espanol": "es lindo pero"
+              },
+              {
+                "id": "p4",
+                "coreano": "유명한데",
+                "romanizacion": "yumyeonghande",
+                "espanol": "es famoso pero"
+              }
+            ],
+            "explicacion": "Verbo + -는데, adjetivo + -(으)ㄴ데."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "한국 음식은 매___ 맛있어요.",
+            "traduccion": "La comida coreana es picante pero rica.",
+            "respuesta": "운데",
+            "alternativas": ["운데"],
+            "explicacion": "맵다 (ㅂ irregular) + -ㄴ데 = 매운데."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Esta ropa es linda pero algo cara.",
+            "coreano": "이 옷은 예쁜데 조금 비싸요.",
+            "romanizacion": "i oseun yeppeunde jogeum bissayo",
+            "pista": "예쁘다 + -ㄴ데."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Diferencias",
+            "texto": "한국 음식은 매운데 정말 맛있어요.\n한국 사람들은 빨리 걷는데 저는 천천히 걸어요.\n비가 오는데 우산이 없어요.",
+            "traduccion": "La comida coreana es picante pero muy rica.\nLos coreanos caminan rápido, pero yo camino despacio.\nEstá lloviendo y no tengo paraguas.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo es la comida coreana?",
+                "opciones": ["Picante pero rica", "Dulce", "Sosa"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 매운데 맛있어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿A quién compara sobre caminar?",
+                "opciones": ["A los coreanos y a sí mismo", "A dos amigos", "A su familia"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 한국 사람들은 빨리 걷는데 저는 천천히 걸어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -는데/(으)ㄴ데.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국 음식은 매운데 맛있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La comida coreana es picante pero rica.",
+                  "La comida coreana no pica.",
+                  "No me gusta la comida coreana."
+                ],
+                "respuesta": "La comida coreana es picante pero rica.",
+                "explicacion": "-ㄴ데 da contraste."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이 옷은 예쁘___ 비싸요",
+                "tipo": "escribir",
+                "respuesta": "ㄴ데",
+                "explicacion": "예쁘다 + -ㄴ데."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Está lloviendo y no tengo paraguas en coreano",
+                "tipo": "escribir",
+                "respuesta": "비가 오는데 우산이 없어요.",
+                "explicacion": "오다 + -는데."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "지금 밖에 비가 오는데 나가요?",
+                  "지금 밖에 비가 온데 나가요?",
+                  "지금 밖에 비가 왔는데 나가요?"
+                ],
+                "respuesta": "지금 밖에 비가 오는데 나가요?",
+                "explicacion": "오다 + -는데."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

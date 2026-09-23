@@ -1,0 +1,114 @@
+{
+  "slug": "coreano-b2",
+  "titulo": "Coreano B2",
+  "descripcion": "Coreano intermedio alto para hispanohablantes, en la línea del Instituto Rey Sejong 4A y 4B.",
+  "sourceLanguage": "es",
+  "targetLanguage": "ko",
+  "targetLevel": "B2",
+  "unidades": [
+    {
+      "slug": "novedades-y-descripcion",
+      "titulo": "Unidad 1: Novedades y descripción",
+      "descripcion": "Contar cómo te va y describir personas, en la línea de Sejong 4A.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 1
+    },
+    {
+      "slug": "vida-en-el-extranjero",
+      "titulo": "Unidad 2: Vida en el extranjero",
+      "descripcion": "Hablar de cuánto tiempo llevas y de cambios vitales, en la línea de Sejong 4A.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 2
+    },
+    {
+      "slug": "invitaciones",
+      "titulo": "Unidad 3: Invitaciones",
+      "descripcion": "Invitar, proponer y avisar con cortesía, en la línea de Sejong 4A.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 3
+    },
+    {
+      "slug": "decisiones",
+      "titulo": "Unidad 4: Decisiones",
+      "descripcion": "Expresar propósito y reconocer concesiones, en la línea de Sejong 4A.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 4
+    },
+    {
+      "slug": "diferencias-culturales",
+      "titulo": "Unidad 5: Diferencias culturales",
+      "descripcion": "Contrastar costumbres y dar contexto, en la línea de Sejong 4A.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 5
+    },
+    {
+      "slug": "agradecimiento",
+      "titulo": "Unidad 6: Agradecimiento y disculpas",
+      "descripcion": "Expresar arrepentimiento y lo que casi ocurre, en la línea de Sejong 4A.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 6
+    },
+    {
+      "slug": "servicios-publicos",
+      "titulo": "Unidad 7: Uso de servicios públicos",
+      "descripcion": "Seguir instrucciones y explicar qué pasó, en la línea de Sejong 4A.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 7
+    },
+    {
+      "slug": "reservas-y-tramites",
+      "titulo": "Unidad 8: Reservas y trámites",
+      "descripcion": "Reservar, gestionar y presentarte en un rol, en la línea de Sejong 4A.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 8
+    },
+    {
+      "slug": "experiencias",
+      "titulo": "Unidad 9: Experiencias",
+      "descripcion": "Valorar experiencias y contar lo que dicen los demás, en la línea de Sejong 4B.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 9
+    },
+    {
+      "slug": "cocina",
+      "titulo": "Unidad 10: Cocina",
+      "descripcion": "Hablar de recetas, descubrimientos y hábitos, en la línea de Sejong 4B.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 10
+    },
+    {
+      "slug": "cine-y-moda",
+      "titulo": "Unidad 11: Cine, dramas y moda",
+      "descripcion": "Opinar sobre cultura y describir con matices, en la línea de Sejong 4B.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 11
+    },
+    {
+      "slug": "personalidad",
+      "titulo": "Unidad 12: Personalidad y opiniones",
+      "descripcion": "Justificar opiniones y sumar argumentos, en la línea de Sejong 4B.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 12
+    },
+    {
+      "slug": "prueba-nivel-b2",
+      "titulo": "Prueba de nivel B2",
+      "descripcion": "Evaluación final del nivel B2 que cubre todo el curso.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 100
+    }
+  ]
+}

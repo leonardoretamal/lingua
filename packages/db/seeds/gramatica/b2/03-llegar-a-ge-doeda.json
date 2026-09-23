@@ -1,0 +1,39 @@
+{
+  "slug": "b2-llegar-a-ge-doeda",
+  "nombre": "Llegar a: -게 되다",
+  "cefrLevel": "B2",
+  "formula": "verbo + -게 되다 = llegar a (hacer), terminar (haciendo)",
+  "orden": 3,
+  "ejemplos": [
+    {
+      "coreano": "한국에 가게 됐어요.",
+      "romanizacion": "hanguge gage dwaesseoyo",
+      "traduccion": "Terminé yendo a Corea."
+    },
+    {
+      "coreano": "한국어를 배우게 됐어요.",
+      "romanizacion": "hangugeoreul baeuge dwaesseoyo",
+      "traduccion": "Llegué a aprender coreano."
+    },
+    {
+      "coreano": "그 사람을 자주 만나게 돼요.",
+      "romanizacion": "geu sarameul jaju mannage dwaeyo",
+      "traduccion": "Termino viendo a esa persona seguido."
+    }
+  ],
+  "excepciones": [
+    "Suele implicar que fue por circunstancias, no por decisión propia.",
+    "No confundir con -게 하다 (hacer que otro haga).",
+    "En pasado marca el cambio que ya ocurrió."
+  ],
+  "comparacionEs": "Es el llegar a del español: no lo busqué, pero terminé haciendo eso.",
+  "comparacionEn": "It marks coming to do something due to circumstances: ended up doing.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "서울에 살게 됐어요.",
+      "romanizacion": "seoure salge dwaesseoyo",
+      "traduccion": "Terminé viviendo en Seúl."
+    }
+  ],
+  "etimologia": "되다 significa llegar a ser; unido a -게 marca el resultado no planeado."
+}

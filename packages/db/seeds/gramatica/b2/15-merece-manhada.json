@@ -1,0 +1,39 @@
+{
+  "slug": "b2-merece-manhada",
+  "nombre": "Vale la pena: -(으)ㄹ 만하다",
+  "cefrLevel": "B2",
+  "formula": "verbo + -(으)ㄹ 만하다 = merece la pena, vale la pena",
+  "orden": 15,
+  "ejemplos": [
+    {
+      "coreano": "이 영화는 볼 만해요.",
+      "romanizacion": "i yeonghwaneun bol manhaeyo",
+      "traduccion": "Esta película vale la pena verla."
+    },
+    {
+      "coreano": "그 식당은 갈 만해요.",
+      "romanizacion": "geu sikdangeun gal manhaeyo",
+      "traduccion": "Vale la pena ir a ese restaurante."
+    },
+    {
+      "coreano": "한국은 여행할 만해요.",
+      "romanizacion": "hangugeun yeohaenghal manhaeyo",
+      "traduccion": "Corea vale la pena para viajar."
+    }
+  ],
+  "excepciones": [
+    "Con vocal -ㄹ 만하다 y con consonante -을 만하다.",
+    "También puede indicar que algo es tolerable: 참을 만해요.",
+    "Se usa mucho en reseñas y recomendaciones."
+  ],
+  "comparacionEs": "Es el vale la pena del español, una recomendación moderada.",
+  "comparacionEn": "It means worth doing or tolerable.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 책은 읽을 만해요.",
+      "romanizacion": "i chaegeun ilgeul manhaeyo",
+      "traduccion": "Este libro vale la pena leerlo."
+    }
+  ],
+  "etimologia": "만하다 significa ser suficiente para; con -ㄹ indica que merece la acción."
+}
