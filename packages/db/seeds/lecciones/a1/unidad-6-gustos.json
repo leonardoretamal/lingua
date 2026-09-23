@@ -1,0 +1,448 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "lo-que-me-gusta",
+  "lecciones": [
+    {
+      "slug": "gustos-1",
+      "titulo": "Me gusta y no me gusta",
+      "dificultad": 2,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "gustos-gohahada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "커피를 좋아해요.",
+            "romanizacion": "keopireul joahaeyo.",
+            "traduccion": "Me gusta el café.",
+            "nota": "Lo que gusta lleva 을/를.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "음악을 좋아해요.",
+            "romanizacion": "eumageul joahaeyo.",
+            "traduccion": "Me gusta la música.",
+            "nota": "좋아해요 viene de 좋아하다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "운동을 싫어해요.",
+            "romanizacion": "undongeul sileohaeyo.",
+            "traduccion": "No me gusta hacer ejercicio.",
+            "nota": "싫어해요 es lo contrario de 좋아해요.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "한국 음식을 좋아해요.",
+            "romanizacion": "hanguk eumsigeul joahaeyo.",
+            "traduccion": "Me gusta la comida coreana.",
+            "nota": "음식 significa comida.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "커피를 좋아해요.",
+            "opciones": ["Me gusta el café.", "No me gusta el café.", "Me gusta la música."],
+            "indiceCorrecto": 0,
+            "explicacion": "좋아해요 significa me gusta."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "운동을 싫어해요.",
+            "opciones": [
+              "No me gusta hacer ejercicio.",
+              "Me gusta la música.",
+              "Me gusta el café."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "싫어해요 significa no me gusta."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "커피를 좋아해요.",
+                "romanizacion": "keopireul joahaeyo.",
+                "espanol": "Me gusta el café."
+              },
+              {
+                "id": "p2",
+                "coreano": "음악을 좋아해요.",
+                "romanizacion": "eumageul joahaeyo.",
+                "espanol": "Me gusta la música."
+              },
+              {
+                "id": "p3",
+                "coreano": "운동을 싫어해요.",
+                "romanizacion": "undongeul sileohaeyo.",
+                "espanol": "No me gusta hacer ejercicio."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Me gusta el café.",
+            "coreano": "커피를 좋아해요.",
+            "romanizacion": "keopireul joahaeyo.",
+            "pista": "커피 lleva la partícula de objeto 를.",
+            "explicacion": "Lo que gusta es el objeto de 좋아해요."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "음악을 ___.",
+            "traduccion": "Me gusta la música.",
+            "respuesta": "좋아해요",
+            "explicacion": "좋아해요 es me gusta."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 10,
+          "payload": {
+            "traduccion": "Me gusta la comida coreana.",
+            "palabras": ["한국", "음식을", "좋아해요"],
+            "oracionCorrecta": "한국 음식을 좋아해요.",
+            "explicacion": "El objeto va antes del verbo."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "커피를 좋아해요.",
+            "romanizacion": "keopireul joahaeyo.",
+            "traduccion": "Me gusta el café."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "음악을 좋아해요.",
+            "romanizacion": "eumageul joahaeyo.",
+            "traduccion": "Me gusta la música."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Hablar de gustos",
+            "situacion": "Cuentas qué te gusta y qué no.",
+            "apertura": {
+              "coreano": "무슨 음악을 좋아해요?",
+              "romanizacion": "museun eumageul joahaeyo?",
+              "traduccion": "¿Qué música te gusta?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo expresar gustos.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices que te gusta el café?",
+                "tipo": "elegir",
+                "opciones": ["커피를 좋아해요.", "커피를 싫어해요.", "커피를 마셔요."],
+                "respuesta": "커피를 좋아해요.",
+                "explicacion": "좋아해요 es me gusta."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 운동을 싫어해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No me gusta hacer ejercicio.",
+                  "Me gusta hacer ejercicio.",
+                  "Me gusta la música."
+                ],
+                "respuesta": "No me gusta hacer ejercicio.",
+                "explicacion": "싫어해요 es no me gusta."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Me gusta la música\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "음악을 좋아해요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 음악을 ___.",
+                "tipo": "escribir",
+                "respuesta": "좋아해요"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué partícula lleva lo que gusta?",
+                "tipo": "elegir",
+                "opciones": ["을/를", "이/가", "은/는"],
+                "respuesta": "을/를",
+                "explicacion": "Lo que gusta es el objeto de 좋아해요."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gustos-2",
+      "titulo": "Lo que me gusta hacer",
+      "dificultad": 2,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "nominalizar-neun-geot",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "음악 듣는 것을 좋아해요.",
+            "romanizacion": "eumak deutneun geoseul joahaeyo.",
+            "traduccion": "Me gusta escuchar música.",
+            "nota": "-는 것 convierte el verbo en sustantivo.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "요리하는 것을 좋아해요.",
+            "romanizacion": "yorihaneun geoseul joahaeyo.",
+            "traduccion": "Me gusta cocinar.",
+            "nota": "요리하다 es cocinar.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "영화 보는 것을 좋아해요.",
+            "romanizacion": "yeonghwa boneun geoseul joahaeyo.",
+            "traduccion": "Me gusta ver películas.",
+            "nota": "보는 것 viene de 보다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "운동하는 것을 싫어해요.",
+            "romanizacion": "undonghaneun geoseul sileohaeyo.",
+            "traduccion": "No me gusta hacer ejercicio.",
+            "nota": "La misma estructura sirve para lo que no gusta.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "음악 듣는 것을 좋아해요.",
+            "opciones": [
+              "Me gusta escuchar música.",
+              "Me gusta cocinar.",
+              "No me gusta hacer ejercicio."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "듣는 것 es el hecho de escuchar."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "요리하는 것을 좋아해요.",
+            "opciones": [
+              "Me gusta cocinar.",
+              "Me gusta ver películas.",
+              "Me gusta escuchar música."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "요리하다 es cocinar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "음악 듣는 것을 좋아해요.",
+                "romanizacion": "eumak deutneun geoseul joahaeyo.",
+                "espanol": "Me gusta escuchar música."
+              },
+              {
+                "id": "p2",
+                "coreano": "요리하는 것을 좋아해요.",
+                "romanizacion": "yorihaneun geoseul joahaeyo.",
+                "espanol": "Me gusta cocinar."
+              },
+              {
+                "id": "p3",
+                "coreano": "영화 보는 것을 좋아해요.",
+                "romanizacion": "yeonghwa boneun geoseul joahaeyo.",
+                "espanol": "Me gusta ver películas."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Me gusta cocinar.",
+            "coreano": "요리하는 것을 좋아해요.",
+            "romanizacion": "yorihaneun geoseul joahaeyo.",
+            "pista": "Convierte 요리하다 con -는 것.",
+            "explicacion": "El verbo toma -는 antes de 것."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "Nominalizar con -는 것",
+            "reglaFormula": "raíz del verbo + -는 것",
+            "contexto": "Decir que te gusta escuchar música",
+            "palabras": ["음악", "듣는", "것을", "좋아해요"],
+            "oracionCorrecta": "음악 듣는 것을 좋아해요.",
+            "explicacion": "듣다 toma -는 것 y luego 을."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "payload": {
+            "oracionConHueco": "영화 보는 ___ 좋아해요.",
+            "traduccion": "Me gusta ver películas.",
+            "respuesta": "것을",
+            "explicacion": "것을 nominaliza la acción."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "요리하는 것을 좋아해요.",
+            "romanizacion": "yorihaneun geoseul joahaeyo.",
+            "traduccion": "Me gusta cocinar."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "음악 듣는 것을 좋아해요.",
+            "romanizacion": "eumak deutneun geoseul joahaeyo.",
+            "traduccion": "Me gusta escuchar música."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Pasatiempos",
+            "situacion": "Hablas de lo que te gusta hacer en tu tiempo libre.",
+            "apertura": {
+              "coreano": "주말에 뭐 하는 것을 좋아해요?",
+              "romanizacion": "jumare mwo haneun geoseul joahaeyo?",
+              "traduccion": "¿Qué te gusta hacer el fin de semana?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo hablar de lo que te gusta hacer.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices que te gusta escuchar música?",
+                "tipo": "elegir",
+                "opciones": ["음악 듣는 것을 좋아해요.", "음악을 좋아해요.", "음악 듣어요."],
+                "respuesta": "음악 듣는 것을 좋아해요.",
+                "explicacion": "-는 것 nominaliza el verbo."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 요리하는 것을 좋아해요?",
+                "tipo": "elegir",
+                "opciones": ["Me gusta cocinar.", "Me gusta comer.", "Me gusta ver películas."],
+                "respuesta": "Me gusta cocinar.",
+                "explicacion": "요리하다 es cocinar."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Me gusta ver películas\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "영화 보는 것을 좋아해요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 영화 보는 ___ 좋아해요.",
+                "tipo": "escribir",
+                "respuesta": "것을"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué significa 것?",
+                "tipo": "elegir",
+                "opciones": ["Cosa", "Verbo", "Lugar"],
+                "respuesta": "Cosa",
+                "explicacion": "것 es cosa; -는 것, la cosa de hacer algo."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

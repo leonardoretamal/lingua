@@ -1,0 +1,55 @@
+{
+  "slug": "medio-trayecto-euro-kkaji",
+  "nombre": "Medio y trayecto: (으)로 y 에서 까지",
+  "cefrLevel": "A1",
+  "formula": "N(으)로 = por o en (medio de transporte o dirección); A에서 B까지 = de A a B",
+  "ejemplos": [
+    {
+      "coreano": "버스로 가요.",
+      "romanizacion": "beoseuro gayo.",
+      "traduccion": "Voy en bus."
+    },
+    {
+      "coreano": "지하철로 가요.",
+      "romanizacion": "jihacheolro gayo.",
+      "traduccion": "Voy en metro."
+    },
+    {
+      "coreano": "학교에서 집까지 걸어요.",
+      "romanizacion": "hakgyoeseo jipkkaji georeoyo.",
+      "traduccion": "Camino de la escuela a casa."
+    },
+    {
+      "coreano": "여기에서 저기까지 얼마예요?",
+      "romanizacion": "yeogieseo jeogikkaji eolmayeyo?",
+      "traduccion": "¿Cuánto cuesta de aquí hasta allá?"
+    }
+  ],
+  "excepciones": [
+    "Tras consonante se usa 으로 y tras vocal, 로: 버스로, 지하철로.",
+    "La dirección también lleva (으)로: 이쪽으로 가세요 (vaya por aquí).",
+    "에서 marca el origen y 까지 el destino: 서울에서 부산까지."
+  ],
+  "comparacionEs": "El español usa en o por para el medio y de...a para el trayecto. El coreano tiene una partícula para cada idea.",
+  "comparacionEn": "Equivale a by (bus) y from...to.",
+  "comparacionZh": "El chino usa 坐 para el medio y 从...到 para el trayecto, muy parecido.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "택시로 갈까요?",
+      "romanizacion": "taeksiro galkkayo?",
+      "traduccion": "¿Vamos en taxi?"
+    },
+    {
+      "coreano": "집에서 회사까지 한 시간 걸려요.",
+      "romanizacion": "jibeseo hoesakkaji han sigan geollyeoyo.",
+      "traduccion": "De casa a la oficina tarda una hora."
+    },
+    {
+      "coreano": "이 버스는 서울역까지 가요.",
+      "romanizacion": "i beoseuneun seoullyeokkkaji gayo.",
+      "traduccion": "Este bus va hasta la estación de Seúl."
+    }
+  ],
+  "etimologia": "로 marcaba originalmente el instrumento o el camino; 까지 viene de la idea de límite o hasta.",
+  "orden": 19
+}

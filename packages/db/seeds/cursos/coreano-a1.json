@@ -55,6 +55,30 @@
       "orden": 5
     },
     {
+      "slug": "lo-que-me-gusta",
+      "titulo": "Unidad 6: Lo que me gusta",
+      "descripcion": "Expresar gustos y hablar de lo que te gusta hacer, en la línea de Sejong 1B.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 6
+    },
+    {
+      "slug": "de-compras",
+      "titulo": "Unidad 7: De compras",
+      "descripcion": "Contar cosas con contadores y probar productos, en la línea de Sejong 1B.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 7
+    },
+    {
+      "slug": "como-moverse",
+      "titulo": "Unidad 8: Cómo moverse",
+      "descripcion": "Hablar de transporte, trayectos y para qué vas a un lugar, en la línea de Sejong 1B.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 8
+    },
+    {
       "slug": "prueba-nivel-a1",
       "titulo": "Prueba de nivel A1",
       "descripcion": "Evaluación final del nivel A1 que cubre alfabeto, supervivencia, saludos y cosas.",

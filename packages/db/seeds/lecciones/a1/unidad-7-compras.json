@@ -1,0 +1,442 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "de-compras",
+  "lecciones": [
+    {
+      "slug": "compras-1",
+      "titulo": "¿Cuántos y cuánto?",
+      "dificultad": 2,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "contadores-unidad",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사과 두 개 주세요.",
+            "romanizacion": "sagwa du gae juseyo.",
+            "traduccion": "Deme dos manzanas.",
+            "nota": "개 es el contador de cosas.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "커피 한 잔 주세요.",
+            "romanizacion": "keopi han jan juseyo.",
+            "traduccion": "Deme una taza de café.",
+            "nota": "잔 cuenta vasos o tazas.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "학생 세 명이 있어요.",
+            "romanizacion": "haksaeng se myeongi isseoyo.",
+            "traduccion": "Hay tres estudiantes.",
+            "nota": "명 cuenta personas.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "책 한 권을 샀어요.",
+            "romanizacion": "chaek han gwoneul sasseoyo.",
+            "traduccion": "Compré un libro.",
+            "nota": "권 cuenta libros.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "커피 한 잔 주세요.",
+            "opciones": ["Deme una taza de café.", "Deme dos manzanas.", "Compré un libro."],
+            "indiceCorrecto": 0,
+            "explicacion": "잔 es el contador de tazas."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "사과 두 개 주세요.",
+            "opciones": ["Deme dos manzanas.", "Hay tres estudiantes.", "Deme una taza de café."],
+            "indiceCorrecto": 0,
+            "explicacion": "개 cuenta cosas y 두 es dos en número nativo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "사과 두 개",
+                "romanizacion": "sagwa du gae",
+                "espanol": "dos manzanas"
+              },
+              {
+                "id": "p2",
+                "coreano": "커피 한 잔",
+                "romanizacion": "keopi han jan",
+                "espanol": "una taza de café"
+              },
+              {
+                "id": "p3",
+                "coreano": "학생 세 명",
+                "romanizacion": "haksaeng se myeong",
+                "espanol": "tres estudiantes"
+              },
+              {
+                "id": "p4",
+                "coreano": "책 한 권",
+                "romanizacion": "chaek han gwon",
+                "espanol": "un libro"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Deme dos manzanas.",
+            "coreano": "사과 두 개 주세요.",
+            "romanizacion": "sagwa du gae juseyo.",
+            "pista": "El contador va después del número.",
+            "explicacion": "두 개 es dos unidades."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "커피 한 ___ 주세요.",
+            "traduccion": "Deme una taza de café.",
+            "respuesta": "잔",
+            "explicacion": "잔 cuenta tazas o vasos."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 10,
+          "payload": {
+            "traduccion": "Deme dos manzanas.",
+            "palabras": ["사과", "두", "개", "주세요"],
+            "oracionCorrecta": "사과 두 개 주세요.",
+            "explicacion": "Primero el sustantivo, luego número y contador."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "커피 한 잔 주세요.",
+            "romanizacion": "keopi han jan juseyo.",
+            "traduccion": "Deme una taza de café."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "사과 두 개 주세요.",
+            "romanizacion": "sagwa du gae juseyo.",
+            "traduccion": "Deme dos manzanas."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Comprar contando cosas",
+            "situacion": "Pides varias unidades de algo en una tienda.",
+            "apertura": {
+              "coreano": "어서 오세요. 뭘 드릴까요?",
+              "romanizacion": "eoseo oseyo. mwol deurilkkayo?",
+              "traduccion": "Bienvenido. ¿Qué le doy?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa los contadores.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Qué contador se usa para personas?",
+                "tipo": "elegir",
+                "opciones": ["명", "개", "잔"],
+                "respuesta": "명",
+                "explicacion": "명 cuenta personas."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 커피 한 잔 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Deme una taza de café.",
+                  "Deme dos manzanas.",
+                  "Hay tres estudiantes."
+                ],
+                "respuesta": "Deme una taza de café.",
+                "explicacion": "잔 es taza."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Deme dos manzanas\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "사과 두 개 주세요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 커피 한 ___ 주세요.",
+                "tipo": "escribir",
+                "respuesta": "잔"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué contador se usa para libros?",
+                "tipo": "elegir",
+                "opciones": ["권", "명", "마리"],
+                "respuesta": "권",
+                "explicacion": "권 cuenta libros."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "compras-2",
+      "titulo": "Probarme la ropa",
+      "dificultad": 2,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "probar-ah-eo-boda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 옷을 입어 보세요.",
+            "romanizacion": "i oseul ibeo boseyo.",
+            "traduccion": "Pruébese esta ropa.",
+            "nota": "-아/어 보세요 invita a probar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이거 먹어 보세요.",
+            "romanizacion": "igeo meogeo boseyo.",
+            "traduccion": "Pruebe esto.",
+            "nota": "먹다 más -어 보세요.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "김치를 먹어 봤어요.",
+            "romanizacion": "gimchireul meogeo bwassoyo.",
+            "traduccion": "Probé el kimchi.",
+            "nota": "En pasado queda -아/어 봤어요.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "한국에 가 봤어요?",
+            "romanizacion": "hanguge ga bwassoyo?",
+            "traduccion": "¿Ha ido a Corea alguna vez?",
+            "nota": "Se usa para preguntar si alguien ha probado algo.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "이 옷을 입어 보세요.",
+            "opciones": ["Pruébese esta ropa.", "Pruebe esto.", "Probé el kimchi."],
+            "indiceCorrecto": 0,
+            "explicacion": "입어 보세요 es pruébese (ropa)."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "김치를 먹어 봤어요.",
+            "opciones": ["Probé el kimchi.", "Pruebe esto.", "¿Ha ido a Corea?"],
+            "indiceCorrecto": 0,
+            "explicacion": "봤어요 marca el pasado de probar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "이 옷을 입어 보세요.",
+                "romanizacion": "i oseul ibeo boseyo.",
+                "espanol": "Pruébese esta ropa."
+              },
+              {
+                "id": "p2",
+                "coreano": "이거 먹어 보세요.",
+                "romanizacion": "igeo meogeo boseyo.",
+                "espanol": "Pruebe esto."
+              },
+              {
+                "id": "p3",
+                "coreano": "한국에 가 봤어요?",
+                "romanizacion": "hanguge ga bwassoyo?",
+                "espanol": "¿Ha ido a Corea alguna vez?"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Pruebe esto.",
+            "coreano": "이거 먹어 보세요.",
+            "romanizacion": "igeo meogeo boseyo.",
+            "pista": "먹다 más -어 보세요.",
+            "explicacion": "보다 aquí significa intentar."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "Probar o intentar: -아/어 보다",
+            "reglaFormula": "raíz + -아/어 보다",
+            "contexto": "Invitar a alguien a probar la ropa",
+            "palabras": ["이", "옷을", "입어", "보세요"],
+            "oracionCorrecta": "이 옷을 입어 보세요.",
+            "explicacion": "입다 toma -어 보세요."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "payload": {
+            "oracionConHueco": "이 옷을 입어 ___.",
+            "traduccion": "Pruébese esta ropa.",
+            "respuesta": "보세요",
+            "explicacion": "보세요 completa la invitación a probar."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "이 옷을 입어 보세요.",
+            "romanizacion": "i oseul ibeo boseyo.",
+            "traduccion": "Pruébese esta ropa."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "이거 먹어 보세요.",
+            "romanizacion": "igeo meogeo boseyo.",
+            "traduccion": "Pruebe esto."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "En una tienda de ropa",
+            "situacion": "El vendedor te invita a probarte ropa.",
+            "apertura": {
+              "coreano": "이 옷을 입어 보세요.",
+              "romanizacion": "i oseul ibeo boseyo.",
+              "traduccion": "Pruébese esta ropa."
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo invitar a probar.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Pruebe esto\"?",
+                "tipo": "elegir",
+                "opciones": ["이거 먹어 보세요.", "이거 주세요.", "이거 좋아해요."],
+                "respuesta": "이거 먹어 보세요.",
+                "explicacion": "-아/어 보세요 invita a probar."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 김치를 먹어 봤어요?",
+                "tipo": "elegir",
+                "opciones": ["Probé el kimchi.", "Como kimchi.", "Quiero kimchi."],
+                "respuesta": "Probé el kimchi.",
+                "explicacion": "봤어요 es el pasado de probar."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Pruébese esta ropa\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "이 옷을 입어 보세요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 이 옷을 입어 ___.",
+                "tipo": "escribir",
+                "respuesta": "보세요"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué verbo se usa para probar ropa?",
+                "tipo": "elegir",
+                "opciones": ["입다", "먹다", "보다"],
+                "respuesta": "입다",
+                "explicacion": "입다 es vestirse o ponerse ropa."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

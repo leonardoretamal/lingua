@@ -1,0 +1,55 @@
+{
+  "slug": "gustos-gohahada",
+  "nombre": "Gustos: 좋아하다 y 싫어하다",
+  "cefrLevel": "A1",
+  "formula": "N을/를 좋아해요 (me gusta) / N을/를 싫어해요 (no me gusta)",
+  "ejemplos": [
+    {
+      "coreano": "커피를 좋아해요.",
+      "romanizacion": "keopireul joahaeyo.",
+      "traduccion": "Me gusta el café."
+    },
+    {
+      "coreano": "음악을 좋아해요.",
+      "romanizacion": "eumageul joahaeyo.",
+      "traduccion": "Me gusta la música."
+    },
+    {
+      "coreano": "운동을 싫어해요.",
+      "romanizacion": "undongeul sileohaeyo.",
+      "traduccion": "No me gusta hacer ejercicio."
+    },
+    {
+      "coreano": "한국 음식을 좋아해요.",
+      "romanizacion": "hanguk eumsigeul joahaeyo.",
+      "traduccion": "Me gusta la comida coreana."
+    }
+  ],
+  "excepciones": [
+    "Lo que gusta lleva la partícula de objeto 을/를: 커피를 좋아해요.",
+    "좋아하다 y 싫어하다 son verbos; no se usan como el adjetivo español.",
+    "Para decir me gusta mucho: 아주 좋아해요 o 정말 좋아해요."
+  ],
+  "comparacionEs": "El español dice me gusta X (X es el sujeto). El coreano dice X를 좋아해요: la persona es el sujeto y lo que gusta es el objeto.",
+  "comparacionEn": "Equivale a I like X.",
+  "comparacionZh": "El chino usa 喜欢 más el objeto, igual que el coreano.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "저는 한국 음악을 좋아해요.",
+      "romanizacion": "jeoneun hanguk eumageul joahaeyo.",
+      "traduccion": "A mí me gusta la música coreana."
+    },
+    {
+      "coreano": "매운 음식을 좋아해요?",
+      "romanizacion": "maeun eumsigeul joahaeyo?",
+      "traduccion": "¿Te gusta la comida picante?"
+    },
+    {
+      "coreano": "저는 커피를 싫어해요.",
+      "romanizacion": "jeoneun keopireul sileohaeyo.",
+      "traduccion": "A mí no me gusta el café."
+    }
+  ],
+  "etimologia": "좋다 significa ser bueno y 하다, hacer: 좋아하다 es tener algo por bueno, es decir, gustar.",
+  "orden": 15
+}

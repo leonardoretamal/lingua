@@ -1,0 +1,55 @@
+{
+  "slug": "ir-a-hacer-reo-gada",
+  "nombre": "Ir a hacer algo: -(으)러 가다",
+  "cefrLevel": "A1",
+  "formula": "raíz del verbo + -(으)러 가다 / 오다 (ir o venir a hacer algo)",
+  "ejemplos": [
+    {
+      "coreano": "밥을 먹으러 가요.",
+      "romanizacion": "babeul meogeureo gayo.",
+      "traduccion": "Voy a comer."
+    },
+    {
+      "coreano": "친구를 만나러 가요.",
+      "romanizacion": "chingureul mannareo gayo.",
+      "traduccion": "Voy a encontrarme con un amigo."
+    },
+    {
+      "coreano": "물을 사러 가요.",
+      "romanizacion": "mureul sareo gayo.",
+      "traduccion": "Voy a comprar agua."
+    },
+    {
+      "coreano": "영화를 보러 왔어요.",
+      "romanizacion": "yeonghwareul boreo wasseoyo.",
+      "traduccion": "Vine a ver una película."
+    }
+  ],
+  "excepciones": [
+    "Tras consonante se usa -으러 y tras vocal, -러: 먹으러, 만나러.",
+    "El verbo final puede ser 가다 (ir) u 오다 (venir).",
+    "El destino va antes con 에: 도서관에 책을 빌리러 가요."
+  ],
+  "comparacionEs": "El español dice ir a más infinitivo. El coreano usa -(으)러 más el verbo de movimiento.",
+  "comparacionEn": "Equivale a go to (do something).",
+  "comparacionZh": "El chino usa 去 más el verbo, sin terminación extra; el coreano marca el propósito con -(으)러.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "도서관에 책을 빌리러 가요.",
+      "romanizacion": "doseogwane chaegeul billireo gayo.",
+      "traduccion": "Voy a la biblioteca a pedir un libro."
+    },
+    {
+      "coreano": "커피를 마시러 갈까요?",
+      "romanizacion": "keopireul masireo galkkayo?",
+      "traduccion": "¿Vamos a tomar café?"
+    },
+    {
+      "coreano": "친구를 만나러 왔어요.",
+      "romanizacion": "chingureul mannareo wasseoyo.",
+      "traduccion": "Vine a encontrarme con un amigo."
+    }
+  ],
+  "etimologia": "-러 es una terminación de propósito; unida a 가다 u 오다 indica el motivo del movimiento.",
+  "orden": 20
+}

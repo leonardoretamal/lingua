@@ -1,0 +1,55 @@
+{
+  "slug": "probar-ah-eo-boda",
+  "nombre": "Probar o intentar: -아/어 보다",
+  "cefrLevel": "A1",
+  "formula": "raíz + -아 보다 / -어 보다 (probar, intentar algo)",
+  "ejemplos": [
+    {
+      "coreano": "이거 먹어 보세요.",
+      "romanizacion": "igeo meogeo boseyo.",
+      "traduccion": "Pruebe esto."
+    },
+    {
+      "coreano": "한국에 가 봤어요?",
+      "romanizacion": "hanguge ga bwassoyo?",
+      "traduccion": "¿Ha ido a Corea alguna vez?"
+    },
+    {
+      "coreano": "이 옷을 입어 보세요.",
+      "romanizacion": "i oseul ibeo boseyo.",
+      "traduccion": "Pruébese esta ropa."
+    },
+    {
+      "coreano": "김치를 먹어 봤어요.",
+      "romanizacion": "gimchireul meogeo bwassoyo.",
+      "traduccion": "Probé el kimchi."
+    }
+  ],
+  "excepciones": [
+    "En pasado queda -아/어 봤어요: probé o he probado.",
+    "Con -(으)세요 se usa para invitar a probar: 먹어 보세요.",
+    "보다 aquí no significa ver, sino intentar; el sentido lo da la terminación."
+  ],
+  "comparacionEs": "El español dice probar o intentar más el verbo. El coreano lo resuelve con -아/어 보다 pegado a la raíz.",
+  "comparacionEn": "Equivale a try doing something (try this, have you tried...).",
+  "comparacionZh": "El chino usa 试试 o 看; el coreano tiene su propia terminación.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "매운 음식을 먹어 봤어요?",
+      "romanizacion": "maeun eumsigeul meogeo bwassoyo?",
+      "traduccion": "¿Has probado la comida picante?"
+    },
+    {
+      "coreano": "이 신발을 신어 보세요.",
+      "romanizacion": "i sinbareul sineo boseyo.",
+      "traduccion": "Pruébese estos zapatos."
+    },
+    {
+      "coreano": "한번 해 보세요.",
+      "romanizacion": "hanbeon hae boseyo.",
+      "traduccion": "Inténtelo una vez."
+    }
+  ],
+  "etimologia": "-아/어 보다 viene de 보다 (ver): probar algo es ver cómo resulta.",
+  "orden": 18
+}

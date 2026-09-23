@@ -1,0 +1,56 @@
+{
+  "slug": "contadores-unidad",
+  "nombre": "Contadores: 단위 명사",
+  "cefrLevel": "A1",
+  "formula": "número + contador: 개 (cosas), 명 (personas), 잔 (vasos), 권 (libros), 마리 (animales)",
+  "ejemplos": [
+    {
+      "coreano": "사과 두 개 주세요.",
+      "romanizacion": "sagwa du gae juseyo.",
+      "traduccion": "Deme dos manzanas."
+    },
+    {
+      "coreano": "커피 한 잔 주세요.",
+      "romanizacion": "keopi han jan juseyo.",
+      "traduccion": "Deme una taza de café."
+    },
+    {
+      "coreano": "학생 세 명이 있어요.",
+      "romanizacion": "haksaeng se myeongi isseoyo.",
+      "traduccion": "Hay tres estudiantes."
+    },
+    {
+      "coreano": "책 한 권을 샀어요.",
+      "romanizacion": "chaek han gwoneul sasseoyo.",
+      "traduccion": "Compré un libro."
+    }
+  ],
+  "excepciones": [
+    "Los contadores usan números nativos: 한 개, 두 개, 세 개.",
+    "El contador va después del número: 사과 두 개 (manzana dos unidades).",
+    "개 es el contador general para cosas; 명 para personas; 마리 para animales.",
+    "Para decir cuántas cosas sin contador se usa 개, pero es informal."
+  ],
+  "comparacionEs": "El español usa clasificadores en pocos casos (dos cabezas de ganado). El coreano los usa casi siempre al contar, así que hay que aprender el contador de cada tipo.",
+  "comparacionEn": "Es parecido a los contadores del inglés (two cups of coffee, three sheets of paper).",
+  "comparacionZh": "El chino también usa clasificadores (个, 杯, 本) y funciona muy parecido al coreano.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "물 한 병 주세요.",
+      "romanizacion": "mul han byeong juseyo.",
+      "traduccion": "Deme una botella de agua."
+    },
+    {
+      "coreano": "고양이 두 마리가 있어요.",
+      "romanizacion": "goyangi du mariga isseoyo.",
+      "traduccion": "Hay dos gatos."
+    },
+    {
+      "coreano": "옷 세 벌을 샀어요.",
+      "romanizacion": "ot se beoreul sasseoyo.",
+      "traduccion": "Compré tres conjuntos de ropa."
+    }
+  ],
+  "etimologia": "단위 명사 significa sustantivo de unidad; cada contador nació del objeto que contaba (잔, vaso; 권, rollo de libro).",
+  "orden": 17
+}

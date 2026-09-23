@@ -1,0 +1,55 @@
+{
+  "slug": "nominalizar-neun-geot",
+  "nombre": "Nominalizar con -는 것",
+  "cefrLevel": "A1",
+  "formula": "raíz del verbo + -는 것 = el hecho de, la acción de (algo)",
+  "ejemplos": [
+    {
+      "coreano": "음악 듣는 것을 좋아해요.",
+      "romanizacion": "eumak deutneun geoseul joahaeyo.",
+      "traduccion": "Me gusta escuchar música."
+    },
+    {
+      "coreano": "요리하는 것을 좋아해요.",
+      "romanizacion": "yorihaneun geoseul joahaeyo.",
+      "traduccion": "Me gusta cocinar."
+    },
+    {
+      "coreano": "영화 보는 것을 좋아해요.",
+      "romanizacion": "yeonghwa boneun geoseul joahaeyo.",
+      "traduccion": "Me gusta ver películas."
+    },
+    {
+      "coreano": "운동하는 것을 싫어해요.",
+      "romanizacion": "undonghaneun geoseul sileohaeyo.",
+      "traduccion": "No me gusta hacer ejercicio."
+    }
+  ],
+  "excepciones": [
+    "En el habla diaria 것 se contrae a 거: 듣는 거를 좋아해요 o 듣는 걸 좋아해요.",
+    "El verbo queda en forma -는 antes de 것, sin importar el tiempo del resto.",
+    "Con 좋아하다, lo nominalizado lleva 을/를: 듣는 것을 좋아해요."
+  ],
+  "comparacionEs": "El español usa el infinitivo (escuchar, cocinar). El coreano convierte el verbo en sustantivo con -는 것, que significa la acción de.",
+  "comparacionEn": "Equivale a la forma -ing del inglés (listening, cooking).",
+  "comparacionZh": "El chino no conjuga y usa el verbo tal cual; el coreano necesita -는 것 para nominalizar.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "여행하는 것을 좋아해요.",
+      "romanizacion": "yeohaenghaneun geoseul joahaeyo.",
+      "traduccion": "Me gusta viajar."
+    },
+    {
+      "coreano": "매운 것을 잘 먹어요.",
+      "romanizacion": "maeun geoseul jal meogeoyo.",
+      "traduccion": "Como bien lo picante."
+    },
+    {
+      "coreano": "일찍 일어나는 것을 싫어해요.",
+      "romanizacion": "iljjik ireonaneun geoseul sileohaeyo.",
+      "traduccion": "No me gusta levantarme temprano."
+    }
+  ],
+  "etimologia": "것 significa cosa. -는 것 es literalmente la cosa de hacer algo.",
+  "orden": 16
+}
