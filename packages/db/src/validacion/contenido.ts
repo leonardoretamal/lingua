@@ -9,6 +9,7 @@ import {
   esquemaEjemploGramatica,
   esquemaEmparejar,
   esquemaEscribirCoreano,
+  esquemaLectura,
   esquemaOpcionMultiple,
   esquemaOrdenarPalabras,
   esquemaPresentacion,
@@ -48,6 +49,7 @@ export const esquemaEjercicioContenido = z.discriminatedUnion('tipo', [
     payload: esquemaConstruirOracion,
   }),
   z.object({ ...CAMPOS_BASE, tipo: z.literal('detectar-error'), payload: esquemaDetectarError }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('lectura'), payload: esquemaLectura }),
 ])
 
 export const esquemaLeccionContenido = z.object({

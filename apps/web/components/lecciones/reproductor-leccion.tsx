@@ -47,6 +47,7 @@ import { construirSolicitudDiagnostico } from '@/lib/repaso-diagnostico'
 
 import { EjercicioConversacion } from './ejercicio-conversacion'
 import { EjercicioEmparejar } from './ejercicio-emparejar'
+import { EjercicioLectura } from './ejercicio-lectura'
 import { EjercicioOpcionMultiple } from './ejercicio-opcion-multiple'
 import { EjercicioOrdenarPalabras } from './ejercicio-ordenar-palabras'
 import { EjercicioTestMixto } from './ejercicio-test-mixto'
@@ -438,6 +439,14 @@ export function ReproductorLeccion({
       return false
     }
 
+    if (ejercicio.tipo === 'lectura') {
+      return (
+        valor.tipo === 'test' &&
+        valor.respuestas.length === ejercicio.payload.preguntas.length &&
+        valor.respuestas.every((respuesta) => respuesta.respuesta.trim().length > 0)
+      )
+    }
+
     if (esEjercicioLocal(ejercicio)) {
       return true
     }
@@ -697,6 +706,17 @@ export function ReproductorLeccion({
       case 'test-mixto':
         return (
           <EjercicioTestMixto
+            key={actual.id}
+            payload={actual.payload}
+            valor={valor?.tipo === 'test' ? valor : null}
+            bloqueado={bloqueado}
+            semilla={actual.id}
+            onCambio={setValor}
+          />
+        )
+      case 'lectura':
+        return (
+          <EjercicioLectura
             key={actual.id}
             payload={actual.payload}
             valor={valor?.tipo === 'test' ? valor : null}

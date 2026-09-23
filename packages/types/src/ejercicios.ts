@@ -1,7 +1,13 @@
 import type { TagFormalidad } from './comun'
 
 export type FaseLeccion =
-  'presentacion' | 'reconocimiento' | 'escritura' | 'pronunciacion' | 'practica' | 'test'
+  | 'presentacion'
+  | 'reconocimiento'
+  | 'lectura'
+  | 'escritura'
+  | 'pronunciacion'
+  | 'practica'
+  | 'test'
 
 export interface PayloadPresentacion {
   coreano: string
@@ -118,6 +124,21 @@ export interface PayloadDetectarError {
   reglaFormula: string
   correccion: string
   explicacion?: string
+}
+
+export interface PreguntaLectura {
+  id: string
+  enunciado: string
+  opciones: string[]
+  indiceCorrecto: number
+  explicacion?: string
+}
+
+export interface PayloadLectura {
+  titulo?: string
+  texto: string
+  traduccion?: string
+  preguntas: PreguntaLectura[]
 }
 
 export interface ValorOpcion {

@@ -3,6 +3,7 @@ import type { FaseLeccion, TipoEjercicio } from '@lingua/types'
 export const FASES_LECCION: FaseLeccion[] = [
   'presentacion',
   'reconocimiento',
+  'lectura',
   'escritura',
   'pronunciacion',
   'practica',
@@ -12,6 +13,7 @@ export const FASES_LECCION: FaseLeccion[] = [
 export const NOMBRES_FASE: Record<FaseLeccion, string> = {
   presentacion: 'Presentación',
   reconocimiento: 'Reconocimiento',
+  lectura: 'Lectura',
   escritura: 'Escritura guiada',
   pronunciacion: 'Pronunciación',
   practica: 'Práctica libre',
@@ -23,6 +25,7 @@ export const FASE_POR_TIPO: Record<TipoEjercicio, FaseLeccion> = {
   'escuchar-elegir': 'reconocimiento',
   'leer-elegir': 'reconocimiento',
   emparejar: 'reconocimiento',
+  lectura: 'lectura',
   'escribir-coreano': 'escritura',
   'completar-hueco': 'escritura',
   'ordenar-palabras': 'escritura',

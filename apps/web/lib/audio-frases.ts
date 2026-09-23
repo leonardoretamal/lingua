@@ -59,6 +59,12 @@ export async function obtenerFrasesDeLeccion(slug: string): Promise<AudioLeccion
           })
         }
         break
+      case 'lectura':
+        agregar({
+          coreano: ejercicio.payload.texto,
+          traduccion: ejercicio.payload.traduccion ?? 'Texto de lectura',
+        })
+        break
     }
   }
 

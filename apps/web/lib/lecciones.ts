@@ -8,6 +8,7 @@ import {
   esquemaDictado,
   esquemaEmparejar,
   esquemaEscribirCoreano,
+  esquemaLectura,
   esquemaOpcionMultiple,
   esquemaOrdenarPalabras,
   esquemaPresentacion,
@@ -29,6 +30,7 @@ import type {
   PayloadDictado,
   PayloadEmparejar,
   PayloadEscribirCoreano,
+  PayloadLectura,
   PayloadOpcionMultiple,
   PayloadOrdenarPalabras,
   PayloadPresentacion,
@@ -54,6 +56,7 @@ export type EjercicioReproducible =
   | { id: string; tipo: 'test-mixto'; orden: number; payload: PayloadTestMixto }
   | { id: string; tipo: 'construir-oracion'; orden: number; payload: PayloadConstruirOracion }
   | { id: string; tipo: 'detectar-error'; orden: number; payload: PayloadDetectarError }
+  | { id: string; tipo: 'lectura'; orden: number; payload: PayloadLectura }
 
 export interface LeccionSiguiente {
   slug: string
@@ -172,6 +175,13 @@ export function construirEjercicio(fila: FilaEjercicio): EjercicioReproducible |
         tipo: fila.tipo,
         orden: fila.orden,
         payload: esquemaDetectarError.parse(fila.payload),
+      }
+    case 'lectura':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaLectura.parse(fila.payload),
       }
     default:
       return null

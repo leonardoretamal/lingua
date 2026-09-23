@@ -22,5 +22,6 @@ export type TipoEjercicio =
   | 'test-mixto'
   | 'construir-oracion'
   | 'detectar-error'
+  | 'lectura'
 
 export type TagFormalidad = 'formal' | 'informal' | 'a-un-mayor' | 'a-un-amigo'

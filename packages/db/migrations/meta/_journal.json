@@ -64,6 +64,13 @@
       "when": 1790197886794,
       "tag": "0008_easy_zombie",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1790201319580,
+      "tag": "0009_premium_blob",
+      "breakpoints": true
     }
   ]
 }

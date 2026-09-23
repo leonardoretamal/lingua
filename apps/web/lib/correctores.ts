@@ -4,7 +4,15 @@ import type { EjercicioReproducible } from './lecciones'
 
 export type EjercicioLocal = Extract<
   EjercicioReproducible,
-  { tipo: 'presentacion' | 'escuchar-elegir' | 'leer-elegir' | 'ordenar-palabras' | 'emparejar' }
+  {
+    tipo:
+      | 'presentacion'
+      | 'escuchar-elegir'
+      | 'leer-elegir'
+      | 'ordenar-palabras'
+      | 'emparejar'
+      | 'lectura'
+  }
 >
 
 export type EjercicioVoz = Extract<EjercicioReproducible, { tipo: 'pronunciar' | 'dictado' }>
@@ -16,6 +24,7 @@ export function esEjercicioLocal(ejercicio: EjercicioReproducible): ejercicio is
     case 'leer-elegir':
     case 'ordenar-palabras':
     case 'emparejar':
+    case 'lectura':
       return true
     default:
       return false
@@ -116,6 +125,40 @@ export function corregirEjercicio(
         correcto: completado,
         puntaje,
         explicacion: ejercicio.payload.explicacion,
+      }
+    }
+    case 'lectura': {
+      if (valor.tipo !== 'test') {
+        return { correcto: false, puntaje: 0 }
+      }
+
+      const respuestas = new Map(
+        valor.respuestas.map((respuesta) => [respuesta.preguntaId, respuesta.respuesta]),
+      )
+      const total = ejercicio.payload.preguntas.length
+      let aciertos = 0
+      const falladas: string[] = []
+
+      for (const pregunta of ejercicio.payload.preguntas) {
+        const correcta = pregunta.opciones[pregunta.indiceCorrecto] ?? ''
+        const elegida = respuestas.get(pregunta.id) ?? ''
+
+        if (elegida === correcta) {
+          aciertos += 1
+        } else if (pregunta.explicacion) {
+          falladas.push(pregunta.explicacion)
+        }
+      }
+
+      const puntaje = total > 0 ? Math.round((aciertos / total) * 100) : 0
+
+      return {
+        correcto: puntaje >= 80,
+        puntaje,
+        explicacion:
+          falladas.length > 0
+            ? falladas.join(' ')
+            : `${aciertos} de ${total} respuestas correctas.`,
       }
     }
   }

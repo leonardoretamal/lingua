@@ -7,6 +7,7 @@ import type {
   PayloadDictado,
   PayloadEmparejar,
   PayloadEscribirCoreano,
+  PayloadLectura,
   PayloadOpcionMultiple,
   PayloadOrdenarPalabras,
   PayloadPresentacion,
@@ -137,6 +138,28 @@ export const esquemaDetectarError: z.ZodType<PayloadDetectarError> = z.object({
   reglaFormula: z.string().min(1),
   correccion: z.string().min(1),
   explicacion: z.string().optional(),
+})
+
+export const esquemaLectura: z.ZodType<PayloadLectura> = z.object({
+  titulo: z.string().min(1).optional(),
+  texto: z.string().min(1),
+  traduccion: z.string().min(1).optional(),
+  preguntas: z
+    .array(
+      z
+        .object({
+          id: z.string().min(1),
+          enunciado: z.string().min(1),
+          opciones: z.array(z.string().min(1)).min(2),
+          indiceCorrecto: z.number().int().min(0),
+          explicacion: z.string().optional(),
+        })
+        .refine((datos) => datos.indiceCorrecto < datos.opciones.length, {
+          message: 'indiceCorrecto fuera del rango de opciones',
+          path: ['indiceCorrecto'],
+        }),
+    )
+    .min(1),
 })
 
 export const esquemaEjemploGramatica: z.ZodType<EjemploGramatica> = z.object({
