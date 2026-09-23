@@ -1,0 +1,55 @@
+{
+  "slug": "a2-irago-hada",
+  "nombre": "Decir cómo se llama: (이)라고 하다",
+  "cefrLevel": "A2",
+  "formula": "sustantivo + (이)라고 해요 (se llama, se dice) / verbo + 라고 해요 (dice que)",
+  "ejemplos": [
+    {
+      "coreano": "제 이름은 민수라고 해요.",
+      "romanizacion": "je ireumeun minsurago haeyo.",
+      "traduccion": "Me llamo Minsu."
+    },
+    {
+      "coreano": "이거 뭐라고 해요?",
+      "romanizacion": "igeo mworago haeyo?",
+      "traduccion": "¿Cómo se llama esto?"
+    },
+    {
+      "coreano": "저는 학생이라고 했어요.",
+      "romanizacion": "jeoneun haksaengirago haesseoyo.",
+      "traduccion": "Dije que soy estudiante."
+    },
+    {
+      "coreano": "여기를 서울이라고 해요.",
+      "romanizacion": "yeogireul seourirago haeyo.",
+      "traduccion": "Aquí se llama Seúl."
+    }
+  ],
+  "excepciones": [
+    "Tras vocal se usa 라고 y tras consonante 이라고: 민수라고, 학생이라고.",
+    "Para preguntar cómo se llama algo: 뭐라고 해요?",
+    "Con verbos, 라고 해요 significa decir que: 간다고 해요 (dice que va)."
+  ],
+  "comparacionEs": "El español usa llamarse o decir que. El coreano usa 하다 con la cita 라고.",
+  "comparacionEn": "Equivale a be called o say that.",
+  "comparacionZh": "El chino usa 叫 para llamarse y 说 para decir; el coreano usa la misma estructura.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 음식은 김치라고 해요.",
+      "romanizacion": "i eumsigeun gimchirago haeyo.",
+      "traduccion": "Esta comida se llama kimchi."
+    },
+    {
+      "coreano": "친구가 내일 온다고 했어요.",
+      "romanizacion": "chinguga naeil ondago haesseoyo.",
+      "traduccion": "Mi amigo dijo que viene mañana."
+    },
+    {
+      "coreano": "뭐라고 하셨어요?",
+      "romanizacion": "mworago hasyeosseoyo?",
+      "traduccion": "¿Qué dijo usted?"
+    }
+  ],
+  "etimologia": "라고 marca la cita y 하다 significa decir; juntos, citar cómo se llama algo o lo que alguien dijo.",
+  "orden": 0
+}

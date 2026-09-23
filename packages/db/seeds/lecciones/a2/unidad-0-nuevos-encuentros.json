@@ -1,0 +1,442 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "nuevos-encuentros",
+  "lecciones": [
+    {
+      "slug": "a2-encuentros-1",
+      "titulo": "¿Cómo se llama?",
+      "dificultad": 2,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "a2-irago-hada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "제 이름은 민수라고 해요.",
+            "romanizacion": "je ireumeun minsurago haeyo.",
+            "traduccion": "Me llamo Minsu.",
+            "nota": "(이)라고 해요 sirve para decir cómo se llama algo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "이거 뭐라고 해요?",
+            "romanizacion": "igeo mworago haeyo?",
+            "traduccion": "¿Cómo se llama esto?",
+            "nota": "뭐라고 해요 pregunta el nombre.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "저는 학생이라고 했어요.",
+            "romanizacion": "jeoneun haksaengirago haesseoyo.",
+            "traduccion": "Dije que soy estudiante.",
+            "nota": "Tras consonante se usa 이라고.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "여기를 서울이라고 해요.",
+            "romanizacion": "yeogireul seourirago haeyo.",
+            "traduccion": "Aquí se llama Seúl.",
+            "nota": "Sirve para nombrar lugares.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "제 이름은 민수라고 해요.",
+            "opciones": ["Me llamo Minsu.", "¿Cómo se llama esto?", "Aquí se llama Seúl."],
+            "indiceCorrecto": 0,
+            "explicacion": "(이)라고 해요 indica el nombre."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "이거 뭐라고 해요?",
+            "opciones": ["¿Cómo se llama esto?", "Me llamo Minsu.", "Dije que soy estudiante."],
+            "indiceCorrecto": 0,
+            "explicacion": "뭐라고 해요 pregunta el nombre de algo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "제 이름은 민수라고 해요.",
+                "romanizacion": "je ireumeun minsurago haeyo.",
+                "espanol": "Me llamo Minsu."
+              },
+              {
+                "id": "p2",
+                "coreano": "이거 뭐라고 해요?",
+                "romanizacion": "igeo mworago haeyo?",
+                "espanol": "¿Cómo se llama esto?"
+              },
+              {
+                "id": "p3",
+                "coreano": "여기를 서울이라고 해요.",
+                "romanizacion": "yeogireul seourirago haeyo.",
+                "espanol": "Aquí se llama Seúl."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "¿Cómo se llama esto?",
+            "coreano": "이거 뭐라고 해요?",
+            "romanizacion": "igeo mworago haeyo?",
+            "pista": "뭐 más 라고 해요.",
+            "explicacion": "Tras vocal se usa 라고."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "제 이름은 민수___ 해요.",
+            "traduccion": "Me llamo Minsu.",
+            "respuesta": "라고",
+            "explicacion": "민수 termina en vocal, así que lleva 라고."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "payload": {
+            "reglaNombre": "Decir cómo se llama: (이)라고 하다",
+            "reglaFormula": "sustantivo + (이)라고 해요",
+            "contexto": "Decir que te llamas Minsu",
+            "palabras": ["제", "이름은", "민수라고", "해요"],
+            "oracionCorrecta": "제 이름은 민수라고 해요.",
+            "explicacion": "El nombre se cita con 라고."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "제 이름은 민수라고 해요.",
+            "romanizacion": "je ireumeun minsurago haeyo.",
+            "traduccion": "Me llamo Minsu."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "이거 뭐라고 해요?",
+            "romanizacion": "igeo mworago haeyo?",
+            "traduccion": "¿Cómo se llama esto?"
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Conocer a alguien nuevo",
+            "situacion": "Conoces a alguien y preguntas su nombre y qué es.",
+            "apertura": {
+              "coreano": "안녕하세요. 이름이 뭐예요?",
+              "romanizacion": "annyeonghaseyo. ireumi mwoyeyo?",
+              "traduccion": "Hola. ¿Cómo te llamas?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo decir el nombre de algo.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo preguntas cómo se llama algo?",
+                "tipo": "elegir",
+                "opciones": ["이거 뭐라고 해요?", "이거 뭐예요?", "이거 얼마예요?"],
+                "respuesta": "이거 뭐라고 해요?",
+                "explicacion": "뭐라고 해요 pregunta el nombre."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 제 이름은 민수라고 해요?",
+                "tipo": "elegir",
+                "opciones": ["Me llamo Minsu.", "Soy estudiante.", "Aquí es Seúl."],
+                "respuesta": "Me llamo Minsu.",
+                "explicacion": "이라고/라고 해요 cita el nombre."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"¿Cómo se llama esto?\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "이거 뭐라고 해요?"
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 제 이름은 민수___ 해요.",
+                "tipo": "escribir",
+                "respuesta": "라고"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué forma se usa tras consonante?",
+                "tipo": "elegir",
+                "opciones": ["이라고", "라고", "으라고"],
+                "respuesta": "이라고",
+                "explicacion": "Tras consonante se usa 이라고."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a2-encuentros-2",
+      "titulo": "¿Café o té?",
+      "dificultad": 2,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "a2-opcion-geona",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "커피나 차를 마셔요.",
+            "romanizacion": "keopina chareul masyeoyo.",
+            "traduccion": "Tomo café o té.",
+            "nota": "(이)나 da opciones entre sustantivos.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "주말에 영화를 보거나 친구를 만나요.",
+            "romanizacion": "jumare yeonghwareul bogeona chingureul mannayo.",
+            "traduccion": "El fin de semana veo una película o me encuentro con amigos.",
+            "nota": "-거나 da opciones entre verbos.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "아침에 빵이나 밥을 먹어요.",
+            "romanizacion": "achime ppangina babeul meogeoyo.",
+            "traduccion": "En la mañana como pan o arroz.",
+            "nota": "빵 termina en consonante, así que lleva 이나.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "걷거나 버스를 타요.",
+            "romanizacion": "geotgeona beoseureul tayo.",
+            "traduccion": "Camino o tomo el bus.",
+            "nota": "-거나 une dos verbos.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "커피나 차를 마셔요.",
+            "opciones": ["Tomo café o té.", "Como pan o arroz.", "Camino o tomo el bus."],
+            "indiceCorrecto": 0,
+            "explicacion": "(이)나 da opciones entre sustantivos."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "주말에 영화를 보거나 친구를 만나요.",
+            "opciones": [
+              "El fin de semana veo una película o me encuentro con amigos.",
+              "Tomo café o té.",
+              "Camino o tomo el bus."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-거나 une verbos."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "커피나 차",
+                "romanizacion": "keopina cha",
+                "espanol": "café o té"
+              },
+              {
+                "id": "p2",
+                "coreano": "빵이나 밥",
+                "romanizacion": "ppangina bap",
+                "espanol": "pan o arroz"
+              },
+              {
+                "id": "p3",
+                "coreano": "걷거나 버스를 타요.",
+                "romanizacion": "geotgeona beoseureul tayo.",
+                "espanol": "camino o tomo el bus"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Tomo café o té.",
+            "coreano": "커피나 차를 마셔요.",
+            "romanizacion": "keopina chareul masyeoyo.",
+            "pista": "커피 termina en vocal, así que lleva 나.",
+            "explicacion": "(이)나 da opciones entre sustantivos."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "Dar opciones: -거나 y (이)나",
+            "reglaFormula": "verbo + -거나 / sustantivo + (이)나",
+            "contexto": "Decir que el fin de semana ves una película o te encuentras con amigos",
+            "palabras": ["주말에", "영화를", "보거나", "친구를", "만나요"],
+            "oracionCorrecta": "주말에 영화를 보거나 친구를 만나요.",
+            "explicacion": "보거나 une dos verbos."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "payload": {
+            "oracionConHueco": "아침에 빵___ 밥을 먹어요.",
+            "traduccion": "En la mañana como pan o arroz.",
+            "respuesta": "이나",
+            "explicacion": "빵 termina en consonante, así que lleva 이나."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "커피나 차를 마셔요.",
+            "romanizacion": "keopina chareul masyeoyo.",
+            "traduccion": "Tomo café o té."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "걷거나 버스를 타요.",
+            "romanizacion": "geotgeona beoseureul tayo.",
+            "traduccion": "Camino o tomo el bus."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Elegir entre dos cosas",
+            "situacion": "En una cafetería te ofrecen dos opciones.",
+            "apertura": {
+              "coreano": "커피나 차, 뭐 마실래요?",
+              "romanizacion": "keopina cha, mwo masillaeyo?",
+              "traduccion": "Café o té, ¿qué quieres tomar?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo dar opciones.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Tomo café o té\"?",
+                "tipo": "elegir",
+                "opciones": ["커피나 차를 마셔요.", "커피와 차를 마셔요.", "커피만 마셔요."],
+                "respuesta": "커피나 차를 마셔요.",
+                "explicacion": "(이)나 da opciones."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 영화를 보거나 친구를 만나요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Veo una película o me encuentro con amigos.",
+                  "Veo una película y me encuentro con amigos.",
+                  "Solo veo películas."
+                ],
+                "respuesta": "Veo una película o me encuentro con amigos.",
+                "explicacion": "-거나 une verbos."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Camino o tomo el bus\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "걷거나 버스를 타요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 아침에 빵___ 밥을 먹어요.",
+                "tipo": "escribir",
+                "respuesta": "이나"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué forma se usa con verbos?",
+                "tipo": "elegir",
+                "opciones": ["-거나", "(이)나", "-지만"],
+                "respuesta": "-거나",
+                "explicacion": "-거나 une verbos; (이)나, sustantivos."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

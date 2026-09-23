@@ -1,0 +1,55 @@
+{
+  "slug": "a2-opcion-geona",
+  "nombre": "Dar opciones: -거나 y (이)나",
+  "cefrLevel": "A2",
+  "formula": "verbo + -거나 (o hace...) / sustantivo + (이)나 (o tal cosa)",
+  "ejemplos": [
+    {
+      "coreano": "주말에 영화를 보거나 친구를 만나요.",
+      "romanizacion": "jumare yeonghwareul bogeona chingureul mannayo.",
+      "traduccion": "El fin de semana veo una película o me encuentro con amigos."
+    },
+    {
+      "coreano": "커피나 차를 마셔요.",
+      "romanizacion": "keopina chareul masyeoyo.",
+      "traduccion": "Tomo café o té."
+    },
+    {
+      "coreano": "아침에 빵이나 밥을 먹어요.",
+      "romanizacion": "achime ppangina babeul meogeoyo.",
+      "traduccion": "En la mañana como pan o arroz."
+    },
+    {
+      "coreano": "걷거나 버스를 타요.",
+      "romanizacion": "geotgeona beoseureul tayo.",
+      "traduccion": "Camino o tomo el bus."
+    }
+  ],
+  "excepciones": [
+    "Con verbos se usa -거나 y con sustantivos (이)나.",
+    "Tras vocal se usa 나 y tras consonante 이나: 커피나, 빵이나.",
+    "La forma -거나 -거나 puede repetirse para dar varias opciones."
+  ],
+  "comparacionEs": "El español usa o entre dos opciones. El coreano cambia la partícula según sea verbo o sustantivo.",
+  "comparacionEn": "Equivale a or.",
+  "comparacionZh": "El chino usa 或者 o 还是; el coreano distingue verbo y sustantivo.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "전화하거나 문자를 보내세요.",
+      "romanizacion": "jeonhwahageona munjareul bonaeseyo.",
+      "traduccion": "Llame o envíe un mensaje."
+    },
+    {
+      "coreano": "토요일이나 일요일에 만나요.",
+      "romanizacion": "toyoirina iryoire mannayo.",
+      "traduccion": "Nos vemos el sábado o el domingo."
+    },
+    {
+      "coreano": "음악을 듣거나 책을 읽어요.",
+      "romanizacion": "eumageul deutgeona chaegeul ilgeoyo.",
+      "traduccion": "Escucho música o leo un libro."
+    }
+  ],
+  "etimologia": "-거나 y (이)나 provienen de la misma raíz que marcaba elección entre dos cosas.",
+  "orden": 1
+}

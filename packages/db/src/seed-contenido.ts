@@ -27,6 +27,19 @@ function archivosJson(directorio: URL): URL[] {
     .map((nombre) => pathToFileURL(join(ruta, nombre)))
 }
 
+function subdirectorios(directorio: URL): URL[] {
+  const ruta = fileURLToPath(directorio)
+
+  return readdirSync(ruta, { withFileTypes: true })
+    .filter((entrada) => entrada.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((entrada) => pathToFileURL(join(ruta, entrada.name)))
+}
+
+function archivosJsonDeNiveles(directorio: URL): URL[] {
+  return subdirectorios(directorio).flatMap((nivel) => archivosJson(nivel))
+}
+
 type FormalidadEjercicio = 'formal' | 'informal' | 'a_mayor' | 'a_amigo'
 
 function formalityDesdePayload(payload: unknown): FormalidadEjercicio | null {
@@ -51,7 +64,7 @@ function formalityDesdePayload(payload: unknown): FormalidadEjercicio | null {
 }
 
 export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
-  const reglas = archivosJson(new URL('../seeds/gramatica/a1', import.meta.url)).map((ruta) =>
+  const reglas = archivosJsonDeNiveles(new URL('../seeds/gramatica', import.meta.url)).map((ruta) =>
     leerJson(ruta, esquemaReglaContenido),
   )
 
@@ -154,7 +167,7 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
     }
   }
 
-  const archivosLecciones = archivosJson(new URL('../seeds/lecciones/a1', import.meta.url))
+  const archivosLecciones = archivosJsonDeNiveles(new URL('../seeds/lecciones', import.meta.url))
 
   for (const ruta of archivosLecciones) {
     const archivo = leerJson(ruta, esquemaLeccionesContenido)

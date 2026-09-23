@@ -1,0 +1,18 @@
+{
+  "slug": "coreano-a2",
+  "titulo": "Coreano A2",
+  "descripcion": "Curso de coreano A2 para hispanohablantes, en la línea del Instituto Rey Sejong 2A y 2B.",
+  "sourceLanguage": "es",
+  "targetLanguage": "ko",
+  "targetLevel": "A2",
+  "unidades": [
+    {
+      "slug": "nuevos-encuentros",
+      "titulo": "Unidad 0: Nuevos encuentros",
+      "descripcion": "Presentarte otra vez, decir cómo se llama algo y dar opciones.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 0
+    }
+  ]
+}

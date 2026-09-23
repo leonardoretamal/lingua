@@ -67,7 +67,7 @@ export interface MapaCurso {
 export async function obtenerMapaCurso(usuarioId: string): Promise<MapaCurso | null> {
   const baseDeDatos = obtenerBaseDeDatos()
 
-  const [curso] = await baseDeDatos
+  const cursos = await baseDeDatos
     .select({
       id: courses.id,
       titulo: courses.title,
@@ -75,8 +75,39 @@ export async function obtenerMapaCurso(usuarioId: string): Promise<MapaCurso | n
     })
     .from(courses)
     .where(eq(courses.isActive, true))
-    .orderBy(asc(courses.createdAt))
-    .limit(1)
+    .orderBy(asc(courses.targetLevel), asc(courses.createdAt))
+
+  if (cursos.length === 0) {
+    return null
+  }
+
+  const conteos = await baseDeDatos
+    .select({
+      courseId: units.courseId,
+      total: sql<number>`count(${lessons.id})::int`,
+      completadas: sql<number>`count(${userProgress.lessonId})::int`,
+    })
+    .from(units)
+    .innerJoin(lessons, eq(lessons.unitId, units.id))
+    .leftJoin(
+      userProgress,
+      and(
+        eq(userProgress.lessonId, lessons.id),
+        eq(userProgress.userId, usuarioId),
+        eq(userProgress.completed, true),
+      ),
+    )
+    .where(isNull(lessons.deletedAt))
+    .groupBy(units.courseId)
+
+  const conteoPorCurso = new Map(conteos.map((fila) => [fila.courseId, fila]))
+
+  const incompleto = cursos.find((fila) => {
+    const conteo = conteoPorCurso.get(fila.id)
+    return conteo ? conteo.completadas < conteo.total : false
+  })
+  const conLecciones = [...cursos].reverse().find((fila) => conteoPorCurso.has(fila.id))
+  const curso = incompleto ?? conLecciones ?? cursos[0]
 
   if (!curso) {
     return null
@@ -292,12 +323,13 @@ export async function obtenerProximaLeccion(usuarioId: string): Promise<ProximaL
     })
     .from(lessons)
     .innerJoin(units, eq(lessons.unitId, units.id))
+    .innerJoin(courses, eq(units.courseId, courses.id))
     .where(
       idsCompletadas.length > 0
         ? and(isNull(lessons.deletedAt), notInArray(lessons.id, idsCompletadas))
         : isNull(lessons.deletedAt),
     )
-    .orderBy(units.orden, lessons.orden)
+    .orderBy(courses.targetLevel, units.orden, lessons.orden)
     .limit(1)
 
   return filas[0] ?? null
