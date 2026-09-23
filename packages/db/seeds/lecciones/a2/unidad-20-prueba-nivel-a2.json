@@ -1,0 +1,128 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "prueba-nivel-a2",
+  "lecciones": [
+    {
+      "slug": "prueba-nivel-a2",
+      "titulo": "Prueba de nivel A2",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "prueba-nivel",
+      "reglaSlug": "a2-pero-jiman",
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Prueba de nivel A2: responde lo que aprendiste en el curso.",
+            "preguntas": [
+              {
+                "id": "a1",
+                "enunciado": "¿Cómo preguntas cómo se llama algo?",
+                "tipo": "elegir",
+                "opciones": ["이거 뭐라고 해요?", "이거 얼마예요?", "이거 뭐예요?"],
+                "respuesta": "이거 뭐라고 해요?",
+                "explicacion": "뭐라고 해요 pregunta el nombre."
+              },
+              {
+                "id": "a2",
+                "enunciado": "Escribe \"Tomo café o té\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "커피나 차를 마셔요.",
+                "explicacion": "(이)나 da opciones."
+              },
+              {
+                "id": "a3",
+                "enunciado": "¿Cómo dices \"Como y voy a la escuela\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "밥을 먹고 학교에 가요.",
+                  "밥을 먹어서 학교에 가요.",
+                  "밥을 먹지만 학교에 가요."
+                ],
+                "respuesta": "밥을 먹고 학교에 가요.",
+                "explicacion": "-고 enumera acciones."
+              },
+              {
+                "id": "a4",
+                "enunciado": "Escribe \"todos los días\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "날마다",
+                "explicacion": "마다 significa cada."
+              },
+              {
+                "id": "b1",
+                "enunciado": "¿Qué significa 오늘은 운동하지 않아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hoy no hago ejercicio.",
+                  "No puedo hacer ejercicio.",
+                  "Hoy sí hago ejercicio."
+                ],
+                "respuesta": "Hoy no hago ejercicio.",
+                "explicacion": "-지 않다 es negación simple."
+              },
+              {
+                "id": "b2",
+                "enunciado": "Escribe \"Hago ejercicio mientras escucho música\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "음악을 들으면서 운동해요.",
+                "explicacion": "-(으)면서 marca simultaneidad."
+              },
+              {
+                "id": "b3",
+                "enunciado": "¿Cómo dices \"Parece que está lloviendo\"?",
+                "tipo": "elegir",
+                "opciones": ["비가 오는 것 같아요.", "비가 와요.", "비가 왔어요."],
+                "respuesta": "비가 오는 것 같아요.",
+                "explicacion": "것 같다 expresa suposición."
+              },
+              {
+                "id": "b4",
+                "enunciado": "Escribe \"Me gusta más el té que el café\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "커피보다 차를 더 좋아해요.",
+                "explicacion": "보다 marca la comparación."
+              },
+              {
+                "id": "c1",
+                "enunciado": "¿Qué significa 내일 만나기로 했어요?",
+                "tipo": "elegir",
+                "opciones": ["Quedamos en vernos mañana.", "Nos vimos ayer.", "No nos veremos."],
+                "respuesta": "Quedamos en vernos mañana.",
+                "explicacion": "-기로 했어요 marca un acuerdo."
+              },
+              {
+                "id": "c2",
+                "enunciado": "Escribe \"He ido a Corea alguna vez\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "한국에 가 본 적이 있어요.",
+                "explicacion": "적이 있어요 marca experiencia."
+              },
+              {
+                "id": "c3",
+                "enunciado": "¿Cómo dices \"El coreano es difícil pero divertido\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국어는 어렵지만 재미있어요.",
+                  "한국어는 어렵고 재미있어요.",
+                  "한국어는 어려워서 재미있어요."
+                ],
+                "respuesta": "한국어는 어렵지만 재미있어요.",
+                "explicacion": "-지만 marca contraste."
+              },
+              {
+                "id": "c4",
+                "enunciado": "Escribe \"Estudié durante dos horas\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "두 시간 동안 공부했어요.",
+                "explicacion": "동안 marca duración."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

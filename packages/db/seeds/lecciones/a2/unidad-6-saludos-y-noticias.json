@@ -1,0 +1,356 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "saludos-y-noticias",
+  "lecciones": [
+    {
+      "slug": "a2-noticias-1",
+      "titulo": "Difícil pero divertido",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "a2-pero-jiman",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "한국어는 어렵지만 재미있어요.",
+            "romanizacion": "hangugeoneun eoryeopjiman jaemiisseoyo.",
+            "traduccion": "El coreano es difícil pero divertido.",
+            "nota": "-지만 contrasta dos ideas.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "비가 오지만 나가요.",
+            "romanizacion": "biga ojiman nagayo.",
+            "traduccion": "Llueve pero salgo.",
+            "nota": "오다 toma -지만.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "이건 비싸지만 좋아요.",
+            "romanizacion": "igeon bissajiman joayo.",
+            "traduccion": "Esto es caro pero bueno.",
+            "nota": "비싸다 toma -지만.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "한국어는 어렵지만 재미있어요.",
+            "opciones": [
+              "El coreano es difícil pero divertido.",
+              "El coreano es difícil y divertido.",
+              "El coreano no es difícil."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-지만 marca contraste."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "비가 오지만 나가요.",
+            "opciones": ["Llueve pero salgo.", "Llueve y salgo.", "No llueve y salgo."],
+            "indiceCorrecto": 0,
+            "explicacion": "오지만 es llueve pero."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "한국어는 어렵지만 재미있어요.",
+                "romanizacion": "hangugeoneun eoryeopjiman jaemiisseoyo.",
+                "espanol": "El coreano es difícil pero divertido."
+              },
+              {
+                "id": "p2",
+                "coreano": "비가 오지만 나가요.",
+                "romanizacion": "biga ojiman nagayo.",
+                "espanol": "Llueve pero salgo."
+              },
+              {
+                "id": "p3",
+                "coreano": "이건 비싸지만 좋아요.",
+                "romanizacion": "igeon bissajiman joayo.",
+                "espanol": "Esto es caro pero bueno."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "El coreano es difícil pero divertido.",
+            "coreano": "한국어는 어렵지만 재미있어요.",
+            "romanizacion": "hangugeoneun eoryeopjiman jaemiisseoyo.",
+            "pista": "어렵다 toma -지만.",
+            "explicacion": "-지만 une el contraste."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "payload": {
+            "oracionConHueco": "비가 오___ 나가요.",
+            "traduccion": "Llueve pero salgo.",
+            "respuesta": "지만",
+            "explicacion": "-지만 marca pero."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 9,
+          "payload": {
+            "coreano": "한국어는 어렵지만 재미있어요.",
+            "romanizacion": "hangugeoneun eoryeopjiman jaemiisseoyo.",
+            "traduccion": "El coreano es difícil pero divertido."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 10,
+          "payload": {
+            "tema": "Noticias y contrastes",
+            "situacion": "Cuentas algo con una dificultad y algo bueno a la vez.",
+            "apertura": {
+              "coreano": "요즘 어때요?",
+              "romanizacion": "yojeum eottaeyo?",
+              "traduccion": "¿Cómo estás estos días?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "payload": {
+            "instrucciones": "Repasa el contraste con -지만.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Llueve pero salgo\"?",
+                "tipo": "elegir",
+                "opciones": ["비가 오지만 나가요.", "비가 오고 나가요.", "비가 와서 나가요."],
+                "respuesta": "비가 오지만 나가요.",
+                "explicacion": "-지만 marca contraste."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 이건 비싸지만 좋아요?",
+                "tipo": "elegir",
+                "opciones": ["Esto es caro pero bueno.", "Esto es caro y malo.", "Esto es barato."],
+                "respuesta": "Esto es caro pero bueno.",
+                "explicacion": "-지만 contrasta."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"El coreano es difícil pero divertido\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "한국어는 어렵지만 재미있어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 비가 오___ 나가요.",
+                "tipo": "escribir",
+                "respuesta": "지만"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a2-noticias-2",
+      "titulo": "Debe de ser",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "a2-suposicion-gess",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "맛있겠어요.",
+            "romanizacion": "masitgesseoyo.",
+            "traduccion": "Debe de estar rico.",
+            "nota": "-겠- expresa suposición.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "내일 비가 오겠어요.",
+            "romanizacion": "naeil biga ogesseoyo.",
+            "traduccion": "Mañana probablemente llueva.",
+            "nota": "오다 toma -겠어요.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "제가 하겠어요.",
+            "romanizacion": "jega hagesseoyo.",
+            "traduccion": "Yo lo haré.",
+            "nota": "Con la primera persona expresa voluntad.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "맛있겠어요.",
+            "opciones": ["Debe de estar rico.", "Está rico.", "Estaba rico."],
+            "indiceCorrecto": 0,
+            "explicacion": "-겠- expresa suposición."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "제가 하겠어요.",
+            "opciones": ["Yo lo haré.", "Debe de llover.", "Debe de estar rico."],
+            "indiceCorrecto": 0,
+            "explicacion": "-겠- con primera persona es voluntad."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "맛있겠어요.",
+                "romanizacion": "masitgesseoyo.",
+                "espanol": "Debe de estar rico."
+              },
+              {
+                "id": "p2",
+                "coreano": "내일 비가 오겠어요.",
+                "romanizacion": "naeil biga ogesseoyo.",
+                "espanol": "Mañana probablemente llueva."
+              },
+              {
+                "id": "p3",
+                "coreano": "제가 하겠어요.",
+                "romanizacion": "jega hagesseoyo.",
+                "espanol": "Yo lo haré."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "Debe de estar rico.",
+            "coreano": "맛있겠어요.",
+            "romanizacion": "masitgesseoyo.",
+            "pista": "맛있다 toma -겠어요.",
+            "explicacion": "-겠- expresa suposición."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "payload": {
+            "oracionConHueco": "내일 비가 오___.",
+            "traduccion": "Mañana probablemente llueva.",
+            "respuesta": "겠어요",
+            "explicacion": "-겠어요 marca suposición."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 9,
+          "payload": {
+            "coreano": "맛있겠어요.",
+            "romanizacion": "masitgesseoyo.",
+            "traduccion": "Debe de estar rico."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 10,
+          "payload": {
+            "tema": "Suposiciones sobre noticias",
+            "situacion": "Opinas sobre algo que probablemente pasa.",
+            "apertura": {
+              "coreano": "오늘 날씨가 어때요?",
+              "romanizacion": "oneul nalssiga eottaeyo?",
+              "traduccion": "¿Cómo está el clima hoy?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "payload": {
+            "instrucciones": "Repasa -겠-.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Debe de estar rico\"?",
+                "tipo": "elegir",
+                "opciones": ["맛있겠어요.", "맛있어요.", "맛있었어요."],
+                "respuesta": "맛있겠어요.",
+                "explicacion": "-겠- expresa suposición."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 제가 하겠어요?",
+                "tipo": "elegir",
+                "opciones": ["Yo lo haré.", "Debe de hacerlo.", "Lo hizo él."],
+                "respuesta": "Yo lo haré.",
+                "explicacion": "Con primera persona es voluntad."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Mañana probablemente llueva\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "내일 비가 오겠어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 내일 비가 오___.",
+                "tipo": "escribir",
+                "respuesta": "겠어요"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

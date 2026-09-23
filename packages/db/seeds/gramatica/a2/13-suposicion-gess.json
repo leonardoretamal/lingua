@@ -1,0 +1,36 @@
+{
+  "slug": "a2-suposicion-gess",
+  "nombre": "Suposición y voluntad: -겠-",
+  "cefrLevel": "A2",
+  "formula": "raíz + -겠어요 (supongo, debe de; o lo haré)",
+  "ejemplos": [
+    {
+      "coreano": "맛있겠어요.",
+      "romanizacion": "masitgesseoyo.",
+      "traduccion": "Debe de estar rico."
+    },
+    {
+      "coreano": "내일 비가 오겠어요.",
+      "romanizacion": "naeil biga ogesseoyo.",
+      "traduccion": "Mañana probablemente llueva."
+    },
+    {
+      "coreano": "제가 하겠어요.",
+      "romanizacion": "jega hagesseoyo.",
+      "traduccion": "Yo lo haré."
+    },
+    {
+      "coreano": "피곤하겠어요.",
+      "romanizacion": "pigonhagesseoyo.",
+      "traduccion": "Debe de estar cansado."
+    }
+  ],
+  "excepciones": [
+    "-겠- expresa suposición o una intención firme según el contexto.",
+    "Con adjetivos suele ser suposición: 좋겠어요 (qué bueno sería).",
+    "Con la primera persona suele ser voluntad: 가겠어요 (iré)."
+  ],
+  "comparacionEs": "El español usa debe de, seguramente o lo haré. El coreano lo concentra en -겠-.",
+  "etimologia": "-겠- proviene de una antigua marca de futuro y modalidad.",
+  "orden": 13
+}

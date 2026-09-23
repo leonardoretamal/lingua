@@ -1,0 +1,36 @@
+{
+  "slug": "a2-confirmar-jiyo",
+  "nombre": "Confirmar: -지요?",
+  "cefrLevel": "A2",
+  "formula": "raíz + -지요? (¿verdad?, ¿no es cierto?)",
+  "ejemplos": [
+    {
+      "coreano": "한국 사람이지요?",
+      "romanizacion": "hanguk saramijiyo?",
+      "traduccion": "Es coreano, ¿verdad?"
+    },
+    {
+      "coreano": "이거 맛있지요?",
+      "romanizacion": "igeo masitjiyo?",
+      "traduccion": "Esto está rico, ¿verdad?"
+    },
+    {
+      "coreano": "내일 오시지요?",
+      "romanizacion": "naeil osijiyo?",
+      "traduccion": "Vendrá mañana, ¿verdad?"
+    },
+    {
+      "coreano": "그렇지요?",
+      "romanizacion": "geureojiyo?",
+      "traduccion": "¿Verdad que sí?"
+    }
+  ],
+  "excepciones": [
+    "En habla diaria 지요 se contrae a 죠: 맞죠?",
+    "Busca que la otra persona confirme algo que ya se sabe.",
+    "Con respeto: -시지요? como en 오시지요?."
+  ],
+  "comparacionEs": "El español usa ¿verdad? o ¿no? El coreano usa -지요?.",
+  "etimologia": "-지 marca conocimiento compartido; 요 lo hace cortés.",
+  "orden": 23
+}

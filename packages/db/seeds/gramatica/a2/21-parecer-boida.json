@@ -1,0 +1,36 @@
+{
+  "slug": "a2-parecer-boida",
+  "nombre": "Parecer por apariencia: -아/어 보이다",
+  "cefrLevel": "A2",
+  "formula": "raíz de adjetivo + -아 보이다 / -어 보이다 (se ve, parece)",
+  "ejemplos": [
+    {
+      "coreano": "오늘 기분이 좋아 보여요.",
+      "romanizacion": "oneul gibuni joa boyeoyo.",
+      "traduccion": "Hoy te ves de buen ánimo."
+    },
+    {
+      "coreano": "이 옷이 예뻐 보여요.",
+      "romanizacion": "i osi yeppeo boyeoyo.",
+      "traduccion": "Esta ropa se ve linda."
+    },
+    {
+      "coreano": "피곤해 보여요.",
+      "romanizacion": "pigonhae boyeoyo.",
+      "traduccion": "Te ves cansado."
+    },
+    {
+      "coreano": "그 영화는 재미있어 보여요.",
+      "romanizacion": "geu yeonghwaneun jaemiisseo boyeoyo.",
+      "traduccion": "Esa película se ve entretenida."
+    }
+  ],
+  "excepciones": [
+    "Se usa sobre todo con adjetivos de apariencia.",
+    "Tras vocal ㅏ/ㅗ se usa -아 보이다; con otras vocales, -어 보이다.",
+    "보이다 aquí significa verse, no ver."
+  ],
+  "comparacionEs": "El español usa se ve o parece. El coreano usa -아/어 보이다.",
+  "etimologia": "보이다 es la forma pasiva de 보다, ver: parecer es dejarse ver.",
+  "orden": 21
+}

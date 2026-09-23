@@ -1,0 +1,36 @@
+{
+  "slug": "a2-ofrecer-drileolkka",
+  "nombre": "Ofrecer ayuda: -아/어 드릴까요?",
+  "cefrLevel": "A2",
+  "formula": "raíz + -아 드릴까요? / -어 드릴까요? (¿le ayudo con...?)",
+  "ejemplos": [
+    {
+      "coreano": "가방을 들어 드릴까요?",
+      "romanizacion": "gabangeul deureo deurilkkayo?",
+      "traduccion": "¿Le llevo el bolso?"
+    },
+    {
+      "coreano": "도와 드릴까요?",
+      "romanizacion": "dowa deurilkkayo?",
+      "traduccion": "¿Le ayudo?"
+    },
+    {
+      "coreano": "물을 가져다 드릴까요?",
+      "romanizacion": "mureul gajyeoda deurilkkayo?",
+      "traduccion": "¿Le traigo agua?"
+    },
+    {
+      "coreano": "뭐 도와 드릴까요?",
+      "romanizacion": "mwo dowa deurilkkayo?",
+      "traduccion": "¿En qué le ayudo?"
+    }
+  ],
+  "excepciones": [
+    "드리다 es la forma honorífica de 주다, para ofrecer a alguien de respeto.",
+    "Tras vocal ㅏ/ㅗ se usa -아 드릴까요?; con otras vocales, -어 드릴까요?.",
+    "La respuesta para aceptar es 네, 부탁합니다."
+  ],
+  "comparacionEs": "El español usa ¿le ayudo? o ¿le traigo? El coreano usa -아/어 드릴까요?.",
+  "etimologia": "드리다 es dar humildemente; 드릴까요 ofrece el acto con respeto.",
+  "orden": 17
+}

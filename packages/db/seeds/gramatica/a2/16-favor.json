@@ -1,0 +1,36 @@
+{
+  "slug": "a2-favor-juseyo",
+  "nombre": "Pedir un favor: -아/어 주세요",
+  "cefrLevel": "A2",
+  "formula": "raíz + -아 주세요 / -어 주세요 (hágame el favor de)",
+  "ejemplos": [
+    {
+      "coreano": "문을 열어 주세요.",
+      "romanizacion": "muneul yeoreo juseyo.",
+      "traduccion": "Ábrame la puerta, por favor."
+    },
+    {
+      "coreano": "이거 도와 주세요.",
+      "romanizacion": "igeo dowa juseyo.",
+      "traduccion": "Ayúdeme con esto, por favor."
+    },
+    {
+      "coreano": "천천히 말해 주세요.",
+      "romanizacion": "cheoncheonhi malhae juseyo.",
+      "traduccion": "Hábleme despacio, por favor."
+    },
+    {
+      "coreano": "이메일을 보내 주세요.",
+      "romanizacion": "imeireul bonae juseyo.",
+      "traduccion": "Envíeme un correo, por favor."
+    }
+  ],
+  "excepciones": [
+    "Tras vocal ㅏ/ㅗ se usa -아 주세요; con otras vocales, -어 주세요.",
+    "Con 하다: 해 주세요.",
+    "-아/어 주다 es hacer un favor; sin 주세요 cambia a afirmación."
+  ],
+  "comparacionEs": "El español usa hágame el favor de o el imperativo con por favor. El coreano usa -아/어 주세요.",
+  "etimologia": "주다 significa dar; -아/어 주다 es dar el acto a alguien, es decir, hacerle un favor.",
+  "orden": 16
+}

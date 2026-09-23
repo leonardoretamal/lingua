@@ -1,0 +1,36 @@
+{
+  "slug": "a2-pero-jiman",
+  "nombre": "Contraste: -지만 (pero)",
+  "cefrLevel": "A2",
+  "formula": "raíz + -지만 (pero, aunque)",
+  "ejemplos": [
+    {
+      "coreano": "한국어는 어렵지만 재미있어요.",
+      "romanizacion": "hangugeoneun eoryeopjiman jaemiisseoyo.",
+      "traduccion": "El coreano es difícil pero divertido."
+    },
+    {
+      "coreano": "비가 오지만 나가요.",
+      "romanizacion": "biga ojiman nagayo.",
+      "traduccion": "Llueve pero salgo."
+    },
+    {
+      "coreano": "바쁘지만 괜찮아요.",
+      "romanizacion": "bappeujiman gwaenchanayo.",
+      "traduccion": "Estoy ocupado pero está bien."
+    },
+    {
+      "coreano": "이건 비싸지만 좋아요.",
+      "romanizacion": "igeon bissajiman joayo.",
+      "traduccion": "Esto es caro pero bueno."
+    }
+  ],
+  "excepciones": [
+    "-지만 se une igual tras vocal o consonante, sin cambio de forma.",
+    "Contrasta dos frases, a diferencia de -고 que solo enumera.",
+    "El tiempo se marca en cada verbo si hace falta."
+  ],
+  "comparacionEs": "El español usa pero. El coreano lo marca con -지만 en el primer verbo.",
+  "etimologia": "-지만 es una terminación de concesión que presenta algo y luego lo contrasta.",
+  "orden": 12
+}

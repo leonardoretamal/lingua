@@ -1,0 +1,36 @@
+{
+  "slug": "a2-causa-aseo",
+  "nombre": "Causa: -아서/어서 (porque)",
+  "cefrLevel": "A2",
+  "formula": "raíz + -아서 / -어서 (porque, y por eso)",
+  "ejemplos": [
+    {
+      "coreano": "비가 와서 집에 있었어요.",
+      "romanizacion": "biga waseo jibe isseosseoyo.",
+      "traduccion": "Como llovía, me quedé en casa."
+    },
+    {
+      "coreano": "피곤해서 일찍 잤어요.",
+      "romanizacion": "pigonhaeseo iljjik jasseoyo.",
+      "traduccion": "Como estaba cansado, me dormí temprano."
+    },
+    {
+      "coreano": "맛있어서 많이 먹었어요.",
+      "romanizacion": "masisseoseo mani meogeosseoyo.",
+      "traduccion": "Como estaba rico, comí mucho."
+    },
+    {
+      "coreano": "시간이 없어서 못 갔어요.",
+      "romanizacion": "sigani eopseoseo mot gasseoyo.",
+      "traduccion": "Como no tenía tiempo, no pude ir."
+    }
+  ],
+  "excepciones": [
+    "Tras vocal ㅏ/ㅗ se usa -아서; con otras vocales, -어서.",
+    "No se usa -아서/어서 con imperativos ni propuestas; ahí se usa -(으)니까.",
+    "El tiempo no se marca antes de -아서/어서."
+  ],
+  "comparacionEs": "El español usa porque o como. El coreano usa -아서/어서 en el verbo de la causa.",
+  "etimologia": "-아서/어서 une una causa con su consecuencia en una misma frase.",
+  "orden": 20
+}

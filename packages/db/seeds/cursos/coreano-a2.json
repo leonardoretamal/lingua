@@ -53,6 +53,62 @@
       "cefrLevel": "A2",
       "topikLevel": 2,
       "orden": 5
+    },
+    {
+      "slug": "saludos-y-noticias",
+      "titulo": "Unidad 6: Saludos y noticias",
+      "descripcion": "Contrastar ideas y expresar suposiciones, en la línea de Sejong 2B.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 6
+    },
+    {
+      "slug": "casa-y-tareas",
+      "titulo": "Unidad 7: Casa y tareas",
+      "descripcion": "Hablar de cuándo haces las cosas y de la duración, en la línea de Sejong 2B.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 7
+    },
+    {
+      "slug": "cambios-y-reparaciones",
+      "titulo": "Unidad 8: Cambios y reparaciones",
+      "descripcion": "Pedir favores y ofrecer ayuda, en la línea de Sejong 2B.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 8
+    },
+    {
+      "slug": "aniversarios",
+      "titulo": "Unidad 9: Aniversarios",
+      "descripcion": "Decir desde cuándo y felicitar, en la línea de Sejong 2B.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 9
+    },
+    {
+      "slug": "emociones-y-salud",
+      "titulo": "Unidad 10: Emociones y salud",
+      "descripcion": "Dar causas y describir cómo se ve alguien, en la línea de Sejong 2B.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 10
+    },
+    {
+      "slug": "ocio-agradable",
+      "titulo": "Unidad 11: Ocio agradable",
+      "descripcion": "Sugerir planes y confirmar ideas, en la línea de Sejong 2B.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 11
+    },
+    {
+      "slug": "prueba-nivel-a2",
+      "titulo": "Prueba de nivel A2",
+      "descripcion": "Evaluación final del nivel A2 que cubre todo el curso.",
+      "cefrLevel": "A2",
+      "topikLevel": 2,
+      "orden": 20
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "slug": "a2-durante-dongan",
+  "nombre": "Durante: 동안",
+  "cefrLevel": "A2",
+  "formula": "periodo + 동안 (durante) / -(으)ㄴ 동안 (mientras)",
+  "ejemplos": [
+    {
+      "coreano": "두 시간 동안 공부했어요.",
+      "romanizacion": "du sigan dongan gongbuhaesseoyo.",
+      "traduccion": "Estudié durante dos horas."
+    },
+    {
+      "coreano": "방학 동안 여행했어요.",
+      "romanizacion": "banghak dongan yeohaenghaesseoyo.",
+      "traduccion": "Viajé durante las vacaciones."
+    },
+    {
+      "coreano": "일주일 동안 한국에 있었어요.",
+      "romanizacion": "iljuil dongan hanguge isseosseoyo.",
+      "traduccion": "Estuve en Corea durante una semana."
+    },
+    {
+      "coreano": "제가 없는 동안 전화가 왔어요.",
+      "romanizacion": "jega eomneun dongan jeonhwaga wasseoyo.",
+      "traduccion": "Llamaron mientras yo no estaba."
+    }
+  ],
+  "excepciones": [
+    "동안 va después de un periodo de tiempo.",
+    "-(으)ㄴ 동안 significa mientras: 없는 동안, 자는 동안.",
+    "Con 하루, 일주일, 한 달: 하루 동안, 일주일 동안."
+  ],
+  "comparacionEs": "El español usa durante. El coreano usa 동안 después del periodo.",
+  "etimologia": "동안 significa el intervalo o el tiempo intermedio.",
+  "orden": 15
+}

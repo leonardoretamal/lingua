@@ -1,0 +1,36 @@
+{
+  "slug": "a2-cuando-ttae",
+  "nombre": "Cuando: -(으)ㄹ 때",
+  "cefrLevel": "A2",
+  "formula": "raíz + -(으)ㄹ 때 (cuando, al momento de)",
+  "ejemplos": [
+    {
+      "coreano": "한국에 갈 때 비행기를 타요.",
+      "romanizacion": "hanguge gal ttae bihaenggireul tayo.",
+      "traduccion": "Cuando voy a Corea, tomo avión."
+    },
+    {
+      "coreano": "어릴 때 서울에 살았어요.",
+      "romanizacion": "eoril ttae seoure sarasseoyo.",
+      "traduccion": "Cuando era niño, vivía en Seúl."
+    },
+    {
+      "coreano": "심심할 때 음악을 들어요.",
+      "romanizacion": "simsimhal ttae eumageul deureoyo.",
+      "traduccion": "Cuando me aburro, escucho música."
+    },
+    {
+      "coreano": "시간이 있을 때 전화해 주세요.",
+      "romanizacion": "sigani isseul ttae jeonhwahae juseyo.",
+      "traduccion": "Cuando tenga tiempo, llámeme."
+    }
+  ],
+  "excepciones": [
+    "Tras vocal se usa -ㄹ 때 y tras consonante -을 때.",
+    "Con adjetivos en pasado se usa -았/었을 때: 어렸을 때.",
+    "때 significa momento; va junto al verbo en forma futura."
+  ],
+  "comparacionEs": "El español usa cuando. El coreano usa -(으)ㄹ 때.",
+  "etimologia": "때 es momento; la forma -(으)ㄹ presenta la acción como el momento en que ocurre.",
+  "orden": 14
+}

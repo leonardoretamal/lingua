@@ -1,0 +1,368 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "ocio-agradable",
+  "lecciones": [
+    {
+      "slug": "a2-ocio-1",
+      "titulo": "¿Qué tal si...?",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "a2-sugerir-eottaeyo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "내일 만나는 게 어때요?",
+            "romanizacion": "naeil mannaneun ge eottaeyo?",
+            "traduccion": "¿Qué tal si nos vemos mañana?",
+            "nota": "-는 게 어때요? sugiere.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "커피 마시는 게 어때요?",
+            "romanizacion": "keopi masineun ge eottaeyo?",
+            "traduccion": "¿Qué tal si tomamos café?",
+            "nota": "마시다 toma -는 게.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "택시를 타는 게 어때요?",
+            "romanizacion": "taeksireul taneun ge eottaeyo?",
+            "traduccion": "¿Qué tal si tomamos un taxi?",
+            "nota": "타다 toma -는 게.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "내일 만나는 게 어때요?",
+            "opciones": [
+              "¿Qué tal si nos vemos mañana?",
+              "¿Qué tal si tomamos café?",
+              "¿Qué tal si tomamos un taxi?"
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-는 게 어때요? es una sugerencia suave."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "커피 마시는 게 어때요?",
+            "opciones": [
+              "¿Qué tal si tomamos café?",
+              "¿Qué tal si nos vemos?",
+              "¿Qué tal si tomamos un taxi?"
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "마시는 게 어때요 es sugerencia."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "내일 만나는 게 어때요?",
+                "romanizacion": "naeil mannaneun ge eottaeyo?",
+                "espanol": "¿Qué tal si nos vemos mañana?"
+              },
+              {
+                "id": "p2",
+                "coreano": "커피 마시는 게 어때요?",
+                "romanizacion": "keopi masineun ge eottaeyo?",
+                "espanol": "¿Qué tal si tomamos café?"
+              },
+              {
+                "id": "p3",
+                "coreano": "택시를 타는 게 어때요?",
+                "romanizacion": "taeksireul taneun ge eottaeyo?",
+                "espanol": "¿Qué tal si tomamos un taxi?"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "¿Qué tal si tomamos café?",
+            "coreano": "커피 마시는 게 어때요?",
+            "romanizacion": "keopi masineun ge eottaeyo?",
+            "pista": "마시다 toma -는 게.",
+            "explicacion": "-는 게 어때요? sugiere."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "payload": {
+            "oracionConHueco": "커피 마시는 게 ___?",
+            "traduccion": "¿Qué tal si tomamos café?",
+            "respuesta": "어때요",
+            "explicacion": "어때요 pregunta cómo parece la idea."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 9,
+          "payload": {
+            "coreano": "내일 만나는 게 어때요?",
+            "romanizacion": "naeil mannaneun ge eottaeyo?",
+            "traduccion": "¿Qué tal si nos vemos mañana?"
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 10,
+          "payload": {
+            "tema": "Sugerir un plan de ocio",
+            "situacion": "Propones algo suave para el tiempo libre.",
+            "apertura": {
+              "coreano": "주말에 뭐 할까요?",
+              "romanizacion": "jumare mwo halkkayo?",
+              "traduccion": "¿Qué hacemos el fin de semana?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "payload": {
+            "instrucciones": "Repasa cómo sugerir.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"¿Qué tal si tomamos café?\"",
+                "tipo": "elegir",
+                "opciones": ["커피 마시는 게 어때요?", "커피 마셔요.", "커피 마셨어요."],
+                "respuesta": "커피 마시는 게 어때요?",
+                "explicacion": "-는 게 어때요? sugiere."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 내일 만나는 게 어때요?",
+                "tipo": "elegir",
+                "opciones": ["¿Qué tal si nos vemos mañana?", "Nos vimos ayer.", "No nos veremos."],
+                "respuesta": "¿Qué tal si nos vemos mañana?",
+                "explicacion": "Es una sugerencia."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"¿Qué tal si tomamos un taxi?\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "택시를 타는 게 어때요?"
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 커피 마시는 게 ___?",
+                "tipo": "escribir",
+                "respuesta": "어때요"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a2-ocio-2",
+      "titulo": "¿Verdad?",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "a2-confirmar-jiyo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "한국 사람이지요?",
+            "romanizacion": "hanguk saramijiyo?",
+            "traduccion": "Es coreano, ¿verdad?",
+            "nota": "-지요? busca confirmación.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "이거 맛있지요?",
+            "romanizacion": "igeo masitjiyo?",
+            "traduccion": "Esto está rico, ¿verdad?",
+            "nota": "맛있다 toma -지요?.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "내일 오시지요?",
+            "romanizacion": "naeil osijiyo?",
+            "traduccion": "Vendrá mañana, ¿verdad?",
+            "nota": "오시지요 usa -시- de respeto.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "이거 맛있지요?",
+            "opciones": [
+              "Esto está rico, ¿verdad?",
+              "Es coreano, ¿verdad?",
+              "Vendrá mañana, ¿verdad?"
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-지요? pide confirmar."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "한국 사람이지요?",
+            "opciones": [
+              "Es coreano, ¿verdad?",
+              "Esto está rico, ¿verdad?",
+              "Vendrá mañana, ¿verdad?"
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "이지요? confirma con el verbo ser."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "한국 사람이지요?",
+                "romanizacion": "hanguk saramijiyo?",
+                "espanol": "Es coreano, ¿verdad?"
+              },
+              {
+                "id": "p2",
+                "coreano": "이거 맛있지요?",
+                "romanizacion": "igeo masitjiyo?",
+                "espanol": "Esto está rico, ¿verdad?"
+              },
+              {
+                "id": "p3",
+                "coreano": "내일 오시지요?",
+                "romanizacion": "naeil osijiyo?",
+                "espanol": "Vendrá mañana, ¿verdad?"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "Esto está rico, ¿verdad?",
+            "coreano": "이거 맛있지요?",
+            "romanizacion": "igeo masitjiyo?",
+            "pista": "맛있다 toma -지요?.",
+            "explicacion": "-지요? busca confirmación."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "payload": {
+            "oracionConHueco": "이거 맛있___?",
+            "traduccion": "Esto está rico, ¿verdad?",
+            "respuesta": "지요",
+            "explicacion": "지요 confirma lo que ya se sabe."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 9,
+          "payload": {
+            "coreano": "이거 맛있지요?",
+            "romanizacion": "igeo masitjiyo?",
+            "traduccion": "Esto está rico, ¿verdad?"
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 10,
+          "payload": {
+            "tema": "Confirmar en una charla",
+            "situacion": "Buscas que la otra persona confirme algo.",
+            "apertura": {
+              "coreano": "이 식당이 유명하지요?",
+              "romanizacion": "i sikdangi yumyeonghajiyo?",
+              "traduccion": "Este restaurante es famoso, ¿verdad?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "payload": {
+            "instrucciones": "Repasa cómo confirmar con -지요?.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Esto está rico, ¿verdad?\"",
+                "tipo": "elegir",
+                "opciones": ["이거 맛있지요?", "이거 맛있어요?", "이거 맛없어요?"],
+                "respuesta": "이거 맛있지요?",
+                "explicacion": "-지요? pide confirmación."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 한국 사람이지요?",
+                "tipo": "elegir",
+                "opciones": ["Es coreano, ¿verdad?", "¿Es coreano?", "No es coreano."],
+                "respuesta": "Es coreano, ¿verdad?",
+                "explicacion": "-지요? confirma."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Vendrá mañana, ¿verdad?\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "내일 오시지요?"
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 이거 맛있___?",
+                "tipo": "escribir",
+                "respuesta": "지요"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "a2-sugerir-eottaeyo",
+  "nombre": "Sugerir: -는 게 어때요?",
+  "cefrLevel": "A2",
+  "formula": "raíz + -는 게 어때요? (¿qué tal si...?)",
+  "ejemplos": [
+    {
+      "coreano": "내일 만나는 게 어때요?",
+      "romanizacion": "naeil mannaneun ge eottaeyo?",
+      "traduccion": "¿Qué tal si nos vemos mañana?"
+    },
+    {
+      "coreano": "커피 마시는 게 어때요?",
+      "romanizacion": "keopi masineun ge eottaeyo?",
+      "traduccion": "¿Qué tal si tomamos café?"
+    },
+    {
+      "coreano": "여기에서 쉬는 게 어때요?",
+      "romanizacion": "yeogieseo swineun ge eottaeyo?",
+      "traduccion": "¿Qué tal si descansamos aquí?"
+    },
+    {
+      "coreano": "택시를 타는 게 어때요?",
+      "romanizacion": "taeksireul taneun ge eottaeyo?",
+      "traduccion": "¿Qué tal si tomamos un taxi?"
+    }
+  ],
+  "excepciones": [
+    "-는 게 es la contracción de -는 것이.",
+    "Es una sugerencia suave, más indirecta que -(으)ㄹ까요?.",
+    "Se responde 좋아요 para aceptar."
+  ],
+  "comparacionEs": "El español usa ¿qué tal si...? El coreano usa -는 게 어때요?.",
+  "etimologia": "어때요 significa cómo es; preguntar cómo es una idea es proponerla.",
+  "orden": 22
+}

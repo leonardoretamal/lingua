@@ -1,0 +1,36 @@
+{
+  "slug": "a2-desde-eunji",
+  "nombre": "Desde cuándo: -(으)ㄴ지",
+  "cefrLevel": "A2",
+  "formula": "raíz + -(으)ㄴ지 + periodo (hace ... que)",
+  "ejemplos": [
+    {
+      "coreano": "한국어를 배운 지 일 년 됐어요.",
+      "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo.",
+      "traduccion": "Hace un año que aprendo coreano."
+    },
+    {
+      "coreano": "여기에서 산 지 두 달 됐어요.",
+      "romanizacion": "yeogieseo san ji du dal dwaesseoyo.",
+      "traduccion": "Hace dos meses que vivo aquí."
+    },
+    {
+      "coreano": "한국에 온 지 얼마나 됐어요?",
+      "romanizacion": "hanguge on ji eolmana dwaesseoyo?",
+      "traduccion": "¿Cuánto tiempo hace que llegó a Corea?"
+    },
+    {
+      "coreano": "이 회사에 다닌 지 삼 년 됐어요.",
+      "romanizacion": "i hoesae danin ji sam nyeon dwaesseoyo.",
+      "traduccion": "Hace tres años que trabajo en esta empresa."
+    }
+  ],
+  "excepciones": [
+    "El verbo va en pasado antes de 지: 배운 지, 산 지.",
+    "Se usa con 되다 para indicar el tiempo transcurrido.",
+    "También pregunta duración: 얼마나 됐어요?"
+  ],
+  "comparacionEs": "El español usa hace... que. El coreano usa -(으)ㄴ지 más el periodo y 되다.",
+  "etimologia": "지 viene de una forma que marcaba el tiempo desde un punto.",
+  "orden": 18
+}

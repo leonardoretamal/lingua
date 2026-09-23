@@ -1,0 +1,36 @@
+{
+  "slug": "a2-celebrar-chukhahada",
+  "nombre": "Felicitar: 축하하다 y 축하 표현",
+  "cefrLevel": "A2",
+  "formula": "축하해요 / 축하드려요 (felicidades) / 생일 축하해요 (feliz cumpleaños)",
+  "ejemplos": [
+    {
+      "coreano": "생일 축하해요!",
+      "romanizacion": "saengil chukhahaeyo!",
+      "traduccion": "¡Feliz cumpleaños!"
+    },
+    {
+      "coreano": "합격을 축하해요.",
+      "romanizacion": "hapgyeogeul chukhahaeyo.",
+      "traduccion": "Felicidades por aprobar."
+    },
+    {
+      "coreano": "결혼을 축하드려요.",
+      "romanizacion": "gyeolhoneul chukhadeuryeoyo.",
+      "traduccion": "Felicidades por su boda."
+    },
+    {
+      "coreano": "정말 잘됐어요!",
+      "romanizacion": "jeongmal jaldwaesseoyo!",
+      "traduccion": "¡Qué bien!"
+    }
+  ],
+  "excepciones": [
+    "축하하다 es felicitar; 축하드리다 es la forma de respeto.",
+    "Con motivo: 생일 축하해요, 합격 축하해요.",
+    "Para responder: 고마워요 o 감사합니다."
+  ],
+  "comparacionEs": "El español usa felicidades o feliz cumpleaños. El coreano usa 축하하다 con el motivo.",
+  "etimologia": "축하 viene del chino 祝賀 (felicitación); 하다 lo convierte en verbo.",
+  "orden": 19
+}

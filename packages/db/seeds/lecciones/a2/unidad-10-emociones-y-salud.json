@@ -1,0 +1,368 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "emociones-y-salud",
+  "lecciones": [
+    {
+      "slug": "a2-emocion-1",
+      "titulo": "Porque estoy cansado",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "a2-causa-aseo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "비가 와서 집에 있었어요.",
+            "romanizacion": "biga waseo jibe isseosseoyo.",
+            "traduccion": "Como llovía, me quedé en casa.",
+            "nota": "-아서/어서 marca la causa.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "피곤해서 일찍 잤어요.",
+            "romanizacion": "pigonhaeseo iljjik jasseoyo.",
+            "traduccion": "Como estaba cansado, me dormí temprano.",
+            "nota": "피곤하다 toma -해서.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "맛있어서 많이 먹었어요.",
+            "romanizacion": "masisseoseo mani meogeosseoyo.",
+            "traduccion": "Como estaba rico, comí mucho.",
+            "nota": "맛있다 toma -어서.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "피곤해서 일찍 잤어요.",
+            "opciones": [
+              "Como estaba cansado, me dormí temprano.",
+              "Como llovía, me quedé en casa.",
+              "Como estaba rico, comí mucho."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-아서/어서 da la causa."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "맛있어서 많이 먹었어요.",
+            "opciones": [
+              "Como estaba rico, comí mucho.",
+              "Como estaba cansado, me dormí.",
+              "Como llovía, me quedé."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "맛있어서 es como estaba rico."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "비가 와서 집에 있었어요.",
+                "romanizacion": "biga waseo jibe isseosseoyo.",
+                "espanol": "Como llovía, me quedé en casa."
+              },
+              {
+                "id": "p2",
+                "coreano": "피곤해서 일찍 잤어요.",
+                "romanizacion": "pigonhaeseo iljjik jasseoyo.",
+                "espanol": "Como estaba cansado, me dormí temprano."
+              },
+              {
+                "id": "p3",
+                "coreano": "맛있어서 많이 먹었어요.",
+                "romanizacion": "masisseoseo mani meogeosseoyo.",
+                "espanol": "Como estaba rico, comí mucho."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "Como estaba cansado, me dormí temprano.",
+            "coreano": "피곤해서 일찍 잤어요.",
+            "romanizacion": "pigonhaeseo iljjik jasseoyo.",
+            "pista": "피곤하다 toma -해서.",
+            "explicacion": "하다 se une como 해서."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "payload": {
+            "oracionConHueco": "비가 와___ 집에 있었어요.",
+            "traduccion": "Como llovía, me quedé en casa.",
+            "respuesta": "서",
+            "explicacion": "와서 marca la causa."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 9,
+          "payload": {
+            "coreano": "피곤해서 일찍 잤어요.",
+            "romanizacion": "pigonhaeseo iljjik jasseoyo.",
+            "traduccion": "Como estaba cansado, me dormí temprano."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 10,
+          "payload": {
+            "tema": "Emociones y causas",
+            "situacion": "Explicas por qué te sientes de cierta manera.",
+            "apertura": {
+              "coreano": "오늘 기분이 어때요?",
+              "romanizacion": "oneul gibuni eottaeyo?",
+              "traduccion": "¿Cómo te sientes hoy?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "payload": {
+            "instrucciones": "Repasa la causa con -아서/어서.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Como estaba cansado, me dormí temprano\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "피곤해서 일찍 잤어요.",
+                  "피곤하지만 일찍 잤어요.",
+                  "피곤하고 일찍 잤어요."
+                ],
+                "respuesta": "피곤해서 일찍 잤어요.",
+                "explicacion": "-아서/어서 da la causa."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 맛있어서 많이 먹었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como estaba rico, comí mucho.",
+                  "Aunque estaba rico, comí poco.",
+                  "Comí y estaba rico."
+                ],
+                "respuesta": "Como estaba rico, comí mucho.",
+                "explicacion": "어서 marca la causa."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Como llovía, me quedé en casa\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "비가 와서 집에 있었어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 비가 와___ 집에 있었어요.",
+                "tipo": "escribir",
+                "respuesta": "서"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a2-emocion-2",
+      "titulo": "Te ves cansado",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "a2-parecer-boida",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "오늘 기분이 좋아 보여요.",
+            "romanizacion": "oneul gibuni joa boyeoyo.",
+            "traduccion": "Hoy te ves de buen ánimo.",
+            "nota": "-아/어 보이다 expresa apariencia.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "피곤해 보여요.",
+            "romanizacion": "pigonhae boyeoyo.",
+            "traduccion": "Te ves cansado.",
+            "nota": "피곤하다 toma -해 보이다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "이 옷이 예뻐 보여요.",
+            "romanizacion": "i osi yeppeo boyeoyo.",
+            "traduccion": "Esta ropa se ve linda.",
+            "nota": "예쁘다 toma -어 보이다.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "payload": {
+            "coreano": "피곤해 보여요.",
+            "opciones": ["Te ves cansado.", "Te ves de buen ánimo.", "Esta ropa se ve linda."],
+            "indiceCorrecto": 0,
+            "explicacion": "-아/어 보이다 es parecer por apariencia."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "이 옷이 예뻐 보여요.",
+            "opciones": ["Esta ropa se ve linda.", "Te ves cansado.", "Te ves contento."],
+            "indiceCorrecto": 0,
+            "explicacion": "예뻐 보여요 es se ve linda."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "오늘 기분이 좋아 보여요.",
+                "romanizacion": "oneul gibuni joa boyeoyo.",
+                "espanol": "Hoy te ves de buen ánimo."
+              },
+              {
+                "id": "p2",
+                "coreano": "피곤해 보여요.",
+                "romanizacion": "pigonhae boyeoyo.",
+                "espanol": "Te ves cansado."
+              },
+              {
+                "id": "p3",
+                "coreano": "이 옷이 예뻐 보여요.",
+                "romanizacion": "i osi yeppeo boyeoyo.",
+                "espanol": "Esta ropa se ve linda."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 7,
+          "payload": {
+            "espanol": "Te ves cansado.",
+            "coreano": "피곤해 보여요.",
+            "romanizacion": "pigonhae boyeoyo.",
+            "pista": "피곤하다 toma -해 보이다.",
+            "explicacion": "보이다 significa verse."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "payload": {
+            "oracionConHueco": "피곤해 ___.",
+            "traduccion": "Te ves cansado.",
+            "respuesta": "보여요",
+            "explicacion": "보여요 completa la apariencia."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 9,
+          "payload": {
+            "coreano": "피곤해 보여요.",
+            "romanizacion": "pigonhae boyeoyo.",
+            "traduccion": "Te ves cansado."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 10,
+          "payload": {
+            "tema": "Cómo se ve alguien",
+            "situacion": "Comentas cómo se ve una persona o una cosa.",
+            "apertura": {
+              "coreano": "오늘 어때 보여요?",
+              "romanizacion": "oneul eottae boyeoyo?",
+              "traduccion": "¿Cómo me veo hoy?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
+          "payload": {
+            "instrucciones": "Repasa cómo expresar apariencia.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Te ves cansado\"?",
+                "tipo": "elegir",
+                "opciones": ["피곤해 보여요.", "피곤해요.", "피곤했어요."],
+                "respuesta": "피곤해 보여요.",
+                "explicacion": "-아/어 보이다 expresa apariencia."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 이 옷이 예뻐 보여요?",
+                "tipo": "elegir",
+                "opciones": ["Esta ropa se ve linda.", "Esta ropa es fea.", "Me gusta esta ropa."],
+                "respuesta": "Esta ropa se ve linda.",
+                "explicacion": "보여요 es se ve."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Hoy te ves de buen ánimo\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "오늘 기분이 좋아 보여요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 피곤해 ___.",
+                "tipo": "escribir",
+                "respuesta": "보여요"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
