@@ -79,6 +79,30 @@
       "orden": 8
     },
     {
+      "slug": "de-viaje",
+      "titulo": "Unidad 9: De viaje",
+      "descripcion": "Hablar de planes de viaje y de lo que haces antes y después, en la línea de Sejong 1B.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 9
+    },
+    {
+      "slug": "salud",
+      "titulo": "Unidad 10: Salud",
+      "descripcion": "Expresar dolor y decir lo que tienes que hacer, en la línea de Sejong 1B.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 10
+    },
+    {
+      "slug": "reuniones-y-regalos",
+      "titulo": "Unidad 11: Reuniones y regalos",
+      "descripcion": "Dar razones, quedar con alguien y hablar de regalos, en la línea de Sejong 1B.",
+      "cefrLevel": "A1",
+      "topikLevel": 1,
+      "orden": 11
+    },
+    {
       "slug": "prueba-nivel-a1",
       "titulo": "Prueba de nivel A1",
       "descripcion": "Evaluación final del nivel A1 que cubre alfabeto, supervivencia, saludos y cosas.",

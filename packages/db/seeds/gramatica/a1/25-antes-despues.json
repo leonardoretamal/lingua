@@ -1,0 +1,55 @@
+{
+  "slug": "antes-despues-jeone-hue",
+  "nombre": "Antes y después: -기 전에 y -(으)ㄴ 후에",
+  "cefrLevel": "A1",
+  "formula": "raíz + -기 전에 (antes de hacer algo) / raíz + -(으)ㄴ 후에 (después de hacer algo)",
+  "ejemplos": [
+    {
+      "coreano": "여행 가기 전에 짐을 싸요.",
+      "romanizacion": "yeohaeng gagi jeone jimeul ssayo.",
+      "traduccion": "Antes de viajar, hago la maleta."
+    },
+    {
+      "coreano": "밥을 먹은 후에 커피를 마셔요.",
+      "romanizacion": "babeul meogeun hue keopireul masyeoyo.",
+      "traduccion": "Después de comer, tomo café."
+    },
+    {
+      "coreano": "자기 전에 책을 읽어요.",
+      "romanizacion": "jagi jeone chaegeul ilgeoyo.",
+      "traduccion": "Antes de dormir, leo un libro."
+    },
+    {
+      "coreano": "수업이 끝난 후에 만나요.",
+      "romanizacion": "sueobi kkeutnan hue mannayo.",
+      "traduccion": "Nos vemos después de que termine la clase."
+    }
+  ],
+  "excepciones": [
+    "-기 전에 se usa igual con cualquier raíz, sin importar la terminación.",
+    "-(으)ㄴ 후에 usa la forma de pasado: 먹은 후에, 끝난 후에.",
+    "El verbo principal puede ir en presente aunque hable del futuro: 가기 전에 전화해요."
+  ],
+  "comparacionEs": "El español dice antes de o después de más infinitivo. El coreano usa -기 전에 y -(으)ㄴ 후에.",
+  "comparacionEn": "Equivale a before doing y after doing.",
+  "comparacionZh": "El chino usa 之前 y 之后, muy parecido al coreano.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "한국에 가기 전에 한국어를 공부해요.",
+      "romanizacion": "hanguge gagi jeone hangugeoreul gongbuhaeyo.",
+      "traduccion": "Antes de ir a Corea, estudio coreano."
+    },
+    {
+      "coreano": "숙제를 한 후에 놀아요.",
+      "romanizacion": "sukjereul han hue norayo.",
+      "traduccion": "Después de hacer la tarea, juego."
+    },
+    {
+      "coreano": "출발하기 전에 전화해 주세요.",
+      "romanizacion": "chulbalhagi jeone jeonhwahae juseyo.",
+      "traduccion": "Llámeme antes de salir."
+    }
+  ],
+  "etimologia": "전 significa antes y 후, después; 기 nominaliza el verbo ante 전.",
+  "orden": 22
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "razon-eunikka",
+  "nombre": "Razón o excusa: -(으)니까",
+  "cefrLevel": "A1",
+  "formula": "raíz + -(으)니까 (porque, como, así que)",
+  "ejemplos": [
+    {
+      "coreano": "비가 오니까 우산을 가져가세요.",
+      "romanizacion": "biga onikka usaneul gajyeogaseyo.",
+      "traduccion": "Como llueve, lleve un paraguas."
+    },
+    {
+      "coreano": "바쁘니까 나중에 만나요.",
+      "romanizacion": "bappeunikka najunge mannayo.",
+      "traduccion": "Como estoy ocupado, nos vemos después."
+    },
+    {
+      "coreano": "여기는 조용하니까 좋아요.",
+      "romanizacion": "yeogineun joyonghanikka joayo.",
+      "traduccion": "Como aquí es tranquilo, me gusta."
+    },
+    {
+      "coreano": "늦었으니까 택시를 타요.",
+      "romanizacion": "neujeosseunikka taeksireul tayo.",
+      "traduccion": "Como es tarde, tomo un taxi."
+    }
+  ],
+  "excepciones": [
+    "Tras vocal se usa -니까 y tras consonante -으니까.",
+    "Expresa la razón de la frase siguiente, no una causa pasada como -아서/어서.",
+    "En pasado: 늦었으니까, de 늦다 en pasado."
+  ],
+  "comparacionEs": "El español usa porque o como. El coreano usa -(으)니까 para dar la razón de lo que sigue.",
+  "comparacionEn": "Equivale a since o because.",
+  "comparacionZh": "El chino usa 因为 o 所以; el coreano marca la razón en la terminación.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "내일 시험이 있으니까 오늘 공부해요.",
+      "romanizacion": "naeil siheomi isseunikka oneul gongbuhaeyo.",
+      "traduccion": "Como mañana hay examen, estudio hoy."
+    },
+    {
+      "coreano": "맛있으니까 많이 드세요.",
+      "romanizacion": "masisseunikka mani deuseyo.",
+      "traduccion": "Como está rico, coma bastante."
+    },
+    {
+      "coreano": "지금 바쁘니까 이따 전화해 주세요.",
+      "romanizacion": "jigeum bappeunikka itta jeonhwahae juseyo.",
+      "traduccion": "Como estoy ocupado ahora, llámeme más tarde."
+    }
+  ],
+  "etimologia": "-(으)니 marca la base de lo que sigue; 까 añade el sentido causal.",
+  "orden": 25
+}

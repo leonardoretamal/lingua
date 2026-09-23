@@ -1,0 +1,55 @@
+{
+  "slug": "plan-futuro-eul-geoyeyo",
+  "nombre": "Plan futuro: -(으)ㄹ 거예요",
+  "cefrLevel": "A1",
+  "formula": "raíz + -을 거예요 (tras consonante) o -ㄹ 거예요 (tras vocal)",
+  "ejemplos": [
+    {
+      "coreano": "내일 여행할 거예요.",
+      "romanizacion": "naeil yeohaenghal geoyeyo.",
+      "traduccion": "Mañana voy a viajar."
+    },
+    {
+      "coreano": "주말에 친구를 만날 거예요.",
+      "romanizacion": "jumare chingureul mannal geoyeyo.",
+      "traduccion": "El fin de semana me voy a encontrar con un amigo."
+    },
+    {
+      "coreano": "집에서 쉴 거예요.",
+      "romanizacion": "jibeseo swil geoyeyo.",
+      "traduccion": "Voy a descansar en casa."
+    },
+    {
+      "coreano": "뭐 먹을 거예요?",
+      "romanizacion": "mwo meogeul geoyeyo?",
+      "traduccion": "¿Qué vas a comer?"
+    }
+  ],
+  "excepciones": [
+    "Tras vocal se usa -ㄹ 거예요 y tras consonante -을 거예요.",
+    "Expresa un plan o una intención, no una promesa firme.",
+    "La pregunta se forma igual, con entonación ascendente: 갈 거예요?"
+  ],
+  "comparacionEs": "El español usa ir a más infinitivo o el futuro simple. El coreano pega -(으)ㄹ 거예요 a la raíz.",
+  "comparacionEn": "Equivale a be going to.",
+  "comparacionZh": "El chino usa 要 o 会; el coreano tiene su terminación de plan.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "내일 비가 올 거예요.",
+      "romanizacion": "naeil biga ol geoyeyo.",
+      "traduccion": "Mañana va a llover."
+    },
+    {
+      "coreano": "우리 같이 갈 거예요.",
+      "romanizacion": "uri gachi gal geoyeyo.",
+      "traduccion": "Vamos a ir juntos."
+    },
+    {
+      "coreano": "다음 주에 한국에 갈 거예요.",
+      "romanizacion": "daeum jue hanguge gal geoyeyo.",
+      "traduccion": "La próxima semana voy a ir a Corea."
+    }
+  ],
+  "etimologia": "것이다 significa ser algo; -(으)ㄹ 것 + 이에요 da el sentido de algo que va a pasar.",
+  "orden": 21
+}

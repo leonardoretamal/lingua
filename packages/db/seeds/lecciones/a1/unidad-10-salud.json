@@ -1,0 +1,440 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "salud",
+  "lecciones": [
+    {
+      "slug": "salud-1",
+      "titulo": "Me duele algo",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "dolor-apeuda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "머리가 아파요.",
+            "romanizacion": "meoriga apayo.",
+            "traduccion": "Me duele la cabeza.",
+            "nota": "La parte del cuerpo lleva 이/가.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "배가 아파요.",
+            "romanizacion": "baega apayo.",
+            "traduccion": "Me duele el estómago.",
+            "nota": "배 es estómago o barriga.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어디가 아파요?",
+            "romanizacion": "eodiga apayo?",
+            "traduccion": "¿Qué le duele?",
+            "nota": "어디 significa dónde o qué parte.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "몸이 안 좋아요.",
+            "romanizacion": "momi an joayo.",
+            "traduccion": "No me siento bien.",
+            "nota": "Forma suave de decir que estás mal.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "머리가 아파요.",
+            "opciones": ["Me duele la cabeza.", "Me duele el estómago.", "No me siento bien."],
+            "indiceCorrecto": 0,
+            "explicacion": "머리 es cabeza."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "배가 아파요.",
+            "opciones": ["Me duele el estómago.", "Me duele la cabeza.", "¿Qué le duele?"],
+            "indiceCorrecto": 0,
+            "explicacion": "배 es estómago."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "머리가 아파요.",
+                "romanizacion": "meoriga apayo.",
+                "espanol": "Me duele la cabeza."
+              },
+              {
+                "id": "p2",
+                "coreano": "배가 아파요.",
+                "romanizacion": "baega apayo.",
+                "espanol": "Me duele el estómago."
+              },
+              {
+                "id": "p3",
+                "coreano": "몸이 안 좋아요.",
+                "romanizacion": "momi an joayo.",
+                "espanol": "No me siento bien."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Me duele la cabeza.",
+            "coreano": "머리가 아파요.",
+            "romanizacion": "meoriga apayo.",
+            "pista": "La parte del cuerpo lleva 가.",
+            "explicacion": "머리 termina en vocal, así que lleva 가."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "payload": {
+            "oracionConHueco": "머리___ 아파요.",
+            "traduccion": "Me duele la cabeza.",
+            "respuesta": "가",
+            "explicacion": "Tras vocal se usa 가."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 10,
+          "payload": {
+            "traduccion": "Me duele el estómago.",
+            "palabras": ["배가", "아파요"],
+            "oracionCorrecta": "배가 아파요.",
+            "explicacion": "La parte del cuerpo es el sujeto."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "머리가 아파요.",
+            "romanizacion": "meoriga apayo.",
+            "traduccion": "Me duele la cabeza."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "배가 아파요.",
+            "romanizacion": "baega apayo.",
+            "traduccion": "Me duele el estómago."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "En la farmacia",
+            "situacion": "Le dices al farmacéutico qué te duele.",
+            "apertura": {
+              "coreano": "어디가 아파요?",
+              "romanizacion": "eodiga apayo?",
+              "traduccion": "¿Qué le duele?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo expresar dolor.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Me duele la cabeza\"?",
+                "tipo": "elegir",
+                "opciones": ["머리가 아파요.", "배가 아파요.", "몸이 안 좋아요."],
+                "respuesta": "머리가 아파요.",
+                "explicacion": "머리 es cabeza."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 배가 아파요?",
+                "tipo": "elegir",
+                "opciones": ["Me duele el estómago.", "Me duele la cabeza.", "No me siento bien."],
+                "respuesta": "Me duele el estómago.",
+                "explicacion": "배 es estómago."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Me duele la cabeza\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "머리가 아파요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 머리___ 아파요.",
+                "tipo": "escribir",
+                "respuesta": "가"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Cómo preguntas qué le duele a alguien?",
+                "tipo": "elegir",
+                "opciones": ["어디가 아파요?", "뭐 먹어요?", "어디에 가요?"],
+                "respuesta": "어디가 아파요?",
+                "explicacion": "어디가 pregunta la parte que duele."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "salud-2",
+      "titulo": "Tengo que cuidarme",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "deber-aya-eoya-doeda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "약을 먹어야 돼요.",
+            "romanizacion": "yageul meogeoya dwaeyo.",
+            "traduccion": "Tengo que tomar la medicina.",
+            "nota": "-아야/어야 돼요 expresa obligación.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "지금 가야 돼요.",
+            "romanizacion": "jigeum gaya dwaeyo.",
+            "traduccion": "Tengo que ir ahora.",
+            "nota": "가다 toma -아야 돼요.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "숙제를 해야 돼요.",
+            "romanizacion": "sukjereul haeya dwaeyo.",
+            "traduccion": "Tengo que hacer la tarea.",
+            "nota": "하다 se conjuga como 해야 돼요.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "내일 일찍 일어나야 돼요.",
+            "romanizacion": "naeil iljjik ireonaya dwaeyo.",
+            "traduccion": "Mañana tengo que levantarme temprano.",
+            "nota": "일어나다 toma -아야 돼요.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "약을 먹어야 돼요.",
+            "opciones": [
+              "Tengo que tomar la medicina.",
+              "Tengo que ir ahora.",
+              "Tengo que hacer la tarea."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-어야 돼요 marca obligación."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "지금 가야 돼요.",
+            "opciones": ["Tengo que ir ahora.", "Tengo que comer.", "Tengo que descansar."],
+            "indiceCorrecto": 0,
+            "explicacion": "가야 돼요 es tengo que ir."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "약을 먹어야 돼요.",
+                "romanizacion": "yageul meogeoya dwaeyo.",
+                "espanol": "Tengo que tomar la medicina."
+              },
+              {
+                "id": "p2",
+                "coreano": "지금 가야 돼요.",
+                "romanizacion": "jigeum gaya dwaeyo.",
+                "espanol": "Tengo que ir ahora."
+              },
+              {
+                "id": "p3",
+                "coreano": "숙제를 해야 돼요.",
+                "romanizacion": "sukjereul haeya dwaeyo.",
+                "espanol": "Tengo que hacer la tarea."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Tengo que ir ahora.",
+            "coreano": "지금 가야 돼요.",
+            "romanizacion": "jigeum gaya dwaeyo.",
+            "pista": "가다 más -아야 돼요.",
+            "explicacion": "La raíz tiene ㅏ, así que lleva -아야 돼요."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "Tener que: -아야/어야 되다",
+            "reglaFormula": "raíz + -아야 돼요 / -어야 돼요",
+            "contexto": "Decir que tienes que hacer la tarea",
+            "palabras": ["숙제를", "해야", "돼요"],
+            "oracionCorrecta": "숙제를 해야 돼요.",
+            "explicacion": "하다 se conjuga como 해야 돼요."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "payload": {
+            "oracionConHueco": "약을 먹___ 돼요.",
+            "traduccion": "Tengo que tomar la medicina.",
+            "respuesta": "어야",
+            "explicacion": "먹다 tiene vocal ㅓ, así que lleva -어야 돼요."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "약을 먹어야 돼요.",
+            "romanizacion": "yageul meogeoya dwaeyo.",
+            "traduccion": "Tengo que tomar la medicina."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "지금 가야 돼요.",
+            "romanizacion": "jigeum gaya dwaeyo.",
+            "traduccion": "Tengo que ir ahora."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Obligaciones del día",
+            "situacion": "Cuentas qué tienes que hacer hoy.",
+            "apertura": {
+              "coreano": "오늘 뭐 해야 돼요?",
+              "romanizacion": "oneul mwo haeya dwaeyo?",
+              "traduccion": "¿Qué tienes que hacer hoy?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo expresar obligación.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Tengo que ir ahora\"?",
+                "tipo": "elegir",
+                "opciones": ["지금 가야 돼요.", "지금 가요.", "지금 갔어요."],
+                "respuesta": "지금 가야 돼요.",
+                "explicacion": "-아야 돼요 marca obligación."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 숙제를 해야 돼요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Tengo que hacer la tarea.",
+                  "Tengo que tomar medicina.",
+                  "Tengo que descansar."
+                ],
+                "respuesta": "Tengo que hacer la tarea.",
+                "explicacion": "해야 돼요 viene de 하다."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Tengo que tomar la medicina\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "약을 먹어야 돼요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 약을 먹___ 돼요.",
+                "tipo": "escribir",
+                "respuesta": "어야"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Cómo se conjuga 하다 con esta regla?",
+                "tipo": "elegir",
+                "opciones": ["해야 돼요", "하야 돼요", "해어야 돼요"],
+                "respuesta": "해야 돼요",
+                "explicacion": "하다 se contrae a 해야 돼요."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

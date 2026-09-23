@@ -1,0 +1,55 @@
+{
+  "slug": "a-alguien-ege-hante",
+  "nombre": "A alguien: 에게 y 한테",
+  "cefrLevel": "A1",
+  "formula": "persona + 에게 / 한테 + verbo (dar, decir, escribir a alguien)",
+  "ejemplos": [
+    {
+      "coreano": "친구에게 선물을 줬어요.",
+      "romanizacion": "chinguege seonmureul jwosseoyo.",
+      "traduccion": "Le di un regalo a un amigo."
+    },
+    {
+      "coreano": "선생님께 물어봤어요.",
+      "romanizacion": "seonsaengnimkke mureobwassoyo.",
+      "traduccion": "Le pregunté al profesor."
+    },
+    {
+      "coreano": "동생한테 전화했어요.",
+      "romanizacion": "dongsaenghante jeonhwahaesseoyo.",
+      "traduccion": "Llamé a mi hermano menor."
+    },
+    {
+      "coreano": "누구에게 줬어요?",
+      "romanizacion": "nuguege jwosseoyo?",
+      "traduccion": "¿A quién se lo dio?"
+    }
+  ],
+  "excepciones": [
+    "에게 es más formal y 한테 más coloquial; significan lo mismo.",
+    "Con personas mayores o de respeto se usa 께: 선생님께.",
+    "El objeto que se da lleva 을/를: 선물을 줬어요."
+  ],
+  "comparacionEs": "El español usa a o le (darle a alguien). El coreano marca la persona con 에게 o 한테.",
+  "comparacionEn": "Equivale a to someone o give someone.",
+  "comparacionZh": "El chino usa 给 más la persona; el coreano usa una partícula después de la persona.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "부모님께 편지를 썼어요.",
+      "romanizacion": "bumonimkke pyeonjireul sseosseoyo.",
+      "traduccion": "Le escribí una carta a mis padres."
+    },
+    {
+      "coreano": "친구에게 이메일을 보냈어요.",
+      "romanizacion": "chinguege imeireul bonaesseoyo.",
+      "traduccion": "Le envié un correo a un amigo."
+    },
+    {
+      "coreano": "저에게 말해 주세요.",
+      "romanizacion": "jeoege malhae juseyo.",
+      "traduccion": "Dígame a mí, por favor."
+    }
+  ],
+  "etimologia": "에게 y 한테 marcan el destinatario de una acción; 께 es su forma honorífica.",
+  "orden": 26
+}

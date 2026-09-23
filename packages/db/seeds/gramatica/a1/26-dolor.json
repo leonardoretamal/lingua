@@ -1,0 +1,55 @@
+{
+  "slug": "dolor-apeuda",
+  "nombre": "Expresar dolor: 아프다 y 몸",
+  "cefrLevel": "A1",
+  "formula": "parte del cuerpo + 이/가 아파요 (me duele)",
+  "ejemplos": [
+    {
+      "coreano": "머리가 아파요.",
+      "romanizacion": "meoriga apayo.",
+      "traduccion": "Me duele la cabeza."
+    },
+    {
+      "coreano": "배가 아파요.",
+      "romanizacion": "baega apayo.",
+      "traduccion": "Me duele el estómago."
+    },
+    {
+      "coreano": "어디가 아파요?",
+      "romanizacion": "eodiga apayo?",
+      "traduccion": "¿Qué le duele?"
+    },
+    {
+      "coreano": "몸이 안 좋아요.",
+      "romanizacion": "momi an joayo.",
+      "traduccion": "No me siento bien."
+    }
+  ],
+  "excepciones": [
+    "La parte del cuerpo lleva 이/가: 머리가 아파요.",
+    "아프다 es irregular: 아파요, 아팠어요.",
+    "몸이 안 좋아요 es una forma suave de decir que no te sientes bien."
+  ],
+  "comparacionEs": "El español dice me duele la cabeza, con el posesivo. El coreano marca la parte del cuerpo como sujeto: 머리가 아파요.",
+  "comparacionEn": "Equivale a my head hurts.",
+  "comparacionZh": "El chino usa 疼 (doler) con la parte del cuerpo como tema, parecido al coreano.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "감기에 걸렸어요.",
+      "romanizacion": "gamgie geollyeosseoyo.",
+      "traduccion": "Me resfrié."
+    },
+    {
+      "coreano": "약국이 어디에 있어요?",
+      "romanizacion": "yakgugi eodie isseoyo?",
+      "traduccion": "¿Dónde hay una farmacia?"
+    },
+    {
+      "coreano": "머리가 아파서 쉬고 싶어요.",
+      "romanizacion": "meoriga apaseo swigo sipeoyo.",
+      "traduccion": "Me duele la cabeza, así que quiero descansar."
+    }
+  ],
+  "etimologia": "아프다 significa doler o estar enfermo; 몸 es el cuerpo.",
+  "orden": 23
+}

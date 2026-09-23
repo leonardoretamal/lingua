@@ -1,0 +1,462 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "reuniones-y-regalos",
+  "lecciones": [
+    {
+      "slug": "reunion-1",
+      "titulo": "Quedamos porque...",
+      "dificultad": 3,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "razon-eunikka",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "바쁘니까 나중에 만나요.",
+            "romanizacion": "bappeunikka najunge mannayo.",
+            "traduccion": "Como estoy ocupado, nos vemos después.",
+            "nota": "-(으)니까 da la razón de lo que sigue.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "여기는 조용하니까 좋아요.",
+            "romanizacion": "yeogineun joyonghanikka joayo.",
+            "traduccion": "Como aquí es tranquilo, me gusta.",
+            "nota": "조용하다 es tranquilo.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "늦었으니까 택시를 타요.",
+            "romanizacion": "neujeosseunikka taeksireul tayo.",
+            "traduccion": "Como es tarde, tomo un taxi.",
+            "nota": "늦다 en pasado es 늦었으니까.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 오니까 우산을 가져가세요.",
+            "romanizacion": "biga onikka usaneul gajyeogaseyo.",
+            "traduccion": "Como llueve, lleve un paraguas.",
+            "nota": "가져가다 es llevar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "바쁘니까 나중에 만나요.",
+            "opciones": [
+              "Como estoy ocupado, nos vemos después.",
+              "Como es tarde, tomo un taxi.",
+              "Como aquí es tranquilo, me gusta."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-니까 da la razón."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "늦었으니까 택시를 타요.",
+            "opciones": [
+              "Como es tarde, tomo un taxi.",
+              "Como estoy ocupado, nos vemos después.",
+              "Como llueve, llevo paraguas."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "늦었으니까 es como es tarde."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "바쁘니까 나중에 만나요.",
+                "romanizacion": "bappeunikka najunge mannayo.",
+                "espanol": "Como estoy ocupado, nos vemos después."
+              },
+              {
+                "id": "p2",
+                "coreano": "여기는 조용하니까 좋아요.",
+                "romanizacion": "yeogineun joyonghanikka joayo.",
+                "espanol": "Como aquí es tranquilo, me gusta."
+              },
+              {
+                "id": "p3",
+                "coreano": "늦었으니까 택시를 타요.",
+                "romanizacion": "neujeosseunikka taeksireul tayo.",
+                "espanol": "Como es tarde, tomo un taxi."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Como es tarde, tomo un taxi.",
+            "coreano": "늦었으니까 택시를 타요.",
+            "romanizacion": "neujeosseunikka taeksireul tayo.",
+            "pista": "늦다 en pasado más -(으)니까.",
+            "explicacion": "El pasado 늦었- toma -으니까."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "Razón o excusa: -(으)니까",
+            "reglaFormula": "raíz + -(으)니까",
+            "contexto": "Decir que como estás ocupado, se ven después",
+            "palabras": ["바쁘니까", "나중에", "만나요"],
+            "oracionCorrecta": "바쁘니까 나중에 만나요.",
+            "explicacion": "바쁘다 termina en vocal, así que lleva 니까."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "payload": {
+            "oracionConHueco": "여기는 조용하___ 좋아요.",
+            "traduccion": "Como aquí es tranquilo, me gusta.",
+            "respuesta": "니까",
+            "explicacion": "Tras vocal se usa 니까."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "바쁘니까 나중에 만나요.",
+            "romanizacion": "bappeunikka najunge mannayo.",
+            "traduccion": "Como estoy ocupado, nos vemos después."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "늦었으니까 택시를 타요.",
+            "romanizacion": "neujeosseunikka taeksireul tayo.",
+            "traduccion": "Como es tarde, tomo un taxi."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Cambiar un plan",
+            "situacion": "Explicas por qué cambias una cita.",
+            "apertura": {
+              "coreano": "오늘 만날 수 있어요?",
+              "romanizacion": "oneul mannal su isseoyo?",
+              "traduccion": "¿Podemos vernos hoy?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo dar una razón.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Como estoy ocupado, nos vemos después\"?",
+                "tipo": "elegir",
+                "opciones": ["바쁘니까 나중에 만나요.", "바쁘지만 만나요.", "바쁘고 만나요."],
+                "respuesta": "바쁘니까 나중에 만나요.",
+                "explicacion": "-(으)니까 da la razón."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 늦었으니까 택시를 타요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como es tarde, tomo un taxi.",
+                  "Aunque es tarde, tomo un taxi.",
+                  "Es tarde y tomo un taxi."
+                ],
+                "respuesta": "Como es tarde, tomo un taxi.",
+                "explicacion": "으니까 marca la causa."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Como aquí es tranquilo, me gusta\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "여기는 조용하니까 좋아요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 여기는 조용하___ 좋아요.",
+                "tipo": "escribir",
+                "respuesta": "니까"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué forma se usa tras consonante?",
+                "tipo": "elegir",
+                "opciones": ["으니까", "니까", "으러"],
+                "respuesta": "으니까",
+                "explicacion": "Tras consonante se usa 으니까."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "reunion-2",
+      "titulo": "Un regalo para alguien",
+      "dificultad": 3,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "a-alguien-ege-hante",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "친구에게 선물을 줬어요.",
+            "romanizacion": "chinguege seonmureul jwosseoyo.",
+            "traduccion": "Le di un regalo a un amigo.",
+            "nota": "에게 marca el destinatario.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "선생님께 물어봤어요.",
+            "romanizacion": "seonsaengnimkke mureobwassoyo.",
+            "traduccion": "Le pregunté al profesor.",
+            "nota": "Con respeto se usa 께.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "동생한테 전화했어요.",
+            "romanizacion": "dongsaenghante jeonhwahaesseoyo.",
+            "traduccion": "Llamé a mi hermano menor.",
+            "nota": "한테 es la forma coloquial de 에게.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "누구에게 줬어요?",
+            "romanizacion": "nuguege jwosseoyo?",
+            "traduccion": "¿A quién se lo dio?",
+            "nota": "누구 es quién.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "친구에게 선물을 줬어요.",
+            "opciones": [
+              "Le di un regalo a un amigo.",
+              "Le pregunté al profesor.",
+              "Llamé a mi hermano."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "에게 marca a quién."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "동생한테 전화했어요.",
+            "opciones": [
+              "Llamé a mi hermano menor.",
+              "Le di un regalo.",
+              "Le pregunté al profesor."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "한테 es a alguien en habla diaria."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "친구에게 선물을 줬어요.",
+                "romanizacion": "chinguege seonmureul jwosseoyo.",
+                "espanol": "Le di un regalo a un amigo."
+              },
+              {
+                "id": "p2",
+                "coreano": "선생님께 물어봤어요.",
+                "romanizacion": "seonsaengnimkke mureobwassoyo.",
+                "espanol": "Le pregunté al profesor."
+              },
+              {
+                "id": "p3",
+                "coreano": "동생한테 전화했어요.",
+                "romanizacion": "dongsaenghante jeonhwahaesseoyo.",
+                "espanol": "Llamé a mi hermano menor."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "Le di un regalo a un amigo.",
+            "coreano": "친구에게 선물을 줬어요.",
+            "romanizacion": "chinguege seonmureul jwosseoyo.",
+            "pista": "친구 más 에게.",
+            "explicacion": "에게 marca el destinatario del regalo."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "payload": {
+            "reglaNombre": "A alguien: 에게 y 한테",
+            "reglaFormula": "persona + 에게 / 한테 + verbo",
+            "contexto": "Decir que llamaste a tu hermano menor",
+            "palabras": ["동생한테", "전화했어요"],
+            "oracionCorrecta": "동생한테 전화했어요.",
+            "explicacion": "한테 es coloquial; 에게, más formal."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "payload": {
+            "oracionConHueco": "친구___ 선물을 줬어요.",
+            "traduccion": "Le di un regalo a un amigo.",
+            "respuesta": "에게",
+            "explicacion": "에게 marca a quién se da algo."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "payload": {
+            "coreano": "친구에게 선물을 줬어요.",
+            "romanizacion": "chinguege seonmureul jwosseoyo.",
+            "traduccion": "Le di un regalo a un amigo."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "payload": {
+            "coreano": "동생한테 전화했어요.",
+            "romanizacion": "dongsaenghante jeonhwahaesseoyo.",
+            "traduccion": "Llamé a mi hermano menor."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 13,
+          "payload": {
+            "tema": "Comprar un regalo",
+            "situacion": "Hablas de a quién le vas a dar un regalo.",
+            "apertura": {
+              "coreano": "누구에게 선물을 줄 거예요?",
+              "romanizacion": "nuguege seonmureul jul geoyeyo?",
+              "traduccion": "¿A quién le vas a dar un regalo?"
+            },
+            "minimoIntercambios": 2
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "payload": {
+            "instrucciones": "Repasa cómo decir a quién.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Cómo dices \"Le di un regalo a un amigo\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "친구에게 선물을 줬어요.",
+                  "친구가 선물을 줬어요.",
+                  "친구를 선물했어요."
+                ],
+                "respuesta": "친구에게 선물을 줬어요.",
+                "explicacion": "에게 marca el destinatario."
+              },
+              {
+                "id": "p2",
+                "enunciado": "¿Qué significa 동생한테 전화했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Llamé a mi hermano menor.",
+                  "Mi hermano me llamó.",
+                  "Le di un regalo a mi hermano."
+                ],
+                "respuesta": "Llamé a mi hermano menor.",
+                "explicacion": "한테 marca a quién llamé."
+              },
+              {
+                "id": "p3",
+                "enunciado": "Escribe \"Le pregunté al profesor\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "선생님께 물어봤어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 친구___ 선물을 줬어요.",
+                "tipo": "escribir",
+                "respuesta": "에게"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué partícula se usa con respeto para una persona mayor?",
+                "tipo": "elegir",
+                "opciones": ["께", "한테", "를"],
+                "respuesta": "께",
+                "explicacion": "께 es la forma honorífica de 에게."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

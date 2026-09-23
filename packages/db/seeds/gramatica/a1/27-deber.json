@@ -1,0 +1,55 @@
+{
+  "slug": "deber-aya-eoya-doeda",
+  "nombre": "Tener que: -아야/어야 되다",
+  "cefrLevel": "A1",
+  "formula": "raíz + -아야 돼요 / -어야 돼요 (tengo que, debo)",
+  "ejemplos": [
+    {
+      "coreano": "약을 먹어야 돼요.",
+      "romanizacion": "yageul meogeoya dwaeyo.",
+      "traduccion": "Tengo que tomar la medicina."
+    },
+    {
+      "coreano": "지금 가야 돼요.",
+      "romanizacion": "jigeum gaya dwaeyo.",
+      "traduccion": "Tengo que ir ahora."
+    },
+    {
+      "coreano": "숙제를 해야 돼요.",
+      "romanizacion": "sukjereul haeya dwaeyo.",
+      "traduccion": "Tengo que hacer la tarea."
+    },
+    {
+      "coreano": "내일 일찍 일어나야 돼요.",
+      "romanizacion": "naeil iljjik ireonaya dwaeyo.",
+      "traduccion": "Mañana tengo que levantarme temprano."
+    }
+  ],
+  "excepciones": [
+    "Tras vocal ㅏ o ㅗ se usa -아야 돼요; con otras vocales, -어야 돼요.",
+    "Los verbos 하다 se conjugan como 해야 돼요.",
+    "La forma negativa es -면 안 돼요 (no se puede, no debes)."
+  ],
+  "comparacionEs": "El español usa tener que o deber. El coreano pega -아야/어야 돼요 a la raíz.",
+  "comparacionEn": "Equivale a have to o must.",
+  "comparacionZh": "El chino usa 得 o 必须; el coreano marca la obligación en la terminación.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "여기에서 담배를 피우면 안 돼요.",
+      "romanizacion": "yeogieseo dambaereul piumyeon an dwaeyo.",
+      "traduccion": "Aquí no se puede fumar."
+    },
+    {
+      "coreano": "오늘 안에 끝내야 돼요.",
+      "romanizacion": "oneul ane kkeutnaeya dwaeyo.",
+      "traduccion": "Tengo que terminarlo hoy."
+    },
+    {
+      "coreano": "우리는 지금 출발해야 돼요.",
+      "romanizacion": "urineun jigeum chulbalhaeya dwaeyo.",
+      "traduccion": "Tenemos que salir ahora."
+    }
+  ],
+  "etimologia": "되다 significa llegar a ser o funcionar; -아야/어야 돼요 es solo funciona si haces esto, es decir, tienes que.",
+  "orden": 24
+}
