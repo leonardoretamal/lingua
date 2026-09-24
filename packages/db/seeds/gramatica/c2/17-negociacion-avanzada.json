@@ -1,0 +1,39 @@
+{
+  "slug": "c2-negociacion-avanzada",
+  "nombre": "Negociación avanzada",
+  "cefrLevel": "C2",
+  "formula": "condicionales de cortesía + propuestas graduales + concesiones",
+  "orden": 17,
+  "ejemplos": [
+    {
+      "coreano": "그렇게 하시면 저희도 맞춰 드릴 수 있습니다.",
+      "romanizacion": "geureoke hasimyeon jeohuido matchwo deuril su itseumnida",
+      "traduccion": "Si lo hacen así, nosotros también podemos ajustarnos."
+    },
+    {
+      "coreano": "이 정도면 양쪽 모두 만족할 만합니다.",
+      "romanizacion": "i jeongdomyeon yangjjok modu manjokhal manhamnida",
+      "traduccion": "A este nivel, ambas partes pueden quedar satisfechas."
+    },
+    {
+      "coreano": "저희 입장에서는 조금 어렵지만 검토해 보겠습니다.",
+      "romanizacion": "jeohui ipjangeseoneun jogeum eoryeopjiman geomtohae bogetseumnida",
+      "traduccion": "Desde nuestra posición es algo difícil, pero lo revisaremos."
+    }
+  ],
+  "excepciones": [
+    "Se evita el rechazo directo; se ofrecen alternativas.",
+    "El condicional y 드리다 suavizan la propuesta.",
+    "El tono profesional mantiene el respeto mutuo."
+  ],
+  "comparacionEs": "Es la negociación diplomática del español, con concesiones y rodeos.",
+  "comparacionEn": "Advanced negotiation Korean with hedged proposals and concessions.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "다른 방안도 함께 고려해 보시는 게 어떨까요?",
+      "romanizacion": "dareun bangando hamkke goryeohae bosineun ge eotteolkkayo",
+      "traduccion": "¿Qué tal si consideramos también otra opción?"
+    }
+  ],
+  "etimologia": "El registro de negociación combina honoríficos, condicionales y propuestas indirectas."
+}

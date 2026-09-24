@@ -1,0 +1,39 @@
+{
+  "slug": "c2-sinonimos-registro",
+  "nombre": "Sinónimos según el registro",
+  "cefrLevel": "C2",
+  "formula": "elegir entre 영향/여파/파장, 좋다/훌륭하다/탁월하다 según el tono",
+  "orden": 22,
+  "ejemplos": [
+    {
+      "coreano": "그 결정은 경제에 큰 영향을 주었다.",
+      "romanizacion": "geu gyeoljeongeun gyeongjee keun yeonghyangeul jueotda",
+      "traduccion": "Esa decisión tuvo gran influencia en la economía (neutro)."
+    },
+    {
+      "coreano": "그 사건의 여파가 아직 남아 있다.",
+      "romanizacion": "geu sageonui yeopaga ajik nama itda",
+      "traduccion": "La secuela de ese incidente aún permanece (más formal)."
+    },
+    {
+      "coreano": "그의 발언은 파장을 일으켰다.",
+      "romanizacion": "geuui baleoneun pajangeul ireukyeotda",
+      "traduccion": "Su declaración provocó una gran repercusión (periodístico)."
+    }
+  ],
+  "excepciones": [
+    "El significado es cercano; cambia el matiz y el registro.",
+    "Los textos formales prefieren 여파 y 파장.",
+    "Elegir el sinónimo preciso es marca de dominio."
+  ],
+  "comparacionEs": "Es elegir entre consecuencia, secuela y repercusión en español.",
+  "comparacionEn": "Mastery-level synonym selection according to register and collocation.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그의 성과는 탁월하다고 평가된다.",
+      "romanizacion": "geuui seonggwaneun takwolhadago pyeonggadoenda",
+      "traduccion": "Se evalúa su logro como sobresaliente."
+    }
+  ],
+  "etimologia": "여파 y 파장 son sino-coreanos cultos; 영향 es el término general."
+}

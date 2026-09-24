@@ -1,0 +1,39 @@
+{
+  "slug": "c2-inversion-estilistica",
+  "nombre": "Inversión estilística (도치)",
+  "cefrLevel": "C2",
+  "formula": "alterar el orden SOV para dar énfasis, ritmo o suspenso",
+  "orden": 5,
+  "ejemplos": [
+    {
+      "coreano": "아름답구나, 이 세상은.",
+      "romanizacion": "areumdapguna, i sesangeun",
+      "traduccion": "Qué hermoso, este mundo."
+    },
+    {
+      "coreano": "간다, 나는.",
+      "romanizacion": "ganda, naneun",
+      "traduccion": "Me voy, yo."
+    },
+    {
+      "coreano": "조용히, 아주 조용히, 문이 열렸다.",
+      "romanizacion": "joyonghi, aju joyonghi, muni yeollyeotda",
+      "traduccion": "En silencio, muy en silencio, la puerta se abrió."
+    }
+  ],
+  "excepciones": [
+    "Es propio de poesía, letras de canciones y prosa literaria.",
+    "En el habla normal no se invierte el orden.",
+    "Busca énfasis, ritmo o efecto emocional."
+  ],
+  "comparacionEs": "Es la hipérbaton o inversión del español literario.",
+  "comparacionEn": "Stylistic inversion of the usual word order for emphasis or rhythm.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "흘러간다, 세월이.",
+      "romanizacion": "heulleoganda, sewori",
+      "traduccion": "Pasa, el tiempo."
+    }
+  ],
+  "etimologia": "도치 viene del chino 倒置 (colocar al revés): el orden se invierte con intención estética."
+}

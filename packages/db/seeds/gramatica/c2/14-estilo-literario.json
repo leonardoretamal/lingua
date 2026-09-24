@@ -1,0 +1,39 @@
+{
+  "slug": "c2-estilo-literario",
+  "nombre": "Estilo literario (literatura)",
+  "cefrLevel": "C2",
+  "formula": "한다체 narrativo, punto de vista y 문체 통일 (coherencia de estilo)",
+  "orden": 14,
+  "ejemplos": [
+    {
+      "coreano": "그는 문을 열었다. 바람이 불어왔다.",
+      "romanizacion": "geuneun muneul yeoreotda. barami bureowatda",
+      "traduccion": "Abrió la puerta. Entró el viento."
+    },
+    {
+      "coreano": "나는 그를 보았다. 그리고 아무 말도 하지 못했다.",
+      "romanizacion": "naneun geureul boatda. geurigo amu maldo haji mot haetda",
+      "traduccion": "Lo vi. Y no pude decir nada."
+    },
+    {
+      "coreano": "그날 밤, 별이 쏟아졌다.",
+      "romanizacion": "geunal bam, byeori ssodajyeotda",
+      "traduccion": "Aquella noche, cayeron estrellas."
+    }
+  ],
+  "excepciones": [
+    "La narración literaria usa 한다체 o 했다체 de forma constante.",
+    "El punto de vista (1.ª o 3.ª persona) se mantiene.",
+    "Las terminaciones poéticas -아/어라, -노라 aparecen en verso."
+  ],
+  "comparacionEs": "Es el narrador literario del español, con un tiempo y voz sostenidos.",
+  "comparacionEn": "Literary register: narrative tense, point of view and stylistic consistency.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "시간은 흘렀고, 기억은 남았다.",
+      "romanizacion": "siganeun heulleotgo, gieogeun namatda",
+      "traduccion": "El tiempo pasó, y quedó el recuerdo."
+    }
+  ],
+  "etimologia": "문체 통일 significa mantener el mismo estilo a lo largo de toda la obra."
+}

@@ -1,0 +1,402 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "ironia-y-matices",
+  "lecciones": [
+    {
+      "slug": "c2-matices-1-enfasis",
+      "titulo": "El énfasis exacto",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-enfasis-clasico",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이것이야말로 진정한 우정이다.",
+            "romanizacion": "igeosiyamallo jinjeonghan ujeongida",
+            "traduccion": "Esto es precisamente la verdadera amistad.",
+            "nota": "이야말로 refuerza el elemento."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "노력이라야 성공할 수 있다.",
+            "romanizacion": "noryeogiraya seonggonghal su itda",
+            "traduccion": "Solo con esfuerzo se puede triunfar.",
+            "nota": "이라야 = solo si."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "신뢰야말로 모든 관계의 기초다.",
+            "romanizacion": "sinnoeyamallo modeun gwangyeui gichoda",
+            "traduccion": "La confianza es precisamente la base de toda relación.",
+            "nota": "Énfasis solemne."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 사람이야말로 진짜 전문가다.",
+            "opciones": [
+              "Esa persona es precisamente el verdadero experto.",
+              "Esa persona no sabe nada.",
+              "Cualquiera es experto."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Énfasis con 이야말로."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "건강이라야 행복도 있다.",
+            "opciones": [
+              "Solo con salud hay también felicidad.",
+              "La salud no importa.",
+              "La felicidad es imposible."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "이라야 = condición exclusiva."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "이것이야말로",
+                "romanizacion": "igeosiyamallo",
+                "espanol": "esto precisamente"
+              },
+              {
+                "id": "p2",
+                "coreano": "노력이라야",
+                "romanizacion": "noryeogiraya",
+                "espanol": "solo con esfuerzo"
+              },
+              {
+                "id": "p3",
+                "coreano": "신뢰야말로",
+                "romanizacion": "sinnoeyamallo",
+                "espanol": "la confianza precisamente"
+              },
+              {
+                "id": "p4",
+                "coreano": "건강이라야",
+                "romanizacion": "geongangiraya",
+                "espanol": "solo con salud"
+              }
+            ],
+            "explicacion": "(이)야말로 e 이라야."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "이것이___ 진정한 우정이다.",
+            "traduccion": "Esto es precisamente la verdadera amistad.",
+            "respuesta": "야말로",
+            "alternativas": ["야말로"],
+            "explicacion": "이것 + 이야말로."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "La confianza es precisamente la base de toda relación.",
+            "coreano": "신뢰야말로 모든 관계의 기초다.",
+            "romanizacion": "sinnoeyamallo modeun gwangyeui gichoda",
+            "pista": "신뢰 + 야말로."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Editorial",
+            "texto": "신뢰야말로 사회를 지탱하는 힘입니다.\n법이라야 질서가 유지됩니다.\n그러나 결국 사람이야말로 가장 중요합니다.",
+            "traduccion": "La confianza es precisamente la fuerza que sostiene la sociedad.\nSolo con leyes se mantiene el orden.\nPero al final, precisamente las personas son lo más importante.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué sostiene la sociedad?",
+                "opciones": ["La confianza", "El dinero", "La tecnología"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 신뢰야말로 사회를 지탱하는 힘입니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué es lo más importante al final?",
+                "opciones": ["Las personas", "Las leyes", "El orden"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 사람이야말로 가장 중요합니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa (이)야말로 e 이라야.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이것이야말로 진정한 우정이다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esto es precisamente la verdadera amistad.",
+                  "Esto no es amistad.",
+                  "La amistad no existe."
+                ],
+                "respuesta": "Esto es precisamente la verdadera amistad.",
+                "explicacion": "Énfasis."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 노력___ 성공할 수 있다",
+                "tipo": "escribir",
+                "respuesta": "이라야",
+                "explicacion": "이라야 = solo si."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe La confianza es precisamente la base de toda relación en coreano",
+                "tipo": "escribir",
+                "respuesta": "신뢰야말로 모든 관계의 기초다.",
+                "explicacion": "신뢰 + 야말로."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase con énfasis correcto",
+                "tipo": "elegir",
+                "opciones": [
+                  "사람이야말로 가장 중요합니다.",
+                  "사람이 가장 중요합니다야말로.",
+                  "사람야말로 가장 중요합니다."
+                ],
+                "respuesta": "사람이야말로 가장 중요합니다.",
+                "explicacion": "이야말로 tras consonante."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-matices-2-fingir",
+      "titulo": "Fingir y aparentar",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-pretexto-cheok",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 모르는 척했다.",
+            "romanizacion": "geuneun moreuneun cheokhaetda",
+            "traduccion": "Fingió no saber.",
+            "nota": "-는 척하다 = fingir."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "자는 척하지 마세요.",
+            "romanizacion": "janeun cheokhaji maseyo",
+            "traduccion": "No finja dormir.",
+            "nota": "자다 + -는 척하다."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그녀는 아는 척을 잘한다.",
+            "romanizacion": "geunyeoneun aneun cheogeul jalhanda",
+            "traduccion": "Ella finge saber muy bien.",
+            "nota": "아는 척 = fingir saber."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아무 일도 없는 척했다.",
+            "opciones": ["Fingió que no pasaba nada.", "Contó todo.", "Lloró."],
+            "indiceCorrecto": 0,
+            "explicacion": "-(으)ㄴ 척하다 con adjetivo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 바쁜 척을 했다.",
+            "opciones": ["Fingió estar ocupado.", "Estaba realmente ocupado.", "No hizo nada."],
+            "indiceCorrecto": 0,
+            "explicacion": "Apariencia deliberada."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "모르는 척",
+                "romanizacion": "moreuneun cheok",
+                "espanol": "fingir no saber"
+              },
+              {
+                "id": "p2",
+                "coreano": "자는 척",
+                "romanizacion": "janeun cheok",
+                "espanol": "fingir dormir"
+              },
+              {
+                "id": "p3",
+                "coreano": "아는 척",
+                "romanizacion": "aneun cheok",
+                "espanol": "fingir saber"
+              },
+              {
+                "id": "p4",
+                "coreano": "바쁜 척",
+                "romanizacion": "bappeun cheok",
+                "espanol": "fingir estar ocupado"
+              }
+            ],
+            "explicacion": "-는 척하다 y -(으)ㄴ 척하다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "그는 모르는 ___ 했다.",
+            "traduccion": "Fingió no saber.",
+            "respuesta": "척",
+            "alternativas": ["척"],
+            "explicacion": "모르는 척하다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Fingió que no pasaba nada.",
+            "coreano": "아무 일도 없는 척했다.",
+            "romanizacion": "amu ildo eomneun cheokhaetda",
+            "pista": "없다 + -는 척하다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Apariencias",
+            "texto": "그는 아무 일도 없는 척했습니다.\n그러나 사실은 많이 힘들어했습니다.\n사람들은 자주 강한 척을 합니다.",
+            "traduccion": "Fingió que no pasaba nada.\nPero en realidad lo pasaba muy mal.\nLa gente a menudo finge ser fuerte.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué fingió él?",
+                "opciones": ["Que no pasaba nada", "Que era feliz", "Que ganó dinero"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 아무 일도 없는 척했습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hacen a menudo las personas?",
+                "opciones": ["Fingir ser fuertes", "Llorar", "Gritar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 강한 척을 합니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -는 척하다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 그는 모르는 척했다?",
+                "tipo": "elegir",
+                "opciones": ["Fingió no saber.", "No sabía nada.", "Lo aprendió."],
+                "respuesta": "Fingió no saber.",
+                "explicacion": "Apariencia deliberada."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 자는 ___ 하지 마세요",
+                "tipo": "escribir",
+                "respuesta": "척",
+                "explicacion": "-는 척하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Fingió estar ocupado en coreano",
+                "tipo": "escribir",
+                "respuesta": "그는 바쁜 척을 했다.",
+                "explicacion": "바쁘다 + -(으)ㄴ 척."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "아무 일도 없는 척했다.",
+                  "아무 일도 없은 척했다.",
+                  "아무 일도 없기 척했다."
+                ],
+                "respuesta": "아무 일도 없는 척했다.",
+                "explicacion": "없다 + -는 척하다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

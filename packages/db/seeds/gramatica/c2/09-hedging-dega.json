@@ -1,0 +1,39 @@
+{
+  "slug": "c2-hedging-dega",
+  "nombre": "Matizar: -는 데가 있다",
+  "cefrLevel": "C2",
+  "formula": "verbo o adjetivo + -는 데가 있다 = hay algo de, tiene su lado",
+  "orden": 9,
+  "ejemplos": [
+    {
+      "coreano": "그는 고집스러운 데가 있다.",
+      "romanizacion": "geuneun gojipseureoun dega itda",
+      "traduccion": "Tiene algo de obstinado."
+    },
+    {
+      "coreano": "이 계획은 위험한 데가 있어요.",
+      "romanizacion": "i gyehoekeun wiheomhan dega isseoyo",
+      "traduccion": "Este plan tiene algo de riesgoso."
+    },
+    {
+      "coreano": "그녀는 자기만의 방식이 있는 데가 있다.",
+      "romanizacion": "geunyeoneun jagimanui bangsigi inneun dega itda",
+      "traduccion": "Ella tiene su propio modo de hacer las cosas."
+    }
+  ],
+  "excepciones": [
+    "Suaviza una afirmación, dejándola abierta.",
+    "No es una crítica directa, sino un matiz.",
+    "Con adjetivos se usa -(으)ㄴ 데가 있다."
+  ],
+  "comparacionEs": "Es el tiene algo de o hay algo en él del español, con cautela.",
+  "comparacionEn": "A hedging expression: there is something of, to some extent.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그 의견도 일리가 있는 데가 있습니다.",
+      "romanizacion": "geu uigyeondo illiga inneun dega itseumnida",
+      "traduccion": "Esa opinión también tiene algo de razón."
+    }
+  ],
+  "etimologia": "데 significa lugar o aspecto; -는 데가 있다 señala un aspecto parcial."
+}

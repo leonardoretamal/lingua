@@ -1,0 +1,39 @@
+{
+  "slug": "c2-referencia-tematica",
+  "nombre": "Cadena temática en el discurso",
+  "cefrLevel": "C2",
+  "formula": "mantener el tema con 은/는 a lo largo de varios enunciados",
+  "orden": 7,
+  "ejemplos": [
+    {
+      "coreano": "이 문제는 복잡하다. 그것은 여러 원인이 있기 때문이다. 그래서 해결이 어렵다.",
+      "romanizacion": "i munjeneun bokjaphada. geugeoseun yeoreo wonini itgi ttaemunida. geuraeseo haegyeori eoryeopda",
+      "traduccion": "Este problema es complejo. Eso se debe a que tiene varias causas. Por eso es difícil resolverlo."
+    },
+    {
+      "coreano": "그는 성실하다. 그러나 그는 때때로 서두른다.",
+      "romanizacion": "geuneun seongsilhada. geureona geuneun ttaettaero seodureunda",
+      "traduccion": "Él es diligente. Sin embargo, a veces se apura."
+    },
+    {
+      "coreano": "한국어는 어렵다. 하지만 그 매력도 크다.",
+      "romanizacion": "hangugeoneun eoryeopda. hajiman geu maeryeokdo keuda",
+      "traduccion": "El coreano es difícil. Pero su encanto también es grande."
+    }
+  ],
+  "excepciones": [
+    "El tema marcado con 은/는 se mantiene o se retoma.",
+    "Los conectores (그러나, 그래서, 따라서) enlazan los enunciados.",
+    "Es clave en la escritura argumentativa extensa."
+  ],
+  "comparacionEs": "Es la progresión temática del español, manteniendo el tema con marcadores.",
+  "comparacionEn": "Topic-chain maintenance across a long discourse, using 은/는 and connectors.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "인구 문제는 심각하다. 이는 경제에도 영향을 준다. 따라서 대책이 필요하다.",
+      "romanizacion": "ingu munjeneun simgakhada. ineun gyeongjedo yeonghyangeul junda. ttaraeseo daechaei piryohada",
+      "traduccion": "El problema de población es grave. Esto también afecta la economía. Por lo tanto se necesitan medidas."
+    }
+  ],
+  "etimologia": "La organización del discurso se apoya en la partícula de tema y en los conectores lógicos."
+}

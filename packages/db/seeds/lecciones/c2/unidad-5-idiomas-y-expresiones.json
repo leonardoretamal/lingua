@@ -1,0 +1,413 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "idiomas-y-expresiones",
+  "lecciones": [
+    {
+      "slug": "c2-idiomas-1-sajaeseong",
+      "titulo": "Modismos de cuatro caracteres",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-sajaeseong-eo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이번 계획은 일석이조입니다.",
+            "romanizacion": "ibeon gyehoekeun ilseokijoimnida",
+            "traduccion": "Este plan mata dos pájaros de un tiro.",
+            "nota": "일석이조 = una piedra, dos pájaros.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "유비무환, 준비하는 게 좋습니다.",
+            "romanizacion": "yubimuhwan, junbihaneun ge joseumnida",
+            "traduccion": "Prevenir es mejor (sin preparación no hay tranquilidad).",
+            "nota": "유비무환 = con preparación, sin preocupación."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "인생은 새옹지마라고 합니다.",
+            "romanizacion": "insaengeun saeongjimarago hamnida",
+            "traduccion": "Dicen que la vida da muchas vueltas.",
+            "nota": "새옹지마 = la desgracia del viejo y su caballo."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 청출어람이라고 불린다.",
+            "opciones": [
+              "Se dice que superó a su maestro.",
+              "Copió a su maestro.",
+              "No aprendió nada."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "청출어람 = el discípulo supera al maestro."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 견물생심이라고 했어요.",
+            "opciones": [
+              "Dijo que ver algo despierta el deseo.",
+              "Dijo que no le interesa.",
+              "Dijo que no vio nada."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "견물생심 = ver la cosa genera el deseo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "일석이조",
+                "romanizacion": "ilseokijo",
+                "espanol": "matar dos pájaros de un tiro"
+              },
+              {
+                "id": "p2",
+                "coreano": "유비무환",
+                "romanizacion": "yubimuhwan",
+                "espanol": "prevenir es mejor"
+              },
+              {
+                "id": "p3",
+                "coreano": "새옹지마",
+                "romanizacion": "saeongjima",
+                "espanol": "la vida da vueltas"
+              },
+              {
+                "id": "p4",
+                "coreano": "청출어람",
+                "romanizacion": "cheongchureoram",
+                "espanol": "el discípulo supera al maestro"
+              }
+            ],
+            "explicacion": "사자성어 comprimen una idea."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "이번 계획은 ___ 입니다.",
+            "traduccion": "Este plan mata dos pájaros de un tiro.",
+            "respuesta": "일석이조",
+            "alternativas": ["일석이조"],
+            "explicacion": "Expresión fija."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Dicen que la vida da muchas vueltas.",
+            "coreano": "인생은 새옹지마라고 합니다.",
+            "romanizacion": "insaengeun saeongjimarago hamnida",
+            "pista": "새옹지마 + 라고 하다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Sabiduría en cuatro caracteres",
+            "texto": "한국 사람들은 사자성어를 자주 씁니다.\n이번 결정은 일석이조라고 할 수 있습니다.\n그러나 인생은 새옹지마이므로 조심해야 합니다.",
+            "traduccion": "Los coreanos usan mucho los 사자성어.\nEsta decisión puede llamarse 일석이조.\nPero la vida es 새옹지마, así que hay que tener cuidado.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué usan mucho los coreanos?",
+                "opciones": ["Los 사자성어", "Los números", "Los refranes en inglés"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 사자성어를 자주 씁니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo se describe la vida?",
+                "opciones": ["Como 새옹지마", "Como 일석이조", "Como 유비무환"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 인생은 새옹지마입니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa los 사자성어.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 일석이조?",
+                "tipo": "elegir",
+                "opciones": ["Matar dos pájaros de un tiro", "Perder el tiempo", "Trabajar solo"],
+                "respuesta": "Matar dos pájaros de un tiro",
+                "explicacion": "Literal: una piedra, dos pájaros."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Escribe Prevenir es mejor en coreano con 사자성어",
+                "tipo": "escribir",
+                "respuesta": "유비무환",
+                "explicacion": "유비무환."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 청출어람?",
+                "tipo": "elegir",
+                "opciones": ["El discípulo supera al maestro", "El maestro gana", "Nadie aprende"],
+                "respuesta": "El discípulo supera al maestro",
+                "explicacion": "El azul sale del índigo y es más azul."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "인생은 새옹지마라고 합니다.",
+                  "인생은 새옹지마를 합니다.",
+                  "인생은 새옹지마가 합니다."
+                ],
+                "respuesta": "인생은 새옹지마라고 합니다.",
+                "explicacion": "Expresión + 라고 하다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-idiomas-2-refranes",
+      "titulo": "Refranes coreanos",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-sokdam",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "가는 말이 고와야 오는 말이 곱다.",
+            "romanizacion": "ganeun mari gowaya oneun mari gopda",
+            "traduccion": "Si hablas con dulzura, te responderán con dulzura.",
+            "nota": "Refrán sobre el trato."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "백문이 불여일견.",
+            "romanizacion": "baekmuni buryeoilgyeon",
+            "traduccion": "Ver una vez es mejor que oír cien veces.",
+            "nota": "Es un 사자성어 hecho refrán."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "티끌 모아 태산.",
+            "romanizacion": "tikkeul moa taesan",
+            "traduccion": "De grano en grano se hace una montaña.",
+            "nota": "Sobre el ahorro y el esfuerzo."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "천 리 길도 한 걸음부터.",
+            "opciones": [
+              "Un camino de mil li empieza con un paso.",
+              "Hay que correr.",
+              "No vale caminar."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "천 리 길도 한 걸음부터."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우물 안 개구리.",
+            "opciones": [
+              "Alguien de visión estrecha (rana en el pozo).",
+              "Alguien valiente.",
+              "Alguien rico."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "우물 안 개구리 = rana en el pozo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "가는 말이 고와야",
+                "romanizacion": "ganeun mari gowaya",
+                "espanol": "si hablas bien"
+              },
+              {
+                "id": "p2",
+                "coreano": "백문이 불여일견",
+                "romanizacion": "baekmuni buryeoilgyeon",
+                "espanol": "ver es mejor que oír"
+              },
+              {
+                "id": "p3",
+                "coreano": "티끌 모아 태산",
+                "romanizacion": "tikkeul moa taesan",
+                "espanol": "de grano en grano"
+              },
+              {
+                "id": "p4",
+                "coreano": "우물 안 개구리",
+                "romanizacion": "umul an gaeguri",
+                "espanol": "visión estrecha"
+              }
+            ],
+            "explicacion": "속담 como sabiduría popular."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "가는 말이 ___ 오는 말이 곱다.",
+            "traduccion": "Si hablas con dulzura, te responderán con dulzura.",
+            "respuesta": "고와야",
+            "alternativas": ["고와야"],
+            "explicacion": "Refrán fijo."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Ver una vez es mejor que oír cien veces.",
+            "coreano": "백문이 불여일견.",
+            "romanizacion": "baekmuni buryeoilgyeon",
+            "pista": "Refrán fijo."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Consejo de un mayor",
+            "texto": "가는 말이 고와야 오는 말이 곱다고 합니다.\n그리고 티끌 모아 태산이라고 했습니다.\n작은 노력도 모이면 큰 결과가 됩니다.",
+            "traduccion": "Dicen que si hablas bien, te responden bien.\nY también que de grano en grano se hace una montaña.\nUn pequeño esfuerzo, acumulado, da un gran resultado.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué dice el primer refrán?",
+                "opciones": ["Que hay que hablar bien", "Que hay que callar", "Que hay que gritar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 가는 말이 고와야."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué pasa con el esfuerzo pequeño?",
+                "opciones": ["Se acumula y da un gran resultado", "No sirve", "Desaparece"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 큰 결과가 됩니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa los 속담.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 백문이 불여일견?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ver una vez es mejor que oír cien veces.",
+                  "Oír es mejor que ver.",
+                  "No hay que ver."
+                ],
+                "respuesta": "Ver una vez es mejor que oír cien veces.",
+                "explicacion": "Refrán."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Escribe De grano en grano se hace una montaña en coreano",
+                "tipo": "escribir",
+                "respuesta": "티끌 모아 태산.",
+                "explicacion": "속담."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 우물 안 개구리?",
+                "tipo": "elegir",
+                "opciones": ["Alguien de visión estrecha", "Alguien valiente", "Alguien famoso"],
+                "respuesta": "Alguien de visión estrecha",
+                "explicacion": "Rana en el pozo."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige el refrán sobre el trato",
+                "tipo": "elegir",
+                "opciones": [
+                  "가는 말이 고와야 오는 말이 곱다.",
+                  "티끌 모아 태산.",
+                  "우물 안 개구리."
+                ],
+                "respuesta": "가는 말이 고와야 오는 말이 곱다.",
+                "explicacion": "Sobre cómo se trata a los demás."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

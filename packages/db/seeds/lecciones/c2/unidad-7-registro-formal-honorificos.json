@@ -1,0 +1,391 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "registro-formal-honorificos",
+  "lecciones": [
+    {
+      "slug": "c2-honorificos-1-clasicos",
+      "titulo": "Honoríficos clásicos",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-honorifico-clasico",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "하옵소서.",
+            "romanizacion": "haopsoseo",
+            "traduccion": "Hágase, por favor (ruego humilde y solemne).",
+            "nota": "-옵- es un infijo honorífico clásico."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "말씀을 받자옵나이다.",
+            "romanizacion": "malsseumeul batjaomnaida",
+            "traduccion": "Recibo vuestra palabra (humilde ante un superior).",
+            "nota": "-자옵- marca humildad extrema."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "삼가 아뢰옵니다.",
+            "romanizacion": "samga aeroeomnida",
+            "traduccion": "Me permito informar humildemente.",
+            "nota": "Fórmula de respeto."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "가시옵니까?",
+            "opciones": ["¿Se va (su merced)?", "¿Vienes?", "¿Te vas rápido?"],
+            "indiceCorrecto": 0,
+            "explicacion": "Forma honorífica clásica."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 말씀을 기억하옵소서.",
+            "opciones": [
+              "Recuerde estas palabras, por favor (solemne).",
+              "Olvide esto.",
+              "No importa."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-옵소서 en ruego."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "하옵소서",
+                "romanizacion": "haopsoseo",
+                "espanol": "hágase, por favor"
+              },
+              {
+                "id": "p2",
+                "coreano": "받자옵나이다",
+                "romanizacion": "batjaomnaida",
+                "espanol": "recibo (humilde)"
+              },
+              {
+                "id": "p3",
+                "coreano": "아뢰옵니다",
+                "romanizacion": "aeroeomnida",
+                "espanol": "informo humildemente"
+              },
+              {
+                "id": "p4",
+                "coreano": "가시옵니까",
+                "romanizacion": "gasiomnikka",
+                "espanol": "¿se va (su merced)?"
+              }
+            ],
+            "explicacion": "Infijos honoríficos clásicos."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "삼가 ___.",
+            "traduccion": "Me permito informar humildemente.",
+            "respuesta": "아뢰옵니다",
+            "alternativas": ["아뢰옵니다"],
+            "explicacion": "Fórmula clásica."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Recibo vuestra palabra (humilde).",
+            "coreano": "말씀을 받자옵나이다.",
+            "romanizacion": "malsseumeul batjaomnaida",
+            "pista": "-자옵- marca humildad."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una carta antigua",
+            "texto": "전하, 삼가 아뢰옵니다.\n이 뜻을 받자옵고 나라를 위하여 힘쓰옵소서.\n신은 명을 기다리옵나이다.",
+            "traduccion": "Majestad, me permito informar humildemente.\nReciba esta intención y esfuércese por el país.\nEste servidor espera su orden.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿A quién se dirige la carta?",
+                "opciones": ["Al rey", "A un amigo", "A un niño"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 전하."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué espera el servidor?",
+                "opciones": ["La orden", "Dinero", "Un regalo"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 명을 기다리옵나이다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa los honoríficos clásicos.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 하옵소서?",
+                "tipo": "elegir",
+                "opciones": ["Hágase, por favor (solemne)", "No lo hagas", "Hazlo tú"],
+                "respuesta": "Hágase, por favor (solemne)",
+                "explicacion": "Ruego clásico."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Escribe Me permito informar humildemente en coreano",
+                "tipo": "escribir",
+                "respuesta": "삼가 아뢰옵니다.",
+                "explicacion": "Fórmula de humildad."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Dónde aparecen estas formas?",
+                "tipo": "elegir",
+                "opciones": ["En textos históricos y oraciones", "En chats", "En menús"],
+                "respuesta": "En textos históricos y oraciones",
+                "explicacion": "No se producen en el coreano moderno."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la forma moderna equivalente a 가시옵니까",
+                "tipo": "elegir",
+                "opciones": ["가십니까?", "가요?", "가니?"],
+                "respuesta": "가십니까?",
+                "explicacion": "-(으)시- + -ㅂ니까."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-honorificos-2-registro-traduccion",
+      "titulo": "Elegir el registro",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-registro-traduccion",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "본 안내문은 참고용입니다.",
+            "romanizacion": "bon annaemuneun chamgoyongimnida",
+            "traduccion": "Este aviso es solo de referencia.",
+            "nota": "Aviso institucional con 합니다체."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이거 참고하세요.",
+            "romanizacion": "igeo chamgohaseyo",
+            "traduccion": "Tome esto como referencia.",
+            "nota": "Registro cortés hablado."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "해당 자료를 참조하기 바란다.",
+            "romanizacion": "haedang jaryoreul chamjohagi baranda",
+            "traduccion": "Se ruega consultar el material correspondiente.",
+            "nota": "Escrito neutro."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "문의 사항은 담당자에게 연락하시기 바랍니다.",
+            "opciones": [
+              "Para consultas, contacte con el responsable.",
+              "No consulte a nadie.",
+              "Llame al cliente."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Registro institucional."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "다음 사항을 유의하시기 바랍니다.",
+            "opciones": ["Tenga en cuenta lo siguiente.", "Ignore lo siguiente.", "No lea esto."],
+            "indiceCorrecto": 0,
+            "explicacion": "Aviso formal."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "참고용입니다",
+                "romanizacion": "chamgoyongimnida",
+                "espanol": "es de referencia (formal)"
+              },
+              {
+                "id": "p2",
+                "coreano": "참고하세요",
+                "romanizacion": "chamgohaseyo",
+                "espanol": "tome como referencia (cortés)"
+              },
+              {
+                "id": "p3",
+                "coreano": "참조하기 바란다",
+                "romanizacion": "chamjohagi baranda",
+                "espanol": "se ruega consultar (escrito)"
+              },
+              {
+                "id": "p4",
+                "coreano": "유의하시기 바랍니다",
+                "romanizacion": "yuuisihagi baramnida",
+                "espanol": "tenga en cuenta (formal)"
+              }
+            ],
+            "explicacion": "El mismo contenido en distintos registros."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "본 안내문은 참고용___.",
+            "traduccion": "Este aviso es solo de referencia.",
+            "respuesta": "입니다",
+            "alternativas": ["입니다"],
+            "explicacion": "Registro formal escrito."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Tenga en cuenta lo siguiente.",
+            "coreano": "다음 사항을 유의하시기 바랍니다.",
+            "romanizacion": "daeum sahangeul yuuisihagi baramnida",
+            "pista": "유의하다 + -시기 바랍니다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un aviso oficial",
+            "texto": "본 안내문은 참고용입니다.\n문의 사항은 담당자에게 연락하시기 바랍니다.\n다음 사항을 반드시 유의하시기 바랍니다.",
+            "traduccion": "Este aviso es solo de referencia.\nPara consultas, contacte con el responsable.\nTenga en cuenta obligatoriamente lo siguiente.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué es el aviso?",
+                "opciones": ["Solo de referencia", "Una orden", "Una multa"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 참고용입니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Con quién hay que contactar?",
+                "opciones": ["Con el responsable", "Con la policía", "Con nadie"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 담당자에게 연락하시기 바랍니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la elección de registro.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué registro usa 본 안내문은 참고용입니다?",
+                "tipo": "elegir",
+                "opciones": ["Formal escrito", "Hablado casual", "Poético"],
+                "respuesta": "Formal escrito",
+                "explicacion": "합니다체 institucional."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 본 안내문은 참고용___",
+                "tipo": "escribir",
+                "respuesta": "입니다",
+                "explicacion": "Registro formal."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Se ruega consultar el material correspondiente en coreano",
+                "tipo": "escribir",
+                "respuesta": "해당 자료를 참조하기 바란다.",
+                "explicacion": "Escrito neutro."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la opción más cortés para un aviso",
+                "tipo": "elegir",
+                "opciones": ["유의하시기 바랍니다.", "유의해.", "유의해라."],
+                "respuesta": "유의하시기 바랍니다.",
+                "explicacion": "Registro institucional."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

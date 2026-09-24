@@ -1,0 +1,394 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "historia-y-tradicion",
+  "lecciones": [
+    {
+      "slug": "c2-historia-1-clasico",
+      "titulo": "El tono clásico",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-clasico-reconocimiento",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "내가 이 일을 하노라.",
+            "romanizacion": "naega i ireul hanora",
+            "traduccion": "Yo haré este trabajo (declaración solemne).",
+            "nota": "-노라: declaración en primera persona."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람은 죽어서 이름을 남기니라.",
+            "romanizacion": "sarameun jugeoseo ireumeul namginira",
+            "traduccion": "Al morir, el ser humano deja su nombre.",
+            "nota": "-니라: verdad general."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아, 아름답도다!",
+            "romanizacion": "a, areumdapdoda",
+            "traduccion": "¡Ah, qué hermoso!",
+            "nota": "-도다: exclamación clásica."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "배우고 때때로 익히면 또한 기쁘지 아니한가.",
+            "opciones": [
+              "Aprender y practicar a menudo, ¿no es un gozo?",
+              "Estudiar es aburrido.",
+              "No hay que estudiar."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Estilo clásico."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 조국을 위하노라 맹세했다.",
+            "opciones": ["Juró que lo haría por la patria.", "Olvidó la patria.", "No juró nada."],
+            "indiceCorrecto": 0,
+            "explicacion": "-노라 en juramento."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "하노라",
+                "romanizacion": "hanora",
+                "espanol": "yo haré (solemne)"
+              },
+              {
+                "id": "p2",
+                "coreano": "남기니라",
+                "romanizacion": "namginira",
+                "espanol": "deja (verdad general)"
+              },
+              {
+                "id": "p3",
+                "coreano": "아름답도다",
+                "romanizacion": "areumdapdoda",
+                "espanol": "qué hermoso"
+              },
+              {
+                "id": "p4",
+                "coreano": "아니한가",
+                "romanizacion": "anihanga",
+                "espanol": "¿no es acaso?"
+              }
+            ],
+            "explicacion": "Terminaciones clásicas."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "사람은 죽어서 이름을 ___.",
+            "traduccion": "Al morir, el ser humano deja su nombre.",
+            "respuesta": "남기니라",
+            "alternativas": ["남기니라"],
+            "explicacion": "-니라: verdad general."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "¡Ah, qué hermoso!",
+            "coreano": "아, 아름답도다!",
+            "romanizacion": "a, areumdapdoda",
+            "pista": "-도다: exclamación."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un texto antiguo",
+            "texto": "옛 글에는 오늘날 쓰지 않는 표현이 많습니다.\n예를 들어 -노라, -니라, -도다 같은 어미가 그것입니다.\n이런 표현은 시와 연설에서 지금도 인용됩니다.",
+            "traduccion": "En los textos antiguos hay muchas expresiones que hoy no se usan.\nPor ejemplo, terminaciones como -노라, -니라, -도다.\nEstas expresiones todavía se citan en poemas y discursos.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué hay en los textos antiguos?",
+                "opciones": ["Expresiones que hoy no se usan", "Solo números", "Nada especial"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 오늘날 쓰지 않는 표현이 많습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Dónde se siguen citando?",
+                "opciones": ["En poemas y discursos", "En menús", "En chats"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 시와 연설에서 인용됩니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa las terminaciones clásicas.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué expresa -니라?",
+                "tipo": "elegir",
+                "opciones": ["Una verdad general", "Una pregunta", "Una orden"],
+                "respuesta": "Una verdad general",
+                "explicacion": "Estilo clásico."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 사람은 죽어서 이름을 ___",
+                "tipo": "escribir",
+                "respuesta": "남기니라",
+                "explicacion": "-니라."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe ¡Ah, qué hermoso! en coreano clásico",
+                "tipo": "escribir",
+                "respuesta": "아, 아름답도다!",
+                "explicacion": "-도다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la terminación de declaración solemne",
+                "tipo": "elegir",
+                "opciones": ["-노라", "-냐", "-자"],
+                "respuesta": "-노라",
+                "explicacion": "Primera persona solemne."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-historia-2-hanmun",
+      "titulo": "La herencia del 한문",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-hanmun-reconocimiento",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "서울 등 여러 도시가 발전했다.",
+            "romanizacion": "seoul deung yeoreo dosiga baljeonhaetda",
+            "traduccion": "Varias ciudades como Seúl se desarrollaron.",
+            "nota": "등 = etcétera, entre otros."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "결과는 다음과 같다.",
+            "romanizacion": "gyeolgwaneun daeumgwa gatda",
+            "traduccion": "El resultado es como sigue.",
+            "nota": "다음과 같다 = como sigue."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "백문이 불여일견이라 하였다.",
+            "romanizacion": "baekmuni buryeoilgyeonira hayeotda",
+            "traduccion": "Se dijo que ver una vez es mejor que oír cien veces.",
+            "nota": "Cita clásica."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이는 필연적이라 할 수 있다.",
+            "opciones": [
+              "Esto puede llamarse inevitable.",
+              "Esto es imposible.",
+              "Esto no importa."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Registro académico."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국, 중국 등이 참가했다.",
+            "opciones": [
+              "Participaron Corea, China, entre otros.",
+              "Participó solo Corea.",
+              "No participó nadie."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "등 = entre otros."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "등",
+                "romanizacion": "deung",
+                "espanol": "etcétera, entre otros"
+              },
+              {
+                "id": "p2",
+                "coreano": "다음과 같다",
+                "romanizacion": "daeumgwa gatda",
+                "espanol": "es como sigue"
+              },
+              {
+                "id": "p3",
+                "coreano": "필연적",
+                "romanizacion": "piryeonjeok",
+                "espanol": "inevitable"
+              },
+              {
+                "id": "p4",
+                "coreano": "이라 하였다",
+                "romanizacion": "ira hayeotda",
+                "espanol": "se dijo que"
+              }
+            ],
+            "explicacion": "Giros de origen 한문."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "결과는 다음과 ___.",
+            "traduccion": "El resultado es como sigue.",
+            "respuesta": "같다",
+            "alternativas": ["같다"],
+            "explicacion": "다음과 같다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Varias ciudades como Seúl se desarrollaron.",
+            "coreano": "서울 등 여러 도시가 발전했다.",
+            "romanizacion": "seoul deung yeoreo dosiga baljeonhaetda",
+            "pista": "등 = entre otros."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El legado cultural",
+            "texto": "한국어에는 한문의 흔적이 남아 있습니다.\n예를 들어 등, 지, 야 같은 표현은 옛 문헌에서 왔습니다.\n이런 표현은 학술과 법률 문서에 쓰입니다.",
+            "traduccion": "En el coreano quedan huellas del 한문.\nPor ejemplo, expresiones como 등, 지, 야 vienen de textos antiguos.\nEstas expresiones se usan en documentos académicos y legales.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué queda en el coreano?",
+                "opciones": ["Huellas del 한문", "Palabras inglesas", "Nada"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 한문의 흔적이 남아 있습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Dónde se usan esas expresiones?",
+                "opciones": ["En documentos académicos y legales", "En canciones", "En deportes"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 학술과 법률 문서에 쓰입니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la influencia del 한문.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 등?",
+                "tipo": "elegir",
+                "opciones": ["Etcétera, entre otros", "Solo", "Nunca"],
+                "respuesta": "Etcétera, entre otros",
+                "explicacion": "등 = entre otros."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 결과는 다음과 ___",
+                "tipo": "escribir",
+                "respuesta": "같다",
+                "explicacion": "다음과 같다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Varias ciudades como Seúl se desarrollaron en coreano",
+                "tipo": "escribir",
+                "respuesta": "서울 등 여러 도시가 발전했다.",
+                "explicacion": "등 = entre otros."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la expresión de origen clásico",
+                "tipo": "elegir",
+                "opciones": ["이라 하였다", "그래서", "그런데"],
+                "respuesta": "이라 하였다",
+                "explicacion": "Giro 한문."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

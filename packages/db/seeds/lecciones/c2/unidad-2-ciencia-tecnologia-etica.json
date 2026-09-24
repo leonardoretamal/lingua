@@ -1,0 +1,413 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "ciencia-tecnologia-etica",
+  "lecciones": [
+    {
+      "slug": "c2-ciencia-1-es-natural",
+      "titulo": "Es natural que",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-inevitabilidad-maryeon",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "처음에는 실수하기 마련이다.",
+            "romanizacion": "cheoeumeneun silsuhagi maryeonida",
+            "traduccion": "Al principio es natural equivocarse.",
+            "nota": "-기 마련이다 = es natural que.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "기술이 발전하면 윤리 문제도 생기기 마련이다.",
+            "romanizacion": "gisuri baljeonhamyeon yulli munjedo saenggigi maryeonida",
+            "traduccion": "Cuando la tecnología avanza, es natural que surjan dilemas éticos.",
+            "nota": "윤리 = ética.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "새로운 기술은 논란을 낳기 마련이다.",
+            "romanizacion": "saeroun gisureun nonraneul nagi maryeonida",
+            "traduccion": "Las nuevas tecnologías inevitablemente generan polémica.",
+            "nota": "논란 = polémica."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람은 늙기 마련이다.",
+            "opciones": [
+              "La gente envejece, es ley de vida.",
+              "La gente no envejece.",
+              "Nadie envejece."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Tendencia natural."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "시간이 지나면 기억은 흐려지기 마련이다.",
+            "opciones": [
+              "Con el tiempo, es natural que los recuerdos se desvanezcan.",
+              "Los recuerdos no cambian.",
+              "Todo se recuerda igual."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "마련이다 = ley natural."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "실수하기 마련이다",
+                "romanizacion": "silsuhagi maryeonida",
+                "espanol": "es natural equivocarse"
+              },
+              {
+                "id": "p2",
+                "coreano": "생기기 마련이다",
+                "romanizacion": "saenggigi maryeonida",
+                "espanol": "es natural que surja"
+              },
+              {
+                "id": "p3",
+                "coreano": "낳기 마련이다",
+                "romanizacion": "naki maryeonida",
+                "espanol": "es natural que genere"
+              },
+              {
+                "id": "p4",
+                "coreano": "흐려지기 마련이다",
+                "romanizacion": "heuryeojigi maryeonida",
+                "espanol": "es natural que se desvanezca"
+              }
+            ],
+            "explicacion": "Verbo + -기 마련이다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "처음에는 실수하___ 마련이다.",
+            "traduccion": "Al principio es natural equivocarse.",
+            "respuesta": "기",
+            "alternativas": ["기"],
+            "explicacion": "-기 마련이다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Las nuevas tecnologías inevitablemente generan polémica.",
+            "coreano": "새로운 기술은 논란을 낳기 마련이다.",
+            "romanizacion": "saeroun gisureun nonraneul nagi maryeonida",
+            "pista": "낳다 + -기 마련이다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Tecnología y ética",
+            "texto": "새로운 기술이 등장하면 기대와 우려가 함께 생기기 마련입니다.\n인공지능의 발전도 예외가 아닙니다.\n그래서 윤리적 논의가 필요합니다.",
+            "traduccion": "Cuando aparece una nueva tecnología, es natural que surjan expectativas y preocupaciones a la vez.\nEl desarrollo de la inteligencia artificial no es la excepción.\nPor eso se necesita un debate ético.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué surge con una nueva tecnología?",
+                "opciones": ["Expectativas y preocupaciones", "Solo ventajas", "Nada"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 기대와 우려가 함께 생기기 마련입니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué se necesita según el texto?",
+                "opciones": ["Debate ético", "Más dinero", "Menos tecnología"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 윤리적 논의가 필요합니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -기 마련이다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 처음에는 실수하기 마련이다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Al principio es natural equivocarse.",
+                  "Al principio no se falla.",
+                  "Equivocarse es imposible."
+                ],
+                "respuesta": "Al principio es natural equivocarse.",
+                "explicacion": "Tendencia natural."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 실수하___ 마련이다",
+                "tipo": "escribir",
+                "respuesta": "기",
+                "explicacion": "-기 마련이다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe La gente envejece, es ley de vida en coreano",
+                "tipo": "escribir",
+                "respuesta": "사람은 늙기 마련이다.",
+                "explicacion": "늙다 + -기 마련이다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "기술이 발전하면 윤리 문제도 생기기 마련이다.",
+                  "기술이 발전하면 윤리 문제도 생김 마련이다.",
+                  "기술이 발전하면 윤리 문제도 생기 마련다."
+                ],
+                "respuesta": "기술이 발전하면 윤리 문제도 생기기 마련이다.",
+                "explicacion": "생기다 + -기 마련이다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-ciencia-2-al-borde",
+      "titulo": "Al borde de",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-grado-jigyeong",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "너무 바빠서 쓰러질 지경이에요.",
+            "romanizacion": "neomu bappaseo sseureojil jigyeongieyo",
+            "traduccion": "Estoy tan ocupado que estoy al borde de desplomarme.",
+            "nota": "-(으)ㄹ 지경이다 = al borde de.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "기술이 너무 빨라서 따라가기 힘들 지경입니다.",
+            "romanizacion": "gisuri neomu ballaseo ttaragagi himdeul jigyeongimnida",
+            "traduccion": "La tecnología avanza tan rápido que es casi imposible seguirla.",
+            "nota": "Situación extrema.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "배가 아파서 울 지경이었어요.",
+            "romanizacion": "baega apaseo ul jigyeongieosseoyo",
+            "traduccion": "Me dolía tanto la barriga que estaba a punto de llorar."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "길이 막혀서 지각할 지경입니다.",
+            "opciones": [
+              "El tráfico está tan atascado que estoy al borde de llegar tarde.",
+              "Llegué temprano.",
+              "No hay tráfico."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Extremo inminente."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "더위에 지쳐서 쓰러질 지경이었습니다.",
+            "opciones": [
+              "Estaba tan agotado por el calor que estaba al borde de desplomarme.",
+              "El calor era agradable.",
+              "No hacía calor."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "지치다 = agotarse."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "쓰러질 지경",
+                "romanizacion": "sseureojil jigyeong",
+                "espanol": "al borde de desplomarse"
+              },
+              {
+                "id": "p2",
+                "coreano": "힘들 지경",
+                "romanizacion": "himdeul jigyeong",
+                "espanol": "casi imposible"
+              },
+              {
+                "id": "p3",
+                "coreano": "울 지경",
+                "romanizacion": "ul jigyeong",
+                "espanol": "a punto de llorar"
+              },
+              {
+                "id": "p4",
+                "coreano": "지각할 지경",
+                "romanizacion": "jigakhal jigyeong",
+                "espanol": "al borde de llegar tarde"
+              }
+            ],
+            "explicacion": "-(으)ㄹ 지경이다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "너무 바빠서 쓰러질 ___ 이에요.",
+            "traduccion": "Estoy tan ocupado que estoy al borde de desplomarme.",
+            "respuesta": "지경",
+            "alternativas": ["지경"],
+            "explicacion": "쓰러지다 + -(으)ㄹ 지경이다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "El tráfico está tan atascado que estoy al borde de llegar tarde.",
+            "coreano": "길이 막혀서 지각할 지경입니다.",
+            "romanizacion": "giri makhyeoseo jigakhal jigyeongimnida",
+            "pista": "지각하다 + -(으)ㄹ 지경이다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El ritmo de la tecnología",
+            "texto": "기술이 너무 빠르게 변합니다.\n전문가들도 따라가기 힘들 지경입니다.\n그래서 평생 교육이 필요해졌습니다.",
+            "traduccion": "La tecnología cambia demasiado rápido.\nIncluso los expertos están casi al límite para seguir el ritmo.\nPor eso la educación continua se volvió necesaria.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué tan rápido cambia la tecnología?",
+                "opciones": ["Demasiado rápido", "Lento", "No cambia"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 너무 빠르게 변합니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué se volvió necesario?",
+                "opciones": ["La educación continua", "Viajar", "Descansar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 평생 교육이 필요해졌습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 지경이다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 쓰러질 지경이에요?",
+                "tipo": "elegir",
+                "opciones": ["Estoy al borde de desplomarme.", "Ya me desplomé.", "Estoy bien."],
+                "respuesta": "Estoy al borde de desplomarme.",
+                "explicacion": "Extremo inminente."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 배가 아파서 울 ___ 이었어요",
+                "tipo": "escribir",
+                "respuesta": "지경",
+                "explicacion": "-(으)ㄹ 지경이다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Estaba al borde de desplomarme por el calor en coreano",
+                "tipo": "escribir",
+                "respuesta": "더위에 지쳐서 쓰러질 지경이었습니다.",
+                "explicacion": "쓰러지다 + -(으)ㄹ 지경이다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "길이 막혀서 지각할 지경입니다.",
+                  "길이 막혀서 지각하을 지경입니다.",
+                  "길이 막혀서 지각하 지경입니다."
+                ],
+                "respuesta": "길이 막혀서 지각할 지경입니다.",
+                "explicacion": "지각하다 + -ㄹ 지경이다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

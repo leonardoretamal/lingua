@@ -1,0 +1,39 @@
+{
+  "slug": "c2-terminar-go-malda",
+  "nombre": "Terminar haciendo: -고 말다",
+  "cefrLevel": "C2",
+  "formula": "verbo + -고 말다 = terminar haciendo (a pesar de todo)",
+  "orden": 28,
+  "ejemplos": [
+    {
+      "coreano": "결국 울고 말았어요.",
+      "romanizacion": "gyeolguk ulgo marasseoyo",
+      "traduccion": "Al final terminé llorando."
+    },
+    {
+      "coreano": "그는 마침내 성공하고 말았습니다.",
+      "romanizacion": "geuneun machimnae seonggonghago maratseumnida",
+      "traduccion": "Finalmente terminó teniendo éxito."
+    },
+    {
+      "coreano": "약속을 잊고 말았어요.",
+      "romanizacion": "yaksogeul ijtgo marasseoyo",
+      "traduccion": "Terminé olvidando la cita."
+    }
+  ],
+  "excepciones": [
+    "Suele ir con 결국 o 마침내: al final, finalmente.",
+    "Indica un desenlace inevitable o no deseado.",
+    "No confundir con -고 말다 en mandato: 하지 말다 (no hacer)."
+  ],
+  "comparacionEs": "Es el terminar haciendo del español, con desenlace inevitable.",
+  "comparacionEn": "It marks the eventual outcome: ended up doing.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "오랜 노력 끝에 해내고 말았습니다.",
+      "romanizacion": "oraen noryeok kkeute haenaego maratseumnida",
+      "traduccion": "Tras un largo esfuerzo, terminó lográndolo."
+    }
+  ],
+  "etimologia": "말다 significa no hacer o acabar; -고 말다 marca el cierre definitivo de la acción."
+}

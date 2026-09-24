@@ -1,0 +1,39 @@
+{
+  "slug": "c2-ironia-discurso",
+  "nombre": "Ironía y subestimación",
+  "cefrLevel": "C2",
+  "formula": "반어법 (ironía) y 완곡어법 (eufemismo/understatement)",
+  "orden": 10,
+  "ejemplos": [
+    {
+      "coreano": "참 대단하시네요. (비꼬는 말투)",
+      "romanizacion": "cham daedanhasineyo",
+      "traduccion": "Qué admirable. (dicho con ironía)"
+    },
+    {
+      "coreano": "그는 좀 게으른 편이에요.",
+      "romanizacion": "geuneun jom geureun pyeonieyo",
+      "traduccion": "Es más bien algo perezoso (eufemismo)."
+    },
+    {
+      "coreano": "조금 아쉬운 점이 있습니다.",
+      "romanizacion": "jogeum aswiun jeomi itseumnida",
+      "traduccion": "Hay algún punto algo decepcionante (suavizado)."
+    }
+  ],
+  "excepciones": [
+    "La ironía depende del tono y el contexto.",
+    "El eufemismo evita la crítica directa.",
+    "Muy frecuente en reseñas, política y vida social coreana."
+  ],
+  "comparacionEs": "Es la ironía y el eufemismo del español, con un matiz cultural propio.",
+  "comparacionEn": "Discourse-level irony, sarcasm and understatement.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "글쎄요, 그렇게 좋지는 않았어요.",
+      "romanizacion": "geulsseyo, geureoke joajineun anasseoyo",
+      "traduccion": "Pues... no fue tan bueno (dicho con tacto)."
+    }
+  ],
+  "etimologia": "반어법 invierte el sentido; 완곡어법 envuelve la crítica en formas suaves."
+}

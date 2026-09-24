@@ -1,0 +1,39 @@
+{
+  "slug": "c2-clasico-reconocimiento",
+  "nombre": "Terminaciones clásicas (reconocimiento)",
+  "cefrLevel": "C2",
+  "formula": "-노라 · -니라 · -도다 · -로다 en textos clásicos y solemnes",
+  "orden": 0,
+  "ejemplos": [
+    {
+      "coreano": "내가 이 일을 하노라.",
+      "romanizacion": "naega i ireul hanora",
+      "traduccion": "Yo haré este trabajo (declaración solemne)."
+    },
+    {
+      "coreano": "사람은 죽어서 이름을 남기니라.",
+      "romanizacion": "sarameun jugeoseo ireumeul namginira",
+      "traduccion": "Al morir, el ser humano deja su nombre (verdad general)."
+    },
+    {
+      "coreano": "아, 아름답도다!",
+      "romanizacion": "a, areumdapdoda",
+      "traduccion": "¡Ah, qué hermoso!"
+    }
+  ],
+  "excepciones": [
+    "Solo se reconocen; no se producen en el coreano moderno.",
+    "Aparecen en poesía clásica, himnos, discursos solemnes y textos antiguos.",
+    "-니라 enuncia verdades generales; -노라, una declaración en primera persona."
+  ],
+  "comparacionEs": "Equivalen a arcaísmos del español como mas o do; se entienden pero no se usan.",
+  "comparacionEn": "Classical endings recognized in poetry, hymns and stylized speeches, not produced.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "배우고 때때로 익히면 또한 기쁘지 아니한가.",
+      "romanizacion": "baeugo ttaettaero ikhimyeon ttohan gippeuji anihanga",
+      "traduccion": "Aprender y practicar a menudo, ¿no es acaso un gozo?"
+    }
+  ],
+  "etimologia": "Estas terminaciones vienen del coreano medieval y del estilo influido por el 한문 clásico."
+}

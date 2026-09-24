@@ -1,0 +1,394 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "traduccion-y-registro",
+  "lecciones": [
+    {
+      "slug": "c2-traduccion-1-negociar",
+      "titulo": "Negociar con tacto",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-negociacion-avanzada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그렇게 하시면 저희도 맞춰 드릴 수 있습니다.",
+            "romanizacion": "geureoke hasimyeon jeohuido matchwo deuril su itseumnida",
+            "traduccion": "Si lo hacen así, nosotros también podemos ajustarnos.",
+            "nota": "Condicional + 드리다 = propuesta cortés."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "저희 입장에서는 조금 어렵지만 검토해 보겠습니다.",
+            "romanizacion": "jeohui ipjangeseoneun jogeum eoryeopjiman geomtohae bogetseumnida",
+            "traduccion": "Desde nuestra posición es algo difícil, pero lo revisaremos.",
+            "nota": "Se evita el rechazo directo."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "다른 방안도 함께 고려해 보시는 게 어떨까요?",
+            "romanizacion": "dareun bangando hamkke goryeohae bosineun ge eotteolkkayo",
+            "traduccion": "¿Qué tal si consideramos también otra opción?",
+            "nota": "-는 게 어떨까요 = sugerencia suave."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 정도면 양쪽 모두 만족할 만합니다.",
+            "opciones": [
+              "A este nivel, ambas partes pueden quedar satisfechas.",
+              "Nadie quedará satisfecho.",
+              "Es imposible."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-ㄹ 만하다 = suficiente."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한 가지 우려되는 점은 예산입니다.",
+            "opciones": [
+              "Un punto que me preocupa es el presupuesto.",
+              "No hay preocupaciones.",
+              "El presupuesto es enorme."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Objeta sin confrontar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "맞춰 드릴 수 있습니다",
+                "romanizacion": "matchwo deuril su itseumnida",
+                "espanol": "podemos ajustarnos"
+              },
+              {
+                "id": "p2",
+                "coreano": "검토해 보겠습니다",
+                "romanizacion": "geomtohae bogetseumnida",
+                "espanol": "lo revisaremos"
+              },
+              {
+                "id": "p3",
+                "coreano": "어떨까요?",
+                "romanizacion": "eotteolkkayo",
+                "espanol": "¿qué tal?"
+              },
+              {
+                "id": "p4",
+                "coreano": "우려되는 점은",
+                "romanizacion": "uryeodoeneun jeomeun",
+                "espanol": "el punto que preocupa es"
+              }
+            ],
+            "explicacion": "Fórmulas de negociación."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "그렇게 하시면 저희도 맞춰 ___ 수 있습니다.",
+            "traduccion": "Si lo hacen así, nosotros también podemos ajustarnos.",
+            "respuesta": "드릴",
+            "alternativas": ["드릴"],
+            "explicacion": "드리다 = dar (humilde)."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "¿Qué tal si consideramos también otra opción?",
+            "coreano": "다른 방안도 함께 고려해 보시는 게 어떨까요?",
+            "romanizacion": "dareun bangando hamkke goryeohae bosineun ge eotteolkkayo",
+            "pista": "-는 게 어떨까요."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La reunión",
+            "texto": "저희 입장에서는 조금 어렵지만 검토해 보겠습니다.\n한 가지 우려되는 점은 예산입니다.\n다른 방안도 함께 고려해 보시는 게 어떨까요?",
+            "traduccion": "Desde nuestra posición es algo difícil, pero lo revisaremos.\nUn punto que me preocupa es el presupuesto.\n¿Qué tal si consideramos también otra opción?",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué preocupa?",
+                "opciones": ["El presupuesto", "El clima", "El horario"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 우려되는 점은 예산입니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué propone al final?",
+                "opciones": ["Considerar otra opción", "Cancelar todo", "Firmar ya"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 다른 방안도 고려해 보시는 게 어떨까요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la negociación avanzada.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 맞춰 드릴 수 있습니다?",
+                "tipo": "elegir",
+                "opciones": ["Podemos ajustarnos.", "No podemos nada.", "Ustedes se ajustan."],
+                "respuesta": "Podemos ajustarnos.",
+                "explicacion": "드리다 suaviza."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 검토해 ___",
+                "tipo": "escribir",
+                "respuesta": "보겠습니다",
+                "explicacion": "검토해 보겠습니다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Un punto que me preocupa es el presupuesto en coreano",
+                "tipo": "escribir",
+                "respuesta": "한 가지 우려되는 점은 예산입니다.",
+                "explicacion": "우려되다 = preocupar."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la sugerencia más cortés",
+                "tipo": "elegir",
+                "opciones": ["고려해 보시는 게 어떨까요?", "그렇게 하세요.", "안 됩니다."],
+                "respuesta": "고려해 보시는 게 어떨까요?",
+                "explicacion": "-는 게 어떨까요."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-traduccion-2-equivale-a",
+      "titulo": "Equivale a",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-semejanza-saemida",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "거의 다 온 셈이다.",
+            "romanizacion": "geoui da on semida",
+            "traduccion": "Prácticamente hemos llegado.",
+            "nota": "-ㄴ 셈이다 = equivale a."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "돈을 번 셈이에요.",
+            "romanizacion": "doneul beon semieyo",
+            "traduccion": "Se puede decir que gané dinero.",
+            "nota": "No afirma, equipara."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "결국 처음부터 다시 시작한 셈입니다.",
+            "romanizacion": "gyeolguk cheoeumbuteo dasi sijakhan semimnida",
+            "traduccion": "Al final, equivale a haber empezado de nuevo.",
+            "nota": "Cierra un razonamiento."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 혼자 사는 셈이다.",
+            "opciones": ["Él vive, en la práctica, solo.", "Vive con muchos.", "No vive solo."],
+            "indiceCorrecto": 0,
+            "explicacion": "Equiparación."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이번 일은 성공한 셈입니다.",
+            "opciones": [
+              "Se puede decir que este trabajo tuvo éxito.",
+              "El trabajo fracasó.",
+              "No se hizo el trabajo."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "성공하다 + -(으)ㄴ 셈이다."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "온 셈이다",
+                "romanizacion": "on semida",
+                "espanol": "equivale a haber llegado"
+              },
+              {
+                "id": "p2",
+                "coreano": "번 셈이에요",
+                "romanizacion": "beon semieyo",
+                "espanol": "equivale a haber ganado"
+              },
+              {
+                "id": "p3",
+                "coreano": "시작한 셈입니다",
+                "romanizacion": "sijakhan semimnida",
+                "espanol": "equivale a haber empezado"
+              },
+              {
+                "id": "p4",
+                "coreano": "성공한 셈입니다",
+                "romanizacion": "seonggonghan semimnida",
+                "espanol": "equivale a haber tenido éxito"
+              }
+            ],
+            "explicacion": "-(으)ㄴ/는 셈이다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "거의 다 온 ___.",
+            "traduccion": "Prácticamente hemos llegado.",
+            "respuesta": "셈이다",
+            "alternativas": ["셈이다"],
+            "explicacion": "셈이다 = equivale a."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Al final, equivale a haber empezado de nuevo desde el principio.",
+            "coreano": "결국 처음부터 다시 시작한 셈입니다.",
+            "romanizacion": "gyeolguk cheoeumbuteo dasi sijakhan semimnida",
+            "pista": "시작하다 + -ㄴ 셈이다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Conclusión",
+            "texto": "우리는 많은 시간을 투자했습니다.\n결국 돈을 번 셈입니다.\n그러나 경험도 얻은 셈이라서 더 값집니다.",
+            "traduccion": "Invertimos mucho tiempo.\nAl final, equivale a haber ganado dinero.\nPero también equivale a haber ganado experiencia, así que vale más.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿A qué equivale el tiempo invertido?",
+                "opciones": ["A haber ganado dinero", "A una pérdida total", "A nada"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 돈을 번 셈입니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué más se ganó?",
+                "opciones": ["Experiencia", "Dinero extra", "Fama"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 경험도 얻은 셈입니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -ㄴ/는 셈이다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 거의 다 온 셈이다?",
+                "tipo": "elegir",
+                "opciones": ["Prácticamente hemos llegado.", "Falta mucho.", "No llegamos."],
+                "respuesta": "Prácticamente hemos llegado.",
+                "explicacion": "Equiparación."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그는 혼자 사는 ___",
+                "tipo": "escribir",
+                "respuesta": "셈이다",
+                "explicacion": "셈이다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Se puede decir que este trabajo tuvo éxito en coreano",
+                "tipo": "escribir",
+                "respuesta": "이번 일은 성공한 셈입니다.",
+                "explicacion": "성공하다 + -(으)ㄴ 셈이다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": ["거의 다 온 셈이다.", "거의 다 오 셈이다.", "거의 다 왔 셈이다."],
+                "respuesta": "거의 다 온 셈이다.",
+                "explicacion": "오다 + -(으)ㄴ 셈이다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

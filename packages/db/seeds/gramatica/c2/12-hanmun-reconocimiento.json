@@ -1,0 +1,39 @@
+{
+  "slug": "c2-hanmun-reconocimiento",
+  "nombre": "Influencia del 한문 (reconocimiento)",
+  "cefrLevel": "C2",
+  "formula": "reconocer 等(등), 之(지), 也(야), 矣(의) en textos formales",
+  "orden": 12,
+  "ejemplos": [
+    {
+      "coreano": "서울 등 여러 도시가 발전했다.",
+      "romanizacion": "seoul deung yeoreo dosiga baljeonhaetda",
+      "traduccion": "Varias ciudades como Seúl se desarrollaron."
+    },
+    {
+      "coreano": "결과는 다음과 같다.",
+      "romanizacion": "gyeolgwaneun daeumgwa gatda",
+      "traduccion": "El resultado es como sigue."
+    },
+    {
+      "coreano": "이는 필연적이라 할 수 있다.",
+      "romanizacion": "ineun piryeonjeogira hal su itda",
+      "traduccion": "Esto puede llamarse inevitable."
+    }
+  ],
+  "excepciones": [
+    "Se reconocen pero no se producen en el coreano moderno.",
+    "Aparecen en textos académicos, legales y citas clásicas.",
+    "등 es de uso pleno; 之 y 也 solo en estilo elevado."
+  ],
+  "comparacionEs": "Es el latín en el español culto: formas heredadas que dan solemnidad.",
+  "comparacionEn": "Recognizing Classical Chinese influence (citations, formal particles) in modern texts.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "백문이 불여일견이라 하였다.",
+      "romanizacion": "baekmuni buryeoilgyeonira hayeotda",
+      "traduccion": "Se dijo que ver una vez es mejor que oír cien veces."
+    }
+  ],
+  "etimologia": "El 한문 dejó partículas y giros en el registro culto del coreano."
+}

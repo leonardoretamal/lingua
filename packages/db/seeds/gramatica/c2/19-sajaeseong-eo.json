@@ -1,0 +1,39 @@
+{
+  "slug": "c2-sajaeseong-eo",
+  "nombre": "Modismos de cuatro caracteres: 사자성어",
+  "cefrLevel": "C2",
+  "formula": "사자성어: 일석이조, 유비무환, 새옹지마, 청출어람, 견물생심",
+  "orden": 19,
+  "ejemplos": [
+    {
+      "coreano": "이번 계획은 일석이조입니다.",
+      "romanizacion": "ibeon gyehoekeun ilseokijoimnida",
+      "traduccion": "Este plan mata dos pájaros de un tiro (일석이조)."
+    },
+    {
+      "coreano": "유비무환, 준비하는 게 좋습니다.",
+      "romanizacion": "yubimuhwan, junbihaneun ge joseumnida",
+      "traduccion": "Prevenir es mejor (유비무환: sin preparación no hay tranquilidad)."
+    },
+    {
+      "coreano": "인생은 새옹지마라고 합니다.",
+      "romanizacion": "insaengeun saeongjimarago hamnida",
+      "traduccion": "Dicen que la vida da muchas vueltas (새옹지마)."
+    }
+  ],
+  "excepciones": [
+    "Los 사자성어 son expresiones fijas de origen chino.",
+    "Se reconocen y se usan para comprimir una idea.",
+    "No se modifican ni se conjugan por dentro."
+  ],
+  "comparacionEs": "Son como los refranes cultos o latinismos del español: brillante, in fraganti.",
+  "comparacionEn": "Four-character Sino-Korean idioms that compress a moral or insight.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "제자가 스승을 능가하면 청출어람이라 한다.",
+      "romanizacion": "jejaga seungmareul neungga-hamyeon cheongchureoramira handa",
+      "traduccion": "Cuando el discípulo supera al maestro, se dice 청출어람 (el azul sale del índigo y es más azul)."
+    }
+  ],
+  "etimologia": "사자성어 significa expresión de cuatro caracteres; provienen del chino clásico."
+}

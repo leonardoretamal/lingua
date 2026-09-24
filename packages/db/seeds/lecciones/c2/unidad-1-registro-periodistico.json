@@ -1,0 +1,415 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "registro-periodistico",
+  "lecciones": [
+    {
+      "slug": "c2-periodistico-1-registro",
+      "titulo": "El estilo de la prensa",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-cambio-registro",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국은 빠르게 변했다. 그러나 사람들은 여전히 정이 많다.",
+            "romanizacion": "hangugeun ppareuge byeonhaetda. geureona saramdeureun yeojeonhi jeongi manda",
+            "traduccion": "Corea cambió rápido. Sin embargo, la gente sigue siendo afectuosa.",
+            "nota": "El estilo escrito neutro usa 한다체.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "기자: 상황이 어떻습니까? 시민: 아직 불편해요.",
+            "romanizacion": "gija: sanghwangi eotteotseumnikka? simin: ajik bulpyeonhaeyo",
+            "traduccion": "Periodista: ¿Cómo está la situación? Ciudadano: Todavía es incómodo.",
+            "nota": "La cita de habla conserva el 해요체.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "보고서에는 문제가 없다고 쓰여 있다.",
+            "romanizacion": "bogoseoeneun munjega eopdago sseuyeoitda",
+            "traduccion": "En el informe está escrito que no hay problema.",
+            "nota": "El escrito institucional es impersonal.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "정부는 대책을 발표했다.",
+            "opciones": [
+              "El gobierno anunció medidas.",
+              "El gobierno no hizo nada.",
+              "El gobierno dimitió."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "한다체 en noticia."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 말했다. \"저는 최선을 다했어요.\"",
+            "opciones": ["Él dijo: \"Di lo mejor de mí\".", "Él no habló.", "Él mintió."],
+            "indiceCorrecto": 0,
+            "explicacion": "Narración escrita + cita hablada."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "변했다",
+                "romanizacion": "byeonhaetda",
+                "espanol": "cambió (escrito)"
+              },
+              {
+                "id": "p2",
+                "coreano": "쓰여 있다",
+                "romanizacion": "sseuyeoitda",
+                "espanol": "está escrito"
+              },
+              {
+                "id": "p3",
+                "coreano": "불편해요",
+                "romanizacion": "bulpyeonhaeyo",
+                "espanol": "es incómodo (hablado)"
+              },
+              {
+                "id": "p4",
+                "coreano": "발표했다",
+                "romanizacion": "balpyohaetda",
+                "espanol": "anunció (escrito)"
+              }
+            ],
+            "explicacion": "Alternancia entre registro escrito y citado."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "정부는 대책을 발표___.",
+            "traduccion": "El gobierno anunció medidas.",
+            "respuesta": "했다",
+            "alternativas": ["했다"],
+            "explicacion": "Estilo escrito neutro."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "En el informe está escrito que no hay problema.",
+            "coreano": "보고서에는 문제가 없다고 쓰여 있다.",
+            "romanizacion": "bogoseoeneun munjega eopdago sseuyeoitda",
+            "pista": "쓰이다 en estilo impersonal."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una noticia",
+            "texto": "정부는 새로운 정책을 발표했다.\n전문가들은 이 정책이 효과가 있을 것으로 본다.\n한 시민은 \"아직 체감이 안 돼요\"라고 말했다.",
+            "traduccion": "El gobierno anunció una nueva política.\nLos expertos consideran que tendrá efecto.\nUn ciudadano dijo: \"Todavía no lo siento\".",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué anunció el gobierno?",
+                "opciones": ["Una nueva política", "Una dimisión", "Una ley antigua"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 새로운 정책을 발표했다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué dijo un ciudadano?",
+                "opciones": ["Que aún no lo siente", "Que está contento", "Que no opina"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 아직 체감이 안 돼요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa el cambio de registro.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 정부는 대책을 발표했다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El gobierno anunció medidas.",
+                  "El gobierno no hizo nada.",
+                  "El gobierno dimitió."
+                ],
+                "respuesta": "El gobierno anunció medidas.",
+                "explicacion": "한다체 escrito."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 보고서에는 문제가 없다고 쓰여 ___",
+                "tipo": "escribir",
+                "respuesta": "있다",
+                "explicacion": "쓰여 있다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe El gobierno anunció medidas en registro escrito en coreano",
+                "tipo": "escribir",
+                "respuesta": "정부는 대책을 발표했다.",
+                "explicacion": "발표하다 + -했다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase que cita habla directa",
+                "tipo": "elegir",
+                "opciones": [
+                  "그는 \"저는 최선을 다했어요\"라고 말했다.",
+                  "그는 최선을 다했다.",
+                  "그는 말하지 않았다."
+                ],
+                "respuesta": "그는 \"저는 최선을 다했어요\"라고 말했다.",
+                "explicacion": "La cita conserva el registro hablado."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-periodistico-2-evidencial",
+      "titulo": "Fuentes encadenadas",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-evidencial-dadeoni",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그가 유명하다고 한다더니 정말 유명하네요.",
+            "romanizacion": "geuga yumyeonghadago handadeoni jeongmal yumyeonghaneyo",
+            "traduccion": "Decían que era famoso, y de verdad lo es.",
+            "nota": "-라고 한다더니 apila fuentes.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람들이 그 영화가 좋다고들 합니다.",
+            "romanizacion": "saramdeuri geu yeonghwaga jodagodeul hamnida",
+            "traduccion": "La gente dice que esa película es buena.",
+            "nota": "-다고들 = dicen (en general).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 온다고 하던데 우산을 챙기세요.",
+            "romanizacion": "biga ondago hadeonde usaneul chaenggiseyo",
+            "traduccion": "Dicen que va a llover, lleve paraguas.",
+            "nota": "Información de segunda mano."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 소문이 사실이라고 한다더니 아니었어요.",
+            "opciones": [
+              "Decían que el rumor era cierto, pero no lo era.",
+              "El rumor era cierto.",
+              "No hubo rumor."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Contraste entre lo dicho y lo real."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "정책이 효과가 있다고들 합니다.",
+            "opciones": [
+              "La gente dice que la política es eficaz.",
+              "Nadie lo dice.",
+              "La política no existe."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-다고들 = dicen en general."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "한다더니",
+                "romanizacion": "handadeoni",
+                "espanol": "decían que y..."
+              },
+              {
+                "id": "p2",
+                "coreano": "좋다고들",
+                "romanizacion": "jodagodeul",
+                "espanol": "dicen que es bueno"
+              },
+              {
+                "id": "p3",
+                "coreano": "온다고 하던데",
+                "romanizacion": "ondago hadeonde",
+                "espanol": "dicen que viene"
+              },
+              {
+                "id": "p4",
+                "coreano": "사실이라고",
+                "romanizacion": "sasirirago",
+                "espanol": "que es cierto"
+              }
+            ],
+            "explicacion": "Capas de discurso reportado."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "그가 유명하다고 ___ 정말 유명하네요.",
+            "traduccion": "Decían que era famoso, y de verdad lo es.",
+            "respuesta": "한다더니",
+            "alternativas": ["한다더니"],
+            "explicacion": "-다고 한다더니."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Dicen que va a llover, lleve paraguas.",
+            "coreano": "비가 온다고 하던데 우산을 챙기세요.",
+            "romanizacion": "biga ondago hadeonde usaneul chaenggiseyo",
+            "pista": "-다고 하던데."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Rumores",
+            "texto": "그 회사가 어렵다고들 합니다.\n직원들이 힘들다고 하던데 실제로는 어떤지 모르겠습니다.\n확인되지 않은 소문이라고 한다더니 결국 사실이 아니었습니다.",
+            "traduccion": "La gente dice que la empresa está en problemas.\nDicen que los empleados lo pasan mal, pero no sé cómo es en realidad.\nDecían que era un rumor sin confirmar y al final no era cierto.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué dicen de la empresa?",
+                "opciones": ["Que está en problemas", "Que crece", "Que cerró"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 어렵다고들 합니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Resultó cierto el rumor?",
+                "opciones": ["No era cierto", "Sí era cierto", "No se sabe"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 사실이 아니었습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa el evidencial compuesto.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 그 소문이 사실이라고 한다더니 아니었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decían que el rumor era cierto, pero no lo era.",
+                  "El rumor era cierto.",
+                  "No hubo rumor."
+                ],
+                "respuesta": "Decían que el rumor era cierto, pero no lo era.",
+                "explicacion": "Contraste entre fuentes."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그가 유명하다고 ___ 정말 유명하네요",
+                "tipo": "escribir",
+                "respuesta": "한다더니",
+                "explicacion": "Evidencial encadenado."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe La gente dice que esa película es buena en coreano",
+                "tipo": "escribir",
+                "respuesta": "사람들이 그 영화가 좋다고들 합니다.",
+                "explicacion": "-다고들 하다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "비가 온다고 하던데 우산을 챙기세요.",
+                  "비가 온다고 하데 우산을 챙기세요.",
+                  "비가 오다고 하던데 우산을 챙기세요."
+                ],
+                "respuesta": "비가 온다고 하던데 우산을 챙기세요.",
+                "explicacion": "오다 + -ㄴ다고 하던데."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "c2-homofonos",
+  "nombre": "Homófonos y confusos sino-coreanos",
+  "cefrLevel": "C2",
+  "formula": "보장/보상/보증 · 결재/결제 · 지양/지향",
+  "orden": 21,
+  "ejemplos": [
+    {
+      "coreano": "이 제품은 품질을 보장합니다.",
+      "romanizacion": "i jepumeun pumjireul bojanghamnida",
+      "traduccion": "Este producto garantiza la calidad (보장 = garantía)."
+    },
+    {
+      "coreano": "사고에 대한 보상을 받았습니다.",
+      "romanizacion": "sagoe daehan bosangeul badatseumnida",
+      "traduccion": "Recibí una compensación por el accidente (보상 = compensación)."
+    },
+    {
+      "coreano": "오늘 지향해야 할 방향은 명확합니다.",
+      "romanizacion": "oneul jihyanghaeya hal banghyangeun myeonghwakhamnida",
+      "traduccion": "La dirección que debemos buscar hoy es clara (지향 = buscar, apuntar; 지양 = evitar)."
+    }
+  ],
+  "excepciones": [
+    "Suenan igual o muy parecido, pero difieren en significado.",
+    "Elegir mal es un error frecuente incluso entre nativos.",
+    "Se dominan por contexto y por el carácter chino de origen."
+  ],
+  "comparacionEs": "Es el hay/ay/ahí del español: suenan igual y hay que distinguirlos.",
+  "comparacionEn": "Near-homophone Sino-Korean confusables that require careful selection.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "카드 결제가 결재보다 자주 쓰입니다.",
+      "romanizacion": "kadeu gyeoljega gyeoljaeboda jaju sseuimnida",
+      "traduccion": "El pago con tarjeta (결제) se usa más que la aprobación (결재)."
+    }
+  ],
+  "etimologia": "Muchos pares proceden de caracteres chinos distintos que en coreano se pronuncian igual."
+}

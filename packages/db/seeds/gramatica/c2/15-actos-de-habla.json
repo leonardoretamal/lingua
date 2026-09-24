@@ -1,0 +1,39 @@
+{
+  "slug": "c2-actos-de-habla",
+  "nombre": "Pedir y negociar con cortesía",
+  "cefrLevel": "C2",
+  "formula": "조심스럽게 말씀드리자면 · 한 가지 우려되는 점은 · 혹시 괜찮으시다면",
+  "orden": 15,
+  "ejemplos": [
+    {
+      "coreano": "조심스럽게 말씀드리자면, 일정이 어려울 것 같습니다.",
+      "romanizacion": "josimseureopge malsseumdeurijamyeon, iljeongi eoryeoul geot gatseumnida",
+      "traduccion": "Si me permite decirlo con cuidado, el calendario parece difícil."
+    },
+    {
+      "coreano": "한 가지 우려되는 점은 예산입니다.",
+      "romanizacion": "han gaji uryeodoeneun jeomeun yesanimnida",
+      "traduccion": "Un punto que me preocupa es el presupuesto."
+    },
+    {
+      "coreano": "혹시 괜찮으시다면 다시 한번 검토해 주시겠습니까?",
+      "romanizacion": "hoksi gwaenchaneusidamyeon dasi hanbeon geomtohae jusigetseumnikka",
+      "traduccion": "Si no le importa, ¿podría revisarlo una vez más?"
+    }
+  ],
+  "excepciones": [
+    "Suaviza peticiones y objeciones en contextos profesionales.",
+    "Se usan formas indirectas y preguntas en lugar de órdenes.",
+    "Imprescindible en negociaciones y atención al cliente."
+  ],
+  "comparacionEs": "Es el si me permite o me preocupa que del español en contextos formales.",
+  "comparacionEn": "Advanced politeness strategies for requests and negotiation.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "다시 한번 생각해 주실 수 있을까요?",
+      "romanizacion": "dasi hanbeon saenggakhae jusil su isseulkkayo",
+      "traduccion": "¿Podría considerarlo una vez más?"
+    }
+  ],
+  "etimologia": "La cortesía coreana usa rodeos y condicionales como 괜찮으시다면 para no imponer."
+}

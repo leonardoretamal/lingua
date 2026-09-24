@@ -1,0 +1,39 @@
+{
+  "slug": "c2-discurso-ceremonial",
+  "nombre": "Discurso ceremonial",
+  "cefrLevel": "C2",
+  "formula": "축사 · 송사 · 추모사 · 기념사 con fórmulas solemnes",
+  "orden": 16,
+  "ejemplos": [
+    {
+      "coreano": "여러분의 앞날에 행복이 가득하시길 기원합니다.",
+      "romanizacion": "yeoreobunui apnare haengbogi gadeukhasigil giwonhamnida",
+      "traduccion": "Deseo que vuestro futuro esté lleno de felicidad."
+    },
+    {
+      "coreano": "삼가 고인의 명복을 빕니다.",
+      "romanizacion": "samga goinui myeongbogeul bimnida",
+      "traduccion": "Expreso mis condolencias por el difunto."
+    },
+    {
+      "coreano": "이 자리를 빌려 감사의 말씀을 드립니다.",
+      "romanizacion": "i jarireul billyeo gamsaui malsseumeul deurimnida",
+      "traduccion": "Aprovecho este momento para dar las gracias."
+    }
+  ],
+  "excepciones": [
+    "Uso de -시- honorífico y formas -ㅂ니다.",
+    "Fórmulas fijas para nacimientos, bodas, funerales y aniversarios.",
+    "El tono es elevado y sumamente cortés."
+  ],
+  "comparacionEs": "Es el discurso de brindis o pésame del español, con fórmulas fijas.",
+  "comparacionEn": "Formal ceremonial speeches (congratulation, condolence, commemoration).",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "오늘의 영광을 모든 분께 돌립니다.",
+      "romanizacion": "oneurui yeonggwangeul modeun bunke dollimnida",
+      "traduccion": "Dedico la gloria de hoy a todos ustedes."
+    }
+  ],
+  "etimologia": "Las ceremonias coreanas conservan fórmulas heredadas del registro cortesano."
+}

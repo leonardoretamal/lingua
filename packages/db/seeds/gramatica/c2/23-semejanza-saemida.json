@@ -1,0 +1,39 @@
+{
+  "slug": "c2-semejanza-saemida",
+  "nombre": "Equivale a: -(으)ㄴ/는 셈이다",
+  "cefrLevel": "C2",
+  "formula": "verbo o adjetivo + -(으)ㄴ/는 셈이다 = equivale a, se puede decir que",
+  "orden": 23,
+  "ejemplos": [
+    {
+      "coreano": "거의 다 온 셈이다.",
+      "romanizacion": "geoui da on semida",
+      "traduccion": "Prácticamente hemos llegado (equivale a haber llegado)."
+    },
+    {
+      "coreano": "돈을 번 셈이에요.",
+      "romanizacion": "doneul beon semieyo",
+      "traduccion": "Se puede decir que gané dinero."
+    },
+    {
+      "coreano": "그는 혼자 사는 셈이다.",
+      "romanizacion": "geuneun honja saneun semida",
+      "traduccion": "Él vive, en la práctica, solo."
+    }
+  ],
+  "excepciones": [
+    "No afirma el hecho, sino que lo equipara.",
+    "Con adjetivos se usa -(으)ㄴ 셈이다.",
+    "Frecuente para cerrar un razonamiento."
+  ],
+  "comparacionEs": "Es el equivale a o se puede decir que del español.",
+  "comparacionEn": "It amounts to, effectively: a reckoning rather than a fact.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "결국 처음부터 다시 시작한 셈입니다.",
+      "romanizacion": "gyeolguk cheoeumbuteo dasi sijakhan semimnida",
+      "traduccion": "Al final, equivale a haber empezado de nuevo desde el principio."
+    }
+  ],
+  "etimologia": "셈 significa cuenta o cálculo; -(으)ㄴ 셈이다 es lo que resulta de ese cálculo."
+}

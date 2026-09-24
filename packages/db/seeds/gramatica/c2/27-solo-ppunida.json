@@ -1,0 +1,39 @@
+{
+  "slug": "c2-solo-ppunida",
+  "nombre": "No es más que: -(으)ㄹ 뿐이다",
+  "cefrLevel": "C2",
+  "formula": "verbo o adjetivo + -(으)ㄹ 뿐이다 = no es más que, solo",
+  "orden": 27,
+  "ejemplos": [
+    {
+      "coreano": "저는 최선을 다했을 뿐입니다.",
+      "romanizacion": "jeoneun choeseoneul dahaesseul ppunimnida",
+      "traduccion": "No hice más que dar lo mejor de mí."
+    },
+    {
+      "coreano": "그는 조용히 웃었을 뿐이었다.",
+      "romanizacion": "geuneun joyonghi useosseul ppunieotda",
+      "traduccion": "Él solo sonrió en silencio."
+    },
+    {
+      "coreano": "사실을 말했을 뿐이에요.",
+      "romanizacion": "sasireul malhaesseul ppunieyo",
+      "traduccion": "Solo dije la verdad."
+    }
+  ],
+  "excepciones": [
+    "Minimiza o delimita la acción: nada más.",
+    "Con vocal -ㄹ 뿐이다 y con consonante -을 뿐이다.",
+    "No confundir con -(으)ㄹ 뿐만 아니라 (no solo...)."
+  ],
+  "comparacionEs": "Es el no hice más que o solo del español.",
+  "comparacionEn": "It means nothing but, merely.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그저 지나가는 말이었을 뿐입니다.",
+      "romanizacion": "geujeo jinaganeun marieosseul ppunimnida",
+      "traduccion": "No fue más que un comentario al pasar."
+    }
+  ],
+  "etimologia": "뿐 significa solo o únicamente; con -(으)ㄹ delimita la acción."
+}

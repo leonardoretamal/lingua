@@ -1,0 +1,39 @@
+{
+  "slug": "c2-enfasis-clasico",
+  "nombre": "Énfasis: (이)야말로, 이라야",
+  "cefrLevel": "C2",
+  "formula": "sustantivo + (이)야말로 = precisamente, este mismísimo",
+  "orden": 8,
+  "ejemplos": [
+    {
+      "coreano": "이것이야말로 진정한 우정이다.",
+      "romanizacion": "igeosiyamallo jinjeonghan ujeongida",
+      "traduccion": "Esto es precisamente la verdadera amistad."
+    },
+    {
+      "coreano": "노력이라야 성공할 수 있다.",
+      "romanizacion": "noryeogiraya seonggonghal su itda",
+      "traduccion": "Solo con esfuerzo se puede triunfar."
+    },
+    {
+      "coreano": "그 사람이야말로 진짜 전문가다.",
+      "romanizacion": "geu saram iyamallo jinjja jeonmungada",
+      "traduccion": "Esa persona es precisamente el verdadero experto."
+    }
+  ],
+  "excepciones": [
+    "Refuerza con fuerza el elemento señalado.",
+    "이라야 expresa condición exclusiva: solo si.",
+    "Frecuente en discursos, editoriales y textos solemnes."
+  ],
+  "comparacionEs": "Es el precisamente o el mismísimo del español, con énfasis.",
+  "comparacionEn": "Emphatic constructions that single out an element: this very, only if.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "신뢰야말로 모든 관계의 기초다.",
+      "romanizacion": "sinnoeyamallo modeun gwangyeui gichoda",
+      "traduccion": "La confianza es precisamente la base de toda relación."
+    }
+  ],
+  "etimologia": "야말로 acumula partículas para intensificar; 이라야 viene de 이다 con 라야 (solo si)."
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "c2-literario-hayeo",
+  "nombre": "Estilo elevado: 하여",
+  "cefrLevel": "C2",
+  "formula": "하여 (= 해) · 하여서 (= 해서) · 하였다 (= 했다) en registro formal",
+  "orden": 1,
+  "ejemplos": [
+    {
+      "coreano": "이에 의하여 결정되었다.",
+      "romanizacion": "ie uihayeo gyeoljeongdoeeotda",
+      "traduccion": "Se decidió conforme a esto."
+    },
+    {
+      "coreano": "그는 회사를 위하여 일하였다.",
+      "romanizacion": "geuneun hoesareul wihayeo ilhaetda",
+      "traduccion": "Trabajó por la empresa."
+    },
+    {
+      "coreano": "요컨대 이 문제는 중요하다.",
+      "romanizacion": "yokeondae i munjeneun jungyohada",
+      "traduccion": "En resumen, este tema es importante."
+    }
+  ],
+  "excepciones": [
+    "El habla usa 해, 해서, 했다; la escritura formal conserva 하여.",
+    "Aparece en textos legales, académicos y periodísticos.",
+    "Fórmulas fijas: 의하여, 위하여, 비하여, 다시 말하여."
+  ],
+  "comparacionEs": "Es el registro culto del español, con formas verbales plenas en textos formales.",
+  "comparacionEn": "The elevated 하여 forms are kept in legal, academic and journalistic writing.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "법에 의하여 보호받는다.",
+      "romanizacion": "beobe uihayeo bohohobatneunda",
+      "traduccion": "Se protege conforme a la ley."
+    }
+  ],
+  "etimologia": "하여 es la forma antigua de 해; algunas expresiones la conservaron por su tono solemne."
+}

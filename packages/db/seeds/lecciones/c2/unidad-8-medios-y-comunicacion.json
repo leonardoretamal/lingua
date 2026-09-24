@@ -1,0 +1,384 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "medios-y-comunicacion",
+  "lecciones": [
+    {
+      "slug": "c2-medios-1-ironia",
+      "titulo": "Ironía y tacto",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-ironia-discurso",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "참 대단하시네요. (비꼬는 말투)",
+            "romanizacion": "cham daedanhasineyo",
+            "traduccion": "Qué admirable. (dicho con ironía)",
+            "nota": "La ironía depende del tono."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 좀 게으른 편이에요.",
+            "romanizacion": "geuneun jom geureun pyeonieyo",
+            "traduccion": "Es más bien algo perezoso (eufemismo).",
+            "nota": "완곡어법: crítica suavizada."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "글쎄요, 그렇게 좋지는 않았어요.",
+            "romanizacion": "geulsseyo, geureoke joajineun anasseoyo",
+            "traduccion": "Pues... no fue tan bueno (con tacto).",
+            "nota": "Subestimación cortés."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "조금 아쉬운 점이 있습니다.",
+            "opciones": [
+              "Hay algún punto algo decepcionante.",
+              "Todo fue perfecto.",
+              "No hay opinión."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Crítica matizada."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "개선의 여지가 있습니다.",
+            "opciones": [
+              "Hay margen de mejora (crítica suave).",
+              "No se puede mejorar.",
+              "Está perfecto."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Eufemismo de crítica."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "참 대단하시네요",
+                "romanizacion": "cham daedanhasineyo",
+                "espanol": "qué admirable (irónico)"
+              },
+              {
+                "id": "p2",
+                "coreano": "게으른 편이에요",
+                "romanizacion": "geureun pyeonieyo",
+                "espanol": "es algo perezoso"
+              },
+              {
+                "id": "p3",
+                "coreano": "좋지는 않았어요",
+                "romanizacion": "joajineun anasseoyo",
+                "espanol": "no fue tan bueno"
+              },
+              {
+                "id": "p4",
+                "coreano": "개선의 여지가",
+                "romanizacion": "gaeseonui yeojiga",
+                "espanol": "margen de mejora"
+              }
+            ],
+            "explicacion": "Ironía y eufemismo en el discurso."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "조금 아쉬운 ___ 있습니다.",
+            "traduccion": "Hay algún punto algo decepcionante.",
+            "respuesta": "점이",
+            "alternativas": ["점이"],
+            "explicacion": "Crítica matizada."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Hay margen de mejora.",
+            "coreano": "개선의 여지가 있습니다.",
+            "romanizacion": "gaeseonui yeojiga itseumnida",
+            "pista": "Eufemismo de crítica."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una reseña",
+            "texto": "이 영화는 기대에 비해 조금 아쉬운 점이 있습니다.\n연기는 좋았지만 이야기가 약한 편이에요.\n그래도 볼 만한 가치는 있습니다.",
+            "traduccion": "Esta película tiene algún punto algo decepcionante respecto a lo esperado.\nLa actuación fue buena, pero la historia es más bien débil.\nAun así, vale la pena verla.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo es la historia?",
+                "opciones": ["Más bien débil", "Excelente", "Inexistente"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 이야기가 약한 편이에요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Vale la pena verla?",
+                "opciones": ["Sí", "No", "No se dice"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 볼 만한 가치는 있습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la ironía y el eufemismo.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué indica 참 대단하시네요 dicho con ironía?",
+                "tipo": "elegir",
+                "opciones": ["Una crítica irónica", "Un elogio sincero", "Una pregunta"],
+                "respuesta": "Una crítica irónica",
+                "explicacion": "El tono cambia el sentido."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 조금 아쉬운 ___ 있습니다",
+                "tipo": "escribir",
+                "respuesta": "점이",
+                "explicacion": "Crítica suave."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Hay margen de mejora en coreano",
+                "tipo": "escribir",
+                "respuesta": "개선의 여지가 있습니다.",
+                "explicacion": "Eufemismo."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la crítica más suave",
+                "tipo": "elegir",
+                "opciones": ["개선의 여지가 있습니다.", "형편없어요.", "최악이에요."],
+                "respuesta": "개선의 여지가 있습니다.",
+                "explicacion": "완곡어법."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-medios-2-homofonos",
+      "titulo": "Palabras que se confunden",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-homofonos",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 제품은 품질을 보장합니다.",
+            "romanizacion": "i jepumeun pumjireul bojanghamnida",
+            "traduccion": "Este producto garantiza la calidad.",
+            "nota": "보장 = garantía."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사고에 대한 보상을 받았습니다.",
+            "romanizacion": "sagoe daehan bosangeul badatseumnida",
+            "traduccion": "Recibí una compensación por el accidente.",
+            "nota": "보상 = compensación."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "카드 결제가 완료되었습니다.",
+            "romanizacion": "kadeu gyeoljega wallyodoeeotseumnida",
+            "traduccion": "El pago con tarjeta se completó.",
+            "nota": "결제 = pago; 결재 = aprobación."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "서류 결재를 부탁드립니다.",
+            "opciones": [
+              "Le pido la aprobación del documento.",
+              "Le pido el pago.",
+              "Le pido que lo rompa."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "결재 = aprobación."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우리는 개발을 지양해야 합니다.",
+            "opciones": [
+              "Debemos evitar el desarrollo (en ese sentido).",
+              "Debemos buscar el desarrollo.",
+              "Debemos ignorar todo."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "지양 = evitar; 지향 = buscar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "보장", "romanizacion": "bojang", "espanol": "garantía" },
+              {
+                "id": "p2",
+                "coreano": "보상",
+                "romanizacion": "bosang",
+                "espanol": "compensación"
+              },
+              { "id": "p3", "coreano": "결제", "romanizacion": "gyeolje", "espanol": "pago" },
+              { "id": "p4", "coreano": "결재", "romanizacion": "gyeoljae", "espanol": "aprobación" }
+            ],
+            "explicacion": "Pares que suenan casi igual."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "이 제품은 품질을 ___ 합니다.",
+            "traduccion": "Este producto garantiza la calidad.",
+            "respuesta": "보장",
+            "alternativas": ["보장"],
+            "explicacion": "보장 = garantía."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Recibí una compensación por el accidente.",
+            "coreano": "사고에 대한 보상을 받았습니다.",
+            "romanizacion": "sagoe daehan bosangeul badatseumnida",
+            "pista": "보상 = compensación."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Aviso de la empresa",
+            "texto": "당사는 제품 품질을 보장합니다.\n문제가 생기면 보상을 해 드립니다.\n결제는 카드로 가능하며, 결재는 담당자가 합니다.",
+            "traduccion": "Nuestra empresa garantiza la calidad del producto.\nSi surge un problema, otorgamos compensación.\nEl pago puede hacerse con tarjeta, y la aprobación la realiza el responsable.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué garantiza la empresa?",
+                "opciones": ["La calidad", "El precio", "La entrega gratis"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 품질을 보장합니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Quién hace la aprobación (결재)?",
+                "opciones": ["El responsable", "El cliente", "La tarjeta"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 결재는 담당자가 합니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa los homófonos.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cuál significa 'compensación'?",
+                "tipo": "elegir",
+                "opciones": ["보상", "보장", "보증"],
+                "respuesta": "보상",
+                "explicacion": "보상 = compensación."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 카드 ___가 완료되었습니다 (pago)",
+                "tipo": "escribir",
+                "respuesta": "결제",
+                "explicacion": "결제 = pago."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige el que significa 'aprobación'",
+                "tipo": "elegir",
+                "opciones": ["결재", "결제", "결정"],
+                "respuesta": "결재",
+                "explicacion": "결재 = aprobación."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige el que significa 'evitar'",
+                "tipo": "elegir",
+                "opciones": ["지양", "지향", "지연"],
+                "respuesta": "지양",
+                "explicacion": "지양 = evitar; 지향 = buscar."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

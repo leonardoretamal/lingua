@@ -1,0 +1,416 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "politica-y-sociedad",
+  "lecciones": [
+    {
+      "slug": "c2-politica-1-se-considera",
+      "titulo": "Se considera",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-pasiva-impersonal",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 최고의 작가로 알려져 있다.",
+            "romanizacion": "geuneun choegoui jakgaro allyeojyeo itda",
+            "traduccion": "Es conocido como el mejor escritor.",
+            "nota": "-(으)로 알려져 있다 = se sabe/conocido como.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 방법이 효과적이라고 여겨진다.",
+            "romanizacion": "i bangbeobi hyogwajeogirago yeogyeojinda",
+            "traduccion": "Se considera que este método es eficaz.",
+            "nota": "여겨지다 = ser considerado."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 사건은 실수로 간주된다.",
+            "romanizacion": "geu sageoneun silsuro ganjudoenda",
+            "traduccion": "Ese incidente se considera un error.",
+            "nota": "간주되다 = ser considerado como."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 정책은 성공한 것으로 평가된다.",
+            "opciones": [
+              "Esa política se evalúa como exitosa.",
+              "La política fracasó.",
+              "No hay evaluación."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "평가되다 = ser evaluado."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 공정한 지도자로 인식된다.",
+            "opciones": [
+              "Se lo percibe como un líder justo.",
+              "Se lo ve como injusto.",
+              "Nadie lo conoce."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "인식되다 = ser percibido."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "알려져 있다",
+                "romanizacion": "allyeojyeo itda",
+                "espanol": "es conocido"
+              },
+              {
+                "id": "p2",
+                "coreano": "여겨진다",
+                "romanizacion": "yeogyeojinda",
+                "espanol": "se considera"
+              },
+              {
+                "id": "p3",
+                "coreano": "평가된다",
+                "romanizacion": "pyeonggadoenda",
+                "espanol": "se evalúa"
+              },
+              {
+                "id": "p4",
+                "coreano": "인식된다",
+                "romanizacion": "insikdoenda",
+                "espanol": "se percibe"
+              }
+            ],
+            "explicacion": "Pasivas impersonales del registro formal."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "이 방법이 효과적이라고 ___.",
+            "traduccion": "Se considera que este método es eficaz.",
+            "respuesta": "여겨진다",
+            "alternativas": ["여겨진다"],
+            "explicacion": "여기다 + -어지다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Es conocido como el mejor escritor.",
+            "coreano": "그는 최고의 작가로 알려져 있다.",
+            "romanizacion": "geuneun choegoui jakgaro allyeojyeo itda",
+            "pista": "작가 + 로 알려져 있다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La opinión pública",
+            "texto": "그 정책은 성공한 것으로 평가된다.\n그러나 전문가들 사이에서는 논란이 여겨지기도 한다.\n여론은 아직 확정되지 않았다.",
+            "traduccion": "Esa política se evalúa como exitosa.\nSin embargo, entre los expertos también se considera motivo de debate.\nLa opinión pública aún no está definida.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo se evalúa la política?",
+                "opciones": ["Como exitosa", "Como un fracaso", "No se evalúa"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 성공한 것으로 평가된다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo está la opinión pública?",
+                "opciones": ["Sin definir", "Totalmente a favor", "Totalmente en contra"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 여론은 아직 확정되지 않았다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la pasiva impersonal.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이 방법이 효과적이라고 여겨진다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Se considera que este método es eficaz.",
+                  "El método es inútil.",
+                  "Nadie piensa nada."
+                ],
+                "respuesta": "Se considera que este método es eficaz.",
+                "explicacion": "Pasiva impersonal."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그 사건은 실수로 ___.",
+                "tipo": "escribir",
+                "respuesta": "간주된다",
+                "explicacion": "간주되다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Se lo percibe como un líder justo en coreano",
+                "tipo": "escribir",
+                "respuesta": "그는 공정한 지도자로 인식된다.",
+                "explicacion": "지도자 + 로 인식된다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그 정책은 성공한 것으로 평가된다.",
+                  "그 정책은 성공한 것이 평가된다.",
+                  "그 정책은 성공한 것으로 평가하다."
+                ],
+                "respuesta": "그 정책은 성공한 것으로 평가된다.",
+                "explicacion": "것으로 평가되다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-politica-2-matizar",
+      "titulo": "Matizar una opinión",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-hedging-dega",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 고집스러운 데가 있다.",
+            "romanizacion": "geuneun gojipseureoun dega itda",
+            "traduccion": "Tiene algo de obstinado.",
+            "nota": "-(으)ㄴ 데가 있다 = tiene algo de.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 계획은 위험한 데가 있어요.",
+            "romanizacion": "i gyehoekeun wiheomhan dega isseoyo",
+            "traduccion": "Este plan tiene algo de riesgoso.",
+            "nota": "Suaviza la crítica."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 의견도 일리가 있는 데가 있습니다.",
+            "romanizacion": "geu uigyeondo illiga inneun dega itseumnida",
+            "traduccion": "Esa opinión también tiene algo de razón.",
+            "nota": "일리 = razón, sentido."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 제안은 무리한 데가 있습니다.",
+            "opciones": [
+              "Esa propuesta tiene algo de desmedida.",
+              "La propuesta es perfecta.",
+              "No hay propuesta."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Crítica matizada."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그의 주장은 설득력이 부족한 데가 있다.",
+            "opciones": [
+              "Su argumento tiene algo de falta de fuerza.",
+              "Su argumento es impecable.",
+              "No hay argumento."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "설득력 = poder de persuasión."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "고집스러운 데가",
+                "romanizacion": "gojipseureoun dega",
+                "espanol": "algo de obstinado"
+              },
+              {
+                "id": "p2",
+                "coreano": "위험한 데가",
+                "romanizacion": "wiheomhan dega",
+                "espanol": "algo de riesgoso"
+              },
+              {
+                "id": "p3",
+                "coreano": "일리가 있는 데가",
+                "romanizacion": "illiga inneun dega",
+                "espanol": "algo de razón"
+              },
+              {
+                "id": "p4",
+                "coreano": "무리한 데가",
+                "romanizacion": "murihan dega",
+                "espanol": "algo de desmedido"
+              }
+            ],
+            "explicacion": "Matiz con 데가 있다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "그는 고집스러운 ___ 있다.",
+            "traduccion": "Tiene algo de obstinado.",
+            "respuesta": "데가",
+            "alternativas": ["데가"],
+            "explicacion": "-(으)ㄴ 데가 있다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Este plan tiene algo de riesgoso.",
+            "coreano": "이 계획은 위험한 데가 있어요.",
+            "romanizacion": "i gyehoekeun wiheomhan dega isseoyo",
+            "pista": "위험하다 + -(으)ㄴ 데가 있다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Debate",
+            "texto": "그 제안은 무리한 데가 있습니다.\n그러나 일리가 있는 데도 있습니다.\n그래서 토론이 필요합니다.",
+            "traduccion": "Esa propuesta tiene algo de desmedida.\nSin embargo, también tiene algo de razón.\nPor eso se necesita debate.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué tiene la propuesta?",
+                "opciones": ["Algo desmedido", "Nada malo", "Solo virtudes"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 무리한 데가 있습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué se necesita?",
+                "opciones": ["Debate", "Eliminar la propuesta", "Aprobarla ya"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 토론이 필요합니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -는 데가 있다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 그는 고집스러운 데가 있다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Tiene algo de obstinado.",
+                  "Es totalmente obstinado.",
+                  "No es obstinado."
+                ],
+                "respuesta": "Tiene algo de obstinado.",
+                "explicacion": "Matiz, no crítica directa."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이 계획은 위험한 ___ 있어요",
+                "tipo": "escribir",
+                "respuesta": "데가",
+                "explicacion": "-(으)ㄴ 데가 있다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Su argumento tiene algo de falta de fuerza en coreano",
+                "tipo": "escribir",
+                "respuesta": "그의 주장은 설득력이 부족한 데가 있다.",
+                "explicacion": "부족하다 + -(으)ㄴ 데가 있다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그 의견도 일리가 있는 데가 있습니다.",
+                  "그 의견도 일리가 있은 데가 있습니다.",
+                  "그 의견도 일리가 있어 데가 있습니다."
+                ],
+                "respuesta": "그 의견도 일리가 있는 데가 있습니다.",
+                "explicacion": "있다 + -는 데가 있다."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

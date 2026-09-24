@@ -1,0 +1,39 @@
+{
+  "slug": "c2-evidencial-dadeoni",
+  "nombre": "Evidencial compuesto: -라고 한다더니",
+  "cefrLevel": "C2",
+  "formula": "cita + evidencial encadenados: -라고 한다더니, -라고들 한다, -다고 하던데",
+  "orden": 2,
+  "ejemplos": [
+    {
+      "coreano": "그가 유명하다고 한다더니 정말 유명하네요.",
+      "romanizacion": "geuga yumyeonghadago handadeoni jeongmal yumyeonghaneyo",
+      "traduccion": "Decían que era famoso, y de verdad lo es."
+    },
+    {
+      "coreano": "사람들이 그 영화가 좋다고들 합니다.",
+      "romanizacion": "saramdeuri geu yeonghwaga jodagodeul hamnida",
+      "traduccion": "La gente dice que esa película es buena."
+    },
+    {
+      "coreano": "비가 온다고 하던데 우산을 챙기세요.",
+      "romanizacion": "biga ondago hadeonde usaneul chaenggiseyo",
+      "traduccion": "Dicen que va a llover, lleve paraguas."
+    }
+  ],
+  "excepciones": [
+    "Encadena varias fuentes o capas de información.",
+    "Expresa distancia del hablante respecto a lo dicho.",
+    "Muy frecuente en periodismo y en discurso indirecto complejo."
+  ],
+  "comparacionEs": "Es el dicen que dicen del español, con capas de información reportada.",
+  "comparacionEn": "It stacks reported speech to mark second-hand, hedged information.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그 소문이 사실이라고 한다더니 아니었어요.",
+      "romanizacion": "geu somuni sasirirago handadeoni anieosseoyo",
+      "traduccion": "Decían que el rumor era cierto, pero no lo era."
+    }
+  ],
+  "etimologia": "Combina -다고 하다 (cita) con -더니 (recuerdo contrastado) para apilar fuentes."
+}

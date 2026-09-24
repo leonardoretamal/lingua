@@ -1,0 +1,39 @@
+{
+  "slug": "c2-honorifico-clasico",
+  "nombre": "Honoríficos clásicos (reconocimiento)",
+  "cefrLevel": "C2",
+  "formula": "infijos -옵-, -삽-, -자옵- en cartas antiguas y oraciones",
+  "orden": 13,
+  "ejemplos": [
+    {
+      "coreano": "하옵소서.",
+      "romanizacion": "haopsoseo",
+      "traduccion": "Hágase, por favor (ruego humilde y solemne)."
+    },
+    {
+      "coreano": "말씀을 받자옵나이다.",
+      "romanizacion": "malsseumeul batjaomnaida",
+      "traduccion": "Recibo vuestra palabra (humilde ante un superior)."
+    },
+    {
+      "coreano": "가시옵니까?",
+      "romanizacion": "gasiomnikka",
+      "traduccion": "¿Se va (su merced)?"
+    }
+  ],
+  "excepciones": [
+    "Se reconoce en textos históricos, oraciones y dramas de época.",
+    "El coreano moderno usa -(으)시- con -ㅂ니다.",
+    "Marca humildad extrema ante un rey, deidad o anciano."
+  ],
+  "comparacionEs": "Es como el vos y vuestra merced del español antiguo: se reconoce, no se usa.",
+  "comparacionEn": "Classical humble infixes recognized in old letters, prayers and period dramas.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "삼가 아뢰옵니다.",
+      "romanizacion": "samga aeroeomnida",
+      "traduccion": "Me permito informar humildemente."
+    }
+  ],
+  "etimologia": "Estos infijos vienen del sistema honorífico medieval del coreano."
+}

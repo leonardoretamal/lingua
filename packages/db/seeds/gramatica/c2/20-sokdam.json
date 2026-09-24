@@ -1,0 +1,39 @@
+{
+  "slug": "c2-sokdam",
+  "nombre": "Refranes: 속담",
+  "cefrLevel": "C2",
+  "formula": "속담 coreano como 가는 말이 고와야 오는 말이 곱다",
+  "orden": 20,
+  "ejemplos": [
+    {
+      "coreano": "가는 말이 고와야 오는 말이 곱다.",
+      "romanizacion": "ganeun mari gowaya oneun mari gopda",
+      "traduccion": "Si hablas con dulzura, te responderán con dulzura."
+    },
+    {
+      "coreano": "백문이 불여일견.",
+      "romanizacion": "baekmuni buryeoilgyeon",
+      "traduccion": "Ver una vez es mejor que oír cien veces."
+    },
+    {
+      "coreano": "티끌 모아 태산.",
+      "romanizacion": "tikkeul moa taesan",
+      "traduccion": "De grano en grano se hace una montaña."
+    }
+  ],
+  "excepciones": [
+    "Los 속담 condensan sabiduría popular.",
+    "Se citan tal cual, sin conjugar.",
+    "Refuerzan un argumento con autoridad cultural."
+  ],
+  "comparacionEs": "Son los refranes del español, como quien siembra vientos recoge tempestades.",
+  "comparacionEn": "Korean proverbs that anchor an argument in cultural wisdom.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "천 리 길도 한 걸음부터.",
+      "romanizacion": "cheon ri gildo han georeumbuteo",
+      "traduccion": "Un camino de mil li empieza con un paso."
+    }
+  ],
+  "etimologia": "속담 viene de 속 (interior) y 담 (habla): la sabiduría popular transmitida."
+}

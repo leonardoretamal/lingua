@@ -1,0 +1,39 @@
+{
+  "slug": "c2-literario-rira",
+  "nombre": "Futuro literario: -(으)리라",
+  "cefrLevel": "C2",
+  "formula": "verbo + -(으)리라 = habré de, ciertamente (literario)",
+  "orden": 4,
+  "ejemplos": [
+    {
+      "coreano": "반드시 성공하리라 믿습니다.",
+      "romanizacion": "bandeusi seonggongharira mitseumnida",
+      "traduccion": "Creo que ciertamente tendré éxito."
+    },
+    {
+      "coreano": "그날이 오리라.",
+      "romanizacion": "geunari orira",
+      "traduccion": "Ese día llegará."
+    },
+    {
+      "coreano": "우리는 이겨 내리라.",
+      "romanizacion": "urineun igyeo naerira",
+      "traduccion": "Ciertamente lo superaremos."
+    }
+  ],
+  "excepciones": [
+    "Registro literario, poético o de discurso solemne.",
+    "Equivale a -(으)ㄹ 것이다 en el coreano moderno.",
+    "-리라(고) 하다 también puede indicar intención citada."
+  ],
+  "comparacionEs": "Es el habré de o ciertamente del español literario.",
+  "comparacionEn": "A literary future assertion found in poetry, hymns and oaths.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "봄이 오면 꽃이 피리라.",
+      "romanizacion": "bomi omyeon kkochi pirira",
+      "traduccion": "Cuando llegue la primavera, las flores florecerán."
+    }
+  ],
+  "etimologia": "-리라 es una terminación clásica de futuro con matiz de determinación o profecía."
+}

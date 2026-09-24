@@ -1,0 +1,382 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "literatura-y-estilo",
+  "lecciones": [
+    {
+      "slug": "c2-literatura-1-futuro-literario",
+      "titulo": "El futuro literario",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-literario-rira",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "반드시 성공하리라 믿습니다.",
+            "romanizacion": "bandeusi seonggongharira mitseumnida",
+            "traduccion": "Creo que ciertamente tendré éxito.",
+            "nota": "-(으)리라 = futuro literario.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그날이 오리라.",
+            "romanizacion": "geunari orira",
+            "traduccion": "Ese día llegará.",
+            "nota": "Registro poético o solemne."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "봄이 오면 꽃이 피리라.",
+            "romanizacion": "bomi omyeon kkochi pirira",
+            "traduccion": "Cuando llegue la primavera, las flores florecerán.",
+            "nota": "Equivale a -(으)ㄹ 것이다."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우리는 이겨 내리라.",
+            "opciones": ["Ciertamente lo superaremos.", "No lo superaremos.", "Ya lo superamos."],
+            "indiceCorrecto": 0,
+            "explicacion": "Determinación literaria."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "희망은 사라지지 않으리라.",
+            "opciones": [
+              "La esperanza no desaparecerá.",
+              "La esperanza desapareció.",
+              "No hay esperanza."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Futuro enfático."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "성공하리라",
+                "romanizacion": "seonggongharira",
+                "espanol": "ciertamente triunfaré"
+              },
+              { "id": "p2", "coreano": "오리라", "romanizacion": "orira", "espanol": "llegará" },
+              { "id": "p3", "coreano": "피리라", "romanizacion": "pirira", "espanol": "florecerá" },
+              {
+                "id": "p4",
+                "coreano": "사라지지 않으리라",
+                "romanizacion": "sarajiji aneura",
+                "espanol": "no desaparecerá"
+              }
+            ],
+            "explicacion": "-(으)리라 en contexto literario."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "반드시 성공하___ 믿습니다.",
+            "traduccion": "Creo que ciertamente tendré éxito.",
+            "respuesta": "리라",
+            "alternativas": ["리라"],
+            "explicacion": "성공하다 + -(으)리라."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Ese día llegará.",
+            "coreano": "그날이 오리라.",
+            "romanizacion": "geunari orira",
+            "pista": "오다 + -리라."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un poema",
+            "texto": "겨울이 지나면 봄이 오리라.\n어둠이 걷히면 빛이 비치리라.\n우리는 다시 일어서리라.",
+            "traduccion": "Cuando pase el invierno, llegará la primavera.\nCuando se disipe la oscuridad, brillará la luz.\nNos levantaremos de nuevo.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué llegará cuando pase el invierno?",
+                "opciones": ["La primavera", "El otoño", "La nieve"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 봄이 오리라."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué haremos según el poema?",
+                "opciones": ["Levantarnos de nuevo", "Rendirnos", "Dormir"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 다시 일어서리라."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)리라.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 그날이 오리라?",
+                "tipo": "elegir",
+                "opciones": ["Ese día llegará.", "Ese día pasó.", "Ese día no llega."],
+                "respuesta": "Ese día llegará.",
+                "explicacion": "Futuro literario."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 반드시 성공하___ 믿습니다",
+                "tipo": "escribir",
+                "respuesta": "리라",
+                "explicacion": "-(으)리라."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Cuando llegue la primavera, las flores florecerán en coreano",
+                "tipo": "escribir",
+                "respuesta": "봄이 오면 꽃이 피리라.",
+                "explicacion": "피다 + -리라."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": ["우리는 이겨 내리라.", "우리는 이겨 내으리라.", "우리는 이기리라 내."],
+                "respuesta": "우리는 이겨 내리라.",
+                "explicacion": "내다 + -리라."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-literatura-2-inversion",
+      "titulo": "La inversión poética",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-inversion-estilistica",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아름답구나, 이 세상은.",
+            "romanizacion": "areumdapguna, i sesangeun",
+            "traduccion": "Qué hermoso, este mundo.",
+            "nota": "도치: el sujeto se coloca al final.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "간다, 나는.",
+            "romanizacion": "ganda, naneun",
+            "traduccion": "Me voy, yo.",
+            "nota": "Orden invertido con intención."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "흘러간다, 세월이.",
+            "romanizacion": "heulleoganda, sewori",
+            "traduccion": "Pasa, el tiempo.",
+            "nota": "Recurso poético."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "조용히, 아주 조용히, 문이 열렸다.",
+            "opciones": [
+              "En silencio, muy en silencio, la puerta se abrió.",
+              "La puerta se cerró con ruido.",
+              "Nadie abrió la puerta."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Los adverbios se anteponen para dar ritmo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "내려온다, 눈이.",
+            "opciones": ["Cae la nieve.", "La nieve se derrite.", "No nieva."],
+            "indiceCorrecto": 0,
+            "explicacion": "Sujeto pospuesto."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "아름답구나, 이 세상은",
+                "romanizacion": "areumdapguna, i sesangeun",
+                "espanol": "qué hermoso, este mundo"
+              },
+              {
+                "id": "p2",
+                "coreano": "간다, 나는",
+                "romanizacion": "ganda, naneun",
+                "espanol": "me voy, yo"
+              },
+              {
+                "id": "p3",
+                "coreano": "흘러간다, 세월이",
+                "romanizacion": "heulleoganda, sewori",
+                "espanol": "pasa, el tiempo"
+              },
+              {
+                "id": "p4",
+                "coreano": "내려온다, 눈이",
+                "romanizacion": "naeryeonda, nuni",
+                "espanol": "cae, la nieve"
+              }
+            ],
+            "explicacion": "Inversión del orden habitual."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "흘러간다, ___.",
+            "traduccion": "Pasa, el tiempo.",
+            "respuesta": "세월이",
+            "alternativas": ["세월이"],
+            "explicacion": "Sujeto pospuesto por énfasis."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Qué hermoso, este mundo.",
+            "coreano": "아름답구나, 이 세상은.",
+            "romanizacion": "areumdapguna, i sesangeun",
+            "pista": "Inversión poética del sujeto."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un fragmento",
+            "texto": "내려온다, 눈이. 소리 없이.\n덮인다, 거리가. 하얗게.\n잠든다, 도시가. 조용히.",
+            "traduccion": "Cae la nieve. Sin ruido.\nSe cubre la calle. De blanco.\nSe duerme la ciudad. En silencio.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué recurso usa el texto?",
+                "opciones": ["Inversión del orden", "Preguntas", "Diálogo"],
+                "indiceCorrecto": 0,
+                "explicacion": "El verbo va primero, luego el sujeto."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo cae la nieve?",
+                "opciones": ["Sin ruido", "Con fuerza", "Con lluvia"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 소리 없이."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la inversión estilística.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 아름답구나, 이 세상은?",
+                "tipo": "elegir",
+                "opciones": ["Qué hermoso, este mundo.", "El mundo es feo.", "No hay mundo."],
+                "respuesta": "Qué hermoso, este mundo.",
+                "explicacion": "Sujeto pospuesto."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 흘러간다, ___.",
+                "tipo": "escribir",
+                "respuesta": "세월이",
+                "explicacion": "Sujeto al final."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Cae la nieve con inversión poética en coreano",
+                "tipo": "escribir",
+                "respuesta": "내려온다, 눈이.",
+                "explicacion": "Verbo primero, sujeto después."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase con inversión",
+                "tipo": "elegir",
+                "opciones": ["간다, 나는.", "나는 간다.", "내가 간다."],
+                "respuesta": "간다, 나는.",
+                "explicacion": "El sujeto se pospone."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

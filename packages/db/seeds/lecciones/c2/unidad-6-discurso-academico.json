@@ -1,0 +1,402 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "discurso-academico",
+  "lecciones": [
+    {
+      "slug": "c2-academico-1-oraciones-largas",
+      "titulo": "Oraciones encadenadas",
+      "dificultad": 5,
+      "orden": 1,
+      "tipo": "estandar",
+      "reglaSlug": "c2-subordinacion-encadenada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 문을 열며 들어오자마자 인사를 했고, 우리는 모두 일어섰다.",
+            "romanizacion": "geuneun muneul yeolmye deureoojamaja insareul haetgo, urineun modu ireoseotda",
+            "traduccion": "Abrió la puerta y, apenas entró, saludó, y todos nos levantamos.",
+            "nota": "-며, -자마자, -고 encadenados.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 내리면서 바람도 불어서 우산이 소용없었다.",
+            "romanizacion": "biga naerimyeonseo baramdo bureoseo usani soyongeopseotda",
+            "traduccion": "Llovía y también soplaba el viento, así que el paraguas no servía.",
+            "nota": "Varios conectores en una oración."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "연구가 진행되면서 새로운 사실이 밝혀졌다.",
+            "romanizacion": "yeonguga jinhaengdoemyeonseo saeroun sasiri balkyeojyeotda",
+            "traduccion": "Al avanzar la investigación se revelaron nuevos hechos.",
+            "nota": "Estilo académico."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그가 도착하면 알려 주고, 늦으면 기다리지 말자.",
+            "opciones": [
+              "Si llega, avisad; si se retrasa, no esperemos.",
+              "Esperemos siempre.",
+              "No avisemos."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Cláusulas encadenadas."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "경제가 성장하면서 소득도 늘었고, 삶의 질도 높아졌다.",
+            "opciones": [
+              "Al crecer la economía aumentó el ingreso y también la calidad de vida.",
+              "La economía cayó.",
+              "La calidad de vida bajó."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-면서, -고 encadenados."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              { "id": "p1", "coreano": "열며", "romanizacion": "yeolmye", "espanol": "y abre" },
+              {
+                "id": "p2",
+                "coreano": "들어오자마자",
+                "romanizacion": "deureoojamaja",
+                "espanol": "apenas entra"
+              },
+              {
+                "id": "p3",
+                "coreano": "내리면서",
+                "romanizacion": "naerimyeonseo",
+                "espanol": "mientras cae"
+              },
+              {
+                "id": "p4",
+                "coreano": "진행되면서",
+                "romanizacion": "jinhaengdoemyeonseo",
+                "espanol": "a medida que avanza"
+              }
+            ],
+            "explicacion": "Conectores del estilo culto."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "그는 문을 열___ 들어오자마자 인사를 했고, 우리는 모두 일어섰다.",
+            "traduccion": "Abrió la puerta y, apenas entró, saludó, y todos nos levantamos.",
+            "respuesta": "며",
+            "alternativas": ["며"],
+            "explicacion": "열다 + -며."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Al avanzar la investigación se revelaron nuevos hechos.",
+            "coreano": "연구가 진행되면서 새로운 사실이 밝혀졌다.",
+            "romanizacion": "yeonguga jinhaengdoemyeonseo saeroun sasiri balkyeojyeotda",
+            "pista": "진행되다 + -면서."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un párrafo académico",
+            "texto": "기술이 발전하면서 사회 구조도 변했고, 사람들의 생활 방식도 달라졌다.\n이러한 변화는 긍정적 측면과 부정적 측면을 함께 가진다.\n따라서 신중한 논의가 필요하다.",
+            "traduccion": "Al desarrollarse la tecnología cambió la estructura social, y también el modo de vida de las personas.\nEstos cambios tienen aspectos positivos y negativos a la vez.\nPor lo tanto se necesita un debate cuidadoso.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué cambió con la tecnología?",
+                "opciones": ["La estructura social y el modo de vida", "Solo la economía", "Nada"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 사회 구조도 변했고, 생활 방식도 달라졌다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué tienen los cambios?",
+                "opciones": ["Aspectos positivos y negativos", "Solo ventajas", "Solo desventajas"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 긍정적 측면과 부정적 측면."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la subordinación encadenada.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué estilo usa oraciones largas encadenadas?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El académico y literario",
+                  "El habla casual",
+                  "Los mensajes de texto"
+                ],
+                "respuesta": "El académico y literario",
+                "explicacion": "Prosa culta."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그는 문을 열___ 들어오자마자 인사를 했다",
+                "tipo": "escribir",
+                "respuesta": "며",
+                "explicacion": "-며."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Al crecer la economía aumentó el ingreso en coreano",
+                "tipo": "escribir",
+                "respuesta": "경제가 성장하면서 소득도 늘었다.",
+                "explicacion": "성장하다 + -면서."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "비가 내리면서 바람도 불어서 우산이 소용없었다.",
+                  "비가 내리면 바람도 불어서 우산이 소용없었다.",
+                  "비가 내리면서 바람도 불어 우산이 소용없었다."
+                ],
+                "respuesta": "비가 내리면서 바람도 불어서 우산이 소용없었다.",
+                "explicacion": "Conectores encadenados."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "c2-academico-2-sinonimos",
+      "titulo": "El matiz exacto",
+      "dificultad": 5,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "c2-sinonimos-registro",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 결정은 경제에 큰 영향을 주었다.",
+            "romanizacion": "geu gyeoljeongeun gyeongjee keun yeonghyangeul jueotda",
+            "traduccion": "Esa decisión tuvo gran influencia en la economía.",
+            "nota": "영향 es el término general."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 사건의 여파가 아직 남아 있다.",
+            "romanizacion": "geu sageonui yeopaga ajik nama itda",
+            "traduccion": "La secuela de ese incidente aún permanece.",
+            "nota": "여파 es más formal."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그의 발언은 파장을 일으켰다.",
+            "romanizacion": "geuui baleoneun pajangeul ireukyeotda",
+            "traduccion": "Su declaración provocó una gran repercusión.",
+            "nota": "파장 es periodístico."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그의 성과는 탁월하다고 평가된다.",
+            "opciones": [
+              "Se evalúa su logro como sobresaliente.",
+              "Su logro es mediocre.",
+              "No hay logro."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "탁월하다 = sobresaliente."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "여파가 장기간 이어졌다.",
+            "opciones": [
+              "La secuela se prolongó mucho tiempo.",
+              "No hubo consecuencias.",
+              "Todo terminó rápido."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "여파 = secuela, repercusión."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "영향",
+                "romanizacion": "yeonghyang",
+                "espanol": "influencia (general)"
+              },
+              {
+                "id": "p2",
+                "coreano": "여파",
+                "romanizacion": "yeopa",
+                "espanol": "secuela (formal)"
+              },
+              {
+                "id": "p3",
+                "coreano": "파장",
+                "romanizacion": "pajang",
+                "espanol": "repercusión (periodístico)"
+              },
+              {
+                "id": "p4",
+                "coreano": "탁월하다",
+                "romanizacion": "takwolhada",
+                "espanol": "sobresaliente"
+              }
+            ],
+            "explicacion": "Sinónimos con distinto registro."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "그 사건의 ___ 가 아직 남아 있다.",
+            "traduccion": "La secuela de ese incidente aún permanece.",
+            "respuesta": "여파",
+            "alternativas": ["여파"],
+            "explicacion": "여파 = secuela."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Su declaración provocó una gran repercusión.",
+            "coreano": "그의 발언은 파장을 일으켰다.",
+            "romanizacion": "geuui baleoneun pajangeul ireukyeotda",
+            "pista": "파장 + 을 일으키다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El informe",
+            "texto": "이번 결정은 경제에 큰 영향을 주었다.\n그 여파는 오래 이어졌고, 사회적 파장도 컸다.\n전문가들은 대응이 탁월했다고 평가한다.",
+            "traduccion": "Esta decisión tuvo gran influencia en la economía.\nSu secuela duró mucho, y la repercusión social también fue grande.\nLos expertos evalúan la respuesta como sobresaliente.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cuánto duró la secuela?",
+                "opciones": ["Mucho tiempo", "Nada", "Un día"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 그 여파는 오래 이어졌고."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo evalúan la respuesta?",
+                "opciones": ["Sobresaliente", "Mala", "Insuficiente"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 탁월했다고 평가한다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa los sinónimos de registro.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cuál es más formal para 'secuela'?",
+                "tipo": "elegir",
+                "opciones": ["여파", "영향", "생각"],
+                "respuesta": "여파",
+                "explicacion": "여파 es el término culto."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그 사건의 ___가 아직 남아 있다",
+                "tipo": "escribir",
+                "respuesta": "여파",
+                "explicacion": "여파."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Su declaración provocó una gran repercusión en coreano",
+                "tipo": "escribir",
+                "respuesta": "그의 발언은 파장을 일으켰다.",
+                "explicacion": "파장을 일으키다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige el término periodístico para 'repercusión'",
+                "tipo": "elegir",
+                "opciones": ["파장", "영향", "여파"],
+                "respuesta": "파장",
+                "explicacion": "파장 es el registro periodístico."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

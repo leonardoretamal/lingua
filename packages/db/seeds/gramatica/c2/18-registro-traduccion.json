@@ -1,0 +1,39 @@
+{
+  "slug": "c2-registro-traduccion",
+  "nombre": "Elección de registro al traducir",
+  "cefrLevel": "C2",
+  "formula": "elegir 한다체, 해요체 o 합니다체 según el texto y el destinatario",
+  "orden": 18,
+  "ejemplos": [
+    {
+      "coreano": "본 안내문은 참고용입니다. (formal escrito)",
+      "romanizacion": "bon annaemuneun chamgoyongimnida",
+      "traduccion": "Este aviso es solo de referencia."
+    },
+    {
+      "coreano": "이거 참고하세요. (cortés hablado)",
+      "romanizacion": "igeo chamgohaseyo",
+      "traduccion": "Tome esto como referencia."
+    },
+    {
+      "coreano": "해당 자료를 참조하기 바란다. (escrito neutro)",
+      "romanizacion": "haedang jaryoreul chamjohagi baranda",
+      "traduccion": "Se ruega consultar el material correspondiente."
+    }
+  ],
+  "excepciones": [
+    "El mismo contenido cambia de forma según el canal.",
+    "Traducir bien implica mantener el registro del original.",
+    "Avisos institucionales usan 합니다체; notas internas, 한다체."
+  ],
+  "comparacionEs": "Es elegir entre usted, tú y el impersonal del español según el texto.",
+  "comparacionEn": "Register selection in translation: matching formality to context.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "문의 사항은 담당자에게 연락하시기 바랍니다.",
+      "romanizacion": "munui sahangeun damdangjaege yeonlakhasigi baramnida",
+      "traduccion": "Para consultas, contacte con el responsable."
+    }
+  ],
+  "etimologia": "El coreano codifica la relación social en cada terminación, por eso traducir exige elegir el nivel."
+}

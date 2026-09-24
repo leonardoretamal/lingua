@@ -1,0 +1,39 @@
+{
+  "slug": "c2-pretexto-cheok",
+  "nombre": "Fingir: -는 척하다",
+  "cefrLevel": "C2",
+  "formula": "verbo + -는 척하다 = fingir que, hacer como si",
+  "orden": 24,
+  "ejemplos": [
+    {
+      "coreano": "그는 모르는 척했다.",
+      "romanizacion": "geuneun moreuneun cheokhaetda",
+      "traduccion": "Fingió no saber."
+    },
+    {
+      "coreano": "자는 척하지 마세요.",
+      "romanizacion": "janeun cheokhaji maseyo",
+      "traduccion": "No finja dormir."
+    },
+    {
+      "coreano": "그녀는 아는 척을 잘한다.",
+      "romanizacion": "geunyeoneun aneun cheogeul jalhanda",
+      "traduccion": "Ella finge saber muy bien."
+    }
+  ],
+  "excepciones": [
+    "Con adjetivos se usa -(으)ㄴ 척하다.",
+    "Implica una apariencia deliberada y falsa.",
+    "No confundir con -는 듯하다, que es una impresión real."
+  ],
+  "comparacionEs": "Es el fingir o hacer como si del español.",
+  "comparacionEn": "It means to pretend or to act as if.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "아무 일도 없는 척했다.",
+      "romanizacion": "amu ildo eomneun cheokhaetda",
+      "traduccion": "Fingió que no pasaba nada."
+    }
+  ],
+  "etimologia": "척 significa apariencia simulada; 척하다 es darse esa apariencia."
+}

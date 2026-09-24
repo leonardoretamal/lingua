@@ -1,0 +1,114 @@
+{
+  "slug": "coreano-c2",
+  "titulo": "Coreano C2",
+  "descripcion": "Coreano de dominio para hispanohablantes, con foco en registro, matices y cultura (TOPIK 6).",
+  "sourceLanguage": "es",
+  "targetLanguage": "ko",
+  "targetLevel": "C2",
+  "unidades": [
+    {
+      "slug": "registro-periodistico",
+      "titulo": "Unidad 1: Registro periodístico",
+      "descripcion": "Comprender y producir el estilo escrito de la prensa.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 1
+    },
+    {
+      "slug": "ciencia-tecnologia-etica",
+      "titulo": "Unidad 2: Ciencia, tecnología y ética",
+      "descripcion": "Debatir avances científicos y sus dilemas.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 2
+    },
+    {
+      "slug": "politica-y-sociedad",
+      "titulo": "Unidad 3: Política y sociedad",
+      "descripcion": "Comentar asuntos públicos con evidencia y cautela.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 3
+    },
+    {
+      "slug": "literatura-y-estilo",
+      "titulo": "Unidad 4: Literatura y estilo",
+      "descripcion": "Reconocer recursos literarios y puntos de vista.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 4
+    },
+    {
+      "slug": "idiomas-y-expresiones",
+      "titulo": "Unidad 5: Idiomas y expresiones",
+      "descripcion": "Usar 사자성어 y 속담 con naturalidad.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 5
+    },
+    {
+      "slug": "discurso-academico",
+      "titulo": "Unidad 6: Discurso académico",
+      "descripcion": "Escribir con nominalizaciones y estructura argumental.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 6
+    },
+    {
+      "slug": "registro-formal-honorificos",
+      "titulo": "Unidad 7: Registro formal y honoríficos",
+      "descripcion": "Dominar la cortesía formal y los niveles de habla.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 7
+    },
+    {
+      "slug": "medios-y-comunicacion",
+      "titulo": "Unidad 8: Medios y comunicación",
+      "descripcion": "Analizar titulares, opinión y sesgo informativo.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 8
+    },
+    {
+      "slug": "historia-y-tradicion",
+      "titulo": "Unidad 9: Historia y tradición",
+      "descripcion": "Hablar del pasado y de la herencia cultural.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 9
+    },
+    {
+      "slug": "traduccion-y-registro",
+      "titulo": "Unidad 10: Traducción y registro",
+      "descripcion": "Elegir el registro adecuado al traducir.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 10
+    },
+    {
+      "slug": "ironia-y-matices",
+      "titulo": "Unidad 11: Ironía y matices",
+      "descripcion": "Detectar ironía, matices y afirmaciones graduales.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 11
+    },
+    {
+      "slug": "cultura-profunda",
+      "titulo": "Unidad 12: Cultura profunda",
+      "descripcion": "Interpretar refranes y valores culturales.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 12
+    },
+    {
+      "slug": "prueba-nivel-c2",
+      "titulo": "Prueba de nivel C2",
+      "descripcion": "Evaluación final del nivel C2 que cubre todo el curso.",
+      "cefrLevel": "C2",
+      "topikLevel": 6,
+      "orden": 100
+    }
+  ]
+}

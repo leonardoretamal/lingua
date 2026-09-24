@@ -1,0 +1,39 @@
+{
+  "slug": "c2-pasiva-impersonal",
+  "nombre": "Pasiva impersonal formal",
+  "cefrLevel": "C2",
+  "formula": "-(으)로 알려져 있다 · 여겨지다 · 평가되다 · 간주되다 = se considera, se sabe",
+  "orden": 3,
+  "ejemplos": [
+    {
+      "coreano": "그는 최고의 작가로 알려져 있다.",
+      "romanizacion": "geuneun choegoui jakgaro allyeojyeo itda",
+      "traduccion": "Es conocido como el mejor escritor."
+    },
+    {
+      "coreano": "이 방법이 효과적이라고 여겨진다.",
+      "romanizacion": "i bangbeobi hyogwajeogirago yeogyeojinda",
+      "traduccion": "Se considera que este método es eficaz."
+    },
+    {
+      "coreano": "그 사건은 실수로 간주된다.",
+      "romanizacion": "geu sageoneun silsuro ganjudoenda",
+      "traduccion": "Ese incidente se considera un error."
+    }
+  ],
+  "excepciones": [
+    "Oculta el agente para presentar el juicio como objetivo.",
+    "Típico del lenguaje académico, legal y periodístico.",
+    "-다고 여겨지다 / -(으)로 평가되다 son variantes."
+  ],
+  "comparacionEs": "Es el se considera o se sabe del español, sin mencionar quién lo afirma.",
+  "comparacionEn": "Impersonal passive structures that hide the agent in formal prose.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그 이론은 아직 검증되지 않은 것으로 보인다.",
+      "romanizacion": "geu ironeun ajik geomjeungdoeji aneun geoseuro boinda",
+      "traduccion": "Esa teoría parece aún no verificada."
+    }
+  ],
+  "etimologia": "알려지다, 여기다, 간주하다 aportan el juicio; la pasiva lo vuelve impersonal."
+}

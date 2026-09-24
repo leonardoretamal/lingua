@@ -1,0 +1,39 @@
+{
+  "slug": "c2-cambio-registro",
+  "nombre": "Cambio de registro en un texto",
+  "cefrLevel": "C2",
+  "formula": "alternar 한다체 (escrito) y 해요체 (hablado) según el pasaje",
+  "orden": 11,
+  "ejemplos": [
+    {
+      "coreano": "한국은 빠르게 변했다. 그러나 사람들은 여전히 정이 많다.",
+      "romanizacion": "hangugeun ppareuge byeonhaetda. geureona saramdeureun yeojeonhi jeongi manda",
+      "traduccion": "Corea cambió rápido. Sin embargo, la gente sigue siendo afectuosa."
+    },
+    {
+      "coreano": "기자: 상황이 어떻습니까? 시민: 아직 불편해요.",
+      "romanizacion": "gija: sanghwangi eotteotseumnikka? simin: ajik bulpyeonhaeyo",
+      "traduccion": "Periodista: ¿Cómo está la situación? Ciudadano: Todavía es incómodo."
+    },
+    {
+      "coreano": "보고서에는 문제가 없다고 쓰여 있다.",
+      "romanizacion": "bogoseoeneun munjega eopdago sseuyeoitda",
+      "traduccion": "En el informe está escrito que no hay problema."
+    }
+  ],
+  "excepciones": [
+    "El registro escrito neutro es 한다체; la cita de habla usa 해요체.",
+    "Alternar sin motivo rompe la cohesión.",
+    "El cambio deliberado marca voces y perspectivas."
+  ],
+  "comparacionEs": "Es el paso del narrador al diálogo citado del español.",
+  "comparacionEn": "Strategic register switching between written and spoken styles within one text.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그는 말했다. \"저는 최선을 다했어요.\"",
+      "romanizacion": "geuneun malhaetda. \"jeoneun choeseoneul dahaesseoyo.\"",
+      "traduccion": "Él dijo: \"Di lo mejor de mí\"."
+    }
+  ],
+  "etimologia": "문어체 y 구어체 conviven en la prensa, que cita voces y a la vez narra en estilo escrito."
+}
