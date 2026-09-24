@@ -30,13 +30,9 @@ export function UnidadRecorrido({ unidad }: PropsUnidadRecorrido) {
           />
         </div>
       </div>
-      <ol className="relative flex flex-col gap-1.5">
-        <span
-          className="absolute bottom-7 left-[1.55rem] top-7 w-0.5 bg-border"
-          aria-hidden="true"
-        />
+      <ol className="flex flex-col gap-1.5">
         {unidad.lecciones.map((leccion) => (
-          <li key={leccion.id} className="relative">
+          <li key={leccion.id}>
             <NodoLeccion leccion={leccion} />
           </li>
         ))}
