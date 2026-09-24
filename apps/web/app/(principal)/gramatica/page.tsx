@@ -24,7 +24,7 @@ import { obtenerSesion } from '@/lib/sesion'
 
 const REGLAS_POR_PAGINA = 9
 
-const esquemaNivel = z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+const esquemaNivel = z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
 
 export const metadata: Metadata = {
   title: 'Gramática',

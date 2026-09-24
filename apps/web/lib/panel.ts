@@ -2,7 +2,15 @@ import { and, asc, eq, gte, isNull, lte, notInArray, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { NIVELES_CEFR } from '@lingua/config'
-import { courses, lessons, reviewCards, units, userProgress } from '@lingua/db'
+import {
+  courses,
+  grammarRules,
+  lessonGrammar,
+  lessons,
+  reviewCards,
+  units,
+  userProgress,
+} from '@lingua/db'
 import type { NivelCEFR } from '@lingua/types'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
@@ -35,6 +43,12 @@ export type EstadoLeccion = 'completada' | 'actual' | 'bloqueada'
 
 export type EstadoNivel = 'completado' | 'actual' | 'disponible' | 'bloqueado'
 
+export interface ReglaNodo {
+  slug: string
+  nombre: string
+  formula: string
+}
+
 export interface NodoLeccion {
   id: string
   slug: string
@@ -45,6 +59,7 @@ export interface NodoLeccion {
   estado: EstadoLeccion
   esPruebaNivel: boolean
   puntaje: number | null
+  regla: ReglaNodo | null
 }
 
 export interface UnidadMapa {
@@ -129,48 +144,64 @@ interface NivelCrudo {
 export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles> {
   const baseDeDatos = obtenerBaseDeDatos()
 
-  const [filasCursos, filasUnidades, filasLecciones, filasProgreso] = await Promise.all([
-    baseDeDatos
-      .select({
-        id: courses.id,
-        slug: courses.slug,
-        titulo: courses.title,
-        nivelCefr: courses.targetLevel,
-      })
-      .from(courses)
-      .where(eq(courses.isActive, true)),
-    baseDeDatos
-      .select({
-        id: units.id,
-        courseId: units.courseId,
-        slug: units.slug,
-        titulo: units.titulo,
-        descripcion: units.descripcion,
-        nivelCefr: units.cefrLevel,
-        orden: units.orden,
-      })
-      .from(units)
-      .orderBy(asc(units.orden)),
-    baseDeDatos
-      .select({
-        id: lessons.id,
-        unitId: lessons.unitId,
-        slug: lessons.slug,
-        titulo: lessons.titulo,
-        orden: lessons.orden,
-        dificultad: lessons.difficulty,
-        tipo: lessons.tipo,
-      })
-      .from(lessons)
-      .where(isNull(lessons.deletedAt))
-      .orderBy(asc(lessons.orden)),
-    baseDeDatos
-      .select({ lessonId: userProgress.lessonId, puntaje: userProgress.score })
-      .from(userProgress)
-      .where(and(eq(userProgress.userId, usuarioId), eq(userProgress.completed, true))),
-  ])
+  const [filasCursos, filasUnidades, filasLecciones, filasProgreso, filasReglas] =
+    await Promise.all([
+      baseDeDatos
+        .select({
+          id: courses.id,
+          slug: courses.slug,
+          titulo: courses.title,
+          nivelCefr: courses.targetLevel,
+        })
+        .from(courses)
+        .where(eq(courses.isActive, true)),
+      baseDeDatos
+        .select({
+          id: units.id,
+          courseId: units.courseId,
+          slug: units.slug,
+          titulo: units.titulo,
+          descripcion: units.descripcion,
+          nivelCefr: units.cefrLevel,
+          orden: units.orden,
+        })
+        .from(units)
+        .orderBy(asc(units.orden)),
+      baseDeDatos
+        .select({
+          id: lessons.id,
+          unitId: lessons.unitId,
+          slug: lessons.slug,
+          titulo: lessons.titulo,
+          orden: lessons.orden,
+          dificultad: lessons.difficulty,
+          tipo: lessons.tipo,
+        })
+        .from(lessons)
+        .where(isNull(lessons.deletedAt))
+        .orderBy(asc(lessons.orden)),
+      baseDeDatos
+        .select({ lessonId: userProgress.lessonId, puntaje: userProgress.score })
+        .from(userProgress)
+        .where(and(eq(userProgress.userId, usuarioId), eq(userProgress.completed, true))),
+      baseDeDatos
+        .select({
+          lessonId: lessonGrammar.lessonId,
+          slug: grammarRules.slug,
+          nombre: grammarRules.name,
+          formula: grammarRules.formula,
+        })
+        .from(lessonGrammar)
+        .innerJoin(grammarRules, eq(lessonGrammar.grammarRuleId, grammarRules.id)),
+    ])
 
   const progresoPorLeccion = new Map(filasProgreso.map((fila) => [fila.lessonId, fila.puntaje]))
+  const reglaPorLeccion = new Map<string, ReglaNodo>(
+    filasReglas.map((fila) => [
+      fila.lessonId,
+      { slug: fila.slug, nombre: fila.nombre, formula: fila.formula },
+    ]),
+  )
 
   const leccionesPorUnidad = new Map<string, FilaLeccionMapa[]>()
   for (const leccion of filasLecciones) {
@@ -324,6 +355,7 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
           estado,
           esPruebaNivel: esPrueba,
           puntaje: puntaje ?? null,
+          regla: reglaPorLeccion.get(leccion.id) ?? null,
         })
       }
 

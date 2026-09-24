@@ -1,0 +1,30 @@
+import type { ReglaNodo } from '@/lib/panel'
+import { BookOpenIcon } from 'lucide-react'
+import Link from 'next/link'
+
+interface PropsNodoGramatica {
+  regla: ReglaNodo
+}
+
+export function NodoGramatica({ regla }: PropsNodoGramatica) {
+  return (
+    <Link
+      href={`/gramatica?q=${encodeURIComponent(regla.nombre)}`}
+      className="flex items-start gap-3 rounded-xl border border-dashed border-border bg-muted/30 px-3 py-2.5 transition-colors hover:bg-muted/60"
+    >
+      <span
+        className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground"
+        aria-hidden="true"
+      >
+        <BookOpenIcon className="size-4" />
+      </span>
+      <span className="flex min-w-0 flex-col">
+        <span className="text-[0.7rem] font-medium uppercase tracking-wide text-muted-foreground">
+          Gramática
+        </span>
+        <span className="truncate text-sm font-medium">{regla.nombre}</span>
+        <span className="line-clamp-2 text-xs text-muted-foreground">{regla.formula}</span>
+      </span>
+    </Link>
+  )
+}
