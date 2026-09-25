@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: App desplegada
+    url: https://lingua-learn-lang.vercel.app
+    about: Revisa el comportamiento actual en producción antes de abrir un issue.

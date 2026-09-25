@@ -1,0 +1,87 @@
+name: Reporte de error
+description: Algo no funciona como se espera
+title: '[bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar. Antes de enviar, revisa si el error ya está reportado en los issues abiertos.
+        No incluyas secretos, tokens ni datos personales en capturas o registros.
+
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción del error
+      description: Qué ocurre y en qué parte de la app.
+      placeholder: Al terminar la lección X, la pantalla se queda cargando.
+    validations:
+      required: true
+
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducir
+      description: Lista numerada y lo más concreta posible.
+      placeholder: |
+        1. Ir a /panel
+        2. Abrir la lección Y
+        3. Completar el ejercicio Z
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+      description: Qué debería haber pasado.
+    validations:
+      required: true
+
+  - type: textarea
+    id: real
+    attributes:
+      label: Resultado real
+      description: Qué pasó en realidad.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: entorno
+    attributes:
+      label: Entorno
+      description: Dónde lo viste.
+      options:
+        - Producción (lingua-learn-lang.vercel.app)
+        - Local (pnpm dev)
+        - Móvil
+        - Otro
+    validations:
+      required: true
+
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador y dispositivo
+      description: Por ejemplo Chrome en escritorio, Safari en iPhone.
+      placeholder: Chrome 128 en escritorio
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidencia
+      description: Capturas, mensajes de consola o de red (sin datos sensibles ni tokens).
+    validations:
+      required: false
+
+  - type: dropdown
+    id: bloquea
+    attributes:
+      label: Bloquea el uso de la app
+      options:
+        - 'No'
+        - 'Sí'
+    validations:
+      required: true
