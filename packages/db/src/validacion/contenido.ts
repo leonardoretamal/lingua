@@ -9,6 +9,7 @@ import {
   esquemaEjemploGramatica,
   esquemaEmparejar,
   esquemaEscribirCoreano,
+  esquemaGramatica,
   esquemaLectura,
   esquemaOpcionMultiple,
   esquemaOrdenarPalabras,
@@ -50,14 +51,17 @@ export const esquemaEjercicioContenido = z.discriminatedUnion('tipo', [
   }),
   z.object({ ...CAMPOS_BASE, tipo: z.literal('detectar-error'), payload: esquemaDetectarError }),
   z.object({ ...CAMPOS_BASE, tipo: z.literal('lectura'), payload: esquemaLectura }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('gramatica'), payload: esquemaGramatica }),
 ])
+
+const TIPOS_LECCION = ['estandar', 'prueba-nivel', 'gramatica'] as const
 
 export const esquemaLeccionContenido = z.object({
   slug: z.string().min(1).max(100),
   titulo: z.string().min(1).max(200),
   dificultad: z.number().int().min(1).max(5),
   orden: z.number().int().min(0),
-  tipo: z.string().min(1).max(50).default('estandar'),
+  tipo: z.enum(TIPOS_LECCION).default('estandar'),
   reglaSlug: z.string().min(1).max(100),
   ejercicios: z.array(esquemaEjercicioContenido).min(1).max(30),
 })

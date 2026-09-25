@@ -501,6 +501,72 @@
           }
         }
       ]
+    },
+    {
+      "slug": "a0-gramatica-primeras-palabras",
+      "titulo": "Gramática: cómo leer una palabra",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "gramatica",
+      "reglaSlug": "primeras-palabras",
+      "ejercicios": [
+        {
+          "tipo": "gramatica",
+          "orden": 1,
+          "payload": {
+            "reglaNombre": "Tus primeras palabras",
+            "reglaFormula": "leer bloque por bloque y unir los sonidos en una palabra",
+            "ensenanza": {
+              "explicacion": "Para leer una palabra coreana, lee cada bloque como una sílaba y únelos en orden. El bloque completo suena de una vez, sin separar letra por letra.",
+              "ejemplos": [
+                {
+                  "coreano": "물",
+                  "romanizacion": "mul",
+                  "traduccion": "agua"
+                },
+                {
+                  "coreano": "불",
+                  "romanizacion": "bul",
+                  "traduccion": "fuego"
+                },
+                {
+                  "coreano": "사과",
+                  "romanizacion": "sagwa",
+                  "traduccion": "manzana"
+                }
+              ],
+              "nota": "Si una sílaba termina en consonante, ese sonido cierra el bloque antes de pasar al siguiente."
+            },
+            "preguntas": [
+              {
+                "id": "g1",
+                "enunciado": "¿Cómo se lee la palabra 물?",
+                "opciones": ["mul", "bul", "mur"],
+                "indiceCorrecto": 0,
+                "explicacion": "ㅁ suena m, ㅜ suena u y la consonante final ㄹ suena l: mul."
+              },
+              {
+                "id": "g2",
+                "enunciado": "¿Qué palabra significa agua?",
+                "opciones": ["물", "불", "사과"],
+                "indiceCorrecto": 0,
+                "explicacion": "물 es agua, 불 es fuego y 사과 es manzana."
+              },
+              {
+                "id": "g3",
+                "enunciado": "¿Cómo se lee cada bloque de sílaba?",
+                "opciones": [
+                  "Se lee completo y se une al siguiente bloque",
+                  "Se lee letra por letra",
+                  "Solo se lee la vocal"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cada bloque es una sílaba. Se lee completo y luego se une al bloque siguiente."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

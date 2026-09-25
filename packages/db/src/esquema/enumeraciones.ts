@@ -17,6 +17,7 @@ export const tipoEjercicio = pgEnum('tipo_ejercicio', [
   'construir-oracion',
   'detectar-error',
   'lectura',
+  'gramatica',
 ])
 
 export const formalidad = pgEnum('formalidad', ['formal', 'informal', 'a_mayor', 'a_amigo'])
