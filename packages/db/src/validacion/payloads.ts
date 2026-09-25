@@ -1,5 +1,6 @@
 import type {
   EjemploGramatica,
+  EnsenanzaGramatica,
   PayloadCompletarHueco,
   PayloadConstruirOracion,
   PayloadConversacion,
@@ -7,12 +8,14 @@ import type {
   PayloadDictado,
   PayloadEmparejar,
   PayloadEscribirCoreano,
+  PayloadGramatica,
   PayloadLectura,
   PayloadOpcionMultiple,
   PayloadOrdenarPalabras,
   PayloadPresentacion,
   PayloadPronunciar,
   PayloadTestMixto,
+  PreguntaGramatica,
   ReglaGramatical,
 } from '@lingua/types'
 import { z } from 'zod'
@@ -167,6 +170,32 @@ export const esquemaEjemploGramatica: z.ZodType<EjemploGramatica> = z.object({
   romanizacion: z.string().min(1),
   traduccion: z.string().min(1),
   audioUrl: z.string().optional(),
+})
+
+export const esquemaEnsenanzaGramatica: z.ZodType<EnsenanzaGramatica> = z.object({
+  explicacion: z.string().min(1),
+  ejemplos: z.array(esquemaEjemploGramatica).min(1),
+  nota: z.string().optional(),
+})
+
+export const esquemaPreguntaGramatica: z.ZodType<PreguntaGramatica> = z
+  .object({
+    id: z.string().min(1),
+    enunciado: z.string().min(1),
+    opciones: z.array(z.string().min(1)).min(2),
+    indiceCorrecto: z.number().int().min(0),
+    explicacion: z.string().optional(),
+  })
+  .refine((datos) => datos.indiceCorrecto < datos.opciones.length, {
+    message: 'indiceCorrecto fuera del rango de opciones',
+    path: ['indiceCorrecto'],
+  })
+
+export const esquemaGramatica: z.ZodType<PayloadGramatica> = z.object({
+  reglaNombre: z.string().min(1),
+  reglaFormula: z.string().min(1),
+  ensenanza: esquemaEnsenanzaGramatica,
+  preguntas: z.array(esquemaPreguntaGramatica).min(1),
 })
 
 export const esquemaReglaGramatical: z.ZodType<ReglaGramatical> = z.object({

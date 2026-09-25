@@ -71,6 +71,13 @@
       "when": 1790201319580,
       "tag": "0009_premium_blob",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1790365749084,
+      "tag": "0010_chief_the_fury",
+      "breakpoints": true
     }
   ]
 }

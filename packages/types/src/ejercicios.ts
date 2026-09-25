@@ -1,7 +1,9 @@
 import type { TagFormalidad } from './comun'
+import type { EjemploGramatica } from './gramatica'
 
 export type FaseLeccion =
   | 'presentacion'
+  | 'gramatica'
   | 'reconocimiento'
   | 'lectura'
   | 'escritura'
@@ -139,6 +141,27 @@ export interface PayloadLectura {
   texto: string
   traduccion?: string
   preguntas: PreguntaLectura[]
+}
+
+export interface PreguntaGramatica {
+  id: string
+  enunciado: string
+  opciones: string[]
+  indiceCorrecto: number
+  explicacion?: string
+}
+
+export interface EnsenanzaGramatica {
+  explicacion: string
+  ejemplos: EjemploGramatica[]
+  nota?: string
+}
+
+export interface PayloadGramatica {
+  reglaNombre: string
+  reglaFormula: string
+  ensenanza: EnsenanzaGramatica
+  preguntas: PreguntaGramatica[]
 }
 
 export interface ValorOpcion {

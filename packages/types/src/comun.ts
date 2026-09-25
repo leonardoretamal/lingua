@@ -23,5 +23,8 @@ export type TipoEjercicio =
   | 'construir-oracion'
   | 'detectar-error'
   | 'lectura'
+  | 'gramatica'
+
+export type TipoLeccion = 'estandar' | 'prueba-nivel' | 'gramatica'
 
 export type TagFormalidad = 'formal' | 'informal' | 'a-un-mayor' | 'a-un-amigo'
