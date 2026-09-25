@@ -1,0 +1,53 @@
+name: Propuesta
+description: Nueva funcionalidad o mejora
+title: '[propuesta] '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por la propuesta. Describe el problema antes de la solución.
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema a resolver
+      description: Qué necesidad o fricción existe hoy. Evita proponer la solución en esta sección.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solucion
+    attributes:
+      label: Solución propuesta
+      description: Cómo imaginas la funcionalidad o mejora.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: Otras formas de resolver el mismo problema y por qué no las elegiste.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: alcance
+    attributes:
+      label: Alcance
+      description: Qué tan grande es el cambio.
+      options:
+        - Cambio pequeño (una pantalla o un ajuste)
+        - Cambio mediano (varias pantallas o una API)
+        - Cambio grande (fase nueva o arquitectura)
+    validations:
+      required: true
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto adicional
+      description: Referencias, capturas o enlaces que ayuden a entender la propuesta.
+    validations:
+      required: false
