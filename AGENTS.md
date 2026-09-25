@@ -732,8 +732,7 @@ Notas del esquema implementado:
 ### Flujo de trabajo y pruebas
 
 - Durante el desarrollo y las pruebas usar `pnpm dev`: arranca en segundos y recarga al guardar. No encadenar `pnpm build` en cada prueba intermedia.
-- Al terminar y antes de entregar la secuencia de git (add, commit, push), correr el `pnpm build` de producción para confirmar que la app funciona compilada.
-- Una vez comprobado, borrar la carpeta que crea el build (`.next` y `.turbo`) porque queda cacheada y estorba.
+- No correr `pnpm build` a mano al terminar: el hook pre-push ya ejecuta typecheck, lint, build y test antes de subir. Si algo falla, el propio pre-push lo reporta y se corrige ahí. Si por algún motivo se corre el build, borrar la carpeta que crea (`.next` y `.turbo`) porque queda cacheada y estorba.
 
 ### Comandos obligatorios antes de declarar una fase terminada
 
