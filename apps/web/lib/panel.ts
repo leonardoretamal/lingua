@@ -437,9 +437,10 @@ export async function obtenerMapaCurso(usuarioId: string): Promise<MapaCurso | n
 
 export async function obtenerNivelAlcanzado(usuarioId: string): Promise<NivelCEFR> {
   const { niveles } = await obtenerMapaNiveles(usuarioId)
-  const alcanzados = niveles.filter((nivel) => !nivel.esFuturo && nivel.estado !== 'bloqueado')
+  const actual = niveles.find((nivel) => nivel.estado === 'actual')
+  const completados = niveles.filter((nivel) => nivel.estado === 'completado')
 
-  return alcanzados[alcanzados.length - 1]?.nivelCefr ?? 'A0'
+  return actual?.nivelCefr ?? completados[completados.length - 1]?.nivelCefr ?? 'A0'
 }
 
 export async function obtenerUsuarioXp(usuarioId: string): Promise<ResumenXp> {
