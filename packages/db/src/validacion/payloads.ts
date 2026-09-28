@@ -61,9 +61,11 @@ export const esquemaEmparejar: z.ZodType<PayloadEmparejar> = z.object({
         coreano: z.string().min(1),
         romanizacion: z.string().optional(),
         espanol: z.string().min(1),
+        audio: z.string().min(1).optional(),
       }),
     )
     .min(2),
+  modo: z.enum(['traduccion', 'audio']).optional(),
   explicacion: z.string().optional(),
 })
 

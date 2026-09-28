@@ -109,12 +109,33 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "ㅋ", "romanizacion": "k", "espanol": "k con aire" },
-              { "id": "p2", "coreano": "ㅌ", "romanizacion": "t", "espanol": "t con aire" },
-              { "id": "p3", "coreano": "ㅍ", "romanizacion": "p", "espanol": "p con aire" },
-              { "id": "p4", "coreano": "ㅎ", "romanizacion": "h", "espanol": "j suave" }
+              {
+                "id": "p1",
+                "coreano": "ㅋ",
+                "espanol": "Sonido k aspirado",
+                "audio": "카"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㅌ",
+                "espanol": "Sonido t aspirado",
+                "audio": "타"
+              },
+              {
+                "id": "p3",
+                "coreano": "ㅍ",
+                "espanol": "Sonido p aspirado",
+                "audio": "파"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㅎ",
+                "espanol": "Sonido h aspirado",
+                "audio": "하"
+              }
             ],
-            "explicacion": "Todas las aspiradas agregan un trazo que representa el aire."
+            "explicacion": "Todas las aspiradas agregan un trazo que representa el aire.",
+            "modo": "audio"
           }
         },
         {
@@ -277,12 +298,33 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "ㄲ", "romanizacion": "kk", "espanol": "k tensa" },
-              { "id": "p2", "coreano": "ㄸ", "romanizacion": "tt", "espanol": "t tensa" },
-              { "id": "p3", "coreano": "ㅃ", "romanizacion": "pp", "espanol": "p tensa" },
-              { "id": "p4", "coreano": "ㅆ", "romanizacion": "ss", "espanol": "s tensa" }
+              {
+                "id": "p1",
+                "coreano": "ㄲ",
+                "espanol": "Sonido k tenso",
+                "audio": "까"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㄸ",
+                "espanol": "Sonido t tenso",
+                "audio": "따"
+              },
+              {
+                "id": "p3",
+                "coreano": "ㅃ",
+                "espanol": "Sonido p tenso",
+                "audio": "빠"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㅆ",
+                "espanol": "Sonido s tenso",
+                "audio": "싸"
+              }
             ],
-            "explicacion": "Las tensas duplican la letra para mostrar la garganta apretada."
+            "explicacion": "Las tensas duplican la letra para mostrar la garganta apretada.",
+            "modo": "audio"
           }
         },
         {
@@ -456,12 +498,33 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "ㄱ", "romanizacion": "g", "espanol": "suave" },
-              { "id": "p2", "coreano": "ㅋ", "romanizacion": "k", "espanol": "con aire" },
-              { "id": "p3", "coreano": "ㄲ", "romanizacion": "kk", "espanol": "tensa" },
-              { "id": "p4", "coreano": "ㅌ", "romanizacion": "t", "espanol": "con aire" }
+              {
+                "id": "p1",
+                "coreano": "ㄱ",
+                "espanol": "Sonido g",
+                "audio": "가"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㅋ",
+                "espanol": "Sonido k aspirado",
+                "audio": "카"
+              },
+              {
+                "id": "p3",
+                "coreano": "ㄲ",
+                "espanol": "Sonido k tenso",
+                "audio": "까"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㅌ",
+                "espanol": "Sonido t aspirado",
+                "audio": "타"
+              }
             ],
-            "explicacion": "Cada serie tiene tres grados: suave, con aire y tensa."
+            "explicacion": "Cada serie tiene tres grados: suave, con aire y tensa.",
+            "modo": "audio"
           }
         },
         {

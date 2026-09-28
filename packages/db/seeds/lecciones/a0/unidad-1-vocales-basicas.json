@@ -134,12 +134,33 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "ㅏ", "romanizacion": "a", "espanol": "a" },
-              { "id": "p2", "coreano": "ㅗ", "romanizacion": "o", "espanol": "o" },
-              { "id": "p3", "coreano": "ㅜ", "romanizacion": "u", "espanol": "u" },
-              { "id": "p4", "coreano": "ㅣ", "romanizacion": "i", "espanol": "i" }
+              {
+                "id": "p1",
+                "coreano": "ㅏ",
+                "espanol": "Vocal a",
+                "audio": "아"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㅗ",
+                "espanol": "Vocal o",
+                "audio": "오"
+              },
+              {
+                "id": "p3",
+                "coreano": "ㅜ",
+                "espanol": "Vocal u",
+                "audio": "우"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㅣ",
+                "espanol": "Vocal i",
+                "audio": "이"
+              }
             ],
-            "explicacion": "Cada vocal vertical u horizontal tiene un sonido fijo."
+            "explicacion": "Cada vocal vertical u horizontal tiene un sonido fijo.",
+            "modo": "audio"
           }
         },
         {
@@ -283,12 +304,33 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "ㅏ", "romanizacion": "a", "espanol": "vertical" },
-              { "id": "p2", "coreano": "ㅓ", "romanizacion": "eo", "espanol": "vertical" },
-              { "id": "p3", "coreano": "ㅗ", "romanizacion": "o", "espanol": "horizontal" },
-              { "id": "p4", "coreano": "ㅡ", "romanizacion": "eu", "espanol": "horizontal" }
+              {
+                "id": "p1",
+                "coreano": "ㅏ",
+                "espanol": "Vocal a",
+                "audio": "아"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㅓ",
+                "espanol": "Vocal eo",
+                "audio": "어"
+              },
+              {
+                "id": "p3",
+                "coreano": "ㅗ",
+                "espanol": "Vocal o",
+                "audio": "오"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㅡ",
+                "espanol": "Vocal eu",
+                "audio": "으"
+              }
             ],
-            "explicacion": "La forma de la letra anticipa la posición en el bloque."
+            "explicacion": "La forma de la letra anticipa la posición en el bloque.",
+            "modo": "audio"
           }
         },
         {
@@ -449,12 +491,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "아", "romanizacion": "a", "espanol": "a" },
-              { "id": "p2", "coreano": "어", "romanizacion": "eo", "espanol": "eo" },
-              { "id": "p3", "coreano": "오", "romanizacion": "o", "espanol": "o" },
-              { "id": "p4", "coreano": "우", "romanizacion": "u", "espanol": "u" }
+              {
+                "id": "p1",
+                "coreano": "아",
+                "espanol": "Sílaba a"
+              },
+              {
+                "id": "p2",
+                "coreano": "어",
+                "espanol": "Sílaba eo"
+              },
+              {
+                "id": "p3",
+                "coreano": "오",
+                "espanol": "Sílaba o"
+              },
+              {
+                "id": "p4",
+                "coreano": "우",
+                "espanol": "Sílaba u"
+              }
             ],
-            "explicacion": "Con la consonante muda, la sílaba suena solo por la vocal."
+            "explicacion": "Con la consonante muda, la sílaba suena solo por la vocal.",
+            "modo": "audio"
           }
         },
         {

@@ -88,14 +88,26 @@
               {
                 "id": "p1",
                 "coreano": "한국어",
-                "romanizacion": "hangugeo",
                 "espanol": "idioma coreano"
               },
-              { "id": "p2", "coreano": "음악", "romanizacion": "eumak", "espanol": "música" },
-              { "id": "p3", "coreano": "옷이", "romanizacion": "osi", "espanol": "la ropa" },
-              { "id": "p4", "coreano": "물이", "romanizacion": "muri", "espanol": "el agua" }
+              {
+                "id": "p2",
+                "coreano": "음악",
+                "espanol": "música"
+              },
+              {
+                "id": "p3",
+                "coreano": "옷이",
+                "espanol": "la ropa"
+              },
+              {
+                "id": "p4",
+                "coreano": "물이",
+                "espanol": "el agua"
+              }
             ],
-            "explicacion": "Cuando la sílaba siguiente empieza con vocal, el batchim se corre."
+            "explicacion": "Cuando la sílaba siguiente empieza con vocal, el batchim se corre.",
+            "modo": "audio"
           }
         },
         {
@@ -237,19 +249,26 @@
               {
                 "id": "p1",
                 "coreano": "합니다",
-                "romanizacion": "hamnida",
                 "espanol": "nasalización"
               },
               {
                 "id": "p2",
                 "coreano": "학교",
-                "romanizacion": "hakgyo",
                 "espanol": "tensificación"
               },
-              { "id": "p3", "coreano": "좋다", "romanizacion": "jota", "espanol": "aspiración" },
-              { "id": "p4", "coreano": "한국어", "romanizacion": "hangugeo", "espanol": "enlace" }
+              {
+                "id": "p3",
+                "coreano": "좋다",
+                "espanol": "aspiración"
+              },
+              {
+                "id": "p4",
+                "coreano": "한국어",
+                "espanol": "enlace"
+              }
             ],
-            "explicacion": "Cada regla cambia el sonido del batchim según la consonante siguiente."
+            "explicacion": "Cada regla cambia el sonido del batchim según la consonante siguiente.",
+            "modo": "audio"
           }
         },
         {
@@ -394,29 +413,26 @@
               {
                 "id": "p1",
                 "coreano": "감사합니다",
-                "romanizacion": "gamsahamnida",
                 "espanol": "gracias"
               },
               {
                 "id": "p2",
                 "coreano": "반갑습니다",
-                "romanizacion": "bangapseumnida",
                 "espanol": "mucho gusto"
               },
               {
                 "id": "p3",
                 "coreano": "괜찮아요",
-                "romanizacion": "gwaenchanayo",
                 "espanol": "está bien"
               },
               {
                 "id": "p4",
                 "coreano": "안녕하세요",
-                "romanizacion": "annyeonghaseyo",
                 "espanol": "hola"
               }
             ],
-            "explicacion": "Las reglas de pronunciación aparecen en las frases más comunes."
+            "explicacion": "Las reglas de pronunciación aparecen en las frases más comunes.",
+            "modo": "audio"
           }
         },
         {

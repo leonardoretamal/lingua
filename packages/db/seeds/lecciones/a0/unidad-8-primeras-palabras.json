@@ -109,12 +109,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "물", "romanizacion": "mul", "espanol": "agua" },
-              { "id": "p2", "coreano": "불", "romanizacion": "bul", "espanol": "fuego" },
-              { "id": "p3", "coreano": "사과", "romanizacion": "sagwa", "espanol": "manzana" },
-              { "id": "p4", "coreano": "하늘", "romanizacion": "haneul", "espanol": "cielo" }
+              {
+                "id": "p1",
+                "coreano": "물",
+                "espanol": "agua"
+              },
+              {
+                "id": "p2",
+                "coreano": "불",
+                "espanol": "fuego"
+              },
+              {
+                "id": "p3",
+                "coreano": "사과",
+                "espanol": "manzana"
+              },
+              {
+                "id": "p4",
+                "coreano": "하늘",
+                "espanol": "cielo"
+              }
             ],
-            "explicacion": "Lee cada palabra completa, bloque por bloque."
+            "explicacion": "Lee cada palabra completa, bloque por bloque.",
+            "modo": "audio"
           }
         },
         {
@@ -254,12 +271,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "사람", "romanizacion": "saram", "espanol": "persona" },
-              { "id": "p2", "coreano": "나무", "romanizacion": "namu", "espanol": "árbol" },
-              { "id": "p3", "coreano": "우유", "romanizacion": "uyu", "espanol": "leche" },
-              { "id": "p4", "coreano": "불", "romanizacion": "bul", "espanol": "fuego" }
+              {
+                "id": "p1",
+                "coreano": "사람",
+                "espanol": "persona"
+              },
+              {
+                "id": "p2",
+                "coreano": "나무",
+                "espanol": "árbol"
+              },
+              {
+                "id": "p3",
+                "coreano": "우유",
+                "espanol": "leche"
+              },
+              {
+                "id": "p4",
+                "coreano": "불",
+                "espanol": "fuego"
+              }
             ],
-            "explicacion": "Relaciona cada palabra con su significado."
+            "explicacion": "Escucha cada audio y relaciona cada palabra con su sonido.",
+            "modo": "audio"
           }
         },
         {
@@ -414,29 +448,26 @@
               {
                 "id": "p1",
                 "coreano": "물이에요",
-                "romanizacion": "murieyo",
                 "espanol": "Es agua."
               },
               {
                 "id": "p2",
                 "coreano": "사과예요",
-                "romanizacion": "sagwayeyo",
                 "espanol": "Es una manzana."
               },
               {
                 "id": "p3",
                 "coreano": "우유예요",
-                "romanizacion": "uyuyeyo",
                 "espanol": "Es leche."
               },
               {
                 "id": "p4",
                 "coreano": "나무예요",
-                "romanizacion": "namuyeyo",
                 "espanol": "Es un árbol."
               }
             ],
-            "explicacion": "이에요 y 예요 significan es, según cómo termine la palabra."
+            "explicacion": "이에요 y 예요 significan es, según cómo termine la palabra.",
+            "modo": "audio"
           }
         },
         {
