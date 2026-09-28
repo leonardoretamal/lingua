@@ -133,12 +133,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "아", "romanizacion": "a", "espanol": "a" },
-              { "id": "p2", "coreano": "나", "romanizacion": "na", "espanol": "na" },
-              { "id": "p3", "coreano": "고", "romanizacion": "go", "espanol": "go" },
-              { "id": "p4", "coreano": "마", "romanizacion": "ma", "espanol": "ma" }
+              {
+                "id": "p1",
+                "coreano": "아",
+                "espanol": "Sílaba a"
+              },
+              {
+                "id": "p2",
+                "coreano": "나",
+                "espanol": "Sílaba na"
+              },
+              {
+                "id": "p3",
+                "coreano": "고",
+                "espanol": "Sílaba go"
+              },
+              {
+                "id": "p4",
+                "coreano": "마",
+                "espanol": "Sílaba ma"
+              }
             ],
-            "explicacion": "Desarma cada bloque para leerlo."
+            "explicacion": "Desarma cada bloque para leerlo.",
+            "modo": "audio"
           }
         },
         {
@@ -284,12 +301,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "가", "romanizacion": "ga", "espanol": "ga" },
-              { "id": "p2", "coreano": "구", "romanizacion": "gu", "espanol": "gu" },
-              { "id": "p3", "coreano": "너", "romanizacion": "neo", "espanol": "neo" },
-              { "id": "p4", "coreano": "두", "romanizacion": "du", "espanol": "du" }
+              {
+                "id": "p1",
+                "coreano": "가",
+                "espanol": "Sílaba ga"
+              },
+              {
+                "id": "p2",
+                "coreano": "구",
+                "espanol": "Sílaba gu"
+              },
+              {
+                "id": "p3",
+                "coreano": "너",
+                "espanol": "Sílaba neo"
+              },
+              {
+                "id": "p4",
+                "coreano": "두",
+                "espanol": "Sílaba du"
+              }
             ],
-            "explicacion": "La posición de la consonante cambia según la vocal."
+            "explicacion": "La posición de la consonante cambia según la vocal.",
+            "modo": "audio"
           }
         },
         {
@@ -440,12 +474,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "한", "romanizacion": "han", "espanol": "han" },
-              { "id": "p2", "coreano": "글", "romanizacion": "geul", "espanol": "geul" },
-              { "id": "p3", "coreano": "물", "romanizacion": "mul", "espanol": "mul" },
-              { "id": "p4", "coreano": "밥", "romanizacion": "bap", "espanol": "bap" }
+              {
+                "id": "p1",
+                "coreano": "한",
+                "espanol": "Sílaba han"
+              },
+              {
+                "id": "p2",
+                "coreano": "글",
+                "espanol": "Sílaba geul"
+              },
+              {
+                "id": "p3",
+                "coreano": "물",
+                "espanol": "agua"
+              },
+              {
+                "id": "p4",
+                "coreano": "밥",
+                "espanol": "arroz"
+              }
             ],
-            "explicacion": "Cada bloque tiene dos o tres piezas."
+            "explicacion": "Cada bloque tiene dos o tres piezas.",
+            "modo": "audio"
           }
         },
         {

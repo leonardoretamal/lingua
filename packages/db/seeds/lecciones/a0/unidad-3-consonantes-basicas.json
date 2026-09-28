@@ -157,12 +157,33 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "ㄱ", "romanizacion": "g", "espanol": "g / k" },
-              { "id": "p2", "coreano": "ㄴ", "romanizacion": "n", "espanol": "n" },
-              { "id": "p3", "coreano": "ㅁ", "romanizacion": "m", "espanol": "m" },
-              { "id": "p4", "coreano": "ㅅ", "romanizacion": "s", "espanol": "s" }
+              {
+                "id": "p1",
+                "coreano": "ㄱ",
+                "espanol": "Sonido g",
+                "audio": "가"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㄴ",
+                "espanol": "Sonido n",
+                "audio": "나"
+              },
+              {
+                "id": "p3",
+                "coreano": "ㅁ",
+                "espanol": "Sonido m",
+                "audio": "마"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㅅ",
+                "espanol": "Sonido s",
+                "audio": "사"
+              }
             ],
-            "explicacion": "Cada consonante básica tiene un sonido fijo."
+            "explicacion": "Cada consonante básica tiene un sonido fijo.",
+            "modo": "audio"
           }
         },
         {
@@ -331,12 +352,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "나", "romanizacion": "na", "espanol": "na" },
-              { "id": "p2", "coreano": "마", "romanizacion": "ma", "espanol": "ma" },
-              { "id": "p3", "coreano": "라", "romanizacion": "ra", "espanol": "ra" },
-              { "id": "p4", "coreano": "아", "romanizacion": "a", "espanol": "a" }
+              {
+                "id": "p1",
+                "coreano": "나",
+                "espanol": "Sílaba na"
+              },
+              {
+                "id": "p2",
+                "coreano": "마",
+                "espanol": "Sílaba ma"
+              },
+              {
+                "id": "p3",
+                "coreano": "라",
+                "espanol": "Sílaba ra"
+              },
+              {
+                "id": "p4",
+                "coreano": "아",
+                "espanol": "Sílaba a"
+              }
             ],
-            "explicacion": "Nasales por la nariz, líquida con la lengua y muda al inicio."
+            "explicacion": "Nasales por la nariz, líquida con la lengua y muda al inicio.",
+            "modo": "audio"
           }
         },
         {
@@ -500,12 +538,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "가", "romanizacion": "ga", "espanol": "ga" },
-              { "id": "p2", "coreano": "고", "romanizacion": "go", "espanol": "go" },
-              { "id": "p3", "coreano": "바", "romanizacion": "ba", "espanol": "ba" },
-              { "id": "p4", "coreano": "다", "romanizacion": "da", "espanol": "da" }
+              {
+                "id": "p1",
+                "coreano": "가",
+                "espanol": "Sílaba ga"
+              },
+              {
+                "id": "p2",
+                "coreano": "고",
+                "espanol": "Sílaba go"
+              },
+              {
+                "id": "p3",
+                "coreano": "바",
+                "espanol": "Sílaba ba"
+              },
+              {
+                "id": "p4",
+                "coreano": "다",
+                "espanol": "Sílaba da"
+              }
             ],
-            "explicacion": "Desarma cada bloque para leerlo."
+            "explicacion": "Desarma cada bloque para leerlo.",
+            "modo": "audio"
           }
         },
         {
