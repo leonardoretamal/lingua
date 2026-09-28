@@ -45,15 +45,19 @@ export interface PayloadOrdenarPalabras {
   audioUrl?: string
 }
 
+export type ModoEmparejar = 'traduccion' | 'audio'
+
 export interface ParEmparejar {
   id: string
   coreano: string
   romanizacion?: string
   espanol: string
+  audio?: string
 }
 
 export interface PayloadEmparejar {
   pares: ParEmparejar[]
+  modo?: ModoEmparejar
   explicacion?: string
 }
 

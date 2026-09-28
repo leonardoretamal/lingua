@@ -109,12 +109,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "물", "romanizacion": "mul", "espanol": "l" },
-              { "id": "p2", "coreano": "밥", "romanizacion": "bap", "espanol": "p" },
-              { "id": "p3", "coreano": "강", "romanizacion": "gang", "espanol": "ng" },
-              { "id": "p4", "coreano": "옷", "romanizacion": "ot", "espanol": "t" }
+              {
+                "id": "p1",
+                "coreano": "물",
+                "espanol": "agua"
+              },
+              {
+                "id": "p2",
+                "coreano": "밥",
+                "espanol": "arroz"
+              },
+              {
+                "id": "p3",
+                "coreano": "강",
+                "espanol": "río"
+              },
+              {
+                "id": "p4",
+                "coreano": "옷",
+                "espanol": "ropa"
+              }
             ],
-            "explicacion": "Cada batchim cierra la sílaba de una forma distinta."
+            "explicacion": "Cada batchim cierra la sílaba de una forma distinta.",
+            "modo": "audio"
           }
         },
         {
@@ -264,12 +281,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "국", "romanizacion": "guk", "espanol": "sopa" },
-              { "id": "p2", "coreano": "꽃", "romanizacion": "kkot", "espanol": "flor" },
-              { "id": "p3", "coreano": "산", "romanizacion": "san", "espanol": "montaña" },
-              { "id": "p4", "coreano": "밥", "romanizacion": "bap", "espanol": "arroz" }
+              {
+                "id": "p1",
+                "coreano": "국",
+                "espanol": "sopa"
+              },
+              {
+                "id": "p2",
+                "coreano": "꽃",
+                "espanol": "flor"
+              },
+              {
+                "id": "p3",
+                "coreano": "산",
+                "espanol": "montaña"
+              },
+              {
+                "id": "p4",
+                "coreano": "밥",
+                "espanol": "arroz"
+              }
             ],
-            "explicacion": "Distingue el batchim de cada palabra."
+            "explicacion": "Distingue el batchim de cada palabra.",
+            "modo": "audio"
           }
         },
         {
@@ -408,12 +442,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "닭", "romanizacion": "dak", "espanol": "gallina" },
-              { "id": "p2", "coreano": "값", "romanizacion": "gap", "espanol": "precio" },
-              { "id": "p3", "coreano": "물", "romanizacion": "mul", "espanol": "agua" },
-              { "id": "p4", "coreano": "밥", "romanizacion": "bap", "espanol": "arroz" }
+              {
+                "id": "p1",
+                "coreano": "닭",
+                "espanol": "gallina"
+              },
+              {
+                "id": "p2",
+                "coreano": "값",
+                "espanol": "precio"
+              },
+              {
+                "id": "p3",
+                "coreano": "물",
+                "espanol": "agua"
+              },
+              {
+                "id": "p4",
+                "coreano": "밥",
+                "espanol": "arroz"
+              }
             ],
-            "explicacion": "El batchim simple suena entero; el doble reduce a un sonido."
+            "explicacion": "El batchim simple suena entero; el doble reduce a un sonido.",
+            "modo": "audio"
           }
         },
         {

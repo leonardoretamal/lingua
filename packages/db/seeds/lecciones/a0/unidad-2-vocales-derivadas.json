@@ -97,12 +97,33 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "ㅑ", "romanizacion": "ya", "espanol": "ya" },
-              { "id": "p2", "coreano": "ㅕ", "romanizacion": "yeo", "espanol": "yeo" },
-              { "id": "p3", "coreano": "ㅛ", "romanizacion": "yo", "espanol": "yo" },
-              { "id": "p4", "coreano": "ㅠ", "romanizacion": "yu", "espanol": "yu" }
+              {
+                "id": "p1",
+                "coreano": "ㅑ",
+                "espanol": "Vocal ya",
+                "audio": "야"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㅕ",
+                "espanol": "Vocal yeo",
+                "audio": "여"
+              },
+              {
+                "id": "p3",
+                "coreano": "ㅛ",
+                "espanol": "Vocal yo",
+                "audio": "요"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㅠ",
+                "espanol": "Vocal yu",
+                "audio": "유"
+              }
             ],
-            "explicacion": "Un trazo corto extra agrega el sonido y."
+            "explicacion": "Un trazo corto extra agrega el sonido y.",
+            "modo": "audio"
           }
         },
         {
@@ -253,12 +274,29 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "ㅐ", "romanizacion": "ae", "espanol": "e abierta" },
-              { "id": "p2", "coreano": "ㅔ", "romanizacion": "e", "espanol": "e" },
-              { "id": "p3", "coreano": "ㅒ", "romanizacion": "yae", "espanol": "ye abierta" },
-              { "id": "p4", "coreano": "ㅖ", "romanizacion": "ye", "espanol": "ye" }
+              {
+                "id": "p1",
+                "coreano": "ㅐ",
+                "espanol": "Vocal ae"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㅔ",
+                "espanol": "Vocal e"
+              },
+              {
+                "id": "p3",
+                "coreano": "ㅒ",
+                "espanol": "Vocal yae"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㅖ",
+                "espanol": "Vocal ye"
+              }
             ],
-            "explicacion": "En coreano moderno ㅐ y ㅔ suenan casi igual, pero se escriben distinto."
+            "explicacion": "En coreano moderno ㅐ y ㅔ suenan casi igual, pero se escriben distinto.",
+            "modo": "traduccion"
           }
         },
         {
@@ -422,12 +460,33 @@
           "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "ㅘ", "romanizacion": "wa", "espanol": "wa" },
-              { "id": "p2", "coreano": "ㅝ", "romanizacion": "wo", "espanol": "wo" },
-              { "id": "p3", "coreano": "ㅟ", "romanizacion": "wi", "espanol": "wi" },
-              { "id": "p4", "coreano": "ㅢ", "romanizacion": "ui", "espanol": "ui" }
+              {
+                "id": "p1",
+                "coreano": "ㅘ",
+                "espanol": "Diptongo wa",
+                "audio": "와"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㅝ",
+                "espanol": "Diptongo wo",
+                "audio": "워"
+              },
+              {
+                "id": "p3",
+                "coreano": "ㅟ",
+                "espanol": "Diptongo wi",
+                "audio": "위"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㅢ",
+                "espanol": "Diptongo ui",
+                "audio": "의"
+              }
             ],
-            "explicacion": "Dos vocales se dibujan juntas y la boca se desliza entre las dos."
+            "explicacion": "Dos vocales se dibujan juntas y la boca se desliza entre las dos.",
+            "modo": "audio"
           }
         },
         {
