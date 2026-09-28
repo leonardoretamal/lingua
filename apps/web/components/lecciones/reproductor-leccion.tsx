@@ -47,6 +47,7 @@ import { construirSolicitudDiagnostico } from '@/lib/repaso-diagnostico'
 
 import { EjercicioConversacion } from './ejercicio-conversacion'
 import { EjercicioEmparejar } from './ejercicio-emparejar'
+import { EjercicioGramatica } from './ejercicio-gramatica'
 import { EjercicioLectura } from './ejercicio-lectura'
 import { EjercicioOpcionMultiple } from './ejercicio-opcion-multiple'
 import { EjercicioOrdenarPalabras } from './ejercicio-ordenar-palabras'
@@ -75,6 +76,7 @@ const NOMBRES_EJERCICIO_REPASO: Record<string, string> = {
   dictado: 'dictado',
   'test-mixto': 'test mixto',
   conversacion: 'conversación',
+  gramatica: 'la gramática',
 }
 
 interface PropsReproductorLeccion {
@@ -439,7 +441,7 @@ export function ReproductorLeccion({
       return false
     }
 
-    if (ejercicio.tipo === 'lectura') {
+    if (ejercicio.tipo === 'lectura' || ejercicio.tipo === 'gramatica') {
       return (
         valor.tipo === 'test' &&
         valor.respuestas.length === ejercicio.payload.preguntas.length &&
@@ -717,6 +719,17 @@ export function ReproductorLeccion({
       case 'lectura':
         return (
           <EjercicioLectura
+            key={actual.id}
+            payload={actual.payload}
+            valor={valor?.tipo === 'test' ? valor : null}
+            bloqueado={bloqueado}
+            semilla={actual.id}
+            onCambio={setValor}
+          />
+        )
+      case 'gramatica':
+        return (
+          <EjercicioGramatica
             key={actual.id}
             payload={actual.payload}
             valor={valor?.tipo === 'test' ? valor : null}

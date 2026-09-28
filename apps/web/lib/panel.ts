@@ -47,6 +47,7 @@ export interface ReglaNodo {
   slug: string
   nombre: string
   formula: string
+  leccionSlug: string | null
 }
 
 export interface NodoLeccion {
@@ -58,6 +59,7 @@ export interface NodoLeccion {
   tipo: string
   estado: EstadoLeccion
   esPruebaNivel: boolean
+  esGramatica: boolean
   puntaje: number | null
   regla: ReglaNodo | null
 }
@@ -187,6 +189,7 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
       baseDeDatos
         .select({
           lessonId: lessonGrammar.lessonId,
+          reglaId: lessonGrammar.grammarRuleId,
           slug: grammarRules.slug,
           nombre: grammarRules.name,
           formula: grammarRules.formula,
@@ -196,10 +199,31 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
     ])
 
   const progresoPorLeccion = new Map(filasProgreso.map((fila) => [fila.lessonId, fila.puntaje]))
+  const slugPorLeccion = new Map(filasLecciones.map((fila) => [fila.id, fila.slug]))
+  const leccionesGramatica = new Set(
+    filasLecciones.filter((fila) => fila.tipo === 'gramatica').map((fila) => fila.id),
+  )
+  const slugGramaticaPorRegla = new Map<string, string>()
+
+  for (const fila of filasReglas) {
+    if (leccionesGramatica.has(fila.lessonId)) {
+      const slugLeccion = slugPorLeccion.get(fila.lessonId)
+
+      if (slugLeccion) {
+        slugGramaticaPorRegla.set(fila.reglaId, slugLeccion)
+      }
+    }
+  }
+
   const reglaPorLeccion = new Map<string, ReglaNodo>(
     filasReglas.map((fila) => [
       fila.lessonId,
-      { slug: fila.slug, nombre: fila.nombre, formula: fila.formula },
+      {
+        slug: fila.slug,
+        nombre: fila.nombre,
+        formula: fila.formula,
+        leccionSlug: slugGramaticaPorRegla.get(fila.reglaId) ?? null,
+      },
     ]),
   )
 
@@ -354,6 +378,7 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
           tipo: leccion.tipo,
           estado,
           esPruebaNivel: esPrueba,
+          esGramatica: leccion.tipo === 'gramatica',
           puntaje: puntaje ?? null,
           regla: reglaPorLeccion.get(leccion.id) ?? null,
         })
