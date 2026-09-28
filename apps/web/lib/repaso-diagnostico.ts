@@ -210,5 +210,32 @@ export function construirSolicitudDiagnostico(
         nivel,
       }
     }
+    case 'gramatica': {
+      if (valor.tipo !== 'test') {
+        return null
+      }
+
+      const respuestas = new Map(
+        valor.respuestas.map((respuesta) => [respuesta.preguntaId, respuesta.respuesta]),
+      )
+      const objetivo = ejercicio.payload.preguntas
+        .map(
+          (pregunta, indice) =>
+            `${indice + 1}. ${pregunta.opciones[pregunta.indiceCorrecto] ?? ''}`,
+        )
+        .join(' · ')
+      const respuesta = ejercicio.payload.preguntas
+        .map((pregunta, indice) => `${indice + 1}. ${respuestas.get(pregunta.id) ?? ''}`)
+        .join(' · ')
+
+      return {
+        tipo: 'gramatica',
+        consigna: `Gramática: ${ejercicio.payload.reglaNombre}`,
+        objetivo,
+        respuesta,
+        explicacion: ejercicio.payload.ensenanza.explicacion,
+        nivel,
+      }
+    }
   }
 }

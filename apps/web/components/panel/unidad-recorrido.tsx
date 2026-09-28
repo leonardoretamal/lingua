@@ -1,6 +1,7 @@
 import type { UnidadMapa } from '@/lib/panel'
 
 import { NodoGramatica } from './nodo-gramatica'
+import { NodoGramaticaLeccion } from './nodo-gramatica-leccion'
 import { NodoLeccion } from './nodo-leccion'
 
 interface PropsUnidadRecorrido {
@@ -32,12 +33,25 @@ export function UnidadRecorrido({ unidad }: PropsUnidadRecorrido) {
         </div>
       </div>
       <ol className="flex flex-col gap-1.5">
-        {unidad.lecciones.map((leccion) => (
-          <li key={leccion.id} className="flex flex-col gap-1.5">
-            <NodoLeccion leccion={leccion} />
-            {leccion.regla ? <NodoGramatica regla={leccion.regla} /> : null}
-          </li>
-        ))}
+        {unidad.lecciones.map((leccion) =>
+          leccion.esGramatica && leccion.regla ? (
+            <li key={leccion.id} className="flex flex-col gap-1.5">
+              <NodoGramaticaLeccion
+                regla={leccion.regla}
+                slug={leccion.slug}
+                estado={leccion.estado}
+                puntaje={leccion.puntaje}
+              />
+            </li>
+          ) : (
+            <li key={leccion.id} className="flex flex-col gap-1.5">
+              <NodoLeccion leccion={leccion} />
+              {leccion.regla && !leccion.regla.leccionSlug ? (
+                <NodoGramatica regla={leccion.regla} />
+              ) : null}
+            </li>
+          ),
+        )}
       </ol>
     </section>
   )
