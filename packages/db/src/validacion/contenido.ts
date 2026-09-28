@@ -1,3 +1,4 @@
+import { TIPOS_LECCION } from '@lingua/types'
 import { z } from 'zod'
 
 import {
@@ -53,8 +54,6 @@ export const esquemaEjercicioContenido = z.discriminatedUnion('tipo', [
   z.object({ ...CAMPOS_BASE, tipo: z.literal('lectura'), payload: esquemaLectura }),
   z.object({ ...CAMPOS_BASE, tipo: z.literal('gramatica'), payload: esquemaGramatica }),
 ])
-
-const TIPOS_LECCION = ['estandar', 'prueba-nivel', 'gramatica'] as const
 
 export const esquemaLeccionContenido = z.object({
   slug: z.string().min(1).max(100),
