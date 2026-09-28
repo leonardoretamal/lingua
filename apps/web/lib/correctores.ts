@@ -12,6 +12,7 @@ export type EjercicioLocal = Extract<
       | 'ordenar-palabras'
       | 'emparejar'
       | 'lectura'
+      | 'gramatica'
   }
 >
 
@@ -25,6 +26,7 @@ export function esEjercicioLocal(ejercicio: EjercicioReproducible): ejercicio is
     case 'ordenar-palabras':
     case 'emparejar':
     case 'lectura':
+    case 'gramatica':
       return true
     default:
       return false
@@ -127,7 +129,8 @@ export function corregirEjercicio(
         explicacion: ejercicio.payload.explicacion,
       }
     }
-    case 'lectura': {
+    case 'lectura':
+    case 'gramatica': {
       if (valor.tipo !== 'test') {
         return { correcto: false, puntaje: 0 }
       }
