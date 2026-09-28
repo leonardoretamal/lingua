@@ -25,6 +25,8 @@ export type TipoEjercicio =
   | 'lectura'
   | 'gramatica'
 
-export type TipoLeccion = 'estandar' | 'prueba-nivel' | 'gramatica'
+export const TIPOS_LECCION = ['estandar', 'prueba-nivel', 'gramatica'] as const
+
+export type TipoLeccion = (typeof TIPOS_LECCION)[number]
 
 export type TagFormalidad = 'formal' | 'informal' | 'a-un-mayor' | 'a-un-amigo'
