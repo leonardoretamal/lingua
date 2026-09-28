@@ -1,6 +1,6 @@
 'use client'
 
-import { NIVELES_CEFR, NIVELES_GRAMATICA_LIBRES } from '@lingua/config'
+import { NIVELES_CEFR } from '@lingua/config'
 import { Input } from '@lingua/ui/components/input'
 import { cn } from '@lingua/ui/lib/utils'
 import { SearchIcon } from 'lucide-react'
@@ -8,11 +8,7 @@ import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } f
 
 const OPCIONES_NIVEL = ['todos', ...NIVELES_CEFR] as const
 
-interface PropsFiltrosGramatica {
-  modoProfundo: boolean
-}
-
-export function FiltrosGramatica({ modoProfundo }: PropsFiltrosGramatica) {
+export function FiltrosGramatica() {
   const [filtros, setFiltros] = useQueryStates(
     {
       q: parseAsString.withDefault(''),
@@ -38,30 +34,22 @@ export function FiltrosGramatica({ modoProfundo }: PropsFiltrosGramatica) {
         />
       </div>
       <div className="flex flex-wrap gap-1.5">
-        {OPCIONES_NIVEL.map((opcion) => {
-          const avanzado = opcion !== 'todos' && !NIVELES_GRAMATICA_LIBRES.includes(opcion)
-          const bloqueado = avanzado && !modoProfundo
-
-          return (
-            <button
-              key={opcion}
-              type="button"
-              disabled={bloqueado}
-              aria-pressed={filtros.nivel === opcion}
-              title={bloqueado ? 'Activa la gramática profunda en Ajustes' : undefined}
-              onClick={() => void setFiltros({ nivel: opcion, pagina: 1 })}
-              className={cn(
-                'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
-                filtros.nivel === opcion
-                  ? 'border-primary bg-primary/10 text-foreground'
-                  : 'border-border text-muted-foreground hover:text-foreground',
-                bloqueado && 'cursor-not-allowed opacity-50',
-              )}
-            >
-              {opcion === 'todos' ? 'Todos' : opcion}
-            </button>
-          )
-        })}
+        {OPCIONES_NIVEL.map((opcion) => (
+          <button
+            key={opcion}
+            type="button"
+            aria-pressed={filtros.nivel === opcion}
+            onClick={() => void setFiltros({ nivel: opcion, pagina: 1 })}
+            className={cn(
+              'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
+              filtros.nivel === opcion
+                ? 'border-primary bg-primary/10 text-foreground'
+                : 'border-border text-muted-foreground hover:text-foreground',
+            )}
+          >
+            {opcion === 'todos' ? 'Todos' : opcion}
+          </button>
+        ))}
       </div>
     </div>
   )

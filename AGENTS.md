@@ -128,6 +128,10 @@ Formato de cada ronda:
 - [x] El panel muestra todos los niveles con sus unidades y lecciones aunque estén bloqueadas (A0 a C2, los futuros como "Próximamente").
 - [x] Rediseño del panel más interactivo y bonito: nodos circulares por estado, cabecera de unidad con progreso, niveles plegables y el nivel actual destacado, sin dependencias nuevas.
 
+### 25/09/2026 - Cuarta ronda (implementada)
+
+- [x] Gramática de B1 a C2 completa y desbloqueo por nivel: las 113 reglas de B1 a C2 ya traían fórmula, ejemplos, excepciones, comparación con el español, comparación con inglés y etimología; se les agregó la comparación con el chino (110 reglas) y se llevaron los ejemplos avanzados a tres por regla (antes una o dos), con lo que los campos que muestra el modo profundo quedan completos en los cuatro niveles. El candado de /gramatica dejó de depender del interruptor de modo profundo: ahora las reglas se desbloquean según el nivel alcanzado en el curso, la cabecera muestra ese nivel y avisa que hace falta avanzar para ver los siguientes, y cada tarjeta bloqueada explica qué nivel la desbloquea. El modo profundo sigue controlando solo los ejemplos avanzados, las comparaciones con inglés y chino y la etimología, y su descripción en Ajustes se actualizó porque ya no desbloquea reglas.
+
 ## Reglas del agente
 
 Estas reglas son transversales y siempre aplican.
@@ -508,7 +512,7 @@ Cuando la IA corrige un error, la corrección también se escucha con TTS.
 2. Pantalla /gramatica: índice buscable y filtrable por nivel CEFR.
 3. Ejercicio "Construir oración": palabras sueltas más contexto, el usuario construye la oración aplicando una regla, la IA evalúa si aplicó bien la regla y no solo el resultado.
 4. Ejercicio "Detectar el error": frase con un error gramatical sutil, el usuario lo identifica y corrige, la IA evalúa si acertó la regla.
-5. Modo "Gramática profunda" (opt-in en Ajustes): más ejemplos, etimología, comparaciones con ingles, chino y español, desbloqueo anticipado de reglas avanzadas.
+5. Modo "Gramática profunda" (opt-in en Ajustes): ejemplos avanzados, etimología y comparaciones con ingles, chino y español. El desbloqueo de las reglas de /gramatica depende del nivel alcanzado en el curso, no de este interruptor.
 6. Reto semanal de gramática (domingos): "Usa la regla X en 5 oraciones nuevas". La IA evalúa cada oración con feedback detallado.
 
 ### Progresión de niveles
@@ -661,7 +665,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /iniciar-sesion y /registro: pantallas de Better Auth; validan la sesión y redirigen a / si es válida.
 - /panel: dashboard dentro del grupo (principal), con el layout de la aplicación.
 - /estadisticas: resumen, racha congelada, gráfica de XP de 30 días, logros y botón Compartir mi progreso.
-- /gramatica: índice buscable con filtro por nivel CEFR, paginación y candado de reglas avanzadas sin modo profundo; con modo profundo muestra badge, ejemplos avanzados y comparaciones con inglés y chino.
+- /gramatica: índice buscable con filtro por nivel CEFR y paginación; las reglas se desbloquean según el nivel alcanzado en el curso (no por el interruptor de gramática profunda) y cada tarjeta y la cabecera explican por qué una regla sigue bloqueada; el modo profundo sigue controlando el badge, los ejemplos avanzados, las comparaciones con inglés y chino y la etimología.
 - /diario: diario en coreano con una frase al día corregida por IA, chat de aclaración persistente por entrada e historial paginado.
 - /audio: modo solo escuchar de las frases de una lección, con bucle, pausa configurable y Media Session API.
 - /reto: reto semanal de gramática con 5 oraciones evaluadas por IA, disponible toda la semana.

@@ -33,7 +33,18 @@
       "coreano": "무슨 일이 있더라도 연락하세요.",
       "romanizacion": "museun iri itdeorado yeonlakhaseyo",
       "traduccion": "Aunque pase lo que pase, avise."
+    },
+    {
+      "coreano": "아무리 바쁘더라도 건강을 챙기세요.",
+      "romanizacion": "amuri bappeudeorado geongangeul chaenggiseyo",
+      "traduccion": "No importa cuán ocupado esté, cuide su salud."
+    },
+    {
+      "coreano": "힘들더라도 끝까지 해 보세요.",
+      "romanizacion": "himdeuldeorado kkeutkkaji hae boseyo",
+      "traduccion": "Aunque sea duro, inténtelo hasta el final."
     }
   ],
-  "etimologia": "Combina -더 (recuerdo/hipótesis) con 라도 (aunque), reforzando la concesión."
+  "etimologia": "Combina -더 (recuerdo/hipótesis) con 라도 (aunque), reforzando la concesión.",
+  "comparacionZh": "El chino usa 即使 (jíshǐ) para la concesión fuerte. El coreano usa -더라도, que no cambia el resultado aunque la condición se cumpla."
 }

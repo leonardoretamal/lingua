@@ -30,10 +30,21 @@
   "comparacionEn": "It means unlike or in contrast to.",
   "ejemplosAvanzados": [
     {
+      "coreano": "형과 달리 동생은 조용해요.",
+      "romanizacion": "hyeonggwa dalli dongsaengeun joyonghaeyo",
+      "traduccion": "A diferencia de su hermano mayor, su hermano menor es callado."
+    },
+    {
+      "coreano": "예전과 달리 요즘은 바빠요.",
+      "romanizacion": "yejeongwa dalli yojeumeun bappayo",
+      "traduccion": "A diferencia de antes, ahora estoy ocupado."
+    },
+    {
       "coreano": "다른 사람들과 달리 그는 서두르지 않아요.",
       "romanizacion": "dareun saramdeulgwa dalli geuneun seodureuji anayo",
       "traduccion": "A diferencia de los demás, él no se apura."
     }
   ],
-  "etimologia": "달리 viene de 다르다 (ser distinto): de manera distinta a."
+  "etimologia": "달리 viene de 다르다 (ser distinto): de manera distinta a.",
+  "comparacionZh": "El chino usa 与...不同 (yǔ...bùtóng). El coreano usa 와/과 달리, con el mismo contraste entre dos realidades."
 }

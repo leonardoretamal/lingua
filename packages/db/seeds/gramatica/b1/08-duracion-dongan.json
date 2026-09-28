@@ -33,7 +33,18 @@
       "coreano": "오랫동안 못 만났어요.",
       "romanizacion": "oraetdongan mot mannasseoyo",
       "traduccion": "No nos vimos durante mucho tiempo."
+    },
+    {
+      "coreano": "방학 동안 여행을 했어요.",
+      "romanizacion": "banghak dongan yeohaengeul haesseoyo",
+      "traduccion": "Viajé durante las vacaciones."
+    },
+    {
+      "coreano": "세 시간 동안 기다렸어요.",
+      "romanizacion": "se sigan dongan gidaryeosseoyo",
+      "traduccion": "Esperé durante tres horas."
     }
   ],
-  "etimologia": "동안 significa lapso o intervalo; unido a un periodo lo convierte en duración."
+  "etimologia": "동안 significa lapso o intervalo; unido a un periodo lo convierte en duración.",
+  "comparacionZh": "El chino usa 期间 (qījiān) o 的时候 después del periodo. El coreano coloca 동안 detrás del periodo, en la misma posición."
 }

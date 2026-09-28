@@ -33,7 +33,18 @@
       "coreano": "다른 방안도 함께 고려해 보시는 게 어떨까요?",
       "romanizacion": "dareun bangando hamkke goryeohae bosineun ge eotteolkkayo",
       "traduccion": "¿Qué tal si consideramos también otra opción?"
+    },
+    {
+      "coreano": "혹시 양보해 주신다면 저희도 조건을 조정할 수 있습니다.",
+      "romanizacion": "hoksi yangbohae jusindamyeon jeohuido jogeoneul jojeonghal su itseumnida",
+      "traduccion": "Si nos conceden algo, nosotros también podemos ajustar las condiciones."
+    },
+    {
+      "coreano": "다른 방법도 함께 검토해 보는 것이 어떨까요?",
+      "romanizacion": "dareun bangbeopdo hamkke geomtohae boneun geosi eotteolkkayo",
+      "traduccion": "¿Qué tal si revisamos juntos otra opción?"
     }
   ],
-  "etimologia": "El registro de negociación combina honoríficos, condicionales y propuestas indirectas."
+  "etimologia": "El registro de negociación combina honoríficos, condicionales y propuestas indirectas.",
+  "comparacionZh": "El chino negocia con 不如 y 是否 para proponer con tacto. El coreano usa condicionales de cortesía y propuestas graduales."
 }

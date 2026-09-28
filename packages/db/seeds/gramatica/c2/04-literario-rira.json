@@ -30,10 +30,21 @@
   "comparacionEn": "A literary future assertion found in poetry, hymns and oaths.",
   "ejemplosAvanzados": [
     {
+      "coreano": "우리 모두 행복하리라.",
+      "romanizacion": "uri modu haengbokharira",
+      "traduccion": "Todos seremos felices."
+    },
+    {
+      "coreano": "반드시 이기리라.",
+      "romanizacion": "bandeusi igirira",
+      "traduccion": "Ciertamente venceré."
+    },
+    {
       "coreano": "봄이 오면 꽃이 피리라.",
       "romanizacion": "bomi omyeon kkochi pirira",
-      "traduccion": "Cuando llegue la primavera, las flores florecerán."
+      "traduccion": "Cuando llegue la primavera, florecerán las flores."
     }
   ],
-  "etimologia": "-리라 es una terminación clásica de futuro con matiz de determinación o profecía."
+  "etimologia": "-리라 es una terminación clásica de futuro con matiz de determinación o profecía.",
+  "comparacionZh": "El chino clásico usa 必 (bì) o 将 para la afirmación futura solemne. El coreano usa -(으)리라 en poesía y juramentos."
 }

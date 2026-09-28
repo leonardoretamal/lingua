@@ -33,7 +33,18 @@
       "coreano": "길이 막힐지도 모르니까 일찍 출발하세요.",
       "romanizacion": "giri makhiljido moreunikka iljjik chulbalhaseyo",
       "traduccion": "Salga temprano, no sea que haya tráfico."
+    },
+    {
+      "coreano": "그가 거짓말을 했을지도 몰라요.",
+      "romanizacion": "geuga geojismareul haesseuljido mollayo",
+      "traduccion": "Puede que él haya mentido."
+    },
+    {
+      "coreano": "그 사람이 아직 모를지도 몰라요.",
+      "romanizacion": "geu sarami ajik moleuljido mollayo",
+      "traduccion": "Puede que esa persona todavía no lo sepa."
     }
   ],
-  "etimologia": "모르다 significa no saber; -ㄹ지 모르다 es no saber si será así."
+  "etimologia": "모르다 significa no saber; -ㄹ지 모르다 es no saber si será así.",
+  "comparacionZh": "El chino usa 也许 (yěxǔ) o 说不定 (shuōbudìng). El coreano usa -(으)ㄹ지도 모르다 para la posibilidad incierta."
 }

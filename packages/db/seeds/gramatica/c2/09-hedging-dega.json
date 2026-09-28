@@ -33,7 +33,18 @@
       "coreano": "그 의견도 일리가 있는 데가 있습니다.",
       "romanizacion": "geu uigyeondo illiga inneun dega itseumnida",
       "traduccion": "Esa opinión también tiene algo de razón."
+    },
+    {
+      "coreano": "그의 계획은 위험한 데가 있어요.",
+      "romanizacion": "geuui gyehoekeun wiheomhan dega isseoyo",
+      "traduccion": "Su plan tiene algo de peligroso."
+    },
+    {
+      "coreano": "이 옷은 조금 촌스러운 데가 있어요.",
+      "romanizacion": "i oseun jogeum chonseureoun dega isseoyo",
+      "traduccion": "Esta ropa tiene algo de pasada de moda."
     }
   ],
-  "etimologia": "데 significa lugar o aspecto; -는 데가 있다 señala un aspecto parcial."
+  "etimologia": "데 significa lugar o aspecto; -는 데가 있다 señala un aspecto parcial.",
+  "comparacionZh": "El chino matiza con 有点 (yǒudiǎn) o 在某种程度上. El coreano usa -는 데가 있다 para no afirmar del todo."
 }

@@ -34,6 +34,16 @@
       "coreano": "지난주에 읽은 책을 추천해 주세요.",
       "romanizacion": "jinanjue ilgeun chaegeul chucheonhae juseyo",
       "traduccion": "Recomiéndeme el libro que leyó la semana pasada."
+    },
+    {
+      "coreano": "어제 만난 사람은 제 친구예요.",
+      "romanizacion": "eje mannan sarameun je chinguyeyo",
+      "traduccion": "La persona que conocí ayer es mi amigo."
+    },
+    {
+      "coreano": "이건 제가 만든 음식이에요.",
+      "romanizacion": "igeon jega mandeun eumsigieyo",
+      "traduccion": "Esto es la comida que yo hice."
     }
   ],
   "etimologia": "-은/-ㄴ nace del participio de pasado; al ir delante del sustantivo lo describe con una acción ya ocurrida."

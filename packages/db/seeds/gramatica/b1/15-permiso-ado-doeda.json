@@ -33,7 +33,18 @@
       "coreano": "여기에서 기다려도 돼요.",
       "romanizacion": "yeogieseo gidaryeodo dwaeyo",
       "traduccion": "Puede esperar aquí."
+    },
+    {
+      "coreano": "여기에 앉아도 돼요?",
+      "romanizacion": "yeogie anjado dwaeyo",
+      "traduccion": "¿Puedo sentarme aquí?"
+    },
+    {
+      "coreano": "여기에서 사진을 찍어도 돼요.",
+      "romanizacion": "yeogieseo sajineul jjigeodo dwaeyo",
+      "traduccion": "Se pueden tomar fotos aquí."
     }
   ],
-  "etimologia": "Igual que la prohibición, usa 되다 (estar bien); aquí afirma que está bien hacerlo."
+  "etimologia": "Igual que la prohibición, usa 되다 (estar bien); aquí afirma que está bien hacerlo.",
+  "comparacionZh": "El chino pide permiso con 可以...吗 (kěyǐ...ma). El coreano usa -아도/어도 되다 y responde con 되다 o 안 되다."
 }

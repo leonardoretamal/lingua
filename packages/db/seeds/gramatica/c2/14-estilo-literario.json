@@ -33,7 +33,18 @@
       "coreano": "시간은 흘렀고, 기억은 남았다.",
       "romanizacion": "siganeun heulleotgo, gieogeun namatda",
       "traduccion": "El tiempo pasó, y quedó el recuerdo."
+    },
+    {
+      "coreano": "그날 밤, 그는 조용히 문을 닫았다.",
+      "romanizacion": "geunal bam, geuneun joyonghi muneul dadatda",
+      "traduccion": "Esa noche, él cerró la puerta en silencio."
+    },
+    {
+      "coreano": "그리고 오랜 시간이 흘렀다.",
+      "romanizacion": "geurigo oraen sigani heulleotda",
+      "traduccion": "Y pasó mucho tiempo."
     }
   ],
-  "etimologia": "문체 통일 significa mantener el mismo estilo a lo largo de toda la obra."
+  "etimologia": "문체 통일 significa mantener el mismo estilo a lo largo de toda la obra.",
+  "comparacionZh": "El chino literario sostiene un tiempo y una voz narrativa. El coreano usa 한다체 narrativo con coherencia de estilo."
 }

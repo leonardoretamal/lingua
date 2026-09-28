@@ -33,7 +33,18 @@
       "coreano": "반응이 좋기에 계속하기로 했어요.",
       "romanizacion": "baneungi jokie gyesokhagiro haesseoyo",
       "traduccion": "Como la reacción fue buena, decidí continuar."
+    },
+    {
+      "coreano": "날씨가 좋기에 산책을 나갔어요.",
+      "romanizacion": "nalssiga jokie sanchaegeul nagasseoyo",
+      "traduccion": "Como el clima estaba bueno, salí a caminar."
+    },
+    {
+      "coreano": "사람이 많기에 줄을 섰어요.",
+      "romanizacion": "sarami mankie jureul seosseoyo",
+      "traduccion": "Como había mucha gente, me puse en la fila."
     }
   ],
-  "etimologia": "-기에 es la forma escrita de la causa, derivada de la nominalización -기."
+  "etimologia": "-기에 es la forma escrita de la causa, derivada de la nominalización -기.",
+  "comparacionZh": "El chino usa 看...的样子 (kàn...de yàngzi) o 因为 para la base. El coreano usa -기에 en registro formal como causa o juicio."
 }

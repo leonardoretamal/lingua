@@ -33,7 +33,18 @@
       "coreano": "걱정하다 못해 잠을 못 잤어요.",
       "romanizacion": "geokjeonghada motae jameul mot jasseoyo",
       "traduccion": "De tanto preocuparme, no pude dormir."
+    },
+    {
+      "coreano": "듣다 못해 자리를 떴어요.",
+      "romanizacion": "deutda motae jarireul tteosseoyo",
+      "traduccion": "De tanto oír, me levanté del lugar."
+    },
+    {
+      "coreano": "웃다 못해 눈물이 났어요.",
+      "romanizacion": "utda motae nunmuri nasseoyo",
+      "traduccion": "De tanto reír, me salieron lágrimas."
     }
   ],
-  "etimologia": "못해 viene de 못 하다 (no poder); -다 못해 es no poder más de tanto hacer."
+  "etimologia": "못해 viene de 못 하다 (no poder); -다 못해 es no poder más de tanto hacer.",
+  "comparacionZh": "El chino usa 实在受不了 (shízài shòubuliǎo). El coreano usa -다 못해, que marca haberse cansado de tanto hacer algo."
 }

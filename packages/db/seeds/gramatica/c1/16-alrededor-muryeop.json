@@ -33,7 +33,18 @@
       "coreano": "시험이 끝날 무렵 비가 내리기 시작했어요.",
       "romanizacion": "siheomi kkeutnal muryeop biga naerigi sijakhaesseoyo",
       "traduccion": "Alrededor del fin del examen empezó a llover."
+    },
+    {
+      "coreano": "저녁 먹을 무렵 전화가 왔어요.",
+      "romanizacion": "jeonyeok meogeul muryeop jeonhwaga wasseoyo",
+      "traduccion": "Alrededor de la hora de cenar, llegó una llamada."
+    },
+    {
+      "coreano": "봄이 올 무렵 꽃이 피어요.",
+      "romanizacion": "bomi ol muryeop kkochi pieoyo",
+      "traduccion": "Hacia la llegada de la primavera, florecen las flores."
     }
   ],
-  "etimologia": "무렵 significa cercanía en el tiempo; marca un tramo aproximado."
+  "etimologia": "무렵 significa cercanía en el tiempo; marca un tramo aproximado.",
+  "comparacionZh": "El chino usa 前后 (qiánhòu) o 时候 para el tiempo aproximado. El coreano usa -(으)ㄹ 무렵."
 }

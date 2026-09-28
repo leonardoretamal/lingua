@@ -33,7 +33,18 @@
       "coreano": "다시 한번 생각해 주실 수 있을까요?",
       "romanizacion": "dasi hanbeon saenggakhae jusil su isseulkkayo",
       "traduccion": "¿Podría considerarlo una vez más?"
+    },
+    {
+      "coreano": "혹시 괜찮으시다면 잠시 시간을 내 주실 수 있을까요?",
+      "romanizacion": "hoksi gwaenchaneusidamyeon jamsi siganeul nae jusil su isseulkkayo",
+      "traduccion": "Si por casualidad le es posible, ¿podría concederme un momento?"
+    },
+    {
+      "coreano": "한 가지 우려되는 점을 말씀드려도 될까요?",
+      "romanizacion": "han gaji uryeodoeun jeomeul malssumdeuryeodo doelkkayo",
+      "traduccion": "¿Podría mencionarle un punto que me preocupa?"
     }
   ],
-  "etimologia": "La cortesía coreana usa rodeos y condicionales como 괜찮으시다면 para no imponer."
+  "etimologia": "La cortesía coreana usa rodeos y condicionales como 괜찮으시다면 para no imponer.",
+  "comparacionZh": "El chino formal suaviza con 不知能否 y 恐怕. El coreano usa fórmulas como 혹시 괜찮으시다면 y 말씀드려도 될까요."
 }

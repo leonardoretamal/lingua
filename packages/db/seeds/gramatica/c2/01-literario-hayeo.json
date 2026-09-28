@@ -33,7 +33,18 @@
       "coreano": "법에 의하여 보호받는다.",
       "romanizacion": "beobe uihayeo bohohobatneunda",
       "traduccion": "Se protege conforme a la ley."
+    },
+    {
+      "coreano": "법에 의하여 보호를 받는다.",
+      "romanizacion": "beobe uihayeo bohoreul badneunda",
+      "traduccion": "Se recibe protección conforme a la ley."
+    },
+    {
+      "coreano": "관계자와 협의하여 결정하였다.",
+      "romanizacion": "gwangyejawa hyeobuihayeo gyeoljeonghayeotda",
+      "traduccion": "Se decidió en consulta con los interesados."
     }
   ],
-  "etimologia": "하여 es la forma antigua de 해; algunas expresiones la conservaron por su tono solemne."
+  "etimologia": "하여 es la forma antigua de 해; algunas expresiones la conservaron por su tono solemne.",
+  "comparacionZh": "El chino formal conserva 予以 y 加以 en textos legales. El coreano conserva 하여 en lugar de 해 en los escritos formales."
 }

@@ -33,7 +33,18 @@
       "coreano": "졸업한 이래로 처음 만났어요.",
       "romanizacion": "joreophan iraero cheoeum mannasseoyo",
       "traduccion": "Nos vimos por primera vez desde que nos graduamos."
+    },
+    {
+      "coreano": "그를 만난 이래로 마음이 편해요.",
+      "romanizacion": "geureul mannan iraero maeumi pyeonhaeyo",
+      "traduccion": "Desde que lo conocí, estoy tranquilo."
+    },
+    {
+      "coreano": "회사를 떠난 이래로 연락이 없어요.",
+      "romanizacion": "hoesareul tteonan iraero yeonragi eopseoyo",
+      "traduccion": "Desde que dejé la empresa, no he tenido noticias."
     }
   ],
-  "etimologia": "이래 viene de 이후 (después de esto) con 로, marcando el punto de partida."
+  "etimologia": "이래 viene de 이후 (después de esto) con 로, marcando el punto de partida.",
+  "comparacionZh": "El chino usa 自从 (zìcóng). El coreano usa -(으)ㄴ 이래로, de tono más formal que -부터."
 }

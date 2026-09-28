@@ -33,7 +33,18 @@
       "coreano": "그의 성과는 탁월하다고 평가된다.",
       "romanizacion": "geuui seonggwaneun takwolhadago pyeonggadoenda",
       "traduccion": "Se evalúa su logro como sobresaliente."
+    },
+    {
+      "coreano": "그 결정은 시장에 큰 파장을 일으켰어요.",
+      "romanizacion": "geu gyeoljeongeun sijange keun pajangeul ireukyeosseoyo",
+      "traduccion": "Esa decisión causó gran repercusión en el mercado."
+    },
+    {
+      "coreano": "그의 실력은 탁월하다고 평가돼요.",
+      "romanizacion": "geuui sillyeogeun takwolhadago pyeonggadoeyo",
+      "traduccion": "Se evalúa que su habilidad es sobresaliente."
     }
   ],
-  "etimologia": "여파 y 파장 son sino-coreanos cultos; 영향 es el término general."
+  "etimologia": "여파 y 파장 son sino-coreanos cultos; 영향 es el término general.",
+  "comparacionZh": "El chino distingue 影响, 后果 y 冲击 según la intensidad. El coreano elige 영향, 여파 o 파장 según el tono."
 }

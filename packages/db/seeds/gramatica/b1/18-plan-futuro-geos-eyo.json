@@ -33,7 +33,18 @@
       "coreano": "다음 주에 고향에 갈 거예요.",
       "romanizacion": "daeum jue gohyange gal geoyeyo",
       "traduccion": "La próxima semana voy a ir a mi ciudad natal."
+    },
+    {
+      "coreano": "내일 비가 올 거예요.",
+      "romanizacion": "naeil biga ol geoyeyo",
+      "traduccion": "Mañana probablemente lloverá."
+    },
+    {
+      "coreano": "저는 내년에 유학을 갈 거예요.",
+      "romanizacion": "jeoneun naenyeone yuhageul gal geoyeyo",
+      "traduccion": "El año que viene voy a estudiar en el extranjero."
     }
   ],
-  "etimologia": "것이다 es el hecho de ser; con -ㄹ se proyecta al futuro: será."
+  "etimologia": "것이다 es el hecho de ser; con -ㄹ se proyecta al futuro: será.",
+  "comparacionZh": "El chino usa 会 (huì) o 要 (yào) para el futuro. El coreano usa -(으)ㄹ 거예요 tanto para planes firmes como para suposiciones."
 }

@@ -33,7 +33,18 @@
       "coreano": "생각보다 어렵네요.",
       "romanizacion": "saenggakboda eoryeopneyo",
       "traduccion": "Es más difícil de lo que pensaba, vaya."
+    },
+    {
+      "coreano": "한국어를 정말 잘하시네요.",
+      "romanizacion": "hangugeoreul jeongmal jalhasineyo",
+      "traduccion": "Habla coreano muy bien, vaya."
+    },
+    {
+      "coreano": "이 식당은 정말 맛있네요.",
+      "romanizacion": "i sikdangeun jeongmal masinneyo",
+      "traduccion": "Este restaurante está realmente delicioso, vaya."
     }
   ],
-  "etimologia": "-네 marca que la información llega al hablante en el momento de hablar."
+  "etimologia": "-네 marca que la información llega al hablante en el momento de hablar.",
+  "comparacionZh": "El chino usa 原来 (yuánlái) o la partícula 啊 para lo que se descubre en el momento. El coreano añade -네요 al final del verbo."
 }

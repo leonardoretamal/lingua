@@ -33,7 +33,18 @@
       "coreano": "오늘은 추운 것 같아요.",
       "romanizacion": "oneureun chuwon geot gatayo",
       "traduccion": "Parece que hoy hace frío."
+    },
+    {
+      "coreano": "그 영화는 재미있는 것 같아요.",
+      "romanizacion": "geu yeonghwaneun jaemiinneun geot gatayo",
+      "traduccion": "Parece que esa película es divertida."
+    },
+    {
+      "coreano": "그 사람은 바쁜 것 같아요.",
+      "romanizacion": "geu sarameun bappeun geot gatayo",
+      "traduccion": "Esa persona parece ocupada."
     }
   ],
-  "etimologia": "같다 significa ser igual o parecido; con 것 같다 se compara lo percibido con la realidad."
+  "etimologia": "같다 significa ser igual o parecido; con 것 같다 se compara lo percibido con la realidad.",
+  "comparacionZh": "El chino usa 好像 (hǎoxiàng) para la conjetura. El coreano usa -것 같다, con -는 para acciones y -(으)ㄴ para estados."
 }

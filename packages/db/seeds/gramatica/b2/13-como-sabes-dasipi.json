@@ -33,7 +33,18 @@
       "coreano": "여러분도 아시다시피 이 문제는 중요합니다.",
       "romanizacion": "yeoreobundo asidasipi i munjeneun jungyohamnida",
       "traduccion": "Como todos saben, este tema es importante."
+    },
+    {
+      "coreano": "아시다시피 이 문제는 아직 해결되지 않았어요.",
+      "romanizacion": "asidasipi i munjeneun ajik haegyeoldo eji anasseoyo",
+      "traduccion": "Como sabe, este problema aún no está resuelto."
+    },
+    {
+      "coreano": "보시다시피 상황이 좋지 않습니다.",
+      "romanizacion": "bosidasipi sanghwangi jochi anseumnida",
+      "traduccion": "Como puede ver, la situación no es buena."
     }
   ],
-  "etimologia": "다시피 viene de 다 (terminación de cita) y significa de la manera en que se dijo."
+  "etimologia": "다시피 viene de 다 (terminación de cita) y significa de la manera en que se dijo.",
+  "comparacionZh": "El chino dice 如你所知 (rú nǐ suǒ zhī). El coreano usa -다시피, que apela a algo que la otra persona ya sabe o vio."
 }

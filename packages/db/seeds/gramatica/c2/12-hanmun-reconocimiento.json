@@ -33,7 +33,18 @@
       "coreano": "백문이 불여일견이라 하였다.",
       "romanizacion": "baekmuni buryeoilgyeonira hayeotda",
       "traduccion": "Se dijo que ver una vez es mejor que oír cien veces."
+    },
+    {
+      "coreano": "백문이 불여일견(不如一見)이라.",
+      "romanizacion": "baengmuni burye oilgyeon ira",
+      "traduccion": "Ver una vez es mejor que oír cien veces (dicho hanmun)."
+    },
+    {
+      "coreano": "이 일은 가히 등(等) 주목할 만하다.",
+      "romanizacion": "i ireun gahi deung jumokhal manhada",
+      "traduccion": "Este asunto merece ciertamente atención (uso de 等)."
     }
   ],
-  "etimologia": "El 한문 dejó partículas y giros en el registro culto del coreano."
+  "etimologia": "El 한문 dejó partículas y giros en el registro culto del coreano.",
+  "comparacionZh": "El chino clásico 文言 aportó a las lenguas de Asia Oriental expresiones como 等, 之, 也 y 矣, aún presentes en registros solemnes."
 }

@@ -33,7 +33,18 @@
       "coreano": "시험에 합격하기 위해서 매일 공부해요.",
       "romanizacion": "siheome hapgyeokhagi wihaeseo maeil gongbuhaeyo",
       "traduccion": "Estudio todos los días para aprobar el examen."
+    },
+    {
+      "coreano": "건강을 위해서 담배를 끊었어요.",
+      "romanizacion": "geongangeul wihaeseo dambaereul kkeuneosseoyo",
+      "traduccion": "Dejé de fumar por mi salud."
+    },
+    {
+      "coreano": "좋은 직장을 얻기 위해서 열심히 공부해요.",
+      "romanizacion": "joeun jikjangeul eotgi wihaeseo yeolsimhi gongbuhaeyo",
+      "traduccion": "Estudio con esfuerzo para conseguir un buen trabajo."
     }
   ],
-  "etimologia": "위하다 significa para el beneficio de; con -기 marca el fin que se persigue."
+  "etimologia": "위하다 significa para el beneficio de; con -기 marca el fin que se persigue.",
+  "comparacionZh": "El chino usa 为了 (wèile) para el propósito. El coreano usa -기 위해서 con verbos y 을/를 위해서 con sustantivos."
 }

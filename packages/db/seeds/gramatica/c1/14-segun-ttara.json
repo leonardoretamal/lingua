@@ -33,7 +33,18 @@
       "coreano": "경제가 발전함에 따라 생활도 나아졌습니다.",
       "romanizacion": "gyeongjega baljeonhame ttara saenghwaldo naajyeotseumnida",
       "traduccion": "A medida que la economía se desarrolló, la vida mejoró."
+    },
+    {
+      "coreano": "사람에 따라 생각이 달라요.",
+      "romanizacion": "sarame ttara saenggagi dallayo",
+      "traduccion": "Según la persona, la opinión cambia."
+    },
+    {
+      "coreano": "시간이 지남에 따라 잊혀졌어요.",
+      "romanizacion": "sigani jiname ttara ijhyeojyeosseoyo",
+      "traduccion": "A medida que pasó el tiempo, se fue olvidando."
     }
   ],
-  "etimologia": "따르다 (seguir) con 에: siguiendo a ese criterio o cambio."
+  "etimologia": "따르다 (seguir) con 에: siguiendo a ese criterio o cambio.",
+  "comparacionZh": "El chino usa 随着 (suízhe) para el cambio progresivo y 根据 para conforme a. El coreano usa -에 따라 en ambos sentidos."
 }

@@ -33,7 +33,18 @@
       "coreano": "박물관에서는 만지면 안 돼요.",
       "romanizacion": "bangmulgwaneseoneun manjimyeon an dwaeyo",
       "traduccion": "En el museo no se debe tocar."
+    },
+    {
+      "coreano": "교실에서 담배를 피우면 안 돼요.",
+      "romanizacion": "gyosireseo dambaereul piumyeon an dwaeyo",
+      "traduccion": "No se debe fumar en el aula."
+    },
+    {
+      "coreano": "도서관에서 뛰면 안 돼요.",
+      "romanizacion": "doseogwaneseo ttwimyeon an dwaeyo",
+      "traduccion": "No se debe correr en la biblioteca."
     }
   ],
-  "etimologia": "되다 significa resultar bien o estar permitido; con 면 y 안 forma no está bien si haces eso, es decir, está prohibido."
+  "etimologia": "되다 significa resultar bien o estar permitido; con 면 y 안 forma no está bien si haces eso, es decir, está prohibido.",
+  "comparacionZh": "El chino usa 不可以 (bù kěyǐ) o 不能 para prohibir. El coreano usa -(으)면 안 되다, donde 안 되다 niega la autorización."
 }

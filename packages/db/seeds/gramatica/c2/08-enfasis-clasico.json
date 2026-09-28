@@ -33,7 +33,18 @@
       "coreano": "신뢰야말로 모든 관계의 기초다.",
       "romanizacion": "sinnoeyamallo modeun gwangyeui gichoda",
       "traduccion": "La confianza es precisamente la base de toda relación."
+    },
+    {
+      "coreano": "가족이야말로 나의 힘이에요.",
+      "romanizacion": "gajogiyamallo naui himieyo",
+      "traduccion": "La familia es precisamente mi fuerza."
+    },
+    {
+      "coreano": "지금이야말로 기회예요.",
+      "romanizacion": "jigeumiyamallo gihoeyeyo",
+      "traduccion": "Ahora es precisamente la oportunidad."
     }
   ],
-  "etimologia": "야말로 acumula partículas para intensificar; 이라야 viene de 이다 con 라야 (solo si)."
+  "etimologia": "야말로 acumula partículas para intensificar; 이라야 viene de 이다 con 라야 (solo si).",
+  "comparacionZh": "El chino enfatiza con 正是 (zhèngshì). El coreano usa (이)야말로 para señalar precisamente el elemento clave."
 }

@@ -7,7 +7,7 @@
   "ejemplos": [
     {
       "coreano": "주말에 영화를 보거나 친구를 만나요.",
-      "romanizacion": "jumare yeonghwareul bogеона chingureul mannayo",
+      "romanizacion": "jumare yeonghwareul bogeona chingureul mannayo",
       "traduccion": "El fin de semana veo una película o me encuentro con amigos."
     },
     {
@@ -33,7 +33,18 @@
       "coreano": "아침에 운동하거나 산책을 해요.",
       "romanizacion": "achime undonghageona sanchaegeul haeyo",
       "traduccion": "En la mañana hago ejercicio o camino."
+    },
+    {
+      "coreano": "주말에는 책을 읽거나 영화를 봐요.",
+      "romanizacion": "jumareneun chaegeul ilkgeona yeonghwareul bwayo",
+      "traduccion": "El fin de semana leo libros o veo películas."
+    },
+    {
+      "coreano": "심심하면 음악을 듣거나 산책을 해요.",
+      "romanizacion": "simsimhamyeon eumageul deutgeona sanchaegeul haeyo",
+      "traduccion": "Si me aburro, escucho música o salgo a caminar."
     }
   ],
-  "etimologia": "-거나 es la terminación que ofrece acciones alternativas en pie de igualdad."
+  "etimologia": "-거나 es la terminación que ofrece acciones alternativas en pie de igualdad.",
+  "comparacionZh": "El chino usa 或者 (huòzhě) para cualquier alternativa. El coreano usa -거나 entre verbos y (이)나 entre sustantivos, según la categoría."
 }

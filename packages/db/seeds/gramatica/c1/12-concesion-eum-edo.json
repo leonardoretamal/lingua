@@ -33,7 +33,18 @@
       "coreano": "여러 문제에도 불구하고 일정이 유지됐습니다.",
       "romanizacion": "yeoreo munjedo bulguhago iljeongi yujidwaetseumnida",
       "traduccion": "A pesar de varios problemas, el plan se mantuvo."
+    },
+    {
+      "coreano": "그는 아픔에도 불구하고 출근했어요.",
+      "romanizacion": "geuneun apeumedo bulguhago chulgeunhaesseoyo",
+      "traduccion": "A pesar del dolor, fue a trabajar."
+    },
+    {
+      "coreano": "여름임에도 불구하고 날씨가 추워요.",
+      "romanizacion": "yeoreumimedo bulguhago nalssiga chuwoyo",
+      "traduccion": "A pesar de que es verano, hace frío."
     }
   ],
-  "etimologia": "불구(하다) viene del chino 不拘: sin atender a, sin importar."
+  "etimologia": "불구(하다) viene del chino 不拘: sin atender a, sin importar.",
+  "comparacionZh": "El chino usa 尽管 (jǐnguǎn) o 虽然...但是. El coreano usa -음에도 불구하고, de registro más formal."
 }

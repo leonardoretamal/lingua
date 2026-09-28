@@ -33,7 +33,18 @@
       "coreano": "서울은 인구가 많지만 시골은 조용해요.",
       "romanizacion": "seoureun inguga manchiman sigoreun joyonghaeyo",
       "traduccion": "Seúl tiene mucha población, pero el campo es tranquilo."
+    },
+    {
+      "coreano": "저는 매운 음식을 잘 못 먹어요.",
+      "romanizacion": "jeoneun maeun eumsigeul jal mot meogeoyo",
+      "traduccion": "En cuanto a mí, no me va bien la comida picante."
+    },
+    {
+      "coreano": "동생은 키가 큰데 형은 작아요.",
+      "romanizacion": "dongsaengeun kiga keunde hyeongeun jagayo",
+      "traduccion": "El menor es alto, mientras que el mayor es bajo."
     }
   ],
-  "etimologia": "은/는 es la partícula de tema, que también sirve para contrastar elementos."
+  "etimologia": "은/는 es la partícula de tema, que también sirve para contrastar elementos.",
+  "comparacionZh": "El chino marca el tema con 的话 o el contraste con 对...来说 (duì...láishuō). El coreano usa 은/는 para el tema y el contraste, frente a 이/가, que marca el sujeto."
 }

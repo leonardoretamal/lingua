@@ -33,7 +33,18 @@
       "coreano": "한국 음식은 매운데 맛있어요.",
       "romanizacion": "hanguk eumsigeun maeunde matisseoyo",
       "traduccion": "La comida coreana es picante pero rica."
+    },
+    {
+      "coreano": "지금 밥을 먹는데 전화를 받았어요.",
+      "romanizacion": "jigeum babeul meongneunde jeonhwareul badasseoyo",
+      "traduccion": "Estaba comiendo y recibí una llamada."
+    },
+    {
+      "coreano": "이 옷은 예쁜데 조금 비싸요.",
+      "romanizacion": "i oseun yeppeunde jogeum bissayo",
+      "traduccion": "Esta ropa es bonita, pero algo cara."
     }
   ],
-  "etimologia": "La terminación -는데 une dos cláusulas mostrando el fondo de la segunda."
+  "etimologia": "La terminación -는데 une dos cláusulas mostrando el fondo de la segunda.",
+  "comparacionZh": "El chino marca el fondo con 呢 o une con 但是 (dànshì) para el contraste. El coreano usa -는데/(으)ㄴ데 para las dos funciones según lo que sigue."
 }

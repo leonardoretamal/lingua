@@ -33,7 +33,18 @@
       "coreano": "수업이 끝나기 전에 만나요.",
       "romanizacion": "sueobi kkeutnagi jeone mannayo",
       "traduccion": "Nos vemos antes de que termine la clase."
+    },
+    {
+      "coreano": "자기 전에 이를 닦아요.",
+      "romanizacion": "jagi jeone ireul dakayo",
+      "traduccion": "Me cepillo los dientes antes de dormir."
+    },
+    {
+      "coreano": "출발하기 전에 전화해 주세요.",
+      "romanizacion": "chulbalhagi jeone jeonhwahae juseyo",
+      "traduccion": "Llámeme antes de salir."
     }
   ],
-  "etimologia": "전 viene del chino 前 (antes); -기 nominaliza el verbo que ocurre antes."
+  "etimologia": "전 viene del chino 前 (antes); -기 nominaliza el verbo que ocurre antes.",
+  "comparacionZh": "El chino dice 之前 (zhīqián) después del verbo. El coreano usa -기 전에, también después del verbo y antes del sustantivo de tiempo."
 }

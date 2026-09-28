@@ -33,7 +33,18 @@
       "coreano": "부모님께 편지를 썼어요.",
       "romanizacion": "bumonimkke pyeonjireul sseosseoyo",
       "traduccion": "Les escribí una carta a mis padres."
+    },
+    {
+      "coreano": "선생님께 질문을 했어요.",
+      "romanizacion": "seonsaengnimkke jilmuneul haesseoyo",
+      "traduccion": "Le hice una pregunta al maestro (tratamiento honorífico)."
+    },
+    {
+      "coreano": "친구에게 전화를 걸었어요.",
+      "romanizacion": "chinguege jeonhwareul georeosseoyo",
+      "traduccion": "Llamé a mi amigo."
     }
   ],
-  "etimologia": "에게 y 한테 son partículas que señalan el destino humano de la acción; 께 es su forma elevada."
+  "etimologia": "에게 y 한테 son partículas que señalan el destino humano de la acción; 께 es su forma elevada.",
+  "comparacionZh": "El chino marca el destinatario con 给 (gěi) delante del verbo. El coreano lo marca con 에게/한테 después de la persona, y usa 께 cuando esa persona merece tratamiento honorífico."
 }

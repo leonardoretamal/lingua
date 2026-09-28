@@ -33,7 +33,18 @@
       "coreano": "싫으면서도 참았어요.",
       "romanizacion": "sireumyeonseodo chamasseoyo",
       "traduccion": "Aunque no me gustaba, lo aguanté."
+    },
+    {
+      "coreano": "위험한 줄 알면서도 도전했어요.",
+      "romanizacion": "wiheomhan jul almyeonseodo dojeonhaesseoyo",
+      "traduccion": "Aunque sabía que era peligroso, lo intenté."
+    },
+    {
+      "coreano": "피곤하면서도 일을 계속했어요.",
+      "romanizacion": "pigonhamyeonseodo ireul gyesokhaesseoyo",
+      "traduccion": "Aunque estaba cansado, seguí trabajando."
     }
   ],
-  "etimologia": "Añade 도 (también/incluso) a -면서 para reforzar la concesión."
+  "etimologia": "Añade 도 (también/incluso) a -면서 para reforzar la concesión.",
+  "comparacionZh": "El chino usa 虽然...却 (suīrán...què) para la contradicción interna. El coreano usa -(으)면서도 con ese mismo matiz."
 }

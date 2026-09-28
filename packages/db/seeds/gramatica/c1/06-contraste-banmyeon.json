@@ -33,7 +33,18 @@
       "coreano": "이 약은 효과가 빠른 반면에 부작용도 있어요.",
       "romanizacion": "i yageun hyogwaga ppareun banmyeone bujagyongdo isseoyo",
       "traduccion": "Este medicamento actúa rápido, mientras que también tiene efectos secundarios."
+    },
+    {
+      "coreano": "형은 조용한 반면에 동생은 활발해요.",
+      "romanizacion": "hyeongeun joyonghan banmyeone dongsaengeun hwalbalhaeyo",
+      "traduccion": "El mayor es callado, mientras que el menor es extrovertido."
+    },
+    {
+      "coreano": "이 약은 효과가 빠른 반면에 비싸요.",
+      "romanizacion": "i yageun hyogwaga ppareun banmyeone bissayo",
+      "traduccion": "Este medicamento actúa rápido, mientras que es caro."
     }
   ],
-  "etimologia": "반면 viene del chino 反面 (otra cara): el otro lado del asunto."
+  "etimologia": "반면 viene del chino 反面 (otra cara): el otro lado del asunto.",
+  "comparacionZh": "El chino usa 而 o 却 (què) para contrastar dos caras. El coreano usa -는 반면(에) con el mismo valor."
 }

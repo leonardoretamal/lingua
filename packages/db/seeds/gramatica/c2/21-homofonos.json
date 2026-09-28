@@ -33,7 +33,18 @@
       "coreano": "카드 결제가 결재보다 자주 쓰입니다.",
       "romanizacion": "kadeu gyeoljega gyeoljaeboda jaju sseuimnida",
       "traduccion": "El pago con tarjeta (결제) se usa más que la aprobación (결재)."
+    },
+    {
+      "coreano": "이 정책은 국민의 권리를 보장합니다.",
+      "romanizacion": "i jeongchaegeun gukminui gwonrireul bojanghamnida",
+      "traduccion": "Esta política garantiza los derechos del pueblo."
+    },
+    {
+      "coreano": "사고에 대한 보상을 요구했어요.",
+      "romanizacion": "sagoe daehan bosangeul yoguhaesseoyo",
+      "traduccion": "Pedí una compensación por el accidente."
     }
   ],
-  "etimologia": "Muchos pares proceden de caracteres chinos distintos que en coreano se pronuncian igual."
+  "etimologia": "Muchos pares proceden de caracteres chinos distintos que en coreano se pronuncian igual.",
+  "comparacionZh": "El chino también tiene palabras que suenan igual (同音异义词). El coreano exige distinguir 보장, 보상 y 보증, o 결재 y 결제."
 }

@@ -33,7 +33,18 @@
       "coreano": "더위에 지쳐서 쓰러질 지경이었습니다.",
       "romanizacion": "deowie jichyeoseo sseureojil jigyeongieotseumnida",
       "traduccion": "Estaba tan agotado por el calor que estaba al borde de desplomarme."
+    },
+    {
+      "coreano": "너무 바빠서 밥 먹을 시간도 없을 지경이에요.",
+      "romanizacion": "neomu bappaseo bap meogeul sigando eopseul jigyeongieyo",
+      "traduccion": "Estoy tan ocupado que estoy al borde de no tener ni tiempo para comer."
+    },
+    {
+      "coreano": "더위에 쓰러질 지경이었어요.",
+      "romanizacion": "deowie sseureojil jigyeongieosseoyo",
+      "traduccion": "Estaba al borde de desplomarme por el calor."
     }
   ],
-  "etimologia": "지경 significa situación o estado; -(으)ㄹ 지경이다 marca el extremo alcanzado."
+  "etimologia": "지경 significa situación o estado; -(으)ㄹ 지경이다 marca el extremo alcanzado.",
+  "comparacionZh": "El chino usa 到...的地步 (dào...de dìbù). El coreano usa -(으)ㄹ 지경이다 para la situación extrema."
 }

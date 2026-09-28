@@ -33,7 +33,18 @@
       "coreano": "가을이 되면 날씨가 시원해져요.",
       "romanizacion": "gaeuri doemyeon nalssiga siwonhaejyeoyo",
       "traduccion": "Cuando llega el otoño, el clima se vuelve fresco."
+    },
+    {
+      "coreano": "시간이 지나면 괜찮아질 거예요.",
+      "romanizacion": "sigani jinamyeon gwaenchanajil geoyeyo",
+      "traduccion": "Con el tiempo, se pondrá bien."
+    },
+    {
+      "coreano": "요즘 일이 많아졌어요.",
+      "romanizacion": "yojeum iri manhajyeosseoyo",
+      "traduccion": "Últimamente el trabajo ha aumentado."
     }
   ],
-  "etimologia": "지다 aporta el sentido de volverse; unido a un adjetivo marca el cambio gradual."
+  "etimologia": "지다 aporta el sentido de volverse; unido a un adjetivo marca el cambio gradual.",
+  "comparacionZh": "El chino usa 了 o 变 (biàn) para el cambio de estado. El coreano añade -아/어지다 al adjetivo para marcar que algo se vuelve así."
 }

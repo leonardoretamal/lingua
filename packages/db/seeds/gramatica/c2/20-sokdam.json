@@ -33,7 +33,18 @@
       "coreano": "천 리 길도 한 걸음부터.",
       "romanizacion": "cheon ri gildo han georeumbuteo",
       "traduccion": "Un camino de mil li empieza con un paso."
+    },
+    {
+      "coreano": "가는 말이 고와야 오는 말이 곱다고 했어요.",
+      "romanizacion": "ganeun mari gowaya oneun mari gopdago haesseoyo",
+      "traduccion": "Como dice el refrán, si hablas bien, te responderán bien."
+    },
+    {
+      "coreano": "티끌 모아 태산이라고 조금씩 모아 보세요.",
+      "romanizacion": "tikkeul moa taesanirago jogeumssik moa boseyo",
+      "traduccion": "Como dice el refrán, junta polvo y harás una montaña; ahorra poco a poco."
     }
   ],
-  "etimologia": "속담 viene de 속 (interior) y 담 (habla): la sabiduría popular transmitida."
+  "etimologia": "속담 viene de 속 (interior) y 담 (habla): la sabiduría popular transmitida.",
+  "comparacionZh": "El chino usa 谚语 (yànyǔ) para el saber popular. El coreano usa 속담 en la misma función argumental."
 }

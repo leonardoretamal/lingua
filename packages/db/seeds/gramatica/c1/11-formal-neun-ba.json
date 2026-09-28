@@ -33,7 +33,18 @@
       "coreano": "들은 바에 의하면 그 소문은 사실이 아닙니다.",
       "romanizacion": "deureun ba-e uihamyeon geu somuneun sasiri animnida",
       "traduccion": "Según lo que oí, ese rumor no es cierto."
+    },
+    {
+      "coreano": "제가 아는 바에 따르면 그는 무죄입니다.",
+      "romanizacion": "jega aneun bae ttareumyeon geuneun mujoeimnida",
+      "traduccion": "Según lo que sé, él es inocente."
+    },
+    {
+      "coreano": "들은 바와 다르게 결과가 나왔어요.",
+      "romanizacion": "deureun bawa dareuge gyeolgwaga nawasseoyo",
+      "traduccion": "El resultado salió distinto de lo que había oído."
     }
   ],
-  "etimologia": "바 significa el hecho o lo que; es la forma escrita de la nominalización."
+  "etimologia": "바 significa el hecho o lo que; es la forma escrita de la nominalización.",
+  "comparacionZh": "El chino escrito usa 所 (suǒ) para el registro culto. El coreano usa -는 바 como nominalización formal de lo dicho o hecho."
 }

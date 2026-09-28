@@ -33,7 +33,18 @@
       "coreano": "말할 수 없을 정도로 기뻤어요.",
       "romanizacion": "malhal su eopseul jeongdoro gippeosseoyo",
       "traduccion": "Estaba tan feliz que no puedo explicarlo."
+    },
+    {
+      "coreano": "눈물이 날 정도로 아팠어요.",
+      "romanizacion": "nunmuri nal jeongdoro apasseoyo",
+      "traduccion": "Dolió hasta el punto de hacerme llorar."
+    },
+    {
+      "coreano": "밤을 새울 정도로 바빴어요.",
+      "romanizacion": "bameul saeul jeongdoro bappeosseoyo",
+      "traduccion": "Estuve tan ocupado que pasé la noche en vela."
     }
   ],
-  "etimologia": "정도 es el grado; con -(으)ㄹ marca el punto que alcanza la situación."
+  "etimologia": "정도 es el grado; con -(으)ㄹ marca el punto que alcanza la situación.",
+  "comparacionZh": "El chino usa 到...的程度 (dào...de chéngdù). El coreano usa -(으)ㄹ 정도로 para el mismo grado."
 }

@@ -33,7 +33,18 @@
       "coreano": "그는 말했다. \"저는 최선을 다했어요.\"",
       "romanizacion": "geuneun malhaetda. \"jeoneun choeseoneul dahaesseoyo.\"",
       "traduccion": "Él dijo: \"Di lo mejor de mí\"."
+    },
+    {
+      "coreano": "보고서는 한다체로 쓰고, 대화는 해요체로 쓴다.",
+      "romanizacion": "bogoseoneun handachero sseugo, daehwaneun haeyochero sseunda",
+      "traduccion": "El informe se escribe en estilo formal y el diálogo en estilo cortés oral."
+    },
+    {
+      "coreano": "\"내일 다시 오겠습니다\"라고 그는 말하며 자리에서 일어섰다.",
+      "romanizacion": "naeil dasi ogesseumnida rago geuneun malhamyeo jarieseo ireoseotda",
+      "traduccion": "Volveré mañana, dijo él, y se levantó de su asiento."
     }
   ],
-  "etimologia": "문어체 y 구어체 conviven en la prensa, que cita voces y a la vez narra en estilo escrito."
+  "etimologia": "문어체 y 구어체 conviven en la prensa, que cita voces y a la vez narra en estilo escrito.",
+  "comparacionZh": "El chino alterna 书面语 y 口语 según el pasaje. El coreano alterna 한다체 y 해요체 dentro de un mismo texto."
 }

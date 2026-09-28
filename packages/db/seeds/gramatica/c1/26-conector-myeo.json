@@ -33,7 +33,18 @@
       "coreano": "이 제품은 싸며 성능도 좋습니다.",
       "romanizacion": "i jepumeun ssamyeo seongneungdo joseumnida",
       "traduccion": "Este producto es barato y además tiene buen rendimiento."
+    },
+    {
+      "coreano": "그는 회장이며 동시에 작가이다.",
+      "romanizacion": "geuneun hoejangimyeo dongsie jakgada",
+      "traduccion": "El es presidente y a la vez escritor (registro escrito)."
+    },
+    {
+      "coreano": "이 제품은 가볍고 튼튼하며 값도 싸다.",
+      "romanizacion": "i jepumeun gabyeopgo teunteunhamyeo gapdo ssada",
+      "traduccion": "Este producto es ligero, resistente y además barato."
     }
   ],
-  "etimologia": "-며 es la forma escrita del conector -면서, más breve y culta."
+  "etimologia": "-며 es la forma escrita del conector -면서, más breve y culta.",
+  "comparacionZh": "El chino escrito encadena con 而 o 并. El coreano usa -(으)며, propio del texto formal."
 }

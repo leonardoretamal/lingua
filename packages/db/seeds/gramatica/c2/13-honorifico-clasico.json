@@ -33,7 +33,18 @@
       "coreano": "삼가 아뢰옵니다.",
       "romanizacion": "samga aeroeomnida",
       "traduccion": "Me permito informar humildemente."
+    },
+    {
+      "coreano": "옵저하옵니다.",
+      "romanizacion": "opjeohamnida",
+      "traduccion": "Me permito informar humildemente."
+    },
+    {
+      "coreano": "황송하오며 감사하옵니다.",
+      "romanizacion": "hwangsonghaomyeo gamsahamnida",
+      "traduccion": "Soy rendidamente agradecido (registro cortesano)."
     }
   ],
-  "etimologia": "Estos infijos vienen del sistema honorífico medieval del coreano."
+  "etimologia": "Estos infijos vienen del sistema honorífico medieval del coreano.",
+  "comparacionZh": "El chino antiguo tenía fórmulas humildes como 敢; el coreano usa los infijos -옵-, -삽- y -자옵-, que hoy solo se reconocen."
 }

@@ -33,7 +33,18 @@
       "coreano": "주말에는 등산이나 운동을 해요.",
       "romanizacion": "jumareneun deungsanina undongeul haeyo",
       "traduccion": "El fin de semana hago senderismo o ejercicio."
+    },
+    {
+      "coreano": "주말에 영화나 드라마를 봐요.",
+      "romanizacion": "jumare yeonghwana deuramareul bwayo",
+      "traduccion": "El fin de semana veo películas o series."
+    },
+    {
+      "coreano": "물이나 차 주세요.",
+      "romanizacion": "murina cha juseyo",
+      "traduccion": "Deme agua o té, por favor."
     }
   ],
-  "etimologia": "(이)나 es una partícula nativa que marca que se elige una entre varias posibilidades."
+  "etimologia": "(이)나 es una partícula nativa que marca que se elige una entre varias posibilidades.",
+  "comparacionZh": "El chino usa 或者 (huòzhě) o 还是 (háishì) para elegir, sin importar qué se una. El coreano cambia de partícula: (이)나 entre sustantivos y -거나 entre acciones."
 }

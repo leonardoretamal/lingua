@@ -33,7 +33,18 @@
       "coreano": "그 영화가 재미없을 리가 없어요.",
       "romanizacion": "geu yeonghwaga jaemieopseul riga eopseoyo",
       "traduccion": "No puede ser que esa película sea aburrida."
+    },
+    {
+      "coreano": "그 사람이 약속을 잊을 리가 없어요.",
+      "romanizacion": "geu sarami yaksogeul ijeul riga eopseoyo",
+      "traduccion": "No puede ser que esa persona olvide la cita."
+    },
+    {
+      "coreano": "이렇게 싼 물건이 좋을 리가 없어요.",
+      "romanizacion": "ireoke ssan mulgeoni joeul riga eopseoyo",
+      "traduccion": "No puede ser que algo tan barato sea bueno."
     }
   ],
-  "etimologia": "리 es una palabra dependiente que significa razón o posibilidad; 없다 la niega."
+  "etimologia": "리 es una palabra dependiente que significa razón o posibilidad; 없다 la niega.",
+  "comparacionZh": "El chino usa 不可能 (bù kěnéng) para negar con seguridad. El coreano usa -(으)ㄹ 리가 없다, donde 리 marca la razón o posibilidad que se niega."
 }
