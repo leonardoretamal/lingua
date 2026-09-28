@@ -33,7 +33,18 @@
       "coreano": "제가 먼저 갈 테니까 나중에 오세요.",
       "romanizacion": "jega meonjeo gal tenikka najunge oseyo",
       "traduccion": "Yo voy primero, así que venga después."
+    },
+    {
+      "coreano": "제가 도와줄 테니까 혼자 하지 마세요.",
+      "romanizacion": "jega dowajul tenikka honja haji maseyo",
+      "traduccion": "Yo le ayudo, así que no lo haga solo."
+    },
+    {
+      "coreano": "길이 막힐 테니까 지하철을 타세요.",
+      "romanizacion": "giri makhil tenikka jihacheoreul taseyo",
+      "traduccion": "Como supongo que habrá tráfico, tome el metro."
     }
   ],
-  "etimologia": "터 es una palabra dependiente de intención o suposición; con 니까 une la razón."
+  "etimologia": "터 es una palabra dependiente de intención o suposición; con 니까 une la razón.",
+  "comparacionZh": "El chino dice 我会...所以... para suponer y aconsejar. El coreano usa -(으)ㄹ 테니까, que une una suposición con una recomendación al oyente."
 }

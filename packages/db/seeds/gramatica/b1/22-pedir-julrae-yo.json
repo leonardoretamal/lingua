@@ -33,7 +33,18 @@
       "coreano": "창문을 열어 줄래요?",
       "romanizacion": "changmuneul yeoreo jullaeyo",
       "traduccion": "¿Me abres la ventana?"
+    },
+    {
+      "coreano": "물 좀 가져다줄래요?",
+      "romanizacion": "mul jom gajyeodajullaeyo",
+      "traduccion": "¿Me traes un poco de agua?"
+    },
+    {
+      "coreano": "이 책을 돌려줄래요?",
+      "romanizacion": "i chaegeul dollyeojullaeyo",
+      "traduccion": "¿Me devuelves este libro?"
     }
   ],
-  "etimologia": "주다 significa dar; la forma pregunta si el otro está dispuesto a darme el favor."
+  "etimologia": "주다 significa dar; la forma pregunta si el otro está dispuesto a darme el favor.",
+  "comparacionZh": "El chino pide un favor con 能帮我...吗 (néng bāng wǒ...ma). El coreano usa -아/어 줄래요 para pedir de forma cercana y cortés."
 }

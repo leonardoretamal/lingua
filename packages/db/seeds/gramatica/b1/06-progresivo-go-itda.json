@@ -33,7 +33,18 @@
       "coreano": "요즘 한국어를 배우고 있어요.",
       "romanizacion": "yojeum hangugeoreul baeugo isseoyo",
       "traduccion": "Estos días estoy aprendiendo coreano."
+    },
+    {
+      "coreano": "지금 친구를 기다리고 있어요.",
+      "romanizacion": "jigeum chingureul gidarigo isseoyo",
+      "traduccion": "Ahora estoy esperando a mi amigo."
+    },
+    {
+      "coreano": "아이가 자고 있어요.",
+      "romanizacion": "aiga jago isseoyo",
+      "traduccion": "El niño está durmiendo."
     }
   ],
-  "etimologia": "고 une la acción y 있다 aporta el sentido de permanecer en ese estado."
+  "etimologia": "고 une la acción y 있다 aporta el sentido de permanecer en ese estado.",
+  "comparacionZh": "El chino usa 正在 (zhèngzài) delante del verbo para la acción en curso. El coreano añade -고 있다 detrás del verbo, sin cambiar de palabra."
 }

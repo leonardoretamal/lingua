@@ -33,7 +33,18 @@
       "coreano": "이 문제는 쉽게 해결되었습니다.",
       "romanizacion": "i munjeneun swipge haegyeoldoeeotseumnida",
       "traduccion": "Este problema se resolvió con facilidad."
+    },
+    {
+      "coreano": "도둑이 경찰에 의해 잡혔어요.",
+      "romanizacion": "dodugi gyeongchare uihe japhyeosseoyo",
+      "traduccion": "El ladrón fue atrapado por la policía."
+    },
+    {
+      "coreano": "그 문은 오래전에 닫혔어요.",
+      "romanizacion": "geu muneun oraejeone dathyeosseoyo",
+      "traduccion": "Esa puerta fue cerrada hace mucho."
     }
   ],
-  "etimologia": "피동 viene del chino 被動 (ser movido): la acción recae sobre el sujeto."
+  "etimologia": "피동 viene del chino 被動 (ser movido): la acción recae sobre el sujeto.",
+  "comparacionZh": "El chino usa 被 (bèi) para la pasiva. El coreano usa los sufijos -이/-히/-리/-기 o la forma -아/어지다."
 }

@@ -33,7 +33,18 @@
       "coreano": "어제는 비가 왔는데 오늘은 맑아요.",
       "romanizacion": "eojeneun biga wasneunde oneureun malgayo",
       "traduccion": "Ayer llovió, pero hoy está despejado."
+    },
+    {
+      "coreano": "한국어는 어려운데 재미있어요.",
+      "romanizacion": "hangugeoneun eoryeounde jaemiisseoyo",
+      "traduccion": "El coreano es difícil, pero divertido."
+    },
+    {
+      "coreano": "지금 회의 중인데 이따 전화할게요.",
+      "romanizacion": "jigeum hoeui junginde itta jeonhwahalgeyo",
+      "traduccion": "Ahora estoy en una reunión, luego te llamo."
     }
   ],
-  "etimologia": "La terminación -는데 presenta una situación sobre la que se comenta algo."
+  "etimologia": "La terminación -는데 presenta una situación sobre la que se comenta algo.",
+  "comparacionZh": "El chino usa 呢 o 但是 (dànshì) para el fondo y el contraste. El coreano cubre las dos funciones con -는데/(으)ㄴ데, igual que en B1 pero con más matices."
 }

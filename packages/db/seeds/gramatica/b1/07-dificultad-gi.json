@@ -33,7 +33,18 @@
       "coreano": "아침에 일찍 일어나기가 힘들어요.",
       "romanizacion": "achime iljjik ireonagiga himdeureoyo",
       "traduccion": "Levantarme temprano me cuesta."
+    },
+    {
+      "coreano": "이 단어를 외우기가 어려워요.",
+      "romanizacion": "i daneoreul oeugi ga eoryeowoyo",
+      "traduccion": "Memorizar esta palabra es difícil."
+    },
+    {
+      "coreano": "혼자 여행하기가 좋아요.",
+      "romanizacion": "honja yeohaenghagi ga joayo",
+      "traduccion": "Viajar solo es agradable."
     }
   ],
-  "etimologia": "-기 nominaliza la acción y 가 marca el sujeto de la evaluación."
+  "etimologia": "-기 nominaliza la acción y 가 marca el sujeto de la evaluación.",
+  "comparacionZh": "El chino dice 很难 + verbo (hěn nán zuò). El coreano pone el verbo en -기가 y luego el adjetivo, con el mismo orden que el chino."
 }

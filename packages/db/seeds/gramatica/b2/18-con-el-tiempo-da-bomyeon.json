@@ -33,7 +33,18 @@
       "coreano": "만나다 보면 친해져요.",
       "romanizacion": "mannada bomyeon chinhaejyeoyo",
       "traduccion": "Con el tiempo, a fuerza de verse, uno se hace cercano."
+    },
+    {
+      "coreano": "매일 연습하다 보면 늘 거예요.",
+      "romanizacion": "maeil yeonseuphada bomyeon neul geoyeyo",
+      "traduccion": "Si practicas todos los días, con el tiempo mejorarás."
+    },
+    {
+      "coreano": "살다 보면 좋은 일도 생겨요.",
+      "romanizacion": "salda bomyeon joeun ildo saenggyeoyo",
+      "traduccion": "Con el tiempo, en la vida también pasan cosas buenas."
     }
   ],
-  "etimologia": "-다 (cita) + 보면 (si se ve) crea la idea de que la experiencia repetida enseña."
+  "etimologia": "-다 (cita) + 보면 (si se ve) crea la idea de que la experiencia repetida enseña.",
+  "comparacionZh": "El chino dice 只要一直...就会 (zhǐyào yīzhí...jiù huì). El coreano usa -다 보면 con el mismo resultado gradual."
 }

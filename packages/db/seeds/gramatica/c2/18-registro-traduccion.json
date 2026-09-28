@@ -33,7 +33,18 @@
       "coreano": "문의 사항은 담당자에게 연락하시기 바랍니다.",
       "romanizacion": "munui sahangeun damdangjaege yeonlakhasigi baramnida",
       "traduccion": "Para consultas, contacte con el responsable."
+    },
+    {
+      "coreano": "문의 사항은 담당자에게 연락해 주시기 바랍니다.",
+      "romanizacion": "munui sahangeun damdangjaege yeonrakhae jusigi baramnida",
+      "traduccion": "Para consultas, comuníquese con el responsable."
+    },
+    {
+      "coreano": "이 글에서는 한다체를 사용한다.",
+      "romanizacion": "i geureseoneun handachereul sayonghanda",
+      "traduccion": "En este texto se usa el estilo formal escrito."
     }
   ],
-  "etimologia": "El coreano codifica la relación social en cada terminación, por eso traducir exige elegir el nivel."
+  "etimologia": "El coreano codifica la relación social en cada terminación, por eso traducir exige elegir el nivel.",
+  "comparacionZh": "El chino elige 您 o 你 y el impersonal según el texto. El coreano elige 한다체, 해요체 o 합니다체 según el destinatario."
 }

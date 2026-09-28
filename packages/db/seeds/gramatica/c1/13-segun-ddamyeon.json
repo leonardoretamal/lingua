@@ -33,7 +33,18 @@
       "coreano": "보고서에 따르면 실업률이 낮아졌습니다.",
       "romanizacion": "bogoseoe ttareumyeon sileopyuri najajyeotseumnida",
       "traduccion": "Según el informe, la tasa de desempleo bajó."
+    },
+    {
+      "coreano": "뉴스에 따르면 내일 태풍이 온대요.",
+      "romanizacion": "nyuseue ttareumyeon naeil taepungi ondaeyo",
+      "traduccion": "Según las noticias, mañana viene un tifón."
+    },
+    {
+      "coreano": "전문가에 따르면 이 방법이 가장 효과적이에요.",
+      "romanizacion": "jeonmungae ttareumyeon i bangbeobi gajang hyogwajeogieyo",
+      "traduccion": "Según los expertos, este método es el más eficaz."
     }
   ],
-  "etimologia": "따르다 significa seguir; -에 따르면 es según lo que sigue a esa fuente."
+  "etimologia": "따르다 significa seguir; -에 따르면 es según lo que sigue a esa fuente.",
+  "comparacionZh": "El chino usa 据...说 (jù...shuō) o 根据 para citar una fuente. El coreano usa -에 따르면 con ese mismo valor."
 }

@@ -33,7 +33,18 @@
       "coreano": "대표로서 인사드리겠습니다.",
       "romanizacion": "daepyoroseo insadeurigetseumnida",
       "traduccion": "Les saludo en calidad de representante."
+    },
+    {
+      "coreano": "학생으로서 공부에 집중해야 해요.",
+      "romanizacion": "haksaeng euroseo gongbue jipjunghaeya haeyo",
+      "traduccion": "Como estudiante, debo concentrarme en estudiar."
+    },
+    {
+      "coreano": "부모로서 책임이 커요.",
+      "romanizacion": "bumoro seo chaegimi keoyo",
+      "traduccion": "Como padre, mi responsabilidad es grande."
     }
   ],
-  "etimologia": "로 marca el modo y 서 lo sitúa; juntos señalan la posición desde la que se actúa."
+  "etimologia": "로 marca el modo y 서 lo sitúa; juntos señalan la posición desde la que se actúa.",
+  "comparacionZh": "El chino usa 作为 (zuòwéi) para el rol. El coreano usa (으)로서, que marca la capacidad o el papel con que alguien actúa."
 }

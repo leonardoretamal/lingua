@@ -33,7 +33,18 @@
       "coreano": "그저 지나가는 말이었을 뿐입니다.",
       "romanizacion": "geujeo jinaganeun marieosseul ppunimnida",
       "traduccion": "No fue más que un comentario al pasar."
+    },
+    {
+      "coreano": "저는 최선을 다했을 뿐이에요.",
+      "romanizacion": "jeoneun choeseoneul dahaesseul ppunieyo",
+      "traduccion": "Yo solo hice lo posible."
+    },
+    {
+      "coreano": "그는 웃었을 뿐, 아무 말도 하지 않았어요.",
+      "romanizacion": "geuneun useosseul ppun, amu maldo haji anasseoyo",
+      "traduccion": "El solo sonrió y no dijo nada."
     }
   ],
-  "etimologia": "뿐 significa solo o únicamente; con -(으)ㄹ delimita la acción."
+  "etimologia": "뿐 significa solo o únicamente; con -(으)ㄹ delimita la acción.",
+  "comparacionZh": "El chino usa 只是 (zhǐshì) o 而已. El coreano usa -(으)ㄹ 뿐이다."
 }

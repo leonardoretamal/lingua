@@ -38,7 +38,18 @@
       "coreano": "그건 문제가 아니에요.",
       "romanizacion": "geugeon munjega anieyo",
       "traduccion": "Eso no es un problema."
+    },
+    {
+      "coreano": "이 사람은 제 선생님이 아니에요.",
+      "romanizacion": "i sarameun je seonsaengnimi anieyo",
+      "traduccion": "Esta persona no es mi maestro."
+    },
+    {
+      "coreano": "오늘은 휴일이 아니에요.",
+      "romanizacion": "oneureun hyuiri anieyo",
+      "traduccion": "Hoy no es día festivo."
     }
   ],
-  "etimologia": "아니다 es el verbo nativo que significa no ser; se conjuga igual que otros verbos, por eso nunca lleva 이에요."
+  "etimologia": "아니다 es el verbo nativo que significa no ser; se conjuga igual que otros verbos, por eso nunca lleva 이에요.",
+  "comparacionZh": "El chino usa 不是 (bù shì) para negar, igual que el coreano con 이/가 아니다. En ambos idiomas la negación envuelve el sustantivo, pero el coreano coloca la partícula 이/가 entre el sustantivo y 아니다."
 }

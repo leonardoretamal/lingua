@@ -33,7 +33,18 @@
       "coreano": "요즘 일이 많은가 봐요.",
       "romanizacion": "yojeum iri manheunga bwayo",
       "traduccion": "Por lo visto estos días tiene mucho trabajo."
+    },
+    {
+      "coreano": "비가 오나 봐요. 우산을 챙기세요.",
+      "romanizacion": "biga ona bwayo. usaneul chaenggiseyo",
+      "traduccion": "Por lo visto está lloviendo. Lleve paraguas."
+    },
+    {
+      "coreano": "아이가 아픈가 봐요.",
+      "romanizacion": "aiga apeunga bwayo",
+      "traduccion": "Parece que el niño está enfermo."
     }
   ],
-  "etimologia": "보다 significa ver; -나 보다 es ver que algo parece ser así."
+  "etimologia": "보다 significa ver; -나 보다 es ver que algo parece ser así.",
+  "comparacionZh": "El chino usa 看来 (kànlái) para la deducción por indicios. El coreano usa -나 보다, que se apoya en la evidencia que se observa."
 }

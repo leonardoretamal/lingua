@@ -33,7 +33,18 @@
       "coreano": "배우고 때때로 익히면 또한 기쁘지 아니한가.",
       "romanizacion": "baeugo ttaettaero ikhimyeon ttohan gippeuji anihanga",
       "traduccion": "Aprender y practicar a menudo, ¿no es acaso un gozo?"
+    },
+    {
+      "coreano": "가거라, 청춘이여!",
+      "romanizacion": "gageora, cheongchuniyeo",
+      "traduccion": "¡Ve, juventud! (apóstrofe clásico)."
+    },
+    {
+      "coreano": "모두가 하나되도다.",
+      "romanizacion": "moduga hanadoedoda",
+      "traduccion": "Todos se vuelven uno (proclama solemne)."
     }
   ],
-  "etimologia": "Estas terminaciones vienen del coreano medieval y del estilo influido por el 한문 clásico."
+  "etimologia": "Estas terminaciones vienen del coreano medieval y del estilo influido por el 한문 clásico.",
+  "comparacionZh": "El chino clásico 文言 (wényán) dejó formas que el coreano adoptó; terminaciones como -도다 o -로다 equivalen a giros solemnes del chino clásico como 矣 o 乎."
 }

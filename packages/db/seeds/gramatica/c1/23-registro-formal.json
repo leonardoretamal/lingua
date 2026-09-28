@@ -33,7 +33,18 @@
       "coreano": "다음과 같이 제안하고자 합니다.",
       "romanizacion": "daeumgwa gachi jeanhagoja hamnida",
       "traduccion": "Deseo proponer lo siguiente."
+    },
+    {
+      "coreano": "이에 따라 다음과 같이 보고드리고자 합니다.",
+      "romanizacion": "ie ttara dareumgwa gati bogodeurigoja hamnida",
+      "traduccion": "Por ello, deseo informar lo siguiente."
+    },
+    {
+      "coreano": "관계자께서는 참고하시기 바랍니다.",
+      "romanizacion": "gwangyejakkeseoneun chamgohasigi baramnida",
+      "traduccion": "Se solicita a los interesados tomarlo en cuenta."
     }
   ],
-  "etimologia": "Estas terminaciones provienen de la lengua escrita culta y del estilo de los informes oficiales."
+  "etimologia": "Estas terminaciones provienen de la lengua escrita culta y del estilo de los informes oficiales.",
+  "comparacionZh": "El chino formal usa 拟, 予以 o 兹 en documentos. El coreano usa -(으)며, -(으)므로 y 하고자, propios de informes y discursos."
 }

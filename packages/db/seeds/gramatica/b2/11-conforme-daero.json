@@ -33,7 +33,18 @@
       "coreano": "계획한 대로 여행했어요.",
       "romanizacion": "gyehoekhan daero yeohaenghaesseoyo",
       "traduccion": "Viajé tal como lo planeé."
+    },
+    {
+      "coreano": "약속한 대로 만나요.",
+      "romanizacion": "yaksokhan daero mannayo",
+      "traduccion": "Nos vemos tal como quedamos."
+    },
+    {
+      "coreano": "도착하는 대로 연락해 주세요.",
+      "romanizacion": "dochakhaneun daero yeonrakhae juseyo",
+      "traduccion": "En cuanto llegue, avíseme."
     }
   ],
-  "etimologia": "대로 significa camino o manera; con el verbo marca el modo en que se hace."
+  "etimologia": "대로 significa camino o manera; con el verbo marca el modo en que se hace.",
+  "comparacionZh": "El chino dice 按照 (ànzhào) para conforme a, y 一...就 para en cuanto. El coreano usa -는 대로 para los dos valores."
 }

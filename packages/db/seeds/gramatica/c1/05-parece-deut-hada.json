@@ -33,7 +33,18 @@
       "coreano": "그는 피곤한 듯 보였어요.",
       "romanizacion": "geuneun pigonhan deut boyeosseoyo",
       "traduccion": "Parecía cansado."
+    },
+    {
+      "coreano": "그녀는 기쁜 듯 웃었어요.",
+      "romanizacion": "geunyeoneun gippeun deut useosseoyo",
+      "traduccion": "Ella sonrió como si estuviera feliz."
+    },
+    {
+      "coreano": "하늘이 곧 비가 올 듯해요.",
+      "romanizacion": "haneuri got biga ol deuthaeyo",
+      "traduccion": "Parece que pronto va a llover."
     }
   ],
-  "etimologia": "듯 significa apariencia o semejanza; con 하다 forma parece que."
+  "etimologia": "듯 significa apariencia o semejanza; con 하다 forma parece que.",
+  "comparacionZh": "El chino usa 似乎 (sìhū) o 好像. El coreano usa -는 듯하다 para una impresión, algo más literaria que -것 같다."
 }

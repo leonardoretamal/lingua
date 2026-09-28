@@ -33,7 +33,18 @@
       "coreano": "내일은 올 수 없어요.",
       "romanizacion": "naeireun ol su eopseoyo",
       "traduccion": "Mañana no puedo venir."
+    },
+    {
+      "coreano": "한국어를 조금 말할 수 있어요.",
+      "romanizacion": "hangugeoreul jogeum malhal su isseoyo",
+      "traduccion": "Puedo hablar un poco de coreano."
+    },
+    {
+      "coreano": "주말에는 쉴 수 있어요.",
+      "romanizacion": "jumareneun swil su isseoyo",
+      "traduccion": "El fin de semana puedo descansar."
     }
   ],
-  "etimologia": "수 es una palabra dependiente que significa manera o posibilidad; 있다/없다 indican si esa posibilidad existe."
+  "etimologia": "수 es una palabra dependiente que significa manera o posibilidad; 있다/없다 indican si esa posibilidad existe.",
+  "comparacionZh": "El chino usa 能 o 可以 (néng, kěyǐ) para la capacidad y 不能 para negarla. El coreano usa -(으)ㄹ 수 있다 y -(으)ㄹ 수 없다 con el mismo valor."
 }

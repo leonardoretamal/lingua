@@ -33,7 +33,18 @@
       "coreano": "그 사람이 바쁘다고 했어요.",
       "romanizacion": "geu sarami bappeudago haesseoyo",
       "traduccion": "Él dijo que estaba ocupado."
+    },
+    {
+      "coreano": "친구가 내일 온다고 했어요.",
+      "romanizacion": "chinguga naeil ondago haesseoyo",
+      "traduccion": "Mi amigo dijo que vendrá mañana."
+    },
+    {
+      "coreano": "선생님이 이 책이 좋다고 하셨어요.",
+      "romanizacion": "seonsaengnimi i chaegi jotago hasyeosseoyo",
+      "traduccion": "El maestro dijo que este libro es bueno."
     }
   ],
-  "etimologia": "다고 es la terminación de cita y 하다 el verbo decir: dice que..."
+  "etimologia": "다고 es la terminación de cita y 하다 el verbo decir: dice que...",
+  "comparacionZh": "El chino usa 说 (shuō) para la cita indirecta, sin conjunción. El coreano usa -다고 하다 y ajusta la forma según verbo o adjetivo."
 }

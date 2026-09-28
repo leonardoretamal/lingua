@@ -33,7 +33,18 @@
       "coreano": "최근 인구가 감소하고 있다.",
       "romanizacion": "choegeun inguga gamsohago itda",
       "traduccion": "Últimamente la población está disminuyendo."
+    },
+    {
+      "coreano": "그는 매일 아침 산책을 한다.",
+      "romanizacion": "geuneun maeil achim sanchaegeul handa",
+      "traduccion": "El camina todas las mañanas (registro escrito)."
+    },
+    {
+      "coreano": "이 문제는 신중히 검토할 필요가 있다.",
+      "romanizacion": "i munjeneun sinjunghi geomtohal piryoga itda",
+      "traduccion": "Este asunto necesita una revisión cuidadosa (registro escrito)."
     }
   ],
-  "etimologia": "문어체 viene de 문어 (lengua escrita) y 체 (estilo): el estilo propio de lo escrito."
+  "etimologia": "문어체 viene de 문어 (lengua escrita) y 체 (estilo): el estilo propio de lo escrito.",
+  "comparacionZh": "El chino escrito usa 了, 的 y 而 sin marcas de cortesía oral. El coreano 문어체 usa terminaciones -다/-한다 y conectores escritos, sin 요."
 }

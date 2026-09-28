@@ -9,17 +9,18 @@ import {
 } from '@lingua/ui/components/card'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
 import { and, asc, count, eq, ilike, isNull, or, type SQL } from 'drizzle-orm'
-import { BookOpenIcon, SparklesIcon } from 'lucide-react'
+import { BookOpenIcon, LockIcon, SparklesIcon } from 'lucide-react'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 
+import { NIVELES_CEFR } from '@lingua/config'
 import { FiltrosGramatica } from '@/components/gramatica/filtros-gramatica'
 import { ListaReglas, type ReglaListada } from '@/components/gramatica/lista-reglas'
 import { PaginacionGramatica } from '@/components/gramatica/paginacion-gramatica'
 import { esquemaReglaGramatical, grammarRules } from '@lingua/db'
 import { obtenerBaseDeDatos } from '@/lib/base-de-datos'
-import { obtenerUsuarioXp } from '@/lib/panel'
+import { obtenerNivelAlcanzado, obtenerUsuarioXp } from '@/lib/panel'
 import { obtenerSesion } from '@/lib/sesion'
 
 const REGLAS_POR_PAGINA = 9
@@ -90,7 +91,12 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
       .offset((pagina - 1) * REGLAS_POR_PAGINA),
   ])
 
-  const preferencias = await obtenerUsuarioXp(sesion.user.id)
+  const [preferencias, nivelAlcanzado] = await Promise.all([
+    obtenerUsuarioXp(sesion.user.id),
+    obtenerNivelAlcanzado(sesion.user.id),
+  ])
+  const indiceAlcanzado = NIVELES_CEFR.indexOf(nivelAlcanzado)
+  const nivelSiguiente = NIVELES_CEFR[indiceAlcanzado + 1]
   const total = filasTotal[0]?.total ?? 0
   const totalPaginas = Math.max(1, Math.ceil(total / REGLAS_POR_PAGINA))
 
@@ -124,6 +130,7 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
       <div className="flex flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-semibold tracking-tight">Gramática</h1>
+          <Badge variant="outline">Nivel alcanzado: {nivelAlcanzado}</Badge>
           {preferencias.modoGramaticaProfunda ? (
             <Badge variant="secondary">
               <SparklesIcon className="size-3" aria-hidden="true" />
@@ -137,10 +144,23 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
             : 'Todas las reglas del curso, con ejemplos y comparaciones.'}
         </p>
       </div>
-      <FiltrosGramatica modoProfundo={preferencias.modoGramaticaProfunda} />
+      {nivelSiguiente ? (
+        <div className="flex items-start gap-2 rounded-lg border border-border bg-muted px-3 py-2">
+          <LockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <p className="text-sm text-muted-foreground">
+            Estás en el nivel {nivelAlcanzado}. La gramática se desbloquea al avanzar de nivel:
+            completa el nivel {nivelAlcanzado} para ver la gramática de {nivelSiguiente}.
+          </p>
+        </div>
+      ) : null}
+      <FiltrosGramatica />
       {reglas.length > 0 ? (
         <>
-          <ListaReglas reglas={reglas} modoProfundo={preferencias.modoGramaticaProfunda} />
+          <ListaReglas
+            reglas={reglas}
+            modoProfundo={preferencias.modoGramaticaProfunda}
+            nivelAlcanzado={nivelAlcanzado}
+          />
           <PaginacionGramatica pagina={pagina} totalPaginas={totalPaginas} />
         </>
       ) : (

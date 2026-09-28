@@ -33,7 +33,18 @@
       "coreano": "그 소문이 사실이라고 한다더니 아니었어요.",
       "romanizacion": "geu somuni sasirirago handadeoni anieosseoyo",
       "traduccion": "Decían que el rumor era cierto, pero no lo era."
+    },
+    {
+      "coreano": "그가 온다고 하던데 아직 안 왔어요.",
+      "romanizacion": "geuga ondago hadeonde ajik an wasseoyo",
+      "traduccion": "Decían que vendría, pero todavía no llegó."
+    },
+    {
+      "coreano": "유명하다고들 하던데 직접 보니 별로였어요.",
+      "romanizacion": "yumyeonghadagodeul hadeonde jikjeop boni byeolloyeosseoyo",
+      "traduccion": "Todos decían que era famoso, pero al verlo en persona no era gran cosa."
     }
   ],
-  "etimologia": "Combina -다고 하다 (cita) con -더니 (recuerdo contrastado) para apilar fuentes."
+  "etimologia": "Combina -다고 하다 (cita) con -더니 (recuerdo contrastado) para apilar fuentes.",
+  "comparacionZh": "El chino encadena 听说 (tīngshuō) con 说是 para marcar información de segunda mano. El coreano apila -다더니 y -다고 하던데."
 }

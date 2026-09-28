@@ -33,7 +33,18 @@
       "coreano": "불이 꺼져 있어요.",
       "romanizacion": "buri kkeojyeo isseoyo",
       "traduccion": "La luz está apagada."
+    },
+    {
+      "coreano": "창문이 열려 있어요.",
+      "romanizacion": "changmuni yeollyeo isseoyo",
+      "traduccion": "La ventana está abierta."
+    },
+    {
+      "coreano": "책상 위에 꽃이 놓여 있어요.",
+      "romanizacion": "chaeksang wie kkochi noyeo isseoyo",
+      "traduccion": "Hay flores puestas sobre el escritorio."
     }
   ],
-  "etimologia": "La forma -아/어 deja el verbo en estado y 있다 lo mantiene: el resultado permanece."
+  "etimologia": "La forma -아/어 deja el verbo en estado y 있다 lo mantiene: el resultado permanece.",
+  "comparacionZh": "El chino usa 着 (zhe) para el estado que resulta de una acción (开着). El coreano usa -아/어 있다, distinto de la acción en curso, que sería -고 있다."
 }

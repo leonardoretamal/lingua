@@ -33,7 +33,18 @@
       "coreano": "늦었으니까 택시를 타요.",
       "romanizacion": "neujeosseunikka taeksireul tayo",
       "traduccion": "Como es tarde, tomo un taxi."
+    },
+    {
+      "coreano": "피곤하니까 일찍 자세요.",
+      "romanizacion": "pigonhanikka iljjik jaseyo",
+      "traduccion": "Como está cansado, duerma temprano."
+    },
+    {
+      "coreano": "배고프니까 같이 밥을 먹어요.",
+      "romanizacion": "baegopeunikka gachi babeul meogeoyo",
+      "traduccion": "Como tengo hambre, comamos juntos."
     }
   ],
-  "etimologia": "-(으)니까 viene del verbo 니까 con sentido de así que; marca una razón fuerte que justifica lo que sigue."
+  "etimologia": "-(으)니까 viene del verbo 니까 con sentido de así que; marca una razón fuerte que justifica lo que sigue.",
+  "comparacionZh": "El chino usa 因为 (yīnwèi) para la causa. El coreano distingue entre -아서/어서 y -(으)니까: solo esta última permite después una orden o una sugerencia."
 }

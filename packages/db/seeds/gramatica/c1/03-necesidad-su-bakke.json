@@ -33,7 +33,18 @@
       "coreano": "약속을 지킬 수밖에 없어요.",
       "romanizacion": "yaksogeul jikil subakke eopseoyo",
       "traduccion": "No queda otra que cumplir la promesa."
+    },
+    {
+      "coreano": "기차가 없어서 걸을 수밖에 없었어요.",
+      "romanizacion": "gichaga eopseoseo georeul subakke eopseosseoyo",
+      "traduccion": "Como no había tren, no tuve más remedio que caminar."
+    },
+    {
+      "coreano": "시험이라서 공부할 수밖에 없어요.",
+      "romanizacion": "siheomiraseo gongbuhal subakke eopseoyo",
+      "traduccion": "Como hay examen, no queda otra que estudiar."
     }
   ],
-  "etimologia": "밖에 significa fuera de o aparte de; 없다 niega cualquier otra opción."
+  "etimologia": "밖에 significa fuera de o aparte de; 없다 niega cualquier otra opción.",
+  "comparacionZh": "El chino usa 不得不 (bùdébù). El coreano usa -(으)ㄹ 수밖에 없다, donde 밖에 refuerza que no hay alternativa."
 }

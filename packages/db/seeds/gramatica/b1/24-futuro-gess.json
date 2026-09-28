@@ -33,7 +33,18 @@
       "coreano": "많이 피곤하겠어요.",
       "romanizacion": "mani pigonhagesseoyo",
       "traduccion": "Debe de estar muy cansado."
+    },
+    {
+      "coreano": "내일은 바쁘겠어요.",
+      "romanizacion": "naeireun bappeugesseoyo",
+      "traduccion": "Mañana debe de estar ocupado."
+    },
+    {
+      "coreano": "제가 하겠습니다.",
+      "romanizacion": "jega hagetseumnida",
+      "traduccion": "Yo lo haré (formal)."
     }
   ],
-  "etimologia": "-겠- es un sufijo modal que añade conjetura o determinación del hablante."
+  "etimologia": "-겠- es un sufijo modal que añade conjetura o determinación del hablante.",
+  "comparacionZh": "El chino usa 会 (huì) para la suposición y 要 (yào) para la intención. El coreano cubre ambos con -겠-, según la persona y el contexto."
 }

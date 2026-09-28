@@ -33,7 +33,18 @@
       "coreano": "생각할수록 어려워요.",
       "romanizacion": "saenggakhalsurok eoryeowoyo",
       "traduccion": "Cuanto más lo pienso, más difícil es."
+    },
+    {
+      "coreano": "배울수록 어려워져요.",
+      "romanizacion": "baeulsurok eoryeowojyeoyo",
+      "traduccion": "Cuanto más aprendo, más difícil se vuelve."
+    },
+    {
+      "coreano": "사람이 많을수록 좋아요.",
+      "romanizacion": "sarami manheulsurok joayo",
+      "traduccion": "Cuantas más personas, mejor."
     }
   ],
-  "etimologia": "수록 significa a medida que; refuerza la correlación entre dos cambios."
+  "etimologia": "수록 significa a medida que; refuerza la correlación entre dos cambios.",
+  "comparacionZh": "El chino usa 越...越... (yuè...yuè...). El coreano usa -(으)ㄹ수록, a menudo seguido de otra cláusula."
 }

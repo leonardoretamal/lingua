@@ -33,7 +33,18 @@
       "coreano": "지하철 말고 버스를 타요.",
       "romanizacion": "jihacheol malgo beoseureul tayo",
       "traduccion": "Tomo el bus, no el metro."
+    },
+    {
+      "coreano": "커피 말고 차를 마셔요.",
+      "romanizacion": "keopi malgo chareul masyeoyo",
+      "traduccion": "Tomo té, no café."
+    },
+    {
+      "coreano": "오늘 말고 내일 만나요.",
+      "romanizacion": "oneul malgo naeil mannayo",
+      "traduccion": "Nos vemos mañana, no hoy."
     }
   ],
-  "etimologia": "말고 viene de 말다 (cesar); expresa dejar de lado una opción y tomar otra."
+  "etimologia": "말고 viene de 말다 (cesar); expresa dejar de lado una opción y tomar otra.",
+  "comparacionZh": "El chino usa 不是...而是 (bú shì...ér shì). El coreano marca con 말고 el sustantivo que se descarta y deja el elegido al final."
 }

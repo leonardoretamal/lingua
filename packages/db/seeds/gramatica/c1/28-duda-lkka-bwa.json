@@ -33,7 +33,18 @@
       "coreano": "잊어버릴까 봐 메모했어요.",
       "romanizacion": "ijeobeorilkka bwa memohaesseoyo",
       "traduccion": "Anoté por miedo a olvidarlo."
+    },
+    {
+      "coreano": "늦을까 봐 택시를 탔어요.",
+      "romanizacion": "neujeulkka bwa taeksireul tasseoyo",
+      "traduccion": "Por miedo a llegar tarde, tomé un taxi."
+    },
+    {
+      "coreano": "아이가 다칠까 봐 걱정돼요.",
+      "romanizacion": "aiga dachilkka bwa geokjeongdwaeyo",
+      "traduccion": "Me preocupa que el niño se lastime."
     }
   ],
-  "etimologia": "Combina la conjetura -(으)ㄹ까 con 보다 (ver): mirar con recelo que algo pase."
+  "etimologia": "Combina la conjetura -(으)ㄹ까 con 보다 (ver): mirar con recelo que algo pase.",
+  "comparacionZh": "El chino usa 怕 (pà) o 免得 (miǎnde). El coreano usa -(으)ㄹ까 봐 para el temor a que algo ocurra."
 }

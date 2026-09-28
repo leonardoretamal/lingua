@@ -33,7 +33,18 @@
       "coreano": "길이 막히는 통에 늦었어요.",
       "romanizacion": "giri makineun tonge neujeosseoyo",
       "traduccion": "Por el embotellamiento, llegué tarde."
+    },
+    {
+      "coreano": "아이들이 떠드는 통에 잠을 못 잤어요.",
+      "romanizacion": "aideuri tteodeuneun tonge jameul mot jasseoyo",
+      "traduccion": "Por el ruido de los niños, no pude dormir."
+    },
+    {
+      "coreano": "갑자기 비가 오는 통에 옷이 다 젖었어요.",
+      "romanizacion": "gapjagi biga oneun tonge osi da jeojeosseoyo",
+      "traduccion": "Por la lluvia repentina, se me mojó toda la ropa."
     }
   ],
-  "etimologia": "통 significa el curso de un asunto; aquí señala la circunstancia que causó el problema."
+  "etimologia": "통 significa el curso de un asunto; aquí señala la circunstancia que causó el problema.",
+  "comparacionZh": "El chino usa 由于 (yóuyú) con un resultado molesto. El coreano usa -는 통에, que siempre implica que el resultado no era deseado."
 }

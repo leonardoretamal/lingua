@@ -33,7 +33,18 @@
       "coreano": "오늘의 영광을 모든 분께 돌립니다.",
       "romanizacion": "oneurui yeonggwangeul modeun bunke dollimnida",
       "traduccion": "Dedico la gloria de hoy a todos ustedes."
+    },
+    {
+      "coreano": "오늘의 영광을 여러분께 바칩니다.",
+      "romanizacion": "oneurui yeonggwangeul yeoreobunkke bachimnida",
+      "traduccion": "Dedico la gloria de hoy a todos ustedes."
+    },
+    {
+      "coreano": "고인의 명복을 빕니다.",
+      "romanizacion": "goinui myeongbogeul bimnida",
+      "traduccion": "Que en paz descanse el difunto (fórmula de pésame)."
     }
   ],
-  "etimologia": "Las ceremonias coreanas conservan fórmulas heredadas del registro cortesano."
+  "etimologia": "Las ceremonias coreanas conservan fórmulas heredadas del registro cortesano.",
+  "comparacionZh": "El chino ceremonial usa fórmulas como 敬祝 y 谨代表. El coreano usa 축사, 추모사 y giros solemnes equivalentes."
 }

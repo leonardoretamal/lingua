@@ -33,7 +33,18 @@
       "coreano": "기대한 만큼 실망도 컸습니다.",
       "romanizacion": "gidaehan mankeum silmangdo keotseumnida",
       "traduccion": "La decepción fue tan grande como la expectativa."
+    },
+    {
+      "coreano": "받은 만큼 베풀어야 해요.",
+      "romanizacion": "badeun mankeum bepureoya haeyo",
+      "traduccion": "Hay que dar tanto como se recibe."
+    },
+    {
+      "coreano": "그는 아는 만큼 말해요.",
+      "romanizacion": "geuneun aneun mankeum malhaeyo",
+      "traduccion": "El habla tanto como sabe."
     }
   ],
-  "etimologia": "만큼 significa tanto como; con el verbo marca la proporción."
+  "etimologia": "만큼 significa tanto como; con el verbo marca la proporción.",
+  "comparacionZh": "El chino usa 越...越 o 像...一样. El coreano usa -는 만큼 para la proporción o la correspondencia."
 }

@@ -33,7 +33,18 @@
       "coreano": "조용하게 이야기해 주세요.",
       "romanizacion": "joyonghage iyagihae juseyo",
       "traduccion": "Hable en voz baja, por favor."
+    },
+    {
+      "coreano": "밥을 맛있게 먹었어요.",
+      "romanizacion": "babeul masitge meogeosseoyo",
+      "traduccion": "Comí la comida de forma deliciosa."
+    },
+    {
+      "coreano": "그는 친절하게 대답했어요.",
+      "romanizacion": "geuneun chinjeolhage daedaphaesseoyo",
+      "traduccion": "Él respondió amablemente."
     }
   ],
-  "etimologia": "-게 es la terminación adverbial que describe cómo se realiza la acción."
+  "etimologia": "-게 es la terminación adverbial que describe cómo se realiza la acción.",
+  "comparacionZh": "El chino forma el adverbio con 地 (de) (慢慢地). El coreano convierte el adjetivo en adverbio con -게, sin partícula adicional."
 }

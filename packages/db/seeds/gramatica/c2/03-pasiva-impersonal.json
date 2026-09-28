@@ -33,7 +33,18 @@
       "coreano": "그 이론은 아직 검증되지 않은 것으로 보인다.",
       "romanizacion": "geu ironeun ajik geomjeungdoeji aneun geoseuro boinda",
       "traduccion": "Esa teoría parece aún no verificada."
+    },
+    {
+      "coreano": "그는 최고의 작가로 평가받고 있어요.",
+      "romanizacion": "geuneun choegoui jakgaro pyeonggabago isseoyo",
+      "traduccion": "El está reconocido como el mejor escritor."
+    },
+    {
+      "coreano": "이 유적은 천 년 전에 세워진 것으로 알려져 있다.",
+      "romanizacion": "i yujeogeun cheon nyeon jeone sewojin geoseuro allyeojyeo itda",
+      "traduccion": "Se sabe que este sitio fue construido hace mil años."
     }
   ],
-  "etimologia": "알려지다, 여기다, 간주하다 aportan el juicio; la pasiva lo vuelve impersonal."
+  "etimologia": "알려지다, 여기다, 간주하다 aportan el juicio; la pasiva lo vuelve impersonal.",
+  "comparacionZh": "El chino usa 被认为是 (bèi rènwéi shì) para lo impersonal. El coreano usa 알려져 있다, 여겨지다 y 평가되다."
 }

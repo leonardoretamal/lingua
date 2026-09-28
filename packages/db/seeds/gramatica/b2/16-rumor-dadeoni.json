@@ -33,7 +33,18 @@
       "coreano": "어렵다더니 생각보다 쉬웠어요.",
       "romanizacion": "eoryeopdadeoni saenggakboda swiwosseoyo",
       "traduccion": "Decían que era difícil y fue más fácil de lo esperado."
+    },
+    {
+      "coreano": "맛있다더니 정말 맛있었어요.",
+      "romanizacion": "masitdadeoni jeongmal masisseosseoyo",
+      "traduccion": "Decían que estaba rico, y de verdad lo estaba."
+    },
+    {
+      "coreano": "안 온다더니 갑자기 나타났어요.",
+      "romanizacion": "an ondadeoni gapjagi natannasseoyo",
+      "traduccion": "Decían que no vendría, y apareció de repente."
     }
   ],
-  "etimologia": "Combina -다 (cita) con -더니 (recuerdo contrastado): se decía X, y pasó Y."
+  "etimologia": "Combina -다 (cita) con -더니 (recuerdo contrastado): se decía X, y pasó Y.",
+  "comparacionZh": "El chino usa 本来听说..., 结果... para el contraste entre lo dicho y lo ocurrido. El coreano usa -다더니 con esa misma vuelta."
 }

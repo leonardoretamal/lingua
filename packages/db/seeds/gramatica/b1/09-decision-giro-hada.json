@@ -33,7 +33,18 @@
       "coreano": "주말에 여행하기로 했어요.",
       "romanizacion": "jumare yeohaenghagiro haesseoyo",
       "traduccion": "Decidí viajar el fin de semana."
+    },
+    {
+      "coreano": "우리는 다음 주에 만나기로 했어요.",
+      "romanizacion": "urineun daeum jue mannagiro haesseoyo",
+      "traduccion": "Quedamos en vernos la próxima semana."
+    },
+    {
+      "coreano": "담배를 끊기로 했어요.",
+      "romanizacion": "dambaereul kkeunhgiro haesseoyo",
+      "traduccion": "Decidí dejar de fumar."
     }
   ],
-  "etimologia": "-기 nominaliza la acción y 로 marca el modo: hacer las cosas de ese modo, es decir, decidirlo."
+  "etimologia": "-기 nominaliza la acción y 로 marca el modo: hacer las cosas de ese modo, es decir, decidirlo.",
+  "comparacionZh": "El chino dice 决定 (juédìng) + verbo. El coreano nominaliza el verbo con -기로 y cierra con 하다, como si dijera tomar la decisión de hacer."
 }

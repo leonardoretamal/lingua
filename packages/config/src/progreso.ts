@@ -30,8 +30,6 @@ export const XP_POR_RETO = 40
 
 export const NIVELES_CEFR: NivelCEFR[] = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 
-export const NIVELES_GRAMATICA_LIBRES: NivelCEFR[] = ['A0', 'A1', 'A2']
-
 export interface NivelXp {
   nivel: number
   xpEnNivel: number

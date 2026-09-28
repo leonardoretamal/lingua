@@ -33,7 +33,18 @@
       "coreano": "글쎄요, 그렇게 좋지는 않았어요.",
       "romanizacion": "geulsseyo, geureoke joajineun anasseoyo",
       "traduccion": "Pues... no fue tan bueno (dicho con tacto)."
+    },
+    {
+      "coreano": "참 잘하셨어요, 일을 이렇게 망치시다니.",
+      "romanizacion": "cham jalhasyeosseoyo, ireul ireoke mangchisidani",
+      "traduccion": "Qué bien lo hizo, arruinando así el trabajo (ironía)."
+    },
+    {
+      "coreano": "그분은 나이에 비해 젊어 보이시네요.",
+      "romanizacion": "geubuneun naie bihae jeolmeo boisineyo",
+      "traduccion": "Esa persona se ve joven para su edad (eufemismo)."
     }
   ],
-  "etimologia": "반어법 invierte el sentido; 완곡어법 envuelve la crítica en formas suaves."
+  "etimologia": "반어법 invierte el sentido; 완곡어법 envuelve la crítica en formas suaves.",
+  "comparacionZh": "El chino usa 反语 (fǎnyǔ) y 委婉语 (wěiwǎnyǔ). El coreano distingue la ironía 반어법 del eufemismo 완곡어법."
 }

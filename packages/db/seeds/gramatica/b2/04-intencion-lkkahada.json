@@ -33,7 +33,18 @@
       "coreano": "새 컴퓨터를 살까 해요.",
       "romanizacion": "sae keompyuteoreul salkka haeyo",
       "traduccion": "Estoy pensando comprar una computadora nueva."
+    },
+    {
+      "coreano": "주말에 등산을 갈까 해요.",
+      "romanizacion": "jumare deungsaneul galkka haeyo",
+      "traduccion": "Estoy pensando en ir a la montaña el fin de semana."
+    },
+    {
+      "coreano": "이번에는 다른 것을 먹을까 해요.",
+      "romanizacion": "ibeoneneun dareun geoseul meogeulkka haeyo",
+      "traduccion": "Esta vez estoy pensando en comer otra cosa."
     }
   ],
-  "etimologia": "Combina la conjetura -(으)ㄹ까 con 하다: pienso qué tal si hago."
+  "etimologia": "Combina la conjetura -(으)ㄹ까 con 하다: pienso qué tal si hago.",
+  "comparacionZh": "El chino usa 打算 (dǎsuàn) o 想 (xiǎng) para la intención. El coreano usa -(으)ㄹ까 하다 para una intención todavía tentativa."
 }

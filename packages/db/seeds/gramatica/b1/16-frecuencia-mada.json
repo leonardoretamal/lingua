@@ -33,7 +33,18 @@
       "coreano": "아침마다 커피를 마셔요.",
       "romanizacion": "achimmada keopireul masyeoyo",
       "traduccion": "Tomo café cada mañana."
+    },
+    {
+      "coreano": "사람마다 생각이 달라요.",
+      "romanizacion": "saramada saenggagi dallayo",
+      "traduccion": "Cada persona piensa distinto."
+    },
+    {
+      "coreano": "주말마다 운동을 해요.",
+      "romanizacion": "jumal mada undongeul haeyo",
+      "traduccion": "Hago ejercicio todos los fines de semana."
     }
   ],
-  "etimologia": "마다 es una partícula nativa que repite el sustantivo en todos sus casos."
+  "etimologia": "마다 es una partícula nativa que repite el sustantivo en todos sus casos.",
+  "comparacionZh": "El chino usa 每 (měi) delante del sustantivo (每天). El coreano coloca 마다 detrás (날마다), justo al revés."
 }

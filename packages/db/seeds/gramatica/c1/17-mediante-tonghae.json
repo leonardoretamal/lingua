@@ -33,7 +33,18 @@
       "coreano": "대화를 통해서 오해를 풀었어요.",
       "romanizacion": "daehwareul tonghaeseo ohaereul pureosseoyo",
       "traduccion": "Resolví el malentendido mediante la conversación."
+    },
+    {
+      "coreano": "인터넷을 통해 정보를 얻어요.",
+      "romanizacion": "inteoneseul tonghae jeongboreul eodeoyo",
+      "traduccion": "Obtengo información a través de internet."
+    },
+    {
+      "coreano": "친구를 통해 그를 알게 됐어요.",
+      "romanizacion": "chingureul tonghae geureul alge dwaesseoyo",
+      "traduccion": "Conocí a esa persona a través de un amigo."
     }
   ],
-  "etimologia": "통하다 significa pasar o comunicar; -을 통해 marca el medio por el que se pasa."
+  "etimologia": "통하다 significa pasar o comunicar; -을 통해 marca el medio por el que se pasa.",
+  "comparacionZh": "El chino usa 通过 (tōngguò). El coreano usa 을/를 통해(서), con el mismo valor de medio o canal."
 }

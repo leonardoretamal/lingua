@@ -33,7 +33,18 @@
       "coreano": "이 회사에서 일한 지 삼 년 됐어요.",
       "romanizacion": "i hoesaseo ilhan ji sam nyeon dwaesseoyo",
       "traduccion": "Hace tres años que trabajo en esta empresa."
+    },
+    {
+      "coreano": "운동을 시작한 지 두 달 됐어요.",
+      "romanizacion": "undongeul sijakhan ji du dal dwaesseoyo",
+      "traduccion": "Hace dos meses que empecé a hacer ejercicio."
+    },
+    {
+      "coreano": "이사한 지 한 달밖에 안 됐어요.",
+      "romanizacion": "isahan ji han dalbakke an dwaesseoyo",
+      "traduccion": "Hace apenas un mes que me mudé."
     }
   ],
-  "etimologia": "지 viene de la idea de tiempo transcurrido; -(으)ㄴ 지 marca el punto de partida."
+  "etimologia": "지 viene de la idea de tiempo transcurrido; -(으)ㄴ 지 marca el punto de partida.",
+  "comparacionZh": "El chino dice 已经...了 con el tiempo (已经三年了). El coreano usa -(으)ㄴ 지 + tiempo + 되다, con el verbo en pasado."
 }

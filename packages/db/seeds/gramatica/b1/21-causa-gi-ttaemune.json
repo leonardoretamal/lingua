@@ -33,7 +33,18 @@
       "coreano": "시험 때문에 스트레스를 받았어요.",
       "romanizacion": "siheom ttaemune seuteureseureul badasseoyo",
       "traduccion": "Me estresé por el examen."
+    },
+    {
+      "coreano": "감기 때문에 학교에 못 갔어요.",
+      "romanizacion": "gamgi ttaemune hakgyoe mot gasseoyo",
+      "traduccion": "Por el resfriado no pude ir a la escuela."
+    },
+    {
+      "coreano": "바쁘기 때문에 전화를 못 했어요.",
+      "romanizacion": "bappeugi ttaemune jeonhwareul mot haesseoyo",
+      "traduccion": "Como estaba ocupado, no pude llamar."
     }
   ],
-  "etimologia": "때문 significa motivo o causa; la estructura marca aquello que la provoca."
+  "etimologia": "때문 significa motivo o causa; la estructura marca aquello que la provoca.",
+  "comparacionZh": "El chino usa 因为 (yīnwèi) para la causa. El coreano distingue 때문에 con sustantivo y -기 때문에 con verbo, dos formas del mismo motivo."
 }

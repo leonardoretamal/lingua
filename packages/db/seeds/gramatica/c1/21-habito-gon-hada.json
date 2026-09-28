@@ -33,7 +33,18 @@
       "coreano": "예전에는 자주 여행하곤 했어요.",
       "romanizacion": "yejeneun jaju yeohaenghagon haesseoyo",
       "traduccion": "Antes solía viajar seguido."
+    },
+    {
+      "coreano": "어릴 때 이 놀이터에서 놀곤 했어요.",
+      "romanizacion": "eoril ttae i noriteoeseo nolgon haesseoyo",
+      "traduccion": "De niño solía jugar en este parque."
+    },
+    {
+      "coreano": "주말에는 가족과 영화를 보곤 했어요.",
+      "romanizacion": "jumareneun gajokgwa yeonghwareul bogon haesseoyo",
+      "traduccion": "Los fines de semana solía ver películas con mi familia."
     }
   ],
-  "etimologia": "-곤 es la contracción de -고는, que marca la acción repetida con 하다."
+  "etimologia": "-곤 es la contracción de -고는, que marca la acción repetida con 하다.",
+  "comparacionZh": "El chino usa 常常 o 以前经常 para el hábito pasado. El coreano usa -곤 하다 para acciones que se repetían antes."
 }

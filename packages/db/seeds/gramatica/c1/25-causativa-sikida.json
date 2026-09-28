@@ -33,7 +33,18 @@
       "coreano": "학생들을 열심히 공부시켰어요.",
       "romanizacion": "haksaengdeureul yeolsimhi gongbusikyeosseoyo",
       "traduccion": "Hice que los estudiantes estudiaran con esfuerzo."
+    },
+    {
+      "coreano": "선생님이 학생들을 밖에 나가게 했어요.",
+      "romanizacion": "seonsaengnimi haksaengdeureul bakke nagage haesseoyo",
+      "traduccion": "El maestro hizo salir a los estudiantes afuera."
+    },
+    {
+      "coreano": "그 영화가 나를 울렸어요.",
+      "romanizacion": "geu yeonghwaga nareul ullyeosseoyo",
+      "traduccion": "Esa película me hizo llorar."
     }
   ],
-  "etimologia": "사동 viene del chino 使動: el sujeto hace que otro realice la acción."
+  "etimologia": "사동 viene del chino 使動: el sujeto hace que otro realice la acción.",
+  "comparacionZh": "El chino usa 让 o 使 (ràng, shǐ). El coreano usa sufijos causativos o las formas -게 하다 y -시키다."
 }

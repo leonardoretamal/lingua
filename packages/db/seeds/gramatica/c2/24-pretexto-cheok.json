@@ -33,7 +33,18 @@
       "coreano": "아무 일도 없는 척했다.",
       "romanizacion": "amu ildo eomneun cheokhaetda",
       "traduccion": "Fingió que no pasaba nada."
+    },
+    {
+      "coreano": "그는 모르는 척했어요.",
+      "romanizacion": "geuneun moreuneun cheokhaesseoyo",
+      "traduccion": "El fingió no saber."
+    },
+    {
+      "coreano": "자는 척하다가 일어났어요.",
+      "romanizacion": "janeun cheokhadaga ireonasseoyo",
+      "traduccion": "Fingí dormir y luego me levanté."
     }
   ],
-  "etimologia": "척 significa apariencia simulada; 척하다 es darse esa apariencia."
+  "etimologia": "척 significa apariencia simulada; 척하다 es darse esa apariencia.",
+  "comparacionZh": "El chino usa 假装 (jiǎzhuāng) o 装作. El coreano usa -는 척하다."
 }

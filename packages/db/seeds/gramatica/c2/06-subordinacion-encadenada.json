@@ -33,7 +33,18 @@
       "coreano": "연구가 진행되면서 새로운 사실이 밝혀졌고, 이는 기존 이론을 흔들었다.",
       "romanizacion": "yeonguga jinhaengdoemyeonseo saeroun sasiri balkyeojyeotgo, ineun gijon ironeul heundeureotda",
       "traduccion": "Al avanzar la investigación se revelaron nuevos hechos, y esto sacudió la teoría previa."
+    },
+    {
+      "coreano": "경제가 성장하며 사회가 변하고, 사람들의 생활도 나아졌다.",
+      "romanizacion": "gyeongjega seongjanghamyeo sahoega byeonhago, saramdeurui saenghwando naajyeotda",
+      "traduccion": "La economía creció, la sociedad cambió y la vida de la gente también mejoró."
+    },
+    {
+      "coreano": "문제를 제기하자 모두가 조용해졌으며, 회의는 잠시 멈추었다.",
+      "romanizacion": "munjereul jegihaja moduga joyonghaejyeosseumyeo, hoeguineun jamsi meomchwueotda",
+      "traduccion": "Al plantear el problema, todos callaron y la reunión se detuvo un momento."
     }
   ],
-  "etimologia": "La sintaxis culta encadena conectores para expresar relaciones lógicas complejas en una sola oración."
+  "etimologia": "La sintaxis culta encadena conectores para expresar relaciones lógicas complejas en una sola oración.",
+  "comparacionZh": "El chino culto encadena con 而, 且 y 遂 en períodos largos. El coreano encadena -며, -자 y -면서 en una sola oración."
 }

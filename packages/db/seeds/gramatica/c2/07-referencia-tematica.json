@@ -33,7 +33,18 @@
       "coreano": "인구 문제는 심각하다. 이는 경제에도 영향을 준다. 따라서 대책이 필요하다.",
       "romanizacion": "ingu munjeneun simgakhada. ineun gyeongjedo yeonghyangeul junda. ttaraeseo daechaei piryohada",
       "traduccion": "El problema de población es grave. Esto también afecta la economía. Por lo tanto se necesitan medidas."
+    },
+    {
+      "coreano": "그 사건은 사회를 바꾸었다. 그것은 또한 정치에도 영향을 주었다.",
+      "romanizacion": "geu sageoneun sahoereul bakkueotda. geugeoseun ttohan jeongchiedo yeonghyangeul jueotda",
+      "traduccion": "Ese suceso cambió la sociedad. Eso también influyó en la política."
+    },
+    {
+      "coreano": "이 정책은 효과가 있다. 다만 예산 문제는 남아 있다.",
+      "romanizacion": "i jeongchaegeun hyogwaga itda. daman yesan munjeneun nama itda",
+      "traduccion": "Esta política es eficaz. Sin embargo, queda el problema del presupuesto."
     }
   ],
-  "etimologia": "La organización del discurso se apoya en la partícula de tema y en los conectores lógicos."
+  "etimologia": "La organización del discurso se apoya en la partícula de tema y en los conectores lógicos.",
+  "comparacionZh": "El chino mantiene el tema con 这, 那 y 因此. El coreano lo sostiene con 은/는 y conectores a lo largo del discurso."
 }

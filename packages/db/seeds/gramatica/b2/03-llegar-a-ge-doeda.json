@@ -33,7 +33,18 @@
       "coreano": "서울에 살게 됐어요.",
       "romanizacion": "seoure salge dwaesseoyo",
       "traduccion": "Terminé viviendo en Seúl."
+    },
+    {
+      "coreano": "한국 회사에서 일하게 됐어요.",
+      "romanizacion": "hanguk hoesaeseo ilhage dwaesseoyo",
+      "traduccion": "Terminé trabajando en una empresa coreana."
+    },
+    {
+      "coreano": "그 사람과 친해지게 됐어요.",
+      "romanizacion": "geu saramgwa chinhaejige dwaesseoyo",
+      "traduccion": "Llegué a hacerme amigo de esa persona."
     }
   ],
-  "etimologia": "되다 significa llegar a ser; unido a -게 marca el resultado no planeado."
+  "etimologia": "되다 significa llegar a ser; unido a -게 marca el resultado no planeado.",
+  "comparacionZh": "El chino usa 就 o 结果 para el resultado que no se buscaba. El coreano usa -게 되다, que destaca que las circunstancias llevaron a eso."
 }

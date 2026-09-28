@@ -110,7 +110,7 @@ export function PreferenciasEstudio({
             Gramática profunda
           </CardTitle>
           <CardDescription>
-            Más ejemplos, etimología y reglas avanzadas desbloqueadas
+            Más ejemplos, comparaciones con inglés y chino y el origen de cada regla
           </CardDescription>
         </CardHeader>
         <CardContent className="flex items-center justify-between gap-3">

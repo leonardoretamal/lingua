@@ -33,7 +33,18 @@
       "coreano": "흘러간다, 세월이.",
       "romanizacion": "heulleoganda, sewori",
       "traduccion": "Pasa, el tiempo."
+    },
+    {
+      "coreano": "지나간다, 세월이.",
+      "romanizacion": "jinaganda, sewori",
+      "traduccion": "Pasa, el tiempo (inversión poética)."
+    },
+    {
+      "coreano": "내 마음속에 피어난다, 한 송이 꽃이.",
+      "romanizacion": "nae maeumsoge pieonanda, han songi kkochi",
+      "traduccion": "Florece en mi corazón, una flor."
     }
   ],
-  "etimologia": "도치 viene del chino 倒置 (colocar al revés): el orden se invierte con intención estética."
+  "etimologia": "도치 viene del chino 倒置 (colocar al revés): el orden se invierte con intención estética.",
+  "comparacionZh": "El chino literario invierte con 之 y estructuras marcadas. El coreano altera el orden SOV para dar énfasis, ritmo o suspenso."
 }

@@ -33,7 +33,18 @@
       "coreano": "텔레비전을 보면서 밥을 먹어요.",
       "romanizacion": "tellebijeoneul bomyeonseo babeul meogeoyo",
       "traduccion": "Como mientras veo televisión."
+    },
+    {
+      "coreano": "음악을 들으면서 공부해요.",
+      "romanizacion": "eumageul deureumyeonseo gongbuhaeyo",
+      "traduccion": "Estudio mientras escucho música."
+    },
+    {
+      "coreano": "걸으면서 이야기해요.",
+      "romanizacion": "georeumyeonseo iyagihaeyo",
+      "traduccion": "Hablamos mientras caminamos."
     }
   ],
-  "etimologia": "-면서 une dos verbos que ocurren en el mismo tramo de tiempo."
+  "etimologia": "-면서 une dos verbos que ocurren en el mismo tramo de tiempo.",
+  "comparacionZh": "El chino usa 一边...一边 (yībiān...yībiān) para dos acciones a la vez. El coreano marca la primera con -(으)면서 y deja la segunda al final de la frase."
 }

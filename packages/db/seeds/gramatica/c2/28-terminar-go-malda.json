@@ -33,7 +33,18 @@
       "coreano": "오랜 노력 끝에 해내고 말았습니다.",
       "romanizacion": "oraen noryeok kkeute haenaego maratseumnida",
       "traduccion": "Tras un largo esfuerzo, terminó lográndolo."
+    },
+    {
+      "coreano": "결국 그 일은 일어나고 말았어요.",
+      "romanizacion": "gyeolguk geu ireun ireonago malasseoyo",
+      "traduccion": "Al final, ese asunto terminó ocurriendo."
+    },
+    {
+      "coreano": "참다 참다 울고 말았어요.",
+      "romanizacion": "chamda chamda ulgo malasseoyo",
+      "traduccion": "De tanto aguantar, terminé llorando."
     }
   ],
-  "etimologia": "말다 significa no hacer o acabar; -고 말다 marca el cierre definitivo de la acción."
+  "etimologia": "말다 significa no hacer o acabar; -고 말다 marca el cierre definitivo de la acción.",
+  "comparacionZh": "El chino usa 终于 (zhōngyú) o 结果还是. El coreano usa -고 말다 para el desenlace inevitable."
 }

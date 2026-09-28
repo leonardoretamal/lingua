@@ -33,7 +33,18 @@
       "coreano": "지각할 뻔했어요.",
       "romanizacion": "jigakhal ppeonhaesseoyo",
       "traduccion": "Por poco llego tarde."
+    },
+    {
+      "coreano": "길에서 넘어질 뻔했어요.",
+      "romanizacion": "gireseo neomeojil ppeonhaesseoyo",
+      "traduccion": "Por poco me caigo en la calle."
+    },
+    {
+      "coreano": "휴대폰을 잃어버릴 뻔했어요.",
+      "romanizacion": "hyudaeponeul ireobeoril ppeonhaesseoyo",
+      "traduccion": "Por poco pierdo el celular."
     }
   ],
-  "etimologia": "뻔하다 indica algo que estuvo a punto de ocurrir sin llegar a suceder."
+  "etimologia": "뻔하다 indica algo que estuvo a punto de ocurrir sin llegar a suceder.",
+  "comparacionZh": "El chino usa 差点儿 (chàdiǎnr) para lo que casi pasa. El coreano usa -(으)ㄹ 뻔하다, casi siempre con lo malo que por suerte no ocurrió."
 }

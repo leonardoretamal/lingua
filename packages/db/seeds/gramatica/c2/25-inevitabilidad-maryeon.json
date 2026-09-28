@@ -33,7 +33,18 @@
       "coreano": "시간이 지나면 기억은 흐려지기 마련이다.",
       "romanizacion": "sigani jinamyeon gieogeun heuryeojigi maryeonida",
       "traduccion": "Con el tiempo, es natural que los recuerdos se desvanezcan."
+    },
+    {
+      "coreano": "처음에는 실수하기 마련이에요.",
+      "romanizacion": "cheoeumeneun silsuhagi maryeonieyo",
+      "traduccion": "Al principio es natural equivocarse."
+    },
+    {
+      "coreano": "노력하면 좋은 결과가 나오기 마련이에요.",
+      "romanizacion": "noryeokhamyeon joeun gyeolgwaga naogi maryeonieyo",
+      "traduccion": "Si te esfuerzas, es natural obtener buenos resultados."
     }
   ],
-  "etimologia": "마련이다 viene de 마련하다 (disponer, estar predispuesto): está dispuesto que así sea."
+  "etimologia": "마련이다 viene de 마련하다 (disponer, estar predispuesto): está dispuesto que así sea.",
+  "comparacionZh": "El chino usa 难免 (nánmiǎn) o 总会. El coreano usa -기 마련이다 para lo que necesariamente ocurre."
 }

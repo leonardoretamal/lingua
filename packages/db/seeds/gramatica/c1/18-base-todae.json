@@ -33,7 +33,18 @@
       "coreano": "신뢰를 토대로 관계가 발전했습니다.",
       "romanizacion": "sinnoereul todaero gwangyega baljeonhaetseumnida",
       "traduccion": "La relación se desarrolló sobre la base de la confianza."
+    },
+    {
+      "coreano": "통계를 토대로 분석했어요.",
+      "romanizacion": "tonggyereul todaero bunseokhaesseoyo",
+      "traduccion": "Analicé con base en las estadísticas."
+    },
+    {
+      "coreano": "조사 결과를 토대로 보고서를 썼어요.",
+      "romanizacion": "josa gyeolgwareul todaero bogoseoreul sseosseoyo",
+      "traduccion": "Escribí el informe con base en los resultados de la investigación."
     }
   ],
-  "etimologia": "토대 es el cimiento o la base material sobre la que se construye."
+  "etimologia": "토대 es el cimiento o la base material sobre la que se construye.",
+  "comparacionZh": "El chino usa 以...为基础 (yǐ...wéi jīchǔ). El coreano usa 을/를 토대로, con el mismo sentido de fundamento."
 }

@@ -33,7 +33,18 @@
       "coreano": "그때 말했더라면 달라졌을 거예요.",
       "romanizacion": "geuttae malhaetdeoramyeon dallajyeosseul geoyeyo",
       "traduccion": "Si lo hubiera dicho entonces, habría cambiado."
+    },
+    {
+      "coreano": "그때 열심히 공부했더라면 합격했을 거예요.",
+      "romanizacion": "geuttae yeolsimhi gongbuhaetdeoramyeon hapgyeokhaesseul geoyeyo",
+      "traduccion": "Si hubiera estudiado con esfuerzo entonces, habría aprobado."
+    },
+    {
+      "coreano": "일찍 출발했더라면 늦지 않았을 텐데.",
+      "romanizacion": "iljjik chulbalhaetdeoramyeon neutji anasseul tende",
+      "traduccion": "Si hubiera salido temprano, no habría llegado tarde."
     }
   ],
-  "etimologia": "Combina el pasado -았/었더라 con la condición -면 para crear el hipotético irreal."
+  "etimologia": "Combina el pasado -았/었더라 con la condición -면 para crear el hipotético irreal.",
+  "comparacionZh": "El chino usa 如果当时...就好了 (rúguǒ dāngshí...jiù hǎo le) para el arrepentimiento. El coreano usa -았/었더라면 en el mismo sentido contrafactual."
 }
