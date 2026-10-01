@@ -5,8 +5,6 @@ import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Card, CardContent } from '@lingua/ui/components/card'
 
-import { sintetizarAudio } from '@/lib/ia/cliente'
-
 interface PropsTarjetaLetra {
   letra: LetraHangul
 }
@@ -22,12 +20,7 @@ export function TarjetaLetra({ letra }: PropsTarjetaLetra) {
             </span>
             <span className="text-sm text-muted-foreground">{letra.romanizacion}</span>
           </div>
-          <BotonAudio
-            texto={letra.audio}
-            obtenerAudio={sintetizarAudio}
-            etiqueta={`Escuchar ${letra.caracter}`}
-            mostrarMotor
-          />
+          <BotonAudio texto={letra.audio} etiqueta={`Escuchar ${letra.caracter}`} mostrarMotor />
         </div>
         <p className="text-sm text-muted-foreground">{letra.nota}</p>
         <div className="mt-auto flex flex-col gap-1 border-t pt-3">
