@@ -6,7 +6,6 @@ import { cn } from '@lingua/ui/lib/utils'
 import { useMemo } from 'react'
 
 import { barajar } from '@/lib/barajado'
-import { sintetizarAudio } from '@/lib/ia/cliente'
 
 interface PropsEjercicioOpcionMultiple {
   modo: 'escuchar' | 'leer'
@@ -48,8 +47,6 @@ export function EjercicioOpcionMultiple({
             <p className="text-sm text-muted-foreground">Escucha y elige la transcripción</p>
             <BotonAudio
               texto={payload.coreano}
-              urlAudio={payload.audioUrl}
-              obtenerAudio={sintetizarAudio}
               etiqueta="Reproducir frase en coreano"
               className="size-14"
             />

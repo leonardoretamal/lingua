@@ -9,7 +9,6 @@ import {
   CardTitle,
 } from '@lingua/ui/components/card'
 import { EtiquetaMotorVoz } from '@lingua/ui/components/etiqueta-motor-voz'
-import { cn } from '@lingua/ui/lib/utils'
 import { HeadphonesIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from 'lucide-react'
 import { useRef } from 'react'
 
@@ -119,12 +118,8 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
               </Button>
             ))}
           </div>
-          <div className={cn('flex items-center gap-2', lector.cargando && 'opacity-70')}>
-            {lector.cargando ? (
-              <span className="text-xs text-muted-foreground">Preparando audio...</span>
-            ) : (
-              <EtiquetaMotorVoz motor={lector.motor} />
-            )}
+          <div className="flex items-center gap-2">
+            <EtiquetaMotorVoz />
           </div>
         </div>
       </CardContent>

@@ -1,6 +1,7 @@
 import type { ResultadoEjercicio, ValorEjercicio, ValorVoz } from '@lingua/types'
 
 import type { EjercicioReproducible } from './lecciones'
+import { compararPronunciacion } from './voz/comparacion'
 
 export type EjercicioLocal = Extract<
   EjercicioReproducible,
@@ -49,36 +50,6 @@ function sinEspacios(texto: string): string {
   return texto.replace(/\s+/g, '')
 }
 
-function normalizarVoz(texto: string): string {
-  return texto
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, '')
-    .replace(/\s+/g, '')
-}
-
-function distanciaLevenshtein(original: string, propuesta: string): number {
-  const filas = original.length + 1
-  const columnas = propuesta.length + 1
-  let anterior = Array.from({ length: columnas }, (_, indice) => indice)
-
-  for (let fila = 1; fila < filas; fila += 1) {
-    const actual = new Array<number>(columnas)
-    actual[0] = fila
-
-    for (let columna = 1; columna < columnas; columna += 1) {
-      const costo = original[fila - 1] === propuesta[columna - 1] ? 0 : 1
-      const superior = (anterior[columna] ?? 0) + 1
-      const izquierdo = (actual[columna - 1] ?? 0) + 1
-      const diagonal = (anterior[columna - 1] ?? 0) + costo
-      actual[columna] = Math.min(superior, izquierdo, diagonal)
-    }
-
-    anterior = actual
-  }
-
-  return anterior[columnas - 1] ?? original.length
-}
-
 export function corregirEjercicio(
   ejercicio: EjercicioLocal,
   valor: ValorEjercicio,
@@ -120,7 +91,12 @@ export function corregirEjercicio(
         return { correcto: false, puntaje: 0 }
       }
 
-      const completado = valor.coincidencias.length === ejercicio.payload.pares.length
+      const idsValidos = new Set(ejercicio.payload.pares.map((par) => par.id))
+      const idsUnicos = new Set(valor.coincidencias)
+      const completado =
+        valor.coincidencias.length === ejercicio.payload.pares.length &&
+        idsUnicos.size === valor.coincidencias.length &&
+        valor.coincidencias.every((id) => idsValidos.has(id))
       const puntaje = completado ? Math.max(50, 100 - valor.intentosFallidos * 15) : 0
 
       return {
@@ -143,10 +119,12 @@ export function corregirEjercicio(
       const falladas: string[] = []
 
       for (const pregunta of ejercicio.payload.preguntas) {
-        const correcta = pregunta.opciones[pregunta.indiceCorrecto] ?? ''
+        // Si el indiceCorrecto quedara fuera de rango, la opcion correcta es
+        // undefined y la comparacion nunca da acierto (antes '' coincidia con '').
+        const correcta = pregunta.opciones[pregunta.indiceCorrecto]
         const elegida = respuestas.get(pregunta.id) ?? ''
 
-        if (elegida === correcta) {
+        if (correcta !== undefined && elegida === correcta) {
           aciertos += 1
         } else if (pregunta.explicacion) {
           falladas.push(pregunta.explicacion)
@@ -168,27 +146,5 @@ export function corregirEjercicio(
 }
 
 export function corregirVoz(ejercicio: EjercicioVoz, valor: ValorVoz): ResultadoEjercicio {
-  const esperado = normalizarVoz(ejercicio.payload.coreano)
-  const obtenido = normalizarVoz(valor.transcripcion)
-
-  if (!obtenido) {
-    return {
-      correcto: false,
-      puntaje: 0,
-      explicacion: 'No se escuchó ninguna frase. Intenta de nuevo.',
-    }
-  }
-
-  const distancia = distanciaLevenshtein(esperado, obtenido)
-  const similitud = 1 - distancia / Math.max(esperado.length, obtenido.length, 1)
-  const puntaje = Math.max(0, Math.round(similitud * 100))
-  const correcto = puntaje >= 80
-
-  return {
-    correcto,
-    puntaje,
-    explicacion: correcto
-      ? '¡Buena pronunciación!'
-      : 'Se entendió, pero puedes acercarte más a la frase objetivo.',
-  }
+  return compararPronunciacion(ejercicio.payload.coreano, valor.transcripcion)
 }

@@ -17,7 +17,7 @@ import { useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { useTranscripcion } from '@/hooks/use-transcripcion'
-import { solicitarConversacion, sintetizarAudio } from '@/lib/ia/cliente'
+import { solicitarConversacion } from '@/lib/ia/cliente'
 
 interface PropsEjercicioConversacion {
   payload: PayloadConversacion
@@ -144,11 +144,7 @@ export function EjercicioConversacion({
                 {mensaje.traduccion ? <span>{mensaje.traduccion}</span> : null}
               </div>
               {mensaje.rol === 'asistente' ? (
-                <BotonAudio
-                  texto={mensaje.coreano}
-                  obtenerAudio={sintetizarAudio}
-                  etiqueta="Reproducir respuesta"
-                />
+                <BotonAudio texto={mensaje.coreano} etiqueta="Reproducir respuesta" />
               ) : null}
             </div>
             {mensaje.correccion ? (

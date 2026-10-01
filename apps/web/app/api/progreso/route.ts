@@ -26,15 +26,27 @@ export const POST = withErrorHandler(async (peticion: Request) => {
   const solicitud = esquemaSolicitudProgreso.parse(await peticion.json())
 
   if (solicitud.modo === 'leccion') {
-    const resumen = await registrarLeccionCompletada(
+    const registro = await registrarLeccionCompletada(
       sesion.user.id,
       solicitud.leccionSlug,
       solicitud.resultados,
     )
 
-    if (!resumen) {
+    if (registro.estado === 'no-existe') {
       return NextResponse.json({ error: 'La lección no existe' }, { status: 404 })
     }
+
+    if (registro.estado === 'bloqueada') {
+      return NextResponse.json(
+        {
+          error:
+            'Esta lección todavía está bloqueada. Avanza en el nivel actual para desbloquearla.',
+        },
+        { status: 403 },
+      )
+    }
+
+    const resumen = registro.resumen
 
     await registrarEvento({
       userId: sesion.user.id,

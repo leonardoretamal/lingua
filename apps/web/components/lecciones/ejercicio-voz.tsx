@@ -5,10 +5,10 @@ import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
 import { cn } from '@lingua/ui/lib/utils'
 import { LoaderCircleIcon, MicIcon, SquareIcon } from 'lucide-react'
-import { useCallback } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 
 import { useTranscripcion } from '@/hooks/use-transcripcion'
-import { sintetizarAudio } from '@/lib/ia/cliente'
+import { elegirMejorTranscripcion } from '@/lib/voz/comparacion'
 
 interface PropsEjercicioVoz {
   modo: 'pronunciar' | 'dictado'
@@ -19,13 +19,32 @@ interface PropsEjercicioVoz {
 }
 
 export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: PropsEjercicioVoz) {
+  const transcripcionesRef = useRef<string[]>([])
+
+  // Al reintentar el ejercicio el valor se limpia; también se descartan las
+  // transcripciones acumuladas para empezar de cero.
+  useEffect(() => {
+    if (!valor) {
+      transcripcionesRef.current = []
+    }
+  }, [valor])
+
+  const registrarTranscripcion = useCallback(
+    (texto: string) => {
+      transcripcionesRef.current = [...transcripcionesRef.current, texto]
+      const mejor = elegirMejorTranscripcion(payload.coreano, transcripcionesRef.current)
+      onCambio({ tipo: 'voz', transcripcion: mejor })
+    },
+    [onCambio, payload.coreano],
+  )
+
   const alTranscribir = useCallback(
     (texto: string | null) => {
       if (texto) {
-        onCambio({ tipo: 'voz', transcripcion: texto })
+        registrarTranscripcion(texto)
       }
     },
-    [onCambio],
+    [registrarTranscripcion],
   )
 
   const { estado, iniciar, detener } = useTranscripcion({ onAutoDetener: alTranscribir })
@@ -38,7 +57,7 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
       const transcripcion = await detener()
 
       if (transcripcion) {
-        onCambio({ tipo: 'voz', transcripcion })
+        registrarTranscripcion(transcripcion)
       }
 
       return
@@ -70,8 +89,6 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
       )}
       <BotonAudio
         texto={payload.coreano}
-        urlAudio={payload.audioUrl}
-        obtenerAudio={sintetizarAudio}
         etiqueta="Reproducir la frase"
         className="size-14"
         autoReproducir={!mostrarTexto}

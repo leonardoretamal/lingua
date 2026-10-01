@@ -8,7 +8,6 @@ import { InfoIcon } from 'lucide-react'
 import { useMemo } from 'react'
 
 import { barajar } from '@/lib/barajado'
-import { sintetizarAudio } from '@/lib/ia/cliente'
 
 interface PropsEjercicioGramatica {
   payload: PayloadGramatica
@@ -74,12 +73,7 @@ export function EjercicioGramatica({
                   <span className="text-xs text-muted-foreground">{ejemplo.romanizacion}</span>
                   <span className="text-sm">{ejemplo.traduccion}</span>
                 </div>
-                <BotonAudio
-                  texto={ejemplo.coreano}
-                  urlAudio={ejemplo.audioUrl}
-                  obtenerAudio={sintetizarAudio}
-                  etiqueta="Escuchar el ejemplo"
-                />
+                <BotonAudio texto={ejemplo.coreano} etiqueta="Escuchar el ejemplo" />
               </div>
             ))}
           </div>

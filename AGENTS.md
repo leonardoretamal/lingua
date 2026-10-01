@@ -72,6 +72,7 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 - Entorno: el archivo .env vive en la raíz del repo y apps/web/.env.local es un enlace simbólico a ../../.env (es el mismo archivo, no una copia); los scripts de packages/db lo cargan con process.loadEnvFile. El MCP de Playwright está declarado en opencode.json y abre su propio Chromium dentro de WSL, visible como ventana en Windows por WSLg (ver "MCP de Playwright" en Verificación): la app se abre con http://localhost:3000, que es el BETTER_AUTH_URL real.
 - El repo real vive en /home/b0nfire/dev/lingua dentro de WSL2. El prompt original mencionaba ~/proyectos/lingua; rige la ruta real.
 - Librerías instaladas con autorización: el SDK de IA (ai, @ai-sdk/deepseek, @ai-sdk/google y @ai-sdk/groq) en FASE 4; @serwist/next, serwist, @serwist/cli, web-push y @types/web-push en FASE 8 (@ducanh2912/next-pwa quedó descartado); en FASE 9 se usó `next/og` (ImageResponse integrado) en vez de instalar @vercel/og; y en FASE 11 @sentry/nextjs y @playwright/test.
+- Audio y pronunciación (01/10/2026, issues #6 y #7): la reproducción usa solo la voz del navegador (`speechSynthesis`) en lecciones, modo audio y alfabeto; se retiró Gemini TTS del cliente (el helper `sintetizarAudio` y la elección de motor) y el badge del motor de voz ahora indica siempre "Voz del navegador". La ruta `/api/tts` sigue en el código pero el cliente no la consume. La comparación de pronunciación de los ejercicios de voz dejó de ser literal: un módulo nuevo (`apps/web/lib/voz/comparacion.ts`) descompone el Hangul en jamo, agrupa sonidos que se confunden (aspiradas o tensas, vocales fusionadas, neutralización del batchim) y aprueba desde 70 de similitud; además, al repetir la grabación se conserva la mejor transcripción de todos los intentos. Los casos de prueba quedaron documentados en `apps/web/lib/voz/casos-pronunciacion.ts` y se ejecutan con `pnpm --filter @lingua/web test:pronunciacion` (sin dependencias nuevas).
 
 ## Pendientes
 
@@ -456,6 +457,8 @@ Definidos en packages/config/src/languages.ts como objeto tipado. Extensible sin
 ### Hangul
 
 - Siempre mostrar: Hangul, romanización y traducción al español.
+- Excepción aprobada por la persona responsable: el ejercicio de emparejar en modo audio de A0 no muestra romanización, porque toda la letra se reconoce por su audio. El único emparejar de A0 que se queda en modo traducción (y por lo tanto muestra su significado) es el de la lección "Las vocales ㅐ y ㅔ", porque ㅐ y ㅔ, igual que ㅒ y ㅖ, no se distinguen de oído. No reintroducir la romanización en el resto del alfabeto.
+- En el payload de emparejar el campo `audio` es texto para leer en voz alta (por ejemplo 아 para la letra ㅏ), no una URL; el esquema rechaza los valores con esquema http. El resto de los payloads usa `audioUrl` para URL.
 - Audio con botón de repetir.
 - Tag de formalidad con tooltip: [formal], [informal], [a un mayor], [a un amigo].
 
@@ -504,7 +507,7 @@ Tags de formalidad: [formal] 존댓말, [informal] 반말, [a un mayor], [a un a
 
 ### Corrección con audio
 
-Cuando la IA corrige un error, la corrección también se escucha con TTS.
+Cuando la IA corrige un error, la corrección también se escucha con la voz del navegador.
 
 ### Gramática avanzada
 
@@ -585,7 +588,7 @@ Cascada manual, nunca gateways externos ni OmniRoute. Todos los proveedores con 
 
 - Toda llamada a IA pasa por API Routes para no exponer llaves.
 - STT: Cohere Transcribe, con fallback a Web Speech API.
-- TTS: Gemini TTS (`gemini-3.1-flash-tts-preview`, voz `Kore`) desde /api/tts con la misma clave de Gemini; el PCM que devuelve se envuelve en WAV. Respaldo: speechSynthesis. Las dos vías de Cloudflare quedaron descartadas en la FASE 7: Edge TTS rechazaba las síntesis con 400 desde el 07/09/2026 (VoiceCafe) y Workers AI MeloTTS fallaba con 3043 desde julio (error crónico del lado de Cloudflare).
+- TTS: solo la voz del navegador (`speechSynthesis`) en lecciones, modo audio y alfabeto. La ruta `/api/tts` con Gemini (`gemini-3.1-flash-tts-preview`, voz `Kore`) queda en el código sin uso desde el cliente: se retiró el 01/10/2026 (issues #6 y #7) porque Gemini se equivocaba en la pronunciación del coreano. Las dos vías de Cloudflare quedaron descartadas en la FASE 7: Edge TTS rechazaba las síntesis con 400 desde el 07/09/2026 (VoiceCafe) y Workers AI MeloTTS fallaba con 3043 desde julio (error crónico del lado de Cloudflare).
 
 ### Transparencia
 
@@ -671,7 +674,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /reto: reto semanal de gramática con 5 oraciones evaluadas por IA, disponible toda la semana.
 - /repasos: sesión de repaso a pantalla completa con las tarjetas SM-2 vencidas (fuera del layout principal).
 - /ajustes: preferencias de estudio (meta diaria, gramática profunda y recordatorio diario) y estado de los proveedores de IA y de voz, con Probar conexión por proveedor.
-- /lecciones/[slug]: reproductor de lección a pantalla completa, fuera del layout principal.
+- /lecciones/[slug]: reproductor de lección a pantalla completa, fuera del layout principal; comprueba el bloqueo por nivel antes de abrir y redirige a /panel si la lección está en un nivel todavía bloqueado.
 - /~offline: página de respaldo que muestra el service worker cuando no hay conexión.
 - /manifest.webmanifest y /sw.js: manifest e íconos PWA y service worker generado por Serwist.
 - /api/auth/[...all]: handler de Better Auth.
@@ -679,9 +682,9 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /api/correct: corrección con IA de respuestas y tests mixtos.
 - /api/converse: conversación libre con IA.
 - /api/stt: transcripción con Cohere Transcribe (respaldo del navegador en el cliente).
-- /api/tts: TTS con Gemini (`gemini-3.1-flash-tts-preview`); responde 503 si falta GOOGLE_AI_API_KEY y el cliente usa speechSynthesis.
+- /api/tts: TTS con Gemini (`gemini-3.1-flash-tts-preview`); responde 503 si falta GOOGLE_AI_API_KEY. Sin uso desde el cliente: la reproducción usa solo la voz del navegador (01/10/2026).
 - /api/ia/probar: prueba de conexión de un proveedor de IA.
-- /api/progreso: registra el fin de una lección o de una sesión de repaso (user_progress, XP, racha, SM-2 y logros) dentro de una transacción.
+- /api/progreso: registra el fin de una lección o de una sesión de repaso (user_progress, XP, racha, SM-2 y logros) dentro de una transacción; el servidor recalcula el puntaje de los ejercicios locales (opción múltiple, ordenar, emparejar, lectura y gramática) con los correctores del cliente en lugar de confiar en el número recibido, y valida el bloqueo por nivel antes de registrar una lección.
 - /api/preferencias: guarda la meta diaria y el modo Gramática profunda.
 - /api/analytics (POST): registra un evento del cliente en analytics_events (hoy solo `audio_iniciado`), con sesión, Zod y rate limit; la bandera `analytics` habilita o desactiva todo el registro de eventos.
 - /api/journal (GET y POST) y /api/journal/[id] (DELETE): diario con corrección por IA, paginación cursor-based y soft delete.

@@ -26,7 +26,6 @@ import {
   formatearFechaDiario,
 } from '@/lib/diario-cliente'
 import type { EntradaDiario } from '@/lib/diario-esquemas'
-import { sintetizarAudio } from '@/lib/ia/cliente'
 
 interface PropsEditorDiario {
   entradaInicial: EntradaDiario | null
@@ -184,11 +183,7 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
                     </span>
                   ) : null}
                 </div>
-                <BotonAudio
-                  texto={entrada.correccion}
-                  obtenerAudio={sintetizarAudio}
-                  etiqueta="Reproducir la corrección"
-                />
+                <BotonAudio texto={entrada.correccion} etiqueta="Reproducir la corrección" />
               </div>
               {entrada.traduccion ? (
                 <p className="text-sm text-muted-foreground">

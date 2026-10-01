@@ -1,12 +1,12 @@
 'use client'
 
-import type { ParEmparejar, PayloadEmparejar, ValorPares } from '@lingua/types'
+import type { PayloadEmparejar, ValorPares } from '@lingua/types'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
 import { Volume2Icon } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { barajar } from '@/lib/barajado'
+import { construirCartas, type Carta } from '@/lib/emparejar'
 
 interface PropsEjercicioEmparejar {
   payload: PayloadEmparejar
@@ -16,72 +16,12 @@ interface PropsEjercicioEmparejar {
   onCambio: (valor: ValorPares) => void
 }
 
-type LadoCarta = 'coreano' | 'espanol' | 'audio'
-
-interface Carta {
-  clave: string
-  parId: string
-  lado: LadoCarta
-  texto: string
-  secundario?: string
-  audioTexto?: string
-  etiquetaAudio?: string
-}
-
 interface LineaEmparejada {
   parId: string
   x1: number
   y1: number
   x2: number
   y2: number
-}
-
-function textoAudio(par: ParEmparejar): string {
-  return par.audio ?? par.coreano
-}
-
-function construirCartas(payload: PayloadEmparejar, semilla: string) {
-  const modoAudio = payload.modo === 'audio'
-  const ladoIzquierda: LadoCarta = modoAudio ? 'coreano' : 'espanol'
-  const ladoDerecha: LadoCarta = modoAudio ? 'audio' : 'coreano'
-  const totalPares = payload.pares.length
-
-  const izquierda: Carta[] = barajar(
-    payload.pares.map((par) => ({
-      clave: `${par.id}-${ladoIzquierda}`,
-      parId: par.id,
-      lado: ladoIzquierda,
-      texto: modoAudio ? par.coreano : par.espanol,
-    })),
-    `${semilla}-izquierda`,
-  )
-
-  const derecha: Carta[] = barajar(
-    payload.pares.map((par) =>
-      modoAudio
-        ? {
-            clave: `${par.id}-${ladoDerecha}`,
-            parId: par.id,
-            lado: ladoDerecha,
-            texto: '',
-            audioTexto: textoAudio(par),
-          }
-        : {
-            clave: `${par.id}-${ladoDerecha}`,
-            parId: par.id,
-            lado: ladoDerecha,
-            texto: par.coreano,
-            secundario: par.romanizacion,
-          },
-    ),
-    `${semilla}-derecha`,
-  ).map((carta, indice) =>
-    modoAudio
-      ? { ...carta, etiquetaAudio: `Escuchar audio ${indice + 1} de ${totalPares}` }
-      : carta,
-  )
-
-  return { izquierda, derecha, modoAudio }
 }
 
 interface PropsCarta {
@@ -220,10 +160,8 @@ export function EjercicioEmparejar({
     const nuevas: LineaEmparejada[] = []
 
     for (const parId of coincidencias) {
-      const izquierda = refsCartas.current.get(
-        `${parId}-${cartas.modoAudio ? 'coreano' : 'espanol'}`,
-      )
-      const derecha = refsCartas.current.get(`${parId}-${cartas.modoAudio ? 'audio' : 'coreano'}`)
+      const izquierda = refsCartas.current.get(`${parId}-${cartas.ladoIzquierda}`)
+      const derecha = refsCartas.current.get(`${parId}-${cartas.ladoDerecha}`)
 
       if (!izquierda || !derecha) {
         continue
@@ -242,7 +180,7 @@ export function EjercicioEmparejar({
     }
 
     setLineas(nuevas)
-  }, [coincidencias, cartas.modoAudio])
+  }, [coincidencias, cartas])
 
   useEffect(() => {
     recalcularLineas()

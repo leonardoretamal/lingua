@@ -8,8 +8,6 @@ export interface MetadataProveedorIa {
   cacheHit?: boolean
 }
 
-export type MotorVoz = 'gemini' | 'navegador'
-
 export interface ResultadoCorreccionIa {
   isCorrect: boolean
   score: number

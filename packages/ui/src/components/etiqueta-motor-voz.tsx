@@ -1,31 +1,13 @@
 'use client'
 
-import type { MotorVoz } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
 import { cn } from '@lingua/ui/lib/utils'
 
 interface PropsEtiquetaMotorVoz {
-  motor: MotorVoz
   className?: string
 }
 
-const ETIQUETAS: Record<MotorVoz, string> = {
-  gemini: 'Gemini',
-  navegador: 'Voz del navegador',
-}
-
-export function EtiquetaMotorVoz({ motor, className }: PropsEtiquetaMotorVoz) {
-  if (motor === 'gemini') {
-    return (
-      <span
-        className={cn('inline-flex items-center gap-1.5 text-xs text-muted-foreground', className)}
-      >
-        <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-        {ETIQUETAS.gemini}
-      </span>
-    )
-  }
-
+export function EtiquetaMotorVoz({ className }: PropsEtiquetaMotorVoz) {
   return (
     <Badge
       variant="outline"
@@ -34,7 +16,7 @@ export function EtiquetaMotorVoz({ motor, className }: PropsEtiquetaMotorVoz) {
         className,
       )}
     >
-      {ETIQUETAS.navegador}
+      Voz del navegador
     </Badge>
   )
 }

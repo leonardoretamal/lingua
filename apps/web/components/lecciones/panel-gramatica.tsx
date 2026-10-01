@@ -5,8 +5,6 @@ import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { SparklesIcon } from 'lucide-react'
 
-import { sintetizarAudio } from '@/lib/ia/cliente'
-
 interface PropsPanelGramatica {
   regla: ReglaGramatical
   profundo?: boolean
@@ -25,11 +23,7 @@ function ListaEjemplos({ ejemplos }: { ejemplos: EjemploGramatica[] }) {
             <span className="text-xs text-muted-foreground">{ejemplo.romanizacion}</span>
             <span className="text-sm">{ejemplo.traduccion}</span>
           </div>
-          <BotonAudio
-            texto={ejemplo.coreano}
-            urlAudio={ejemplo.audioUrl}
-            obtenerAudio={sintetizarAudio}
-          />
+          <BotonAudio texto={ejemplo.coreano} />
         </li>
       ))}
     </ul>
