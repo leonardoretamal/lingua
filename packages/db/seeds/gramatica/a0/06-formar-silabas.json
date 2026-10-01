@@ -27,5 +27,24 @@
   ],
   "comparacionEs": "En español escribes c-a-s-a en fila. En coreano agrupas cada sílaba en un cuadrado, así que una palabra se ve como varios cuadrados seguidos.",
   "etimologia": "El bloque imita una sílaba hablada: el ataque arriba o a la izquierda, el sonido en el medio y el cierre abajo.",
+  "comparacionEn": "English lays consonants and vowels in a flat line. Korean stacks them into a square per syllable, so the same sounds look like a compact block instead of a sequence.",
+  "comparacionZh": "El chino también agrupa trazos en un cuadrado por carácter. En el hangul el cuadrado es una sílaba sin significado, no una palabra completa.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "하늘",
+      "romanizacion": "haneul",
+      "traduccion": "cielo"
+    },
+    {
+      "coreano": "사람",
+      "romanizacion": "saram",
+      "traduccion": "persona"
+    },
+    {
+      "coreano": "학생",
+      "romanizacion": "haksaeng",
+      "traduccion": "estudiante"
+    }
+  ],
   "orden": 6
 }

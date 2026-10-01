@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa mientras o gerundio. El coreano usa -(으)면서 en el primer verbo.",
   "etimologia": "-면서 marca simultaneidad de dos acciones del mismo sujeto.",
+  "comparacionEn": "English uses while or the -ing form (I listen while I exercise). Korean attaches -(eu)myeonseo to the first verb.",
+  "comparacionZh": "El chino usa 一边...一边... para dos acciones a la vez. El coreano lo marca con -(으)면서.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "노래를 부르면서 청소해요.",
+      "romanizacion": "noraereul bureumyeonseo cheongsohaeyo.",
+      "traduccion": "Limpio mientras canto."
+    },
+    {
+      "coreano": "생각하면서 걸어요.",
+      "romanizacion": "saenggakhamyeonseo georeoyo.",
+      "traduccion": "Camino mientras pienso."
+    },
+    {
+      "coreano": "웃으면서 이야기해요.",
+      "romanizacion": "useumyeonseo iyagihaeyo.",
+      "traduccion": "Conversamos mientras reímos."
+    }
+  ],
   "orden": 6
 }

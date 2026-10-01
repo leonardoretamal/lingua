@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa hágame el favor de o el imperativo con por favor. El coreano usa -아/어 주세요.",
   "etimologia": "주다 significa dar; -아/어 주다 es dar el acto a alguien, es decir, hacerle un favor.",
+  "comparacionEn": "English uses please plus the imperative. Korean attaches -a/eo juseyo to the verb stem.",
+  "comparacionZh": "El chino usa 请 delante del verbo. El coreano usa -아/어 주세요.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "잠깐 기다려 주세요.",
+      "romanizacion": "jamkkan gidaryeo juseyo.",
+      "traduccion": "Espéreme un momento, por favor."
+    },
+    {
+      "coreano": "이 단어를 읽어 주세요.",
+      "romanizacion": "i daneoreul ilgeo juseyo.",
+      "traduccion": "Léame esta palabra, por favor."
+    },
+    {
+      "coreano": "다시 한 번 설명해 주세요.",
+      "romanizacion": "dasi han beon seolmyeonghae juseyo.",
+      "traduccion": "Explíqueme otra vez, por favor."
+    }
+  ],
   "orden": 16
 }

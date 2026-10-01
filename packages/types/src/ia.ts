@@ -49,6 +49,7 @@ export interface ResultadoDiarioIa {
   correction: string
   feedback: string
   score: number
+  traduccion: string
   sugerencia?: string
 }
 

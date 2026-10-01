@@ -28,7 +28,10 @@ import { calidadDesdePuntaje, calcularSm2, type EstadoSm2 } from './repaso'
 type Transaccion = Parameters<Parameters<BaseDeDatos['transaction']>[0]>[0]
 
 export type RegistroLeccion =
-  { estado: 'ok'; resumen: ResumenProgreso } | { estado: 'no-existe' } | { estado: 'bloqueada' }
+  | { estado: 'ok'; resumen: ResumenProgreso }
+  | { estado: 'no-existe' }
+  | { estado: 'bloqueada' }
+  | { estado: 'datos-invalidos' }
 
 // Recalcula en el servidor el puntaje de los ejercicios locales con los mismos
 // correctores que usa el navegador. Para los ejercicios de IA o voz, que no se
@@ -368,6 +371,15 @@ export async function registrarLeccionCompletada(
         ),
       )
 
+    // Cada resultado enviado debe pertenecer a la leccion. Si algun id es ajeno
+    // (o no hay ninguno que pertenezca), no se completa ni se otorgan logros.
+    const idsEnviados = new Set(resultados.map((resultado) => resultado.ejercicioId))
+    const idsEncontrados = new Set(filasEjercicios.map((ejercicio) => ejercicio.id))
+
+    if (idsEnviados.size === 0 || idsEncontrados.size !== idsEnviados.size) {
+      return null
+    }
+
     const puntajePorId = calcularPuntajesPorEjercicio(filasEjercicios, resultados)
     const promedio =
       filasEjercicios.length > 0
@@ -430,6 +442,10 @@ export async function registrarLeccionCompletada(
       logros,
     }
   })
+
+  if (!resumen) {
+    return { estado: 'datos-invalidos' }
+  }
 
   return { estado: 'ok', resumen }
 }

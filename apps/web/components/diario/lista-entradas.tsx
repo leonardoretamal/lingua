@@ -78,6 +78,12 @@ export function ListaEntradas({ entradasIniciales, siguienteCursorInicial }: Pro
             {entrada.correccion ? (
               <p className="text-sm font-medium">{entrada.correccion}</p>
             ) : null}
+            {entrada.traduccion ? (
+              <p className="text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">Lo que quisiste decir: </span>
+                {entrada.traduccion}
+              </p>
+            ) : null}
             {entrada.retroalimentacion ? (
               <p className="text-xs text-muted-foreground">{entrada.retroalimentacion}</p>
             ) : null}

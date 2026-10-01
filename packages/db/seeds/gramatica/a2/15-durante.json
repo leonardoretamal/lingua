@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa durante. El coreano usa 동안 después del periodo.",
   "etimologia": "동안 significa el intervalo o el tiempo intermedio.",
+  "comparacionEn": "English uses for or during. Korean puts dongan after the period of time.",
+  "comparacionZh": "El chino usa 期间 o 的时候. El coreano usa 동안 después del periodo.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "삼 년 동안 한국어를 배웠어요.",
+      "romanizacion": "sam nyeon dongan hangugeoreul baewosseoyo.",
+      "traduccion": "Aprendí coreano durante tres años."
+    },
+    {
+      "coreano": "여행하는 동안 사진을 많이 찍었어요.",
+      "romanizacion": "yeohaenghaneun dongan sajineul mani jjigeosseoyo.",
+      "traduccion": "Saqué muchas fotos durante el viaje."
+    },
+    {
+      "coreano": "제가 자는 동안 비가 왔어요.",
+      "romanizacion": "jega janeun dongan biga wasseoyo.",
+      "traduccion": "Llovió mientras yo dormía."
+    }
+  ],
   "orden": 15
 }

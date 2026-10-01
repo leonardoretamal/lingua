@@ -46,6 +46,10 @@ export const POST = withErrorHandler(async (peticion: Request) => {
       )
     }
 
+    if (registro.estado === 'datos-invalidos') {
+      return NextResponse.json({ error: 'Los datos de la lección no son válidos' }, { status: 400 })
+    }
+
     const resumen = registro.resumen
 
     await registrarEvento({

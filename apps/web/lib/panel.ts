@@ -443,6 +443,9 @@ interface ProgresoNivel {
 
 // Consulta ligera (tres lecturas agregadas) para conocer el nivel alcanzado y
 // el bloqueo por nivel sin reconstruir el mapa completo (`obtenerMapaNiveles`).
+// Las tres consultas filtran cursos activos: con un curso inactivo en un nivel
+// que tambien tiene uno activo, el total de lecciones se inflaba y el nivel
+// quedaba bloqueado de forma permanente.
 async function obtenerProgresoPorNivel(usuarioId: string): Promise<Map<NivelCEFR, ProgresoNivel>> {
   const baseDeDatos = obtenerBaseDeDatos()
 
@@ -456,7 +459,7 @@ async function obtenerProgresoPorNivel(usuarioId: string): Promise<Map<NivelCEFR
       .from(lessons)
       .innerJoin(units, eq(lessons.unitId, units.id))
       .innerJoin(courses, eq(units.courseId, courses.id))
-      .where(isNull(lessons.deletedAt))
+      .where(and(isNull(lessons.deletedAt), eq(courses.isActive, true)))
       .groupBy(courses.targetLevel),
     baseDeDatos
       .select({ nivel: courses.targetLevel, total: count() })
@@ -469,6 +472,7 @@ async function obtenerProgresoPorNivel(usuarioId: string): Promise<Map<NivelCEFR
           eq(userProgress.userId, usuarioId),
           eq(userProgress.completed, true),
           isNull(lessons.deletedAt),
+          eq(courses.isActive, true),
         ),
       )
       .groupBy(courses.targetLevel),

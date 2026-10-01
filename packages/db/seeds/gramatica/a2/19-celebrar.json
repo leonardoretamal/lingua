@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa felicidades o feliz cumpleaños. El coreano usa 축하하다 con el motivo.",
   "etimologia": "축하 viene del chino 祝賀 (felicitación); 하다 lo convierte en verbo.",
+  "comparacionEn": "English says congratulations or happy birthday. Korean uses chukhahada with the reason.",
+  "comparacionZh": "El chino usa 恭喜 o 生日快乐. El coreano usa 축하하다 con el motivo.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "취직을 축하해요.",
+      "romanizacion": "chwijigeul chukhahaeyo.",
+      "traduccion": "Felicidades por tu nuevo trabajo."
+    },
+    {
+      "coreano": "승진을 축하드려요.",
+      "romanizacion": "seungjineul chukhadeuryeoyo.",
+      "traduccion": "Felicidades por su ascenso."
+    },
+    {
+      "coreano": "시험에 합격해서 정말 잘됐어요.",
+      "romanizacion": "siheome hapgyeokhaeseo jeongmal jaldwaesseoyo.",
+      "traduccion": "Qué bien que aprobaste el examen."
+    }
+  ],
   "orden": 19
 }

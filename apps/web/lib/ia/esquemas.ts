@@ -136,6 +136,7 @@ export const esquemaResultadoDiarioIa: z.ZodType<ResultadoDiarioIa> = z.object({
   correction: z.string().min(1),
   feedback: z.string().min(1),
   score: z.number().int().min(0).max(100),
+  traduccion: z.string().min(1),
   sugerencia: z.string().optional(),
 })
 

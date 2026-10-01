@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa ¿verdad? o ¿no? El coreano usa -지요?.",
   "etimologia": "-지 marca conocimiento compartido; 요 lo hace cortés.",
+  "comparacionEn": "English uses tag questions like right? or is not it?. Korean uses -jiyo?.",
+  "comparacionZh": "El chino usa 吧 o 对吗. El coreano usa -지요?.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "내일 시간 있지요?",
+      "romanizacion": "naeil sigan itjiyo?",
+      "traduccion": "Mañana tienes tiempo, ¿verdad?"
+    },
+    {
+      "coreano": "이거 맞지요?",
+      "romanizacion": "igeo matjiyo?",
+      "traduccion": "Esto es correcto, ¿verdad?"
+    },
+    {
+      "coreano": "한국어가 재미있지요?",
+      "romanizacion": "hangugeoga jaemiitjiyo?",
+      "traduccion": "El coreano es divertido, ¿verdad?"
+    }
+  ],
   "orden": 23
 }

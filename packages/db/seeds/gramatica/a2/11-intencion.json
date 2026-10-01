@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa pensar o tener la intención de. El coreano usa -(으)려고 하다.",
   "etimologia": "-려고 marca el propósito y 하다 lo ejecuta como intención.",
+  "comparacionEn": "English says I plan to or I am going to. Korean uses -(eu)ryeogo hada for a near intention.",
+  "comparacionZh": "El chino usa 打算 o 要. El coreano usa -(으)려고 하다.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "내일 일찍 일어나려고 해요.",
+      "romanizacion": "naeil iljjik ireonaryeogo haeyo.",
+      "traduccion": "Pienso levantarme temprano mañana."
+    },
+    {
+      "coreano": "새 컴퓨터를 사려고 해요.",
+      "romanizacion": "sae keompyuteoreul saryeogo haeyo.",
+      "traduccion": "Pienso comprar una computadora nueva."
+    },
+    {
+      "coreano": "한국에 가려고 해요.",
+      "romanizacion": "hanguge garyeogo haeyo.",
+      "traduccion": "Pienso ir a Corea."
+    }
+  ],
   "orden": 11
 }

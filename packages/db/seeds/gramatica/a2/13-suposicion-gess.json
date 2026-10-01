@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa debe de, seguramente o lo haré. El coreano lo concentra en -겠-.",
   "etimologia": "-겠- proviene de una antigua marca de futuro y modalidad.",
+  "comparacionEn": "English marks guesses with must, probably or will. Korean gathers all of them in the ending -gess-.",
+  "comparacionZh": "El chino usa 一定 o 会 para la suposición y la voluntad. El coreano usa -겠-.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "내일은 바쁘겠어요.",
+      "romanizacion": "naeireun bappeugesseoyo.",
+      "traduccion": "Mañana estaré ocupado."
+    },
+    {
+      "coreano": "이거 정말 좋겠어요.",
+      "romanizacion": "igeo jeongmal jokesseoyo.",
+      "traduccion": "Esto debe de ser muy bueno."
+    },
+    {
+      "coreano": "제가 도와 드리겠습니다.",
+      "romanizacion": "jega dowa deurigesseumnida.",
+      "traduccion": "Yo le ayudaré."
+    }
+  ],
   "orden": 13
 }

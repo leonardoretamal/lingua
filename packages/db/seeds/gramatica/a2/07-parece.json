@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa parece que o creo que. El coreano usa 것 같다 con la forma verbal correspondiente.",
   "etimologia": "것 같다 es literalmente ser como algo, de ahí el sentido de parecerse.",
+  "comparacionEn": "English says it seems or I think. Korean uses geot gata with the verb form that matches the tense.",
+  "comparacionZh": "El chino usa 好像 o 觉得. El coreano usa 것 같다 con la forma verbal correspondiente.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그분은 바쁜 것 같아요.",
+      "romanizacion": "geubuneun bappeun geot gatayo.",
+      "traduccion": "Parece que esa persona está ocupada."
+    },
+    {
+      "coreano": "내일 비가 올 것 같아요.",
+      "romanizacion": "naeil biga ol geot gatayo.",
+      "traduccion": "Parece que mañana lloverá."
+    },
+    {
+      "coreano": "이게 더 좋은 것 같아요.",
+      "romanizacion": "ige deo joeun geot gatayo.",
+      "traduccion": "Creo que esto es mejor."
+    }
+  ],
   "orden": 7
 }

@@ -27,5 +27,24 @@
   ],
   "comparacionEs": "Es como si la vocal básica recibiera una y delante. El español no marca esta diferencia por escrito, pero en coreano cambia la palabra.",
   "etimologia": "Se formaron duplicando el trazo corto de la vocal básica: un trazo más significa un sonido con y delante.",
+  "comparacionEn": "English writes the glide with a separate letter (ya, yeo, yu). Korean builds it into the vowel with one extra stroke, so a single letter carries both the y sound and the vowel.",
+  "comparacionZh": "El pinyin escribe el deslizamiento con varias letras (ya, ye, you). En coreano vive en el trazo extra de la propia vocal, sin letra aparte.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "약속",
+      "romanizacion": "yaksok",
+      "traduccion": "cita, compromiso"
+    },
+    {
+      "coreano": "우유",
+      "romanizacion": "uyu",
+      "traduccion": "leche"
+    },
+    {
+      "coreano": "여행",
+      "romanizacion": "yeohaeng",
+      "traduccion": "viaje"
+    }
+  ],
   "orden": 2
 }

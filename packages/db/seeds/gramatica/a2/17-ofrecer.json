@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa ¿le ayudo? o ¿le traigo? El coreano usa -아/어 드릴까요?.",
   "etimologia": "드리다 es dar humildemente; 드릴까요 ofrece el acto con respeto.",
+  "comparacionEn": "English asks shall I do it for you. Korean uses -a/eo deurilkkayo with the honorific deurida.",
+  "comparacionZh": "El chino usa 我帮您...吗. El coreano usa -아/어 드릴까요?.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "짐을 들어 드릴까요?",
+      "romanizacion": "jimeul deureo deurilkkayo?",
+      "traduccion": "¿Le llevo el equipaje?"
+    },
+    {
+      "coreano": "창문을 열어 드릴까요?",
+      "romanizacion": "changmuneul yeoreo deurilkkayo?",
+      "traduccion": "¿Le abro la ventana?"
+    },
+    {
+      "coreano": "안내해 드릴까요?",
+      "romanizacion": "annaehae deurilkkayo?",
+      "traduccion": "¿Le doy indicaciones?"
+    }
+  ],
   "orden": 17
 }

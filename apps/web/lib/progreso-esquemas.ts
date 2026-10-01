@@ -11,29 +11,31 @@ export const esquemaValorEjercicio: z.ZodType<ValorEjercicio> = z.discriminatedU
   }),
   z.object({
     tipo: z.literal('orden'),
-    palabras: z.array(z.string().min(1)),
+    palabras: z.array(z.string().min(1).max(100)).max(50),
   }),
   z.object({
     tipo: z.literal('pares'),
-    coincidencias: z.array(z.string().min(1)),
+    coincidencias: z.array(z.string().min(1).max(100)).max(100),
     intentosFallidos: z.number().int().min(0),
   }),
   z.object({
     tipo: z.literal('texto'),
-    texto: z.string(),
+    texto: z.string().max(500),
   }),
   z.object({
     tipo: z.literal('voz'),
-    transcripcion: z.string(),
+    transcripcion: z.string().max(500),
   }),
   z.object({
     tipo: z.literal('test'),
-    respuestas: z.array(
-      z.object({
-        preguntaId: z.string().min(1),
-        respuesta: z.string(),
-      }),
-    ),
+    respuestas: z
+      .array(
+        z.object({
+          preguntaId: z.string().min(1).max(100),
+          respuesta: z.string().max(500),
+        }),
+      )
+      .max(100),
   }),
 ])
 

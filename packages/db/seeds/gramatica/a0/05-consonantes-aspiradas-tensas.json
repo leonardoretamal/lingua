@@ -27,5 +27,24 @@
   ],
   "comparacionEs": "El español tiene un solo sonido para k y t. El coreano tiene tres: suave (ㄱ, ㄷ), con aire (ㅋ, ㅌ) y tenso (ㄲ, ㄸ).",
   "etimologia": "Las aspiradas agregan un trazo a la consonante básica: ese trazo es el aire que sale. Las tensas duplican la letra para mostrar la tensión de la garganta.",
+  "comparacionEn": "English releases p, t and k with a puff at the start of stressed syllables (pot, top, key), but it does not treat the tense series as separate sounds the way Korean does.",
+  "comparacionZh": "El chino distingue en pinyin las consonantes con aire (p, t, k) de las simples (b, d, g), parecido a la serie aspirada coreana, aunque no tiene la serie tensa.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "차",
+      "romanizacion": "cha",
+      "traduccion": "té"
+    },
+    {
+      "coreano": "치마",
+      "romanizacion": "chima",
+      "traduccion": "falda"
+    },
+    {
+      "coreano": "뽀뽀",
+      "romanizacion": "ppoppo",
+      "traduccion": "beso"
+    }
+  ],
   "orden": 5
 }

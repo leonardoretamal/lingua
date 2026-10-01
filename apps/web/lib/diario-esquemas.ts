@@ -12,6 +12,7 @@ export const esquemaEntradaDiario = z.object({
   contenido: z.string(),
   correccion: z.string().nullable(),
   retroalimentacion: z.string().nullable(),
+  traduccion: z.string().nullable(),
   puntaje: z.number().int().nullable(),
   aclaraciones: z.array(esquemaMensajeAclaracion),
   creadoEn: z.string(),
