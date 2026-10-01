@@ -12,10 +12,10 @@ interface PropsFasePresentacion {
 
 export function FasePresentacion({ payload }: PropsFasePresentacion) {
   return (
-    <Card className="mx-auto w-full max-w-lg">
+    <Card className="mx-auto w-full max-w-lg rounded-2xl shadow-flotante">
       <CardContent className="flex flex-col items-center gap-5 pt-6 text-center">
         <div className="flex flex-col items-center gap-2">
-          <p className="text-4xl font-semibold tracking-tight">{payload.coreano}</p>
+          <p className="text-4xl leading-none font-semibold tracking-tight">{payload.coreano}</p>
           <p className="text-sm text-muted-foreground">{payload.romanizacion}</p>
           <p className="text-lg">{payload.traduccion}</p>
         </div>
@@ -24,7 +24,7 @@ export function FasePresentacion({ payload }: PropsFasePresentacion) {
           {payload.formalidad ? <EtiquetaFormalidad formalidad={payload.formalidad} /> : null}
         </div>
         {payload.nota ? (
-          <div className="flex w-full items-start gap-3 rounded-lg border border-border bg-muted/60 px-4 py-3 text-left">
+          <div className="flex w-full items-start gap-3 rounded-xl border border-border bg-muted/60 px-4 py-3 text-left">
             <InfoIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
             <p className="text-sm text-foreground">{payload.nota}</p>
           </div>

@@ -46,7 +46,7 @@ function Palabra({ texto, indice, bloqueado, enRespuesta, onQuitar, onAgregar }:
       disabled={bloqueado}
       onClick={() => (enRespuesta ? onQuitar(indice) : onAgregar(indice))}
       className={cn(
-        'rounded-lg border px-3 py-2 text-sm shadow-sm transition-opacity',
+        'rounded-xl border px-3 py-2 text-sm shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:hover:-translate-y-0.5 enabled:hover:shadow-flotante enabled:active:scale-[0.98]',
         enRespuesta ? 'border-primary/40 bg-primary/10' : 'border-border bg-card',
         arrastrando && 'opacity-50',
         bloqueado && 'opacity-60',
@@ -145,7 +145,7 @@ export function EjercicioOrdenarPalabras({
         ref={zonaRespuesta.ref}
         aria-label="Tu respuesta"
         className={cn(
-          'flex min-h-16 flex-wrap items-center gap-2 rounded-lg border border-dashed p-3',
+          'flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border border-dashed p-3 transition-colors duration-200',
           zonaRespuesta.sobreZona && 'border-primary bg-primary/5',
         )}
       >
@@ -167,7 +167,7 @@ export function EjercicioOrdenarPalabras({
         ref={zonaBanco.ref}
         aria-label="Palabras disponibles"
         className={cn(
-          'flex min-h-16 flex-wrap items-center gap-2 rounded-lg border p-3',
+          'flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border p-3 transition-colors duration-200',
           zonaBanco.sobreZona && 'border-primary bg-primary/5',
         )}
       >

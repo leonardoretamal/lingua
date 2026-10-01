@@ -9,13 +9,18 @@ import {
   CardTitle,
 } from '@lingua/ui/components/card'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
+import { Revelar } from '@lingua/ui/components/revelar'
 import { toast } from '@lingua/ui/components/toast'
-import { NotebookPenIcon } from 'lucide-react'
+import { cn } from '@lingua/ui/lib/utils'
+import { CheckCircle2Icon, InfoIcon, NotebookPenIcon } from 'lucide-react'
 import { useState } from 'react'
 
 import { useAccionAsincrona } from '@/hooks/use-accion-asincrona'
 import { formatearFechaDiario, listarEntradasDiario } from '@/lib/diario-cliente'
 import type { EntradaDiario } from '@/lib/diario-esquemas'
+
+const TARJETA =
+  'rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada'
 
 interface PropsListaEntradas {
   entradasIniciales: EntradaDiario[]
@@ -47,7 +52,7 @@ export function ListaEntradas({ entradasIniciales, siguienteCursorInicial }: Pro
 
   if (entradas.length === 0) {
     return (
-      <Card>
+      <Card className={TARJETA}>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <NotebookPenIcon className="size-4 text-chart-2" aria-hidden="true" />
@@ -68,15 +73,27 @@ export function ListaEntradas({ entradasIniciales, siguienteCursorInicial }: Pro
 
   return (
     <section aria-label="Historial del diario" className="flex flex-col gap-4">
-      {entradas.map((entrada) => (
-        <Card key={entrada.id}>
-          <CardHeader>
-            <CardDescription>{formatearFechaDiario(entrada.creadoEn)}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2">
-            <p className="text-sm text-muted-foreground">{entrada.contenido}</p>
+      {entradas.map((entrada, indice) => (
+        <Revelar key={entrada.id} retraso={Math.min(indice * 0.05, 0.3)}>
+          <article className={cn(TARJETA, 'flex flex-col gap-3 p-4')}>
+            <p className="text-xs font-medium text-muted-foreground">
+              {formatearFechaDiario(entrada.creadoEn)}
+            </p>
+            <div className="flex flex-col gap-1 rounded-xl border border-border/70 bg-muted/30 p-3">
+              <span className="text-xs font-medium text-muted-foreground">Tu frase original</span>
+              <p className="text-sm text-foreground">{entrada.contenido}</p>
+            </div>
             {entrada.correccion ? (
-              <p className="text-sm font-medium">{entrada.correccion}</p>
+              <div className="flex items-start gap-2 rounded-xl border border-success/40 bg-success/10 p-3">
+                <CheckCircle2Icon
+                  className="mt-0.5 size-4 shrink-0 text-success"
+                  aria-hidden="true"
+                />
+                <div className="flex flex-col gap-1">
+                  <span className="text-xs font-medium text-success">Corrección</span>
+                  <p className="text-sm font-medium">{entrada.correccion}</p>
+                </div>
+              </div>
             ) : null}
             {entrada.traduccion ? (
               <p className="text-sm text-muted-foreground">
@@ -85,18 +102,23 @@ export function ListaEntradas({ entradasIniciales, siguienteCursorInicial }: Pro
               </p>
             ) : null}
             {entrada.retroalimentacion ? (
-              <p className="text-xs text-muted-foreground">{entrada.retroalimentacion}</p>
+              <div className="flex items-start gap-2 rounded-xl border border-border/70 bg-muted/30 p-3">
+                <InfoIcon className="mt-0.5 size-4 shrink-0 text-info" aria-hidden="true" />
+                <p className="text-sm text-muted-foreground">{entrada.retroalimentacion}</p>
+              </div>
             ) : null}
             {entrada.puntaje !== null ? (
-              <p className="text-xs text-muted-foreground">Puntaje: {entrada.puntaje}</p>
+              <span className="w-fit rounded-full border border-border/70 bg-background px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                Puntaje: {entrada.puntaje}
+              </span>
             ) : null}
-          </CardContent>
-        </Card>
+          </article>
+        </Revelar>
       ))}
       {cursor ? (
         <Button
           variant="outline"
-          className="self-center"
+          className="self-center rounded-xl active:scale-[0.98]"
           disabled={cargarMas.cargando}
           onClick={() => void cargarMas.ejecutar()}
         >

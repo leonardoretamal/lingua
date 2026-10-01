@@ -13,7 +13,7 @@ import {
 import { DialogoConfirmacion } from '@lingua/ui/components/dialogo-confirmacion'
 import { Input } from '@lingua/ui/components/input'
 import { toast } from '@lingua/ui/components/toast'
-import { NotebookPenIcon, SendIcon, Trash2Icon } from 'lucide-react'
+import { CheckCircle2Icon, InfoIcon, NotebookPenIcon, SendIcon, Trash2Icon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
@@ -26,6 +26,9 @@ import {
   formatearFechaDiario,
 } from '@/lib/diario-cliente'
 import type { EntradaDiario } from '@/lib/diario-esquemas'
+
+const TARJETA =
+  'rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada'
 
 interface PropsEditorDiario {
   entradaInicial: EntradaDiario | null
@@ -162,7 +165,7 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
 
   if (entrada) {
     return (
-      <Card>
+      <Card className={TARJETA}>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <NotebookPenIcon className="size-4 text-chart-2" aria-hidden="true" />
@@ -171,17 +174,27 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
           <CardDescription>{formatearFechaDiario(entrada.creadoEn)}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <p className="text-sm text-muted-foreground">{entrada.contenido}</p>
+          <div className="flex flex-col gap-1 rounded-xl border border-border/70 bg-muted/30 p-3">
+            <span className="text-xs font-medium text-muted-foreground">Tu frase original</span>
+            <p className="text-sm text-foreground">{entrada.contenido}</p>
+          </div>
           {entrada.correccion ? (
-            <div className="flex flex-col gap-2 rounded-lg border border-success/40 bg-success/10 p-3">
+            <div className="flex flex-col gap-3 rounded-xl border border-success/40 bg-success/10 p-3">
               <div className="flex items-start justify-between gap-3">
-                <div className="flex flex-col gap-1">
-                  <span className="text-sm font-medium">{entrada.correccion}</span>
-                  {entrada.puntaje !== null ? (
-                    <span className="text-xs text-muted-foreground">
-                      Puntaje: {entrada.puntaje}
-                    </span>
-                  ) : null}
+                <div className="flex items-start gap-2">
+                  <CheckCircle2Icon
+                    className="mt-0.5 size-4 shrink-0 text-success"
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-col gap-1">
+                    <span className="text-xs font-medium text-success">Corrección</span>
+                    <span className="text-sm font-medium">{entrada.correccion}</span>
+                    {entrada.puntaje !== null ? (
+                      <span className="text-xs text-muted-foreground">
+                        Puntaje: {entrada.puntaje}
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
                 <BotonAudio texto={entrada.correccion} etiqueta="Reproducir la corrección" />
               </div>
@@ -194,11 +207,14 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
             </div>
           ) : null}
           {entrada.retroalimentacion ? (
-            <p className="text-sm text-muted-foreground">{entrada.retroalimentacion}</p>
+            <div className="flex items-start gap-2 rounded-xl border border-border/70 bg-muted/30 p-3">
+              <InfoIcon className="mt-0.5 size-4 shrink-0 text-info" aria-hidden="true" />
+              <p className="text-sm text-muted-foreground">{entrada.retroalimentacion}</p>
+            </div>
           ) : null}
           {metadata ? <EtiquetaProveedorIa metadata={metadata} className="self-start" /> : null}
 
-          <div className="flex flex-col gap-3 rounded-lg border bg-secondary/40 p-3">
+          <div className="flex flex-col gap-3 rounded-xl border border-border/70 bg-secondary/40 p-4">
             <div className="flex flex-col gap-1">
               <p className="text-sm font-medium">Aclara lo que querías decir</p>
               <p className="text-xs text-muted-foreground">
@@ -213,8 +229,8 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
                     key={`${item.creadoEn}-${indice}`}
                     className={
                       item.rol === 'usuario'
-                        ? 'ml-auto max-w-[85%] rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground'
-                        : 'mr-auto max-w-[85%] whitespace-pre-line rounded-lg border bg-background px-3 py-2 text-sm'
+                        ? 'ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-sm text-primary-foreground'
+                        : 'mr-auto max-w-[85%] whitespace-pre-line rounded-2xl rounded-bl-sm border border-border/70 bg-background px-3 py-2 text-sm'
                     }
                   >
                     {item.texto}
@@ -232,6 +248,7 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
                 placeholder="Quería decir..."
                 aria-label="Aclaración para la IA"
                 disabled={aclarar.cargando}
+                className="rounded-xl"
                 onChange={(evento) => setMensaje(evento.target.value)}
                 onKeyDown={(evento) => {
                   if (evento.key === 'Enter') {
@@ -244,6 +261,7 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
                 type="button"
                 size="icon"
                 aria-label="Enviar aclaración"
+                className="rounded-xl active:scale-[0.98]"
                 disabled={aclarar.cargando || mensaje.trim().length === 0}
                 onClick={enviarMensaje}
               >
@@ -273,7 +291,7 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
   }
 
   return (
-    <Card>
+    <Card className={TARJETA}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <NotebookPenIcon className="size-4 text-chart-2" aria-hidden="true" />
@@ -288,12 +306,16 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
           rows={3}
           maxLength={500}
           placeholder="오늘은..."
-          className="w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full resize-none rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
           disabled={guardar.cargando}
         />
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs text-muted-foreground">{texto.length} de 500</span>
-          <Button onClick={enviar} disabled={guardar.cargando || texto.trim().length === 0}>
+          <Button
+            className="rounded-xl active:scale-[0.98]"
+            onClick={enviar}
+            disabled={guardar.cargando || texto.trim().length === 0}
+          >
             {guardar.cargando ? 'Corrigiendo...' : 'Corregir mi frase'}
           </Button>
         </div>

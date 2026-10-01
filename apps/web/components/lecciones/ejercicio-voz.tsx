@@ -99,6 +99,7 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
         size="lg"
         disabled={bloqueado || transcribiendo}
         onClick={() => void alternarGrabacion()}
+        className="rounded-xl"
       >
         {transcribiendo ? (
           <LoaderCircleIcon className="animate-spin" />
@@ -110,7 +111,12 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
         {transcribiendo ? 'Transcribiendo...' : grabando ? 'Detener' : 'Grabar'}
       </Button>
       {valor ? (
-        <p className={cn('text-sm', bloqueado ? 'text-muted-foreground' : 'text-foreground')}>
+        <p
+          className={cn(
+            'rounded-xl border bg-secondary/40 px-3 py-2 text-sm transition-colors duration-200',
+            bloqueado ? 'text-muted-foreground' : 'text-foreground',
+          )}
+        >
           Escuchamos: {valor.transcripcion}
         </p>
       ) : null}

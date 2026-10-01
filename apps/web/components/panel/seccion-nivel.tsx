@@ -43,7 +43,7 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
       <summary className="list-none cursor-pointer [&::-webkit-details-marker]:hidden">
         <div
           className={cn(
-            'rounded-2xl border-2 bg-card p-4 transition-colors',
+            'rounded-2xl border-2 bg-card/90 p-4 shadow-flotante backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada',
             esActual && 'border-primary',
             esCompletado && 'border-success/50',
             !esActual && !esCompletado && 'border-border',
@@ -52,13 +52,19 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
           <div className="flex items-center gap-3">
             <span
               className={cn(
-                'flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold',
+                'relative flex size-12 shrink-0 items-center justify-center rounded-2xl text-sm font-bold',
                 esActual && 'bg-primary text-primary-foreground',
                 esCompletado && 'bg-success text-success-foreground',
                 !esActual && !esCompletado && 'bg-muted text-muted-foreground',
               )}
             >
-              {nivel.nivelCefr}
+              {esActual ? (
+                <span
+                  className="animate-latido absolute inset-0 rounded-2xl bg-primary/40"
+                  aria-hidden="true"
+                />
+              ) : null}
+              <span className="relative">{nivel.nivelCefr}</span>
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
@@ -76,10 +82,10 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
                 </Badge>
               </div>
               <div className="mt-1.5 flex items-center gap-3">
-                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
                   <div
                     className={cn(
-                      'h-full rounded-full transition-all',
+                      'h-full rounded-full transition-all duration-500 ease-out',
                       esCompletado ? 'bg-success' : 'bg-primary',
                     )}
                     style={{ width: `${Math.round(porcentaje * 100)}%` }}
@@ -93,7 +99,7 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
               </div>
             </div>
             <ChevronDownIcon
-              className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+              className="size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180"
               aria-hidden="true"
             />
           </div>
@@ -101,11 +107,11 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
       </summary>
       <div className="mt-3 flex flex-col gap-5 pl-1 pr-0.5">
         {nivel.esFuturo ? (
-          <p className="rounded-xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+          <p className="rounded-2xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
             Este nivel estará disponible pronto. Vas a poder recorrerlo desde acá.
           </p>
         ) : nivel.unidades.length === 0 ? (
-          <p className="rounded-xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+          <p className="rounded-2xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
             Todavía no hay unidades en este nivel.
           </p>
         ) : (

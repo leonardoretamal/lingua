@@ -766,7 +766,7 @@ export function ReproductorLeccion({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-40 border-b bg-background/95 px-4 py-3 backdrop-blur sm:px-6">
+      <header className="sticky top-0 z-40 border-b bg-background/95 px-4 py-3 backdrop-blur transition-all duration-300 sm:px-6">
         <div className="mx-auto flex w-full max-w-3xl items-center gap-3">
           <Button
             variant="ghost"
@@ -806,7 +806,7 @@ export function ReproductorLeccion({
           <div
             role="status"
             className={cn(
-              'rounded-lg border p-3 text-sm',
+              'rounded-2xl border p-3 text-sm transition-colors duration-200',
               resultado.correcto
                 ? 'border-success/40 bg-success/10'
                 : 'border-destructive/40 bg-destructive/10',
@@ -878,7 +878,7 @@ export function ReproductorLeccion({
               <p className="mt-1 text-muted-foreground">{resultado.explicacion}</p>
             ) : null}
             {modo === 'repaso' && !resultado.correcto ? (
-              <div className="mt-2 rounded-md border border-warning/40 bg-warning/10 p-3 text-xs">
+              <div className="mt-2 rounded-xl border border-warning/40 bg-warning/10 p-3 text-xs">
                 {cargandoDiagnostico ? (
                   <p className="text-muted-foreground">Analizando tu error...</p>
                 ) : diagnostico ? (
@@ -899,7 +899,7 @@ export function ReproductorLeccion({
                       maxLength={500}
                       rows={3}
                       placeholder="Explica por qué crees que tu respuesta es correcta..."
-                      className="w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                      className="w-full resize-none rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                       disabled={enviandoRefutacion}
                     />
                     <div className="flex flex-wrap gap-2">
@@ -931,7 +931,7 @@ export function ReproductorLeccion({
           </div>
         ) : null}
       </main>
-      <footer className="sticky bottom-0 border-t bg-background/95 px-4 py-4 backdrop-blur sm:px-6">
+      <footer className="sticky bottom-0 border-t bg-background/95 px-4 py-4 backdrop-blur transition-all duration-300 sm:px-6">
         <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
           <span className="text-xs text-muted-foreground">
             Ejercicio {cursor + 1} de {total}

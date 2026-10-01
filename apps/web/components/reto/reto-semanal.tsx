@@ -1,18 +1,12 @@
 'use client'
 
 import type { MetadataProveedorIa } from '@lingua/types'
-import { Badge } from '@lingua/ui/components/badge'
 import { Button } from '@lingua/ui/components/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@lingua/ui/components/card'
+import { PatronCoreano } from '@lingua/ui/components/patron-coreano'
+import { Revelar } from '@lingua/ui/components/revelar'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
-import { TrophyIcon } from 'lucide-react'
+import { CheckCircle2Icon, TriangleAlertIcon, TrophyIcon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
@@ -22,6 +16,9 @@ import { enviarReto } from '@/lib/reto-cliente'
 import type { Reto } from '@/lib/reto-esquemas'
 
 const TOTAL_ORACIONES = 5
+
+const TARJETA =
+  'rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada'
 
 interface PropsRetoSemanal {
   retoInicial: Reto
@@ -83,77 +80,111 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
 
   if (reto.estado === 'completado') {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <TrophyIcon className="size-4 text-chart-4" aria-hidden="true" />
-            Reto completado
-          </CardTitle>
-          <CardDescription>
-            {reto.reglaNombre}: {reto.reglaFormula}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
+      <div className={cn(TARJETA, 'overflow-hidden')}>
+        <div className="relative overflow-hidden border-b border-border/70 bg-linear-to-br from-primary/10 via-card to-accent/10 p-6">
+          <PatronCoreano className="pointer-events-none absolute -top-6 -right-6 size-32 opacity-[0.08]" />
+          <div className="relative flex items-center gap-2">
+            <TrophyIcon className="size-4 shrink-0 text-chart-4" aria-hidden="true" />
+            <div className="flex flex-col gap-1">
+              <p className="font-heading text-base font-medium">Reto completado</p>
+              <p className="text-sm text-muted-foreground">
+                {reto.reglaNombre}: {reto.reglaFormula}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-4 p-6">
           {reto.puntaje !== null ? (
-            <Badge variant="secondary">Puntaje: {reto.puntaje} de 100</Badge>
+            <div className="flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                <TrophyIcon className="size-6 text-primary" aria-hidden="true" />
+              </span>
+              <div className="flex flex-col">
+                <span className="text-xs font-medium text-muted-foreground">Puntaje final</span>
+                <span className="text-2xl font-semibold tracking-tight">
+                  {reto.puntaje}
+                  <span className="text-sm font-normal text-muted-foreground"> de 100</span>
+                </span>
+              </div>
+            </div>
           ) : null}
           <ul className="flex flex-col gap-3">
             {reto.oraciones.map((oracion, posicion) => (
-              <li key={posicion} className="flex flex-col gap-1 rounded-lg border p-3">
-                <div className="flex items-start justify-between gap-2">
-                  <span className="text-sm">{oracion.texto}</span>
-                  <span
-                    className={cn(
-                      'shrink-0 text-xs font-medium',
-                      oracion.correcto ? 'text-success' : 'text-destructive',
-                    )}
-                  >
-                    {oracion.correcto ? 'Correcta' : 'Revisar'} ({oracion.puntaje})
-                  </span>
-                </div>
-                <span className="text-xs text-muted-foreground">{oracion.feedback}</span>
+              <li key={posicion}>
+                <Revelar
+                  retraso={Math.min(posicion * 0.05, 0.25)}
+                  className="flex flex-col gap-2 rounded-xl border border-border/70 bg-background/60 p-3 transition-all duration-300 hover:border-primary/40 hover:shadow-flotante"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="text-sm">{oracion.texto}</span>
+                    <span
+                      className={cn(
+                        'inline-flex shrink-0 items-center gap-1 text-xs font-medium',
+                        oracion.correcto ? 'text-success' : 'text-warning',
+                      )}
+                    >
+                      {oracion.correcto ? (
+                        <CheckCircle2Icon className="size-3.5" aria-hidden="true" />
+                      ) : (
+                        <TriangleAlertIcon className="size-3.5" aria-hidden="true" />
+                      )}
+                      {oracion.correcto ? 'Correcta' : 'Revisar'} ({oracion.puntaje})
+                    </span>
+                  </div>
+                  <span className="text-xs text-muted-foreground">{oracion.feedback}</span>
+                </Revelar>
               </li>
             ))}
           </ul>
           {reto.resumen ? <p className="text-sm text-muted-foreground">{reto.resumen}</p> : null}
           {metadata ? <EtiquetaProveedorIa metadata={metadata} className="self-start" /> : null}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <TrophyIcon className="size-4 text-chart-4" aria-hidden="true" />
-          {reto.reglaNombre}
-        </CardTitle>
-        <CardDescription>Usa esta regla en 5 oraciones nuevas: {reto.reglaFormula}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        {oraciones.map((oracion, indice) => (
-          <div key={indice} className="flex items-center gap-2">
-            <span className="w-4 shrink-0 text-sm text-muted-foreground">{indice + 1}</span>
-            <input
-              type="text"
-              value={oracion}
-              maxLength={200}
-              disabled={enviar.cargando}
-              onChange={(evento) => actualizar(indice, evento.target.value)}
-              placeholder="Escribe una oración en coreano"
-              className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-            />
+    <div className={cn(TARJETA, 'overflow-hidden')}>
+      <div className="relative overflow-hidden border-b border-border/70 bg-linear-to-br from-primary/10 via-card to-accent/10 p-6">
+        <PatronCoreano className="pointer-events-none absolute -top-6 -right-6 size-32 opacity-[0.08]" />
+        <div className="relative flex items-center gap-2">
+          <TrophyIcon className="size-4 shrink-0 text-chart-4" aria-hidden="true" />
+          <div className="flex flex-col gap-1">
+            <p className="font-heading text-base font-medium">{reto.reglaNombre}</p>
+            <p className="text-sm text-muted-foreground">
+              Usa esta regla en 5 oraciones nuevas: {reto.reglaFormula}
+            </p>
           </div>
+        </div>
+      </div>
+      <div className="flex flex-col gap-3 p-6">
+        {oraciones.map((oracion, indice) => (
+          <Revelar key={indice} retraso={Math.min(indice * 0.05, 0.25)}>
+            <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-background/60 p-2.5 transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30">
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                {indice + 1}
+              </span>
+              <input
+                type="text"
+                value={oracion}
+                maxLength={200}
+                disabled={enviar.cargando}
+                onChange={(evento) => actualizar(indice, evento.target.value)}
+                placeholder="Escribe una oración en coreano"
+                aria-label={`Oración ${indice + 1}`}
+                className="h-8 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+              />
+            </div>
+          </Revelar>
         ))}
         <Button
-          className="self-end"
+          className="self-end rounded-xl active:scale-[0.98]"
           disabled={enviar.cargando || !completo}
           onClick={() => void enviar.ejecutar()}
         >
           {enviar.cargando ? 'Evaluando...' : 'Enviar reto'}
         </Button>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }

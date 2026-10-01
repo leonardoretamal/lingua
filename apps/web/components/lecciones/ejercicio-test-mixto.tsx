@@ -64,7 +64,10 @@ export function EjercicioTestMixto({
         </p>
       </div>
       {payload.preguntas.map((pregunta, indice) => (
-        <div key={pregunta.id} className="flex flex-col gap-3 rounded-lg border p-4">
+        <div
+          key={pregunta.id}
+          className="flex flex-col gap-3 rounded-2xl border p-4 transition-colors duration-200"
+        >
           <p className="text-sm font-medium">
             {indice + 1}. {pregunta.enunciado}
           </p>
@@ -86,10 +89,10 @@ export function EjercicioTestMixto({
                     disabled={bloqueado}
                     onClick={() => actualizar(pregunta.id, opcion)}
                     className={cn(
-                      'rounded-lg border px-4 py-2 text-left text-sm transition-colors',
+                      'rounded-xl border px-4 py-2 text-left text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:hover:-translate-y-0.5 enabled:hover:shadow-flotante enabled:active:scale-[0.98]',
                       seleccionada
-                        ? 'border-primary bg-primary/10 text-foreground'
-                        : 'border-border hover:bg-secondary/60',
+                        ? 'border-primary bg-primary/10 text-foreground ring-2 ring-primary/30'
+                        : 'border-border enabled:hover:bg-secondary/60',
                       bloqueado && 'opacity-60',
                     )}
                   >
@@ -105,6 +108,7 @@ export function EjercicioTestMixto({
               placeholder="Escribe tu respuesta"
               aria-label={`Respuesta de la pregunta ${indice + 1}`}
               onChange={(evento) => actualizar(pregunta.id, evento.target.value)}
+              className="rounded-xl"
             />
           )}
         </div>

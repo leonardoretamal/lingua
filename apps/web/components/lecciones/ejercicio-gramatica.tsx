@@ -52,7 +52,7 @@ export function EjercicioGramatica({
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5">
-      <Card>
+      <Card className="rounded-2xl shadow-flotante">
         <CardContent className="flex flex-col gap-4 pt-6">
           <div className="flex flex-col gap-1">
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -66,7 +66,7 @@ export function EjercicioGramatica({
             {payload.ensenanza.ejemplos.map((ejemplo) => (
               <div
                 key={`${ejemplo.coreano}-${ejemplo.romanizacion}`}
-                className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2"
+                className="flex items-center justify-between gap-3 rounded-xl border px-3 py-2 transition-colors duration-200"
               >
                 <div className="flex min-w-0 flex-col">
                   <span className="font-medium">{ejemplo.coreano}</span>
@@ -78,7 +78,7 @@ export function EjercicioGramatica({
             ))}
           </div>
           {payload.ensenanza.nota ? (
-            <div className="flex items-start gap-3 rounded-lg border border-border bg-muted/60 px-4 py-3">
+            <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/60 px-4 py-3">
               <InfoIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <p className="text-sm text-foreground">{payload.ensenanza.nota}</p>
             </div>
@@ -86,7 +86,10 @@ export function EjercicioGramatica({
         </CardContent>
       </Card>
       {payload.preguntas.map((pregunta, indice) => (
-        <div key={pregunta.id} className="flex flex-col gap-3 rounded-lg border p-4">
+        <div
+          key={pregunta.id}
+          className="flex flex-col gap-3 rounded-2xl border p-4 transition-colors duration-200"
+        >
           <p className="text-sm font-medium">
             {indice + 1}. {pregunta.enunciado}
           </p>
@@ -107,10 +110,10 @@ export function EjercicioGramatica({
                   disabled={bloqueado}
                   onClick={() => actualizar(pregunta.id, opcion)}
                   className={cn(
-                    'rounded-lg border px-4 py-2 text-left text-sm transition-colors',
+                    'rounded-xl border px-4 py-2 text-left text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:hover:-translate-y-0.5 enabled:hover:shadow-flotante enabled:active:scale-[0.98]',
                     seleccionada
-                      ? 'border-primary bg-primary/10 text-foreground'
-                      : 'border-border hover:bg-secondary/60',
+                      ? 'border-primary bg-primary/10 text-foreground ring-2 ring-primary/30'
+                      : 'border-border enabled:hover:bg-secondary/60',
                     bloqueado && 'opacity-60',
                   )}
                 >

@@ -18,7 +18,14 @@ export function NodoGramaticaLeccion({ regla, slug, estado, puntaje }: PropsNodo
   const contenido = (
     <>
       <span
-        className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground"
+        className={cn(
+          'mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl',
+          completada
+            ? 'bg-success text-success-foreground'
+            : actual
+              ? 'bg-primary text-primary-foreground'
+              : 'bg-secondary text-secondary-foreground',
+        )}
         aria-hidden="true"
       >
         {completada ? (
@@ -47,7 +54,7 @@ export function NodoGramaticaLeccion({ regla, slug, estado, puntaje }: PropsNodo
     return (
       <div
         aria-disabled="true"
-        className="flex items-start gap-3 rounded-xl border border-dashed border-border bg-muted/30 px-3 py-2.5 opacity-60"
+        className="flex items-start gap-3 rounded-2xl border border-dashed border-border bg-muted/30 px-3 py-2.5 opacity-70"
       >
         {contenido}
       </div>
@@ -58,10 +65,10 @@ export function NodoGramaticaLeccion({ regla, slug, estado, puntaje }: PropsNodo
     <Link
       href={`/lecciones/${slug}`}
       className={cn(
-        'flex items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors',
+        'group flex items-start gap-3 rounded-2xl border px-3 py-2.5 shadow-flotante backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada active:scale-[0.99]',
         actual
-          ? 'border-primary/40 bg-primary/5 hover:bg-primary/10'
-          : 'border-border bg-card hover:bg-secondary/60',
+          ? 'border-primary/50 bg-primary/5 hover:bg-primary/10'
+          : 'border-border/70 bg-card/90 hover:bg-secondary/60',
       )}
     >
       {contenido}

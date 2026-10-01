@@ -42,3 +42,12 @@ apps/web/e2e/.auth/
 Thumbs.db
 .vercel
 .env*
+
+# RuFlo / Claude-Flow: datos de ejecución locales, se regeneran (no se versionan)
+.swarm/
+.claude-flow/
+.claude/
+.mcp.json
+ruvector.db
+agentdb.rvf
+agentdb.rvf.lock

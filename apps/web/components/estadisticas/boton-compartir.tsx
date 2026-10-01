@@ -53,7 +53,12 @@ export function BotonCompartir() {
   })
 
   return (
-    <Button variant="outline" disabled={accion.cargando} onClick={() => void accion.ejecutar()}>
+    <Button
+      variant="outline"
+      className="transition-all duration-200 active:scale-[0.98]"
+      disabled={accion.cargando}
+      onClick={() => void accion.ejecutar()}
+    >
       <Share2Icon />
       {accion.cargando ? 'Generando...' : 'Compartir mi progreso'}
     </Button>

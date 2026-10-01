@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from '@lingua/ui/components/card'
 import { EtiquetaMotorVoz } from '@lingua/ui/components/etiqueta-motor-voz'
+import { cn } from '@lingua/ui/lib/utils'
 import { HeadphonesIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from 'lucide-react'
 import { useRef } from 'react'
 
@@ -41,7 +42,7 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
 
   if (!frase) {
     return (
-      <Card>
+      <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <HeadphonesIcon className="size-4 text-chart-2" aria-hidden="true" />
@@ -54,9 +55,9 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+    <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm">
+      <CardHeader className="text-center">
+        <CardTitle className="flex items-center justify-center gap-2">
           <HeadphonesIcon className="size-4 text-chart-2" aria-hidden="true" />
           {titulo}
         </CardTitle>
@@ -65,8 +66,8 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
-        <div className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-lg bg-muted px-4 py-8 text-center">
-          <p className="text-2xl font-semibold">{frase.coreano}</p>
+        <div className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl border border-border/70 bg-muted/60 px-6 py-10 text-center transition-colors duration-300">
+          <p className="text-2xl font-semibold leading-snug">{frase.coreano}</p>
           {frase.romanizacion ? (
             <p className="text-sm text-muted-foreground">{frase.romanizacion}</p>
           ) : null}
@@ -74,11 +75,12 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
             <p className="text-sm text-muted-foreground">{frase.traduccion}</p>
           ) : null}
         </div>
-        <div className="flex items-center justify-center gap-3">
+        <div className="flex items-center justify-center gap-4">
           <Button
             type="button"
             variant="outline"
-            size="icon"
+            size="icon-lg"
+            className="rounded-full transition-transform duration-200 hover:scale-105 active:scale-95"
             aria-label="Frase anterior"
             onClick={lector.anterior}
           >
@@ -86,24 +88,35 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
           </Button>
           <Button
             type="button"
-            size="icon"
+            size="icon-lg"
             aria-label={lector.reproduciendo ? 'Pausar' : 'Reproducir'}
             onClick={alternar}
+            className={cn(
+              'size-16 rounded-full shadow-flotante transition-transform duration-200 hover:scale-105 active:scale-95',
+              lector.reproduciendo && 'ring-4 ring-primary/25',
+            )}
           >
-            {lector.reproduciendo ? <PauseIcon /> : <PlayIcon />}
+            {lector.reproduciendo ? (
+              <PauseIcon className="size-6" />
+            ) : (
+              <PlayIcon className="size-6" />
+            )}
           </Button>
           <Button
             type="button"
             variant="outline"
-            size="icon"
+            size="icon-lg"
+            className="rounded-full transition-transform duration-200 hover:scale-105 active:scale-95"
             aria-label="Frase siguiente"
             onClick={lector.siguiente}
           >
             <SkipForwardIcon />
           </Button>
         </div>
-        <div className="flex flex-col items-center gap-2">
-          <span className="text-xs text-muted-foreground">Pausa entre frases</span>
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-border/70 bg-card/60 p-4">
+          <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Pausa entre frases
+          </span>
           <div className="flex flex-wrap justify-center gap-2">
             {PAUSAS_AUDIO.map((opcion) => (
               <Button
@@ -111,6 +124,7 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
                 type="button"
                 variant={lector.pausa === opcion ? 'default' : 'outline'}
                 size="sm"
+                className="rounded-full active:scale-[0.98]"
                 aria-pressed={lector.pausa === opcion}
                 onClick={() => lector.setPausa(opcion)}
               >

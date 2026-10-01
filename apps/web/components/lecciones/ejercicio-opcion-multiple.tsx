@@ -74,10 +74,10 @@ export function EjercicioOpcionMultiple({
               disabled={bloqueado}
               onClick={() => onCambio({ tipo: 'opcion', indice: opcion.indiceOriginal })}
               className={cn(
-                'rounded-lg border px-4 py-3 text-left text-sm transition-colors',
+                'rounded-xl border px-4 py-3 text-left text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:hover:-translate-y-0.5 enabled:hover:shadow-flotante enabled:active:scale-[0.98]',
                 seleccionada
-                  ? 'border-primary bg-primary/10 text-foreground'
-                  : 'border-border hover:bg-secondary/60',
+                  ? 'border-primary bg-primary/10 text-foreground ring-2 ring-primary/30'
+                  : 'border-border enabled:hover:bg-secondary/60',
                 bloqueado && 'opacity-60',
               )}
             >

@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from '@lingua/ui/components/card'
 import { Label } from '@lingua/ui/components/label'
+import { Revelar } from '@lingua/ui/components/revelar'
 import { toast } from '@lingua/ui/components/toast'
 
 import { useAccionAsincrona } from '@/hooks/use-accion-asincrona'
@@ -146,54 +147,57 @@ export function PreferenciasRecordatorio({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <BellIcon className="size-4 text-chart-1" aria-hidden="true" />
-          Recordatorio diario
-        </CardTitle>
-        <CardDescription>Te enviamos una notificación a la hora que elijas</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-sm text-muted-foreground">
-            {habilitado ? 'Activado' : 'Desactivado'}
-          </span>
-          <Button
-            type="button"
-            variant={habilitado ? 'default' : 'outline'}
-            size="sm"
-            disabled={!soportado || cargando}
-            aria-pressed={habilitado}
-            onClick={alternar}
-          >
-            {habilitado ? 'Desactivar' : 'Activar'}
-          </Button>
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="hora-recordatorio">Hora del recordatorio</Label>
-          <select
-            id="hora-recordatorio"
-            value={hora}
-            disabled={!soportado || cargando}
-            onChange={(evento) => alCambiarHora(Number(evento.target.value))}
-            className="h-9 w-32 rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {HORAS.map((opcion) => (
-              <option key={opcion} value={opcion}>
-                {formatearHora(opcion)}
-              </option>
-            ))}
-          </select>
-          <p className="text-xs text-muted-foreground">Zona horaria: {zonaInicial}</p>
-        </div>
-        {!soportado ? (
-          <p className="text-xs text-muted-foreground">
-            Este navegador no permite notificaciones push. En el celular, instala Lingua como app
-            desde el menú del navegador y vuelve a intentarlo.
-          </p>
-        ) : null}
-      </CardContent>
-    </Card>
+    <Revelar>
+      <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <BellIcon className="size-4 text-chart-1" aria-hidden="true" />
+            Recordatorio diario
+          </CardTitle>
+          <CardDescription>Te enviamos una notificación a la hora que elijas</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm text-muted-foreground">
+              {habilitado ? 'Activado' : 'Desactivado'}
+            </span>
+            <Button
+              type="button"
+              variant={habilitado ? 'default' : 'outline'}
+              size="sm"
+              className="rounded-full active:scale-[0.98]"
+              disabled={!soportado || cargando}
+              aria-pressed={habilitado}
+              onClick={alternar}
+            >
+              {habilitado ? 'Desactivar' : 'Activar'}
+            </Button>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="hora-recordatorio">Hora del recordatorio</Label>
+            <select
+              id="hora-recordatorio"
+              value={hora}
+              disabled={!soportado || cargando}
+              onChange={(evento) => alCambiarHora(Number(evento.target.value))}
+              className="h-9 w-32 rounded-xl border border-input bg-background px-3 text-sm text-foreground transition-colors focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {HORAS.map((opcion) => (
+                <option key={opcion} value={opcion}>
+                  {formatearHora(opcion)}
+                </option>
+              ))}
+            </select>
+            <p className="text-xs text-muted-foreground">Zona horaria: {zonaInicial}</p>
+          </div>
+          {!soportado ? (
+            <p className="text-xs text-muted-foreground">
+              Este navegador no permite notificaciones push. En el celular, instala Lingua como app
+              desde el menú del navegador y vuelve a intentarlo.
+            </p>
+          ) : null}
+        </CardContent>
+      </Card>
+    </Revelar>
   )
 }

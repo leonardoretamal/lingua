@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import type { ReactNode } from 'react'
 
+import { FondoApp } from '@/components/decoracion/fondo-app'
 import { EncabezadoPrincipal } from '@/components/panel/encabezado-principal'
 import { NavPrincipal } from '@/components/panel/nav-principal'
 import { obtenerSesion } from '@/lib/sesion'
@@ -17,7 +18,8 @@ export default async function LayoutPrincipal({ children }: PropsLayoutPrincipal
   }
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="relative isolate flex min-h-dvh flex-col">
+      <FondoApp />
       <EncabezadoPrincipal usuarioId={sesion.user.id} nombre={sesion.user.name} />
       <div className="flex flex-1">
         <NavPrincipal />

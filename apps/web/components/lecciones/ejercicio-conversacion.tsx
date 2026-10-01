@@ -124,12 +124,12 @@ export function EjercicioConversacion({
           <p className="text-sm text-muted-foreground">{payload.situacion}</p>
         ) : null}
       </div>
-      <div className="flex max-h-[50dvh] flex-col gap-3 overflow-y-auto rounded-lg border p-3">
+      <div className="flex max-h-[50dvh] flex-col gap-3 overflow-y-auto rounded-2xl border p-3 transition-colors duration-200">
         {mensajes.map((mensaje) => (
           <div
             key={mensaje.id}
             className={cn(
-              'flex max-w-[85%] flex-col gap-1 rounded-lg px-3 py-2 text-sm',
+              'flex max-w-[85%] flex-col gap-1 rounded-xl px-3 py-2 text-sm transition-colors duration-200',
               mensaje.rol === 'usuario'
                 ? 'self-end bg-primary/10'
                 : 'self-start bg-secondary text-secondary-foreground',
@@ -148,14 +148,14 @@ export function EjercicioConversacion({
               ) : null}
             </div>
             {mensaje.correccion ? (
-              <p className="rounded-md bg-background/60 px-2 py-1 text-xs text-muted-foreground">
+              <p className="rounded-xl bg-background/60 px-2 py-1 text-xs text-muted-foreground">
                 {mensaje.correccion}
               </p>
             ) : null}
           </div>
         ))}
         {enviando ? (
-          <div className="flex items-center gap-2 self-start rounded-lg bg-secondary px-3 py-2 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 self-start rounded-xl bg-secondary px-3 py-2 text-sm text-muted-foreground">
             <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
             Pensando...
           </div>
@@ -174,6 +174,7 @@ export function EjercicioConversacion({
           placeholder="Escribe o dicta tu respuesta"
           aria-label="Tu respuesta"
           onChange={(evento) => setTexto(evento.target.value)}
+          className="rounded-xl"
         />
         <Button
           type="button"
@@ -182,6 +183,7 @@ export function EjercicioConversacion({
           disabled={bloqueado || enviando}
           aria-label={grabando ? 'Detener grabación' : 'Dictar respuesta'}
           onClick={() => void alternarMicrofono()}
+          className="rounded-xl"
         >
           {grabando ? <SquareIcon /> : <MicIcon />}
         </Button>
@@ -190,6 +192,7 @@ export function EjercicioConversacion({
           size="icon"
           disabled={bloqueado || enviando || texto.trim().length === 0}
           aria-label="Enviar respuesta"
+          className="rounded-xl"
         >
           <SendIcon />
         </Button>
@@ -200,6 +203,7 @@ export function EjercicioConversacion({
           type="button"
           variant="outline"
           disabled={bloqueado || !puedeTerminar}
+          className="rounded-xl"
           onClick={() =>
             onResultado({
               correcto: true,

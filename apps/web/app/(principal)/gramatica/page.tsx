@@ -8,6 +8,8 @@ import {
   CardTitle,
 } from '@lingua/ui/components/card'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
+import { PatronCoreano } from '@lingua/ui/components/patron-coreano'
+import { Revelar } from '@lingua/ui/components/revelar'
 import { and, asc, count, eq, ilike, isNull, or, type SQL } from 'drizzle-orm'
 import { BookOpenIcon, LockIcon, SparklesIcon } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -127,33 +129,47 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight">Gramática</h1>
-          <Badge variant="outline">Nivel alcanzado: {nivelAlcanzado}</Badge>
-          {preferencias.modoGramaticaProfunda ? (
-            <Badge variant="secondary">
-              <SparklesIcon className="size-3" aria-hidden="true" />
-              Modo profundo activo
-            </Badge>
-          ) : null}
+      <Revelar>
+        <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-linear-to-br from-primary/10 via-card to-accent/10 p-6 shadow-flotante">
+          <PatronCoreano className="pointer-events-none absolute -top-8 -right-8 size-44 opacity-[0.08]" />
+          <div className="relative flex flex-col gap-3">
+            <div className="flex flex-col gap-1">
+              <span className="text-xs font-semibold uppercase tracking-wide text-primary">
+                Gramática coreana
+              </span>
+              <h1 className="text-2xl font-semibold tracking-tight">Gramática</h1>
+              <p className="text-sm text-muted-foreground">
+                {preferencias.modoGramaticaProfunda
+                  ? 'Modo profundo: más ejemplos, comparaciones con inglés y chino, y el origen de cada regla.'
+                  : 'Todas las reglas del curso, con ejemplos y comparaciones.'}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="outline">Nivel alcanzado: {nivelAlcanzado}</Badge>
+              {preferencias.modoGramaticaProfunda ? (
+                <Badge variant="secondary">
+                  <SparklesIcon className="size-3" aria-hidden="true" />
+                  Modo profundo activo
+                </Badge>
+              ) : null}
+            </div>
+            {nivelSiguiente ? (
+              <div className="flex items-start gap-2 rounded-xl border border-border/70 bg-background/60 px-3 py-2">
+                <LockIcon
+                  className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <p className="text-sm text-muted-foreground">
+                  {`Estás en el nivel ${nivelAlcanzado}. La gramática se desbloquea al avanzar de nivel: completa el nivel ${nivelAlcanzado} para ver la gramática de ${nivelSiguiente}.`}
+                </p>
+              </div>
+            ) : null}
+          </div>
         </div>
-        <p className="text-sm text-muted-foreground">
-          {preferencias.modoGramaticaProfunda
-            ? 'Modo profundo: más ejemplos, comparaciones con inglés y chino, y el origen de cada regla.'
-            : 'Todas las reglas del curso, con ejemplos y comparaciones.'}
-        </p>
-      </div>
-      {nivelSiguiente ? (
-        <div className="flex items-start gap-2 rounded-lg border border-border bg-muted px-3 py-2">
-          <LockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <p className="text-sm text-muted-foreground">
-            Estás en el nivel {nivelAlcanzado}. La gramática se desbloquea al avanzar de nivel:
-            completa el nivel {nivelAlcanzado} para ver la gramática de {nivelSiguiente}.
-          </p>
-        </div>
-      ) : null}
-      <FiltrosGramatica />
+      </Revelar>
+      <Revelar retraso={0.05}>
+        <FiltrosGramatica />
+      </Revelar>
       {reglas.length > 0 ? (
         <>
           <ListaReglas
@@ -161,33 +177,37 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
             modoProfundo={preferencias.modoGramaticaProfunda}
             nivelAlcanzado={nivelAlcanzado}
           />
-          <PaginacionGramatica pagina={pagina} totalPaginas={totalPaginas} />
+          <Revelar retraso={0.1}>
+            <PaginacionGramatica pagina={pagina} totalPaginas={totalPaginas} />
+          </Revelar>
         </>
       ) : (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <BookOpenIcon className="size-4 text-chart-2" aria-hidden="true" />
-              Sin reglas todavía
-            </CardTitle>
-            <CardDescription>El contenido de gramática llega con las lecciones.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <EstadoVacio
-              titulo={
-                busqueda || nivel
-                  ? 'No encontramos reglas con ese filtro'
-                  : 'Aún no hay reglas publicadas'
-              }
-              descripcion={
-                busqueda || nivel
-                  ? 'Prueba con otra búsqueda o cambia el nivel.'
-                  : 'Cuando el curso tenga reglas, aparecerán en este índice.'
-              }
-              icono={<BookOpenIcon aria-hidden="true" />}
-            />
-          </CardContent>
-        </Card>
+        <Revelar retraso={0.05}>
+          <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <BookOpenIcon className="size-4 text-chart-2" aria-hidden="true" />
+                Sin reglas todavía
+              </CardTitle>
+              <CardDescription>El contenido de gramática llega con las lecciones.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <EstadoVacio
+                titulo={
+                  busqueda || nivel
+                    ? 'No encontramos reglas con ese filtro'
+                    : 'Aún no hay reglas publicadas'
+                }
+                descripcion={
+                  busqueda || nivel
+                    ? 'Prueba con otra búsqueda o cambia el nivel.'
+                    : 'Cuando el curso tenga reglas, aparecerán en este índice.'
+                }
+                icono={<BookOpenIcon aria-hidden="true" />}
+              />
+            </CardContent>
+          </Card>
+        </Revelar>
       )}
     </div>
   )

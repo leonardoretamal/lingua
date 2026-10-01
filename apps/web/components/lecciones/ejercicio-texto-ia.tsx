@@ -39,7 +39,9 @@ function Encabezado(props: PropsEjercicioTextoIa) {
       return (
         <div className="flex flex-col items-center gap-2 text-center">
           <p className="text-sm text-muted-foreground">Completa el espacio</p>
-          <p className="text-2xl font-semibold tracking-tight">{props.payload.oracionConHueco}</p>
+          <p className="text-2xl leading-relaxed font-semibold tracking-tight">
+            {props.payload.oracionConHueco}
+          </p>
           <p className="text-sm text-muted-foreground">{props.payload.traduccion}</p>
         </div>
       )
@@ -47,13 +49,13 @@ function Encabezado(props: PropsEjercicioTextoIa) {
       return (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-muted-foreground">Construye una oración aplicando la regla</p>
-          <p className="rounded-lg bg-secondary px-3 py-2 font-mono text-sm">
+          <p className="rounded-xl bg-secondary px-3 py-2 font-mono text-sm">
             {props.payload.reglaNombre}: {props.payload.reglaFormula}
           </p>
           <p className="text-sm">{props.payload.contexto}</p>
           <div className="flex flex-wrap gap-2">
             {props.payload.palabras.map((palabra) => (
-              <span key={palabra} className="rounded-lg border px-3 py-1 text-sm">
+              <span key={palabra} className="rounded-xl border px-3 py-1 text-sm">
                 {palabra}
               </span>
             ))}
@@ -66,7 +68,9 @@ function Encabezado(props: PropsEjercicioTextoIa) {
           <p className="text-sm text-muted-foreground">
             Esta oración tiene un error. Escríbela corregida
           </p>
-          <p className="text-2xl font-semibold tracking-tight">{props.payload.oracionConError}</p>
+          <p className="text-2xl leading-relaxed font-semibold tracking-tight">
+            {props.payload.oracionConError}
+          </p>
           <p className="text-sm text-muted-foreground">{props.payload.traduccion}</p>
           <p className="text-xs text-muted-foreground">
             Regla: {props.payload.reglaNombre} ({props.payload.reglaFormula})
@@ -99,7 +103,7 @@ export function EjercicioTextoIa(props: PropsEjercicioTextoIa) {
         placeholder={marcador(props.tipo)}
         aria-label={marcador(props.tipo)}
         onChange={(evento) => props.onCambio({ tipo: 'texto', texto: evento.target.value })}
-        className="h-12 text-lg"
+        className="h-12 rounded-xl text-lg"
       />
     </div>
   )

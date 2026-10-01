@@ -58,11 +58,11 @@ function CartaEmparejar({
       aria-pressed={seleccionada}
       onClick={() => onTocar(carta.clave)}
       className={cn(
-        'flex min-h-20 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg border px-3 py-4 text-center text-sm transition-colors',
+        'flex min-h-20 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl border px-3 py-4 text-center text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:active:scale-[0.98]',
         emparejada
           ? 'border-success/50 bg-success/10 opacity-70'
-          : 'border-border bg-card hover:bg-secondary/60',
-        seleccionada && 'border-primary bg-primary/10',
+          : 'border-border bg-card enabled:hover:-translate-y-0.5 enabled:hover:bg-secondary/60 enabled:hover:shadow-flotante',
+        seleccionada && 'border-primary bg-primary/10 ring-2 ring-primary/30',
         conError && 'border-destructive bg-destructive/10',
       )}
     >

@@ -16,10 +16,10 @@ function ListaEjemplos({ ejemplos }: { ejemplos: EjemploGramatica[] }) {
       {ejemplos.map((ejemplo) => (
         <li
           key={ejemplo.coreano}
-          className="flex items-start justify-between gap-3 rounded-lg border p-3"
+          className="flex items-start justify-between gap-3 rounded-xl border bg-card p-3 shadow-flotante transition-colors duration-200"
         >
           <div className="flex min-w-0 flex-col gap-0.5">
-            <span className="font-medium">{ejemplo.coreano}</span>
+            <span className="leading-relaxed font-medium">{ejemplo.coreano}</span>
             <span className="text-xs text-muted-foreground">{ejemplo.romanizacion}</span>
             <span className="text-sm">{ejemplo.traduccion}</span>
           </div>
@@ -41,7 +41,7 @@ export function PanelGramatica({ regla, profundo = false }: PropsPanelGramatica)
       ) : null}
       <div className="flex flex-col gap-2">
         <h3 className="text-sm font-medium">Fórmula</h3>
-        <p className="rounded-lg bg-secondary px-3 py-2 font-mono text-sm">{regla.formula}</p>
+        <p className="rounded-xl bg-secondary px-3 py-2 font-mono text-sm">{regla.formula}</p>
       </div>
       <div className="flex flex-col gap-2">
         <h3 className="text-sm font-medium">Ejemplos</h3>
