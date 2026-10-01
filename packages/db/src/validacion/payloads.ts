@@ -61,7 +61,13 @@ export const esquemaEmparejar: z.ZodType<PayloadEmparejar> = z.object({
         coreano: z.string().min(1),
         romanizacion: z.string().optional(),
         espanol: z.string().min(1),
-        audio: z.string().min(1).optional(),
+        audio: z
+          .string()
+          .min(1)
+          .refine((texto) => !/^https?:\/\//i.test(texto), {
+            message: 'El audio de emparejar es texto para leer, no una URL',
+          })
+          .optional(),
       }),
     )
     .min(2),

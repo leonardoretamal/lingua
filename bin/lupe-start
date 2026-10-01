@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# lupe-start — unified launcher for Claude Code and opencode.
+# lupe-start - unified launcher for Claude Code and opencode.
 # Boots headroom proxy (and ruflo swarm for Claude Code), then opens the chosen tool.
 # All tool flags are forwarded transparently.
 #
-# TOOL (anywhere in args — default: claude)
+# TOOL (anywhere in args - default: claude)
 #   claude    Claude Code + ruflo swarm
 #   opencode  opencode  (alias: oc)
 #
-# PRESETS (anywhere in args — default: dev)
+# PRESETS (anywhere in args - default: dev)
 #   dev   · high effort · continue last session
 #   plan  · max effort  · new named session      (GSD planning)
 #   exec  · fast model  · continue last session  (GSD execution)
 #
 # HEADROOM
 #   All traffic is forced through the local headroom proxy (http://localhost:8787)
-#   for 60–95% token compression. Sourcing ~/.headroom.env auto-starts the proxy.
-#   Override with --no-headroom (emergency bypass — prints a warning).
+#   for 60-95% token compression. Sourcing ~/.headroom.env auto-starts the proxy.
+#   Override with --no-headroom (emergency bypass - prints a warning).
 #
 # USAGE
 #   lupe-start                         claude · dev · current dir
@@ -80,7 +80,7 @@ headroom_status() {
     curl -fsS "http://localhost:${PORT}/livez" && echo " (healthy)" \
       || echo "headroom proxy not reachable on :${PORT}"
   else
-    echo "headroom not installed — run: pipx install \"headroom-ai[all]\"" >&2
+    echo "headroom not installed - run: pipx install \"headroom-ai[all]\"" >&2
     exit 1
   fi
 }
@@ -91,7 +91,7 @@ headroom_enforce() {
     source "$HOME/.headroom.env" >/dev/null 2>&1
   fi
   if ! command -v headroom >/dev/null 2>&1; then
-    echo -e "${YELLOW}✗ 'headroom' not on PATH — install with: pipx install \"headroom-ai[all]\"${RESET}" >&2
+    echo -e "${YELLOW}✗ 'headroom' not on PATH - install with: pipx install \"headroom-ai[all]\"${RESET}" >&2
     echo -e "${YELLOW}  (or rerun with --no-headroom to bypass)${RESET}" >&2
     exit 1
   fi
@@ -100,7 +100,7 @@ headroom_enforce() {
   fi
   HEADROOM_PORT="${HEADROOM_PORT:-8787}"
   if ! curl -fsS "http://localhost:${HEADROOM_PORT}/livez" >/dev/null 2>&1; then
-    echo -e "${YELLOW}✗ headroom proxy not reachable on :${HEADROOM_PORT} — aborting${RESET}" >&2
+    echo -e "${YELLOW}✗ headroom proxy not reachable on :${HEADROOM_PORT} - aborting${RESET}" >&2
     echo -e "${YELLOW}  (run 'lupe-start --headroom-status' to debug, or --no-headroom to bypass)${RESET}" >&2
     exit 1
   fi
@@ -129,7 +129,7 @@ for arg in "$@"; do
 done
 
 # ── Main arg parse ────────────────────────────────────────────────────────────
-# USER_ARGS collects only what the user explicitly typed — shown in the header.
+# USER_ARGS collects only what the user explicitly typed - shown in the header.
 # The preset flags are tracked separately so the header doesn't expose internals.
 USER_ARGS=()
 PROJECT_DIR=""
@@ -188,7 +188,7 @@ if [[ $FRESH -eq 1 ]]; then
   PRESET_EXPANDED=("${FILTERED[@]+"${FILTERED[@]}"}")
 fi
 
-# plan: auto-name the session — MMDD-HHMM avoids same-day collisions
+# plan: auto-name the session - MMDD-HHMM avoids same-day collisions
 if [[ "$PRESET" == "plan" ]]; then
   SESSION_NAME="$(basename "$PROJECT_DIR")-$(date +%m%d-%H%M)"
   NAME_FLAG="$( [[ "$TOOL" == claude ]] && echo "--name" || echo "--title" )"
@@ -204,14 +204,14 @@ echo -e "${DIM}  project: $PROJECT_DIR${RESET}"
 PRESET_DESC="$(preset_label "$TOOL" "$PRESET")"
 [[ $FRESH -eq 1 ]] && PRESET_DESC="${PRESET_DESC} · fresh"
 [[ $GRAPH -eq 1 ]] && PRESET_DESC="${PRESET_DESC} · graph"
-echo -e "${DIM}  preset:  ${PRESET} — ${PRESET_DESC}${RESET}"
+echo -e "${DIM}  preset:  ${PRESET} - ${PRESET_DESC}${RESET}"
 # Only show flags the user explicitly typed, not preset internals
 [[ ${#USER_ARGS[@]} -gt 0 ]] && echo -e "${DIM}  flags:   ${USER_ARGS[*]}${RESET}"
 echo ""
 
 # ── Preflight: required tool on PATH ─────────────────────────────────────────
 command -v "$TOOL" >/dev/null 2>&1 || {
-  echo -e "${YELLOW}✗ '$TOOL' not found on PATH — aborting${RESET}"; exit 1; }
+  echo -e "${YELLOW}✗ '$TOOL' not found on PATH - aborting${RESET}"; exit 1; }
 
 # ── Combine preset + user flags into final arg list ───────────────────────────
 TOOL_ARGS=(
@@ -233,14 +233,14 @@ cd "$PROJECT_DIR"
 # ── Claude-only: ruflo bootstrap + available services ─────────────────────────
 if [[ "$TOOL" == claude ]]; then
   command -v ruflo >/dev/null 2>&1 || {
-    echo -e "${YELLOW}✗ 'ruflo' not found on PATH — aborting${RESET}"; exit 1; }
+    echo -e "${YELLOW}✗ 'ruflo' not found on PATH - aborting${RESET}"; exit 1; }
 
   if [[ ! -d "$PROJECT_DIR/.claude-flow" ]]; then
     echo -e "${YELLOW}▶ Initializing ruflo in project...${RESET}"
     if ruflo init >/dev/null 2>&1 && [[ -d "$PROJECT_DIR/.claude-flow" ]]; then
       echo -e "${GREEN}✓ ruflo initialized${RESET}"
     else
-      echo -e "${YELLOW}⚠ ruflo init failed — continuing without swarm${RESET}"
+      echo -e "${YELLOW}⚠ ruflo init failed - continuing without swarm${RESET}"
     fi
   fi
 
@@ -258,7 +258,7 @@ if [[ "$TOOL" == claude ]]; then
     echo -e "${DIM}  • Headroom proxy: ${HEADROOM_URL}  (compression active)${RESET}"
 
 elif [[ -n "$HEADROOM_URL" ]]; then
-  # opencode: no ruflo block — just surface the headroom line
+  # opencode: no ruflo block - just surface the headroom line
   echo -e "${DIM}  Headroom proxy: ${HEADROOM_URL}  (compression active)${RESET}"
 fi
 echo ""
@@ -276,20 +276,20 @@ if [[ $GRAPH -eq 1 ]]; then
   if command -v graphify >/dev/null 2>&1; then
     echo -e "${YELLOW}▶ Refreshing knowledge graph...${RESET}"
     ( cd "$PROJECT_DIR" && graphify update . --no-cluster ) && \
-      echo -e "${GREEN}✓ Knowledge graph updated — graphify-out/ ready${RESET}" || \
-      echo -e "${YELLOW}⚠ graphify update failed — continuing without graph${RESET}"
+      echo -e "${GREEN}✓ Knowledge graph updated - graphify-out/ ready${RESET}" || \
+      echo -e "${YELLOW}⚠ graphify update failed - continuing without graph${RESET}"
     if [[ "$TOOL" == claude && -d "${PROJECT_DIR}/graphify-out" ]]; then
       TOOL_ARGS+=("--add-dir" "${PROJECT_DIR}/graphify-out")
     fi
     echo ""
   else
-    echo -e "${YELLOW}⚠ --graph: graphify not found — skipping (install: pipx install graphifyy)${RESET}" >&2
+    echo -e "${YELLOW}⚠ --graph: graphify not found - skipping (install: pipx install graphifyy)${RESET}" >&2
   fi
 fi
 
 # ── Launch ────────────────────────────────────────────────────────────────────
 if [[ "$TOOL" == claude ]]; then
-  # claude's positional is [prompt] not [dir] — cwd (already cd'd) is enough
+  # claude's positional is [prompt] not [dir] - cwd (already cd'd) is enough
   exec claude ${TOOL_ARGS[@]+"${TOOL_ARGS[@]}"}
 else
   # opencode takes a genuine directory positional

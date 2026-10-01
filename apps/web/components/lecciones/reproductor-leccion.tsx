@@ -42,7 +42,7 @@ import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
 import { construirSolicitudCorreccion, esEjercicioIa, puedeComprobarIa } from '@/lib/ia/solicitudes'
 import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
 import { guardarProgresoLeccion, guardarProgresoRepaso } from '@/lib/progreso-cliente'
-import type { ResumenProgreso } from '@/lib/progreso-esquemas'
+import type { ResultadoEjercicioProgreso, ResumenProgreso } from '@/lib/progreso-esquemas'
 import { construirSolicitudDiagnostico } from '@/lib/repaso-diagnostico'
 
 import { EjercicioConversacion } from './ejercicio-conversacion'
@@ -98,6 +98,7 @@ export function ReproductorLeccion({
   const [diagnostico, setDiagnostico] = useState<ResultadoDiagnosticoIa | null>(null)
   const [cargandoDiagnostico, setCargandoDiagnostico] = useState(false)
   const [valor, setValor] = useState<ValorEjercicio | null>(null)
+  const [valores, setValores] = useState<(ValorEjercicio | undefined)[]>([])
   const [resultado, setResultado] = useState<ResultadoEjercicio | null>(null)
   const [resultados, setResultados] = useState<(ResultadoEjercicio | undefined)[]>([])
   const [reinicio, setReinicio] = useState(0)
@@ -118,22 +119,48 @@ export function ReproductorLeccion({
   const total = cola.length
   const ejercicio = leccion.ejercicios[indice]
 
+  // Guarda el valor crudo del ejercicio actual. Los ejercicios locales lo
+  // envian al servidor para que recalcule el puntaje por su cuenta.
+  const registrarValor = useCallback(
+    (nuevo: ValorEjercicio) => {
+      setValor(nuevo)
+      setValores((actual) => {
+        const copia = [...actual]
+        copia[indice] = nuevo
+        return copia
+      })
+    },
+    [indice],
+  )
+
   const guardarProgreso = useCallback(async () => {
     setGuardandoProgreso(true)
     setErrorProgreso(false)
 
     try {
-      const enviados = leccion.ejercicios
-        .map((item, posicion) => ({ ejercicio: item, resultado: resultados[posicion] }))
-        .filter(
-          (par): par is { ejercicio: EjercicioReproducible; resultado: ResultadoEjercicio } =>
-            par.resultado !== undefined,
-        )
-        .map((par) => ({
-          ejercicioId: par.ejercicio.id,
-          puntaje: par.resultado.puntaje,
-          correcto: par.resultado.correcto,
-        }))
+      const enviados = leccion.ejercicios.flatMap(
+        (item, posicion): ResultadoEjercicioProgreso[] => {
+          const resultadoItem = resultados[posicion]
+
+          if (!resultadoItem) {
+            return []
+          }
+
+          const valorItem = valores[posicion]
+
+          if (esEjercicioLocal(item) && valorItem) {
+            return [{ ejercicioId: item.id, valor: valorItem }]
+          }
+
+          return [
+            {
+              ejercicioId: item.id,
+              puntaje: resultadoItem.puntaje,
+              correcto: resultadoItem.correcto,
+            },
+          ]
+        },
+      )
 
       if (enviados.length === 0) {
         return
@@ -172,7 +199,7 @@ export function ReproductorLeccion({
     } finally {
       setGuardandoProgreso(false)
     }
-  }, [leccion, modo, resultados])
+  }, [leccion, modo, resultados, valores])
 
   useEffect(() => {
     if (!completado || guardadoRef.current) {
@@ -323,6 +350,7 @@ export function ReproductorLeccion({
                 setDiagnostico(null)
                 setCargandoDiagnostico(false)
                 setValor(null)
+                setValores([])
                 setResultado(null)
                 setResultados([])
                 setDetalle(null)
@@ -593,7 +621,7 @@ export function ReproductorLeccion({
             valor={valor?.tipo === 'opcion' ? valor : null}
             bloqueado={bloqueado}
             semilla={actual.id}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'leer-elegir':
@@ -605,7 +633,7 @@ export function ReproductorLeccion({
             valor={valor?.tipo === 'opcion' ? valor : null}
             bloqueado={bloqueado}
             semilla={actual.id}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'ordenar-palabras':
@@ -615,7 +643,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             bloqueado={bloqueado}
             reinicio={reinicio}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'emparejar':
@@ -626,7 +654,7 @@ export function ReproductorLeccion({
             bloqueado={bloqueado}
             reinicio={reinicio}
             semilla={actual.id}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'escribir-coreano':
@@ -637,7 +665,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             valor={valor?.tipo === 'texto' ? valor : null}
             bloqueado={bloqueado}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'completar-hueco':
@@ -648,7 +676,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             valor={valor?.tipo === 'texto' ? valor : null}
             bloqueado={bloqueado}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'construir-oracion':
@@ -659,7 +687,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             valor={valor?.tipo === 'texto' ? valor : null}
             bloqueado={bloqueado}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'detectar-error':
@@ -670,7 +698,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             valor={valor?.tipo === 'texto' ? valor : null}
             bloqueado={bloqueado}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'pronunciar':
@@ -681,7 +709,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             valor={valor?.tipo === 'voz' ? valor : null}
             bloqueado={bloqueado}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'dictado':
@@ -692,7 +720,7 @@ export function ReproductorLeccion({
             payload={actual.payload}
             valor={valor?.tipo === 'voz' ? valor : null}
             bloqueado={bloqueado}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'conversacion':
@@ -713,7 +741,7 @@ export function ReproductorLeccion({
             valor={valor?.tipo === 'test' ? valor : null}
             bloqueado={bloqueado}
             semilla={actual.id}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'lectura':
@@ -724,7 +752,7 @@ export function ReproductorLeccion({
             valor={valor?.tipo === 'test' ? valor : null}
             bloqueado={bloqueado}
             semilla={actual.id}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
       case 'gramatica':
@@ -735,7 +763,7 @@ export function ReproductorLeccion({
             valor={valor?.tipo === 'test' ? valor : null}
             bloqueado={bloqueado}
             semilla={actual.id}
-            onCambio={setValor}
+            onCambio={registrarValor}
           />
         )
     }

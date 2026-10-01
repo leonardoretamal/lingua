@@ -3,7 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 
 import { ReproductorLeccion } from '@/components/lecciones/reproductor-leccion'
 import { obtenerLeccionPorSlug } from '@/lib/lecciones'
-import { obtenerUsuarioXp } from '@/lib/panel'
+import { nivelDesbloqueado, obtenerUsuarioXp } from '@/lib/panel'
 import { obtenerSesion } from '@/lib/sesion'
 
 export const metadata: Metadata = {
@@ -22,13 +22,21 @@ export default async function PaginaLeccion({ params }: PropsPaginaLeccion) {
   }
 
   const { slug } = await params
-  const [leccion, preferencias] = await Promise.all([
-    obtenerLeccionPorSlug(slug),
-    obtenerUsuarioXp(sesion.user.id),
-  ])
+  const leccion = await obtenerLeccionPorSlug(slug)
 
   if (!leccion) {
     notFound()
+  }
+
+  // El bloqueo por nivel tambien se comprueba aqui para que no se pueda abrir
+  // por URL una leccion de un nivel lejano (el servidor lo valida al guardar).
+  const [preferencias, accesible] = await Promise.all([
+    obtenerUsuarioXp(sesion.user.id),
+    nivelDesbloqueado(sesion.user.id, leccion.nivelCefr),
+  ])
+
+  if (!accesible) {
+    redirect('/panel')
   }
 
   return (
