@@ -91,7 +91,12 @@ export function corregirEjercicio(
         return { correcto: false, puntaje: 0 }
       }
 
-      const completado = valor.coincidencias.length === ejercicio.payload.pares.length
+      const idsValidos = new Set(ejercicio.payload.pares.map((par) => par.id))
+      const idsUnicos = new Set(valor.coincidencias)
+      const completado =
+        valor.coincidencias.length === ejercicio.payload.pares.length &&
+        idsUnicos.size === valor.coincidencias.length &&
+        valor.coincidencias.every((id) => idsValidos.has(id))
       const puntaje = completado ? Math.max(50, 100 - valor.intentosFallidos * 15) : 0
 
       return {
@@ -114,10 +119,12 @@ export function corregirEjercicio(
       const falladas: string[] = []
 
       for (const pregunta of ejercicio.payload.preguntas) {
-        const correcta = pregunta.opciones[pregunta.indiceCorrecto] ?? ''
+        // Si el indiceCorrecto quedara fuera de rango, la opcion correcta es
+        // undefined y la comparacion nunca da acierto (antes '' coincidia con '').
+        const correcta = pregunta.opciones[pregunta.indiceCorrecto]
         const elegida = respuestas.get(pregunta.id) ?? ''
 
-        if (elegida === correcta) {
+        if (correcta !== undefined && elegida === correcta) {
           aciertos += 1
         } else if (pregunta.explicacion) {
           falladas.push(pregunta.explicacion)

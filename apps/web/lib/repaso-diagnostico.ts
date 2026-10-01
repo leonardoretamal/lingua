@@ -66,13 +66,20 @@ export function construirSolicitudDiagnostico(
         return null
       }
 
+      const modoAudio = ejercicio.payload.modo === 'audio'
       const objetivo = ejercicio.payload.pares
-        .map((par) => `${par.coreano} = ${par.espanol}`)
+        .map((par) =>
+          modoAudio
+            ? `${par.coreano} = ${par.audio ?? par.coreano}`
+            : `${par.coreano} = ${par.espanol}`,
+        )
         .join(' · ')
 
       return {
         tipo: 'emparejar',
-        consigna: 'Empareja cada palabra coreana con su significado en español',
+        consigna: modoAudio
+          ? 'Une cada letra coreana con su audio'
+          : 'Empareja cada palabra coreana con su significado en español',
         objetivo,
         respuesta: `Falló ${valor.intentosFallidos} ${valor.intentosFallidos === 1 ? 'par' : 'pares'}`,
         explicacion: ejercicio.payload.explicacion,

@@ -457,6 +457,8 @@ Definidos en packages/config/src/languages.ts como objeto tipado. Extensible sin
 ### Hangul
 
 - Siempre mostrar: Hangul, romanización y traducción al español.
+- Excepción aprobada por la persona responsable: el ejercicio de emparejar en modo audio de A0 no muestra romanización, porque toda la letra se reconoce por su audio. El único emparejar de A0 que se queda en modo traducción (y por lo tanto muestra su significado) es el de la lección "Las vocales ㅐ y ㅔ", porque ㅐ y ㅔ, igual que ㅒ y ㅖ, no se distinguen de oído. No reintroducir la romanización en el resto del alfabeto.
+- En el payload de emparejar el campo `audio` es texto para leer en voz alta (por ejemplo 아 para la letra ㅏ), no una URL; el esquema rechaza los valores con esquema http. El resto de los payloads usa `audioUrl` para URL.
 - Audio con botón de repetir.
 - Tag de formalidad con tooltip: [formal], [informal], [a un mayor], [a un amigo].
 
@@ -672,7 +674,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /reto: reto semanal de gramática con 5 oraciones evaluadas por IA, disponible toda la semana.
 - /repasos: sesión de repaso a pantalla completa con las tarjetas SM-2 vencidas (fuera del layout principal).
 - /ajustes: preferencias de estudio (meta diaria, gramática profunda y recordatorio diario) y estado de los proveedores de IA y de voz, con Probar conexión por proveedor.
-- /lecciones/[slug]: reproductor de lección a pantalla completa, fuera del layout principal.
+- /lecciones/[slug]: reproductor de lección a pantalla completa, fuera del layout principal; comprueba el bloqueo por nivel antes de abrir y redirige a /panel si la lección está en un nivel todavía bloqueado.
 - /~offline: página de respaldo que muestra el service worker cuando no hay conexión.
 - /manifest.webmanifest y /sw.js: manifest e íconos PWA y service worker generado por Serwist.
 - /api/auth/[...all]: handler de Better Auth.
@@ -682,7 +684,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /api/stt: transcripción con Cohere Transcribe (respaldo del navegador en el cliente).
 - /api/tts: TTS con Gemini (`gemini-3.1-flash-tts-preview`); responde 503 si falta GOOGLE_AI_API_KEY. Sin uso desde el cliente: la reproducción usa solo la voz del navegador (01/10/2026).
 - /api/ia/probar: prueba de conexión de un proveedor de IA.
-- /api/progreso: registra el fin de una lección o de una sesión de repaso (user_progress, XP, racha, SM-2 y logros) dentro de una transacción.
+- /api/progreso: registra el fin de una lección o de una sesión de repaso (user_progress, XP, racha, SM-2 y logros) dentro de una transacción; el servidor recalcula el puntaje de los ejercicios locales (opción múltiple, ordenar, emparejar, lectura y gramática) con los correctores del cliente en lugar de confiar en el número recibido, y valida el bloqueo por nivel antes de registrar una lección.
 - /api/preferencias: guarda la meta diaria y el modo Gramática profunda.
 - /api/analytics (POST): registra un evento del cliente en analytics_events (hoy solo `audio_iniciado`), con sesión, Zod y rate limit; la bandera `analytics` habilita o desactiva todo el registro de eventos.
 - /api/journal (GET y POST) y /api/journal/[id] (DELETE): diario con corrección por IA, paginación cursor-based y soft delete.

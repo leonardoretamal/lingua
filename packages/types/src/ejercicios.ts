@@ -52,6 +52,11 @@ export interface ParEmparejar {
   coreano: string
   romanizacion?: string
   espanol: string
+  /**
+   * Texto que se lee en voz alta en el modo audio del emparejar (por ejemplo 아
+   * para la letra ㅏ). No es una URL: el resto de los payloads usa `audioUrl`
+   * para eso. El esquema rechaza valores con esquema http.
+   */
   audio?: string
 }
 

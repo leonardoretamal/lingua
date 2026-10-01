@@ -53,7 +53,9 @@ export async function obtenerFrasesDeLeccion(slug: string): Promise<AudioLeccion
       case 'emparejar':
         for (const par of ejercicio.payload.pares) {
           agregar({
-            coreano: par.coreano,
+            // En modo audio el texto pronunciable vive en `audio` (por ejemplo 아
+            // para la letra ㅏ); si no está, se conserva el coreano original.
+            coreano: par.audio ?? par.coreano,
             romanizacion: par.romanizacion,
             traduccion: par.espanol,
           })
@@ -64,6 +66,15 @@ export async function obtenerFrasesDeLeccion(slug: string): Promise<AudioLeccion
           coreano: ejercicio.payload.texto,
           traduccion: ejercicio.payload.traduccion ?? 'Texto de lectura',
         })
+        break
+      case 'gramatica':
+        for (const ejemplo of ejercicio.payload.ensenanza.ejemplos) {
+          agregar({
+            coreano: ejemplo.coreano,
+            romanizacion: ejemplo.romanizacion,
+            traduccion: ejemplo.traduccion,
+          })
+        }
         break
     }
   }
