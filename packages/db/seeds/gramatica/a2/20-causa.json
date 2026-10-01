@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa porque o como. El coreano usa -아서/어서 en el verbo de la causa.",
   "etimologia": "-아서/어서 une una causa con su consecuencia en una misma frase.",
+  "comparacionEn": "English uses because or so. Korean uses -aseo/eoseo, but never before a command or a suggestion.",
+  "comparacionZh": "El chino usa 因为...所以.... El coreano usa -아서/어서 y no lo usa con imperativos.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "길이 막혀서 늦었어요.",
+      "romanizacion": "giri makhyeoseo neujeosseoyo.",
+      "traduccion": "Como había tráfico, llegué tarde."
+    },
+    {
+      "coreano": "너무 더워서 창문을 열었어요.",
+      "romanizacion": "neomu deowoseo changmuneul yeoreosseoyo.",
+      "traduccion": "Como hacía mucho calor, abrí la ventana."
+    },
+    {
+      "coreano": "약속이 있어서 먼저 가요.",
+      "romanizacion": "yaksogi isseoseo meonjeo gayo.",
+      "traduccion": "Como tengo un compromiso, me voy primero."
+    }
+  ],
   "orden": 20
 }

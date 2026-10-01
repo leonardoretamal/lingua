@@ -174,18 +174,28 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
         <CardContent className="flex flex-col gap-4">
           <p className="text-sm text-muted-foreground">{entrada.contenido}</p>
           {entrada.correccion ? (
-            <div className="flex items-start justify-between gap-3 rounded-lg border border-success/40 bg-success/10 p-3">
-              <div className="flex flex-col gap-1">
-                <span className="text-sm font-medium">{entrada.correccion}</span>
-                {entrada.puntaje !== null ? (
-                  <span className="text-xs text-muted-foreground">Puntaje: {entrada.puntaje}</span>
-                ) : null}
+            <div className="flex flex-col gap-2 rounded-lg border border-success/40 bg-success/10 p-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                  <span className="text-sm font-medium">{entrada.correccion}</span>
+                  {entrada.puntaje !== null ? (
+                    <span className="text-xs text-muted-foreground">
+                      Puntaje: {entrada.puntaje}
+                    </span>
+                  ) : null}
+                </div>
+                <BotonAudio
+                  texto={entrada.correccion}
+                  obtenerAudio={sintetizarAudio}
+                  etiqueta="Reproducir la corrección"
+                />
               </div>
-              <BotonAudio
-                texto={entrada.correccion}
-                obtenerAudio={sintetizarAudio}
-                etiqueta="Reproducir la corrección"
-              />
+              {entrada.traduccion ? (
+                <p className="text-sm text-muted-foreground">
+                  <span className="font-medium text-foreground">Lo que quisiste decir: </span>
+                  {entrada.traduccion}
+                </p>
+              ) : null}
             </div>
           ) : null}
           {entrada.retroalimentacion ? (

@@ -27,5 +27,24 @@
   ],
   "comparacionEs": "Es el mismo deslizamiento de la u a la a en la palabra española agua, pero en coreano cada deslizamiento tiene su propia letra.",
   "etimologia": "Combinan una vocal redondeada (ㅗ o ㅜ) con otra vocal: al unirlas, la boca se mueve de la u al segundo sonido.",
+  "comparacionEn": "English spells glides like in water or quick with separate letters. Korean folds the glide into one composed vowel, so two strokes make a single smooth sound.",
+  "comparacionZh": "El pinyin también encadena sonidos con varias letras (wo, wei, wa). En coreano el diptongo es una sola vocal compuesta dentro del bloque.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "회사",
+      "romanizacion": "hoesa",
+      "traduccion": "empresa"
+    },
+    {
+      "coreano": "위",
+      "romanizacion": "wi",
+      "traduccion": "arriba, estómago"
+    },
+    {
+      "coreano": "과일",
+      "romanizacion": "gwail",
+      "traduccion": "fruta"
+    }
+  ],
   "orden": 3
 }

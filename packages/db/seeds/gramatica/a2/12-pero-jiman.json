@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa pero. El coreano lo marca con -지만 en el primer verbo.",
   "etimologia": "-지만 es una terminación de concesión que presenta algo y luego lo contrasta.",
+  "comparacionEn": "English uses but or although. Korean attaches -jiman to the first verb.",
+  "comparacionZh": "El chino usa 但是 o 虽然...但是.... El coreano usa -지만.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "어제는 피곤했지만 재미있었어요.",
+      "romanizacion": "eojeneun pigonhaetjiman jaemiisseosseoyo.",
+      "traduccion": "Ayer estuve cansado pero fue divertido."
+    },
+    {
+      "coreano": "그 사람은 한국 사람이지만 중국어를 잘해요.",
+      "romanizacion": "geu sarameun hanguk saramijiman jungeoreoreul jalhaeyo.",
+      "traduccion": "Esa persona es coreana pero habla bien chino."
+    },
+    {
+      "coreano": "작지만 편해요.",
+      "romanizacion": "jakjiman pyeonhaeyo.",
+      "traduccion": "Es pequeño pero cómodo."
+    }
+  ],
   "orden": 12
 }

@@ -165,13 +165,14 @@ export function promptCorreccionDiario(entrada: EntradaDiario): {
     'Corrige la frase manteniendo la intención de la persona y su nivel.',
     'Escribe el feedback en español neutro, breve y motivador.',
     'En correction devuelve la versión corregida en coreano y en sugerencia una forma más natural si aplica.',
+    'En traduccion devuelve en español, en una sola frase, lo que la persona quiso decir con su frase original.',
     INSTRUCCION_JSON,
   ].join(' ')
 
   const usuario = [
     `Nivel de la persona: ${entrada.nivel}`,
     `Frase del diario: ${entrada.texto}`,
-    'Devuelve correction, feedback, score de 0 a 100 y sugerencia opcional.',
+    'Devuelve correction, feedback, score de 0 a 100, traduccion y sugerencia opcional.',
   ].join('\n')
 
   return { sistema, usuario }

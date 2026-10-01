@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa cada o todos los. El coreano añade 마다 al sustantivo.",
   "etimologia": "마다 proviene de una palabra antigua que significaba cada uno.",
+  "comparacionEn": "English uses every or each before the noun (every day). Korean attaches -mada right after the noun.",
+  "comparacionZh": "El chino usa 每 delante del sustantivo (每天). El coreano pega 마다 detrás.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "월요일마다 회의가 있어요.",
+      "romanizacion": "woryoirimada hoeuiga isseoyo.",
+      "traduccion": "Todos los lunes hay reunión."
+    },
+    {
+      "coreano": "집집마다 달라요.",
+      "romanizacion": "jipjipmada dallayo.",
+      "traduccion": "Cada casa es distinta."
+    },
+    {
+      "coreano": "나라마다 문화가 달라요.",
+      "romanizacion": "naramada munhwaga dallayo.",
+      "traduccion": "Cada país tiene una cultura distinta."
+    }
+  ],
   "orden": 3
 }

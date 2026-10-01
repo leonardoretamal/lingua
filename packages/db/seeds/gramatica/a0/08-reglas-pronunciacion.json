@@ -28,5 +28,24 @@
   ],
   "comparacionEs": "Es parecido a la sinalefa del español, cuando una palabra termina en vocal y la siguiente empieza en vocal y se unen al hablar. En coreano pasa con las consonantes finales.",
   "etimologia": "Estas reglas nacen de la comodidad de la boca: mover el sonido final hacia la vocal siguiente es más fácil que pronunciar dos cierres seguidos.",
+  "comparacionEn": "English also links words in connected speech (an apple) and nasalizes in words like input. Korean applies these changes more regularly at every syllable boundary.",
+  "comparacionZh": "El chino cambia sonidos entre sílabas (不 + 是 se dice bú shì). El coreano corre o nasaliza la consonante final al unirse con la sílaba siguiente.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "대학로",
+      "romanizacion": "daehangno",
+      "traduccion": "calle Daehangno"
+    },
+    {
+      "coreano": "좋아요",
+      "romanizacion": "joayo",
+      "traduccion": "está bien"
+    },
+    {
+      "coreano": "국물",
+      "romanizacion": "gungmul",
+      "traduccion": "caldo"
+    }
+  ],
   "orden": 8
 }

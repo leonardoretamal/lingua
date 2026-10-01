@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa y, pero o una coma de contexto. El coreano marca ese contexto con -는데.",
   "etimologia": "-(으)ㄴ데 proviene de la forma nominalizadora que presenta una situación como fondo.",
+  "comparacionEn": "English often splits context and contrast into two clauses with but or so. Korean links them with -neunde in a single flow.",
+  "comparacionZh": "El chino usa 可是 o 因为 en oraciones separadas. El coreano une el contexto con -는데 antes del contraste.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "지금 시간이 없는데 내일 만나요.",
+      "romanizacion": "jigeum sigani eomneunde naeil mannayo.",
+      "traduccion": "Ahora no tengo tiempo, nos vemos mañana."
+    },
+    {
+      "coreano": "이 옷은 예쁜데 좀 비싸요.",
+      "romanizacion": "i oseun yeppeunde jom bissayo.",
+      "traduccion": "Esta ropa es linda, pero es algo cara."
+    },
+    {
+      "coreano": "제가 하는데 잘 안 돼요.",
+      "romanizacion": "jega haneunde jal an dwaeyo.",
+      "traduccion": "Yo lo hago, pero no me sale bien."
+    }
+  ],
   "orden": 4
 }

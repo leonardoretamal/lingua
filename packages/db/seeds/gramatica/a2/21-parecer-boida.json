@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa se ve o parece. El coreano usa -아/어 보이다.",
   "etimologia": "보이다 es la forma pasiva de 보다, ver: parecer es dejarse ver.",
+  "comparacionEn": "English uses looks plus an adjective. Korean uses -a/eo boida.",
+  "comparacionZh": "El chino usa 看起来. El coreano usa -아/어 보이다.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 음식이 매워 보여요.",
+      "romanizacion": "i eumsigi maewo boyeoyo.",
+      "traduccion": "Esta comida se ve picante."
+    },
+    {
+      "coreano": "오늘 날씨가 추워 보여요.",
+      "romanizacion": "oneul nalssiga chuwo boyeoyo.",
+      "traduccion": "Hoy el clima se ve frío."
+    },
+    {
+      "coreano": "그 사람은 착해 보여요.",
+      "romanizacion": "geu sarameun chakhae boyeoyo.",
+      "traduccion": "Esa persona se ve amable."
+    }
+  ],
   "orden": 21
 }

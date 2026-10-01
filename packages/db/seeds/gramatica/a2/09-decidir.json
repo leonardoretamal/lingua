@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa decidir o quedar en. El coreano usa -기로 하다.",
   "etimologia": "-기 nominaliza el verbo y 로 marca la decisión; 하다 la ejecuta.",
+  "comparacionEn": "English says I decided to or we agreed to. Korean uses -giro hada for both decisions and plans.",
+  "comparacionZh": "El chino usa 决定 o 说好. El coreano usa -기로 하다.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "매일 일찍 자기로 했어요.",
+      "romanizacion": "maeil iljjik jagiro haesseoyo.",
+      "traduccion": "Decidí dormir temprano todos los días."
+    },
+    {
+      "coreano": "다음 주에 만나기로 했어요.",
+      "romanizacion": "daeum jue mannagiro haesseoyo.",
+      "traduccion": "Quedamos en vernos la próxima semana."
+    },
+    {
+      "coreano": "담배를 끊기로 했어요.",
+      "romanizacion": "dambaereul kkeunhgiro haesseoyo.",
+      "traduccion": "Decidí dejar de fumar."
+    }
+  ],
   "orden": 9
 }

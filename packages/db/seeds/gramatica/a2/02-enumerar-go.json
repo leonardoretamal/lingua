@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa y para unir acciones. El coreano usa -고 en la raíz del primer verbo.",
   "etimologia": "-고 es una terminación de conexión que solo enlaza, sin expresar causa ni contraste.",
+  "comparacionEn": "English joins actions with and (I get up and wash). Korean attaches -go to the stem of the first verb and keeps the tense at the end of the sentence.",
+  "comparacionZh": "El chino encadena verbos sin conjugar (我起床洗脸). El coreano marca la unión con -고 en el primer verbo.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "저녁을 먹고 산책해요.",
+      "romanizacion": "jeonyeogeul meokgo sanchaekaeyo.",
+      "traduccion": "Ceno y salgo a caminar."
+    },
+    {
+      "coreano": "책을 읽고 잠을 자요.",
+      "romanizacion": "chaegeul ilkgo jameul jayo.",
+      "traduccion": "Leo y me duermo."
+    },
+    {
+      "coreano": "노래를 하고 춤을 춰요.",
+      "romanizacion": "noraereul hago chumeul chwoyo.",
+      "traduccion": "Canto y bailo."
+    }
+  ],
   "orden": 2
 }

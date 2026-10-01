@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español distingue no hago de no puedo. El coreano usa -지 않다 y -지 못하다.",
   "etimologia": "않다 es la negación de 하다 y 못 significa no poder.",
+  "comparacionEn": "English separates do not (no action) from can not (no ability). Korean mirrors that with -ji anta and -ji motada.",
+  "comparacionZh": "El chino usa 不 para negar y 不能 para no poder. El coreano usa -지 않다 y -지 못하다.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "오늘은 술을 마시지 않아요.",
+      "romanizacion": "oneureun sureul masiji anayo.",
+      "traduccion": "Hoy no bebo alcohol."
+    },
+    {
+      "coreano": "한국어를 아직 잘하지 못해요.",
+      "romanizacion": "hangugeoreul ajik jalhaji motaeyo.",
+      "traduccion": "Todavía no hablo bien coreano."
+    },
+    {
+      "coreano": "그 사람을 만나지 못했어요.",
+      "romanizacion": "geu sarameul mannaji motaesseoyo.",
+      "traduccion": "No pude ver a esa persona."
+    }
+  ],
   "orden": 5
 }

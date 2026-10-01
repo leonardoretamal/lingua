@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa ¿qué tal si...? El coreano usa -는 게 어때요?.",
   "etimologia": "어때요 significa cómo es; preguntar cómo es una idea es proponerla.",
+  "comparacionEn": "English uses How about ...? or Why do not we ...?. Korean uses -neun ge eottaeyo?.",
+  "comparacionZh": "El chino usa ...怎么样?. El coreano usa -는 게 어때요?.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "오늘은 일찍 자는 게 어때요?",
+      "romanizacion": "oneureun iljjik janeun ge eottaeyo?",
+      "traduccion": "¿Qué tal si hoy dormimos temprano?"
+    },
+    {
+      "coreano": "이번 주말에 등산하는 게 어때요?",
+      "romanizacion": "ibeon jumare deungsanhaneun ge eottaeyo?",
+      "traduccion": "¿Qué tal si escalamos este fin de semana?"
+    },
+    {
+      "coreano": "조금 쉬는 게 어때요?",
+      "romanizacion": "jogeum swineun ge eottaeyo?",
+      "traduccion": "¿Qué tal si descansamos un poco?"
+    }
+  ],
   "orden": 22
 }

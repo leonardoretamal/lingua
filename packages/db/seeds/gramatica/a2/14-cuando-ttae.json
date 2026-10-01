@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa cuando. El coreano usa -(으)ㄹ 때.",
   "etimologia": "때 es momento; la forma -(으)ㄹ presenta la acción como el momento en que ocurre.",
+  "comparacionEn": "English uses when. Korean uses -(eu)l ttae, where ttae means moment.",
+  "comparacionZh": "El chino usa 的时候. El coreano usa -(으)ㄹ 때.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "밥을 먹을 때 말하지 마세요.",
+      "romanizacion": "babeul meogeul ttae malhaji maseyo.",
+      "traduccion": "No hables cuando comes."
+    },
+    {
+      "coreano": "시간이 없을 때도 운동해요.",
+      "romanizacion": "sigani eopseul ttaedo undonghaeyo.",
+      "traduccion": "Hago ejercicio incluso cuando no tengo tiempo."
+    },
+    {
+      "coreano": "한국어가 어려울 때 선생님께 물어봐요.",
+      "romanizacion": "hangugeoga eoryeoul ttae seonsaengnimkke mureobwayo.",
+      "traduccion": "Cuando el coreano es difícil, le pregunto al profesor."
+    }
+  ],
   "orden": 14
 }

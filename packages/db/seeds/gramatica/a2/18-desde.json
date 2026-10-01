@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa hace... que. El coreano usa -(으)ㄴ지 más el periodo y 되다.",
   "etimologia": "지 viene de una forma que marcaba el tiempo desde un punto.",
+  "comparacionEn": "English uses It has been ... since. Korean uses -(eu)nji plus the period and doeda.",
+  "comparacionZh": "El chino usa ...了多久. El coreano usa -(으)ㄴ지 con 되다.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 책을 읽은 지 한 달 됐어요.",
+      "romanizacion": "i chaegeul ilgeun ji han dal dwaesseoyo.",
+      "traduccion": "Hace un mes que leo este libro."
+    },
+    {
+      "coreano": "결혼한 지 오 년 됐어요.",
+      "romanizacion": "gyeolhonhan ji o nyeon dwaesseoyo.",
+      "traduccion": "Hace cinco años que me casé."
+    },
+    {
+      "coreano": "한국어를 가르친 지 십 년 됐어요.",
+      "romanizacion": "hangugeoreul gareuchin ji sip nyeon dwaesseoyo.",
+      "traduccion": "Hace diez años que enseño coreano."
+    }
+  ],
   "orden": 18
 }

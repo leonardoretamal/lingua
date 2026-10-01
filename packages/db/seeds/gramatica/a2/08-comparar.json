@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa más... que. El coreano marca la base con 보다 y usa 더.",
   "etimologia": "보다 viene del verbo ver: comparar es mirar respecto de algo.",
+  "comparacionEn": "English uses more ... than. Korean marks the basis of comparison with -boda and adds deo.",
+  "comparacionZh": "El chino usa 比 (A 比 B 更...). El coreano marca la base con 보다 y usa 더 para el grado.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "지하철보다 버스가 더 느려요.",
+      "romanizacion": "jihacheolboda beoseuga deo neuryeoyo.",
+      "traduccion": "El autobús es más lento que el metro."
+    },
+    {
+      "coreano": "생각보다 어려워요.",
+      "romanizacion": "saenggakboda eoryeowoyo.",
+      "traduccion": "Es más difícil de lo que pensaba."
+    },
+    {
+      "coreano": "이게 저것보다 더 커요.",
+      "romanizacion": "ige jeogeotboda deo keoyo.",
+      "traduccion": "Esto es más grande que aquello."
+    }
+  ],
   "orden": 8
 }

@@ -32,5 +32,24 @@
   ],
   "comparacionEs": "El español usa he... alguna vez o nunca he. El coreano usa 적이 있다/없다.",
   "etimologia": "적 significa ocasión o vez; 적이 있다 es haber tenido la ocasión.",
+  "comparacionEn": "English uses the present perfect with ever or never (I have been). Korean uses -eun jeogi itda or eopda.",
+  "comparacionZh": "El chino usa 过 para la experiencia (我去过). El coreano usa -(으)ㄴ 적이 있다 o 없다.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "제주도에 가 본 적이 있어요.",
+      "romanizacion": "jejudoe ga bon jeogi isseoyo.",
+      "traduccion": "He estado en Jeju alguna vez."
+    },
+    {
+      "coreano": "그 책을 읽은 적이 없어요.",
+      "romanizacion": "geu chaegeul ilgeun jeogi eopseoyo.",
+      "traduccion": "Nunca he leído ese libro."
+    },
+    {
+      "coreano": "한국 음식을 만들어 본 적이 있어요.",
+      "romanizacion": "hanguk eumsigeul mandeureo bon jeogi isseoyo.",
+      "traduccion": "He preparado comida coreana alguna vez."
+    }
+  ],
   "orden": 10
 }
