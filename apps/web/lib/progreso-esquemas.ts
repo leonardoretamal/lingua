@@ -1,10 +1,56 @@
+import type { ValorEjercicio } from '@lingua/types'
 import { z } from 'zod'
 
-export const esquemaResultadoProgreso = z.object({
-  ejercicioId: z.uuid(),
-  puntaje: z.number().int().min(0).max(100),
-  correcto: z.boolean(),
-})
+// Respuestas del cliente para los ejercicios cuya correccion es local. El
+// servidor las usa para recalcular el puntaje con los mismos correctores que el
+// navegador, en lugar de confiar en el numero que este le envia.
+export const esquemaValorEjercicio: z.ZodType<ValorEjercicio> = z.discriminatedUnion('tipo', [
+  z.object({
+    tipo: z.literal('opcion'),
+    indice: z.number().int().min(0),
+  }),
+  z.object({
+    tipo: z.literal('orden'),
+    palabras: z.array(z.string().min(1)),
+  }),
+  z.object({
+    tipo: z.literal('pares'),
+    coincidencias: z.array(z.string().min(1)),
+    intentosFallidos: z.number().int().min(0),
+  }),
+  z.object({
+    tipo: z.literal('texto'),
+    texto: z.string(),
+  }),
+  z.object({
+    tipo: z.literal('voz'),
+    transcripcion: z.string(),
+  }),
+  z.object({
+    tipo: z.literal('test'),
+    respuestas: z.array(
+      z.object({
+        preguntaId: z.string().min(1),
+        respuesta: z.string(),
+      }),
+    ),
+  }),
+])
+
+// Los ejercicios locales envian `valor` y el servidor recalcula. Los que se
+// corrigen con IA o voz no se pueden recomputar en el servidor, asi que envian
+// `puntaje` y `correcto` (el alcance de la opcion 2 del issue #12).
+export const esquemaResultadoProgreso = z.union([
+  z.object({
+    ejercicioId: z.uuid(),
+    valor: esquemaValorEjercicio,
+  }),
+  z.object({
+    ejercicioId: z.uuid(),
+    puntaje: z.number().int().min(0).max(100),
+    correcto: z.boolean(),
+  }),
+])
 
 export const esquemaSolicitudProgreso = z.discriminatedUnion('modo', [
   z.object({

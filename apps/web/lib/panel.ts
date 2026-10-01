@@ -1,4 +1,4 @@
-import { and, asc, eq, gte, isNull, lte, notInArray, sql } from 'drizzle-orm'
+import { and, asc, count, eq, gte, isNull, lte, notInArray, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { NIVELES_CEFR } from '@lingua/config'
@@ -435,12 +435,114 @@ export async function obtenerMapaCurso(usuarioId: string): Promise<MapaCurso | n
   }
 }
 
-export async function obtenerNivelAlcanzado(usuarioId: string): Promise<NivelCEFR> {
-  const { niveles } = await obtenerMapaNiveles(usuarioId)
-  const actual = niveles.find((nivel) => nivel.estado === 'actual')
-  const completados = niveles.filter((nivel) => nivel.estado === 'completado')
+interface ProgresoNivel {
+  tieneCurso: boolean
+  total: number
+  completadas: number
+}
 
-  return actual?.nivelCefr ?? completados[completados.length - 1]?.nivelCefr ?? 'A0'
+// Consulta ligera (tres lecturas agregadas) para conocer el nivel alcanzado y
+// el bloqueo por nivel sin reconstruir el mapa completo (`obtenerMapaNiveles`).
+async function obtenerProgresoPorNivel(usuarioId: string): Promise<Map<NivelCEFR, ProgresoNivel>> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const [filasCursos, filasTotales, filasCompletadas] = await Promise.all([
+    baseDeDatos
+      .select({ nivel: courses.targetLevel })
+      .from(courses)
+      .where(eq(courses.isActive, true)),
+    baseDeDatos
+      .select({ nivel: courses.targetLevel, total: count() })
+      .from(lessons)
+      .innerJoin(units, eq(lessons.unitId, units.id))
+      .innerJoin(courses, eq(units.courseId, courses.id))
+      .where(isNull(lessons.deletedAt))
+      .groupBy(courses.targetLevel),
+    baseDeDatos
+      .select({ nivel: courses.targetLevel, total: count() })
+      .from(userProgress)
+      .innerJoin(lessons, eq(userProgress.lessonId, lessons.id))
+      .innerJoin(units, eq(lessons.unitId, units.id))
+      .innerJoin(courses, eq(units.courseId, courses.id))
+      .where(
+        and(
+          eq(userProgress.userId, usuarioId),
+          eq(userProgress.completed, true),
+          isNull(lessons.deletedAt),
+        ),
+      )
+      .groupBy(courses.targetLevel),
+  ])
+
+  const porNivel = new Map<NivelCEFR, ProgresoNivel>()
+
+  for (const fila of filasCursos) {
+    porNivel.set(fila.nivel, { tieneCurso: true, total: 0, completadas: 0 })
+  }
+
+  for (const fila of filasTotales) {
+    const datos = porNivel.get(fila.nivel) ?? { tieneCurso: false, total: 0, completadas: 0 }
+    datos.total = fila.total
+    porNivel.set(fila.nivel, datos)
+  }
+
+  for (const fila of filasCompletadas) {
+    const datos = porNivel.get(fila.nivel) ?? { tieneCurso: false, total: 0, completadas: 0 }
+    datos.completadas = fila.total
+    porNivel.set(fila.nivel, datos)
+  }
+
+  return porNivel
+}
+
+export async function obtenerNivelAlcanzado(usuarioId: string): Promise<NivelCEFR> {
+  const porNivel = await obtenerProgresoPorNivel(usuarioId)
+  let ultimoCompletado: NivelCEFR | null = null
+
+  for (const nivel of NIVELES_CEFR) {
+    const datos = porNivel.get(nivel)
+
+    if (!datos?.tieneCurso) {
+      continue
+    }
+
+    const completo = datos.total > 0 && datos.completadas === datos.total
+
+    if (!completo) {
+      return nivel
+    }
+
+    ultimoCompletado = nivel
+  }
+
+  return ultimoCompletado ?? 'A0'
+}
+
+// Un nivel esta desbloqueado si el anterior esta completo o si la persona ya
+// empezo el nivel. Misma regla que usa el mapa del panel.
+export async function nivelDesbloqueado(usuarioId: string, nivel: NivelCEFR): Promise<boolean> {
+  const porNivel = await obtenerProgresoPorNivel(usuarioId)
+  let anteriorCompleto = true
+
+  for (const actual of NIVELES_CEFR) {
+    const datos = porNivel.get(actual)
+
+    if (!datos?.tieneCurso) {
+      continue
+    }
+
+    const completo = datos.total > 0 && datos.completadas === datos.total
+    const iniciado = datos.completadas > 0
+    const desbloqueado = anteriorCompleto || iniciado
+
+    if (actual === nivel) {
+      return desbloqueado
+    }
+
+    anteriorCompleto = anteriorCompleto && completo
+  }
+
+  return false
 }
 
 export async function obtenerUsuarioXp(usuarioId: string): Promise<ResumenXp> {

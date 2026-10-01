@@ -15,7 +15,9 @@ import { and, count, desc, eq, inArray, isNull, lte, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
-import { construirEjercicio, type EjercicioReproducible } from './lecciones'
+import { corregirEjercicio, esEjercicioLocal } from './correctores'
+import { construirEjercicio, type EjercicioReproducible, type FilaEjercicio } from './lecciones'
+import { nivelDesbloqueado } from './panel'
 import type {
   LogroDesbloqueado,
   ResultadoEjercicioProgreso,
@@ -24,6 +26,45 @@ import type {
 import { calidadDesdePuntaje, calcularSm2, type EstadoSm2 } from './repaso'
 
 type Transaccion = Parameters<Parameters<BaseDeDatos['transaction']>[0]>[0]
+
+export type RegistroLeccion =
+  { estado: 'ok'; resumen: ResumenProgreso } | { estado: 'no-existe' } | { estado: 'bloqueada' }
+
+// Recalcula en el servidor el puntaje de los ejercicios locales con los mismos
+// correctores que usa el navegador. Para los ejercicios de IA o voz, que no se
+// pueden recomputar aqui, se usa lo que informa el cliente.
+function calcularPuntajesPorEjercicio(
+  filas: FilaEjercicio[],
+  resultados: ResultadoEjercicioProgreso[],
+): Map<string, number> {
+  const porId = new Map(filas.map((fila) => [fila.id, fila]))
+  const puntajePorId = new Map<string, number>()
+
+  for (const resultado of resultados) {
+    const fila = porId.get(resultado.ejercicioId)
+
+    if (!fila) {
+      continue
+    }
+
+    const ejercicio = construirEjercicio(fila)
+
+    if (!ejercicio) {
+      continue
+    }
+
+    if (esEjercicioLocal(ejercicio)) {
+      const puntaje =
+        'valor' in resultado ? corregirEjercicio(ejercicio, resultado.valor).puntaje : 0
+      puntajePorId.set(resultado.ejercicioId, puntaje)
+      continue
+    }
+
+    puntajePorId.set(resultado.ejercicioId, 'puntaje' in resultado ? resultado.puntaje : 0)
+  }
+
+  return puntajePorId
+}
 
 export interface LogroEstadistica {
   slug: string
@@ -288,11 +329,11 @@ export async function registrarLeccionCompletada(
   usuarioId: string,
   leccionSlug: string,
   resultados: ResultadoEjercicioProgreso[],
-): Promise<ResumenProgreso | null> {
+): Promise<RegistroLeccion> {
   const baseDeDatos = obtenerBaseDeDatos()
 
   const filasLeccion = await baseDeDatos
-    .select({ id: lessons.id })
+    .select({ id: lessons.id, nivelCefr: lessons.cefrLevel })
     .from(lessons)
     .where(and(eq(lessons.slug, leccionSlug), isNull(lessons.deletedAt)))
     .limit(1)
@@ -300,12 +341,22 @@ export async function registrarLeccionCompletada(
   const leccion = filasLeccion[0]
 
   if (!leccion) {
-    return null
+    return { estado: 'no-existe' }
   }
 
-  return baseDeDatos.transaction(async (tx) => {
+  if (!(await nivelDesbloqueado(usuarioId, leccion.nivelCefr))) {
+    return { estado: 'bloqueada' }
+  }
+
+  const resumen = await baseDeDatos.transaction(async (tx) => {
     const filasEjercicios = await tx
-      .select({ id: exercises.id, difficulty: exercises.difficulty })
+      .select({
+        id: exercises.id,
+        tipo: exercises.tipo,
+        orden: exercises.orden,
+        difficulty: exercises.difficulty,
+        payload: exercises.payload,
+      })
       .from(exercises)
       .where(
         and(
@@ -317,13 +368,14 @@ export async function registrarLeccionCompletada(
         ),
       )
 
-    const puntajePorId = new Map(
-      resultados.map((resultado) => [resultado.ejercicioId, resultado.puntaje]),
-    )
+    const puntajePorId = calcularPuntajesPorEjercicio(filasEjercicios, resultados)
     const promedio =
-      resultados.length > 0
+      filasEjercicios.length > 0
         ? Math.round(
-            resultados.reduce((suma, resultado) => suma + resultado.puntaje, 0) / resultados.length,
+            filasEjercicios.reduce(
+              (suma, ejercicio) => suma + (puntajePorId.get(ejercicio.id) ?? 0),
+              0,
+            ) / filasEjercicios.length,
           )
         : 0
 
@@ -378,6 +430,8 @@ export async function registrarLeccionCompletada(
       logros,
     }
   })
+
+  return { estado: 'ok', resumen }
 }
 
 export async function registrarRepaso(
@@ -388,9 +442,23 @@ export async function registrarRepaso(
 
   return baseDeDatos.transaction(async (tx) => {
     const ahora = new Date()
-    const puntajePorId = new Map(
-      resultados.map((resultado) => [resultado.ejercicioId, resultado.puntaje]),
-    )
+    const filasEjercicios = await tx
+      .select({
+        id: exercises.id,
+        tipo: exercises.tipo,
+        orden: exercises.orden,
+        difficulty: exercises.difficulty,
+        payload: exercises.payload,
+      })
+      .from(exercises)
+      .where(
+        inArray(
+          exercises.id,
+          resultados.map((resultado) => resultado.ejercicioId),
+        ),
+      )
+
+    const puntajePorId = calcularPuntajesPorEjercicio(filasEjercicios, resultados)
 
     const pendientes = await tx
       .select()
