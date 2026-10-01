@@ -6,8 +6,6 @@ import { Card, CardContent } from '@lingua/ui/components/card'
 import { EtiquetaFormalidad } from '@lingua/ui/components/etiqueta-formalidad'
 import { InfoIcon } from 'lucide-react'
 
-import { sintetizarAudio } from '@/lib/ia/cliente'
-
 interface PropsFasePresentacion {
   payload: PayloadPresentacion
 }
@@ -22,12 +20,7 @@ export function FasePresentacion({ payload }: PropsFasePresentacion) {
           <p className="text-lg">{payload.traduccion}</p>
         </div>
         <div className="flex items-center gap-2">
-          <BotonAudio
-            texto={payload.coreano}
-            urlAudio={payload.audioUrl}
-            obtenerAudio={sintetizarAudio}
-            mostrarMotor
-          />
+          <BotonAudio texto={payload.coreano} mostrarMotor />
           {payload.formalidad ? <EtiquetaFormalidad formalidad={payload.formalidad} /> : null}
         </div>
         {payload.nota ? (

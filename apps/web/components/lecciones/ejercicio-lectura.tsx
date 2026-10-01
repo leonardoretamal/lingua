@@ -8,7 +8,6 @@ import { cn } from '@lingua/ui/lib/utils'
 import { useMemo, useState } from 'react'
 
 import { barajar } from '@/lib/barajado'
-import { sintetizarAudio } from '@/lib/ia/cliente'
 
 interface PropsEjercicioLectura {
   payload: PayloadLectura
@@ -58,11 +57,7 @@ export function EjercicioLectura({
         <CardContent className="flex flex-col gap-4 pt-6">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-semibold">{payload.titulo ?? 'Lee el texto'}</p>
-            <BotonAudio
-              texto={payload.texto}
-              obtenerAudio={sintetizarAudio}
-              etiqueta="Escuchar el texto"
-            />
+            <BotonAudio texto={payload.texto} etiqueta="Escuchar el texto" />
           </div>
           <p className="whitespace-pre-line text-base leading-relaxed">{payload.texto}</p>
           {payload.traduccion ? (

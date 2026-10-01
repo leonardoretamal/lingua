@@ -1,6 +1,5 @@
 import type {
   MetadataProveedorIa,
-  MotorVoz,
   ProveedorIA,
   ResultadoCorreccionIa,
   ResultadoDiagnosticoIa,
@@ -106,32 +105,6 @@ export async function transcribirAudio(archivo: Blob): Promise<string> {
   }
 
   return resultado.data.texto
-}
-
-export async function sintetizarAudio(
-  texto: string,
-): Promise<{ url: string; motor: MotorVoz } | null> {
-  try {
-    const respuesta = await fetch('/api/tts', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ texto, idioma: 'ko' }),
-    })
-
-    if (!respuesta.ok) {
-      return null
-    }
-
-    const tipo = respuesta.headers.get('content-type') ?? ''
-
-    if (!tipo.startsWith('audio/')) {
-      return null
-    }
-
-    return { url: URL.createObjectURL(await respuesta.blob()), motor: 'gemini' }
-  } catch {
-    return null
-  }
 }
 
 export async function probarProveedorIa(

@@ -32,12 +32,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { BarraProgreso } from '@/components/panel/barra-progreso'
 import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from '@/lib/correctores'
-import {
-  refutarCorreccion,
-  solicitarCorreccion,
-  solicitarDiagnostico,
-  sintetizarAudio,
-} from '@/lib/ia/cliente'
+import { refutarCorreccion, solicitarCorreccion, solicitarDiagnostico } from '@/lib/ia/cliente'
 import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
 import { construirSolicitudCorreccion, esEjercicioIa, puedeComprobarIa } from '@/lib/ia/solicitudes'
 import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
@@ -807,7 +802,6 @@ export function ReproductorLeccion({
                   {detalle.datos.correction ? (
                     <BotonAudio
                       texto={detalle.datos.correction}
-                      obtenerAudio={sintetizarAudio}
                       etiqueta="Reproducir la corrección"
                     />
                   ) : null}
