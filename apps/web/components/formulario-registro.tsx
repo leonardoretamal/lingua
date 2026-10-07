@@ -118,7 +118,12 @@ export function FormularioRegistro() {
           required
         />
       </div>
-      <Button type="submit" className="w-full" disabled={cargando}>
+      <Button
+        type="submit"
+        size="lg"
+        className="mt-1 w-full rounded-full shadow-flotante hover:shadow-glow"
+        disabled={cargando}
+      >
         {cargando ? 'Creando cuenta...' : 'Crear cuenta'}
       </Button>
     </form>

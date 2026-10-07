@@ -64,7 +64,7 @@ export function FormularioIniciarSesion({ destino }: PropsFormularioIniciarSesio
   }
 
   return (
-    <form onSubmit={manejarEnvio} className="flex flex-col gap-4" noValidate>
+    <form onSubmit={manejarEnvio} className="flex flex-col gap-5" noValidate>
       <div className="flex flex-col gap-2">
         <Label htmlFor="correo">Correo</Label>
         <Input
@@ -89,7 +89,12 @@ export function FormularioIniciarSesion({ destino }: PropsFormularioIniciarSesio
           required
         />
       </div>
-      <Button type="submit" className="w-full" disabled={cargando}>
+      <Button
+        type="submit"
+        size="lg"
+        className="mt-1 w-full rounded-full shadow-flotante hover:shadow-glow"
+        disabled={cargando}
+      >
         {cargando ? 'Ingresando...' : 'Iniciar sesión'}
       </Button>
     </form>
