@@ -1,14 +1,9 @@
 'use client'
 
 import { Button } from '@lingua/ui/components/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@lingua/ui/components/card'
+import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
 import { EtiquetaMotorVoz } from '@lingua/ui/components/etiqueta-motor-voz'
+import { GlassCard } from '@lingua/ui/components/glass-card'
 import { cn } from '@lingua/ui/lib/utils'
 import { HeadphonesIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from 'lucide-react'
 import { useRef } from 'react'
@@ -42,101 +37,109 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
 
   if (!frase) {
     return (
-      <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <HeadphonesIcon className="size-4 text-chart-2" aria-hidden="true" />
-            Sin frases
-          </CardTitle>
-          <CardDescription>Esta lección todavía no tiene frases para escuchar.</CardDescription>
-        </CardHeader>
-      </Card>
+      <GlassCard className="flex flex-col items-center gap-4 text-center">
+        <EstadoVacio
+          titulo="Sin frases"
+          descripcion="Esta lección todavía no tiene frases para escuchar."
+          icono={<HeadphonesIcon aria-hidden="true" />}
+        />
+      </GlassCard>
     )
   }
 
+  const progreso = lector.total > 0 ? ((lector.indice + 1) / lector.total) * 100 : 0
+
   return (
-    <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm">
-      <CardHeader className="text-center">
-        <CardTitle className="flex items-center justify-center gap-2">
-          <HeadphonesIcon className="size-4 text-chart-2" aria-hidden="true" />
-          {titulo}
-        </CardTitle>
-        <CardDescription>
-          Frase {lector.indice + 1} de {lector.total} en bucle
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6">
-        <div className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl border border-border/70 bg-muted/60 px-6 py-10 text-center transition-colors duration-300">
-          <p className="text-2xl font-semibold leading-snug">{frase.coreano}</p>
-          {frase.romanizacion ? (
-            <p className="text-sm text-muted-foreground">{frase.romanizacion}</p>
-          ) : null}
-          {frase.traduccion ? (
-            <p className="text-sm text-muted-foreground">{frase.traduccion}</p>
-          ) : null}
+    <GlassCard className="flex flex-col gap-6">
+      <div className="flex flex-col items-center gap-1 text-center">
+        <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+          Reproduciendo en bucle
+        </span>
+        <h2 className="font-display text-xl leading-snug font-semibold tracking-tight">{titulo}</h2>
+        <p className="text-sm text-muted-foreground">
+          Frase {lector.indice + 1} de {lector.total}
+        </p>
+      </div>
+
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted" aria-hidden="true">
+        <div
+          className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
+          style={{ width: `${progreso}%` }}
+        />
+      </div>
+
+      <div className="flex min-h-36 flex-col items-center justify-center gap-3 rounded-3xl border border-glass-border bg-card/70 px-6 py-10 text-center">
+        <p className="font-sans text-3xl leading-snug font-semibold">{frase.coreano}</p>
+        {frase.romanizacion ? (
+          <p className="text-sm text-muted-foreground">{frase.romanizacion}</p>
+        ) : null}
+        {frase.traduccion ? (
+          <p className="text-sm text-muted-foreground">{frase.traduccion}</p>
+        ) : null}
+      </div>
+
+      <div className="flex items-center justify-center gap-4">
+        <Button
+          type="button"
+          variant="outline"
+          size="icon-lg"
+          className="rounded-full transition-transform duration-200 hover:scale-105 active:scale-95"
+          aria-label="Frase anterior"
+          onClick={lector.anterior}
+        >
+          <SkipBackIcon />
+        </Button>
+        <Button
+          type="button"
+          size="icon-lg"
+          aria-label={lector.reproduciendo ? 'Pausar' : 'Reproducir'}
+          onClick={alternar}
+          className={cn(
+            'size-20 rounded-full shadow-glow transition-transform duration-200 hover:scale-105 active:scale-95',
+            lector.reproduciendo && 'ring-4 ring-primary/25',
+          )}
+        >
+          {lector.reproduciendo ? (
+            <PauseIcon className="size-7" />
+          ) : (
+            <PlayIcon className="size-7" />
+          )}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon-lg"
+          className="rounded-full transition-transform duration-200 hover:scale-105 active:scale-95"
+          aria-label="Frase siguiente"
+          onClick={lector.siguiente}
+        >
+          <SkipForwardIcon />
+        </Button>
+      </div>
+
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-border/60 bg-card/60 p-4">
+        <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          Pausa entre frases
+        </span>
+        <div className="flex flex-wrap justify-center gap-2">
+          {PAUSAS_AUDIO.map((opcion) => (
+            <Button
+              key={opcion}
+              type="button"
+              variant={lector.pausa === opcion ? 'default' : 'outline'}
+              size="sm"
+              className="rounded-full active:scale-[0.98]"
+              aria-pressed={lector.pausa === opcion}
+              onClick={() => lector.setPausa(opcion)}
+            >
+              {opcion} s
+            </Button>
+          ))}
         </div>
-        <div className="flex items-center justify-center gap-4">
-          <Button
-            type="button"
-            variant="outline"
-            size="icon-lg"
-            className="rounded-full transition-transform duration-200 hover:scale-105 active:scale-95"
-            aria-label="Frase anterior"
-            onClick={lector.anterior}
-          >
-            <SkipBackIcon />
-          </Button>
-          <Button
-            type="button"
-            size="icon-lg"
-            aria-label={lector.reproduciendo ? 'Pausar' : 'Reproducir'}
-            onClick={alternar}
-            className={cn(
-              'size-16 rounded-full shadow-flotante transition-transform duration-200 hover:scale-105 active:scale-95',
-              lector.reproduciendo && 'ring-4 ring-primary/25',
-            )}
-          >
-            {lector.reproduciendo ? (
-              <PauseIcon className="size-6" />
-            ) : (
-              <PlayIcon className="size-6" />
-            )}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon-lg"
-            className="rounded-full transition-transform duration-200 hover:scale-105 active:scale-95"
-            aria-label="Frase siguiente"
-            onClick={lector.siguiente}
-          >
-            <SkipForwardIcon />
-          </Button>
+        <div className="flex items-center gap-2">
+          <EtiquetaMotorVoz />
         </div>
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-border/70 bg-card/60 p-4">
-          <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            Pausa entre frases
-          </span>
-          <div className="flex flex-wrap justify-center gap-2">
-            {PAUSAS_AUDIO.map((opcion) => (
-              <Button
-                key={opcion}
-                type="button"
-                variant={lector.pausa === opcion ? 'default' : 'outline'}
-                size="sm"
-                className="rounded-full active:scale-[0.98]"
-                aria-pressed={lector.pausa === opcion}
-                onClick={() => lector.setPausa(opcion)}
-              >
-                {opcion} s
-              </Button>
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            <EtiquetaMotorVoz />
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+      </div>
+    </GlassCard>
   )
 }

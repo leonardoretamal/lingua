@@ -1,7 +1,10 @@
 import { Badge } from '@lingua/ui/components/badge'
+import { GlassCard } from '@lingua/ui/components/glass-card'
 import { Revelar } from '@lingua/ui/components/revelar'
+import { SectionHeading } from '@lingua/ui/components/section-heading'
+import { Estrella } from '@lingua/ui/components/stickers'
 import { cn } from '@lingua/ui/lib/utils'
-import { AwardIcon, CheckIcon, LockIcon } from 'lucide-react'
+import { LockIcon } from 'lucide-react'
 
 import type { LogroEstadistica } from '@/lib/progreso'
 
@@ -10,21 +13,21 @@ interface PropsListaLogros {
 }
 
 export function ListaLogros({ logros }: PropsListaLogros) {
+  const desbloqueados = logros.filter((logro) => logro.desbloqueado).length
+
   return (
-    <section
-      aria-label="Logros"
-      className="rounded-2xl border border-border/70 bg-card/90 p-5 shadow-flotante backdrop-blur-sm"
-    >
-      <div className="flex items-center gap-3">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <AwardIcon className="size-5" aria-hidden="true" />
-        </span>
-        <div className="flex min-w-0 flex-col gap-0.5">
-          <h2 className="font-heading text-base leading-snug font-medium">Logros</h2>
-          <p className="text-sm text-muted-foreground">Se desbloquean al practicar</p>
-        </div>
-      </div>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+    <GlassCard className="flex flex-col gap-5">
+      <SectionHeading
+        kicker="Progreso"
+        titulo="Logros"
+        descripcion="Se desbloquean al practicar."
+        accion={
+          <Badge variant="gold">
+            {desbloqueados} de {logros.length}
+          </Badge>
+        }
+      />
+      <ul className="grid gap-3 sm:grid-cols-2">
         {logros.map((logro, indice) => (
           <li key={logro.slug}>
             <Revelar retraso={indice * 0.05} className="h-full">
@@ -32,20 +35,20 @@ export function ListaLogros({ logros }: PropsListaLogros) {
                 className={cn(
                   'flex h-full items-start gap-3 rounded-2xl border p-4 transition-all duration-300',
                   logro.desbloqueado
-                    ? 'border-success/40 bg-success/5 hover:-translate-y-0.5 hover:shadow-flotante'
-                    : 'border-border/70 bg-muted/40',
+                    ? 'border-gold/40 bg-gold/10 hover:-translate-y-0.5 hover:shadow-flotante'
+                    : 'border-border/60 bg-muted/40',
                 )}
               >
                 <span
                   className={cn(
-                    'flex size-9 shrink-0 items-center justify-center rounded-lg',
+                    'flex size-9 shrink-0 items-center justify-center rounded-xl',
                     logro.desbloqueado
-                      ? 'bg-success/10 text-success'
+                      ? 'bg-gold/20 text-gold-foreground dark:text-gold'
                       : 'bg-muted text-muted-foreground',
                   )}
                 >
                   {logro.desbloqueado ? (
-                    <CheckIcon className="size-4" aria-hidden="true" />
+                    <Estrella className="size-4" />
                   ) : (
                     <LockIcon className="size-4" aria-hidden="true" />
                   )}
@@ -54,7 +57,7 @@ export function ListaLogros({ logros }: PropsListaLogros) {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-medium">{logro.nombre}</span>
                     {logro.desbloqueado ? (
-                      <Badge variant="secondary">Desbloqueado</Badge>
+                      <Badge variant="success">Desbloqueado</Badge>
                     ) : (
                       <Badge variant="outline">Bloqueado</Badge>
                     )}
@@ -68,6 +71,6 @@ export function ListaLogros({ logros }: PropsListaLogros) {
           </li>
         ))}
       </ul>
-    </section>
+    </GlassCard>
   )
 }

@@ -82,12 +82,15 @@ function TarjetaProveedor({ datos, configurado }: { datos: DatosProveedor; confi
   })
 
   return (
-    <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada">
+    <Card
+      variant="glass"
+      className="ring-0 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada"
+    >
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
           <CardTitle>{datos.nombre}</CardTitle>
           {configurado ? (
-            <Badge variant="secondary">Configurado</Badge>
+            <Badge variant="success">Configurado</Badge>
           ) : (
             <Badge variant="outline">Sin clave</Badge>
           )}
@@ -121,7 +124,7 @@ export function PanelProveedores({ integraciones }: PropsPanelProveedores) {
         </Revelar>
       ))}
       <Revelar retraso={0.24}>
-        <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm">
+        <Card variant="glass" className="ring-0">
           <CardHeader>
             <div className="flex items-center justify-between gap-2">
               <CardTitle>Voz</CardTitle>
@@ -135,7 +138,7 @@ export function PanelProveedores({ integraciones }: PropsPanelProveedores) {
             <div className="flex items-center justify-between gap-2">
               <span>Cohere Transcribe (reconocimiento)</span>
               {integraciones.cohere ? (
-                <Badge variant="secondary">Configurado</Badge>
+                <Badge variant="success">Configurado</Badge>
               ) : (
                 <Badge variant="outline">Sin clave</Badge>
               )}
@@ -143,7 +146,7 @@ export function PanelProveedores({ integraciones }: PropsPanelProveedores) {
             <div className="flex items-center justify-between gap-2">
               <span>Gemini TTS (texto a voz)</span>
               {integraciones.tts ? (
-                <Badge variant="secondary">Configurado</Badge>
+                <Badge variant="success">Configurado</Badge>
               ) : (
                 <Badge variant="outline">Sin configurar</Badge>
               )}

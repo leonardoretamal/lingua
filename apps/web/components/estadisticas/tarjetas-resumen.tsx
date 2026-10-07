@@ -1,5 +1,7 @@
 import { Revelar } from '@lingua/ui/components/revelar'
+import { StatCard } from '@lingua/ui/components/stat-card'
 import { AwardIcon, FlameIcon, RepeatIcon, SparklesIcon, TargetIcon } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
 import type { EstadisticasUsuario } from '@/lib/progreso'
 
@@ -7,37 +9,46 @@ interface PropsTarjetasResumen {
   estadisticas: EstadisticasUsuario
 }
 
+interface FilaResumen {
+  etiqueta: string
+  valor: string
+  icono: LucideIcon
+  tono: 'primary' | 'gold' | 'periwinkle' | 'success'
+}
+
 export function TarjetasResumen({ estadisticas }: PropsTarjetasResumen) {
-  const filas = [
+  const logrosDesbloqueados = estadisticas.logros.filter((logro) => logro.desbloqueado).length
+
+  const filas: FilaResumen[] = [
     {
-      titulo: 'XP total',
+      etiqueta: `XP total, nivel ${estadisticas.nivel}`,
       valor: `${estadisticas.totalXp} XP`,
-      detalle: `Nivel ${estadisticas.nivel}`,
       icono: SparklesIcon,
+      tono: 'primary',
     },
     {
-      titulo: 'Racha',
+      etiqueta: 'Racha actual',
       valor: `${estadisticas.racha} ${estadisticas.racha === 1 ? 'día' : 'días'}`,
-      detalle: 'Días seguidos practicando',
       icono: FlameIcon,
+      tono: 'gold',
     },
     {
-      titulo: 'Lecciones completadas',
+      etiqueta: `Lecciones, precisión ${estadisticas.precisionPromedio}`,
       valor: String(estadisticas.leccionesCompletadas),
-      detalle: `Precisión promedio: ${estadisticas.precisionPromedio}`,
       icono: TargetIcon,
+      tono: 'success',
     },
     {
-      titulo: 'Repasos pendientes',
+      etiqueta: 'Repasos para hoy',
       valor: String(estadisticas.repasosPendientes),
-      detalle: 'Tarjetas para hoy',
       icono: RepeatIcon,
+      tono: 'periwinkle',
     },
     {
-      titulo: 'Logros',
-      valor: `${estadisticas.logros.filter((logro) => logro.desbloqueado).length} de ${estadisticas.logros.length}`,
-      detalle: 'Desbloqueados',
+      etiqueta: 'Logros desbloqueados',
+      valor: `${logrosDesbloqueados} de ${estadisticas.logros.length}`,
       icono: AwardIcon,
+      tono: 'gold',
     },
   ]
 
@@ -46,22 +57,21 @@ export function TarjetasResumen({ estadisticas }: PropsTarjetasResumen) {
       aria-label="Resumen de estadísticas"
       className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
     >
-      {filas.map((fila, indice) => (
-        <Revelar key={fila.titulo} retraso={indice * 0.05} className="h-full">
-          <div className="flex h-full flex-col gap-4 rounded-2xl border border-border/70 bg-card/90 p-5 shadow-flotante backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada">
-            <div className="flex items-center gap-3">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <fila.icono className="size-5" aria-hidden="true" />
-              </span>
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <p className="text-sm font-medium">{fila.titulo}</p>
-                <p className="text-xs text-muted-foreground">{fila.detalle}</p>
-              </div>
-            </div>
-            <p className="text-2xl font-semibold tracking-tight">{fila.valor}</p>
-          </div>
-        </Revelar>
-      ))}
+      {filas.map((fila, indice) => {
+        const Icono = fila.icono
+
+        return (
+          <Revelar key={fila.etiqueta} retraso={indice * 0.05} className="h-full">
+            <StatCard
+              icono={<Icono aria-hidden="true" />}
+              valor={fila.valor}
+              etiqueta={fila.etiqueta}
+              tono={fila.tono}
+              className="h-full"
+            />
+          </Revelar>
+        )
+      })}
     </section>
   )
 }

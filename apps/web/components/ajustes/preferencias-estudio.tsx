@@ -76,10 +76,10 @@ export function PreferenciasEstudio({
   return (
     <div className="flex flex-col gap-4">
       <Revelar>
-        <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm">
+        <Card variant="glass" className="ring-0">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <TargetIcon className="size-4 text-chart-2" aria-hidden="true" />
+              <TargetIcon className="size-4 text-primary" aria-hidden="true" />
               Meta diaria
             </CardTitle>
             <CardDescription>Cuánto quieres practicar cada día</CardDescription>
@@ -108,10 +108,10 @@ export function PreferenciasEstudio({
         </Card>
       </Revelar>
       <Revelar retraso={0.08}>
-        <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm">
+        <Card variant="glass" className="ring-0">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <SparklesIcon className="size-4 text-chart-3" aria-hidden="true" />
+              <SparklesIcon className="size-4 text-periwinkle" aria-hidden="true" />
               Gramática profunda
             </CardTitle>
             <CardDescription>

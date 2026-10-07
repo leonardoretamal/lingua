@@ -148,10 +148,10 @@ export function PreferenciasRecordatorio({
 
   return (
     <Revelar>
-      <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm">
+      <Card variant="glass" className="ring-0">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BellIcon className="size-4 text-chart-1" aria-hidden="true" />
+            <BellIcon className="size-4 text-primary" aria-hidden="true" />
             Recordatorio diario
           </CardTitle>
           <CardDescription>Te enviamos una notificación a la hora que elijas</CardDescription>

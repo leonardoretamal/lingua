@@ -55,15 +55,15 @@ export function ListaReglas({ reglas, modoProfundo, nivelAlcanzado }: PropsLista
           <Revelar key={item.id} retraso={indice * 0.05} className="h-full">
             <Card
               className={cn(
-                'h-full rounded-2xl border bg-card/90 shadow-flotante ring-0 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada',
+                'h-full rounded-3xl border bg-card/90 shadow-flotante ring-0 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada',
                 bloqueada
                   ? 'border-dashed border-border/70 bg-muted/40 opacity-80'
-                  : 'border-border/70',
+                  : 'border-border/60',
               )}
             >
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
-                  <Badge variant="outline">{item.nivelCefr}</Badge>
+                  <Badge variant={bloqueada ? 'outline' : 'periwinkle'}>{item.nivelCefr}</Badge>
                   {bloqueada ? (
                     <span className="flex size-6 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                       <LockIcon className="size-3.5" aria-hidden="true" />
@@ -71,7 +71,7 @@ export function ListaReglas({ reglas, modoProfundo, nivelAlcanzado }: PropsLista
                   ) : null}
                 </div>
                 <CardTitle>{item.regla.nombre}</CardTitle>
-                <CardDescription className="font-mono text-xs">
+                <CardDescription className="mt-1 w-fit rounded-lg bg-muted/60 px-2 py-1 font-mono text-xs">
                   {item.regla.formula}
                 </CardDescription>
               </CardHeader>

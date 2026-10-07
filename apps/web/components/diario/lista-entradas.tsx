@@ -20,7 +20,7 @@ import { formatearFechaDiario, listarEntradasDiario } from '@/lib/diario-cliente
 import type { EntradaDiario } from '@/lib/diario-esquemas'
 
 const TARJETA =
-  'rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada'
+  'rounded-3xl border-glass-border bg-glass/70 shadow-glass ring-0 backdrop-blur-md transition-all duration-300 hover:shadow-elevada'
 
 interface PropsListaEntradas {
   entradasIniciales: EntradaDiario[]
@@ -55,7 +55,7 @@ export function ListaEntradas({ entradasIniciales, siguienteCursorInicial }: Pro
       <Card className={TARJETA}>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <NotebookPenIcon className="size-4 text-chart-2" aria-hidden="true" />
+            <NotebookPenIcon className="size-4 text-primary" aria-hidden="true" />
             Tu diario
           </CardTitle>
           <CardDescription>Aquí quedará el historial de tus frases</CardDescription>
@@ -79,12 +79,12 @@ export function ListaEntradas({ entradasIniciales, siguienteCursorInicial }: Pro
             <p className="text-xs font-medium text-muted-foreground">
               {formatearFechaDiario(entrada.creadoEn)}
             </p>
-            <div className="flex flex-col gap-1 rounded-xl border border-border/70 bg-muted/30 p-3">
+            <div className="flex flex-col gap-1 rounded-2xl border border-border/60 bg-muted/40 p-3">
               <span className="text-xs font-medium text-muted-foreground">Tu frase original</span>
               <p className="text-sm text-foreground">{entrada.contenido}</p>
             </div>
             {entrada.correccion ? (
-              <div className="flex items-start gap-2 rounded-xl border border-success/40 bg-success/10 p-3">
+              <div className="flex items-start gap-2 rounded-2xl border border-success/40 bg-success/10 p-3">
                 <CheckCircle2Icon
                   className="mt-0.5 size-4 shrink-0 text-success"
                   aria-hidden="true"
@@ -102,7 +102,7 @@ export function ListaEntradas({ entradasIniciales, siguienteCursorInicial }: Pro
               </p>
             ) : null}
             {entrada.retroalimentacion ? (
-              <div className="flex items-start gap-2 rounded-xl border border-border/70 bg-muted/30 p-3">
+              <div className="flex items-start gap-2 rounded-2xl border border-border/60 bg-muted/40 p-3">
                 <InfoIcon className="mt-0.5 size-4 shrink-0 text-info" aria-hidden="true" />
                 <p className="text-sm text-muted-foreground">{entrada.retroalimentacion}</p>
               </div>

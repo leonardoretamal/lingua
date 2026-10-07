@@ -28,7 +28,7 @@ import {
 import type { EntradaDiario } from '@/lib/diario-esquemas'
 
 const TARJETA =
-  'rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada'
+  'rounded-3xl border-glass-border bg-glass/70 shadow-glass ring-0 backdrop-blur-md transition-all duration-300'
 
 interface PropsEditorDiario {
   entradaInicial: EntradaDiario | null
@@ -168,18 +168,18 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
       <Card className={TARJETA}>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <NotebookPenIcon className="size-4 text-chart-2" aria-hidden="true" />
+            <NotebookPenIcon className="size-4 text-primary" aria-hidden="true" />
             Tu frase de hoy
           </CardTitle>
           <CardDescription>{formatearFechaDiario(entrada.creadoEn)}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1 rounded-xl border border-border/70 bg-muted/30 p-3">
+          <div className="flex flex-col gap-1 rounded-2xl border border-border/60 bg-muted/40 p-3">
             <span className="text-xs font-medium text-muted-foreground">Tu frase original</span>
             <p className="text-sm text-foreground">{entrada.contenido}</p>
           </div>
           {entrada.correccion ? (
-            <div className="flex flex-col gap-3 rounded-xl border border-success/40 bg-success/10 p-3">
+            <div className="flex flex-col gap-3 rounded-2xl border border-success/40 bg-success/10 p-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2">
                   <CheckCircle2Icon
@@ -207,14 +207,14 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
             </div>
           ) : null}
           {entrada.retroalimentacion ? (
-            <div className="flex items-start gap-2 rounded-xl border border-border/70 bg-muted/30 p-3">
+            <div className="flex items-start gap-2 rounded-2xl border border-border/60 bg-muted/40 p-3">
               <InfoIcon className="mt-0.5 size-4 shrink-0 text-info" aria-hidden="true" />
               <p className="text-sm text-muted-foreground">{entrada.retroalimentacion}</p>
             </div>
           ) : null}
           {metadata ? <EtiquetaProveedorIa metadata={metadata} className="self-start" /> : null}
 
-          <div className="flex flex-col gap-3 rounded-xl border border-border/70 bg-secondary/40 p-4">
+          <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-secondary/40 p-4">
             <div className="flex flex-col gap-1">
               <p className="text-sm font-medium">Aclara lo que querías decir</p>
               <p className="text-xs text-muted-foreground">
@@ -294,7 +294,7 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
     <Card className={TARJETA}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <NotebookPenIcon className="size-4 text-chart-2" aria-hidden="true" />
+          <NotebookPenIcon className="size-4 text-primary" aria-hidden="true" />
           La frase de hoy
         </CardTitle>
         <CardDescription>Escribe una frase sobre tu día en coreano y la corregimos</CardDescription>
@@ -306,7 +306,7 @@ export function EditorDiario({ entradaInicial }: PropsEditorDiario) {
           rows={3}
           maxLength={500}
           placeholder="오늘은..."
-          className="w-full resize-none rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full resize-none rounded-2xl border border-input bg-background px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
           disabled={guardar.cargando}
         />
         <div className="flex items-center justify-between gap-3">

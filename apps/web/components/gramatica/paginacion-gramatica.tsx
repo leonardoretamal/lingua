@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@lingua/ui/components/button'
+import { GlassCard } from '@lingua/ui/components/glass-card'
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { parseAsInteger, useQueryState } from 'nuqs'
 
@@ -17,14 +18,14 @@ export function PaginacionGramatica({ pagina, totalPaginas }: PropsPaginacionGra
   }
 
   return (
-    <div className="rounded-2xl border border-border/70 bg-card/90 px-4 py-3 shadow-flotante backdrop-blur-sm">
+    <GlassCard className="px-4 py-3">
       <nav className="flex items-center justify-center gap-3" aria-label="Paginación de reglas">
         <Button
           variant="outline"
           size="sm"
           disabled={pagina <= 1}
           onClick={() => void setPagina(pagina - 1, { shallow: false, scroll: false })}
-          className="rounded-xl transition-all duration-200 active:scale-[0.98]"
+          className="rounded-full transition-all duration-200 active:scale-[0.98]"
         >
           <ChevronLeftIcon />
           Anterior
@@ -37,12 +38,12 @@ export function PaginacionGramatica({ pagina, totalPaginas }: PropsPaginacionGra
           size="sm"
           disabled={pagina >= totalPaginas}
           onClick={() => void setPagina(pagina + 1, { shallow: false, scroll: false })}
-          className="rounded-xl transition-all duration-200 active:scale-[0.98]"
+          className="rounded-full transition-all duration-200 active:scale-[0.98]"
         >
           Siguiente
           <ChevronRightIcon />
         </Button>
       </nav>
-    </div>
+    </GlassCard>
   )
 }

@@ -1,12 +1,20 @@
 'use client'
 
 import { NIVELES_CEFR } from '@lingua/config'
+import { GlassCard } from '@lingua/ui/components/glass-card'
 import { Input } from '@lingua/ui/components/input'
-import { cn } from '@lingua/ui/lib/utils'
+import { PillTabs } from '@lingua/ui/components/pill-tabs'
 import { SearchIcon } from 'lucide-react'
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
 const OPCIONES_NIVEL = ['todos', ...NIVELES_CEFR] as const
+
+type NivelFiltro = (typeof OPCIONES_NIVEL)[number]
+
+const ITEMS_NIVEL = OPCIONES_NIVEL.map((opcion) => ({
+  valor: opcion,
+  etiqueta: opcion === 'todos' ? 'Todos' : opcion,
+}))
 
 export function FiltrosGramatica() {
   const [filtros, setFiltros] = useQueryStates(
@@ -19,7 +27,7 @@ export function FiltrosGramatica() {
   )
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-card/90 p-3 shadow-flotante backdrop-blur-sm sm:p-4">
+    <GlassCard className="flex flex-col gap-3 p-3 sm:p-4">
       <div className="relative">
         <SearchIcon
           className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
@@ -33,28 +41,13 @@ export function FiltrosGramatica() {
           className="h-10 rounded-xl pl-9 transition-all duration-200 hover:border-ring/40"
         />
       </div>
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por nivel">
-        {OPCIONES_NIVEL.map((opcion) => {
-          const activo = filtros.nivel === opcion
-
-          return (
-            <button
-              key={opcion}
-              type="button"
-              aria-pressed={activo}
-              onClick={() => void setFiltros({ nivel: opcion, pagina: 1 })}
-              className={cn(
-                'rounded-xl border px-3 py-1.5 text-xs font-medium outline-none transition-all duration-200 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98]',
-                activo
-                  ? 'border-primary bg-primary/10 font-semibold text-foreground'
-                  : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground',
-              )}
-            >
-              {opcion === 'todos' ? 'Todos' : opcion}
-            </button>
-          )
-        })}
-      </div>
-    </div>
+      <PillTabs<NivelFiltro>
+        items={ITEMS_NIVEL}
+        valor={filtros.nivel}
+        onCambio={(valor) => void setFiltros({ nivel: valor, pagina: 1 })}
+        etiquetaAccesible="Filtrar por nivel"
+        className="flex-wrap"
+      />
+    </GlassCard>
   )
 }

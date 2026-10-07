@@ -1,12 +1,9 @@
 import { Badge } from '@lingua/ui/components/badge'
-import { buttonVariants } from '@lingua/ui/components/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@lingua/ui/components/card'
+import { Button } from '@lingua/ui/components/button'
+import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
+import { FondoMesh } from '@lingua/ui/components/fondo-mesh'
+import { GlassCard } from '@lingua/ui/components/glass-card'
+import { Grano } from '@lingua/ui/components/grano'
 import { PatronCoreano } from '@lingua/ui/components/patron-coreano'
 import { Revelar } from '@lingua/ui/components/revelar'
 import { LockIcon } from 'lucide-react'
@@ -41,44 +38,47 @@ export default async function PaginaReto() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
       <Revelar>
-        <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-linear-to-br from-primary/10 via-card to-accent/10 p-6 shadow-flotante">
-          <PatronCoreano className="pointer-events-none absolute -top-8 -right-8 size-44 opacity-[0.08]" />
-          <div className="relative flex flex-col gap-2">
+        <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-linear-to-br from-primary/12 via-card to-accent/40 p-6 shadow-flotante sm:p-7">
+          <FondoMesh className="z-0" />
+          <Grano />
+          <PatronCoreano className="pointer-events-none absolute -top-10 -right-10 z-0 size-48 text-primary opacity-[0.06]" />
+          <div className="relative z-10 flex flex-col gap-2">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wide text-primary">
+              <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
                 Práctica semanal
               </span>
-              {esDomingo ? <Badge variant="secondary">Hoy es domingo</Badge> : null}
+              {esDomingo ? <Badge variant="gold">Hoy es domingo</Badge> : null}
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight">Reto semanal</h1>
+            <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight text-balance">
+              Reto semanal
+            </h1>
             <p className="max-w-xl text-sm text-muted-foreground">
               Cada semana practicas una regla nueva con 5 oraciones. La IA evalúa si la aplicaste
               bien.
             </p>
           </div>
-        </div>
+        </section>
       </Revelar>
       <Revelar retraso={0.08}>
         {reto ? (
           <RetoSemanal retoInicial={reto} />
         ) : (
-          <Card className="rounded-2xl border border-border/70 bg-card/90 shadow-flotante ring-0 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <LockIcon className="size-4 text-muted-foreground" aria-hidden="true" />
-                Todavía no se desbloquea
-              </CardTitle>
-              <CardDescription>
-                El reto se abre cuando completas tu primera lección con gramática. Así practicas
-                solo reglas que ya aprendiste, paso a paso.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Link href="/panel" className={buttonVariants()}>
-                Ir a mis lecciones
-              </Link>
-            </CardContent>
-          </Card>
+          <GlassCard className="flex flex-col items-center gap-4 text-center">
+            <EstadoVacio
+              titulo="Todavía no se desbloquea"
+              descripcion="El reto se abre cuando completas tu primera lección con gramática. Así practicas solo reglas que ya aprendiste, paso a paso."
+              icono={<LockIcon aria-hidden="true" />}
+              accion={
+                <Button
+                  className="rounded-full active:scale-[0.98]"
+                  nativeButton={false}
+                  render={<Link href="/panel" />}
+                >
+                  Ir a mis lecciones
+                </Button>
+              }
+            />
+          </GlassCard>
         )}
       </Revelar>
     </div>
