@@ -20,11 +20,10 @@ export function NodoGramaticaLeccion({ regla, slug, estado, puntaje }: PropsNodo
       <span
         className={cn(
           'mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl',
-          completada
-            ? 'bg-success text-success-foreground'
-            : actual
-              ? 'bg-primary text-primary-foreground'
-              : 'bg-secondary text-secondary-foreground',
+          completada && 'bg-success text-success-foreground',
+          actual && 'bg-primary text-primary-foreground',
+          bloqueada && 'bg-muted text-muted-foreground',
+          !completada && !actual && !bloqueada && 'bg-periwinkle/12 text-periwinkle',
         )}
         aria-hidden="true"
       >
@@ -39,7 +38,7 @@ export function NodoGramaticaLeccion({ regla, slug, estado, puntaje }: PropsNodo
         )}
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="text-[0.7rem] font-medium uppercase tracking-wide text-muted-foreground">
+        <span className="text-[0.7rem] font-semibold uppercase tracking-wide text-periwinkle">
           Gramática
         </span>
         <span className="truncate text-sm font-medium">{regla.nombre}</span>
@@ -54,7 +53,7 @@ export function NodoGramaticaLeccion({ regla, slug, estado, puntaje }: PropsNodo
     return (
       <div
         aria-disabled="true"
-        className="flex items-start gap-3 rounded-2xl border border-dashed border-border bg-muted/30 px-3 py-2.5 opacity-70"
+        className="flex items-start gap-3 rounded-2xl border border-dashed border-border bg-muted/30 px-3.5 py-2.5 opacity-70"
       >
         {contenido}
       </div>
@@ -65,10 +64,10 @@ export function NodoGramaticaLeccion({ regla, slug, estado, puntaje }: PropsNodo
     <Link
       href={`/lecciones/${slug}`}
       className={cn(
-        'group flex items-start gap-3 rounded-2xl border px-3 py-2.5 shadow-flotante backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada active:scale-[0.99]',
+        'group flex items-start gap-3 rounded-2xl border px-3.5 py-2.5 shadow-flotante transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada active:scale-[0.99]',
         actual
           ? 'border-primary/50 bg-primary/5 hover:bg-primary/10'
-          : 'border-border/70 bg-card/90 hover:bg-secondary/60',
+          : 'border-border/60 bg-card hover:bg-secondary/50',
       )}
     >
       {contenido}

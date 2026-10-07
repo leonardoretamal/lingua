@@ -10,9 +10,9 @@ interface PropsMapaNiveles {
 
 export function MapaRecorridoNiveles({ mapa }: PropsMapaNiveles) {
   return (
-    <div className="flex flex-col gap-3">
+    <div aria-labelledby="mapa-recorrido" className="flex flex-col gap-4">
       {mapa.niveles.map((nivel, indice) => (
-        <Revelar key={nivel.nivelCefr} retraso={indice * 0.05}>
+        <Revelar key={nivel.nivelCefr} retraso={indice * 0.04}>
           <SeccionNivel nivel={nivel} />
         </Revelar>
       ))}

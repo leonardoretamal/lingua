@@ -17,10 +17,10 @@ export function BarraProgreso({ progreso, className }: PropsBarraProgreso) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(porcentaje)}
-      className={cn('h-2 w-full overflow-hidden rounded-full bg-secondary', className)}
+      className={cn('h-2 w-full overflow-hidden rounded-full bg-muted', className)}
     >
       <motion.div
-        className="h-full rounded-full bg-primary"
+        className="h-full rounded-full bg-linear-to-r from-primary to-primary/70"
         initial={{ width: 0 }}
         animate={{ width: `${porcentaje}%` }}
         transition={{ duration: 0.6, ease: 'easeOut' }}

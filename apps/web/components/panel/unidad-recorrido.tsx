@@ -1,4 +1,7 @@
 import type { UnidadMapa } from '@/lib/panel'
+import { Badge } from '@lingua/ui/components/badge'
+import { GlassCard } from '@lingua/ui/components/glass-card'
+import { ProgressRing } from '@lingua/ui/components/progress-ring'
 
 import { NodoGramatica } from './nodo-gramatica'
 import { NodoGramaticaLeccion } from './nodo-gramatica-leccion'
@@ -10,29 +13,34 @@ interface PropsUnidadRecorrido {
 
 export function UnidadRecorrido({ unidad }: PropsUnidadRecorrido) {
   const porcentaje = unidad.total > 0 ? unidad.completadas / unidad.total : 0
+  const porcentajeEntero = Math.round(porcentaje * 100)
+  const completa = unidad.total > 0 && unidad.completadas === unidad.total
 
   return (
-    <section className="flex flex-col gap-2.5">
-      <div className="rounded-2xl border border-border/70 bg-card/90 p-4 shadow-flotante backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h3 className="text-sm font-semibold">{unidad.titulo}</h3>
+    <section className="flex flex-col gap-3">
+      <GlassCard className="rounded-3xl p-4">
+        <div className="flex items-center gap-3.5">
+          <ProgressRing valor={porcentajeEntero} tamano={56} grosor={6}>
+            <span className="font-display text-sm leading-none font-semibold">
+              {porcentajeEntero}%
+            </span>
+          </ProgressRing>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-display text-base leading-snug font-semibold tracking-tight">
+              {unidad.titulo}
+            </h3>
             {unidad.descripcion ? (
-              <p className="mt-0.5 text-xs text-muted-foreground">{unidad.descripcion}</p>
+              <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                {unidad.descripcion}
+              </p>
             ) : null}
           </div>
-          <span className="shrink-0 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
+          <Badge variant={completa ? 'success' : 'secondary'} className="shrink-0">
             {unidad.completadas} de {unidad.total}
-          </span>
+          </Badge>
         </div>
-        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted">
-          <div
-            className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
-            style={{ width: `${Math.round(porcentaje * 100)}%` }}
-          />
-        </div>
-      </div>
-      <ol className="flex flex-col gap-2">
+      </GlassCard>
+      <ol className="flex flex-col gap-2.5">
         {unidad.lecciones.map((leccion) =>
           leccion.esGramatica && leccion.regla ? (
             <li key={leccion.id} className="flex flex-col gap-2">
