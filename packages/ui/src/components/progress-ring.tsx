@@ -23,6 +23,9 @@ export function ProgressRing({
   const radio = (tamano - grosor) / 2
   const circunferencia = 2 * Math.PI * radio
   const desplazamiento = circunferencia * (1 - seguro / 100)
+  const tamanoValor = Math.min(30, Math.max(13, Math.round(tamano * 0.27)))
+  const tamanoEtiqueta = Math.min(13, Math.max(9, Math.round(tamano * 0.11)))
+  const mostrarEtiqueta = Boolean(etiqueta) && tamano >= 92
 
   return (
     <div
@@ -63,14 +66,24 @@ export function ProgressRing({
       </svg>
       <div
         aria-hidden="true"
-        className="absolute inset-0 flex flex-col items-center justify-center gap-0.5 text-center"
+        className="absolute inset-0 flex flex-col items-center justify-center gap-0.5 overflow-hidden px-1 text-center"
       >
         {children ?? (
-          <span className="font-display text-2xl leading-none font-semibold tracking-tight">
+          <span
+            className="font-display leading-none font-semibold tracking-tight"
+            style={{ fontSize: tamanoValor }}
+          >
             {Math.round(seguro)}%
           </span>
         )}
-        {etiqueta ? <span className="text-xs text-muted-foreground">{etiqueta}</span> : null}
+        {mostrarEtiqueta ? (
+          <span
+            className="max-w-full truncate text-muted-foreground"
+            style={{ fontSize: tamanoEtiqueta }}
+          >
+            {etiqueta}
+          </span>
+        ) : null}
       </div>
     </div>
   )

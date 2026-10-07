@@ -11,10 +11,7 @@ export function Grano({ className }: PropsGrano) {
   return (
     <div
       aria-hidden="true"
-      className={cn(
-        'pointer-events-none absolute inset-0 z-0 opacity-[0.05] mix-blend-overlay',
-        className,
-      )}
+      className={cn('pointer-events-none absolute inset-0 z-0 opacity-[0.025]', className)}
       style={{ backgroundImage: `url("${RUIDO}")` }}
     />
   )

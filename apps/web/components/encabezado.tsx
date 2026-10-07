@@ -12,7 +12,7 @@ export async function Encabezado() {
   const sesion = await obtenerSesion()
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/50 bg-background/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border/50 bg-background/95">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" aria-label="Lingua, ir al inicio" className="shrink-0">
           <Logo />

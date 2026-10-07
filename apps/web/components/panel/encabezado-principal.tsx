@@ -16,7 +16,7 @@ interface PropsEncabezadoPrincipal {
 
 export function EncabezadoPrincipal({ usuarioId, nombre }: PropsEncabezadoPrincipal) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/50 bg-background/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border/50 bg-background/95">
       <div className="flex h-16 items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <Link href="/panel" aria-label="Lingua, ir al panel" className="shrink-0">
           <Logo />

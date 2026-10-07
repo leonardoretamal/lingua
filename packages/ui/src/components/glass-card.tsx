@@ -10,7 +10,7 @@ export function GlassCard({ className, children, ...props }: PropsGlassCard) {
     <div
       data-slot="glass-card"
       className={cn(
-        'relative overflow-hidden rounded-3xl border border-glass-border bg-glass/70 p-5 shadow-glass backdrop-blur-md',
+        'relative overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-flotante',
         className,
       )}
       {...props}

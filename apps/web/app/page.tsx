@@ -57,13 +57,12 @@ export default async function PaginaInicio() {
 
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-x-hidden">
+      <FondoMesh />
+      <Grano className="opacity-[0.03]" />
       <Encabezado />
 
       <main className="flex flex-1 flex-col">
         <section className="relative px-4 pt-10 pb-16 sm:px-6 sm:pt-16 sm:pb-24">
-          <FondoMesh />
-          <Grano className="opacity-[0.04]" />
-
           <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
             <Revelar className="flex flex-col items-start gap-6">
               <Badge
@@ -123,7 +122,7 @@ export default async function PaginaInicio() {
               <Estrella className="animate-flotar absolute -top-6 -right-3 size-8 text-gold" />
               <Destello className="animate-flotar absolute top-1/3 -left-4 size-7 text-periwinkle" />
 
-              <GlassCard className="rounded-4xl p-6 sm:p-7">
+              <GlassCard className="rounded-4xl p-7 sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
@@ -137,7 +136,7 @@ export default async function PaginaInicio() {
                   <Mascota tamano={76} expresion="feliz" titulo="Mascota de Lingua" />
                 </div>
 
-                <div className="mt-5 flex items-center gap-4 rounded-3xl border border-border/60 bg-card/80 p-4 shadow-flotante">
+                <div className="mt-6 flex items-center gap-4 rounded-3xl border border-border/60 bg-background/70 p-4 shadow-flotante">
                   <ProgressRing valor={42} tamano={64} grosor={8} etiqueta="Nivel A0" />
                   <div className="min-w-0">
                     <p className="font-sans text-xl leading-tight font-semibold">안녕하세요</p>
@@ -146,17 +145,17 @@ export default async function PaginaInicio() {
                 </div>
 
                 <div className="mt-4 grid grid-cols-3 gap-3">
-                  <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-flotante">
+                  <div className="rounded-2xl border border-border/60 bg-background/70 p-3 text-center shadow-flotante">
                     <Estrella className="mx-auto block size-4 text-gold" />
                     <p className="mt-1 font-display text-lg leading-none font-semibold">12</p>
                     <p className="mt-1 text-[0.7rem] text-muted-foreground">Días de racha</p>
                   </div>
-                  <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-flotante">
+                  <div className="rounded-2xl border border-border/60 bg-background/70 p-3 text-center shadow-flotante">
                     <Confeti className="mx-auto block size-4 text-periwinkle" />
                     <p className="mt-1 font-display text-lg leading-none font-semibold">340</p>
                     <p className="mt-1 text-[0.7rem] text-muted-foreground">XP ganados</p>
                   </div>
-                  <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-flotante">
+                  <div className="rounded-2xl border border-border/60 bg-background/70 p-3 text-center shadow-flotante">
                     <Corazon className="mx-auto block size-4 text-primary" />
                     <p className="mt-1 font-display text-lg leading-none font-semibold">3</p>
                     <p className="mt-1 text-[0.7rem] text-muted-foreground">Logros</p>
@@ -172,7 +171,7 @@ export default async function PaginaInicio() {
           </div>
         </section>
 
-        <section className="px-4 pb-4 sm:px-6">
+        <section className="px-4 pt-8 pb-6 sm:px-6 sm:pt-12 sm:pb-10">
           <div className="mx-auto grid w-full max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard
               icono={<LayersIcon />}
