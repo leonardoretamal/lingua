@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" role="img" aria-label="Medalla de logro con estrella y confeti">
+  <path d="M104 28h24l18 66-30 12z" fill="#6D5AE6" />
+  <path d="M176 28h-24l-18 66 30 12z" fill="#C2410C" />
+  <circle cx="140" cy="136" r="72" fill="#EAB308" />
+  <circle cx="140" cy="136" r="56" fill="#F2C14E" />
+  <path d="M140 96l12.4 25.2 27.8 4-20.1 19.6 4.7 27.7L140 159.4l-24.8 13.1 4.7-27.7-20.1-19.6 27.8-4z" fill="#C2410C" />
+  <g stroke-linecap="round">
+    <rect x="34" y="70" width="14" height="14" rx="4" fill="#6D5AE6" transform="rotate(-18 41 77)" />
+    <rect x="230" y="92" width="13" height="13" rx="4" fill="#047857" transform="rotate(22 236 98)" />
+    <rect x="46" y="176" width="13" height="13" rx="4" fill="#C2410C" transform="rotate(14 52 182)" />
+    <rect x="222" y="188" width="14" height="14" rx="4" fill="#F2C14E" transform="rotate(-16 229 195)" />
+  </g>
+  <circle cx="72" cy="112" r="7" fill="#C2410C" opacity="0.75" />
+  <circle cx="210" cy="58" r="6" fill="#6D5AE6" opacity="0.8" />
+  <circle cx="196" cy="222" r="6" fill="#C2410C" opacity="0.7" />
+  <path d="M236 30c1.8 9 3.4 10.6 12.4 12.4-9 1.8-10.6 3.4-12.4 12.4-1.8-9-3.4-10.6-12.4-12.4 9-1.8 10.6-3.4 12.4-12.4z" fill="#EAB308" />
+  <path d="M48 34c1.2 6 2.2 7 8.2 8.2-6 1.2-7 2.2-8.2 8.2-1.2-6-2.2-7-8.2-8.2 6-1.2 7-2.2 8.2-8.2z" fill="#6D5AE6" opacity="0.7" />
+</svg>

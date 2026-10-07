@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#F7FBF8',
-    theme_color: '#15803D',
+    background_color: '#FBF7F0',
+    theme_color: '#C2410C',
     lang: 'es',
     categories: ['education'],
     icons: [
@@ -27,7 +27,7 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose: 'any',
       },
       {
-        src: '/icons/icon-maskable-512.png',
+        src: '/icons/maskable-512.png',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'maskable',
