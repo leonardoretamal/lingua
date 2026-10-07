@@ -3,7 +3,7 @@
 import type { PayloadGramatica, ValorTest } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
-import { GlassCard } from '@lingua/ui/components/glass-card'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { cn } from '@lingua/ui/lib/utils'
 import { InfoIcon, SparklesIcon } from 'lucide-react'
 import { useMemo } from 'react'
@@ -55,7 +55,7 @@ export function EjercicioGramatica({
 
   return (
     <div className="mx-auto flex w-full max-w-xl animate-entrada flex-col gap-5">
-      <GlassCard className="flex flex-col gap-4">
+      <TarjetaSuperficie className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <Badge variant="periwinkle" className="self-start">
             <SparklesIcon className="size-3" aria-hidden="true" />
@@ -90,7 +90,7 @@ export function EjercicioGramatica({
             <p className="text-sm text-foreground">{payload.ensenanza.nota}</p>
           </div>
         ) : null}
-      </GlassCard>
+      </TarjetaSuperficie>
       {payload.preguntas.map((pregunta, indice) => (
         <div
           key={pregunta.id}

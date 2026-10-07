@@ -10,7 +10,7 @@ const TONOS: Record<TonoStat, { icono: string; valor: string }> = {
   success: { icono: 'bg-success/15 text-success', valor: 'text-foreground' },
 }
 
-interface PropsStatCard {
+interface PropsTarjetaDato {
   icono?: ReactNode
   valor: ReactNode
   etiqueta: string
@@ -18,12 +18,18 @@ interface PropsStatCard {
   className?: string
 }
 
-export function StatCard({ icono, valor, etiqueta, tono = 'primary', className }: PropsStatCard) {
+export function TarjetaDato({
+  icono,
+  valor,
+  etiqueta,
+  tono = 'primary',
+  className,
+}: PropsTarjetaDato) {
   const tonoActual = TONOS[tono]
 
   return (
     <div
-      data-slot="stat-card"
+      data-slot="tarjeta-dato"
       className={cn(
         'flex items-center gap-3.5 rounded-2xl border border-border/60 bg-card p-4 shadow-flotante transition-shadow duration-300 hover:shadow-elevada',
         className,

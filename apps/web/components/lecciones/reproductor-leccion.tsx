@@ -22,10 +22,7 @@ import {
 } from '@lingua/ui/components/dialog'
 import { EstadoCarga } from '@lingua/ui/components/estado-carga'
 import { EstadoError } from '@lingua/ui/components/estado-error'
-import { GlassCard } from '@lingua/ui/components/glass-card'
-import { Mascota } from '@lingua/ui/components/mascota'
-import { ProgressRing } from '@lingua/ui/components/progress-ring'
-import { Confeti, Destello, Estrella } from '@lingua/ui/components/stickers'
+import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
 import {
@@ -257,8 +254,13 @@ export function ReproductorLeccion({
   if (total === 0) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
-        <GlassCard className="flex w-full max-w-sm animate-entrada flex-col items-center gap-4 p-7">
-          <Mascota tamano={80} expresion="animo" titulo="Sin ejercicios" />
+        <div className="flex w-full max-w-sm animate-entrada flex-col items-center gap-4 rounded-xl border border-border bg-card p-7">
+          <span
+            className="grid size-14 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground [&_svg]:size-6"
+            aria-hidden="true"
+          >
+            <BookOpenIcon />
+          </span>
           <p className="text-sm text-muted-foreground">
             Esta lección todavía no tiene ejercicios disponibles.
           </p>
@@ -269,7 +271,7 @@ export function ReproductorLeccion({
           >
             Volver al panel
           </Button>
-        </GlassCard>
+        </div>
       </div>
     )
   }
@@ -287,21 +289,22 @@ export function ReproductorLeccion({
 
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-5 px-5 py-10">
-        <GlassCard className="flex w-full max-w-md animate-celebrar flex-col items-center gap-5 p-7 text-center">
-          <div className="pointer-events-none absolute -top-3 -right-2 opacity-60">
-            <Confeti className="size-10 text-gold" />
-          </div>
-          <ProgressRing valor={puntaje} tamano={148} grosor={13}>
+        <div className="flex w-full max-w-md flex-col items-center gap-5 rounded-xl border border-border bg-card p-7 text-center">
+          <AnilloProgreso valor={puntaje} tamano={148} grosor={13}>
             <span className="font-display text-3xl leading-none font-semibold tracking-tight">
               {puntaje}
             </span>
             <span className="text-xs text-muted-foreground">de 100</span>
-          </ProgressRing>
-          <Mascota
-            tamano={92}
-            expresion={aprobado ? 'feliz' : 'animo'}
-            titulo={aprobado ? 'Lección aprobada' : 'Sigue practicando'}
-          />
+          </AnilloProgreso>
+          <span
+            className={cn(
+              'grid size-14 shrink-0 place-items-center rounded-xl [&_svg]:size-6',
+              aprobado ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground',
+            )}
+            aria-hidden="true"
+          >
+            {aprobado ? <CircleCheckIcon /> : <BookOpenIcon />}
+          </span>
           <div className="flex flex-col gap-1">
             <h1 className="font-display text-2xl leading-tight font-semibold tracking-tight">
               {aprobado ? '¡Lección completada!' : 'Lección terminada'}
@@ -402,7 +405,7 @@ export function ReproductorLeccion({
               Volver al panel
             </Button>
           </div>
-        </GlassCard>
+        </div>
         {guardandoProgreso ? <EstadoCarga titulo="Guardando tu progreso" /> : null}
         {errorProgreso ? (
           <EstadoError
@@ -809,7 +812,7 @@ export function ReproductorLeccion({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-40 border-b border-border/40 bg-background/80 backdrop-blur-xl transition-all duration-300">
+      <header className="sticky top-0 z-40 border-b border-border/40 bg-background transition-all duration-300">
         <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 py-3 sm:px-6">
           <Button
             variant="ghost"
@@ -820,13 +823,13 @@ export function ReproductorLeccion({
           >
             <XIcon />
           </Button>
-          <ProgressRing
+          <AnilloProgreso
             valor={((cursor + (resultado ? 1 : 0)) / total) * 100}
             tamano={44}
             grosor={5}
           >
             <span className="text-[0.7rem] font-semibold tabular-nums">{cursor + 1}</span>
-          </ProgressRing>
+          </AnilloProgreso>
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="truncate font-display text-sm font-semibold tracking-tight">
               {leccion.titulo}
@@ -844,7 +847,7 @@ export function ReproductorLeccion({
                 <BookOpenIcon />
                 <span className="hidden sm:inline">Ver gramática</span>
               </DialogTrigger>
-              <DialogContent className="max-h-[85dvh] overflow-y-auto rounded-3xl sm:max-w-lg">
+              <DialogContent className="max-h-[85dvh] overflow-y-auto rounded-xl sm:max-w-lg">
                 <DialogHeader>
                   <DialogTitle>Gramática de la lección</DialogTitle>
                   <DialogDescription>{leccion.regla.nombre}</DialogDescription>
@@ -861,20 +864,13 @@ export function ReproductorLeccion({
           <div
             role="status"
             className={cn(
-              'animate-entrada relative overflow-hidden rounded-3xl border p-4 shadow-flotante sm:p-5',
+              'animate-entrada rounded-xl border p-4 sm:p-5',
               resultado.correcto
                 ? 'border-success/40 bg-success/10'
                 : 'border-destructive/40 bg-destructive/10',
             )}
           >
-            <div className="pointer-events-none absolute -top-6 -right-4 opacity-20">
-              {resultado.correcto ? (
-                <Estrella className="size-16 text-success" />
-              ) : (
-                <Destello className="size-16 text-destructive" />
-              )}
-            </div>
-            <div className="relative flex items-start gap-3">
+            <div className="flex items-start gap-3">
               <span
                 className={cn(
                   'grid size-11 shrink-0 place-items-center rounded-2xl [&_svg]:size-6',
@@ -1019,7 +1015,7 @@ export function ReproductorLeccion({
           </div>
         ) : null}
       </main>
-      <footer className="sticky bottom-0 border-t border-border/40 bg-background/80 px-4 py-4 backdrop-blur-xl transition-all duration-300 sm:px-6">
+      <footer className="sticky bottom-0 border-t border-border/40 bg-background px-4 py-4 transition-all duration-300 sm:px-6">
         <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
           <span className="text-xs text-muted-foreground">
             Ejercicio {cursor + 1} de {total}

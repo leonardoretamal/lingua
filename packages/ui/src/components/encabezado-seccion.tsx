@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from 'cn'
 
-interface PropsSectionHeading {
+interface PropsEncabezadoSeccion {
   kicker?: string
   titulo: string
   descripcion?: string
@@ -10,14 +10,14 @@ interface PropsSectionHeading {
   className?: string
 }
 
-export function SectionHeading({
+export function EncabezadoSeccion({
   kicker,
   titulo,
   descripcion,
   accion,
   id,
   className,
-}: PropsSectionHeading) {
+}: PropsEncabezadoSeccion) {
   return (
     <div className={cn('flex flex-wrap items-end justify-between gap-4', className)}>
       <div className="flex flex-col gap-1.5">

@@ -1,6 +1,5 @@
-import { Destello, Estrella } from '@lingua/ui/components/stickers'
+import { CircleCheckIcon } from 'lucide-react'
 import { cn } from 'cn'
-import { PartyPopperIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 interface PropsEstadoExito {
@@ -14,20 +13,15 @@ export function EstadoExito({ titulo, descripcion, icono, className }: PropsEsta
   return (
     <div
       role="status"
-      className={cn(
-        'flex animate-celebrar flex-col items-center gap-3 px-6 py-8 text-center',
-        className,
-      )}
+      className={cn('flex flex-col items-center gap-3 px-6 py-8 text-center', className)}
     >
-      <span className="relative grid size-20 place-items-center rounded-3xl bg-success/15 text-success shadow-glow [&_svg]:size-8">
-        {icono ?? <PartyPopperIcon aria-hidden="true" />}
-        <Estrella className="absolute -top-1.5 -right-1.5 size-4 text-gold" />
-        <Destello className="absolute -bottom-1 -left-1.5 size-4 text-periwinkle" />
+      <span className="grid size-14 place-items-center rounded-xl bg-success/10 text-success [&_svg]:size-7">
+        {icono ?? <CircleCheckIcon aria-hidden="true" />}
       </span>
       <div className="flex flex-col gap-1">
-        <p className="font-display text-lg leading-tight font-semibold tracking-tight">{titulo}</p>
+        <p className="text-lg leading-tight font-semibold tracking-tight">{titulo}</p>
         {descripcion ? (
-          <p className="max-w-xs text-sm text-balance text-muted-foreground">{descripcion}</p>
+          <p className="max-w-sm text-sm text-balance text-muted-foreground">{descripcion}</p>
         ) : null}
       </div>
     </div>

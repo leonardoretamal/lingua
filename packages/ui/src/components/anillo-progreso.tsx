@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from 'cn'
 
-interface PropsProgressRing {
+interface PropsAnilloProgreso {
   valor: number
   tamano?: number
   grosor?: number
@@ -10,14 +10,14 @@ interface PropsProgressRing {
   className?: string
 }
 
-export function ProgressRing({
+export function AnilloProgreso({
   valor,
   tamano = 120,
   grosor = 10,
   etiqueta,
   children,
   className,
-}: PropsProgressRing) {
+}: PropsAnilloProgreso) {
   const seguro = Math.min(100, Math.max(0, valor))
   const centro = tamano / 2
   const radio = (tamano - grosor) / 2
@@ -29,7 +29,7 @@ export function ProgressRing({
 
   return (
     <div
-      data-slot="progress-ring"
+      data-slot="anillo-progreso"
       role="progressbar"
       aria-valuenow={Math.round(seguro)}
       aria-valuemin={0}

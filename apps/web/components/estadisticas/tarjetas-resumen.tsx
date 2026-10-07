@@ -1,5 +1,5 @@
 import { Revelar } from '@lingua/ui/components/revelar'
-import { StatCard } from '@lingua/ui/components/stat-card'
+import { TarjetaDato } from '@lingua/ui/components/tarjeta-dato'
 import { AwardIcon, FlameIcon, RepeatIcon, SparklesIcon, TargetIcon } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -62,7 +62,7 @@ export function TarjetasResumen({ estadisticas }: PropsTarjetasResumen) {
 
         return (
           <Revelar key={fila.etiqueta} retraso={indice * 0.05} className="h-full">
-            <StatCard
+            <TarjetaDato
               icono={<Icono aria-hidden="true" />}
               valor={fila.valor}
               etiqueta={fila.etiqueta}

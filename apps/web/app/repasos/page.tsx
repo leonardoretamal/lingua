@@ -1,9 +1,7 @@
 import { LIMITE_REPASOS_SESION } from '@lingua/config'
 import { Button } from '@lingua/ui/components/button'
+import { Card } from '@lingua/ui/components/card'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
-import { FondoMesh } from '@lingua/ui/components/fondo-mesh'
-import { GlassCard } from '@lingua/ui/components/glass-card'
-import { Grano } from '@lingua/ui/components/grano'
 import { Revelar } from '@lingua/ui/components/revelar'
 import { RepeatIcon } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -33,12 +31,10 @@ export default async function PaginaRepasos() {
 
   if (ejercicios.length === 0) {
     return (
-      <div className="relative flex min-h-dvh items-center justify-center overflow-hidden px-6 py-12">
-        <FondoMesh />
-        <Grano />
-        <Revelar className="relative w-full max-w-md">
-          <GlassCard className="flex flex-col items-center gap-5 p-6 text-center">
-            <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+      <div className="flex min-h-dvh items-center justify-center px-6 py-12">
+        <Revelar className="w-full max-w-md">
+          <Card className="flex flex-col items-center gap-5 rounded-xl border-border p-6 text-center shadow-sm ring-0">
+            <span className="text-xs font-semibold tracking-wide text-primary uppercase">
               Repasos
             </span>
             <EstadoVacio
@@ -53,7 +49,7 @@ export default async function PaginaRepasos() {
             >
               Volver al panel
             </Button>
-          </GlassCard>
+          </Card>
         </Revelar>
       </div>
     )

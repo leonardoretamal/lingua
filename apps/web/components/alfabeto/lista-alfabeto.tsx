@@ -1,7 +1,7 @@
 'use client'
 
 import { GRUPOS_ALFABETO } from '@lingua/config'
-import { GlassCard } from '@lingua/ui/components/glass-card'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { Revelar } from '@lingua/ui/components/revelar'
 
 import { TarjetaLetra } from './tarjeta-letra'
@@ -12,7 +12,7 @@ export function ListaAlfabeto() {
       {GRUPOS_ALFABETO.map((grupo) => (
         <section key={grupo.slug} className="flex flex-col gap-4">
           <Revelar>
-            <GlassCard className="flex flex-col gap-1 p-4">
+            <TarjetaSuperficie className="flex flex-col gap-1 p-4">
               <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
                 Grupo
               </span>
@@ -20,7 +20,7 @@ export function ListaAlfabeto() {
                 {grupo.titulo}
               </h2>
               <p className="text-sm text-muted-foreground">{grupo.descripcion}</p>
-            </GlassCard>
+            </TarjetaSuperficie>
           </Revelar>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {grupo.letras.map((letra, indiceLetra) => (

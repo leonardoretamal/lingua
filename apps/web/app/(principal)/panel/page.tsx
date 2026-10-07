@@ -1,14 +1,10 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 
-import { FondoMesh } from '@lingua/ui/components/fondo-mesh'
-import { Grano } from '@lingua/ui/components/grano'
-import { Mascota } from '@lingua/ui/components/mascota'
-import { PatronCoreano } from '@lingua/ui/components/patron-coreano'
-import { ProgressRing } from '@lingua/ui/components/progress-ring'
+import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
 import { Revelar } from '@lingua/ui/components/revelar'
-import { SectionHeading } from '@lingua/ui/components/section-heading'
-import { StatCard } from '@lingua/ui/components/stat-card'
+import { EncabezadoSeccion } from '@lingua/ui/components/encabezado-seccion'
+import { TarjetaDato } from '@lingua/ui/components/tarjeta-dato'
 import { BookCheckIcon, LayersIcon, RouteIcon } from 'lucide-react'
 
 import { MapaRecorridoNiveles } from '@/components/panel/mapa-niveles'
@@ -50,62 +46,49 @@ export default async function PaginaPanel() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <Revelar>
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-linear-to-br from-primary/12 via-card to-accent/40 p-6 shadow-flotante sm:p-7">
-          <FondoMesh className="z-0" />
-          <Grano />
-          <PatronCoreano className="pointer-events-none absolute -top-10 -right-10 z-0 size-48 text-primary opacity-[0.06]" />
-          <div className="relative z-10 flex items-start gap-4">
-            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-              <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-                Tu recorrido
-              </span>
-              <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight text-balance">
-                Hola, {sesion.user.name}
-              </h1>
-              <p className="max-w-md text-sm text-muted-foreground">
-                Toca cualquier nivel para ver sus unidades y continuar donde quedaste.
-              </p>
-            </div>
-            <Mascota
-              tamano={88}
-              expresion="feliz"
-              titulo="Mascota de Lingua"
-              className="hidden animate-flotar sm:block"
-            />
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-semibold tracking-wide text-primary uppercase">
+              Tu recorrido
+            </span>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Hola, {sesion.user.name}
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              Toca cualquier nivel para ver sus unidades y continuar donde quedaste.
+            </p>
           </div>
-          <div className="relative z-10 mt-6 flex items-center gap-5 rounded-2xl border border-border/60 bg-card/70 p-4 backdrop-blur-sm">
-            <ProgressRing valor={porcentaje} tamano={104} grosor={9}>
-              <span className="font-display text-2xl leading-none font-semibold">
-                {porcentaje}%
-              </span>
+          <div className="flex items-center gap-5 rounded-xl border border-border bg-card p-4 shadow-sm">
+            <AnilloProgreso valor={porcentaje} tamano={104} grosor={9}>
+              <span className="text-2xl leading-none font-semibold">{porcentaje}%</span>
               <span className="text-[0.65rem] text-muted-foreground">del curso</span>
-            </ProgressRing>
+            </AnilloProgreso>
             <p className="text-sm text-muted-foreground">
               Llevas <span className="font-medium text-foreground">{leccionesCompletadas}</span> de{' '}
               <span className="font-medium text-foreground">{leccionesTotales}</span> lecciones.
               Sigue así y desbloquea el siguiente nivel.
             </p>
           </div>
-        </section>
+        </div>
       </Revelar>
 
       <Revelar retraso={0.05}>
         <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-          <StatCard
+          <TarjetaDato
             icono={<RouteIcon aria-hidden="true" />}
             valor={codigoNivelActual}
             etiqueta="Nivel actual"
             tono="primary"
             className={TARJETA_ESTADISTICA}
           />
-          <StatCard
+          <TarjetaDato
             icono={<BookCheckIcon aria-hidden="true" />}
             valor={`${leccionesCompletadas}/${leccionesTotales}`}
             etiqueta="Lecciones hechas"
             tono="success"
             className={TARJETA_ESTADISTICA}
           />
-          <StatCard
+          <TarjetaDato
             icono={<LayersIcon aria-hidden="true" />}
             valor={`${nivelesCompletados}/${nivelesConContenido.length}`}
             etiqueta="Niveles"
@@ -117,7 +100,7 @@ export default async function PaginaPanel() {
 
       <div className="flex flex-col gap-4">
         <Revelar retraso={0.1}>
-          <SectionHeading
+          <EncabezadoSeccion
             id="mapa-recorrido"
             kicker="Mapa"
             titulo="Tu recorrido"

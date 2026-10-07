@@ -1,7 +1,7 @@
 import { XP_POR_MINUTO_META } from '@lingua/config'
 import { EstadoExito } from '@lingua/ui/components/estado-exito'
-import { GlassCard } from '@lingua/ui/components/glass-card'
-import { ProgressRing } from '@lingua/ui/components/progress-ring'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
+import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
 import { TargetIcon } from 'lucide-react'
 
 import { obtenerUsuarioXp, obtenerXpDeHoy } from '@/lib/panel'
@@ -22,7 +22,7 @@ export async function TarjetaMetaDiaria({ usuarioId }: PropsTarjetaMetaDiaria) {
   const faltante = Math.max(metaXp - xpHoy, 0)
 
   return (
-    <GlassCard className="flex h-full flex-col gap-4">
+    <TarjetaSuperficie className="flex h-full flex-col gap-4">
       <div className="flex items-center gap-3">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-primary">
           <TargetIcon className="size-5" aria-hidden="true" />
@@ -38,10 +38,10 @@ export async function TarjetaMetaDiaria({ usuarioId }: PropsTarjetaMetaDiaria) {
         <EstadoExito titulo="¡Meta diaria cumplida!" descripcion="Buen trabajo hoy. Sigue así." />
       ) : (
         <div className="flex flex-1 items-center gap-5 py-1">
-          <ProgressRing valor={porcentaje} tamano={104} grosor={9}>
+          <AnilloProgreso valor={porcentaje} tamano={104} grosor={9}>
             <span className="font-display text-2xl leading-none font-semibold">{xpHoy}</span>
             <span className="text-[0.65rem] text-muted-foreground">de {metaXp} XP</span>
-          </ProgressRing>
+          </AnilloProgreso>
           <div className="flex min-w-0 flex-col gap-1.5">
             <p className="text-sm text-muted-foreground">
               Meta: {metaDiariaMinutos} minutos al día
@@ -50,6 +50,6 @@ export async function TarjetaMetaDiaria({ usuarioId }: PropsTarjetaMetaDiaria) {
           </div>
         </div>
       )}
-    </GlassCard>
+    </TarjetaSuperficie>
   )
 }

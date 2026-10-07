@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@lingua/ui/components/button'
-import { GlassCard } from '@lingua/ui/components/glass-card'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { parseAsInteger, useQueryState } from 'nuqs'
 
@@ -18,7 +18,7 @@ export function PaginacionGramatica({ pagina, totalPaginas }: PropsPaginacionGra
   }
 
   return (
-    <GlassCard className="px-4 py-3">
+    <TarjetaSuperficie className="px-4 py-3">
       <nav className="flex items-center justify-center gap-3" aria-label="Paginación de reglas">
         <Button
           variant="outline"
@@ -44,6 +44,6 @@ export function PaginacionGramatica({ pagina, totalPaginas }: PropsPaginacionGra
           <ChevronRightIcon />
         </Button>
       </nav>
-    </GlassCard>
+    </TarjetaSuperficie>
   )
 }

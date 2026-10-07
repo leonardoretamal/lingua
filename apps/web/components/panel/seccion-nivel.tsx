@@ -1,7 +1,7 @@
 import type { NivelMapa } from '@/lib/panel'
 import { Badge } from '@lingua/ui/components/badge'
-import { GlassCard } from '@lingua/ui/components/glass-card'
-import { ProgressRing } from '@lingua/ui/components/progress-ring'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
+import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
 import { cn } from '@lingua/ui/lib/utils'
 import { CheckIcon, ChevronDownIcon, ClockIcon, LockIcon, PlayIcon } from 'lucide-react'
 
@@ -61,7 +61,7 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
   return (
     <details open={esActual} className="group">
       <summary className="list-none cursor-pointer [&::-webkit-details-marker]:hidden">
-        <GlassCard
+        <TarjetaSuperficie
           className={cn(
             'transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada',
             esActual && 'border-primary/60 shadow-glow',
@@ -69,7 +69,7 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
           )}
         >
           <div className="flex items-center gap-4">
-            <ProgressRing valor={porcentajeEntero} tamano={64} grosor={7}>
+            <AnilloProgreso valor={porcentajeEntero} tamano={64} grosor={7}>
               <span
                 className={cn(
                   'font-display text-lg leading-none font-semibold',
@@ -79,7 +79,7 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
               >
                 {nivel.nivelCefr}
               </span>
-            </ProgressRing>
+            </AnilloProgreso>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <h2 className="font-display text-lg leading-tight font-semibold tracking-tight">
@@ -101,7 +101,7 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
               aria-hidden="true"
             />
           </div>
-        </GlassCard>
+        </TarjetaSuperficie>
       </summary>
       <div className="mt-3 flex flex-col gap-4 pl-0.5">
         {sinContenido ? (

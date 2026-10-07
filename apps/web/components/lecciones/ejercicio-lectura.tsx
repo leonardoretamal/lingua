@@ -3,7 +3,7 @@
 import type { PayloadLectura, ValorTest } from '@lingua/types'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
-import { GlassCard } from '@lingua/ui/components/glass-card'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { cn } from '@lingua/ui/lib/utils'
 import { BookTextIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
@@ -56,7 +56,7 @@ export function EjercicioLectura({
 
   return (
     <div className="mx-auto flex w-full max-w-xl animate-entrada flex-col gap-5">
-      <GlassCard className="flex flex-col gap-4">
+      <TarjetaSuperficie className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
           <p className="inline-flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
             <BookTextIcon className="size-4 text-primary" aria-hidden="true" />
@@ -82,7 +82,7 @@ export function EjercicioLectura({
             ) : null}
           </div>
         ) : null}
-      </GlassCard>
+      </TarjetaSuperficie>
       {payload.preguntas.map((pregunta, indice) => (
         <div
           key={pregunta.id}

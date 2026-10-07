@@ -2,14 +2,11 @@
 
 import type { MetadataProveedorIa } from '@lingua/types'
 import { Button } from '@lingua/ui/components/button'
-import { GlassCard } from '@lingua/ui/components/glass-card'
-import { PatronCoreano } from '@lingua/ui/components/patron-coreano'
-import { ProgressRing } from '@lingua/ui/components/progress-ring'
+import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
 import { Revelar } from '@lingua/ui/components/revelar'
-import { Estrella } from '@lingua/ui/components/stickers'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
-import { CheckCircle2Icon, TriangleAlertIcon, TrophyIcon } from 'lucide-react'
+import { CheckCircle2Icon, SendIcon, TriangleAlertIcon, TrophyIcon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
@@ -80,11 +77,10 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
 
   if (reto.estado === 'completado') {
     return (
-      <GlassCard className="overflow-hidden p-0">
-        <div className="relative overflow-hidden border-b border-glass-border bg-linear-to-br from-primary/12 via-card to-accent/40 p-6">
-          <PatronCoreano className="pointer-events-none absolute -top-6 -right-6 size-32 text-primary opacity-[0.06]" />
-          <div className="relative flex items-center gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gold/20 text-gold-foreground dark:text-gold">
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
+        <div className="border-b border-border bg-muted/40 p-6">
+          <div className="flex items-center gap-3">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold/20 text-gold-foreground dark:text-gold">
               <TrophyIcon className="size-5" aria-hidden="true" />
             </span>
             <div className="flex flex-col gap-1">
@@ -100,8 +96,8 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
         </div>
         <div className="flex flex-col gap-4 p-6">
           {reto.puntaje !== null ? (
-            <div className="flex items-center gap-5 rounded-3xl border border-primary/20 bg-primary/5 p-4">
-              <ProgressRing
+            <div className="flex items-center gap-5 rounded-xl border border-border bg-muted/40 p-4">
+              <AnilloProgreso
                 valor={reto.puntaje}
                 tamano={96}
                 grosor={8}
@@ -111,7 +107,7 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
                 <span className="font-display text-2xl leading-none font-semibold tracking-tight">
                   {reto.puntaje}
                 </span>
-              </ProgressRing>
+              </AnilloProgreso>
               <div className="flex flex-col gap-1">
                 <span className="text-xs font-medium text-muted-foreground">Puntaje final</span>
                 <span className="font-display text-lg leading-snug font-semibold tracking-tight">
@@ -128,7 +124,7 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
               <li key={posicion}>
                 <Revelar
                   retraso={Math.min(posicion * 0.05, 0.25)}
-                  className="flex flex-col gap-2 rounded-2xl border border-border/60 bg-background/60 p-3 transition-all duration-300 hover:border-primary/40 hover:shadow-flotante"
+                  className="flex flex-col gap-2 rounded-xl border border-border/60 bg-background/60 p-3 transition-colors hover:border-primary/40"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-sm">{oracion.texto}</span>
@@ -154,16 +150,15 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
           {reto.resumen ? <p className="text-sm text-muted-foreground">{reto.resumen}</p> : null}
           {metadata ? <EtiquetaProveedorIa metadata={metadata} className="self-start" /> : null}
         </div>
-      </GlassCard>
+      </div>
     )
   }
 
   return (
-    <GlassCard className="overflow-hidden p-0">
-      <div className="relative overflow-hidden border-b border-glass-border bg-linear-to-br from-primary/12 via-card to-accent/40 p-6">
-        <PatronCoreano className="pointer-events-none absolute -top-6 -right-6 size-32 text-primary opacity-[0.06]" />
-        <div className="relative flex items-center gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gold/20 text-gold">
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="border-b border-border bg-muted/40 p-6">
+        <div className="flex items-center gap-3">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold/20 text-gold-foreground dark:text-gold">
             <TrophyIcon className="size-5" aria-hidden="true" />
           </span>
           <div className="flex flex-col gap-1">
@@ -182,7 +177,7 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
       <div className="flex flex-col gap-3 p-6">
         {oraciones.map((oracion, indice) => (
           <Revelar key={indice} retraso={Math.min(indice * 0.05, 0.25)}>
-            <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-background/60 p-2.5 transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30">
+            <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5 transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                 {indice + 1}
               </span>
@@ -200,14 +195,14 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
           </Revelar>
         ))}
         <Button
-          className="self-end rounded-full active:scale-[0.98]"
+          className="self-end rounded-full"
           disabled={enviar.cargando || !completo}
           onClick={() => void enviar.ejecutar()}
         >
-          <Estrella aria-hidden="true" />
+          <SendIcon aria-hidden="true" />
           {enviar.cargando ? 'Evaluando...' : 'Enviar reto'}
         </Button>
       </div>
-    </GlassCard>
+    </div>
   )
 }

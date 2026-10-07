@@ -1,9 +1,6 @@
-import { FondoMesh } from '@lingua/ui/components/fondo-mesh'
-import { GlassCard } from '@lingua/ui/components/glass-card'
-import { Grano } from '@lingua/ui/components/grano'
-import { PatronCoreano } from '@lingua/ui/components/patron-coreano'
+import { Card } from '@lingua/ui/components/card'
 import { Revelar } from '@lingua/ui/components/revelar'
-import { SectionHeading } from '@lingua/ui/components/section-heading'
+import { EncabezadoSeccion } from '@lingua/ui/components/encabezado-seccion'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 
@@ -39,25 +36,16 @@ export default async function PaginaEstadisticas() {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       <Revelar>
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-linear-to-br from-primary/12 via-card to-accent/40 p-6 shadow-flotante sm:p-7">
-          <FondoMesh className="z-0" />
-          <Grano />
-          <PatronCoreano className="pointer-events-none absolute -top-10 -right-10 z-0 size-48 text-primary opacity-[0.06]" />
-          <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-                Tu progreso
-              </span>
-              <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight text-balance">
-                Estadísticas
-              </h1>
-              <p className="max-w-xl text-sm text-muted-foreground">
-                Tu progreso de los últimos 30 días.
-              </p>
-            </div>
-            {puedeCompartir ? <BotonCompartir /> : null}
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-semibold tracking-wide text-primary uppercase">
+              Tu progreso
+            </span>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Estadísticas</h1>
+            <p className="text-sm text-muted-foreground">Tu progreso de los últimos 30 días.</p>
           </div>
-        </section>
+          {puedeCompartir ? <BotonCompartir /> : null}
+        </div>
       </Revelar>
 
       <TarjetasResumen estadisticas={estadisticas} />
@@ -72,14 +60,14 @@ export default async function PaginaEstadisticas() {
       </section>
 
       <Revelar retraso={0.15}>
-        <GlassCard className="flex flex-col gap-4 p-5">
-          <SectionHeading
+        <Card className="flex flex-col gap-4 rounded-xl border-border p-5 shadow-sm ring-0">
+          <EncabezadoSeccion
             kicker="Actividad"
             titulo="XP por día"
             descripcion="Actividad de los últimos 30 días."
           />
           <GraficaXp datos={xpPorDia} />
-        </GlassCard>
+        </Card>
       </Revelar>
 
       <ListaLogros logros={estadisticas.logros} />

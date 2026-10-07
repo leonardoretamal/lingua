@@ -16,7 +16,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import { Badge } from '@lingua/ui/components/badge'
-import { GlassCard } from '@lingua/ui/components/glass-card'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { cn } from '@lingua/ui/lib/utils'
 
 interface EnlaceNav {
@@ -44,7 +44,7 @@ export function NavPrincipal() {
   return (
     <>
       <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 py-6 pl-3 md:block">
-        <GlassCard className="flex h-full flex-col p-3">
+        <TarjetaSuperficie className="flex h-full flex-col p-3">
           <nav
             aria-label="Navegación principal"
             className="flex flex-1 flex-col gap-1 overflow-y-auto"
@@ -96,7 +96,7 @@ export function NavPrincipal() {
               )
             })}
           </nav>
-        </GlassCard>
+        </TarjetaSuperficie>
       </aside>
 
       <nav

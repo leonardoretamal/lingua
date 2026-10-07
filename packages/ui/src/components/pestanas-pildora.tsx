@@ -10,7 +10,7 @@ interface ItemPill<T extends string> {
   deshabilitado?: boolean
 }
 
-interface PropsPillTabs<T extends string> {
+interface PropsPestanasPildora<T extends string> {
   items: ItemPill<T>[]
   valor: T
   onCambio: (valor: T) => void
@@ -18,13 +18,13 @@ interface PropsPillTabs<T extends string> {
   className?: string
 }
 
-export function PillTabs<T extends string>({
+export function PestanasPildora<T extends string>({
   items,
   valor,
   onCambio,
   etiquetaAccesible,
   className,
-}: PropsPillTabs<T>) {
+}: PropsPestanasPildora<T>) {
   function manejarTeclado(event: KeyboardEvent<HTMLButtonElement>, indice: number) {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
       return
@@ -47,7 +47,7 @@ export function PillTabs<T extends string>({
 
   return (
     <div
-      data-slot="pill-tabs"
+      data-slot="pestanas-pildora"
       role="tablist"
       aria-label={etiquetaAccesible}
       className={cn(

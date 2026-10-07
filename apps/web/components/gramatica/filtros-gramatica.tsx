@@ -1,9 +1,9 @@
 'use client'
 
 import { NIVELES_CEFR } from '@lingua/config'
-import { GlassCard } from '@lingua/ui/components/glass-card'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { Input } from '@lingua/ui/components/input'
-import { PillTabs } from '@lingua/ui/components/pill-tabs'
+import { PestanasPildora } from '@lingua/ui/components/pestanas-pildora'
 import { SearchIcon } from 'lucide-react'
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
@@ -27,7 +27,7 @@ export function FiltrosGramatica() {
   )
 
   return (
-    <GlassCard className="flex flex-col gap-3 p-3 sm:p-4">
+    <TarjetaSuperficie className="flex flex-col gap-3 p-3 sm:p-4">
       <div className="relative">
         <SearchIcon
           className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
@@ -41,13 +41,13 @@ export function FiltrosGramatica() {
           className="h-10 rounded-xl pl-9 transition-all duration-200 hover:border-ring/40"
         />
       </div>
-      <PillTabs<NivelFiltro>
+      <PestanasPildora<NivelFiltro>
         items={ITEMS_NIVEL}
         valor={filtros.nivel}
         onCambio={(valor) => void setFiltros({ nivel: valor, pagina: 1 })}
         etiquetaAccesible="Filtrar por nivel"
         className="flex-wrap"
       />
-    </GlassCard>
+    </TarjetaSuperficie>
   )
 }

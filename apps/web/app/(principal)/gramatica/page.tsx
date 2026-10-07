@@ -1,12 +1,9 @@
 import type { NivelCEFR } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
+import { Card } from '@lingua/ui/components/card'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
-import { FondoMesh } from '@lingua/ui/components/fondo-mesh'
-import { GlassCard } from '@lingua/ui/components/glass-card'
-import { Grano } from '@lingua/ui/components/grano'
-import { PatronCoreano } from '@lingua/ui/components/patron-coreano'
 import { Revelar } from '@lingua/ui/components/revelar'
-import { SectionHeading } from '@lingua/ui/components/section-heading'
+import { EncabezadoSeccion } from '@lingua/ui/components/encabezado-seccion'
 import { and, asc, count, eq, ilike, isNull, or, type SQL } from 'drizzle-orm'
 import { BookOpenIcon, LockIcon, SparklesIcon } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -127,46 +124,39 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       <Revelar>
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-linear-to-br from-primary/12 via-card to-accent/40 p-6 shadow-flotante sm:p-7">
-          <FondoMesh className="z-0" />
-          <Grano />
-          <PatronCoreano className="pointer-events-none absolute -top-10 -right-10 z-0 size-48 text-primary opacity-[0.06]" />
-          <div className="relative z-10 flex flex-col gap-3">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-                Gramática coreana
-              </span>
-              <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight text-balance">
-                Gramática
-              </h1>
-              <p className="max-w-xl text-sm text-muted-foreground">
-                {preferencias.modoGramaticaProfunda
-                  ? 'Modo profundo: más ejemplos, comparaciones con inglés y chino, y el origen de cada regla.'
-                  : 'Todas las reglas del curso, con ejemplos y comparaciones.'}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline">Nivel alcanzado: {nivelAlcanzado}</Badge>
-              {preferencias.modoGramaticaProfunda ? (
-                <Badge variant="periwinkle">
-                  <SparklesIcon className="size-3" aria-hidden="true" />
-                  Modo profundo activo
-                </Badge>
-              ) : null}
-            </div>
-            {nivelSiguiente ? (
-              <div className="flex items-start gap-2 rounded-2xl border border-border/60 bg-card/70 px-3 py-2 backdrop-blur-sm">
-                <LockIcon
-                  className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-                  aria-hidden="true"
-                />
-                <p className="text-sm text-muted-foreground">
-                  {`Estás en el nivel ${nivelAlcanzado}. La gramática se desbloquea al avanzar de nivel: completa el nivel ${nivelAlcanzado} para ver la gramática de ${nivelSiguiente}.`}
-                </p>
-              </div>
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-semibold tracking-wide text-primary uppercase">
+              Gramática coreana
+            </span>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Gramática</h1>
+            <p className="text-sm text-muted-foreground">
+              {preferencias.modoGramaticaProfunda
+                ? 'Modo profundo: más ejemplos, comparaciones con inglés y chino, y el origen de cada regla.'
+                : 'Todas las reglas del curso, con ejemplos y comparaciones.'}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="outline">Nivel alcanzado: {nivelAlcanzado}</Badge>
+            {preferencias.modoGramaticaProfunda ? (
+              <Badge variant="periwinkle">
+                <SparklesIcon className="size-3" aria-hidden="true" />
+                Modo profundo activo
+              </Badge>
             ) : null}
           </div>
-        </section>
+          {nivelSiguiente ? (
+            <div className="flex items-start gap-2 rounded-xl border border-border bg-card px-3 py-2">
+              <LockIcon
+                className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <p className="text-sm text-muted-foreground">
+                {`Estás en el nivel ${nivelAlcanzado}. La gramática se desbloquea al avanzar de nivel: completa el nivel ${nivelAlcanzado} para ver la gramática de ${nivelSiguiente}.`}
+              </p>
+            </div>
+          ) : null}
+        </div>
       </Revelar>
       <Revelar retraso={0.05}>
         <FiltrosGramatica />
@@ -184,8 +174,8 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
         </>
       ) : (
         <Revelar retraso={0.05}>
-          <GlassCard className="flex flex-col gap-4">
-            <SectionHeading
+          <Card className="flex flex-col gap-4 rounded-xl border-border p-5 shadow-sm ring-0">
+            <EncabezadoSeccion
               kicker="Índice"
               titulo="Sin reglas todavía"
               descripcion="El contenido de gramática llega con las lecciones."
@@ -203,7 +193,7 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
               }
               icono={<BookOpenIcon aria-hidden="true" />}
             />
-          </GlassCard>
+          </Card>
         </Revelar>
       )}
     </div>

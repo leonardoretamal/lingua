@@ -1,9 +1,6 @@
 import { Button } from '@lingua/ui/components/button'
+import { Card } from '@lingua/ui/components/card'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
-import { FondoMesh } from '@lingua/ui/components/fondo-mesh'
-import { GlassCard } from '@lingua/ui/components/glass-card'
-import { Grano } from '@lingua/ui/components/grano'
-import { PatronCoreano } from '@lingua/ui/components/patron-coreano'
 import { Revelar } from '@lingua/ui/components/revelar'
 import { HeadphonesIcon } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -54,27 +51,19 @@ export default async function PaginaAudio({ searchParams }: PropsPaginaAudio) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
       <Revelar>
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-linear-to-br from-primary/12 via-card to-accent/40 p-6 shadow-flotante sm:p-7">
-          <FondoMesh className="z-0" />
-          <Grano />
-          <PatronCoreano className="pointer-events-none absolute -top-10 -right-10 z-0 size-48 text-primary opacity-[0.06]" />
-          <div className="relative z-10 flex flex-col gap-1.5">
-            <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-              Modo audio
-            </span>
-            <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight text-balance">
-              Escucha y practica
-            </h1>
-            <p className="max-w-xl text-sm text-muted-foreground">
-              Escucha las frases de una lección en bucle, ideal para practicar sin mirar la
-              pantalla.
-            </p>
-          </div>
-        </section>
+        <div className="flex flex-col gap-1">
+          <span className="text-xs font-semibold tracking-wide text-primary uppercase">
+            Modo audio
+          </span>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Escucha y practica</h1>
+          <p className="text-sm text-muted-foreground">
+            Escucha las frases de una lección en bucle, ideal para practicar sin mirar la pantalla.
+          </p>
+        </div>
       </Revelar>
       {disponibles.length > 0 ? (
         <Revelar retraso={0.06}>
-          <GlassCard className="p-4">
+          <Card className="rounded-xl border-border p-4 shadow-sm ring-0">
             <div className="flex flex-wrap gap-2">
               {disponibles.map((opcion) => (
                 <Button
@@ -89,14 +78,14 @@ export default async function PaginaAudio({ searchParams }: PropsPaginaAudio) {
                 </Button>
               ))}
             </div>
-          </GlassCard>
+          </Card>
         </Revelar>
       ) : null}
       <Revelar retraso={0.12}>
         {leccion && slug && leccion.frases.length > 0 ? (
           <ReproductorAudio titulo={leccion.titulo} leccionSlug={slug} frases={leccion.frases} />
         ) : (
-          <GlassCard className="flex flex-col items-center gap-4 text-center">
+          <Card className="flex flex-col items-center gap-4 rounded-xl border-border p-5 text-center shadow-sm ring-0">
             <EstadoVacio
               titulo="Sin frases disponibles"
               descripcion="Completa tus primeras lecciones para escuchar sus frases aquí."
@@ -111,7 +100,7 @@ export default async function PaginaAudio({ searchParams }: PropsPaginaAudio) {
                 </Button>
               }
             />
-          </GlassCard>
+          </Card>
         )}
       </Revelar>
     </div>

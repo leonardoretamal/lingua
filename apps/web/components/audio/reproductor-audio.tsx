@@ -3,7 +3,7 @@
 import { Button } from '@lingua/ui/components/button'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
 import { EtiquetaMotorVoz } from '@lingua/ui/components/etiqueta-motor-voz'
-import { GlassCard } from '@lingua/ui/components/glass-card'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { cn } from '@lingua/ui/lib/utils'
 import { HeadphonesIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from 'lucide-react'
 import { useRef } from 'react'
@@ -37,20 +37,20 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
 
   if (!frase) {
     return (
-      <GlassCard className="flex flex-col items-center gap-4 text-center">
+      <TarjetaSuperficie className="flex flex-col items-center gap-4 text-center">
         <EstadoVacio
           titulo="Sin frases"
           descripcion="Esta lección todavía no tiene frases para escuchar."
           icono={<HeadphonesIcon aria-hidden="true" />}
         />
-      </GlassCard>
+      </TarjetaSuperficie>
     )
   }
 
   const progreso = lector.total > 0 ? ((lector.indice + 1) / lector.total) * 100 : 0
 
   return (
-    <GlassCard className="flex flex-col gap-6">
+    <TarjetaSuperficie className="flex flex-col gap-6">
       <div className="flex flex-col items-center gap-1 text-center">
         <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
           Reproduciendo en bucle
@@ -140,6 +140,6 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
           <EtiquetaMotorVoz />
         </div>
       </div>
-    </GlassCard>
+    </TarjetaSuperficie>
   )
 }

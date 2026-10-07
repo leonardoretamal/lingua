@@ -1,5 +1,4 @@
-import { Mascota } from '@lingua/ui/components/mascota'
-import { Destello } from '@lingua/ui/components/stickers'
+import { InboxIcon } from 'lucide-react'
 import { cn } from 'cn'
 import type { ReactNode } from 'react'
 
@@ -19,20 +18,13 @@ export function EstadoVacio({ titulo, descripcion, icono, accion, className }: P
         className,
       )}
     >
-      <div className="relative">
-        {icono ? (
-          <span className="grid size-20 place-items-center rounded-3xl border border-border/60 bg-muted/60 text-muted-foreground shadow-flotante [&_svg]:size-7">
-            {icono}
-          </span>
-        ) : (
-          <Mascota tamano={96} expresion="normal" />
-        )}
-        <Destello className="absolute -top-1.5 -right-1.5 size-5 text-gold" />
-      </div>
+      <span className="grid size-14 place-items-center rounded-xl border border-border bg-muted text-muted-foreground [&_svg]:size-6">
+        {icono ?? <InboxIcon aria-hidden="true" />}
+      </span>
       <div className="flex flex-col gap-1.5">
-        <p className="font-display text-lg leading-tight font-semibold tracking-tight">{titulo}</p>
+        <p className="text-lg leading-tight font-semibold tracking-tight">{titulo}</p>
         {descripcion ? (
-          <p className="max-w-xs text-sm text-balance text-muted-foreground">{descripcion}</p>
+          <p className="max-w-sm text-sm text-balance text-muted-foreground">{descripcion}</p>
         ) : null}
       </div>
       {accion}

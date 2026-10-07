@@ -10,10 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@lingua/ui/components/card'
-import { FondoMesh } from '@lingua/ui/components/fondo-mesh'
-import { Grano } from '@lingua/ui/components/grano'
 import { Logo } from '@lingua/ui/components/logo'
-import { Mascota } from '@lingua/ui/components/mascota'
 
 import { FormularioRegistro } from '@/components/formulario-registro'
 import { obtenerSesion } from '@/lib/sesion'
@@ -30,10 +27,7 @@ export default async function PaginaRegistro() {
   }
 
   return (
-    <main className="relative flex min-h-dvh flex-col items-center justify-center gap-6 overflow-hidden px-4 py-10">
-      <FondoMesh />
-      <Grano className="opacity-[0.04]" />
-
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 px-4 py-10">
       <Link
         href="/"
         aria-label="Lingua, ir al inicio"
@@ -42,10 +36,9 @@ export default async function PaginaRegistro() {
         <Logo />
       </Link>
 
-      <Card variant="glass" className="w-full max-w-sm rounded-4xl">
+      <Card className="w-full max-w-sm rounded-xl border-border shadow-sm ring-0">
         <CardHeader className="items-center gap-3 text-center">
-          <Mascota tamano={72} expresion="feliz" titulo="Mascota de Lingua" />
-          <CardTitle className="font-display text-2xl">Crear cuenta</CardTitle>
+          <CardTitle className="text-2xl">Crear cuenta</CardTitle>
           <CardDescription>Empieza a aprender coreano desde cero.</CardDescription>
         </CardHeader>
         <CardContent>

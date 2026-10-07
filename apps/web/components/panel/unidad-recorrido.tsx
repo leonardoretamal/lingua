@@ -1,7 +1,7 @@
 import type { UnidadMapa } from '@/lib/panel'
 import { Badge } from '@lingua/ui/components/badge'
-import { GlassCard } from '@lingua/ui/components/glass-card'
-import { ProgressRing } from '@lingua/ui/components/progress-ring'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
+import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
 
 import { NodoGramatica } from './nodo-gramatica'
 import { NodoGramaticaLeccion } from './nodo-gramatica-leccion'
@@ -18,13 +18,13 @@ export function UnidadRecorrido({ unidad }: PropsUnidadRecorrido) {
 
   return (
     <section className="flex flex-col gap-3">
-      <GlassCard className="rounded-3xl p-4">
+      <TarjetaSuperficie className="rounded-3xl p-4">
         <div className="flex items-center gap-3.5">
-          <ProgressRing valor={porcentajeEntero} tamano={56} grosor={6}>
+          <AnilloProgreso valor={porcentajeEntero} tamano={56} grosor={6}>
             <span className="font-display text-sm leading-none font-semibold">
               {porcentajeEntero}%
             </span>
-          </ProgressRing>
+          </AnilloProgreso>
           <div className="min-w-0 flex-1">
             <h3 className="font-display text-base leading-snug font-semibold tracking-tight">
               {unidad.titulo}
@@ -39,7 +39,7 @@ export function UnidadRecorrido({ unidad }: PropsUnidadRecorrido) {
             {unidad.completadas} de {unidad.total}
           </Badge>
         </div>
-      </GlassCard>
+      </TarjetaSuperficie>
       <ol className="flex flex-col gap-2.5">
         {unidad.lecciones.map((leccion) =>
           leccion.esGramatica && leccion.regla ? (

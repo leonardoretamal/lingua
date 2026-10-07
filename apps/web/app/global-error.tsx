@@ -3,8 +3,6 @@
 import * as Sentry from '@sentry/nextjs'
 import { useEffect } from 'react'
 
-import { Mascota } from '@lingua/ui/components/mascota'
-
 interface PropsErrorGlobal {
   error: Error & { digest?: string }
   reset: () => void
@@ -32,14 +30,8 @@ export default function ErrorGlobal({ error, reset }: PropsErrorGlobal) {
             textAlign: 'center',
           }}
         >
-          <Mascota
-            tamano={96}
-            expresion="animo"
-            titulo="Mascota de Lingua"
-            className="animate-flotar"
-          />
           <div className="flex flex-col gap-2">
-            <h1 className="font-display text-2xl font-semibold tracking-tight">Algo salió mal</h1>
+            <h1 className="text-2xl font-bold tracking-tight">Algo salió mal</h1>
             <p className="max-w-sm text-sm text-balance text-muted-foreground">
               Ocurrió un error inesperado. Intenta de nuevo.
             </p>
@@ -47,7 +39,7 @@ export default function ErrorGlobal({ error, reset }: PropsErrorGlobal) {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-base font-medium text-primary-foreground shadow-glow transition-colors hover:bg-primary/90"
+            className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             style={{ border: 'none', cursor: 'pointer' }}
           >
             Reintentar

@@ -1,10 +1,8 @@
 import { Badge } from '@lingua/ui/components/badge'
-import { GlassCard } from '@lingua/ui/components/glass-card'
 import { Revelar } from '@lingua/ui/components/revelar'
-import { SectionHeading } from '@lingua/ui/components/section-heading'
-import { Estrella } from '@lingua/ui/components/stickers'
+import { EncabezadoSeccion } from '@lingua/ui/components/encabezado-seccion'
 import { cn } from '@lingua/ui/lib/utils'
-import { LockIcon } from 'lucide-react'
+import { AwardIcon, LockIcon } from 'lucide-react'
 
 import type { LogroEstadistica } from '@/lib/progreso'
 
@@ -16,8 +14,8 @@ export function ListaLogros({ logros }: PropsListaLogros) {
   const desbloqueados = logros.filter((logro) => logro.desbloqueado).length
 
   return (
-    <GlassCard className="flex flex-col gap-5">
-      <SectionHeading
+    <div className="flex flex-col gap-5 rounded-xl border border-border bg-card p-5">
+      <EncabezadoSeccion
         kicker="Progreso"
         titulo="Logros"
         descripcion="Se desbloquean al practicar."
@@ -33,10 +31,8 @@ export function ListaLogros({ logros }: PropsListaLogros) {
             <Revelar retraso={indice * 0.05} className="h-full">
               <div
                 className={cn(
-                  'flex h-full items-start gap-3 rounded-2xl border p-4 transition-all duration-300',
-                  logro.desbloqueado
-                    ? 'border-gold/40 bg-gold/10 hover:-translate-y-0.5 hover:shadow-flotante'
-                    : 'border-border/60 bg-muted/40',
+                  'flex h-full items-start gap-3 rounded-xl border p-4 transition-colors',
+                  logro.desbloqueado ? 'border-border bg-card' : 'border-border/60 bg-muted/40',
                 )}
               >
                 <span
@@ -48,7 +44,7 @@ export function ListaLogros({ logros }: PropsListaLogros) {
                   )}
                 >
                   {logro.desbloqueado ? (
-                    <Estrella className="size-4" />
+                    <AwardIcon className="size-4" aria-hidden="true" />
                   ) : (
                     <LockIcon className="size-4" aria-hidden="true" />
                   )}
@@ -71,6 +67,6 @@ export function ListaLogros({ logros }: PropsListaLogros) {
           </li>
         ))}
       </ul>
-    </GlassCard>
+    </div>
   )
 }

@@ -1,5 +1,5 @@
-import { GlassCard } from '@lingua/ui/components/glass-card'
-import { ProgressRing } from '@lingua/ui/components/progress-ring'
+import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
+import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
 import { SnowflakeIcon } from 'lucide-react'
 
 import { CONGELADAS_POR_MES } from '@/lib/progreso'
@@ -12,7 +12,7 @@ export function TarjetaCongeladas({ congeladas }: PropsTarjetaCongeladas) {
   const porcentaje = Math.min(100, Math.max(0, (congeladas / CONGELADAS_POR_MES) * 100))
 
   return (
-    <GlassCard className="flex h-full flex-col gap-5">
+    <TarjetaSuperficie className="flex h-full flex-col gap-5">
       <div className="flex items-center gap-3">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-periwinkle/15 text-periwinkle">
           <SnowflakeIcon className="size-5" aria-hidden="true" />
@@ -27,7 +27,7 @@ export function TarjetaCongeladas({ congeladas }: PropsTarjetaCongeladas) {
         </div>
       </div>
       <div className="flex flex-1 items-center gap-4">
-        <ProgressRing
+        <AnilloProgreso
           valor={porcentaje}
           tamano={92}
           grosor={8}
@@ -37,11 +37,11 @@ export function TarjetaCongeladas({ congeladas }: PropsTarjetaCongeladas) {
           <span className="font-display text-xl leading-none font-semibold tracking-tight">
             {congeladas}/{CONGELADAS_POR_MES}
           </span>
-        </ProgressRing>
+        </AnilloProgreso>
         <p className="text-sm text-muted-foreground">
           Se recargan cada mes para proteger tu constancia.
         </p>
       </div>
-    </GlassCard>
+    </TarjetaSuperficie>
   )
 }
