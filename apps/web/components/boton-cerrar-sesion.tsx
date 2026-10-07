@@ -1,5 +1,6 @@
 'use client'
 
+import { LogOut } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 
@@ -38,8 +39,16 @@ export function BotonCerrarSesion() {
   }
 
   return (
-    <Button variant="outline" size="sm" disabled={cargando} onClick={manejarCierre}>
-      {cargando ? 'Saliendo...' : 'Cerrar sesión'}
+    <Button
+      variant="ghost"
+      size="sm"
+      className="rounded-full text-muted-foreground hover:text-foreground"
+      aria-label="Cerrar sesión"
+      disabled={cargando}
+      onClick={manejarCierre}
+    >
+      <LogOut className="size-4 sm:hidden" aria-hidden="true" />
+      <span className="hidden sm:inline">{cargando ? 'Saliendo...' : 'Cerrar sesión'}</span>
     </Button>
   )
 }

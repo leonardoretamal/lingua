@@ -12,37 +12,50 @@ export async function Encabezado() {
   const sesion = await obtenerSesion()
 
   return (
-    <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-border/60 bg-background/80 px-4 py-3 backdrop-blur-md sm:px-6">
-      <Link href="/" aria-label="Lingua, ir al inicio">
-        <Logo />
-      </Link>
-      <div className="flex items-center gap-2">
-        {sesion ? (
-          <>
-            <span className="hidden max-w-40 truncate text-sm text-muted-foreground sm:inline">
-              {sesion.user.name}
-            </span>
-            <Button size="sm" nativeButton={false} render={<Link href="/panel" />}>
-              Ir a la app
-            </Button>
-            <BotonCerrarSesion />
-          </>
-        ) : (
-          <>
-            <Button
-              variant="ghost"
-              size="sm"
-              nativeButton={false}
-              render={<Link href="/iniciar-sesion" />}
-            >
-              Iniciar sesión
-            </Button>
-            <Button size="sm" nativeButton={false} render={<Link href="/registro" />}>
-              Crear cuenta
-            </Button>
-          </>
-        )}
-        <BotonTema />
+    <header className="sticky top-0 z-40 border-b border-border/50 bg-background/70 backdrop-blur-xl">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" aria-label="Lingua, ir al inicio" className="shrink-0">
+          <Logo />
+        </Link>
+        <div className="flex items-center gap-2">
+          {sesion ? (
+            <>
+              <span className="hidden max-w-40 truncate text-sm text-muted-foreground sm:inline">
+                {sesion.user.name}
+              </span>
+              <Button
+                size="sm"
+                className="rounded-full shadow-flotante"
+                nativeButton={false}
+                render={<Link href="/panel" />}
+              >
+                Ir a la app
+              </Button>
+              <BotonCerrarSesion />
+            </>
+          ) : (
+            <>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="rounded-full"
+                nativeButton={false}
+                render={<Link href="/iniciar-sesion" />}
+              >
+                Iniciar sesión
+              </Button>
+              <Button
+                size="sm"
+                className="rounded-full shadow-flotante"
+                nativeButton={false}
+                render={<Link href="/registro" />}
+              >
+                Crear cuenta
+              </Button>
+            </>
+          )}
+          <BotonTema />
+        </div>
       </div>
     </header>
   )

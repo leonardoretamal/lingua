@@ -18,7 +18,14 @@ export function BotonTema() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="ghost" size="icon" aria-label="Cambiar tema" />}
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Cambiar tema"
+            className="rounded-full text-muted-foreground hover:text-foreground"
+          />
+        }
       >
         <Sun className="size-4 dark:hidden" />
         <Moon className="hidden size-4 dark:block" />

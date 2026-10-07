@@ -23,9 +23,11 @@ export default async function LayoutPrincipal({ children }: PropsLayoutPrincipal
       <EncabezadoPrincipal usuarioId={sesion.user.id} nombre={sesion.user.name} />
       <div className="flex flex-1">
         <NavPrincipal />
-        <main className="min-w-0 flex-1 px-4 pb-28 pt-6 sm:px-6 md:pb-10">{children}</main>
+        <main className="min-w-0 flex-1 px-4 pt-6 pb-32 sm:px-6 md:pb-12 lg:px-8">
+          <div className="mx-auto w-full max-w-6xl">{children}</div>
+        </main>
       </div>
-      <footer className="border-t px-6 py-4 pb-24 text-center text-xs text-muted-foreground md:pb-4">
+      <footer className="hidden border-t border-border/50 px-6 py-4 text-center text-xs text-muted-foreground md:block">
         Lingua
       </footer>
     </div>

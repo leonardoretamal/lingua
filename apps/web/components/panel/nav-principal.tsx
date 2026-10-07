@@ -16,6 +16,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import { Badge } from '@lingua/ui/components/badge'
+import { GlassCard } from '@lingua/ui/components/glass-card'
 import { cn } from '@lingua/ui/lib/utils'
 
 interface EnlaceNav {
@@ -42,8 +43,67 @@ export function NavPrincipal() {
 
   return (
     <>
-      <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-60 shrink-0 border-r px-3 py-6 md:block">
-        <nav aria-label="Navegación principal" className="flex flex-col gap-1">
+      <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 py-6 pl-3 md:block">
+        <GlassCard className="flex h-full flex-col p-3">
+          <nav
+            aria-label="Navegación principal"
+            className="flex flex-1 flex-col gap-1 overflow-y-auto"
+          >
+            {ENLACES.map((enlace) => {
+              const activo = ruta.startsWith(enlace.href)
+
+              if (!enlace.disponible) {
+                return (
+                  <span
+                    key={enlace.href}
+                    aria-disabled="true"
+                    className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-muted-foreground"
+                  >
+                    <enlace.icono className="size-4" aria-hidden="true" />
+                    {enlace.etiqueta}
+                    <Badge variant="outline" className="ml-auto">
+                      Pronto
+                    </Badge>
+                  </span>
+                )
+              }
+
+              return (
+                <Link
+                  key={enlace.href}
+                  href={enlace.href}
+                  aria-current={activo ? 'page' : undefined}
+                  className={cn(
+                    'group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
+                    activo
+                      ? 'bg-primary text-primary-foreground shadow-flotante'
+                      : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground',
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'grid size-7 shrink-0 place-items-center rounded-xl transition-colors',
+                      activo
+                        ? 'bg-primary-foreground/15'
+                        : 'bg-secondary/70 group-hover:bg-background',
+                    )}
+                  >
+                    <enlace.icono className="size-4" />
+                  </span>
+                  {enlace.etiqueta}
+                </Link>
+              )
+            })}
+          </nav>
+        </GlassCard>
+      </aside>
+
+      <nav
+        aria-label="Navegación principal móvil"
+        className="fixed inset-x-3 bottom-3 z-50 md:hidden"
+      >
+        <div className="flex items-center gap-0.5 overflow-x-auto rounded-full border border-glass-border bg-glass/85 px-1.5 py-1.5 shadow-elevada backdrop-blur-xl [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {ENLACES.map((enlace) => {
             const activo = ruta.startsWith(enlace.href)
 
@@ -52,13 +112,10 @@ export function NavPrincipal() {
                 <span
                   key={enlace.href}
                   aria-disabled="true"
-                  className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground"
+                  className="flex min-w-14 shrink-0 grow basis-16 flex-col items-center gap-1 rounded-2xl px-2 py-1.5 text-[0.65rem] font-medium text-muted-foreground"
                 >
-                  <enlace.icono className="size-4" aria-hidden="true" />
+                  <enlace.icono className="size-5" aria-hidden="true" />
                   {enlace.etiqueta}
-                  <Badge variant="outline" className="ml-auto">
-                    Pronto
-                  </Badge>
                 </span>
               )
             }
@@ -69,54 +126,16 @@ export function NavPrincipal() {
                 href={enlace.href}
                 aria-current={activo ? 'page' : undefined}
                 className={cn(
-                  'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                  activo
-                    ? 'bg-secondary text-secondary-foreground'
-                    : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
+                  'flex min-w-14 shrink-0 grow basis-16 flex-col items-center gap-1 rounded-2xl px-2 py-1.5 text-[0.65rem] font-medium transition-colors',
+                  activo ? 'bg-primary/12 text-primary' : 'text-muted-foreground',
                 )}
               >
-                <enlace.icono className="size-4" aria-hidden="true" />
+                <enlace.icono className="size-5" aria-hidden="true" />
                 {enlace.etiqueta}
               </Link>
             )
           })}
-        </nav>
-      </aside>
-      <nav
-        aria-label="Navegación principal móvil"
-        className="fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t bg-background/95 px-2 backdrop-blur md:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {ENLACES.map((enlace) => {
-          const activo = ruta.startsWith(enlace.href)
-
-          if (!enlace.disponible) {
-            return (
-              <span
-                key={enlace.href}
-                aria-disabled="true"
-                className="flex min-w-16 shrink-0 grow basis-20 flex-col items-center gap-1 py-2 text-xs text-muted-foreground"
-              >
-                <enlace.icono className="size-5" aria-hidden="true" />
-                {enlace.etiqueta}
-              </span>
-            )
-          }
-
-          return (
-            <Link
-              key={enlace.href}
-              href={enlace.href}
-              aria-current={activo ? 'page' : undefined}
-              className={cn(
-                'flex min-w-16 shrink-0 grow basis-20 flex-col items-center gap-1 py-2 text-xs font-medium transition-colors',
-                activo ? 'text-primary' : 'text-muted-foreground',
-              )}
-            >
-              <enlace.icono className="size-5" aria-hidden="true" />
-              {enlace.etiqueta}
-            </Link>
-          )
-        })}
+        </div>
       </nav>
     </>
   )
