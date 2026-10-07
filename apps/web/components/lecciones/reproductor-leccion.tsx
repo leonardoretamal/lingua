@@ -22,15 +22,23 @@ import {
 } from '@lingua/ui/components/dialog'
 import { EstadoCarga } from '@lingua/ui/components/estado-carga'
 import { EstadoError } from '@lingua/ui/components/estado-error'
-import { EstadoExito } from '@lingua/ui/components/estado-exito'
+import { GlassCard } from '@lingua/ui/components/glass-card'
+import { Mascota } from '@lingua/ui/components/mascota'
+import { ProgressRing } from '@lingua/ui/components/progress-ring'
+import { Confeti, Destello, Estrella } from '@lingua/ui/components/stickers'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
-import { BookOpenIcon, MessageSquareWarningIcon, XIcon } from 'lucide-react'
+import {
+  BookOpenIcon,
+  CircleCheckIcon,
+  CircleXIcon,
+  MessageSquareWarningIcon,
+  XIcon,
+} from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
-import { BarraProgreso } from '@/components/panel/barra-progreso'
 import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from '@/lib/correctores'
 import { refutarCorreccion, solicitarCorreccion, solicitarDiagnostico } from '@/lib/ia/cliente'
 import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
@@ -249,12 +257,19 @@ export function ReproductorLeccion({
   if (total === 0) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="text-sm text-muted-foreground">
-          Esta lección todavía no tiene ejercicios disponibles.
-        </p>
-        <Button nativeButton={false} render={<Link href="/panel" />}>
-          Volver al panel
-        </Button>
+        <GlassCard className="flex w-full max-w-sm animate-entrada flex-col items-center gap-4 p-7">
+          <Mascota tamano={80} expresion="animo" titulo="Sin ejercicios" />
+          <p className="text-sm text-muted-foreground">
+            Esta lección todavía no tiene ejercicios disponibles.
+          </p>
+          <Button
+            className="rounded-full px-6"
+            nativeButton={false}
+            render={<Link href="/panel" />}
+          >
+            Volver al panel
+          </Button>
+        </GlassCard>
       </div>
     )
   }
@@ -271,16 +286,123 @@ export function ReproductorLeccion({
       .map((item) => NOMBRES_EJERCICIO_REPASO[item.tipo] ?? item.tipo)
 
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-6 px-6">
-        <EstadoExito
-          titulo={aprobado ? '¡Lección completada!' : 'Lección terminada'}
-          descripcion={`Puntaje: ${puntaje} de 100`}
-        />
-        {!aprobado ? (
-          <p className="max-w-sm text-center text-sm text-muted-foreground">
-            Necesitas 80 para aprobar. Puedes repetirla cuando quieras.
-          </p>
-        ) : null}
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-5 px-5 py-10">
+        <GlassCard className="flex w-full max-w-md animate-celebrar flex-col items-center gap-5 p-7 text-center">
+          <div className="pointer-events-none absolute -top-3 -right-2 opacity-60">
+            <Confeti className="size-10 text-gold" />
+          </div>
+          <ProgressRing valor={puntaje} tamano={148} grosor={13}>
+            <span className="font-display text-3xl leading-none font-semibold tracking-tight">
+              {puntaje}
+            </span>
+            <span className="text-xs text-muted-foreground">de 100</span>
+          </ProgressRing>
+          <Mascota
+            tamano={92}
+            expresion={aprobado ? 'feliz' : 'animo'}
+            titulo={aprobado ? 'Lección aprobada' : 'Sigue practicando'}
+          />
+          <div className="flex flex-col gap-1">
+            <h1 className="font-display text-2xl leading-tight font-semibold tracking-tight">
+              {aprobado ? '¡Lección completada!' : 'Lección terminada'}
+            </h1>
+            <p className="text-sm text-balance text-muted-foreground">
+              {aprobado
+                ? 'Superaste la meta de 80 puntos.'
+                : 'Necesitas 80 para aprobar. Puedes repetirla cuando quieras.'}
+            </p>
+          </div>
+          {resumen ? (
+            <div className="flex flex-col items-center gap-2 text-sm">
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {modo === 'repaso' ? (
+                  <Badge variant="periwinkle">
+                    {resumen.tarjetasActualizadas} tarjetas repasadas
+                  </Badge>
+                ) : (
+                  <Badge variant="gold">+{resumen.xpGanado} XP</Badge>
+                )}
+                <Badge variant="outline">
+                  {resumen.racha} {resumen.racha === 1 ? 'día' : 'días'} de racha
+                </Badge>
+                <Badge variant="outline">Nivel {resumen.nivel}</Badge>
+                {resumen.congeladaUsada ? (
+                  <Badge variant="success">Racha congelada usada</Badge>
+                ) : null}
+              </div>
+              {modo === 'leccion' ? (
+                <span className="text-xs text-muted-foreground">
+                  {resumen.tarjetasActualizadas} tarjetas programadas para repaso
+                </span>
+              ) : null}
+              {resumen.logros.length > 0 ? (
+                <span className="text-xs text-muted-foreground">
+                  Logros: {resumen.logros.map((logro) => logro.nombre).join(', ')}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
+          {modo === 'leccion' && leccion.siguiente ? (
+            <p className="text-sm text-muted-foreground">
+              Siguiente: <span className="text-foreground">{leccion.siguiente.titulo}</span>
+            </p>
+          ) : null}
+          {modo === 'repaso' && titulosRepasados.length > 0 ? (
+            <div className="flex max-w-md flex-col gap-1 text-center text-sm text-muted-foreground">
+              <p className="font-medium text-foreground">
+                {titulosRepasados.length === 1
+                  ? 'Volviste a practicar hasta dominarlo:'
+                  : 'Volviste a practicar hasta dominarlos:'}
+              </p>
+              <p>{titulosRepasados.join(', ')}</p>
+            </div>
+          ) : null}
+          <div className="flex flex-wrap justify-center gap-2">
+            {modo === 'leccion' && leccion.siguiente ? (
+              <Button
+                className="rounded-full px-6"
+                nativeButton={false}
+                render={<Link href={`/lecciones/${leccion.siguiente.slug}`} />}
+              >
+                Siguiente lección
+              </Button>
+            ) : null}
+            {modo === 'leccion' ? (
+              <Button
+                variant="outline"
+                className="rounded-full"
+                onClick={() => {
+                  setCola(leccion.ejercicios.map((_, posicion) => posicion))
+                  setCursor(0)
+                  setIntentos({})
+                  setDiagnostico(null)
+                  setCargandoDiagnostico(false)
+                  setValor(null)
+                  setValores([])
+                  setResultado(null)
+                  setResultados([])
+                  setDetalle(null)
+                  setMetadata(null)
+                  setResumen(null)
+                  setErrorProgreso(false)
+                  guardadoRef.current = false
+                  setReinicio((actual) => actual + 1)
+                  setCompletado(false)
+                }}
+              >
+                Repetir lección
+              </Button>
+            ) : null}
+            <Button
+              variant={modo === 'leccion' && leccion.siguiente ? 'outline' : 'default'}
+              className="rounded-full"
+              nativeButton={false}
+              render={<Link href="/panel" />}
+            >
+              Volver al panel
+            </Button>
+          </div>
+        </GlassCard>
         {guardandoProgreso ? <EstadoCarga titulo="Guardando tu progreso" /> : null}
         {errorProgreso ? (
           <EstadoError
@@ -289,85 +411,6 @@ export function ReproductorLeccion({
             onReintentar={() => void guardarProgreso()}
           />
         ) : null}
-        {resumen ? (
-          <div className="flex max-w-md flex-wrap items-center justify-center gap-2 text-sm">
-            {modo === 'repaso' ? (
-              <Badge variant="secondary">{resumen.tarjetasActualizadas} tarjetas repasadas</Badge>
-            ) : (
-              <Badge variant="secondary">+{resumen.xpGanado} XP</Badge>
-            )}
-            <Badge variant="outline">
-              {resumen.racha} {resumen.racha === 1 ? 'día' : 'días'} de racha
-            </Badge>
-            <Badge variant="outline">Nivel {resumen.nivel}</Badge>
-            {resumen.congeladaUsada ? <Badge variant="outline">Racha congelada usada</Badge> : null}
-            {modo === 'leccion' ? (
-              <span className="text-muted-foreground">
-                {resumen.tarjetasActualizadas} tarjetas programadas para repaso
-              </span>
-            ) : null}
-            {resumen.logros.length > 0 ? (
-              <span className="text-muted-foreground">
-                Logros: {resumen.logros.map((logro) => logro.nombre).join(', ')}
-              </span>
-            ) : null}
-          </div>
-        ) : null}
-        {modo === 'leccion' && leccion.siguiente ? (
-          <p className="text-sm text-muted-foreground">Siguiente: {leccion.siguiente.titulo}</p>
-        ) : null}
-        {modo === 'repaso' && titulosRepasados.length > 0 ? (
-          <div className="flex max-w-md flex-col gap-1 text-center text-sm text-muted-foreground">
-            <p className="font-medium text-foreground">
-              {titulosRepasados.length === 1
-                ? 'Volviste a practicar hasta dominarlo:'
-                : 'Volviste a practicar hasta dominarlos:'}
-            </p>
-            <p>{titulosRepasados.join(', ')}</p>
-          </div>
-        ) : null}
-        <div className="flex flex-wrap justify-center gap-2">
-          {modo === 'leccion' && leccion.siguiente ? (
-            <Button
-              nativeButton={false}
-              render={<Link href={`/lecciones/${leccion.siguiente.slug}`} />}
-            >
-              Siguiente lección
-            </Button>
-          ) : null}
-          {modo === 'leccion' ? (
-            <Button
-              variant="outline"
-              onClick={() => {
-                setCola(leccion.ejercicios.map((_, posicion) => posicion))
-                setCursor(0)
-                setIntentos({})
-                setDiagnostico(null)
-                setCargandoDiagnostico(false)
-                setValor(null)
-                setValores([])
-                setResultado(null)
-                setResultados([])
-                setDetalle(null)
-                setMetadata(null)
-                setResumen(null)
-                setErrorProgreso(false)
-                guardadoRef.current = false
-                setReinicio((actual) => actual + 1)
-                setCompletado(false)
-              }}
-            >
-              Repetir lección
-            </Button>
-          ) : null}
-          <Button
-            variant={modo === 'leccion' && leccion.siguiente ? 'outline' : 'default'}
-            nativeButton={false}
-            render={<Link href="/panel" />}
-          >
-            Volver al panel
-          </Button>
-        </div>
       </div>
     )
   }
@@ -766,30 +809,42 @@ export function ReproductorLeccion({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-40 border-b bg-background/95 px-4 py-3 backdrop-blur transition-all duration-300 sm:px-6">
-        <div className="mx-auto flex w-full max-w-3xl items-center gap-3">
+      <header className="sticky top-0 z-40 border-b border-border/40 bg-background/80 backdrop-blur-xl transition-all duration-300">
+        <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 py-3 sm:px-6">
           <Button
             variant="ghost"
             size="icon"
+            className="rounded-full"
             nativeButton={false}
             render={<Link href="/panel" aria-label="Salir de la lección" />}
           >
             <XIcon />
           </Button>
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="truncate text-sm font-medium">{leccion.titulo}</span>
-              <span className="shrink-0 text-xs text-muted-foreground">{NOMBRES_FASE[fase]}</span>
-            </div>
-            <BarraProgreso progreso={(cursor + (resultado ? 1 : 0)) / total} className="h-1.5" />
+          <ProgressRing
+            valor={((cursor + (resultado ? 1 : 0)) / total) * 100}
+            tamano={44}
+            grosor={5}
+          >
+            <span className="text-[0.7rem] font-semibold tabular-nums">{cursor + 1}</span>
+          </ProgressRing>
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="truncate font-display text-sm font-semibold tracking-tight">
+              {leccion.titulo}
+            </span>
+            <span className="text-xs text-muted-foreground">{NOMBRES_FASE[fase]}</span>
           </div>
+          <Badge variant="periwinkle" className="hidden sm:inline-flex">
+            {cursor + 1} de {total}
+          </Badge>
           {leccion.regla ? (
             <Dialog>
-              <DialogTrigger render={<Button variant="outline" size="sm" />}>
+              <DialogTrigger
+                render={<Button variant="outline" size="sm" className="rounded-full" />}
+              >
                 <BookOpenIcon />
                 <span className="hidden sm:inline">Ver gramática</span>
               </DialogTrigger>
-              <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-lg">
+              <DialogContent className="max-h-[85dvh] overflow-y-auto rounded-3xl sm:max-w-lg">
                 <DialogHeader>
                   <DialogTitle>Gramática de la lección</DialogTitle>
                   <DialogDescription>{leccion.regla.nombre}</DialogDescription>
@@ -800,153 +855,188 @@ export function ReproductorLeccion({
           ) : null}
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
+      <main className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-4 py-8 sm:px-6">
         {renderizarEjercicio(ejercicio)}
         {resultado ? (
           <div
             role="status"
             className={cn(
-              'rounded-2xl border p-3 text-sm transition-colors duration-200',
+              'animate-entrada relative overflow-hidden rounded-3xl border p-4 shadow-flotante sm:p-5',
               resultado.correcto
                 ? 'border-success/40 bg-success/10'
                 : 'border-destructive/40 bg-destructive/10',
             )}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p
-                className={cn(
-                  'font-medium',
-                  resultado.correcto ? 'text-success' : 'text-destructive',
-                )}
-              >
-                {resultado.correcto ? '¡Correcto!' : 'No es correcto todavía'}
-              </p>
-              <span className="text-xs text-muted-foreground">Puntaje: {resultado.puntaje}</span>
+            <div className="pointer-events-none absolute -top-6 -right-4 opacity-20">
+              {resultado.correcto ? (
+                <Estrella className="size-16 text-success" />
+              ) : (
+                <Destello className="size-16 text-destructive" />
+              )}
             </div>
-            {detalle?.tipo === 'correccion' ? (
-              <div className="mt-2 flex flex-col gap-2">
-                <div className="flex items-start justify-between gap-2">
-                  <p className="font-medium">{detalle.datos.correction}</p>
-                  {detalle.datos.correction ? (
-                    <BotonAudio
-                      texto={detalle.datos.correction}
-                      etiqueta="Reproducir la corrección"
-                    />
-                  ) : null}
-                </div>
-                <p className="text-muted-foreground">{detalle.datos.feedback}</p>
-                {detalle.datos.explanation ? (
-                  <p className="text-xs text-muted-foreground">{detalle.datos.explanation}</p>
-                ) : null}
-                {detalle.datos.grammarRuleApplied ? (
-                  <p className="text-xs">Regla aplicada: {detalle.datos.grammarRuleApplied}</p>
-                ) : null}
-                {detalle.datos.nextHint ? (
-                  <p className="text-xs text-muted-foreground">Pista: {detalle.datos.nextHint}</p>
-                ) : null}
-                {metadata ? (
-                  <EtiquetaProveedorIa metadata={metadata} className="self-start" />
-                ) : null}
-              </div>
-            ) : null}
-            {detalle?.tipo === 'test' ? (
-              <div className="mt-2 flex flex-col gap-2">
-                <p className="text-muted-foreground">{detalle.datos.resumen}</p>
-                <ul className="flex flex-col gap-1 text-xs">
-                  {detalle.datos.preguntas.map((pregunta, posicion) => (
-                    <li key={pregunta.id} className="flex gap-2">
-                      <span
-                        className={cn(
-                          'shrink-0 font-medium',
-                          pregunta.correcto ? 'text-success' : 'text-destructive',
-                        )}
-                      >
-                        {pregunta.correcto ? 'Correcta' : 'Revisar'}
-                      </span>
-                      <span className="text-muted-foreground">
-                        {posicion + 1}. {pregunta.feedback}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                {metadata ? (
-                  <EtiquetaProveedorIa metadata={metadata} className="self-start" />
-                ) : null}
-              </div>
-            ) : null}
-            {!detalle && resultado.explicacion ? (
-              <p className="mt-1 text-muted-foreground">{resultado.explicacion}</p>
-            ) : null}
-            {modo === 'repaso' && !resultado.correcto ? (
-              <div className="mt-2 rounded-xl border border-warning/40 bg-warning/10 p-3 text-xs">
-                {cargandoDiagnostico ? (
-                  <p className="text-muted-foreground">Analizando tu error...</p>
-                ) : diagnostico ? (
-                  <div className="flex flex-col gap-1">
-                    <p className="font-medium text-foreground">{diagnostico.diagnostico}</p>
-                    <p className="text-muted-foreground">{diagnostico.pista}</p>
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
-            {puedeRefutar ? (
-              <div className="mt-2">
-                {refutacionAbierta ? (
-                  <div className="flex flex-col gap-2">
-                    <textarea
-                      value={justificacion}
-                      onChange={(evento) => setJustificacion(evento.target.value)}
-                      maxLength={500}
-                      rows={3}
-                      placeholder="Explica por qué crees que tu respuesta es correcta..."
-                      className="w-full resize-none rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                      disabled={enviandoRefutacion}
-                    />
-                    <div className="flex flex-wrap gap-2">
-                      <Button
-                        size="sm"
-                        onClick={() => void refutar()}
-                        disabled={enviandoRefutacion || justificacion.trim().length === 0}
-                      >
-                        {enviandoRefutacion ? 'Revisando...' : 'Enviar reclamo'}
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => setRefutacionAbierta(false)}
-                        disabled={enviandoRefutacion}
-                      >
-                        Cancelar
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <Button size="sm" variant="outline" onClick={() => setRefutacionAbierta(true)}>
-                    <MessageSquareWarningIcon />
-                    No estoy de acuerdo
-                  </Button>
+            <div className="relative flex items-start gap-3">
+              <span
+                className={cn(
+                  'grid size-11 shrink-0 place-items-center rounded-2xl [&_svg]:size-6',
+                  resultado.correcto
+                    ? 'bg-success/15 text-success'
+                    : 'bg-destructive/15 text-destructive',
                 )}
+                aria-hidden="true"
+              >
+                {resultado.correcto ? <CircleCheckIcon /> : <CircleXIcon />}
+              </span>
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p
+                    className={cn(
+                      'font-display text-lg leading-tight font-semibold tracking-tight',
+                      resultado.correcto ? 'text-success' : 'text-destructive',
+                    )}
+                  >
+                    {resultado.correcto ? '¡Correcto!' : 'No es correcto todavía'}
+                  </p>
+                  <Badge variant={resultado.correcto ? 'success' : 'outline'}>
+                    Puntaje {resultado.puntaje}
+                  </Badge>
+                </div>
+                {detalle?.tipo === 'correccion' ? (
+                  <div className="flex flex-col gap-2 rounded-2xl bg-background/50 p-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-medium">{detalle.datos.correction}</p>
+                      {detalle.datos.correction ? (
+                        <BotonAudio
+                          texto={detalle.datos.correction}
+                          etiqueta="Reproducir la corrección"
+                        />
+                      ) : null}
+                    </div>
+                    <p className="text-muted-foreground">{detalle.datos.feedback}</p>
+                    {detalle.datos.explanation ? (
+                      <p className="text-xs text-muted-foreground">{detalle.datos.explanation}</p>
+                    ) : null}
+                    {detalle.datos.grammarRuleApplied ? (
+                      <p className="text-xs">Regla aplicada: {detalle.datos.grammarRuleApplied}</p>
+                    ) : null}
+                    {detalle.datos.nextHint ? (
+                      <p className="text-xs text-muted-foreground">
+                        Pista: {detalle.datos.nextHint}
+                      </p>
+                    ) : null}
+                    {metadata ? (
+                      <EtiquetaProveedorIa metadata={metadata} className="self-start" />
+                    ) : null}
+                  </div>
+                ) : null}
+                {detalle?.tipo === 'test' ? (
+                  <div className="flex flex-col gap-2 rounded-2xl bg-background/50 p-3">
+                    <p className="text-muted-foreground">{detalle.datos.resumen}</p>
+                    <ul className="flex flex-col gap-1 text-xs">
+                      {detalle.datos.preguntas.map((pregunta, posicion) => (
+                        <li key={pregunta.id} className="flex gap-2">
+                          <span
+                            className={cn(
+                              'shrink-0 font-medium',
+                              pregunta.correcto ? 'text-success' : 'text-destructive',
+                            )}
+                          >
+                            {pregunta.correcto ? 'Correcta' : 'Revisar'}
+                          </span>
+                          <span className="text-muted-foreground">
+                            {posicion + 1}. {pregunta.feedback}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    {metadata ? (
+                      <EtiquetaProveedorIa metadata={metadata} className="self-start" />
+                    ) : null}
+                  </div>
+                ) : null}
+                {!detalle && resultado.explicacion ? (
+                  <p className="text-muted-foreground">{resultado.explicacion}</p>
+                ) : null}
+                {modo === 'repaso' && !resultado.correcto ? (
+                  <div className="rounded-2xl border border-warning/40 bg-warning/10 p-3 text-xs">
+                    {cargandoDiagnostico ? (
+                      <p className="text-muted-foreground">Analizando tu error...</p>
+                    ) : diagnostico ? (
+                      <div className="flex flex-col gap-1">
+                        <p className="font-medium text-foreground">{diagnostico.diagnostico}</p>
+                        <p className="text-muted-foreground">{diagnostico.pista}</p>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+                {puedeRefutar ? (
+                  <div>
+                    {refutacionAbierta ? (
+                      <div className="flex flex-col gap-2">
+                        <textarea
+                          value={justificacion}
+                          onChange={(evento) => setJustificacion(evento.target.value)}
+                          maxLength={500}
+                          rows={3}
+                          placeholder="Explica por qué crees que tu respuesta es correcta..."
+                          className="w-full resize-none rounded-2xl border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                          disabled={enviandoRefutacion}
+                        />
+                        <div className="flex flex-wrap gap-2">
+                          <Button
+                            size="sm"
+                            className="rounded-full"
+                            onClick={() => void refutar()}
+                            disabled={enviandoRefutacion || justificacion.trim().length === 0}
+                          >
+                            {enviandoRefutacion ? 'Revisando...' : 'Enviar reclamo'}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="rounded-full"
+                            onClick={() => setRefutacionAbierta(false)}
+                            disabled={enviandoRefutacion}
+                          >
+                            Cancelar
+                          </Button>
+                        </div>
+                      </div>
+                    ) : (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="rounded-full"
+                        onClick={() => setRefutacionAbierta(true)}
+                      >
+                        <MessageSquareWarningIcon />
+                        No estoy de acuerdo
+                      </Button>
+                    )}
+                  </div>
+                ) : null}
               </div>
-            ) : null}
+            </div>
           </div>
         ) : null}
       </main>
-      <footer className="sticky bottom-0 border-t bg-background/95 px-4 py-4 backdrop-blur transition-all duration-300 sm:px-6">
+      <footer className="sticky bottom-0 border-t border-border/40 bg-background/80 px-4 py-4 backdrop-blur-xl transition-all duration-300 sm:px-6">
         <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
           <span className="text-xs text-muted-foreground">
             Ejercicio {cursor + 1} de {total}
           </span>
           <div className="flex gap-2">
             {ejercicio.tipo === 'presentacion' ? (
-              <Button onClick={continuar}>Continuar</Button>
+              <Button className="rounded-full px-6" onClick={continuar}>
+                Continuar
+              </Button>
             ) : resultado ? (
               <>
                 {!resultado.correcto && modo === 'leccion' ? (
-                  <Button variant="outline" onClick={reintentar}>
+                  <Button variant="outline" className="rounded-full" onClick={reintentar}>
                     Reintentar
                   </Button>
                 ) : null}
-                <Button onClick={continuar}>
+                <Button className="rounded-full px-6" onClick={continuar}>
                   {!resultado.correcto &&
                   modo === 'repaso' &&
                   (intentos[indice] ?? 0) < MAX_INTENTOS_REPASO - 1
@@ -956,6 +1046,7 @@ export function ReproductorLeccion({
               </>
             ) : ejercicio.tipo === 'conversacion' ? null : (
               <Button
+                className="rounded-full px-6"
                 onClick={() => void comprobar()}
                 disabled={!comprobacionPermitida() || enviando}
               >

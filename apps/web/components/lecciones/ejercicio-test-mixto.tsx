@@ -15,6 +15,8 @@ interface PropsEjercicioTestMixto {
   onCambio: (valor: ValorTest) => void
 }
 
+const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F']
+
 export function EjercicioTestMixto({
   payload,
   valor,
@@ -54,52 +56,68 @@ export function EjercicioTestMixto({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-lg animate-entrada flex-col gap-6">
       <div className="flex flex-col items-center gap-1 text-center">
         <p className="text-sm text-muted-foreground">
           {payload.instrucciones ?? 'Responde todas las preguntas del test'}
         </p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs font-medium text-periwinkle">
           Respondidas {respondidas} de {payload.preguntas.length}
         </p>
       </div>
       {payload.preguntas.map((pregunta, indice) => (
         <div
           key={pregunta.id}
-          className="flex flex-col gap-3 rounded-2xl border p-4 transition-colors duration-200"
+          className="flex flex-col gap-3 rounded-3xl border border-border/60 bg-card/80 p-4 shadow-flotante sm:p-5"
         >
           <p className="text-sm font-medium">
-            {indice + 1}. {pregunta.enunciado}
+            <span className="mr-2 inline-flex size-6 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+              {indice + 1}
+            </span>
+            {pregunta.enunciado}
           </p>
           {pregunta.tipo === 'elegir' ? (
             <div
               role="radiogroup"
               aria-label={`Opciones de la pregunta ${indice + 1}`}
-              className="flex flex-col gap-2"
+              className="flex flex-col gap-2.5"
             >
-              {(opcionesPorPregunta.get(pregunta.id) ?? pregunta.opciones ?? []).map((opcion) => {
-                const seleccionada = respuestas.get(pregunta.id) === opcion
+              {(opcionesPorPregunta.get(pregunta.id) ?? pregunta.opciones ?? []).map(
+                (opcion, posicion) => {
+                  const seleccionada = respuestas.get(pregunta.id) === opcion
 
-                return (
-                  <button
-                    key={opcion}
-                    type="button"
-                    role="radio"
-                    aria-checked={seleccionada}
-                    disabled={bloqueado}
-                    onClick={() => actualizar(pregunta.id, opcion)}
-                    className={cn(
-                      'rounded-xl border px-4 py-2 text-left text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:hover:-translate-y-0.5 enabled:hover:shadow-flotante enabled:active:scale-[0.98]',
-                      seleccionada
-                        ? 'border-primary bg-primary/10 text-foreground ring-2 ring-primary/30'
-                        : 'border-border enabled:hover:bg-secondary/60',
-                      bloqueado && 'opacity-60',
-                    )}
-                  >
-                    {opcion}
-                  </button>
-                )
-              })}
+                  return (
+                    <button
+                      key={opcion}
+                      type="button"
+                      role="radio"
+                      aria-checked={seleccionada}
+                      disabled={bloqueado}
+                      onClick={() => actualizar(pregunta.id, opcion)}
+                      className={cn(
+                        'flex items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:hover:-translate-y-0.5 enabled:hover:shadow-flotante enabled:active:scale-[0.98]',
+                        seleccionada
+                          ? 'border-primary bg-primary/10 text-foreground shadow-flotante ring-2 ring-primary/25'
+                          : 'border-border bg-card enabled:hover:border-primary/40',
+                        bloqueado && 'opacity-60',
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          'grid size-7 shrink-0 place-items-center rounded-full border text-xs font-semibold',
+                          seleccionada
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'border-border/70 bg-muted/60 text-muted-foreground',
+                        )}
+                        aria-hidden="true"
+                      >
+                        {LETRAS[posicion] ?? posicion + 1}
+                      </span>
+                      <span className="min-w-0 flex-1">{opcion}</span>
+                    </button>
+                  )
+                },
+              )}
             </div>
           ) : (
             <Input
@@ -108,7 +126,7 @@ export function EjercicioTestMixto({
               placeholder="Escribe tu respuesta"
               aria-label={`Respuesta de la pregunta ${indice + 1}`}
               onChange={(evento) => actualizar(pregunta.id, evento.target.value)}
-              className="rounded-xl"
+              className="h-12 rounded-2xl border-border/60 px-4"
             />
           )}
         </div>

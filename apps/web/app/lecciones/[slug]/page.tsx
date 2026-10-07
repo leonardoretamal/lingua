@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 
+import { FondoMesh } from '@lingua/ui/components/fondo-mesh'
+
 import { ReproductorLeccion } from '@/components/lecciones/reproductor-leccion'
 import { obtenerLeccionPorSlug } from '@/lib/lecciones'
 import { nivelDesbloqueado, obtenerUsuarioXp } from '@/lib/panel'
@@ -40,10 +42,13 @@ export default async function PaginaLeccion({ params }: PropsPaginaLeccion) {
   }
 
   return (
-    <ReproductorLeccion
-      key={leccion.slug}
-      leccion={leccion}
-      modoProfundo={preferencias.modoGramaticaProfunda}
-    />
+    <div className="relative isolate min-h-dvh bg-background">
+      <FondoMesh />
+      <ReproductorLeccion
+        key={leccion.slug}
+        leccion={leccion}
+        modoProfundo={preferencias.modoGramaticaProfunda}
+      />
+    </div>
   )
 }

@@ -16,6 +16,8 @@ interface PropsEjercicioOpcionMultiple {
   onCambio: (valor: ValorOpcion) => void
 }
 
+const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F']
+
 export function EjercicioOpcionMultiple({
   modo,
   payload,
@@ -35,12 +37,14 @@ export function EjercicioOpcionMultiple({
   )
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-lg animate-entrada flex-col gap-6">
       <div className="flex flex-col items-center gap-3 text-center">
         {inverso ? (
           <>
             <p className="text-sm text-muted-foreground">Elige la opción en coreano</p>
-            <p className="text-3xl font-semibold tracking-tight">{payload.espanol}</p>
+            <p className="font-display text-3xl leading-tight font-semibold tracking-tight">
+              {payload.espanol}
+            </p>
           </>
         ) : modo === 'escuchar' ? (
           <>
@@ -48,21 +52,23 @@ export function EjercicioOpcionMultiple({
             <BotonAudio
               texto={payload.coreano}
               etiqueta="Reproducir frase en coreano"
-              className="size-14"
+              className="size-16"
             />
           </>
         ) : (
           <>
             <p className="text-sm text-muted-foreground">Elige la traducción correcta</p>
-            <p className="text-3xl font-semibold tracking-tight">{payload.coreano}</p>
+            <p className="font-sans text-3xl leading-tight font-semibold tracking-tight">
+              {payload.coreano}
+            </p>
             {payload.romanizacion ? (
               <p className="text-sm text-muted-foreground">{payload.romanizacion}</p>
             ) : null}
           </>
         )}
       </div>
-      <div role="radiogroup" aria-label="Opciones de respuesta" className="flex flex-col gap-2">
-        {opciones.map((opcion) => {
+      <div role="radiogroup" aria-label="Opciones de respuesta" className="flex flex-col gap-3">
+        {opciones.map((opcion, posicion) => {
           const seleccionada = valor?.indice === opcion.indiceOriginal
 
           return (
@@ -74,14 +80,25 @@ export function EjercicioOpcionMultiple({
               disabled={bloqueado}
               onClick={() => onCambio({ tipo: 'opcion', indice: opcion.indiceOriginal })}
               className={cn(
-                'rounded-xl border px-4 py-3 text-left text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:hover:-translate-y-0.5 enabled:hover:shadow-flotante enabled:active:scale-[0.98]',
+                'flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:hover:-translate-y-0.5 enabled:hover:shadow-flotante enabled:active:scale-[0.98]',
                 seleccionada
-                  ? 'border-primary bg-primary/10 text-foreground ring-2 ring-primary/30'
-                  : 'border-border enabled:hover:bg-secondary/60',
+                  ? 'border-primary bg-primary/10 text-foreground shadow-flotante ring-2 ring-primary/25'
+                  : 'border-border bg-card enabled:hover:border-primary/40',
                 bloqueado && 'opacity-60',
               )}
             >
-              {opcion.texto}
+              <span
+                className={cn(
+                  'grid size-7 shrink-0 place-items-center rounded-full border text-xs font-semibold',
+                  seleccionada
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border/70 bg-muted/60 text-muted-foreground',
+                )}
+                aria-hidden="true"
+              >
+                {LETRAS[posicion] ?? posicion + 1}
+              </span>
+              <span className="min-w-0 flex-1">{opcion.texto}</span>
             </button>
           )
         })}

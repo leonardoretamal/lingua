@@ -116,28 +116,32 @@ export function EjercicioConversacion({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-lg animate-entrada flex-col gap-4">
       <div className="flex flex-col gap-1 text-center">
-        <p className="text-sm text-muted-foreground">Conversación libre</p>
-        <p className="text-lg font-medium">{payload.tema}</p>
+        <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+          Conversación libre
+        </p>
+        <p className="font-display text-xl leading-tight font-semibold tracking-tight">
+          {payload.tema}
+        </p>
         {payload.situacion ? (
           <p className="text-sm text-muted-foreground">{payload.situacion}</p>
         ) : null}
       </div>
-      <div className="flex max-h-[50dvh] flex-col gap-3 overflow-y-auto rounded-2xl border p-3 transition-colors duration-200">
+      <div className="flex max-h-[50dvh] flex-col gap-3 overflow-y-auto rounded-3xl border border-glass-border bg-glass/70 p-4 shadow-glass backdrop-blur-md">
         {mensajes.map((mensaje) => (
           <div
             key={mensaje.id}
             className={cn(
-              'flex max-w-[85%] flex-col gap-1 rounded-xl px-3 py-2 text-sm transition-colors duration-200',
+              'flex max-w-[85%] flex-col gap-1 rounded-2xl px-3.5 py-2.5 text-sm shadow-flotante transition-colors duration-200',
               mensaje.rol === 'usuario'
-                ? 'self-end bg-primary/10'
-                : 'self-start bg-secondary text-secondary-foreground',
+                ? 'self-end rounded-br-md bg-primary/12 ring-1 ring-primary/20'
+                : 'self-start rounded-bl-md bg-card ring-1 ring-border/60',
             )}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="font-medium">{mensaje.coreano}</span>
+                <span className="font-sans font-medium">{mensaje.coreano}</span>
                 {mensaje.romanizacion ? (
                   <span className="text-xs text-muted-foreground">{mensaje.romanizacion}</span>
                 ) : null}
@@ -155,7 +159,7 @@ export function EjercicioConversacion({
           </div>
         ))}
         {enviando ? (
-          <div className="flex items-center gap-2 self-start rounded-xl bg-secondary px-3 py-2 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 self-start rounded-2xl bg-card px-3.5 py-2.5 text-sm text-muted-foreground ring-1 ring-border/60">
             <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
             Pensando...
           </div>
@@ -174,7 +178,7 @@ export function EjercicioConversacion({
           placeholder="Escribe o dicta tu respuesta"
           aria-label="Tu respuesta"
           onChange={(evento) => setTexto(evento.target.value)}
-          className="rounded-xl"
+          className="h-11 rounded-full border-border/60 px-4"
         />
         <Button
           type="button"
@@ -183,7 +187,7 @@ export function EjercicioConversacion({
           disabled={bloqueado || enviando}
           aria-label={grabando ? 'Detener grabación' : 'Dictar respuesta'}
           onClick={() => void alternarMicrofono()}
-          className="rounded-xl"
+          className={cn('rounded-full', grabando && 'animate-latido')}
         >
           {grabando ? <SquareIcon /> : <MicIcon />}
         </Button>
@@ -192,7 +196,7 @@ export function EjercicioConversacion({
           size="icon"
           disabled={bloqueado || enviando || texto.trim().length === 0}
           aria-label="Enviar respuesta"
-          className="rounded-xl"
+          className="rounded-full"
         >
           <SendIcon />
         </Button>
@@ -203,7 +207,7 @@ export function EjercicioConversacion({
           type="button"
           variant="outline"
           disabled={bloqueado || !puedeTerminar}
-          className="rounded-xl"
+          className="rounded-full"
           onClick={() =>
             onResultado({
               correcto: true,

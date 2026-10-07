@@ -46,7 +46,7 @@ function Palabra({ texto, indice, bloqueado, enRespuesta, onQuitar, onAgregar }:
       disabled={bloqueado}
       onClick={() => (enRespuesta ? onQuitar(indice) : onAgregar(indice))}
       className={cn(
-        'rounded-xl border px-3 py-2 text-sm shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:hover:-translate-y-0.5 enabled:hover:shadow-flotante enabled:active:scale-[0.98]',
+        'cursor-grab rounded-2xl border px-4 py-2.5 text-sm font-medium shadow-flotante transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 enabled:hover:-translate-y-0.5 enabled:hover:shadow-elevada enabled:active:scale-[0.98] active:cursor-grabbing',
         enRespuesta ? 'border-primary/40 bg-primary/10' : 'border-border bg-card',
         arrastrando && 'opacity-50',
         bloqueado && 'opacity-60',
@@ -133,11 +133,13 @@ export function EjercicioOrdenarPalabras({
   const propsPalabra = { bloqueado, onQuitar: quitar, onAgregar: agregar }
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-lg animate-entrada flex-col gap-6">
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col gap-1">
           <p className="text-sm text-muted-foreground">Ordena las palabras para decir</p>
-          <p className="text-lg font-medium">{payload.traduccion}</p>
+          <p className="font-display text-xl leading-tight font-semibold tracking-tight">
+            {payload.traduccion}
+          </p>
         </div>
         <BotonAudio texto={payload.oracionCorrecta} etiqueta="Reproducir la oración" />
       </div>
@@ -145,8 +147,8 @@ export function EjercicioOrdenarPalabras({
         ref={zonaRespuesta.ref}
         aria-label="Tu respuesta"
         className={cn(
-          'flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border border-dashed p-3 transition-colors duration-200',
-          zonaRespuesta.sobreZona && 'border-primary bg-primary/5',
+          'flex min-h-20 flex-wrap items-center gap-2.5 rounded-3xl border border-dashed border-border/70 bg-card/60 p-3.5 transition-colors duration-200',
+          zonaRespuesta.sobreZona && 'border-primary bg-primary/10',
         )}
       >
         {seleccion.length === 0 ? (
@@ -167,8 +169,8 @@ export function EjercicioOrdenarPalabras({
         ref={zonaBanco.ref}
         aria-label="Palabras disponibles"
         className={cn(
-          'flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border p-3 transition-colors duration-200',
-          zonaBanco.sobreZona && 'border-primary bg-primary/5',
+          'flex min-h-20 flex-wrap items-center gap-2.5 rounded-3xl border border-border/60 bg-muted/40 p-3.5 transition-colors duration-200',
+          zonaBanco.sobreZona && 'border-primary bg-primary/10',
         )}
       >
         {indicesBanco.map((indice) =>
