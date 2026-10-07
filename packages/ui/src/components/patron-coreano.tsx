@@ -16,23 +16,50 @@ export function PatronCoreano({ className }: PropsPatronCoreano) {
     <svg aria-hidden="true" focusable="false" className={cn('size-full text-primary', className)}>
       <defs>
         <pattern id={idPatron} width="96" height="96" patternUnits="userSpaceOnUse">
-          <g fill="none" stroke="currentColor" strokeWidth="1">
-            <path d="M48 6 90 48 48 90 6 48Z" />
-            <path d="M48 20 76 48 48 76 20 48Z" />
+          <g fill="none" stroke="currentColor" strokeWidth="0.75" opacity="0.55">
+            <path d="M48 12 84 48 48 84 12 48Z" />
+            <path d="M48 26 70 48 48 70 26 48Z" />
+          </g>
+          <g fill="none" stroke="currentColor" strokeWidth="0.75" opacity="0.3">
             <path d="M0 0 6 6M90 90 96 96M96 0l-6 6M0 96l6-6" />
           </g>
-          <circle cx="48" cy="48" r="6" fill="none" stroke="currentColor" strokeWidth="1" />
-          <circle cx="0" cy="0" r="3" fill="currentColor" opacity="0.5" />
-          <circle cx="96" cy="96" r="3" fill="currentColor" opacity="0.5" />
-        </pattern>
-        <g id={idRoseta}>
-          <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" strokeWidth="1" />
-          <circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" strokeWidth="1" />
-          <path
-            d="M24 3v10M24 35v10M3 24h10M35 24h10M9 9l7 7M32 32l7 7M39 9l-7 7M9 39l7-7"
+          <circle
+            cx="48"
+            cy="48"
+            r="4"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1"
+            strokeWidth="0.75"
+            opacity="0.4"
+          />
+          <circle cx="0" cy="0" r="2" fill="currentColor" opacity="0.28" />
+          <circle cx="96" cy="96" r="2" fill="currentColor" opacity="0.28" />
+        </pattern>
+        <g id={idRoseta}>
+          <circle
+            cx="24"
+            cy="24"
+            r="17"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.75"
+            opacity="0.5"
+          />
+          <circle
+            cx="24"
+            cy="24"
+            r="8"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.75"
+            opacity="0.4"
+          />
+          <path
+            d="M24 7v8M24 33v8M7 24h8M33 24h8"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.75"
+            opacity="0.45"
           />
         </g>
       </defs>
