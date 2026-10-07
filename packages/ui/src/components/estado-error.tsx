@@ -22,11 +22,18 @@ export function EstadoError({
   return (
     <div
       role="alert"
-      className={cn('flex flex-col items-center justify-center gap-3 py-10 text-center', className)}
+      className={cn(
+        'flex flex-col items-center justify-center gap-4 px-6 py-12 text-center',
+        className,
+      )}
     >
-      <TriangleAlertIcon className="size-6 text-destructive" aria-hidden="true" />
-      <p className="text-sm font-medium">{titulo}</p>
-      <p className="max-w-xs text-sm text-muted-foreground">{descripcion}</p>
+      <span className="grid size-20 place-items-center rounded-3xl bg-destructive/10 text-destructive shadow-flotante [&_svg]:size-8">
+        <TriangleAlertIcon aria-hidden="true" />
+      </span>
+      <div className="flex flex-col gap-1.5">
+        <p className="font-display text-lg leading-tight font-semibold tracking-tight">{titulo}</p>
+        <p className="max-w-xs text-sm text-balance text-muted-foreground">{descripcion}</p>
+      </div>
       {onReintentar ? (
         <Button variant="outline" size="sm" onClick={onReintentar}>
           {textoReintentar}

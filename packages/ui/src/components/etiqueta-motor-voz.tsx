@@ -11,10 +11,7 @@ export function EtiquetaMotorVoz({ className }: PropsEtiquetaMotorVoz) {
   return (
     <Badge
       variant="outline"
-      className={cn(
-        'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400',
-        className,
-      )}
+      className={cn('border-warning/40 bg-warning/10 text-warning', className)}
     >
       Voz del navegador
     </Badge>

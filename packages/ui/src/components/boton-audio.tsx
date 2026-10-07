@@ -85,6 +85,7 @@ export function BotonAudio({
         size="icon"
         aria-label={etiqueta}
         onClick={() => reproducir()}
+        className="rounded-full shadow-flotante hover:shadow-glow"
       >
         <Volume2Icon className={cn(reproduciendo && 'animate-pulse text-primary')} />
       </Button>

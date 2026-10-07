@@ -19,15 +19,15 @@ export function CampoContrasena({
 
   return (
     <div className="relative">
-      <Input type={visible ? 'text' : 'password'} className="pr-10" {...props} />
+      <Input type={visible ? 'text' : 'password'} className="pr-12" {...props} />
       <Button
         type="button"
         variant="ghost"
-        size="icon"
+        size="icon-sm"
         aria-label={visible ? etiquetaOcultar : etiquetaMostrar}
         aria-pressed={visible}
         onClick={() => setVisible((actual) => !actual)}
-        className="absolute inset-y-0 right-0 h-full w-9 rounded-l-none text-muted-foreground hover:text-foreground"
+        className="absolute inset-y-0 right-1.5 my-auto rounded-lg text-muted-foreground hover:text-foreground"
       >
         {visible ? (
           <EyeOffIcon className="size-4" aria-hidden="true" />

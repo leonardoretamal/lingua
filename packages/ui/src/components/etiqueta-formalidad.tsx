@@ -56,7 +56,7 @@ export function EtiquetaFormalidad({ formalidad, className }: PropsEtiquetaForma
       >
         <Badge variant="outline">{datos.texto}</Badge>
       </TooltipTrigger>
-      <TooltipContent>
+      <TooltipContent className="flex-col items-start gap-1">
         <span className="font-semibold">{datos.hangul}</span>
         <span>{datos.descripcion}</span>
       </TooltipContent>

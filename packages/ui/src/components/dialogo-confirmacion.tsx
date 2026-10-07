@@ -10,9 +10,11 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
+  AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@lingua/ui/components/alert-dialog'
+import { TriangleAlertIcon } from 'lucide-react'
 
 interface PropsDialogoConfirmacion {
   disparador: ReactElement
@@ -38,6 +40,9 @@ export function DialogoConfirmacion({
       <AlertDialogTrigger render={disparador} />
       <AlertDialogContent>
         <AlertDialogHeader>
+          <AlertDialogMedia className="text-destructive">
+            <TriangleAlertIcon aria-hidden="true" />
+          </AlertDialogMedia>
           <AlertDialogTitle>{titulo}</AlertDialogTitle>
           <AlertDialogDescription>{descripcion}</AlertDialogDescription>
         </AlertDialogHeader>
