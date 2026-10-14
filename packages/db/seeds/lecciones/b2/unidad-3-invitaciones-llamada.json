@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "invitaciones",
+  "lecciones": [
+    {
+      "slug": "invitaciones-llamada",
+      "titulo": "Llamada: Invitaciones",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Invitaciones",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "이번 주말에 영화를 볼까 해요.",
+              "romanizacion": "ibeon jumare yeonghwareul bolkka haeyo",
+              "traduccion": "Estoy pensando ver una película este fin de semana."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

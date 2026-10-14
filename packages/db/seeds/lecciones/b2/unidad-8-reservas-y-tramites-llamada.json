@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "reservas-y-tramites",
+  "lecciones": [
+    {
+      "slug": "reservas-y-tramites-llamada",
+      "titulo": "Llamada: Reservas y trámites",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Reservas y trámites",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "알다시피 예약은 필요해요.",
+              "romanizacion": "aldasipi yeyageun piryohaeyo",
+              "traduccion": "Como sabe, hace falta reservar."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

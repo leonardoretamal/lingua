@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "palabras-que-cambian",
+  "lecciones": [
+    {
+      "slug": "palabras-que-cambian-llamada",
+      "titulo": "Llamada: Palabras que nacen y mueren",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Palabras que nacen y mueren",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "뉴스에 따르면 내일 비가 온다고 합니다.",
+              "romanizacion": "nyuseue ttareumyeon naeil biga ondago hamnida",
+              "traduccion": "Según las noticias, mañana lloverá."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

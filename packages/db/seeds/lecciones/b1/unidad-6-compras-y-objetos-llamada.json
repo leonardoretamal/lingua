@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "compras-y-objetos",
+  "lecciones": [
+    {
+      "slug": "compras-y-objetos-llamada",
+      "titulo": "Llamada: Compras y objetos",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Compras y objetos",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "커피 말고 차를 주세요.",
+              "romanizacion": "keopi malgo chareul juseyo",
+              "traduccion": "Deme té, no café."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

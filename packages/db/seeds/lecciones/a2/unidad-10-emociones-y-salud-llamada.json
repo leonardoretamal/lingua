@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "emociones-y-salud",
+  "lecciones": [
+    {
+      "slug": "emociones-y-salud-llamada",
+      "titulo": "Llamada: Emociones y salud",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Emociones y salud",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "비가 와서 집에 있었어요.",
+              "romanizacion": "biga waseo jibe isseosseoyo.",
+              "traduccion": "Como llovía, me quedé en casa."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

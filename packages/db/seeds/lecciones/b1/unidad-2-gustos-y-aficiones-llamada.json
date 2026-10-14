@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "gustos-y-aficiones",
+  "lecciones": [
+    {
+      "slug": "gustos-y-aficiones-llamada",
+      "titulo": "Llamada: Gustos y aficiones",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Gustos y aficiones",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "아침에 빵이나 밥을 먹어요.",
+              "romanizacion": "achime ppangina babeul meogeoyo",
+              "traduccion": "En la mañana como pan o arroz."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

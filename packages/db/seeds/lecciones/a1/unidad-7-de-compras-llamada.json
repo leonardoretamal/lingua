@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "de-compras",
+  "lecciones": [
+    {
+      "slug": "de-compras-llamada",
+      "titulo": "Llamada: De compras",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "De compras",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "사과 두 개 주세요.",
+              "romanizacion": "sagwa du gae juseyo.",
+              "traduccion": "Deme dos manzanas."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

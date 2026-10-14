@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "batchim",
+  "lecciones": [
+    {
+      "slug": "batchim-llamada",
+      "titulo": "Llamada: El batchim",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "El batchim",
+            "situacion": "Una llamada corta para practicar en voz alta los sonidos de la unidad.",
+            "apertura": {
+              "coreano": "물",
+              "romanizacion": "mul",
+              "traduccion": "agua"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

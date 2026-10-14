@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "tareas-de-casa",
+  "lecciones": [
+    {
+      "slug": "tareas-de-casa-llamada",
+      "titulo": "Llamada: Tareas de casa",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Tareas de casa",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "지금 청소하고 있어요.",
+              "romanizacion": "jigeum cheongsohago isseoyo",
+              "traduccion": "Ahora estoy limpiando."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

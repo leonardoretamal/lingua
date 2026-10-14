@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "cosas-y-acciones",
+  "lecciones": [
+    {
+      "slug": "cosas-y-acciones-llamada",
+      "titulo": "Llamada: Cosas y acciones",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Cosas y acciones",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "이거 뭐예요?",
+              "romanizacion": "igeo mwoyeyo?",
+              "traduccion": "¿Qué es esto?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

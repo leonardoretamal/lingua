@@ -1,8 +1,11 @@
 import type {
+  ContextoLlamadaLeccion,
+  MensajeConversacion,
   MetadataProveedorIa,
   ProveedorIA,
   ResultadoCorreccionIa,
   ResultadoDiagnosticoIa,
+  ResultadoLlamadaIa,
   ResultadoTestIa,
   RespuestaConversacion,
 } from '@lingua/types'
@@ -12,6 +15,8 @@ import {
   esquemaRespuestaConversacion,
   esquemaRespuestaCorreccion,
   esquemaRespuestaDiagnostico,
+  esquemaRespuestaLlamadaEvaluacion,
+  esquemaRespuestaLlamadaMensaje,
   esquemaRespuestaProbar,
   esquemaRespuestaTest,
   esquemaRespuestaTranscripcion,
@@ -76,6 +81,47 @@ export async function solicitarConversacion(
 
   if (!resultado.success) {
     throw new Error('La respuesta de la conversación no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
+export async function iniciarLlamada(
+  contexto: ContextoLlamadaLeccion,
+): Promise<RespuestaConversacionIa> {
+  const datos = await peticionJson('/api/llamada', { accion: 'iniciar', contexto })
+  const resultado = esquemaRespuestaLlamadaMensaje.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('La llamada no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
+export async function responderLlamada(
+  contexto: ContextoLlamadaLeccion,
+  historial: MensajeConversacion[],
+): Promise<RespuestaConversacionIa> {
+  const datos = await peticionJson('/api/llamada', { accion: 'responder', contexto, historial })
+  const resultado = esquemaRespuestaLlamadaMensaje.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('La llamada no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
+export async function evaluarLlamada(
+  contexto: ContextoLlamadaLeccion,
+  historial: MensajeConversacion[],
+): Promise<{ resultado: ResultadoLlamadaIa; metadata: MetadataProveedorIa }> {
+  const datos = await peticionJson('/api/llamada', { accion: 'evaluar', contexto, historial })
+  const resultado = esquemaRespuestaLlamadaEvaluacion.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('La evaluación de la llamada no tuvo el formato esperado')
   }
 
   return resultado.data

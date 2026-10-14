@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "registro-formal-honorificos",
+  "lecciones": [
+    {
+      "slug": "registro-formal-honorificos-llamada",
+      "titulo": "Llamada: Registro formal y honoríficos",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Registro formal y honoríficos",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "하옵소서.",
+              "romanizacion": "haopsoseo",
+              "traduccion": "Hágase, por favor (ruego humilde y solemne)."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

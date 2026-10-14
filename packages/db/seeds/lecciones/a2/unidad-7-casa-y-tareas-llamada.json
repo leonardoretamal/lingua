@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "casa-y-tareas",
+  "lecciones": [
+    {
+      "slug": "casa-y-tareas-llamada",
+      "titulo": "Llamada: Casa y tareas",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Casa y tareas",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "시간이 있을 때 청소해요.",
+              "romanizacion": "sigani isseul ttae cheongsohaeyo.",
+              "traduccion": "Cuando tengo tiempo, limpio."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

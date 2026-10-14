@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "viajes-y-visitas",
+  "lecciones": [
+    {
+      "slug": "viajes-y-visitas-llamada",
+      "titulo": "Llamada: Viajes y visitas",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Viajes y visitas",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "한국어를 할 수 있어요.",
+              "romanizacion": "hangugeoreul hal su isseoyo",
+              "traduccion": "Puedo hablar coreano."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

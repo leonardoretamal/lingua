@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "medios-y-comunicacion",
+  "lecciones": [
+    {
+      "slug": "medios-y-comunicacion-llamada",
+      "titulo": "Llamada: Medios y comunicación",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Medios y comunicación",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "참 대단하시네요. (비꼬는 말투)",
+              "romanizacion": "cham daedanhasineyo",
+              "traduccion": "Qué admirable. (dicho con ironía)"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

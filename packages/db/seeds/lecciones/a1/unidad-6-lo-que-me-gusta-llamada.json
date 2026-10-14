@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "lo-que-me-gusta",
+  "lecciones": [
+    {
+      "slug": "lo-que-me-gusta-llamada",
+      "titulo": "Llamada: Lo que me gusta",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Lo que me gusta",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "커피를 좋아해요.",
+              "romanizacion": "keopireul joahaeyo.",
+              "traduccion": "Me gusta el café."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

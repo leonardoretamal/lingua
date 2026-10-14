@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "vida-sin-arrepentimientos",
+  "lecciones": [
+    {
+      "slug": "vida-sin-arrepentimientos-llamada",
+      "titulo": "Llamada: Una vida sin arrepentimientos",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Una vida sin arrepentimientos",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "공부할수록 재미있어요.",
+              "romanizacion": "gongbuhalsurok jaemiisseoyo",
+              "traduccion": "Cuanto más estudio, más divertido es."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

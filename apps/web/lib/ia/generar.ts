@@ -8,6 +8,7 @@ import {
   esquemaResultadoDiagnosticoIa,
   esquemaResultadoRetoIa,
   esquemaResultadoTestIa,
+  esquemaEvaluacionLlamadaIa,
   esquemaRespuestaConversacionIa,
   type SolicitudConversacion,
   type SolicitudCorreccionRespuesta,
@@ -23,11 +24,14 @@ import {
   promptCorreccionTest,
   promptDiagnosticoRepaso,
   promptLlamada,
+  promptLlamadaEvaluacion,
+  promptLlamadaLeccion,
   promptRefutacion,
   promptReto,
   type EntradaAclaracionDiario,
   type EntradaDiagnosticoRepaso,
   type EntradaDiario,
+  type EntradaLlamadaLeccion,
   type EntradaRefutacion,
   type EntradaReto,
 } from './prompts'
@@ -167,6 +171,44 @@ export async function generarConversacion(
     system: sistema,
     prompt: usuario,
     temperature: 0.7,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
+export async function generarLlamadaLeccion(
+  modelo: LanguageModel,
+  entrada: EntradaLlamadaLeccion,
+  signal: AbortSignal,
+) {
+  const { sistema, usuario } = promptLlamadaLeccion(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaRespuestaConversacionIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.8,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
+export async function generarEvaluacionLlamada(
+  modelo: LanguageModel,
+  entrada: EntradaLlamadaLeccion,
+  signal: AbortSignal,
+) {
+  const { sistema, usuario } = promptLlamadaEvaluacion(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaEvaluacionLlamadaIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.2,
     abortSignal: signal,
     providerOptions: OPCIONES_PROVEEDOR,
   })

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "cultura-y-patrimonio",
+  "lecciones": [
+    {
+      "slug": "cultura-y-patrimonio-llamada",
+      "titulo": "Llamada: Cultura y patrimonio",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Cultura y patrimonio",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "한국은 경제가 발전하며 문화도 성장했습니다.",
+              "romanizacion": "hangugeun gyeongjega baljeonhamye munhwado seongjanghaetseumnida",
+              "traduccion": "Corea desarrolló su economía y también creció en cultura."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

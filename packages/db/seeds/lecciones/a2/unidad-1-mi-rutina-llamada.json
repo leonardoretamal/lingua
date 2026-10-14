@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "mi-rutina",
+  "lecciones": [
+    {
+      "slug": "mi-rutina-llamada",
+      "titulo": "Llamada: Mi rutina",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Mi rutina",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "아침에 일어나고 세수를 해요.",
+              "romanizacion": "achime ireonago sesureul haeyo.",
+              "traduccion": "En la mañana me levanto y me lavo la cara."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

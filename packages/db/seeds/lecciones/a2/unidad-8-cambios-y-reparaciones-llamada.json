@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "cambios-y-reparaciones",
+  "lecciones": [
+    {
+      "slug": "cambios-y-reparaciones-llamada",
+      "titulo": "Llamada: Cambios y reparaciones",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Cambios y reparaciones",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "문을 열어 주세요.",
+              "romanizacion": "muneul yeoreo juseyo.",
+              "traduccion": "Ábrame la puerta, por favor."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

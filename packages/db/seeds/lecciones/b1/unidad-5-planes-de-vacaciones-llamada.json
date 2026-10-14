@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "planes-de-vacaciones",
+  "lecciones": [
+    {
+      "slug": "planes-de-vacaciones-llamada",
+      "titulo": "Llamada: Planes de vacaciones",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Planes de vacaciones",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "두 시간 동안 공부했어요.",
+              "romanizacion": "du sigan dongan gongbuhaesseoyo",
+              "traduccion": "Estudié durante dos horas."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

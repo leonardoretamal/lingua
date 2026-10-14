@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "formar-silabas",
+  "lecciones": [
+    {
+      "slug": "formar-silabas-llamada",
+      "titulo": "Llamada: Formar sílabas",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Formar sílabas",
+            "situacion": "Una llamada corta para practicar en voz alta los sonidos de la unidad.",
+            "apertura": {
+              "coreano": "아",
+              "romanizacion": "a",
+              "traduccion": "Sílaba a"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

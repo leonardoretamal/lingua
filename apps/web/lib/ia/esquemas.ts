@@ -1,11 +1,14 @@
 import type {
   ContextoLlamada,
+  ContextoLlamadaLeccion,
   MensajeAclaracion,
   MetadataProveedorIa,
   ResultadoAclaracionIa,
   ResultadoCorreccionIa,
   ResultadoDiarioIa,
   ResultadoDiagnosticoIa,
+  ResultadoEvaluacionLlamadaIa,
+  ResultadoLlamadaIa,
   ResultadoRetoIa,
   ResultadoTestIa,
   RespuestaConversacion,
@@ -163,6 +166,64 @@ export const esquemaContextoLlamada: z.ZodType<ContextoLlamada> = z.object({
   unidadTitulo: z.string().min(1).max(200),
   leccionTitulo: z.string().min(1).max(200),
   temas: z.array(z.string().min(1).max(200)).min(1).max(10),
+  temasPasados: z
+    .array(
+      z.object({
+        nivelCefr: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+        unidadTitulo: z.string().min(1).max(200),
+        temas: z.array(z.string().min(1).max(200)).min(1).max(10),
+      }),
+    )
+    .max(12)
+    .optional(),
+})
+
+export const esquemaContextoLlamadaLeccion: z.ZodType<ContextoLlamadaLeccion> = z.object({
+  tituloLeccion: z.string().min(1).max(200),
+  unidadTitulo: z.string().min(1).max(200),
+  nivel: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+  tema: z.string().min(1).max(200),
+  situacion: z.string().min(1).max(300).optional(),
+  frases: z.array(z.string().min(1).max(200)).max(12).optional(),
+})
+
+export const esquemaMensajeLlamada = z.object({
+  rol: z.enum(['usuario', 'asistente']),
+  coreano: z.string().min(1).max(1000),
+  romanizacion: z.string().max(1000).optional(),
+  traduccion: z.string().max(1000).optional(),
+})
+
+export const esquemaSolicitudLlamada = z.discriminatedUnion('accion', [
+  z.object({
+    accion: z.literal('iniciar'),
+    contexto: esquemaContextoLlamadaLeccion,
+  }),
+  z.object({
+    accion: z.literal('responder'),
+    contexto: esquemaContextoLlamadaLeccion,
+    historial: z.array(esquemaMensajeLlamada).min(1).max(20),
+  }),
+  z.object({
+    accion: z.literal('evaluar'),
+    contexto: esquemaContextoLlamadaLeccion,
+    historial: z.array(esquemaMensajeLlamada).min(1).max(20),
+  }),
+])
+
+export type SolicitudLlamada = z.infer<typeof esquemaSolicitudLlamada>
+
+export const esquemaEvaluacionLlamadaIa: z.ZodType<ResultadoEvaluacionLlamadaIa> = z.object({
+  puntaje: z.number().int().min(0).max(100),
+  feedback: z.string().min(1),
+  resumen: z.string().optional(),
+})
+
+export const esquemaResultadoLlamadaIa: z.ZodType<ResultadoLlamadaIa> = z.object({
+  aprobado: z.boolean(),
+  puntaje: z.number().int().min(0).max(100),
+  feedback: z.string().min(1),
+  resumen: z.string().optional(),
 })
 
 export const esquemaSolicitudConversacion = z.object({
@@ -192,6 +253,16 @@ export const esquemaRespuestaConversacionIa: z.ZodType<RespuestaConversacion> = 
   romanizacion: z.string().min(1),
   traduccion: z.string().min(1),
   correccion: z.string().optional(),
+})
+
+export const esquemaRespuestaLlamadaMensaje = z.object({
+  mensaje: esquemaRespuestaConversacionIa,
+  metadata: esquemaMetadataProveedorIa,
+})
+
+export const esquemaRespuestaLlamadaEvaluacion = z.object({
+  resultado: esquemaResultadoLlamadaIa,
+  metadata: esquemaMetadataProveedorIa,
 })
 
 export const esquemaRespuestaCorreccion = z.object({

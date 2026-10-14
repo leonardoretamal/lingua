@@ -1,4 +1,9 @@
-import type { ContextoLlamada, MensajeConversacion, NivelCEFR } from '@lingua/types'
+import type {
+  ContextoLlamada,
+  ContextoLlamadaLeccion,
+  MensajeConversacion,
+  NivelCEFR,
+} from '@lingua/types'
 
 import type { SolicitudCorreccionTest } from './esquemas'
 
@@ -17,6 +22,11 @@ export interface EntradaConversacion {
   situacion?: string
   historial: MensajeConversacion[]
   contexto?: ContextoLlamada
+}
+
+export interface EntradaLlamadaLeccion {
+  contexto: ContextoLlamadaLeccion
+  historial: MensajeConversacion[]
 }
 
 export interface EntradaDiario {
@@ -162,11 +172,23 @@ export function promptLlamada(entrada: EntradaConversacion): {
   usuario: string
 } {
   const contexto = entrada.contexto
+  const pasados =
+    contexto?.temasPasados && contexto.temasPasados.length > 0
+      ? contexto.temasPasados
+          .map(
+            (pasado) => `${pasado.nivelCefr} ${pasado.unidadTitulo}: ${pasado.temas.join(' | ')}`,
+          )
+          .join('. ')
+      : null
   const sistema = [
     'Eres un amigo nativo coreano hablando por teléfono con una persona hispanohablante que aprende coreano.',
     `Su nivel es ${entrada.nivel}, así que usa vocabulario y estructuras acordes al nivel, con frases cortas pensadas para decirse en voz alta.`,
     contexto
-      ? `La persona va en el curso ${contexto.cursoTitulo}, unidad ${contexto.unidadTitulo}, lección ${contexto.leccionTitulo}. Habla de temas de esa unidad o de unidades anteriores, sin adelantar vocabulario ni gramática que aún no vio: ${contexto.temas.join(' | ')}.`
+      ? `La persona va en el curso ${contexto.cursoTitulo}, unidad ${contexto.unidadTitulo}, lección ${contexto.leccionTitulo}. Habla solo de esa lección, de esa unidad o de lo anterior ya pasado, sin adelantar vocabulario ni gramática que aún no vio: ${contexto.temas.join(' | ')}.`
+      : null,
+    pasados ? `Lo anterior ya pasado que sí puedes usar: ${pasados}.` : null,
+    contexto
+      ? 'Si la persona pide algo de una lección futura, responde con amabilidad que eso lo verá más adelante y vuelve al tema actual.'
       : null,
     'Responde en coreano simple y natural, con romanización y traducción al español.',
     'Cuando la persona cometa un error, corrígelo de forma natural y amable en el campo correccion, en español neutro.',
@@ -191,6 +213,83 @@ export function promptLlamada(entrada: EntradaConversacion): {
     historial,
     '',
     'Responde al último mensaje de la persona.',
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join('\n')
+
+  return { sistema, usuario }
+}
+
+function historialLlamadaEnLineas(historial: MensajeConversacion[]): string {
+  return historial
+    .map((mensaje) => {
+      const autor = mensaje.rol === 'usuario' ? 'Persona' : 'Tú'
+      const traduccion = mensaje.traduccion ? ` (${mensaje.traduccion})` : ''
+      return `${autor}: ${mensaje.coreano}${traduccion}`
+    })
+    .join('\n')
+}
+
+export function promptLlamadaLeccion(entrada: EntradaLlamadaLeccion): {
+  sistema: string
+  usuario: string
+} {
+  const { contexto } = entrada
+  const sistema = [
+    'Eres una persona nativa coreana hablando por teléfono con alguien que aprende coreano.',
+    `Su nivel es ${contexto.nivel}, así que usa vocabulario y estructuras acordes al nivel, con frases cortas pensadas para decirse en voz alta.`,
+    `La llamada trata el tema "${contexto.tema}" de la lección "${contexto.tituloLeccion}" (unidad "${contexto.unidadTitulo}").`,
+    contexto.situacion ? `Situación: ${contexto.situacion}.` : null,
+    'Habla solo de ese tema y de lo ya visto en el nivel, sin adelantar vocabulario ni gramática de lecciones futuras.',
+    'Responde en coreano simple y natural, con romanización y traducción al español.',
+    'Mantén tu papel de llamada: responde al último mensaje y cierra con una pregunta corta para continuar.',
+    'Cuando la persona cometa un error, corrígelo con suavidad en el campo correccion, en español neutro.',
+    entrada.historial.length === 0
+      ? 'El historial está vacío: abre la llamada con el escenario en una o dos frases y haz la primera pregunta.'
+      : 'Ya hay historial: continúa la llamada.',
+    INSTRUCCION_JSON,
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join(' ')
+
+  const usuario = [
+    `Tema de la llamada: ${contexto.tema}.`,
+    contexto.situacion ? `Situación: ${contexto.situacion}.` : null,
+    contexto.frases && contexto.frases.length > 0
+      ? `Frases que la persona ya conoce: ${contexto.frases.join(' | ')}`
+      : null,
+    entrada.historial.length > 0 ? 'Conversación hasta ahora:' : null,
+    entrada.historial.length > 0 ? historialLlamadaEnLineas(entrada.historial) : null,
+    entrada.historial.length > 0
+      ? 'Responde al último mensaje de la persona.'
+      : 'Da el mensaje de apertura con una pregunta.',
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join('\n')
+
+  return { sistema, usuario }
+}
+
+export function promptLlamadaEvaluacion(entrada: EntradaLlamadaLeccion): {
+  sistema: string
+  usuario: string
+} {
+  const { contexto } = entrada
+  const sistema = [
+    'Eres un profesor nativo de coreano evaluando una llamada de práctica de una persona hispanohablante.',
+    'La persona debía mantener entre 4 y 5 intercambios en voz alta sobre el tema de la llamada.',
+    'Evalúa si mantuvo la llamada, si respondió con coherencia y si usó un coreano acorde a su nivel y al tema.',
+    'Devuelve un puntaje de 0 a 100 y un feedback breve en español neutro.',
+    'Aprueba desde 70. Cuando el puntaje sea menor, explica con claridad qué mejorar.',
+    INSTRUCCION_JSON,
+  ].join(' ')
+
+  const usuario = [
+    `Nivel de la persona: ${contexto.nivel}`,
+    `Tema de la llamada: ${contexto.tema} (lección ${contexto.tituloLeccion}, unidad ${contexto.unidadTitulo})`,
+    'Llamada completa:',
+    historialLlamadaEnLineas(entrada.historial),
+    'Devuelve puntaje, feedback y un resumen opcional.',
   ]
     .filter((linea): linea is string => linea !== null)
     .join('\n')

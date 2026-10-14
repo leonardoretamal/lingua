@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "politica-y-sociedad",
+  "lecciones": [
+    {
+      "slug": "politica-y-sociedad-llamada",
+      "titulo": "Llamada: Política y sociedad",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Política y sociedad",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "그는 최고의 작가로 알려져 있다.",
+              "romanizacion": "geuneun choegoui jakgaro allyeojyeo itda",
+              "traduccion": "Es conocido como el mejor escritor."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

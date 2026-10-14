@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "agradecimiento",
+  "lecciones": [
+    {
+      "slug": "agradecimiento-llamada",
+      "titulo": "Llamada: Agradecimiento y disculpas",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Agradecimiento y disculpas",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "일찍 갔더라면 만났을 거예요.",
+              "romanizacion": "iljjik gatdeoramyeon mannasseul geoyeyo",
+              "traduccion": "Si hubiera ido temprano, lo habría visto."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

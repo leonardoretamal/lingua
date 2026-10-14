@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "diferencias-culturales",
+  "lecciones": [
+    {
+      "slug": "diferencias-culturales-llamada",
+      "titulo": "Llamada: Diferencias culturales",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Diferencias culturales",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "고기는 안 먹지만 생선은 먹어요.",
+              "romanizacion": "gogineun an meokjiman saengseoneun meogeoyo",
+              "traduccion": "No como carne, pero pescado sí."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

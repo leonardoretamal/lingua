@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "fin-de-semana",
+  "lecciones": [
+    {
+      "slug": "fin-de-semana-llamada",
+      "titulo": "Llamada: El fin de semana",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "El fin de semana",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "주말에 뭐 했어요?",
+              "romanizacion": "jumare mwo haesseoyo?",
+              "traduccion": "¿Qué hiciste el fin de semana?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

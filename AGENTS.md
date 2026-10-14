@@ -574,7 +574,7 @@ Botón "Compartir mi progreso" con @vercel/og. FASE 9.
 12. Detectar el error.
 13. Comprensión de lectura (texto coreano con preguntas de opción múltiple; corrección local).
 14. Gramática: lección que enseña una regla y la comprueba con preguntas de opción múltiple (corrección local).
-15. Llamada con IA: conversación por voz (la persona habla con STT y la IA responde con la voz del navegador) sobre la unidad actual; vive en lecciones tipo `llamada` (3 por unidad en A0 y A1) y en la pantalla libre /llamada.
+15. Llamada con IA: conversación por voz (la persona habla con STT y la IA responde con la voz del navegador) sobre un tema específico de la unidad; vive en lecciones tipo `llamada` (1 por unidad en A0 a C2, después de la lección de chat) y en la pantalla libre /llamada. La lección se aprueba con veredicto de la IA (70 o más) y cierra con `modo: "llamada"` en /api/progreso.
 
 ## Sistema de IA
 
@@ -673,7 +673,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /diario: diario en coreano con una frase al día corregida por IA, chat de aclaración persistente por entrada e historial paginado.
 - /audio: modo solo escuchar de las frases de una lección, con bucle, pausa configurable y Media Session API.
 - /reto: reto semanal de gramática con 5 oraciones evaluadas por IA, disponible toda la semana.
-- /llamada: llamada libre con IA por voz (STT y voz del navegador) sobre la unidad y lección actual de la persona; práctica libre sin XP, con contexto real del progreso.
+- /llamada: llamada libre con IA por voz (STT y voz del navegador) sobre la unidad y lección actual de la persona más lo ya pasado; práctica libre sin XP, con contexto real del progreso (nivel, unidad y lección en curso y temas pasados, nunca contenido futuro).
 - /repasos: sesión de repaso a pantalla completa con las tarjetas SM-2 vencidas (fuera del layout principal).
 - /ajustes: preferencias de estudio (meta diaria, gramática profunda y recordatorio diario) y estado de los proveedores de IA y de voz, con Probar conexión por proveedor.
 - /lecciones/[slug]: reproductor de lección a pantalla completa, fuera del layout principal; comprueba el bloqueo por nivel antes de abrir y redirige a /panel si la lección está en un nivel todavía bloqueado.
@@ -682,11 +682,12 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /api/auth/[...all]: handler de Better Auth.
 - /api/salud: verificación con withErrorHandler.
 - /api/correct: corrección con IA de respuestas y tests mixtos.
-- /api/converse: conversación libre con IA. Acepta un `contexto` opcional (curso, unidad, lección y temas del progreso) y entonces usa el prompt de llamada, limitado a la unidad actual y las anteriores.
+- /api/converse: conversación libre con IA. Acepta un `contexto` opcional (curso, unidad, lección, temas en curso y temas pasados del progreso) y entonces usa el prompt de llamada, limitado a la lección, la unidad y el nivel en curso y lo anterior ya pasado, nunca contenido futuro.
+- /api/llamada (POST con `accion`: `iniciar`, `responder` o `evaluar`): modo llamada de la lección con tema específico derivado de la lección y la unidad; 4 o 5 intercambios en voz alta y veredicto aprobado (70 o más) o reprobado con feedback. El cierre aprobado se registra con `modo: "llamada"` en /api/progreso.
 - /api/stt: transcripción con Cohere Transcribe (respaldo del navegador en el cliente).
 - /api/tts: TTS con Gemini (`gemini-3.1-flash-tts-preview`); responde 503 si falta GOOGLE_AI_API_KEY. Sin uso desde el cliente: la reproducción usa solo la voz del navegador (01/10/2026).
 - /api/ia/probar: prueba de conexión de un proveedor de IA.
-- /api/progreso: registra el fin de una lección o de una sesión de repaso (user_progress, XP, racha, SM-2 y logros) dentro de una transacción; el servidor recalcula el puntaje de los ejercicios locales (opción múltiple, ordenar, emparejar, lectura y gramática) con los correctores del cliente en lugar de confiar en el número recibido, y valida el bloqueo por nivel antes de registrar una lección.
+- /api/progreso: registra el fin de una lección o de una sesión de repaso (user_progress, XP, racha, SM-2 y logros) dentro de una transacción; el servidor recalcula el puntaje de los ejercicios locales (opción múltiple, ordenar, emparejar, lectura y gramática) con los correctores del cliente en lugar de confiar en el número recibido, y valida el bloqueo por nivel antes de registrar una lección. El `modo: "llamada"` cierra lecciones tipo `llamada` aprobadas por la IA (XP solo la primera vez, racha y logros, sin tarjetas de repaso).
 - /api/preferencias: guarda la meta diaria y el modo Gramática profunda.
 - /api/analytics (POST): registra un evento del cliente en analytics_events (hoy solo `audio_iniciado`), con sesión, Zod y rate limit; la bandera `analytics` habilita o desactiva todo el registro de eventos.
 - /api/journal (GET y POST) y /api/journal/[id] (DELETE): diario con corrección por IA, paginación cursor-based y soft delete.

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "de-viaje",
+  "lecciones": [
+    {
+      "slug": "de-viaje-llamada",
+      "titulo": "Llamada: De viaje",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "De viaje",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "내일 여행할 거예요.",
+              "romanizacion": "naeil yeohaenghal geoyeyo.",
+              "traduccion": "Mañana voy a viajar."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "novedades-y-descripcion",
+  "lecciones": [
+    {
+      "slug": "novedades-y-descripcion-llamada",
+      "titulo": "Llamada: Novedades y descripción",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Novedades y descripción",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "요즘 어떻게 지내요?",
+              "romanizacion": "yojeum eotteoke jinaeyo",
+              "traduccion": "¿Cómo te va estos días?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

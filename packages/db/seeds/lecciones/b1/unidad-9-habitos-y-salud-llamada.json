@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "habitos-y-salud",
+  "lecciones": [
+    {
+      "slug": "habitos-y-salud-llamada",
+      "titulo": "Llamada: Hábitos y salud",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Hábitos y salud",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "날마다 한국어를 공부해요.",
+              "romanizacion": "nalmada hangugeoreul gongbuhaeyo",
+              "traduccion": "Estudio coreano todos los días."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

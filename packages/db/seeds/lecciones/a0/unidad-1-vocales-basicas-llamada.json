@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "vocales-basicas",
+  "lecciones": [
+    {
+      "slug": "vocales-basicas-llamada",
+      "titulo": "Llamada: Las vocales básicas",
+      "dificultad": 2,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Las vocales básicas",
+            "situacion": "Una llamada corta para practicar en voz alta los sonidos de la unidad.",
+            "apertura": {
+              "coreano": "ㅏ",
+              "romanizacion": "a",
+              "traduccion": "Vocal a"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

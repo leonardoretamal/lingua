@@ -41,6 +41,7 @@ import { refutarCorreccion, solicitarCorreccion, solicitarDiagnostico } from '@/
 import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
 import { construirSolicitudCorreccion, esEjercicioIa, puedeComprobarIa } from '@/lib/ia/solicitudes'
 import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
+import { esLeccionLlamada } from '@/lib/llamada-leccion'
 import { guardarProgresoLeccion, guardarProgresoRepaso } from '@/lib/progreso-cliente'
 import type { ResultadoEjercicioProgreso, ResumenProgreso } from '@/lib/progreso-esquemas'
 import { construirSolicitudDiagnostico } from '@/lib/repaso-diagnostico'
@@ -56,6 +57,7 @@ import { EjercicioTestMixto } from './ejercicio-test-mixto'
 import { EjercicioTextoIa } from './ejercicio-texto-ia'
 import { EjercicioVoz } from './ejercicio-voz'
 import { FasePresentacion } from './fase-presentacion'
+import { ModoLlamada } from './modo-llamada'
 import { PanelGramatica } from './panel-gramatica'
 
 type DetalleCorreccion =
@@ -120,6 +122,9 @@ export function ReproductorLeccion({
   const indice = cola[cursor] ?? 0
   const total = cola.length
   const ejercicio = leccion.ejercicios[indice]
+  // Las lecciones de llamada se resuelven hablando con la IA y no pasan por
+  // el flujo de ejercicios: el reproductor muestra la llamada directamente.
+  const esLlamada = esLeccionLlamada(leccion)
 
   // Guarda el valor crudo del ejercicio actual. Los ejercicios locales lo
   // envian al servidor para que recalcule el puntaje por su cuenta.
@@ -853,11 +858,15 @@ export function ReproductorLeccion({
             <span className="truncate font-display text-sm font-semibold tracking-tight">
               {leccion.titulo}
             </span>
-            <span className="text-xs text-muted-foreground">{NOMBRES_FASE[fase]}</span>
+            <span className="text-xs text-muted-foreground">
+              {esLlamada ? 'Llamada' : NOMBRES_FASE[fase]}
+            </span>
           </div>
-          <Badge variant="periwinkle" className="hidden sm:inline-flex">
-            {cursor + 1} de {total}
-          </Badge>
+          {!esLlamada ? (
+            <Badge variant="periwinkle" className="hidden sm:inline-flex">
+              {cursor + 1} de {total}
+            </Badge>
+          ) : null}
           {leccion.regla ? (
             <Dialog>
               <DialogTrigger
@@ -878,7 +887,7 @@ export function ReproductorLeccion({
         </div>
       </header>
       <main className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-4 py-8 sm:px-6">
-        {renderizarEjercicio(ejercicio)}
+        {esLlamada ? <ModoLlamada leccion={leccion} /> : renderizarEjercicio(ejercicio)}
         {resultado ? (
           <div
             role="status"
@@ -1034,43 +1043,45 @@ export function ReproductorLeccion({
           </div>
         ) : null}
       </main>
-      <footer className="sticky bottom-0 border-t border-border/40 bg-background px-4 py-4 transition-all duration-300 sm:px-6">
-        <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
-          <span className="text-xs text-muted-foreground">
-            Ejercicio {cursor + 1} de {total}
-          </span>
-          <div className="flex gap-2">
-            {ejercicio.tipo === 'presentacion' ? (
-              <Button className="rounded-full px-6" onClick={continuar}>
-                Continuar
-              </Button>
-            ) : resultado ? (
-              <>
-                {!resultado.correcto && modo === 'leccion' ? (
-                  <Button variant="outline" className="rounded-full" onClick={reintentar}>
-                    Reintentar
-                  </Button>
-                ) : null}
+      {!esLlamada ? (
+        <footer className="sticky bottom-0 border-t border-border/40 bg-background px-4 py-4 transition-all duration-300 sm:px-6">
+          <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
+            <span className="text-xs text-muted-foreground">
+              Ejercicio {cursor + 1} de {total}
+            </span>
+            <div className="flex gap-2">
+              {ejercicio.tipo === 'presentacion' ? (
                 <Button className="rounded-full px-6" onClick={continuar}>
-                  {!resultado.correcto &&
-                  modo === 'repaso' &&
-                  (intentos[indice] ?? 0) < MAX_INTENTOS_REPASO - 1
-                    ? 'Volver a practicar'
-                    : 'Continuar'}
+                  Continuar
                 </Button>
-              </>
-            ) : ejercicio.tipo === 'conversacion' || ejercicio.tipo === 'llamada' ? null : (
-              <Button
-                className="rounded-full px-6"
-                onClick={() => void comprobar()}
-                disabled={!comprobacionPermitida() || enviando}
-              >
-                {enviando ? 'Comprobando...' : 'Comprobar'}
-              </Button>
-            )}
+              ) : resultado ? (
+                <>
+                  {!resultado.correcto && modo === 'leccion' ? (
+                    <Button variant="outline" className="rounded-full" onClick={reintentar}>
+                      Reintentar
+                    </Button>
+                  ) : null}
+                  <Button className="rounded-full px-6" onClick={continuar}>
+                    {!resultado.correcto &&
+                    modo === 'repaso' &&
+                    (intentos[indice] ?? 0) < MAX_INTENTOS_REPASO - 1
+                      ? 'Volver a practicar'
+                      : 'Continuar'}
+                  </Button>
+                </>
+              ) : ejercicio.tipo === 'conversacion' || ejercicio.tipo === 'llamada' ? null : (
+                <Button
+                  className="rounded-full px-6"
+                  onClick={() => void comprobar()}
+                  disabled={!comprobacionPermitida() || enviando}
+                >
+                  {enviando ? 'Comprobando...' : 'Comprobar'}
+                </Button>
+              )}
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      ) : null}
     </div>
   )
 }

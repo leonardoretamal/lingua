@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "ocio-agradable",
+  "lecciones": [
+    {
+      "slug": "ocio-agradable-llamada",
+      "titulo": "Llamada: Ocio agradable",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Ocio agradable",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "내일 만나는 게 어때요?",
+              "romanizacion": "naeil mannaneun ge eottaeyo?",
+              "traduccion": "¿Qué tal si nos vemos mañana?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

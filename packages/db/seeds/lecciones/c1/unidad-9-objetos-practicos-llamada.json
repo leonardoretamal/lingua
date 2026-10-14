@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "objetos-practicos",
+  "lecciones": [
+    {
+      "slug": "objetos-practicos-llamada",
+      "titulo": "Llamada: Objetos prácticos",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Objetos prácticos",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "그 일을 겪은 이래로 생각이 바뀌었어요.",
+              "romanizacion": "geu ireul gyeokkeun iraero saenggagi bakkwieosseoyo",
+              "traduccion": "Desde que pasé por eso, cambié de opinión."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

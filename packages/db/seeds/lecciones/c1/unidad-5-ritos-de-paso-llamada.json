@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "ritos-de-paso",
+  "lecciones": [
+    {
+      "slug": "ritos-de-paso-llamada",
+      "titulo": "Llamada: Ritos de paso",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Ritos de paso",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "여행은커녕 시간도 없어요.",
+              "romanizacion": "yeohaengeunkeonyeong sigando eopseoyo",
+              "traduccion": "Ni hablar de viajar, no tengo ni tiempo."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

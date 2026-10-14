@@ -60,6 +60,7 @@ export default async function PaginaRepasos() {
     titulo: 'Repaso del día',
     slug: 'repaso',
     dificultad: 1,
+    tipo: 'estandar',
     nivelCefr,
     topikLevel: 1,
     cursoTitulo: 'Repaso',

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "economia-y-sociedad",
+  "lecciones": [
+    {
+      "slug": "economia-y-sociedad-llamada",
+      "titulo": "Llamada: Economía y sociedad",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Economía y sociedad",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "경제가 좋아지기는 했어요.",
+              "romanizacion": "gyeongjega joajigineun haesseoyo",
+              "traduccion": "La economía mejoró, sí (pero...)."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}
