@@ -48,7 +48,7 @@ export const esquemaSolicitudCorreccionTest = z.object({
       }),
     )
     .min(1)
-    .max(12),
+    .max(40),
 })
 
 export const TIPOS_REFUTABLES_IA = [
