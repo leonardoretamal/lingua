@@ -256,6 +256,13 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
         await baseDeDatos.delete(exercises).where(inArray(exercises.id, sobrantes))
       }
 
+      // Las lecciones de llamada no enlazan regla: se limpia cualquier
+      // asociacion previa y se deja la leccion sin gramatica.
+      if (!leccion.reglaSlug) {
+        await baseDeDatos.delete(lessonGrammar).where(eq(lessonGrammar.lessonId, filaLeccion.id))
+        continue
+      }
+
       const idRegla = idPorRegla.get(leccion.reglaSlug)
 
       if (!idRegla) {

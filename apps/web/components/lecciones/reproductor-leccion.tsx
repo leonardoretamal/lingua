@@ -49,6 +49,7 @@ import { EjercicioConversacion } from './ejercicio-conversacion'
 import { EjercicioEmparejar } from './ejercicio-emparejar'
 import { EjercicioGramatica } from './ejercicio-gramatica'
 import { EjercicioLectura } from './ejercicio-lectura'
+import { EjercicioLlamada } from './ejercicio-llamada'
 import { EjercicioOpcionMultiple } from './ejercicio-opcion-multiple'
 import { EjercicioOrdenarPalabras } from './ejercicio-ordenar-palabras'
 import { EjercicioTestMixto } from './ejercicio-test-mixto'
@@ -76,6 +77,7 @@ const NOMBRES_EJERCICIO_REPASO: Record<string, string> = {
   dictado: 'dictado',
   'test-mixto': 'test mixto',
   conversacion: 'conversación',
+  llamada: 'una llamada',
   gramatica: 'la gramática',
 }
 
@@ -774,6 +776,23 @@ export function ReproductorLeccion({
             onResultado={registrarResultado}
           />
         )
+      case 'llamada':
+        return (
+          <EjercicioLlamada
+            key={actual.id}
+            payload={actual.payload}
+            nivel={leccion.nivelCefr}
+            contexto={{
+              cursoTitulo: leccion.cursoTitulo,
+              nivelCefr: leccion.nivelCefr,
+              unidadTitulo: leccion.unidadTitulo,
+              leccionTitulo: leccion.titulo,
+              temas: [leccion.titulo],
+            }}
+            bloqueado={bloqueado}
+            onResultado={registrarResultado}
+          />
+        )
       case 'test-mixto':
         return (
           <EjercicioTestMixto
@@ -1040,7 +1059,7 @@ export function ReproductorLeccion({
                     : 'Continuar'}
                 </Button>
               </>
-            ) : ejercicio.tipo === 'conversacion' ? null : (
+            ) : ejercicio.tipo === 'conversacion' || ejercicio.tipo === 'llamada' ? null : (
               <Button
                 className="rounded-full px-6"
                 onClick={() => void comprobar()}

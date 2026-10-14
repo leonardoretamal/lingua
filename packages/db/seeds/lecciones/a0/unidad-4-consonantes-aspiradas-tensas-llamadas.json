@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "consonantes-aspiradas-tensas",
+  "lecciones": [
+    {
+      "slug": "a0-consonantes-aspiradas-tensas-llamada-1",
+      "titulo": "Llamada: Con aire: ka, ta y pa",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Con aire: ka, ta y pa",
+            "situacion": "Las aspiradas suenan con un soplo.",
+            "apertura": {
+              "coreano": "여보세요? 카, 타, 파.",
+              "romanizacion": "Yeoboseyo? Ka, ta, pa.",
+              "traduccion": "¿Aló? Ka, ta, pa."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-consonantes-aspiradas-tensas-llamada-2",
+      "titulo": "Llamada: Sin aire: kka, tta y ppa",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Sin aire: kka, tta y ppa",
+            "situacion": "Las tensas suenan secas, sin soplo.",
+            "apertura": {
+              "coreano": "안녕하세요! 까, 따, 빠.",
+              "romanizacion": "Annyeonghaseyo! Kka, tta, ppa.",
+              "traduccion": "¡Hola! Kka, tta, ppa."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-consonantes-aspiradas-tensas-llamada-3",
+      "titulo": "Llamada: Ja, cha y jja",
+      "dificultad": 4,
+      "orden": 6,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Ja, cha y jja",
+            "situacion": "Tres sonidos parecidos que hay que distinguir.",
+            "apertura": {
+              "coreano": "여보세요? 자, 차, 짜.",
+              "romanizacion": "Yeoboseyo? Ja, cha, jja.",
+              "traduccion": "¿Aló? Ja, cha, jja."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    }
+  ]
+}

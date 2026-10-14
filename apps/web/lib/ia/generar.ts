@@ -22,6 +22,7 @@ import {
   promptCorreccionRespuesta,
   promptCorreccionTest,
   promptDiagnosticoRepaso,
+  promptLlamada,
   promptRefutacion,
   promptReto,
   type EntradaAclaracionDiario,
@@ -154,7 +155,12 @@ export async function generarConversacion(
   solicitud: SolicitudConversacion,
   signal: AbortSignal,
 ) {
-  const { sistema, usuario } = promptConversacion(solicitud)
+  // Con contexto de progreso se usa el prompt de llamada, que limita los
+  // temas a la unidad actual y las anteriores. Sin contexto se conserva el
+  // prompt de conversacion libre de las lecciones.
+  const { sistema, usuario } = solicitud.contexto
+    ? promptLlamada(solicitud)
+    : promptConversacion(solicitud)
   const { object } = await generateObject({
     model: modelo,
     schema: esquemaRespuestaConversacionIa,

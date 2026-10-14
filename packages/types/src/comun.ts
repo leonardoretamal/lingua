@@ -24,8 +24,9 @@ export type TipoEjercicio =
   | 'detectar-error'
   | 'lectura'
   | 'gramatica'
+  | 'llamada'
 
-export const TIPOS_LECCION = ['estandar', 'prueba-nivel', 'gramatica'] as const
+export const TIPOS_LECCION = ['estandar', 'prueba-nivel', 'gramatica', 'llamada'] as const
 
 export type TipoLeccion = (typeof TIPOS_LECCION)[number]
 

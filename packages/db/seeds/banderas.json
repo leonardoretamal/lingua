@@ -36,6 +36,12 @@
     "metadatos": {}
   },
   {
+    "nombre": "modo-llamada",
+    "descripcion": "Modo llamada con IA y lecciones de llamada por unidad",
+    "habilitado": true,
+    "metadatos": {}
+  },
+  {
     "nombre": "analytics",
     "descripcion": "Registro ligero de eventos en analytics_events",
     "habilitado": true,

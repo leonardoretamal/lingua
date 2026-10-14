@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "reuniones-y-regalos",
+  "lecciones": [
+    {
+      "slug": "a1-reuniones-y-regalos-llamada-1",
+      "titulo": "Llamada: Ven a mi casa",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Ven a mi casa",
+            "situacion": "Invita a un amigo a tu casa.",
+            "apertura": {
+              "coreano": "우리 집에 와요.",
+              "romanizacion": "Uri jibe wayo.",
+              "traduccion": "Ven a mi casa."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a1-reuniones-y-regalos-llamada-2",
+      "titulo": "Llamada: Traje un regalo",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Traje un regalo",
+            "situacion": "Cuenta que regalo llevas a la reunion.",
+            "apertura": {
+              "coreano": "선물을 가져왔어요.",
+              "romanizacion": "Seonmureul gajyeowasseoyo.",
+              "traduccion": "Traje un regalo."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a1-reuniones-y-regalos-llamada-3",
+      "titulo": "Llamada: Feliz cumpleaños",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Feliz cumpleaños",
+            "situacion": "Felicita a alguien en su dia.",
+            "apertura": {
+              "coreano": "생일 축하해요!",
+              "romanizacion": "Saengil chukhahaeyo!",
+              "traduccion": "¡Feliz cumpleaños!"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

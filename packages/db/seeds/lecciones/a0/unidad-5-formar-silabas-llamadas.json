@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "formar-silabas",
+  "lecciones": [
+    {
+      "slug": "a0-formar-silabas-llamada-1",
+      "titulo": "Llamada: Tu primera silaba",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Tu primera silaba",
+            "situacion": "Junta consonante y vocal para formar ga y na.",
+            "apertura": {
+              "coreano": "안녕하세요! 가, 나.",
+              "romanizacion": "Annyeonghaseyo! Ga, na.",
+              "traduccion": "¡Hola! Ga, na."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-formar-silabas-llamada-2",
+      "titulo": "Llamada: Silabas abiertas",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Silabas abiertas",
+            "situacion": "Practica las silabas de dos letras: o, a, i.",
+            "apertura": {
+              "coreano": "여보세요? 오, 아, 이.",
+              "romanizacion": "Yeoboseyo? O, a, i.",
+              "traduccion": "¿Aló? O, a, i."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-formar-silabas-llamada-3",
+      "titulo": "Llamada: Mama y papa",
+      "dificultad": 3,
+      "orden": 6,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Mama y papa",
+            "situacion": "Lee las primeras palabras reales: 엄마 y 아빠.",
+            "apertura": {
+              "coreano": "안녕하세요! 엄마, 아빠.",
+              "romanizacion": "Annyeonghaseyo! Eomma, appa.",
+              "traduccion": "¡Hola! Mamá, papá."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import type { MensajeConversacion, NivelCEFR } from '@lingua/types'
+import type { ContextoLlamada, MensajeConversacion, NivelCEFR } from '@lingua/types'
 
 import type { SolicitudCorreccionTest } from './esquemas'
 
@@ -16,6 +16,7 @@ export interface EntradaConversacion {
   tema: string
   situacion?: string
   historial: MensajeConversacion[]
+  contexto?: ContextoLlamada
 }
 
 export interface EntradaDiario {
@@ -144,6 +145,47 @@ export function promptConversacion(entrada: EntradaConversacion): {
 
   const usuario = [
     `Tema: ${entrada.tema}`,
+    entrada.situacion ? `Situación: ${entrada.situacion}` : null,
+    'Conversación hasta ahora:',
+    historial,
+    '',
+    'Responde al último mensaje de la persona.',
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join('\n')
+
+  return { sistema, usuario }
+}
+
+export function promptLlamada(entrada: EntradaConversacion): {
+  sistema: string
+  usuario: string
+} {
+  const contexto = entrada.contexto
+  const sistema = [
+    'Eres un amigo nativo coreano hablando por teléfono con una persona hispanohablante que aprende coreano.',
+    `Su nivel es ${entrada.nivel}, así que usa vocabulario y estructuras acordes al nivel, con frases cortas pensadas para decirse en voz alta.`,
+    contexto
+      ? `La persona va en el curso ${contexto.cursoTitulo}, unidad ${contexto.unidadTitulo}, lección ${contexto.leccionTitulo}. Habla de temas de esa unidad o de unidades anteriores, sin adelantar vocabulario ni gramática que aún no vio: ${contexto.temas.join(' | ')}.`
+      : null,
+    'Responde en coreano simple y natural, con romanización y traducción al español.',
+    'Cuando la persona cometa un error, corrígelo de forma natural y amable en el campo correccion, en español neutro.',
+    'Haz una pregunta corta al final para mantener la llamada.',
+    INSTRUCCION_JSON,
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join(' ')
+
+  const historial = entrada.historial
+    .map((mensaje) => {
+      const autor = mensaje.rol === 'usuario' ? 'Persona' : 'Tu'
+      const traduccion = mensaje.traduccion ? ` (${mensaje.traduccion})` : ''
+      return `${autor}: ${mensaje.coreano}${traduccion}`
+    })
+    .join('\n')
+
+  const usuario = [
+    `Tema de la llamada: ${entrada.tema}`,
     entrada.situacion ? `Situación: ${entrada.situacion}` : null,
     'Conversación hasta ahora:',
     historial,

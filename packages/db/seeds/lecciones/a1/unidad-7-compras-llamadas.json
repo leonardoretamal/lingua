@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "de-compras",
+  "lecciones": [
+    {
+      "slug": "a1-de-compras-llamada-1",
+      "titulo": "Llamada: Cuanto cuesta",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Cuanto cuesta",
+            "situacion": "Pregunta el precio en una tienda.",
+            "apertura": {
+              "coreano": "얼마예요?",
+              "romanizacion": "Eolmayeyo?",
+              "traduccion": "¿Cuánto cuesta?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a1-de-compras-llamada-2",
+      "titulo": "Llamada: Donde lo compro",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Donde lo compro",
+            "situacion": "Pregunta donde venden lo que buscas.",
+            "apertura": {
+              "coreano": "어디에서 사요?",
+              "romanizacion": "Eodieseo sayo?",
+              "traduccion": "¿Dónde lo compro?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a1-de-compras-llamada-3",
+      "titulo": "Llamada: Me lo llevo",
+      "dificultad": 2,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Me lo llevo",
+            "situacion": "Decide tu compra con la forma cortés.",
+            "apertura": {
+              "coreano": "이걸로 주세요.",
+              "romanizacion": "Igeollo juseyo.",
+              "traduccion": "Me llevo este, por favor."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

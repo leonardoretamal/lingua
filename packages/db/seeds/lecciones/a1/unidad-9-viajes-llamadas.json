@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "de-viaje",
+  "lecciones": [
+    {
+      "slug": "a1-de-viaje-llamada-1",
+      "titulo": "Llamada: De donde eres",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "De donde eres",
+            "situacion": "Pregunta de donde viene la otra persona.",
+            "apertura": {
+              "coreano": "어디에서 왔어요?",
+              "romanizacion": "Eodieseo wasseoyo?",
+              "traduccion": "¿De dónde viniste?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a1-de-viaje-llamada-2",
+      "titulo": "Llamada: Viajo a Corea",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Viajo a Corea",
+            "situacion": "Cuenta tu proximo viaje a Corea.",
+            "apertura": {
+              "coreano": "한국에 가요.",
+              "romanizacion": "Hanguge gayo.",
+              "traduccion": "Voy a Corea."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a1-de-viaje-llamada-3",
+      "titulo": "Llamada: El viaje estuvo bueno",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "El viaje estuvo bueno",
+            "situacion": "Cuenta como estuvo tu viaje.",
+            "apertura": {
+              "coreano": "여행이 좋았어요.",
+              "romanizacion": "Yeohaengi joasseoyo.",
+              "traduccion": "El viaje estuvo bueno."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

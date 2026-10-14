@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "vocales-derivadas",
+  "lecciones": [
+    {
+      "slug": "a0-vocales-derivadas-llamada-1",
+      "titulo": "Llamada: Ae contra e",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Ae contra e",
+            "situacion": "Distingue ㅐ y ㅔ, que suenan casi igual.",
+            "apertura": {
+              "coreano": "여보세요? 애, 에.",
+              "romanizacion": "Yeoboseyo? Ae, e.",
+              "traduccion": "¿Aló? Ae, e."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-vocales-derivadas-llamada-2",
+      "titulo": "Llamada: Los diptongos wa, wo y oe",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Los diptongos wa, wo y oe",
+            "situacion": "Practica las vocales combinadas ㅘ, ㅝ y ㅚ.",
+            "apertura": {
+              "coreano": "안녕하세요! 와, 워, 외.",
+              "romanizacion": "Annyeonghaseyo! Wa, wo, oe.",
+              "traduccion": "¡Hola! Wa, wo, oe."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-vocales-derivadas-llamada-3",
+      "titulo": "Llamada: Ya, yeo, yo y yu",
+      "dificultad": 3,
+      "orden": 6,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Ya, yeo, yo y yu",
+            "situacion": "Lee en voz alta la serie con i: ㅑ, ㅕ, ㅛ y ㅠ.",
+            "apertura": {
+              "coreano": "여보세요? 야, 여, 요, 유.",
+              "romanizacion": "Yeoboseyo? Ya, yeo, yo, yu.",
+              "traduccion": "¿Aló? Ya, yeo, yo, yu."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    }
+  ]
+}

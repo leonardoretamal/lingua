@@ -10,12 +10,14 @@ import {
   esquemaEscribirCoreano,
   esquemaGramatica,
   esquemaLectura,
+  esquemaLlamada,
   esquemaOpcionMultiple,
   esquemaOrdenarPalabras,
   esquemaPresentacion,
   esquemaPronunciar,
   esquemaReglaGramatical,
   esquemaTestMixto,
+  courses,
   exercises,
   grammarRules,
   lessonGrammar,
@@ -33,6 +35,7 @@ import type {
   PayloadEscribirCoreano,
   PayloadGramatica,
   PayloadLectura,
+  PayloadLlamada,
   PayloadOpcionMultiple,
   PayloadOrdenarPalabras,
   PayloadPresentacion,
@@ -60,6 +63,7 @@ export type EjercicioReproducible =
   | { id: string; tipo: 'detectar-error'; orden: number; payload: PayloadDetectarError }
   | { id: string; tipo: 'lectura'; orden: number; payload: PayloadLectura }
   | { id: string; tipo: 'gramatica'; orden: number; payload: PayloadGramatica }
+  | { id: string; tipo: 'llamada'; orden: number; payload: PayloadLlamada }
 
 export interface LeccionSiguiente {
   slug: string
@@ -73,6 +77,7 @@ export interface LeccionCompleta {
   dificultad: number
   nivelCefr: NivelCEFR
   topikLevel: number
+  cursoTitulo: string
   unidadTitulo: string
   ejercicios: EjercicioReproducible[]
   regla: ReglaGramatical | null
@@ -193,6 +198,13 @@ export function construirEjercicio(fila: FilaEjercicio): EjercicioReproducible |
         orden: fila.orden,
         payload: esquemaGramatica.parse(fila.payload),
       }
+    case 'llamada':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaLlamada.parse(fila.payload),
+      }
     default:
       return null
   }
@@ -210,10 +222,12 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
       nivelCefr: lessons.cefrLevel,
       topikLevel: units.topikLevel,
       unidadTitulo: units.titulo,
+      cursoTitulo: courses.title,
       cursoId: units.courseId,
     })
     .from(lessons)
     .innerJoin(units, eq(lessons.unitId, units.id))
+    .innerJoin(courses, eq(units.courseId, courses.id))
     .where(and(eq(lessons.slug, slug), isNull(lessons.deletedAt)))
     .limit(1)
 
@@ -279,6 +293,7 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
     dificultad: leccion.dificultad,
     nivelCefr: leccion.nivelCefr,
     topikLevel: leccion.topikLevel,
+    cursoTitulo: leccion.cursoTitulo,
     unidadTitulo: leccion.unidadTitulo,
     ejercicios,
     regla,

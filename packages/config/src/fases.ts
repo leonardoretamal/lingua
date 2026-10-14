@@ -37,5 +37,6 @@ export const FASE_POR_TIPO: Record<TipoEjercicio, FaseLeccion> = {
   pronunciar: 'pronunciacion',
   dictado: 'pronunciacion',
   conversacion: 'practica',
+  llamada: 'practica',
   'test-mixto': 'test',
 }

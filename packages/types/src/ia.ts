@@ -1,4 +1,4 @@
-import type { ProveedorIA } from './comun'
+import type { NivelCEFR, ProveedorIA } from './comun'
 
 export interface MetadataProveedorIa {
   provider: ProveedorIA
@@ -43,6 +43,16 @@ export interface RespuestaConversacion {
   romanizacion: string
   traduccion: string
   correccion?: string
+}
+
+// Contexto de progreso que la IA recibe en el modo llamada para saber de que
+// unidad y leccion viene la persona y elegir los temas de la conversacion.
+export interface ContextoLlamada {
+  cursoTitulo: string
+  nivelCefr: NivelCEFR
+  unidadTitulo: string
+  leccionTitulo: string
+  temas: string[]
 }
 
 export interface ResultadoDiarioIa {

@@ -574,6 +574,7 @@ Botón "Compartir mi progreso" con @vercel/og. FASE 9.
 12. Detectar el error.
 13. Comprensión de lectura (texto coreano con preguntas de opción múltiple; corrección local).
 14. Gramática: lección que enseña una regla y la comprueba con preguntas de opción múltiple (corrección local).
+15. Llamada con IA: conversación por voz (la persona habla con STT y la IA responde con la voz del navegador) sobre la unidad actual; vive en lecciones tipo `llamada` (3 por unidad en A0 y A1) y en la pantalla libre /llamada.
 
 ## Sistema de IA
 
@@ -672,6 +673,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /diario: diario en coreano con una frase al día corregida por IA, chat de aclaración persistente por entrada e historial paginado.
 - /audio: modo solo escuchar de las frases de una lección, con bucle, pausa configurable y Media Session API.
 - /reto: reto semanal de gramática con 5 oraciones evaluadas por IA, disponible toda la semana.
+- /llamada: llamada libre con IA por voz (STT y voz del navegador) sobre la unidad y lección actual de la persona; práctica libre sin XP, con contexto real del progreso.
 - /repasos: sesión de repaso a pantalla completa con las tarjetas SM-2 vencidas (fuera del layout principal).
 - /ajustes: preferencias de estudio (meta diaria, gramática profunda y recordatorio diario) y estado de los proveedores de IA y de voz, con Probar conexión por proveedor.
 - /lecciones/[slug]: reproductor de lección a pantalla completa, fuera del layout principal; comprueba el bloqueo por nivel antes de abrir y redirige a /panel si la lección está en un nivel todavía bloqueado.
@@ -680,7 +682,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /api/auth/[...all]: handler de Better Auth.
 - /api/salud: verificación con withErrorHandler.
 - /api/correct: corrección con IA de respuestas y tests mixtos.
-- /api/converse: conversación libre con IA.
+- /api/converse: conversación libre con IA. Acepta un `contexto` opcional (curso, unidad, lección y temas del progreso) y entonces usa el prompt de llamada, limitado a la unidad actual y las anteriores.
 - /api/stt: transcripción con Cohere Transcribe (respaldo del navegador en el cliente).
 - /api/tts: TTS con Gemini (`gemini-3.1-flash-tts-preview`); responde 503 si falta GOOGLE_AI_API_KEY. Sin uso desde el cliente: la reproducción usa solo la voz del navegador (01/10/2026).
 - /api/ia/probar: prueba de conexión de un proveedor de IA.
@@ -695,7 +697,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /api/weekly-challenge (GET y POST): reto semanal de gramática, crea el reto de la semana y evalúa las 5 oraciones.
 - /api/push/suscribir, /api/push/desuscribir y /api/push/preferencias: alta, baja y hora del recordatorio push (sesión, Zod y rate limit).
 - /api/cron/recordatorios: envío diario de recordatorios; requiere `Authorization: Bearer $CRON_SECRET` y lo dispara un programador externo cada hora.
-- Middleware: protege /panel, /lecciones, /repasos, /diario, /audio y /reto (redirige a /iniciar-sesion con destino) según la presencia de la cookie de sesión.
+- Middleware: protege /panel, /lecciones, /repasos, /diario, /audio, /reto y /llamada (redirige a /iniciar-sesion con destino) según la presencia de la cookie de sesión.
 
 ## Base de datos
 

@@ -60,6 +60,7 @@ export interface NodoLeccion {
   estado: EstadoLeccion
   esPruebaNivel: boolean
   esGramatica: boolean
+  esLlamada: boolean
   puntaje: number | null
   regla: ReglaNodo | null
 }
@@ -379,6 +380,7 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
           estado,
           esPruebaNivel: esPrueba,
           esGramatica: leccion.tipo === 'gramatica',
+          esLlamada: leccion.tipo === 'llamada',
           puntaje: puntaje ?? null,
           regla: reglaPorLeccion.get(leccion.id) ?? null,
         })

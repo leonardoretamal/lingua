@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "cosas-y-acciones",
+  "lecciones": [
+    {
+      "slug": "a1-cosas-y-acciones-llamada-1",
+      "titulo": "Llamada: Que es esto",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Que es esto",
+            "situacion": "Pregunta por los objetos que tienes a mano.",
+            "apertura": {
+              "coreano": "여보세요? 이게 뭐예요?",
+              "romanizacion": "Yeoboseyo? Ige mwoyeyo?",
+              "traduccion": "¿Aló? ¿Qué es esto?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a1-cosas-y-acciones-llamada-2",
+      "titulo": "Llamada: Tengo un libro",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Tengo un libro",
+            "situacion": "Cuenta que objetos tienes y cuales no.",
+            "apertura": {
+              "coreano": "책이 있어요.",
+              "romanizacion": "Chaegi isseoyo.",
+              "traduccion": "Tengo un libro."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a1-cosas-y-acciones-llamada-3",
+      "titulo": "Llamada: No tengo tiempo",
+      "dificultad": 2,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "No tengo tiempo",
+            "situacion": "Explica que estas ocupado con 있다 y 없다.",
+            "apertura": {
+              "coreano": "시간이 없어요.",
+              "romanizacion": "Sigani eopseoyo.",
+              "traduccion": "No tengo tiempo."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

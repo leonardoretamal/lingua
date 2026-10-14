@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "reglas-pronunciacion",
+  "lecciones": [
+    {
+      "slug": "a0-reglas-pronunciacion-llamada-1",
+      "titulo": "Llamada: La union suena doble",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "La union suena doble",
+            "situacion": "Cuando una silaba termina y la otra empieza con vocal, se enlazan.",
+            "apertura": {
+              "coreano": "안녕하세요! 한국어.",
+              "romanizacion": "Annyeonghaseyo! Hangugeo.",
+              "traduccion": "¡Hola! Coreano."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-reglas-pronunciacion-llamada-2",
+      "titulo": "Llamada: La nasalizacion",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "La nasalizacion",
+            "situacion": "En gracias, la k suena como ng: 감사합니다.",
+            "apertura": {
+              "coreano": "여보세요? 감사합니다.",
+              "romanizacion": "Yeoboseyo? Gamsahamnida.",
+              "traduccion": "¿Aló? Gracias."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-reglas-pronunciacion-llamada-3",
+      "titulo": "Llamada: La tension",
+      "dificultad": 4,
+      "orden": 6,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "La tension",
+            "situacion": "En escuela, la g se tensa: 학교.",
+            "apertura": {
+              "coreano": "안녕하세요! 학교.",
+              "romanizacion": "Annyeonghaseyo! Hakgyo.",
+              "traduccion": "¡Hola! Escuela."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    }
+  ]
+}

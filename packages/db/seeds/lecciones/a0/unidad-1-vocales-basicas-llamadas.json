@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "vocales-basicas",
+  "lecciones": [
+    {
+      "slug": "a0-vocales-basicas-llamada-1",
+      "titulo": "Llamada: Deletrear tu nombre",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Deletrear tu nombre",
+            "situacion": "Tu amigo coreano te llama y quiere oir las vocales de tu nombre.",
+            "apertura": {
+              "coreano": "여보세요? 이름이 뭐예요?",
+              "romanizacion": "Yeoboseyo? Ireumi mwoyeyo?",
+              "traduccion": "¿Aló? ¿Cómo te llamas?"
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-vocales-basicas-llamada-2",
+      "titulo": "Llamada: El sonido de la eu",
+      "dificultad": 2,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "El sonido de la eu",
+            "situacion": "Practica la vocal ㅡ, la mas dificil para hispanohablantes.",
+            "apertura": {
+              "coreano": "여보세요? 으... 따라 하세요.",
+              "romanizacion": "Yeoboseyo? Eu... ttara haseyo.",
+              "traduccion": "¿Aló? Eu... repite."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-vocales-basicas-llamada-3",
+      "titulo": "Llamada: A, eo y o en voz alta",
+      "dificultad": 2,
+      "orden": 6,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "A, eo y o en voz alta",
+            "situacion": "Lee en voz alta las tres vocales que mas se confunden.",
+            "apertura": {
+              "coreano": "안녕하세요! 아, 어, 오.",
+              "romanizacion": "Annyeonghaseyo! A, eo, o.",
+              "traduccion": "¡Hola! A, eo, o."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    }
+  ]
+}

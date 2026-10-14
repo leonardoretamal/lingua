@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "saludos",
+  "lecciones": [
+    {
+      "slug": "a1-saludos-llamada-1",
+      "titulo": "Llamada: Mucho gusto",
+      "dificultad": 2,
+      "orden": 6,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Mucho gusto",
+            "situacion": "Saluda y presentate por primera vez.",
+            "apertura": {
+              "coreano": "안녕하세요! 반갑습니다.",
+              "romanizacion": "Annyeonghaseyo! Ban-gapseumnida.",
+              "traduccion": "¡Hola! Mucho gusto."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a1-saludos-llamada-2",
+      "titulo": "Llamada: Como has estado",
+      "dificultad": 2,
+      "orden": 7,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Como has estado",
+            "situacion": "Llama a un amigo que no ves hace tiempo.",
+            "apertura": {
+              "coreano": "여보세요? 잘 지냈어요?",
+              "romanizacion": "Yeoboseyo? Jal jinaesseoyo?",
+              "traduccion": "¿Aló? ¿Cómo has estado?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a1-saludos-llamada-3",
+      "titulo": "Llamada: Nos vemos mañana",
+      "dificultad": 2,
+      "orden": 8,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Nos vemos mañana",
+            "situacion": "Despídete y acuerda la proxima llamada.",
+            "apertura": {
+              "coreano": "내일 봐요!",
+              "romanizacion": "Naeil bwayo!",
+              "traduccion": "¡Nos vemos mañana!"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

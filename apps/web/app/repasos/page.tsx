@@ -62,6 +62,7 @@ export default async function PaginaRepasos() {
     dificultad: 1,
     nivelCefr,
     topikLevel: 1,
+    cursoTitulo: 'Repaso',
     unidadTitulo: 'Repaso',
     ejercicios,
     regla: null,

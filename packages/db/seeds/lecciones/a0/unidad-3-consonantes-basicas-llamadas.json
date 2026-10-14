@@ -1,0 +1,78 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "consonantes-basicas",
+  "lecciones": [
+    {
+      "slug": "a0-consonantes-basicas-llamada-1",
+      "titulo": "Llamada: Ga, na y da por telefono",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Ga, na y da por telefono",
+            "situacion": "Las tres primeras consonantes, claras y despacio.",
+            "apertura": {
+              "coreano": "여보세요? 가, 나, 다.",
+              "romanizacion": "Yeoboseyo? Ga, na, da.",
+              "traduccion": "¿Aló? Ga, na, da."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-consonantes-basicas-llamada-2",
+      "titulo": "Llamada: Ma, ba y sa",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "Ma, ba y sa",
+            "situacion": "Practica las nasales y suaves con tu amigo.",
+            "apertura": {
+              "coreano": "안녕하세요! 마, 바, 사.",
+              "romanizacion": "Annyeonghaseyo! Ma, ba, sa.",
+              "traduccion": "¡Hola! Ma, ba, sa."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-consonantes-basicas-llamada-3",
+      "titulo": "Llamada: La doble cara de la ieung",
+      "dificultad": 3,
+      "orden": 6,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "formality": "formal",
+          "tipo": "llamada",
+          "payload": {
+            "tema": "La doble cara de la ieung",
+            "situacion": "La ㅇ muda al inicio y ng al final.",
+            "apertura": {
+              "coreano": "여보세요? 아, 앙.",
+              "romanizacion": "Yeoboseyo? A, ang.",
+              "traduccion": "¿Aló? A, ang."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    }
+  ]
+}

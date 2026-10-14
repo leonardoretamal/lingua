@@ -43,6 +43,10 @@ export const esquemaEvento = z.discriminatedUnion('nombre', [
     nombre: z.literal('audio_iniciado'),
     propiedades: z.object({ leccionSlug: z.string().min(1) }),
   }),
+  z.object({
+    nombre: z.literal('llamada_iniciada'),
+    propiedades: z.object({ unidadTitulo: z.string().min(1) }),
+  }),
 ])
 
 export type EventoAnalitica = z.infer<typeof esquemaEvento>
@@ -51,6 +55,10 @@ export const esquemaEventoCliente = z.discriminatedUnion('nombre', [
   z.object({
     nombre: z.literal('audio_iniciado'),
     propiedades: z.object({ leccionSlug: z.string().min(1) }),
+  }),
+  z.object({
+    nombre: z.literal('llamada_iniciada'),
+    propiedades: z.object({ unidadTitulo: z.string().min(1) }),
   }),
 ])
 

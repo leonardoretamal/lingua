@@ -1,4 +1,5 @@
 import type {
+  ContextoLlamada,
   MensajeAclaracion,
   MetadataProveedorIa,
   ResultadoAclaracionIa,
@@ -156,6 +157,14 @@ export const esquemaResultadoRetoIa: z.ZodType<ResultadoRetoIa> = z.object({
   puntaje: z.number().int().min(0).max(100),
 })
 
+export const esquemaContextoLlamada: z.ZodType<ContextoLlamada> = z.object({
+  cursoTitulo: z.string().min(1).max(200),
+  nivelCefr: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+  unidadTitulo: z.string().min(1).max(200),
+  leccionTitulo: z.string().min(1).max(200),
+  temas: z.array(z.string().min(1).max(200)).min(1).max(10),
+})
+
 export const esquemaSolicitudConversacion = z.object({
   historial: z
     .array(
@@ -171,6 +180,9 @@ export const esquemaSolicitudConversacion = z.object({
   nivel: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
   tema: z.string().min(1).max(200),
   situacion: z.string().max(300).optional(),
+  // Solo el modo llamada envia el contexto de progreso (unidad y leccion
+  // actual); la conversacion libre de las lecciones no lo usa.
+  contexto: esquemaContextoLlamada.optional(),
 })
 
 export type SolicitudConversacion = z.infer<typeof esquemaSolicitudConversacion>
