@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "experiencias",
+  "lecciones": [
+    {
+      "slug": "experiencias-chat",
+      "titulo": "Chat: Experiencias",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Experiencias",
+            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "이 영화는 볼 만해요.",
+              "romanizacion": "i yeonghwaneun bol manhaeyo",
+              "traduccion": "Esta película vale la pena verla."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "supervivencia",
+  "lecciones": [
+    {
+      "slug": "supervivencia-chat",
+      "titulo": "Chat: Supervivencia",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Supervivencia",
+            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "apertura": {
+              "coreano": "화장실이 어디예요?",
+              "romanizacion": "hwajangsiri eodiyeyo?",
+              "traduccion": "¿Dónde está el baño?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "economia-y-sociedad",
+  "lecciones": [
+    {
+      "slug": "economia-y-sociedad-chat",
+      "titulo": "Chat: Economía y sociedad",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Economía y sociedad",
+            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "경제가 좋아지기는 했어요.",
+              "romanizacion": "gyeongjega joajigineun haesseoyo",
+              "traduccion": "La economía mejoró, sí (pero...)."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

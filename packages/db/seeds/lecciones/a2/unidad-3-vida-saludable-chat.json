@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "vida-saludable",
+  "lecciones": [
+    {
+      "slug": "vida-saludable-chat",
+      "titulo": "Chat: Vida saludable",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Vida saludable",
+            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "음악을 들으면서 운동해요.",
+              "romanizacion": "eumageul deureumyeonseo undonghaeyo.",
+              "traduccion": "Hago ejercicio mientras escucho música."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -40,7 +40,9 @@ import type {
   PayloadTestMixto,
   ReglaGramatical,
   TipoEjercicio,
+  TipoLeccion,
 } from '@lingua/types'
+import { TIPOS_LECCION } from '@lingua/types'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
 
@@ -71,6 +73,7 @@ export interface LeccionCompleta {
   titulo: string
   slug: string
   dificultad: number
+  tipo: TipoLeccion
   nivelCefr: NivelCEFR
   topikLevel: number
   unidadTitulo: string
@@ -207,6 +210,7 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
       titulo: lessons.titulo,
       slug: lessons.slug,
       dificultad: lessons.difficulty,
+      tipo: lessons.tipo,
       nivelCefr: lessons.cefrLevel,
       topikLevel: units.topikLevel,
       unidadTitulo: units.titulo,
@@ -272,11 +276,14 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
 
   const siguiente = await obtenerSiguienteLeccion(baseDeDatos, leccion.cursoId, leccion.id)
 
+  const tipo = TIPOS_LECCION.find((candidato) => candidato === leccion.tipo) ?? 'estandar'
+
   return {
     id: leccion.id,
     titulo: leccion.titulo,
     slug: leccion.slug,
     dificultad: leccion.dificultad,
+    tipo,
     nivelCefr: leccion.nivelCefr,
     topikLevel: leccion.topikLevel,
     unidadTitulo: leccion.unidadTitulo,

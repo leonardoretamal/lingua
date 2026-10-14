@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "novedades-y-descripcion",
+  "lecciones": [
+    {
+      "slug": "novedades-y-descripcion-chat",
+      "titulo": "Chat: Novedades y descripción",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Novedades y descripción",
+            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "요즘 어떻게 지내요?",
+              "romanizacion": "yojeum eotteoke jinaeyo",
+              "traduccion": "¿Cómo te va estos días?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

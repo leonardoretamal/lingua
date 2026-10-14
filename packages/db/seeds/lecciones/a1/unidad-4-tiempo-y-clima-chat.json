@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "tiempo-y-clima",
+  "lecciones": [
+    {
+      "slug": "tiempo-y-clima-chat",
+      "titulo": "Chat: Hora y clima",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Hora y clima",
+            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "apertura": {
+              "coreano": "지금 몇 시예요?",
+              "romanizacion": "jigeum myeot siyeyo?",
+              "traduccion": "¿Qué hora es ahora?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

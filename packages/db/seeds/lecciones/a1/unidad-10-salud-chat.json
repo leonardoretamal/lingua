@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "salud",
+  "lecciones": [
+    {
+      "slug": "salud-chat",
+      "titulo": "Chat: Salud",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Salud",
+            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "apertura": {
+              "coreano": "머리가 아파요.",
+              "romanizacion": "meoriga apayo.",
+              "traduccion": "Me duele la cabeza."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

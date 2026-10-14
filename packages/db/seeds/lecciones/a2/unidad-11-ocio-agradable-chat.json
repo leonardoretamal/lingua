@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "ocio-agradable",
+  "lecciones": [
+    {
+      "slug": "ocio-agradable-chat",
+      "titulo": "Chat: Ocio agradable",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Ocio agradable",
+            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "내일 만나는 게 어때요?",
+              "romanizacion": "naeil mannaneun ge eottaeyo?",
+              "traduccion": "¿Qué tal si nos vemos mañana?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

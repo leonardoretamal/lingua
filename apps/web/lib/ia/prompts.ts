@@ -1,4 +1,4 @@
-import type { MensajeConversacion, NivelCEFR } from '@lingua/types'
+import type { ContextoChat, MensajeConversacion, NivelCEFR } from '@lingua/types'
 
 import type { SolicitudCorreccionTest } from './esquemas'
 
@@ -15,6 +15,11 @@ export interface EntradaConversacion {
   nivel: NivelCEFR
   tema: string
   situacion?: string
+  historial: MensajeConversacion[]
+}
+
+export interface EntradaChat {
+  contexto: ContextoChat
   historial: MensajeConversacion[]
 }
 
@@ -149,6 +154,78 @@ export function promptConversacion(entrada: EntradaConversacion): {
     historial,
     '',
     'Responde al último mensaje de la persona.',
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join('\n')
+
+  return { sistema, usuario }
+}
+
+function historialEnLineas(historial: MensajeConversacion[]): string {
+  return historial
+    .map((mensaje) => {
+      const autor = mensaje.rol === 'usuario' ? 'Persona' : 'Tú'
+      const traduccion = mensaje.traduccion ? ` (${mensaje.traduccion})` : ''
+      return `${autor}: ${mensaje.coreano}${traduccion}`
+    })
+    .join('\n')
+}
+
+export function promptChat(entrada: EntradaChat): { sistema: string; usuario: string } {
+  const { contexto } = entrada
+  const sistema = [
+    'Eres una persona nativa coreana que practica una conversación guiada con alguien que aprende coreano.',
+    `Su nivel es ${contexto.nivel}, así que usa vocabulario y estructuras acordes al nivel.`,
+    `El escenario parte de la lección "${contexto.tituloLeccion}" de la unidad "${contexto.unidadTitulo}".`,
+    contexto.reglaNombre
+      ? `Da ocasión de usar la regla "${contexto.reglaNombre}" (${contexto.reglaFormula ?? ''}).`
+      : null,
+    'Responde en coreano simple y natural, con romanización y traducción al español.',
+    'Es un chat de práctica: mantén tu papel, responde al último mensaje y cierra con una pregunta corta para continuar.',
+    'Cuando la persona cometa un error, corrígelo con suavidad en el campo correccion, en español neutro.',
+    entrada.historial.length === 0
+      ? 'El historial está vacío: presenta el escenario en una o dos frases y haz la primera pregunta.'
+      : 'Ya hay historial: continúa la conversación.',
+    INSTRUCCION_JSON,
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join(' ')
+
+  const usuario = [
+    `Escenario: conversación sobre ${contexto.tituloLeccion} en la unidad ${contexto.unidadTitulo}.`,
+    contexto.frases && contexto.frases.length > 0
+      ? `Frases que la persona ya conoce: ${contexto.frases.join(' | ')}`
+      : null,
+    entrada.historial.length > 0 ? 'Conversación hasta ahora:' : null,
+    entrada.historial.length > 0 ? historialEnLineas(entrada.historial) : null,
+    entrada.historial.length > 0
+      ? 'Responde al último mensaje de la persona.'
+      : 'Da el mensaje de apertura con una pregunta.',
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join('\n')
+
+  return { sistema, usuario }
+}
+
+export function promptChatEvaluacion(entrada: EntradaChat): { sistema: string; usuario: string } {
+  const { contexto } = entrada
+  const sistema = [
+    'Eres un profesor nativo de coreano evaluando una conversación guiada de una persona hispanohablante.',
+    'La persona debía mantener entre 6 y 7 intercambios en coreano sobre el escenario de la lección.',
+    'Evalúa si mantuvo la conversación, si respondió con coherencia y si usó un coreano acorde a su nivel y a la lección.',
+    'Devuelve un puntaje de 0 a 100 y un feedback breve en español neutro.',
+    'Aprueba desde 70. Cuando el puntaje sea menor, explica con claridad qué mejorar.',
+    INSTRUCCION_JSON,
+  ].join(' ')
+
+  const usuario = [
+    `Nivel de la persona: ${contexto.nivel}`,
+    `Lección: ${contexto.tituloLeccion} (unidad ${contexto.unidadTitulo})`,
+    contexto.reglaNombre ? `Regla que se practica: ${contexto.reglaNombre}` : null,
+    'Conversación completa:',
+    historialEnLineas(entrada.historial),
+    'Devuelve puntaje, feedback y un resumen opcional.',
   ]
     .filter((linea): linea is string => linea !== null)
     .join('\n')

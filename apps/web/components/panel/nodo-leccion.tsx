@@ -1,7 +1,14 @@
 import type { NodoLeccion as NodoLeccionDatos } from '@/lib/panel'
 import { Badge } from '@lingua/ui/components/badge'
 import { cn } from '@lingua/ui/lib/utils'
-import { CheckIcon, ChevronRightIcon, LockIcon, PlayIcon, TrophyIcon } from 'lucide-react'
+import {
+  CheckIcon,
+  ChevronRightIcon,
+  LockIcon,
+  MessagesSquareIcon,
+  PlayIcon,
+  TrophyIcon,
+} from 'lucide-react'
 import Link from 'next/link'
 
 interface PropsNodoLeccion {
@@ -13,6 +20,7 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
   const completada = leccion.estado === 'completada'
   const actual = leccion.estado === 'actual'
   const esPrueba = leccion.esPruebaNivel
+  const esChat = leccion.esChat
 
   const circulo = (
     <span
@@ -42,6 +50,8 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
           <LockIcon className="size-5" />
         ) : esPrueba ? (
           <TrophyIcon className="size-6" />
+        ) : esChat ? (
+          <MessagesSquareIcon className="size-6" />
         ) : (
           <PlayIcon className="size-6" />
         )}
@@ -58,6 +68,11 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
         {esPrueba ? (
           <Badge variant="gold" className="shrink-0">
             Prueba
+          </Badge>
+        ) : null}
+        {esChat && !esPrueba ? (
+          <Badge variant="outline" className="shrink-0">
+            Chat
           </Badge>
         ) : null}
       </span>

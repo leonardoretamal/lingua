@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "etiqueta-publica",
+  "lecciones": [
+    {
+      "slug": "etiqueta-publica-chat",
+      "titulo": "Chat: Etiqueta pública",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Etiqueta pública",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "여기에서 사진을 찍으면 안 돼요.",
+              "romanizacion": "yeogieseo sajineul jjigeumyeon an dwaeyo",
+              "traduccion": "Aquí no se pueden tomar fotos."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

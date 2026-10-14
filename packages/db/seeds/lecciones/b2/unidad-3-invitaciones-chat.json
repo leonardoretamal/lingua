@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "invitaciones",
+  "lecciones": [
+    {
+      "slug": "invitaciones-chat",
+      "titulo": "Chat: Invitaciones",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Invitaciones",
+            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "이번 주말에 영화를 볼까 해요.",
+              "romanizacion": "ibeon jumare yeonghwareul bolkka haeyo",
+              "traduccion": "Estoy pensando ver una película este fin de semana."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

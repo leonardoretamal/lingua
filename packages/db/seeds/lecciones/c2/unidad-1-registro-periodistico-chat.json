@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "registro-periodistico",
+  "lecciones": [
+    {
+      "slug": "registro-periodistico-chat",
+      "titulo": "Chat: Registro periodístico",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Registro periodístico",
+            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "한국은 빠르게 변했다. 그러나 사람들은 여전히 정이 많다.",
+              "romanizacion": "hangugeun ppareuge byeonhaetda. geureona saramdeureun yeojeonhi jeongi manda",
+              "traduccion": "Corea cambió rápido. Sin embargo, la gente sigue siendo afectuosa."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

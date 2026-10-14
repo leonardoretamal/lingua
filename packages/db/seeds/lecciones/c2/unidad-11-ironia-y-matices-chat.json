@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "ironia-y-matices",
+  "lecciones": [
+    {
+      "slug": "ironia-y-matices-chat",
+      "titulo": "Chat: Ironía y matices",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Ironía y matices",
+            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "이것이야말로 진정한 우정이다.",
+              "romanizacion": "igeosiyamallo jinjeonghan ujeongida",
+              "traduccion": "Esto es precisamente la verdadera amistad."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

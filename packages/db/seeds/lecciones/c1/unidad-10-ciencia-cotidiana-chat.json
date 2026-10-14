@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "ciencia-cotidiana",
+  "lecciones": [
+    {
+      "slug": "ciencia-cotidiana-chat",
+      "titulo": "Chat: Ciencia cotidiana",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Ciencia cotidiana",
+            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "인터넷을 통해서 정보를 얻어요.",
+              "romanizacion": "inteoneseul tonghaeseo jeongboreul eodeoyo",
+              "traduccion": "Obtengo información a través de internet."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

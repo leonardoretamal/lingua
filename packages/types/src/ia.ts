@@ -1,4 +1,4 @@
-import type { ProveedorIA } from './comun'
+import type { NivelCEFR, ProveedorIA } from './comun'
 
 export interface MetadataProveedorIa {
   provider: ProveedorIA
@@ -43,6 +43,28 @@ export interface RespuestaConversacion {
   romanizacion: string
   traduccion: string
   correccion?: string
+}
+
+export interface ContextoChat {
+  tituloLeccion: string
+  unidadTitulo: string
+  nivel: NivelCEFR
+  reglaNombre?: string
+  reglaFormula?: string
+  frases?: string[]
+}
+
+export interface ResultadoEvaluacionChatIa {
+  puntaje: number
+  feedback: string
+  resumen?: string
+}
+
+export interface ResultadoChatIa {
+  aprobado: boolean
+  puntaje: number
+  feedback: string
+  resumen?: string
 }
 
 export interface ResultadoDiarioIa {

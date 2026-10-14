@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "formar-silabas",
+  "lecciones": [
+    {
+      "slug": "formar-silabas-chat",
+      "titulo": "Chat: Formar sílabas",
+      "dificultad": 1,
+      "orden": 4,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Formar sílabas",
+            "situacion": "Practica los sonidos y las letras de la unidad conversando en coreano.",
+            "apertura": {
+              "coreano": "아",
+              "romanizacion": "a",
+              "traduccion": "Sílaba a"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

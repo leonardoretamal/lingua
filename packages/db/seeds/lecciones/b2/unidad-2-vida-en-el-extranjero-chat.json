@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "vida-en-el-extranjero",
+  "lecciones": [
+    {
+      "slug": "vida-en-el-extranjero-chat",
+      "titulo": "Chat: Vida en el extranjero",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Vida en el extranjero",
+            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "한국어를 배운 지 일 년 됐어요.",
+              "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo",
+              "traduccion": "Hace un año que aprendo coreano."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

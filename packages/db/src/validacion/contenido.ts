@@ -61,7 +61,8 @@ export const esquemaLeccionContenido = z.object({
   dificultad: z.number().int().min(1).max(5),
   orden: z.number().int().min(0),
   tipo: z.enum(TIPOS_LECCION).default('estandar'),
-  reglaSlug: z.string().min(1).max(100),
+  // Las lecciones de chat no ensenan gramatica, asi que no enlazan regla.
+  reglaSlug: z.string().min(1).max(100).optional(),
   ejercicios: z.array(esquemaEjercicioContenido).min(1).max(30),
 })
 

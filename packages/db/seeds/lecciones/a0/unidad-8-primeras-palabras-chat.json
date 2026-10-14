@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "primeras-palabras",
+  "lecciones": [
+    {
+      "slug": "primeras-palabras-chat",
+      "titulo": "Chat: Primeras palabras y lectura",
+      "dificultad": 1,
+      "orden": 5,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Primeras palabras y lectura",
+            "situacion": "Practica los sonidos y las letras de la unidad conversando en coreano.",
+            "apertura": {
+              "coreano": "물",
+              "romanizacion": "mul",
+              "traduccion": "agua"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

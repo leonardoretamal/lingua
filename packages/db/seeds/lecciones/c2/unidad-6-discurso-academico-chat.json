@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "discurso-academico",
+  "lecciones": [
+    {
+      "slug": "discurso-academico-chat",
+      "titulo": "Chat: Discurso académico",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Discurso académico",
+            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "그는 문을 열며 들어오자마자 인사를 했고, 우리는 모두 일어섰다.",
+              "romanizacion": "geuneun muneul yeolmye deureoojamaja insareul haetgo, urineun modu ireoseotda",
+              "traduccion": "Abrió la puerta y, apenas entró, saludó, y todos nos levantamos."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}
