@@ -2,10 +2,21 @@
 
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
+import { EstadoError } from '@lingua/ui/components/estado-error'
 import { cn } from '@lingua/ui/lib/utils'
-import { LoaderCircleIcon, MicIcon, PhoneIcon, PhoneOffIcon, SquareIcon } from 'lucide-react'
+import {
+  LoaderCircleIcon,
+  MicIcon,
+  MicOffIcon,
+  PhoneIcon,
+  PhoneOffIcon,
+  Volume2Icon,
+  VolumeXIcon,
+} from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+
+import { describirFaseLlamada, type FaseLlamada } from '@/lib/llamada-fase'
 
 export type EstadoAvatar = 'llamando' | 'hablando' | 'reposo'
 
@@ -63,28 +74,20 @@ export interface SubtituloIa {
 interface PropsSubtitulos {
   mensajeIa: SubtituloIa | null
   transcripcionPropia: string | null
-  enviando: boolean
-  grabando: boolean
-  transcribiendo: boolean
+  fase: FaseLlamada
 }
 
-export function SubtitulosLlamada({
-  mensajeIa,
-  transcripcionPropia,
-  enviando,
-  grabando,
-  transcribiendo,
-}: PropsSubtitulos) {
+export function SubtitulosLlamada({ mensajeIa, transcripcionPropia, fase }: PropsSubtitulos) {
   return (
     <section
       aria-live="polite"
       aria-label="Subtítulos de la llamada"
       className="flex min-h-28 flex-col gap-3 rounded-xl border border-border bg-card p-4"
     >
-      {enviando ? (
+      {fase === 'pensando' ? (
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
-          La otra persona está hablando...
+          Pensando...
         </p>
       ) : (
         <div className="flex flex-col gap-1">
@@ -107,63 +110,109 @@ export function SubtitulosLlamada({
         <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
           Tú
         </p>
-        {grabando ? (
+        {fase === 'escuchando' ? (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <span
               className="size-2 animate-latido rounded-full bg-destructive"
               aria-hidden="true"
             />
-            Escuchando… habla ahora.
-          </p>
-        ) : transcribiendo ? (
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
-            Transcribiendo…
+            Escuchando... habla en coreano.
           </p>
         ) : transcripcionPropia ? (
           <p className="text-sm">{transcripcionPropia}</p>
         ) : (
-          <p className="text-sm text-muted-foreground">Toca el micrófono y habla en coreano.</p>
+          <p className="text-sm text-muted-foreground">
+            El micrófono se abre solo tras la respuesta.
+          </p>
         )}
       </div>
     </section>
   )
 }
 
-interface PropsBotonMicrofono {
-  grabando: boolean
-  deshabilitado: boolean
-  transcribiendo: boolean
-  onClick: () => void
+interface PropsIndicadorFase {
+  fase: FaseLlamada
+  silenciado: boolean
 }
 
-export function BotonMicrofonoLlamada({
-  grabando,
-  deshabilitado,
-  transcribiendo,
-  onClick,
-}: PropsBotonMicrofono) {
+export function IndicadorFaseLlamada({ fase, silenciado }: PropsIndicadorFase) {
+  const texto = silenciado ? 'Micrófono silenciado' : describirFaseLlamada(fase)
+
   return (
-    <Button
-      type="button"
-      variant={grabando ? 'destructive' : 'default'}
-      disabled={deshabilitado}
-      onClick={onClick}
-      aria-label={grabando ? 'Detener y enviar' : 'Toca para hablar'}
-      className={cn(
-        'h-14 w-full rounded-full text-base active:scale-[0.98]',
-        grabando && 'animate-latido',
-      )}
+    <p
+      role="status"
+      aria-live="polite"
+      className="flex items-center justify-center gap-2 text-sm font-medium"
     >
-      {transcribiendo ? (
-        <LoaderCircleIcon className="size-5 animate-spin" aria-hidden="true" />
-      ) : grabando ? (
-        <SquareIcon aria-hidden="true" />
+      {silenciado ? (
+        <MicOffIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+      ) : fase === 'escuchando' ? (
+        <span className="size-2 animate-latido rounded-full bg-destructive" aria-hidden="true" />
+      ) : fase === 'pensando' ? (
+        <LoaderCircleIcon
+          className="size-4 animate-spin text-muted-foreground"
+          aria-hidden="true"
+        />
       ) : (
-        <MicIcon aria-hidden="true" />
+        <Volume2Icon className="size-4 text-primary" aria-hidden="true" />
       )}
-      {transcribiendo ? 'Transcribiendo…' : grabando ? 'Toca para enviar' : 'Toca para hablar'}
-    </Button>
+      <span className={silenciado ? 'text-muted-foreground' : undefined}>{texto}</span>
+    </p>
+  )
+}
+
+interface PropsControles {
+  silenciado: boolean
+  altavoz: boolean
+  deshabilitado: boolean
+  onCambiarSilenciado: (siguiente: boolean) => void
+  onCambiarAltavoz: (siguiente: boolean) => void
+}
+
+export function ControlesLlamada({
+  silenciado,
+  altavoz,
+  deshabilitado,
+  onCambiarSilenciado,
+  onCambiarAltavoz,
+}: PropsControles) {
+  return (
+    <div className="flex items-center justify-center gap-2">
+      <Button
+        type="button"
+        variant={silenciado ? 'default' : 'outline'}
+        disabled={deshabilitado}
+        aria-pressed={silenciado}
+        aria-label={silenciado ? 'Activar micrófono' : 'Silenciar micrófono'}
+        onClick={() => onCambiarSilenciado(!silenciado)}
+        className="h-11 flex-1 rounded-full text-sm active:scale-[0.98]"
+      >
+        {silenciado ? <MicOffIcon aria-hidden="true" /> : <MicIcon aria-hidden="true" />}
+        {silenciado ? 'Silenciado' : 'Silenciar'}
+      </Button>
+      <Button
+        type="button"
+        variant={altavoz ? 'outline' : 'default'}
+        disabled={deshabilitado}
+        aria-pressed={altavoz}
+        aria-label={altavoz ? 'Apagar altavoz' : 'Encender altavoz'}
+        onClick={() => onCambiarAltavoz(!altavoz)}
+        className="h-11 flex-1 rounded-full text-sm active:scale-[0.98]"
+      >
+        {altavoz ? <Volume2Icon aria-hidden="true" /> : <VolumeXIcon aria-hidden="true" />}
+        Altavoz
+      </Button>
+    </div>
+  )
+}
+
+export function ErrorMicrofonoLlamada({ onReintentar }: { onReintentar: () => void }) {
+  return (
+    <EstadoError
+      titulo="No se pudo usar el micrófono"
+      descripcion="Revisa el permiso del navegador e inténtalo de nuevo. Mientras tanto puedes seguir escribiendo: la lección se completa igual con texto."
+      onReintentar={onReintentar}
+    />
   )
 }
 

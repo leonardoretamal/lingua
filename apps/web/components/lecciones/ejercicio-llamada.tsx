@@ -19,7 +19,9 @@ import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import {
   AvatarLlamada,
   BotonColgar,
-  BotonMicrofonoLlamada,
+  ControlesLlamada,
+  ErrorMicrofonoLlamada,
+  IndicadorFaseLlamada,
   PanelTranscripcion,
   SubtitulosLlamada,
   formatearDuracion,
@@ -27,6 +29,7 @@ import {
 } from '@/components/llamada/pantalla-llamada'
 import { useTranscripcion } from '@/hooks/use-transcripcion'
 import { solicitarConversacion } from '@/lib/ia/cliente'
+import type { FaseLlamada } from '@/lib/llamada-fase'
 
 interface PropsEjercicioLlamada {
   payload: PayloadLlamada
@@ -63,7 +66,16 @@ export function EjercicioLlamada({
   const [hablando, setHablando] = useState(false)
   const [terminada, setTerminada] = useState(false)
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
-  const { estado, iniciar, detener } = useTranscripcion()
+  const [silenciado, setSilenciado] = useState(false)
+  const [altavoz, setAltavoz] = useState(true)
+  const [errorMicrofono, setErrorMicrofono] = useState(false)
+  const { estado, iniciar, cancelar } = useTranscripcion({
+    onAutoDetener: (texto) => {
+      if (texto) {
+        void enviar(texto)
+      }
+    },
+  })
   const habladosRef = useRef<Set<string>>(new Set())
 
   const intercambios = mensajes.filter((mensaje) => mensaje.rol === 'usuario').length
@@ -73,16 +85,29 @@ export function EjercicioLlamada({
   const transcribiendo = estado === 'transcribiendo'
   const segundos = useTemporizadorLlamada(!terminada)
   const ultimoIa = [...mensajes].reverse().find((mensaje) => mensaje.rol === 'asistente') ?? null
-  const microfonoDeshabilitado = bloqueado || enviando || transcribiendo || terminada
+  const fase: FaseLlamada = hablando
+    ? 'hablando'
+    : enviando || transcribiendo
+      ? 'pensando'
+      : 'escuchando'
+  const controlesDeshabilitados = bloqueado || terminada
+  const textoDeshabilitado = bloqueado || enviando || terminada
 
   // La IA habla sola con la voz del navegador: cada respuesta nueva se
   // reproduce al llegar y se cancela la anterior para que nunca suenen dos
-  // voces a la vez. Al desmontar se corta el audio pendiente.
+  // voces a la vez. Mientras habla no se escucha, así no hay eco. Al
+  // desmontar se corta el audio pendiente y la grabación abierta.
   useEffect(() => {
     return () => {
       window.speechSynthesis?.cancel()
     }
   }, [])
+
+  useEffect(() => {
+    return () => {
+      cancelar()
+    }
+  }, [cancelar])
 
   useEffect(() => {
     const ultimo = mensajes[mensajes.length - 1]
@@ -93,7 +118,7 @@ export function EjercicioLlamada({
 
     habladosRef.current.add(ultimo.id)
 
-    if (!('speechSynthesis' in window)) {
+    if (!altavoz || !('speechSynthesis' in window)) {
       return
     }
 
@@ -104,12 +129,52 @@ export function EjercicioLlamada({
     locucion.onerror = () => setHablando(false)
     setHablando(true)
     window.speechSynthesis.speak(locucion)
-  }, [mensajes])
+  }, [mensajes, altavoz])
+
+  // Micrófono abierto: mientras la llamada sigue y nadie habla ni piensa, se
+  // escucha solo. La auto-detención por silencio (2,5 s tras detectar habla,
+  // con tope de 15 s) corta y envía sin tocar nada.
+  useEffect(() => {
+    if (
+      bloqueado ||
+      terminada ||
+      silenciado ||
+      errorMicrofono ||
+      hablando ||
+      enviando ||
+      grabando ||
+      transcribiendo
+    ) {
+      return
+    }
+
+    let activo = true
+
+    void iniciar().then((ok) => {
+      if (activo && !ok) {
+        setErrorMicrofono(true)
+      }
+    })
+
+    return () => {
+      activo = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    bloqueado,
+    terminada,
+    silenciado,
+    errorMicrofono,
+    hablando,
+    enviando,
+    grabando,
+    transcribiendo,
+  ])
 
   async function enviar(textoDirecto?: string) {
     const limpio = (textoDirecto ?? texto).trim()
 
-    if (!limpio || enviando || bloqueado) {
+    if (!limpio || enviando || bloqueado || terminada) {
       return
     }
 
@@ -157,22 +222,20 @@ export function EjercicioLlamada({
     }
   }
 
-  async function alternarMicrofono() {
-    if (grabando) {
-      const transcripcion = await detener()
+  function cambiarSilenciado(siguiente: boolean) {
+    setSilenciado(siguiente)
 
-      if (transcripcion) {
-        await enviar(transcripcion)
-      }
-
-      return
+    if (siguiente) {
+      cancelar()
+      window.speechSynthesis?.cancel()
+      setHablando(false)
+    } else {
+      setErrorMicrofono(false)
     }
+  }
 
-    // La persona toma la palabra: se corta la voz de la IA para que no se
-    // pisen y la IA espera la frase completa antes de responder.
-    window.speechSynthesis?.cancel()
-    setHablando(false)
-    await iniciar()
+  function reintentarMicrofono() {
+    setErrorMicrofono(false)
   }
 
   function colgar() {
@@ -180,6 +243,7 @@ export function EjercicioLlamada({
       return
     }
 
+    cancelar()
     window.speechSynthesis?.cancel()
     setHablando(false)
     setTerminada(true)
@@ -219,19 +283,22 @@ export function EjercicioLlamada({
         </Badge>
         {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : null}
       </div>
+      {!terminada ? <IndicadorFaseLlamada fase={fase} silenciado={silenciado} /> : null}
       <SubtitulosLlamada
         mensajeIa={ultimoIa}
         transcripcionPropia={transcripcionPropia}
-        enviando={enviando}
-        grabando={grabando}
-        transcribiendo={transcribiendo}
+        fase={fase}
       />
+      {errorMicrofono && !terminada ? (
+        <ErrorMicrofonoLlamada onReintentar={reintentarMicrofono} />
+      ) : null}
       <div className="flex flex-col gap-3">
-        <BotonMicrofonoLlamada
-          grabando={grabando}
-          deshabilitado={microfonoDeshabilitado}
-          transcribiendo={transcribiendo}
-          onClick={() => void alternarMicrofono()}
+        <ControlesLlamada
+          silenciado={silenciado}
+          altavoz={altavoz}
+          deshabilitado={controlesDeshabilitados}
+          onCambiarSilenciado={cambiarSilenciado}
+          onCambiarAltavoz={setAltavoz}
         />
         <BotonColgar etiqueta="Colgar y terminar" deshabilitado={!puedeTerminar} onClick={colgar} />
         {!puedeTerminar ? (
@@ -252,7 +319,7 @@ export function EjercicioLlamada({
         >
           <Input
             value={texto}
-            disabled={bloqueado || enviando}
+            disabled={textoDeshabilitado}
             placeholder="Escribe tu respuesta"
             aria-label="Tu respuesta escrita"
             onChange={(evento) => setTexto(evento.target.value)}
@@ -261,7 +328,7 @@ export function EjercicioLlamada({
           <Button
             type="submit"
             size="icon"
-            disabled={bloqueado || enviando || texto.trim().length === 0}
+            disabled={textoDeshabilitado || texto.trim().length === 0}
             aria-label="Enviar respuesta escrita"
             className="rounded-full"
           >

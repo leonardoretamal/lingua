@@ -37,9 +37,9 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
     }
   }, [])
 
-  const iniciar = useCallback(async () => {
+  const iniciar = useCallback(async (): Promise<boolean> => {
     if (grabacionRef.current) {
-      return
+      return true
     }
 
     try {
@@ -53,6 +53,7 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
           : {},
       )
       setEstado('grabando')
+      return true
     } catch (excepcion) {
       toast.add({
         title: 'No se pudo usar el micrófono',
@@ -60,6 +61,7 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
           excepcion instanceof Error ? excepcion.message : 'Revisa los permisos del navegador.',
         type: 'error',
       })
+      return false
     }
   }, [])
 

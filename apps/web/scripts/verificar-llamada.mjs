@@ -12,6 +12,7 @@ import {
   esLeccionLlamada,
   historialParaLlamada,
 } from '../lib/llamada-leccion.ts'
+import { describirFaseLlamada } from '../lib/llamada-fase.ts'
 
 let fallos = 0
 
@@ -133,6 +134,13 @@ comprobar(
   contextoLargo.frases === undefined,
   'las frases de más de 200 caracteres no entran al contexto',
 )
+
+comprobar(
+  describirFaseLlamada('escuchando') === 'Escuchando...',
+  'la fase de escucha tiene su texto',
+)
+comprobar(describirFaseLlamada('pensando') === 'Pensando...', 'la fase de espera tiene su texto')
+comprobar(describirFaseLlamada('hablando') === 'Hablando...', 'la fase de voz tiene su texto')
 
 if (fallos > 0) {
   console.log(`${fallos} comprobaciones fallaron`)
