@@ -10,6 +10,7 @@ import type {
   PayloadEscribirCoreano,
   PayloadGramatica,
   PayloadLectura,
+  PayloadLlamada,
   PayloadOpcionMultiple,
   PayloadOrdenarPalabras,
   PayloadPresentacion,
@@ -107,6 +108,17 @@ export const esquemaDictado: z.ZodType<PayloadDictado> = z.object({
 })
 
 export const esquemaConversacion: z.ZodType<PayloadConversacion> = z.object({
+  tema: z.string().min(1),
+  situacion: z.string().optional(),
+  apertura: z.object({
+    coreano: z.string().min(1),
+    romanizacion: z.string().optional(),
+    traduccion: z.string().min(1),
+  }),
+  minimoIntercambios: z.number().int().min(1).max(10).optional(),
+})
+
+export const esquemaLlamada: z.ZodType<PayloadLlamada> = z.object({
   tema: z.string().min(1),
   situacion: z.string().optional(),
   apertura: z.object({

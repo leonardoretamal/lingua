@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "ironia-y-matices",
+  "lecciones": [
+    {
+      "slug": "ironia-y-matices-llamada",
+      "titulo": "Llamada: Ironía y matices",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Ironía y matices",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "이것이야말로 진정한 우정이다.",
+              "romanizacion": "igeosiyamallo jinjeonghan ujeongida",
+              "traduccion": "Esto es precisamente la verdadera amistad."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

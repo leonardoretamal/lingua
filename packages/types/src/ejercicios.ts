@@ -105,6 +105,8 @@ export interface PayloadConversacion {
   minimoIntercambios?: number
 }
 
+export type PayloadLlamada = PayloadConversacion
+
 export interface PreguntaTestMixto {
   id: string
   enunciado: string

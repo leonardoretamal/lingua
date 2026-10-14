@@ -1,11 +1,13 @@
 import type {
   ContextoChat,
+  ContextoLlamadaLeccion,
   MensajeConversacion,
   MetadataProveedorIa,
   ProveedorIA,
   ResultadoChatIa,
   ResultadoCorreccionIa,
   ResultadoDiagnosticoIa,
+  ResultadoLlamadaIa,
   ResultadoTestIa,
   RespuestaConversacion,
 } from '@lingua/types'
@@ -17,6 +19,8 @@ import {
   esquemaRespuestaConversacion,
   esquemaRespuestaCorreccion,
   esquemaRespuestaDiagnostico,
+  esquemaRespuestaLlamadaEvaluacion,
+  esquemaRespuestaLlamadaMensaje,
   esquemaRespuestaProbar,
   esquemaRespuestaTest,
   esquemaRespuestaTranscripcion,
@@ -97,6 +101,19 @@ export async function iniciarChat(contexto: ContextoChat): Promise<RespuestaConv
   return resultado.data
 }
 
+export async function iniciarLlamada(
+  contexto: ContextoLlamadaLeccion,
+): Promise<RespuestaConversacionIa> {
+  const datos = await peticionJson('/api/llamada', { accion: 'iniciar', contexto })
+  const resultado = esquemaRespuestaLlamadaMensaje.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('La llamada no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
 export async function responderChat(
   contexto: ContextoChat,
   historial: MensajeConversacion[],
@@ -111,6 +128,20 @@ export async function responderChat(
   return resultado.data
 }
 
+export async function responderLlamada(
+  contexto: ContextoLlamadaLeccion,
+  historial: MensajeConversacion[],
+): Promise<RespuestaConversacionIa> {
+  const datos = await peticionJson('/api/llamada', { accion: 'responder', contexto, historial })
+  const resultado = esquemaRespuestaLlamadaMensaje.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('La llamada no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
 export async function evaluarChat(
   contexto: ContextoChat,
   historial: MensajeConversacion[],
@@ -120,6 +151,20 @@ export async function evaluarChat(
 
   if (!resultado.success) {
     throw new Error('La evaluación del chat no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
+export async function evaluarLlamada(
+  contexto: ContextoLlamadaLeccion,
+  historial: MensajeConversacion[],
+): Promise<{ resultado: ResultadoLlamadaIa; metadata: MetadataProveedorIa }> {
+  const datos = await peticionJson('/api/llamada', { accion: 'evaluar', contexto, historial })
+  const resultado = esquemaRespuestaLlamadaEvaluacion.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('La evaluación de la llamada no tuvo el formato esperado')
   }
 
   return resultado.data

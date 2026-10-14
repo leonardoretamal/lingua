@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "saludos-y-noticias",
+  "lecciones": [
+    {
+      "slug": "saludos-y-noticias-llamada",
+      "titulo": "Llamada: Saludos y noticias",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Saludos y noticias",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "한국어는 어렵지만 재미있어요.",
+              "romanizacion": "hangugeoneun eoryeopjiman jaemiisseoyo.",
+              "traduccion": "El coreano es difícil pero divertido."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

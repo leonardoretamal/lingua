@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "poblacion-y-hogares",
+  "lecciones": [
+    {
+      "slug": "poblacion-y-hogares-llamada",
+      "titulo": "Llamada: Población y hogares",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Población y hogares",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "내일 비가 올지도 몰라요.",
+              "romanizacion": "naeil biga oljido mollayo",
+              "traduccion": "Quizá llueva mañana."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

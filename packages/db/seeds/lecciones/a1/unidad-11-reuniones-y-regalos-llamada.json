@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "reuniones-y-regalos",
+  "lecciones": [
+    {
+      "slug": "reuniones-y-regalos-llamada",
+      "titulo": "Llamada: Reuniones y regalos",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Reuniones y regalos",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "바쁘니까 나중에 만나요.",
+              "romanizacion": "bappeunikka najunge mannayo.",
+              "traduccion": "Como estoy ocupado, nos vemos después."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

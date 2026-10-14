@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "ciencia-cotidiana",
+  "lecciones": [
+    {
+      "slug": "ciencia-cotidiana-llamada",
+      "titulo": "Llamada: Ciencia cotidiana",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Ciencia cotidiana",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "인터넷을 통해서 정보를 얻어요.",
+              "romanizacion": "inteoneseul tonghaeseo jeongboreul eodeoyo",
+              "traduccion": "Obtengo información a través de internet."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

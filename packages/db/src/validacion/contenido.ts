@@ -12,6 +12,7 @@ import {
   esquemaEscribirCoreano,
   esquemaGramatica,
   esquemaLectura,
+  esquemaLlamada,
   esquemaOpcionMultiple,
   esquemaOrdenarPalabras,
   esquemaPresentacion,
@@ -53,6 +54,7 @@ export const esquemaEjercicioContenido = z.discriminatedUnion('tipo', [
   z.object({ ...CAMPOS_BASE, tipo: z.literal('detectar-error'), payload: esquemaDetectarError }),
   z.object({ ...CAMPOS_BASE, tipo: z.literal('lectura'), payload: esquemaLectura }),
   z.object({ ...CAMPOS_BASE, tipo: z.literal('gramatica'), payload: esquemaGramatica }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('llamada'), payload: esquemaLlamada }),
 ])
 
 export const esquemaLeccionContenido = z.object({
@@ -61,7 +63,7 @@ export const esquemaLeccionContenido = z.object({
   dificultad: z.number().int().min(1).max(5),
   orden: z.number().int().min(0),
   tipo: z.enum(TIPOS_LECCION).default('estandar'),
-  // Las lecciones de chat no ensenan gramatica, asi que no enlazan regla.
+  // Las lecciones de chat y de llamada no ensenan gramatica, asi que no enlazan regla.
   reglaSlug: z.string().min(1).max(100).optional(),
   ejercicios: z.array(esquemaEjercicioContenido).min(1).max(30),
 })

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "literatura-y-estilo",
+  "lecciones": [
+    {
+      "slug": "literatura-y-estilo-llamada",
+      "titulo": "Llamada: Literatura y estilo",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Literatura y estilo",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "반드시 성공하리라 믿습니다.",
+              "romanizacion": "bandeusi seonggongharira mitseumnida",
+              "traduccion": "Creo que ciertamente tendré éxito."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

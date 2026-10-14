@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "cambios-en-el-ocio",
+  "lecciones": [
+    {
+      "slug": "cambios-en-el-ocio-llamada",
+      "titulo": "Llamada: Cambios en el ocio",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Cambios en el ocio",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "그 사람이 거짓말을 할 리가 없어요.",
+              "romanizacion": "geu sarami geojinmareul hal riga eopseoyo",
+              "traduccion": "No puede ser que esa persona mienta."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

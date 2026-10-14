@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "idiomas-y-expresiones",
+  "lecciones": [
+    {
+      "slug": "idiomas-y-expresiones-llamada",
+      "titulo": "Llamada: Idiomas y expresiones",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Idiomas y expresiones",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "이번 계획은 일석이조입니다.",
+              "romanizacion": "ibeon gyehoekeun ilseokijoimnida",
+              "traduccion": "Este plan mata dos pájaros de un tiro."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

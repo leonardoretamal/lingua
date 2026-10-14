@@ -48,6 +48,20 @@ export async function guardarProgresoChat(
   return resultado.data.resumen
 }
 
+export async function guardarProgresoLlamada(
+  leccionSlug: string,
+  puntaje: number,
+): Promise<ResumenProgreso> {
+  const datos = await peticionJson('/api/progreso', { modo: 'llamada', leccionSlug, puntaje })
+  const resultado = esquemaRespuestaProgreso.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('El progreso de la llamada no tuvo el formato esperado')
+  }
+
+  return resultado.data.resumen
+}
+
 export async function guardarPreferencias(
   datos: SolicitudPreferencias,
 ): Promise<SolicitudPreferencias> {

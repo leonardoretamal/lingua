@@ -1,0 +1,410 @@
+'use client'
+
+import type {
+  ContextoLlamada,
+  MensajeConversacion,
+  MetadataProveedorIa,
+  NivelCEFR,
+  PayloadLlamada,
+  ResultadoEjercicio,
+} from '@lingua/types'
+import { Badge } from '@lingua/ui/components/badge'
+import { Button } from '@lingua/ui/components/button'
+import { Input } from '@lingua/ui/components/input'
+import { toast } from '@lingua/ui/components/toast'
+import { SendIcon } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+
+import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
+import {
+  AvatarLlamada,
+  BotonColgar,
+  ControlesLlamada,
+  ErrorMicrofonoLlamada,
+  IndicadorFaseLlamada,
+  PanelTranscripcion,
+  SubtitulosLlamada,
+  formatearDuracion,
+  useTemporizadorLlamada,
+} from '@/components/llamada/pantalla-llamada'
+import { useTranscripcion } from '@/hooks/use-transcripcion'
+import { solicitarConversacion } from '@/lib/ia/cliente'
+import type { FaseLlamada } from '@/lib/llamada-fase'
+import { MAX_INTERCAMBIOS_LLAMADA, MIN_INTERCAMBIOS_LLAMADA } from '@/lib/llamada-leccion'
+
+interface PropsEjercicioLlamada {
+  payload: PayloadLlamada
+  nivel: NivelCEFR
+  contexto?: ContextoLlamada | null
+  encabezado?: string
+  bloqueado: boolean
+  onResultado: (resultado: ResultadoEjercicio) => void
+}
+
+interface MensajeVista {
+  id: string
+  rol: 'usuario' | 'asistente'
+  coreano: string
+  romanizacion?: string
+  traduccion?: string
+  correccion?: string
+}
+
+export function EjercicioLlamada({
+  payload,
+  nivel,
+  contexto,
+  encabezado = 'Llamada con IA',
+  bloqueado,
+  onResultado,
+}: PropsEjercicioLlamada) {
+  const [mensajes, setMensajes] = useState<MensajeVista[]>([
+    { id: 'apertura', rol: 'asistente', ...payload.apertura },
+  ])
+  const [texto, setTexto] = useState('')
+  const [transcripcionPropia, setTranscripcionPropia] = useState<string | null>(null)
+  const [enviando, setEnviando] = useState(false)
+  const [hablando, setHablando] = useState(false)
+  const [terminada, setTerminada] = useState(false)
+  const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
+  const [silenciado, setSilenciado] = useState(false)
+  const [altavoz, setAltavoz] = useState(true)
+  const [errorMicrofono, setErrorMicrofono] = useState(false)
+  const [cancelada, setCancelada] = useState(false)
+  const cierreAutomaticoRef = useRef(false)
+  const { estado, iniciar, cancelar } = useTranscripcion({
+    silencioMs: 1000,
+    onAutoDetener: (texto) => {
+      if (texto) {
+        void enviar(texto)
+      }
+    },
+  })
+  const habladosRef = useRef<Set<string>>(new Set())
+
+  const intercambios = mensajes.filter((mensaje) => mensaje.rol === 'usuario').length
+  const minimo = Math.max(payload.minimoIntercambios ?? MIN_INTERCAMBIOS_LLAMADA, 1)
+  const puedeTerminar = intercambios >= minimo
+  const topeAlcanzado = intercambios >= MAX_INTERCAMBIOS_LLAMADA
+  const grabando = estado === 'grabando'
+  const transcribiendo = estado === 'transcribiendo'
+  const segundos = useTemporizadorLlamada(!terminada && !cancelada)
+  const ultimoIa = [...mensajes].reverse().find((mensaje) => mensaje.rol === 'asistente') ?? null
+  const fase: FaseLlamada = hablando
+    ? 'hablando'
+    : enviando || transcribiendo
+      ? 'pensando'
+      : 'escuchando'
+  const controlesDeshabilitados = bloqueado || terminada || cancelada
+  const textoDeshabilitado = bloqueado || enviando || terminada || topeAlcanzado
+
+  // La IA habla sola con la voz del navegador: cada respuesta nueva se
+  // reproduce al llegar y se cancela la anterior para que nunca suenen dos
+  // voces a la vez. Mientras habla no se escucha, así no hay eco. Al
+  // desmontar se corta el audio pendiente y la grabación abierta.
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis?.cancel()
+    }
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      cancelar()
+    }
+  }, [cancelar])
+
+  useEffect(() => {
+    const ultimo = mensajes[mensajes.length - 1]
+
+    if (!ultimo || ultimo.rol !== 'asistente' || habladosRef.current.has(ultimo.id)) {
+      return
+    }
+
+    habladosRef.current.add(ultimo.id)
+
+    if (!altavoz || !('speechSynthesis' in window)) {
+      return
+    }
+
+    window.speechSynthesis.cancel()
+    const locucion = new SpeechSynthesisUtterance(ultimo.coreano)
+    locucion.lang = 'ko-KR'
+    locucion.onend = () => setHablando(false)
+    locucion.onerror = () => setHablando(false)
+    setHablando(true)
+    window.speechSynthesis.speak(locucion)
+  }, [mensajes, altavoz])
+
+  // Micrófono abierto: mientras la llamada sigue y nadie habla ni piensa, se
+  // escucha solo. La auto-detención por silencio (1 s tras detectar habla, con
+  // tope de 15 s) corta y envía sin tocar nada. El resto de la app sigue con
+  // el valor por defecto de 2,5 s.
+  useEffect(() => {
+    if (
+      bloqueado ||
+      terminada ||
+      cancelada ||
+      silenciado ||
+      errorMicrofono ||
+      hablando ||
+      enviando ||
+      grabando ||
+      transcribiendo
+    ) {
+      return
+    }
+
+    let activo = true
+
+    void iniciar().then((ok) => {
+      if (activo && !ok) {
+        setErrorMicrofono(true)
+      }
+    })
+
+    return () => {
+      activo = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    bloqueado,
+    terminada,
+    cancelada,
+    silenciado,
+    errorMicrofono,
+    hablando,
+    enviando,
+    grabando,
+    transcribiendo,
+  ])
+
+  async function enviar(textoDirecto?: string) {
+    const limpio = (textoDirecto ?? texto).trim()
+
+    if (!limpio || enviando || bloqueado || terminada || cancelada || topeAlcanzado) {
+      return
+    }
+
+    window.speechSynthesis?.cancel()
+    setHablando(false)
+    const mensajeUsuario: MensajeVista = {
+      id: crypto.randomUUID(),
+      rol: 'usuario',
+      coreano: limpio,
+    }
+    const historial: MensajeConversacion[] = [...mensajes, mensajeUsuario].map((mensaje) => ({
+      rol: mensaje.rol,
+      coreano: mensaje.coreano,
+      romanizacion: mensaje.romanizacion,
+      traduccion: mensaje.traduccion,
+    }))
+
+    setMensajes((actual) => [...actual, mensajeUsuario])
+    setTranscripcionPropia(limpio)
+    setTexto('')
+    setEnviando(true)
+
+    try {
+      const respuesta = await solicitarConversacion({
+        historial,
+        nivel,
+        tema: payload.tema,
+        situacion: payload.situacion,
+        ...(contexto ? { contexto } : {}),
+      })
+      setMetadata(respuesta.metadata)
+      setMensajes((actual) => [
+        ...actual,
+        { id: crypto.randomUUID(), rol: 'asistente', ...respuesta.mensaje },
+      ])
+    } catch (excepcion) {
+      toast.add({
+        title: 'Se cortó la llamada',
+        description:
+          excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo en un momento.',
+        type: 'error',
+      })
+    } finally {
+      setEnviando(false)
+    }
+  }
+
+  function cambiarSilenciado(siguiente: boolean) {
+    setSilenciado(siguiente)
+
+    if (siguiente) {
+      cancelar()
+      window.speechSynthesis?.cancel()
+      setHablando(false)
+    } else {
+      setErrorMicrofono(false)
+    }
+  }
+
+  function reintentarMicrofono() {
+    setErrorMicrofono(false)
+  }
+
+  function colgar() {
+    if (bloqueado || terminada || cancelada) {
+      return
+    }
+
+    // Colgar antes del mínimo cancela sin registrar resultado: no hay XP ni
+    // progreso. Desde el mínimo se cierra con el resultado normal.
+    if (!puedeTerminar) {
+      cancelar()
+      window.speechSynthesis?.cancel()
+      setHablando(false)
+      setCancelada(true)
+      return
+    }
+
+    cancelar()
+    window.speechSynthesis?.cancel()
+    setHablando(false)
+    setTerminada(true)
+    onResultado({
+      correcto: true,
+      puntaje: 100,
+      explicacion: `Llamada completada con ${intercambios} intercambios.`,
+    })
+  }
+
+  // Al llegar al tope la llamada se cierra sola. El ref evita cerrarla dos
+  // veces con el modo estricto.
+  useEffect(() => {
+    if (topeAlcanzado && !terminada && !cancelada && !cierreAutomaticoRef.current) {
+      cierreAutomaticoRef.current = true
+      colgar()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topeAlcanzado, terminada, cancelada])
+
+  function reintentar() {
+    cierreAutomaticoRef.current = false
+    cancelar()
+    window.speechSynthesis?.cancel()
+    setHablando(false)
+    setMensajes([{ id: 'apertura', rol: 'asistente', ...payload.apertura }])
+    setTexto('')
+    setTranscripcionPropia(null)
+    setTerminada(false)
+    setCancelada(false)
+    setErrorMicrofono(false)
+  }
+
+  return (
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
+      <div className="flex flex-col items-center gap-2 text-center">
+        <AvatarLlamada estado={hablando ? 'hablando' : 'reposo'} />
+        <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+          {encabezado}
+        </p>
+        <p className="font-display text-xl leading-tight font-semibold tracking-tight">
+          {payload.tema}
+        </p>
+        {contexto ? (
+          <p className="text-xs text-muted-foreground">
+            {contexto.unidadTitulo} · {contexto.leccionTitulo}
+          </p>
+        ) : null}
+        <p
+          role="timer"
+          aria-label={`Duración de la llamada: ${formatearDuracion(segundos)}`}
+          className="font-sans text-lg font-semibold tabular-nums"
+        >
+          {formatearDuracion(segundos)}
+        </p>
+      </div>
+      <div className="flex items-center justify-center gap-2">
+        <Badge variant="periwinkle">
+          {intercambios} de {minimo} mensajes
+        </Badge>
+        {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : null}
+      </div>
+      {!terminada && !cancelada ? (
+        <IndicadorFaseLlamada fase={fase} silenciado={silenciado} />
+      ) : null}
+      <SubtitulosLlamada
+        mensajeIa={ultimoIa}
+        transcripcionPropia={transcripcionPropia}
+        fase={fase}
+      />
+      {errorMicrofono && !terminada && !cancelada ? (
+        <ErrorMicrofonoLlamada onReintentar={reintentarMicrofono} />
+      ) : null}
+      {cancelada ? (
+        <div
+          role="status"
+          className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4 text-center"
+        >
+          <p className="font-display text-lg leading-tight font-semibold tracking-tight">
+            Llamada cancelada
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Colgaste antes de los {minimo} intercambios mínimos: no se guardó nada.
+          </p>
+          <Button className="rounded-full" onClick={reintentar}>
+            Llamar de nuevo
+          </Button>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          <ControlesLlamada
+            silenciado={silenciado}
+            altavoz={altavoz}
+            deshabilitado={controlesDeshabilitados}
+            onCambiarSilenciado={cambiarSilenciado}
+            onCambiarAltavoz={setAltavoz}
+          />
+          <BotonColgar
+            etiqueta={puedeTerminar ? 'Colgar y terminar' : 'Colgar'}
+            deshabilitado={bloqueado || terminada}
+            onClick={colgar}
+          />
+          {!puedeTerminar && !terminada ? (
+            <p className="text-center text-xs text-muted-foreground">
+              Si cuelgas ahora, la llamada se cancela sin guardar nada. Conversa al menos {minimo}{' '}
+              veces para terminar.
+            </p>
+          ) : null}
+        </div>
+      )}
+      <PanelTranscripcion mensajes={mensajes} />
+      {errorMicrofono && !terminada && !cancelada ? (
+        <details className="rounded-xl border border-border bg-card px-4 py-3">
+          <summary className="cursor-pointer text-sm font-medium">
+            Alternativa sin micrófono: escribir en su lugar
+          </summary>
+          <form
+            className="mt-3 flex items-center gap-2"
+            onSubmit={(evento) => {
+              evento.preventDefault()
+              void enviar()
+            }}
+          >
+            <Input
+              value={texto}
+              disabled={textoDeshabilitado}
+              placeholder="Escribe tu respuesta"
+              aria-label="Tu respuesta escrita"
+              onChange={(evento) => setTexto(evento.target.value)}
+              className="h-11 rounded-full border-border/60 px-4"
+            />
+            <Button
+              type="submit"
+              size="icon"
+              disabled={textoDeshabilitado || texto.trim().length === 0}
+              aria-label="Enviar respuesta escrita"
+              className="rounded-full"
+            >
+              <SendIcon />
+            </Button>
+          </form>
+        </details>
+      ) : null}
+    </div>
+  )
+}

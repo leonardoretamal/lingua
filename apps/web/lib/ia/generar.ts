@@ -9,6 +9,7 @@ import {
   esquemaResultadoDiagnosticoIa,
   esquemaResultadoRetoIa,
   esquemaResultadoTestIa,
+  esquemaEvaluacionLlamadaIa,
   esquemaRespuestaConversacionIa,
   type SolicitudConversacion,
   type SolicitudCorreccionRespuesta,
@@ -25,12 +26,16 @@ import {
   promptCorreccionRespuesta,
   promptCorreccionTest,
   promptDiagnosticoRepaso,
+  promptLlamada,
+  promptLlamadaEvaluacion,
+  promptLlamadaLeccion,
   promptRefutacion,
   promptReto,
   type EntradaAclaracionDiario,
   type EntradaChat,
   type EntradaDiagnosticoRepaso,
   type EntradaDiario,
+  type EntradaLlamadaLeccion,
   type EntradaRefutacion,
   type EntradaReto,
 } from './prompts'
@@ -158,7 +163,12 @@ export async function generarConversacion(
   solicitud: SolicitudConversacion,
   signal: AbortSignal,
 ) {
-  const { sistema, usuario } = promptConversacion(solicitud)
+  // Con contexto de progreso se usa el prompt de llamada, que limita los
+  // temas a la unidad actual y las anteriores. Sin contexto se conserva el
+  // prompt de conversacion libre de las lecciones.
+  const { sistema, usuario } = solicitud.contexto
+    ? promptLlamada(solicitud)
+    : promptConversacion(solicitud)
   const { object } = await generateObject({
     model: modelo,
     schema: esquemaRespuestaConversacionIa,
@@ -191,6 +201,25 @@ export async function generarChat(
   return object
 }
 
+export async function generarLlamadaLeccion(
+  modelo: LanguageModel,
+  entrada: EntradaLlamadaLeccion,
+  signal: AbortSignal,
+) {
+  const { sistema, usuario } = promptLlamadaLeccion(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaRespuestaConversacionIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.8,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
 export async function generarEvaluacionChat(
   modelo: LanguageModel,
   entrada: EntradaChat,
@@ -200,6 +229,25 @@ export async function generarEvaluacionChat(
   const { object } = await generateObject({
     model: modelo,
     schema: esquemaEvaluacionChatIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.2,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
+export async function generarEvaluacionLlamada(
+  modelo: LanguageModel,
+  entrada: EntradaLlamadaLeccion,
+  signal: AbortSignal,
+) {
+  const { sistema, usuario } = promptLlamadaEvaluacion(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaEvaluacionLlamadaIa,
     system: sistema,
     prompt: usuario,
     temperature: 0.2,

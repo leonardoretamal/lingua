@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "personalidad",
+  "lecciones": [
+    {
+      "slug": "personalidad-llamada",
+      "titulo": "Llamada: Personalidad y opiniones",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Personalidad y opiniones",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "날씨가 좋기에 산책했어요.",
+              "romanizacion": "nalssiga jokie sanchaeghaesseoyo",
+              "traduccion": "Como el clima estaba bueno, caminé."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

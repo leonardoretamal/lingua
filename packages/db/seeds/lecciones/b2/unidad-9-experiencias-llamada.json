@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "experiencias",
+  "lecciones": [
+    {
+      "slug": "experiencias-llamada",
+      "titulo": "Llamada: Experiencias",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Experiencias",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "이 영화는 볼 만해요.",
+              "romanizacion": "i yeonghwaneun bol manhaeyo",
+              "traduccion": "Esta película vale la pena verla."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

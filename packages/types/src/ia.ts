@@ -45,6 +45,49 @@ export interface RespuestaConversacion {
   correccion?: string
 }
 
+// Contexto de progreso que la IA recibe en el modo llamada para saber de que
+// unidad y leccion viene la persona y elegir los temas de la conversacion.
+// Incluye lo ya pasado para que la conversacion solo trate la leccion, la
+// unidad y el nivel en curso y lo anterior ya visto, nunca contenido futuro.
+export interface TemaPasadoLlamada {
+  nivelCefr: NivelCEFR
+  unidadTitulo: string
+  temas: string[]
+}
+
+export interface ContextoLlamada {
+  cursoTitulo: string
+  nivelCefr: NivelCEFR
+  unidadTitulo: string
+  leccionTitulo: string
+  temas: string[]
+  temasPasados?: TemaPasadoLlamada[]
+}
+
+// Contexto de la leccion de llamada: el escenario nace del tema especifico de
+// la leccion y de la unidad, igual que el chat deriva el suyo de su leccion.
+export interface ContextoLlamadaLeccion {
+  tituloLeccion: string
+  unidadTitulo: string
+  nivel: NivelCEFR
+  tema: string
+  situacion?: string
+  frases?: string[]
+}
+
+export interface ResultadoEvaluacionLlamadaIa {
+  puntaje: number
+  feedback: string
+  resumen?: string
+}
+
+export interface ResultadoLlamadaIa {
+  aprobado: boolean
+  puntaje: number
+  feedback: string
+  resumen?: string
+}
+
 export interface ContextoChat {
   tituloLeccion: string
   unidadTitulo: string

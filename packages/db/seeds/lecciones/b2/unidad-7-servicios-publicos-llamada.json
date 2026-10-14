@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "servicios-publicos",
+  "lecciones": [
+    {
+      "slug": "servicios-publicos-llamada",
+      "titulo": "Llamada: Uso de servicios públicos",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Uso de servicios públicos",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "안내문에 쓰인 대로 하세요.",
+              "romanizacion": "annaemune sseuin daero haseyo",
+              "traduccion": "Haga tal como está escrito en el aviso."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

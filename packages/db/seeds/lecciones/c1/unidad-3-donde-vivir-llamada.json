@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "donde-vivir",
+  "lecciones": [
+    {
+      "slug": "donde-vivir-llamada",
+      "titulo": "Llamada: Dónde vivir",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Dónde vivir",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "기다리다 못해 먼저 갔어요.",
+              "romanizacion": "gidarida motae meonjeo gasseoyo",
+              "traduccion": "De tanto esperar, me fui primero."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

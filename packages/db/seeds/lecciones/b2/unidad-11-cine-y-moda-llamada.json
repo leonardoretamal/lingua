@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "cine-y-moda",
+  "lecciones": [
+    {
+      "slug": "cine-y-moda-llamada",
+      "titulo": "Llamada: Cine, dramas y moda",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Cine, dramas y moda",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "한국어를 배우는 데에 시간이 걸려요.",
+              "romanizacion": "hangugeoreul baeuneun dee sigani geollyeoyo",
+              "traduccion": "Aprender coreano lleva tiempo."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

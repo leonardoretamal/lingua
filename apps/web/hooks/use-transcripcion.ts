@@ -16,6 +16,7 @@ export type EstadoTranscripcion = 'inactivo' | 'grabando' | 'transcribiendo'
 
 export interface OpcionesTranscripcion {
   onAutoDetener?: (texto: string | null) => void
+  silencioMs?: number
 }
 
 export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
@@ -25,6 +26,8 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
   const montadoRef = useRef(true)
   const autoDetenerRef = useRef(opciones.onAutoDetener)
   autoDetenerRef.current = opciones.onAutoDetener
+  const silencioRef = useRef(opciones.silencioMs)
+  silencioRef.current = opciones.silencioMs
   const detenerRef = useRef<() => Promise<string | null>>(async () => null)
 
   useEffect(() => {
@@ -37,22 +40,26 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
     }
   }, [])
 
-  const iniciar = useCallback(async () => {
+  const iniciar = useCallback(async (): Promise<boolean> => {
     if (grabacionRef.current) {
-      return
+      return true
     }
 
     try {
+      const conSilencio =
+        silencioRef.current === undefined ? {} : { silencioMs: silencioRef.current }
       grabacionRef.current = await iniciarGrabacion(
         autoDetenerRef.current
           ? {
+              ...conSilencio,
               onSilencio: () => {
                 void detenerRef.current().then((texto) => autoDetenerRef.current?.(texto))
               },
             }
-          : {},
+          : conSilencio,
       )
       setEstado('grabando')
+      return true
     } catch (excepcion) {
       toast.add({
         title: 'No se pudo usar el micrófono',
@@ -60,6 +67,7 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
           excepcion instanceof Error ? excepcion.message : 'Revisa los permisos del navegador.',
         type: 'error',
       })
+      return false
     }
   }, [])
 

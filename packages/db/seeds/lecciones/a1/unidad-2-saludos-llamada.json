@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "saludos",
+  "lecciones": [
+    {
+      "slug": "saludos-llamada",
+      "titulo": "Llamada: Saludos",
+      "dificultad": 2,
+      "orden": 7,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Saludos",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "안녕하세요!",
+              "romanizacion": "annyeonghaseyo!",
+              "traduccion": "¡Hola!"
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -69,6 +69,11 @@ export const esquemaSolicitudProgreso = z.discriminatedUnion('modo', [
     leccionSlug: z.string().min(1).max(200),
     puntaje: z.number().int().min(0).max(100),
   }),
+  z.object({
+    modo: z.literal('llamada'),
+    leccionSlug: z.string().min(1).max(200),
+    puntaje: z.number().int().min(0).max(100),
+  }),
 ])
 
 export const esquemaLogroDesbloqueado = z.object({

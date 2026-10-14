@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "favores-y-situaciones",
+  "lecciones": [
+    {
+      "slug": "favores-y-situaciones-llamada",
+      "titulo": "Llamada: Favores y situaciones",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Favores y situaciones",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "문을 닫아 줄래요?",
+              "romanizacion": "muneul dada jullaeyo",
+              "traduccion": "¿Me cierras la puerta?"
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "vocales-derivadas",
+  "lecciones": [
+    {
+      "slug": "vocales-derivadas-llamada",
+      "titulo": "Llamada: Vocales derivadas y diptongos",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Vocales derivadas y diptongos",
+            "situacion": "Una llamada corta para practicar en voz alta los sonidos de la unidad.",
+            "apertura": {
+              "coreano": "ㅑ",
+              "romanizacion": "ya",
+              "traduccion": "Vocal ya"
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

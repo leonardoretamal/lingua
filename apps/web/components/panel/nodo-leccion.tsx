@@ -6,6 +6,7 @@ import {
   ChevronRightIcon,
   LockIcon,
   MessagesSquareIcon,
+  PhoneIcon,
   PlayIcon,
   TrophyIcon,
 } from 'lucide-react'
@@ -21,6 +22,7 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
   const actual = leccion.estado === 'actual'
   const esPrueba = leccion.esPruebaNivel
   const esChat = leccion.esChat
+  const esLlamada = leccion.esLlamada
 
   const circulo = (
     <span
@@ -52,6 +54,8 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
           <TrophyIcon className="size-6" />
         ) : esChat ? (
           <MessagesSquareIcon className="size-6" />
+        ) : esLlamada ? (
+          <PhoneIcon className="size-6" />
         ) : (
           <PlayIcon className="size-6" />
         )}
@@ -73,6 +77,11 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
         {esChat && !esPrueba ? (
           <Badge variant="outline" className="shrink-0">
             Chat
+          </Badge>
+        ) : null}
+        {esLlamada && !esPrueba ? (
+          <Badge variant="outline" className="shrink-0">
+            Llamada
           </Badge>
         ) : null}
       </span>

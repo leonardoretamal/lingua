@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "tiempo-y-clima",
+  "lecciones": [
+    {
+      "slug": "tiempo-y-clima-llamada",
+      "titulo": "Llamada: Hora y clima",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Hora y clima",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "지금 몇 시예요?",
+              "romanizacion": "jigeum myeot siyeyo?",
+              "traduccion": "¿Qué hora es ahora?"
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

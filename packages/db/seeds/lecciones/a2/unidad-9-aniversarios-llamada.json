@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "aniversarios",
+  "lecciones": [
+    {
+      "slug": "aniversarios-llamada",
+      "titulo": "Llamada: Aniversarios",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Aniversarios",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "한국어를 배운 지 일 년 됐어요.",
+              "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo.",
+              "traduccion": "Hace un año que aprendo coreano."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

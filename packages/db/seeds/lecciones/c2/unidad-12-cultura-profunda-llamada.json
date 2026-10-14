@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "cultura-profunda",
+  "lecciones": [
+    {
+      "slug": "cultura-profunda-llamada",
+      "titulo": "Llamada: Cultura profunda",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Cultura profunda",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "조심스럽게 말씀드리자면, 일정이 어려울 것 같습니다.",
+              "romanizacion": "josimseureopge malsseumdeurijamyeon, iljeongi eoryeoul geot gatseumnida",
+              "traduccion": "Si me permite decirlo con cuidado, el calendario parece difícil."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

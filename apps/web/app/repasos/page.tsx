@@ -63,6 +63,7 @@ export default async function PaginaRepasos() {
     tipo: 'estandar',
     nivelCefr,
     topikLevel: 1,
+    cursoTitulo: 'Repaso',
     unidadTitulo: 'Repaso',
     ejercicios,
     regla: null,

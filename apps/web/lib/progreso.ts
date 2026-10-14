@@ -18,6 +18,7 @@ import { obtenerBaseDeDatos } from './base-de-datos'
 import { UMBRAL_APROBACION_CHAT } from './chat-leccion'
 import { corregirEjercicio, esEjercicioLocal } from './correctores'
 import { construirEjercicio, type EjercicioReproducible, type FilaEjercicio } from './lecciones'
+import { UMBRAL_APROBACION_LLAMADA } from './llamada-leccion'
 import { nivelDesbloqueado } from './panel'
 import type {
   LogroDesbloqueado,
@@ -480,6 +481,98 @@ export async function registrarChatAprobado(
   // El modo chat solo cierra lecciones de chat: las demas se completan con
   // sus ejercicios por el modo leccion.
   if (leccion.tipo !== 'chat') {
+    return { estado: 'datos-invalidos' }
+  }
+
+  if (!(await nivelDesbloqueado(usuarioId, leccion.nivelCefr))) {
+    return { estado: 'bloqueada' }
+  }
+
+  const resumen = await baseDeDatos.transaction(async (tx) => {
+    const filasEjercicios = await tx
+      .select({ id: exercises.id, difficulty: exercises.difficulty })
+      .from(exercises)
+      .where(eq(exercises.lessonId, leccion.id))
+
+    const progresoExistente = await tx.query.userProgress.findFirst({
+      where: (campos, operadores) =>
+        operadores.and(
+          operadores.eq(campos.userId, usuarioId),
+          operadores.eq(campos.lessonId, leccion.id),
+        ),
+    })
+
+    const primeraVez = progresoExistente?.completed !== true
+    let xpOtorgado = 0
+
+    if (primeraVez) {
+      for (const ejercicio of filasEjercicios) {
+        xpOtorgado += calcularXpEjercicio(ejercicio.difficulty, puntaje)
+      }
+
+      if (progresoExistente) {
+        await tx
+          .update(userProgress)
+          .set({ completed: true, score: puntaje, xp: progresoExistente.xp + xpOtorgado })
+          .where(eq(userProgress.id, progresoExistente.id))
+      } else {
+        await tx.insert(userProgress).values({
+          userId: usuarioId,
+          lessonId: leccion.id,
+          completed: true,
+          score: puntaje,
+          xp: xpOtorgado,
+        })
+      }
+    }
+
+    const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
+    const logros = await evaluarLogros(tx, usuarioId)
+
+    return {
+      xpGanado: xpOtorgado,
+      xpTotal: resumenXp.xpTotal,
+      nivel: resumenXp.nivel,
+      racha: resumenXp.racha,
+      congeladaUsada: resumenXp.congeladaUsada,
+      tarjetasActualizadas: 0,
+      logros,
+    }
+  })
+
+  return { estado: 'ok', resumen }
+}
+
+// Cierra la leccion cuando la persona aprueba la llamada con la IA. Otorga el
+// mismo cierre que completar la leccion (XP solo la primera vez, racha y
+// logros) sin reprogramar tarjetas de repaso, porque la llamada no evalua
+// ejercicios concretos. Espejo del modo chat del progreso.
+export async function registrarLlamadaAprobada(
+  usuarioId: string,
+  leccionSlug: string,
+  puntaje: number,
+): Promise<RegistroLeccion> {
+  if (puntaje < UMBRAL_APROBACION_LLAMADA) {
+    return { estado: 'datos-invalidos' }
+  }
+
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const filasLeccion = await baseDeDatos
+    .select({ id: lessons.id, tipo: lessons.tipo, nivelCefr: lessons.cefrLevel })
+    .from(lessons)
+    .where(and(eq(lessons.slug, leccionSlug), isNull(lessons.deletedAt)))
+    .limit(1)
+
+  const leccion = filasLeccion[0]
+
+  if (!leccion) {
+    return { estado: 'no-existe' }
+  }
+
+  // El modo llamada solo cierra lecciones de llamada: las demas se completan
+  // con sus ejercicios por el modo leccion.
+  if (leccion.tipo !== 'llamada') {
     return { estado: 'datos-invalidos' }
   }
 

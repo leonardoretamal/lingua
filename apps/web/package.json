@@ -9,9 +9,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "pnpm test:pronunciacion && pnpm test:chat",
+    "test": "pnpm test:pronunciacion && pnpm test:chat && pnpm test:llamada",
     "test:pronunciacion": "node --experimental-strip-types --no-warnings scripts/verificar-pronunciacion.mjs",
     "test:chat": "node --experimental-strip-types --no-warnings scripts/verificar-chat.mjs",
+    "test:llamada": "node --experimental-strip-types --no-warnings scripts/verificar-llamada.mjs",
     "test:e2e": "playwright test --grep-invert @ia",
     "test:e2e:ia": "playwright test --grep @ia",
     "test:e2e:ui": "playwright test --ui"

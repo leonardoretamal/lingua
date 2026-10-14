@@ -42,6 +42,7 @@ import { refutarCorreccion, solicitarCorreccion, solicitarDiagnostico } from '@/
 import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
 import { construirSolicitudCorreccion, esEjercicioIa, puedeComprobarIa } from '@/lib/ia/solicitudes'
 import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
+import { esLeccionLlamada } from '@/lib/llamada-leccion'
 import { guardarProgresoLeccion, guardarProgresoRepaso } from '@/lib/progreso-cliente'
 import type { ResultadoEjercicioProgreso, ResumenProgreso } from '@/lib/progreso-esquemas'
 import { construirSolicitudDiagnostico } from '@/lib/repaso-diagnostico'
@@ -50,6 +51,7 @@ import { EjercicioConversacion } from './ejercicio-conversacion'
 import { EjercicioEmparejar } from './ejercicio-emparejar'
 import { EjercicioGramatica } from './ejercicio-gramatica'
 import { EjercicioLectura } from './ejercicio-lectura'
+import { EjercicioLlamada } from './ejercicio-llamada'
 import { EjercicioOpcionMultiple } from './ejercicio-opcion-multiple'
 import { EjercicioOrdenarPalabras } from './ejercicio-ordenar-palabras'
 import { EjercicioTestMixto } from './ejercicio-test-mixto'
@@ -57,6 +59,7 @@ import { EjercicioTextoIa } from './ejercicio-texto-ia'
 import { EjercicioVoz } from './ejercicio-voz'
 import { FasePresentacion } from './fase-presentacion'
 import { ModoChat } from './modo-chat'
+import { ModoLlamada } from './modo-llamada'
 import { PanelGramatica } from './panel-gramatica'
 
 type DetalleCorreccion =
@@ -78,6 +81,7 @@ const NOMBRES_EJERCICIO_REPASO: Record<string, string> = {
   dictado: 'dictado',
   'test-mixto': 'test mixto',
   conversacion: 'conversación',
+  llamada: 'una llamada',
   gramatica: 'la gramática',
 }
 
@@ -120,9 +124,11 @@ export function ReproductorLeccion({
   const indice = cola[cursor] ?? 0
   const total = cola.length
   const ejercicio = leccion.ejercicios[indice]
-  // Las lecciones de chat se resuelven conversando con la IA y no pasan por
-  // el flujo de ejercicios: el reproductor muestra el chat directamente.
+  // Las lecciones de chat y de llamada se resuelven conversando con la IA
+  // y no pasan por el flujo de ejercicios: el reproductor muestra el modo
+  // correspondiente directamente.
   const esChat = esLeccionChat(leccion)
+  const esLlamada = esLeccionLlamada(leccion)
 
   // Guarda el valor crudo del ejercicio actual. Los ejercicios locales lo
   // envian al servidor para que recalcule el puntaje por su cuenta.
@@ -779,6 +785,23 @@ export function ReproductorLeccion({
             onResultado={registrarResultado}
           />
         )
+      case 'llamada':
+        return (
+          <EjercicioLlamada
+            key={actual.id}
+            payload={actual.payload}
+            nivel={leccion.nivelCefr}
+            contexto={{
+              cursoTitulo: leccion.cursoTitulo,
+              nivelCefr: leccion.nivelCefr,
+              unidadTitulo: leccion.unidadTitulo,
+              leccionTitulo: leccion.titulo,
+              temas: [leccion.titulo],
+            }}
+            bloqueado={bloqueado}
+            onResultado={registrarResultado}
+          />
+        )
       case 'test-mixto':
         return (
           <EjercicioTestMixto
@@ -840,10 +863,10 @@ export function ReproductorLeccion({
               {leccion.titulo}
             </span>
             <span className="text-xs text-muted-foreground">
-              {esChat ? 'Chat' : NOMBRES_FASE[fase]}
+              {esChat ? 'Chat' : esLlamada ? 'Llamada' : NOMBRES_FASE[fase]}
             </span>
           </div>
-          {!esChat ? (
+          {!esChat && !esLlamada ? (
             <Badge variant="periwinkle" className="hidden sm:inline-flex">
               {cursor + 1} de {total}
             </Badge>
@@ -868,7 +891,13 @@ export function ReproductorLeccion({
         </div>
       </header>
       <main className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-4 py-8 sm:px-6">
-        {esChat ? <ModoChat leccion={leccion} /> : renderizarEjercicio(ejercicio)}
+        {esChat ? (
+          <ModoChat leccion={leccion} />
+        ) : esLlamada ? (
+          <ModoLlamada leccion={leccion} />
+        ) : (
+          renderizarEjercicio(ejercicio)
+        )}
         {resultado ? (
           <div
             role="status"
@@ -1024,7 +1053,7 @@ export function ReproductorLeccion({
           </div>
         ) : null}
       </main>
-      {!esChat ? (
+      {!esChat && !esLlamada ? (
         <footer className="sticky bottom-0 border-t border-border/40 bg-background px-4 py-4 transition-all duration-300 sm:px-6">
           <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
             <span className="text-xs text-muted-foreground">
@@ -1050,7 +1079,7 @@ export function ReproductorLeccion({
                       : 'Continuar'}
                   </Button>
                 </>
-              ) : ejercicio.tipo === 'conversacion' ? null : (
+              ) : ejercicio.tipo === 'conversacion' || ejercicio.tipo === 'llamada' ? null : (
                 <Button
                   className="rounded-full px-6"
                   onClick={() => void comprobar()}

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "historia-y-tradicion",
+  "lecciones": [
+    {
+      "slug": "historia-y-tradicion-llamada",
+      "titulo": "Llamada: Historia y tradición",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Historia y tradición",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "내가 이 일을 하노라.",
+              "romanizacion": "naega i ireul hanora",
+              "traduccion": "Yo haré este trabajo (declaración solemne)."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

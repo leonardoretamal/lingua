@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "vida-en-el-extranjero",
+  "lecciones": [
+    {
+      "slug": "vida-en-el-extranjero-llamada",
+      "titulo": "Llamada: Vida en el extranjero",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Vida en el extranjero",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "한국어를 배운 지 일 년 됐어요.",
+              "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo",
+              "traduccion": "Hace un año que aprendo coreano."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

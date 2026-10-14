@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "supervivencia",
+  "lecciones": [
+    {
+      "slug": "supervivencia-llamada",
+      "titulo": "Llamada: Supervivencia",
+      "dificultad": 2,
+      "orden": 5,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Supervivencia",
+            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "화장실이 어디예요?",
+              "romanizacion": "hwajangsiri eodiyeyo?",
+              "traduccion": "¿Dónde está el baño?"
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

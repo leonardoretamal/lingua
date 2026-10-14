@@ -11,6 +11,7 @@ export function construirSolicitudDiagnostico(
   switch (ejercicio.tipo) {
     case 'presentacion':
     case 'conversacion':
+    case 'llamada':
       return null
     case 'escuchar-elegir': {
       if (valor.tipo !== 'opcion') {

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "trabajo-y-rutina",
+  "lecciones": [
+    {
+      "slug": "trabajo-y-rutina-llamada",
+      "titulo": "Llamada: Trabajo y rutina",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Trabajo y rutina",
+            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "회사원",
+              "romanizacion": "hoesawon",
+              "traduccion": "empleado de empresa"
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

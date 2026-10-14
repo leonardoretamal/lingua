@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "primeras-palabras",
+  "lecciones": [
+    {
+      "slug": "primeras-palabras-llamada",
+      "titulo": "Llamada: Primeras palabras y lectura",
+      "dificultad": 4,
+      "orden": 6,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Primeras palabras y lectura",
+            "situacion": "Una llamada corta para practicar en voz alta los sonidos de la unidad.",
+            "apertura": {
+              "coreano": "물",
+              "romanizacion": "mul",
+              "traduccion": "agua"
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}

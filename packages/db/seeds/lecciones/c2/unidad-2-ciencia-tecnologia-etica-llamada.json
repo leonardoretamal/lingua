@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "ciencia-tecnologia-etica",
+  "lecciones": [
+    {
+      "slug": "ciencia-tecnologia-etica-llamada",
+      "titulo": "Llamada: Ciencia, tecnología y ética",
+      "dificultad": 5,
+      "orden": 4,
+      "tipo": "llamada",
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Ciencia, tecnología y ética",
+            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "처음에는 실수하기 마련이다.",
+              "romanizacion": "cheoeumeneun silsuhagi maryeonida",
+              "traduccion": "Al principio es natural equivocarse."
+            },
+            "minimoIntercambios": 5
+          }
+        }
+      ]
+    }
+  ]
+}
