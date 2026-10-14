@@ -2,6 +2,7 @@ import type { LanguageModel } from 'ai'
 import { generateObject } from 'ai'
 
 import {
+  esquemaEvaluacionChatIa,
   esquemaResultadoAclaracionIa,
   esquemaResultadoCorreccionIa,
   esquemaResultadoDiarioIa,
@@ -18,6 +19,8 @@ import {
 } from './esquemas'
 import {
   promptAclaracionDiario,
+  promptChat,
+  promptChatEvaluacion,
   promptConversacion,
   promptCorreccionDiario,
   promptCorreccionRespuesta,
@@ -29,6 +32,7 @@ import {
   promptRefutacion,
   promptReto,
   type EntradaAclaracionDiario,
+  type EntradaChat,
   type EntradaDiagnosticoRepaso,
   type EntradaDiario,
   type EntradaLlamadaLeccion,
@@ -178,6 +182,25 @@ export async function generarConversacion(
   return object
 }
 
+export async function generarChat(
+  modelo: LanguageModel,
+  entrada: EntradaChat,
+  signal: AbortSignal,
+) {
+  const { sistema, usuario } = promptChat(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaRespuestaConversacionIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.8,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
 export async function generarLlamadaLeccion(
   modelo: LanguageModel,
   entrada: EntradaLlamadaLeccion,
@@ -190,6 +213,25 @@ export async function generarLlamadaLeccion(
     system: sistema,
     prompt: usuario,
     temperature: 0.8,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
+export async function generarEvaluacionChat(
+  modelo: LanguageModel,
+  entrada: EntradaChat,
+  signal: AbortSignal,
+) {
+  const { sistema, usuario } = promptChatEvaluacion(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaEvaluacionChatIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.2,
     abortSignal: signal,
     providerOptions: OPCIONES_PROVEEDOR,
   })

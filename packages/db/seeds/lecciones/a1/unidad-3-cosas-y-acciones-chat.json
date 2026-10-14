@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "cosas-y-acciones",
+  "lecciones": [
+    {
+      "slug": "cosas-y-acciones-chat",
+      "titulo": "Chat: Cosas y acciones",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Cosas y acciones",
+            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "apertura": {
+              "coreano": "이거 뭐예요?",
+              "romanizacion": "igeo mwoyeyo?",
+              "traduccion": "¿Qué es esto?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "gustos-y-aficiones",
+  "lecciones": [
+    {
+      "slug": "gustos-y-aficiones-chat",
+      "titulo": "Chat: Gustos y aficiones",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Gustos y aficiones",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "아침에 빵이나 밥을 먹어요.",
+              "romanizacion": "achime ppangina babeul meogeoyo",
+              "traduccion": "En la mañana como pan o arroz."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

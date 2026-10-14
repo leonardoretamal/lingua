@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "diferencias-culturales",
+  "lecciones": [
+    {
+      "slug": "diferencias-culturales-chat",
+      "titulo": "Chat: Diferencias culturales",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Diferencias culturales",
+            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "고기는 안 먹지만 생선은 먹어요.",
+              "romanizacion": "gogineun an meokjiman saengseoneun meogeoyo",
+              "traduccion": "No como carne, pero pescado sí."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -88,6 +88,28 @@ export interface ResultadoLlamadaIa {
   resumen?: string
 }
 
+export interface ContextoChat {
+  tituloLeccion: string
+  unidadTitulo: string
+  nivel: NivelCEFR
+  reglaNombre?: string
+  reglaFormula?: string
+  frases?: string[]
+}
+
+export interface ResultadoEvaluacionChatIa {
+  puntaje: number
+  feedback: string
+  resumen?: string
+}
+
+export interface ResultadoChatIa {
+  aprobado: boolean
+  puntaje: number
+  feedback: string
+  resumen?: string
+}
+
 export interface ResultadoDiarioIa {
   correction: string
   feedback: string

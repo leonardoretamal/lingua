@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "mi-espacio",
+  "lecciones": [
+    {
+      "slug": "mi-espacio-chat",
+      "titulo": "Chat: Mi espacio",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Mi espacio",
+            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "이 집은 조용한데 좋아요.",
+              "romanizacion": "i jibeun joyonghande joayo.",
+              "traduccion": "Esta casa es tranquila y me gusta."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

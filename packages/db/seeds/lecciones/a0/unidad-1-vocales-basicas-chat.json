@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "vocales-basicas",
+  "lecciones": [
+    {
+      "slug": "vocales-basicas-chat",
+      "titulo": "Chat: Las vocales básicas",
+      "dificultad": 1,
+      "orden": 4,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Las vocales básicas",
+            "situacion": "Practica los sonidos y las letras de la unidad conversando en coreano.",
+            "apertura": {
+              "coreano": "ㅏ",
+              "romanizacion": "a",
+              "traduccion": "Vocal a"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

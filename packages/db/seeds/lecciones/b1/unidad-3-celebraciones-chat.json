@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "celebraciones",
+  "lecciones": [
+    {
+      "slug": "celebraciones-chat",
+      "titulo": "Chat: Celebraciones",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Celebraciones",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "생일 축하해요!",
+              "romanizacion": "saengil chukhahaeyo",
+              "traduccion": "¡Feliz cumpleaños!"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

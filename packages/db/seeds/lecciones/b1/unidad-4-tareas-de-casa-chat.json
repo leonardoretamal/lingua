@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "tareas-de-casa",
+  "lecciones": [
+    {
+      "slug": "tareas-de-casa-chat",
+      "titulo": "Chat: Tareas de casa",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Tareas de casa",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "지금 청소하고 있어요.",
+              "romanizacion": "jigeum cheongsohago isseoyo",
+              "traduccion": "Ahora estoy limpiando."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

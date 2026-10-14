@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "saludos",
+  "lecciones": [
+    {
+      "slug": "saludos-chat",
+      "titulo": "Chat: Saludos",
+      "dificultad": 2,
+      "orden": 6,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Saludos",
+            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "apertura": {
+              "coreano": "안녕하세요!",
+              "romanizacion": "annyeonghaseyo!",
+              "traduccion": "¡Hola!"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

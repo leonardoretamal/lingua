@@ -36,6 +36,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
+import { esLeccionChat } from '@/lib/chat-leccion'
 import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from '@/lib/correctores'
 import { refutarCorreccion, solicitarCorreccion, solicitarDiagnostico } from '@/lib/ia/cliente'
 import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
@@ -57,6 +58,7 @@ import { EjercicioTestMixto } from './ejercicio-test-mixto'
 import { EjercicioTextoIa } from './ejercicio-texto-ia'
 import { EjercicioVoz } from './ejercicio-voz'
 import { FasePresentacion } from './fase-presentacion'
+import { ModoChat } from './modo-chat'
 import { ModoLlamada } from './modo-llamada'
 import { PanelGramatica } from './panel-gramatica'
 
@@ -122,8 +124,10 @@ export function ReproductorLeccion({
   const indice = cola[cursor] ?? 0
   const total = cola.length
   const ejercicio = leccion.ejercicios[indice]
-  // Las lecciones de llamada se resuelven hablando con la IA y no pasan por
-  // el flujo de ejercicios: el reproductor muestra la llamada directamente.
+  // Las lecciones de chat y de llamada se resuelven conversando con la IA
+  // y no pasan por el flujo de ejercicios: el reproductor muestra el modo
+  // correspondiente directamente.
+  const esChat = esLeccionChat(leccion)
   const esLlamada = esLeccionLlamada(leccion)
 
   // Guarda el valor crudo del ejercicio actual. Los ejercicios locales lo
@@ -859,10 +863,10 @@ export function ReproductorLeccion({
               {leccion.titulo}
             </span>
             <span className="text-xs text-muted-foreground">
-              {esLlamada ? 'Llamada' : NOMBRES_FASE[fase]}
+              {esChat ? 'Chat' : esLlamada ? 'Llamada' : NOMBRES_FASE[fase]}
             </span>
           </div>
-          {!esLlamada ? (
+          {!esChat && !esLlamada ? (
             <Badge variant="periwinkle" className="hidden sm:inline-flex">
               {cursor + 1} de {total}
             </Badge>
@@ -887,7 +891,13 @@ export function ReproductorLeccion({
         </div>
       </header>
       <main className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-4 py-8 sm:px-6">
-        {esLlamada ? <ModoLlamada leccion={leccion} /> : renderizarEjercicio(ejercicio)}
+        {esChat ? (
+          <ModoChat leccion={leccion} />
+        ) : esLlamada ? (
+          <ModoLlamada leccion={leccion} />
+        ) : (
+          renderizarEjercicio(ejercicio)
+        )}
         {resultado ? (
           <div
             role="status"
@@ -1043,7 +1053,7 @@ export function ReproductorLeccion({
           </div>
         ) : null}
       </main>
-      {!esLlamada ? (
+      {!esChat && !esLlamada ? (
         <footer className="sticky bottom-0 border-t border-border/40 bg-background px-4 py-4 transition-all duration-300 sm:px-6">
           <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
             <span className="text-xs text-muted-foreground">

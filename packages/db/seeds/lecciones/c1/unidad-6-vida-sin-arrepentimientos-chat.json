@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "vida-sin-arrepentimientos",
+  "lecciones": [
+    {
+      "slug": "vida-sin-arrepentimientos-chat",
+      "titulo": "Chat: Una vida sin arrepentimientos",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Una vida sin arrepentimientos",
+            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "공부할수록 재미있어요.",
+              "romanizacion": "gongbuhalsurok jaemiisseoyo",
+              "traduccion": "Cuanto más estudio, más divertido es."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

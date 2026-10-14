@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "lo-que-me-gusta",
+  "lecciones": [
+    {
+      "slug": "lo-que-me-gusta-chat",
+      "titulo": "Chat: Lo que me gusta",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Lo que me gusta",
+            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "apertura": {
+              "coreano": "커피를 좋아해요.",
+              "romanizacion": "keopireul joahaeyo.",
+              "traduccion": "Me gusta el café."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

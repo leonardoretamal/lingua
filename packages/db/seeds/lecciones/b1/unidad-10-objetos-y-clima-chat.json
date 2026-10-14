@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "objetos-y-clima",
+  "lecciones": [
+    {
+      "slug": "objetos-y-clima-chat",
+      "titulo": "Chat: Objetos y clima",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Objetos y clima",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "내일 여행할 거예요.",
+              "romanizacion": "naeil yeohaenghal geoyeyo",
+              "traduccion": "Mañana voy a viajar."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "mis-favoritos",
+  "lecciones": [
+    {
+      "slug": "mis-favoritos-chat",
+      "titulo": "Chat: Mis favoritos",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Mis favoritos",
+            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "여름보다 겨울이 더 추워요.",
+              "romanizacion": "yeoreumboda gyeouri deo chuwoyo.",
+              "traduccion": "El invierno es más frío que el verano."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

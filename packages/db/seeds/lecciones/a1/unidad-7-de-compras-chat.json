@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "de-compras",
+  "lecciones": [
+    {
+      "slug": "de-compras-chat",
+      "titulo": "Chat: De compras",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "De compras",
+            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "apertura": {
+              "coreano": "사과 두 개 주세요.",
+              "romanizacion": "sagwa du gae juseyo.",
+              "traduccion": "Deme dos manzanas."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

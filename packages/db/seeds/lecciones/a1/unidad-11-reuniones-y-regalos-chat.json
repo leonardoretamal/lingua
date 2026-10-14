@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "reuniones-y-regalos",
+  "lecciones": [
+    {
+      "slug": "reuniones-y-regalos-chat",
+      "titulo": "Chat: Reuniones y regalos",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Reuniones y regalos",
+            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "apertura": {
+              "coreano": "바쁘니까 나중에 만나요.",
+              "romanizacion": "bappeunikka najunge mannayo.",
+              "traduccion": "Como estoy ocupado, nos vemos después."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

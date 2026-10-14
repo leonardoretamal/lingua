@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "trabajo-y-rutina",
+  "lecciones": [
+    {
+      "slug": "trabajo-y-rutina-chat",
+      "titulo": "Chat: Trabajo y rutina",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Trabajo y rutina",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "회사원",
+              "romanizacion": "hoesawon",
+              "traduccion": "empleado de empresa"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

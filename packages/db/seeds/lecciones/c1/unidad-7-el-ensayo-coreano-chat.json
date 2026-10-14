@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "el-ensayo-coreano",
+  "lecciones": [
+    {
+      "slug": "el-ensayo-coreano-chat",
+      "titulo": "Chat: El ensayo coreano",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "El ensayo coreano",
+            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "노력했음에도 불구하고 실패했어요.",
+              "romanizacion": "noryeokhaesseumedo bulguhago silpaehaesseoyo",
+              "traduccion": "A pesar de que me esforcé, fracasé."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

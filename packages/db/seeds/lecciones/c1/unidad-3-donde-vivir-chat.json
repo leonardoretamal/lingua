@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "donde-vivir",
+  "lecciones": [
+    {
+      "slug": "donde-vivir-chat",
+      "titulo": "Chat: Dónde vivir",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Dónde vivir",
+            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "기다리다 못해 먼저 갔어요.",
+              "romanizacion": "gidarida motae meonjeo gasseoyo",
+              "traduccion": "De tanto esperar, me fui primero."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "decisiones",
+  "lecciones": [
+    {
+      "slug": "decisiones-chat",
+      "titulo": "Chat: Decisiones",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Decisiones",
+            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "한국어를 배우기 위해서 공부해요.",
+              "romanizacion": "hangugeoreul baeugi wihaeseo gongbuhaeyo",
+              "traduccion": "Estudio para aprender coreano."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

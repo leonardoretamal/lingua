@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "aniversarios",
+  "lecciones": [
+    {
+      "slug": "aniversarios-chat",
+      "titulo": "Chat: Aniversarios",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Aniversarios",
+            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "한국어를 배운 지 일 년 됐어요.",
+              "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo.",
+              "traduccion": "Hace un año que aprendo coreano."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

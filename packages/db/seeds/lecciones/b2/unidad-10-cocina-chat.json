@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "cocina",
+  "lecciones": [
+    {
+      "slug": "cocina-chat",
+      "titulo": "Chat: Cocina",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Cocina",
+            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "먹고 보니 정말 매웠어요.",
+              "romanizacion": "meokgo boni jeongmal maewosseoyo",
+              "traduccion": "Al comerlo, me di cuenta de que era muy picante."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

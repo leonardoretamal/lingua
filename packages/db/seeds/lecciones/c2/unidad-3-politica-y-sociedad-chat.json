@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "politica-y-sociedad",
+  "lecciones": [
+    {
+      "slug": "politica-y-sociedad-chat",
+      "titulo": "Chat: Política y sociedad",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Política y sociedad",
+            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "그는 최고의 작가로 알려져 있다.",
+              "romanizacion": "geuneun choegoui jakgaro allyeojyeo itda",
+              "traduccion": "Es conocido como el mejor escritor."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

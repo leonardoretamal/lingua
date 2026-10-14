@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "idiomas-y-expresiones",
+  "lecciones": [
+    {
+      "slug": "idiomas-y-expresiones-chat",
+      "titulo": "Chat: Idiomas y expresiones",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Idiomas y expresiones",
+            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "이번 계획은 일석이조입니다.",
+              "romanizacion": "ibeon gyehoekeun ilseokijoimnida",
+              "traduccion": "Este plan mata dos pájaros de un tiro."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}
