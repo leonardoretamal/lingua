@@ -68,8 +68,8 @@ function leccionChatDePrueba(sobreescrituras = {}) {
   }
 }
 
-comprobar(MIN_INTERCAMBIOS_CHAT === 4, 'el mínimo de intercambios es 4')
-comprobar(MAX_INTERCAMBIOS_CHAT === 5, 'el máximo de intercambios es 5')
+comprobar(MIN_INTERCAMBIOS_CHAT === 6, 'el mínimo de intercambios es 6')
+comprobar(MAX_INTERCAMBIOS_CHAT === 7, 'el máximo de intercambios es 7')
 comprobar(UMBRAL_APROBACION_CHAT === 70, 'el umbral de aprobación es 70')
 
 const contexto = construirContextoChat(leccionDePrueba())

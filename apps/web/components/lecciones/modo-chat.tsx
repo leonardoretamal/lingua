@@ -416,7 +416,9 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
             value={texto}
             disabled={enviando || evaluando || topeAlcanzado}
             placeholder={
-              topeAlcanzado ? 'Ya tienes 5 mensajes. Pide tu veredicto.' : 'Responde en coreano'
+              topeAlcanzado
+                ? `Ya tienes ${MAX_INTERCAMBIOS_CHAT} mensajes. Pide tu veredicto.`
+                : 'Responde en coreano'
             }
             aria-label="Tu respuesta en coreano"
             onChange={(evento) => setTexto(evento.target.value)}
@@ -449,6 +451,9 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
               Responde al menos {MIN_INTERCAMBIOS_CHAT} veces para pedir el veredicto.
             </p>
           ) : null}
+          <p className="text-center text-xs text-muted-foreground">
+            Si sales antes del veredicto, el chat queda cancelado y no se guarda progreso.
+          </p>
         </div>
       ) : null}
     </div>

@@ -2,10 +2,10 @@ import type { ContextoChat, MensajeConversacion } from '@lingua/types'
 
 import type { LeccionCompleta } from './lecciones'
 
-// El modo chat pide entre 4 y 5 intercambios de la persona antes de evaluar,
+// El modo chat pide entre 6 y 7 intercambios de la persona antes de evaluar,
 // como en Busuu. Estos limites se comparten con el servidor para no divergir.
-export const MIN_INTERCAMBIOS_CHAT = 4
-export const MAX_INTERCAMBIOS_CHAT = 5
+export const MIN_INTERCAMBIOS_CHAT = 6
+export const MAX_INTERCAMBIOS_CHAT = 7
 
 // Puntaje minimo del veredicto de la IA para aprobar el chat y pasar a la
 // siguiente leccion.

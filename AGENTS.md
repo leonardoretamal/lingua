@@ -681,7 +681,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /api/salud: verificación con withErrorHandler.
 - /api/correct: corrección con IA de respuestas y tests mixtos.
 - /api/converse: conversación libre con IA.
-- /api/chat (POST con `accion`: `iniciar`, `responder` o `evaluar`): modo chat de la lección con escenario derivado de la lección y la unidad; 4 o 5 intercambios en coreano y veredicto aprobado (70 o más) o reprobado con feedback. El cierre aprobado se registra con `modo: "chat"` en /api/progreso.
+- /api/chat (POST con `accion`: `iniciar`, `responder` o `evaluar`): modo chat de la lección con escenario derivado de la lección y la unidad; 6 o 7 intercambios en coreano y veredicto aprobado (70 o más) o reprobado con feedback. El cierre aprobado se registra con `modo: "chat"` en /api/progreso.
 - /api/stt: transcripción con Cohere Transcribe (respaldo del navegador en el cliente).
 - /api/tts: TTS con Gemini (`gemini-3.1-flash-tts-preview`); responde 503 si falta GOOGLE_AI_API_KEY. Sin uso desde el cliente: la reproducción usa solo la voz del navegador (01/10/2026).
 - /api/ia/probar: prueba de conexión de un proveedor de IA.

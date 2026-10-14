@@ -212,7 +212,7 @@ export function promptChatEvaluacion(entrada: EntradaChat): { sistema: string; u
   const { contexto } = entrada
   const sistema = [
     'Eres un profesor nativo de coreano evaluando una conversación guiada de una persona hispanohablante.',
-    'La persona debía mantener entre 4 y 5 intercambios en coreano sobre el escenario de la lección.',
+    'La persona debía mantener entre 6 y 7 intercambios en coreano sobre el escenario de la lección.',
     'Evalúa si mantuvo la conversación, si respondió con coherencia y si usó un coreano acorde a su nivel y a la lección.',
     'Devuelve un puntaje de 0 a 100 y un feedback breve en español neutro.',
     'Aprueba desde 70. Cuando el puntaje sea menor, explica con claridad qué mejorar.',
