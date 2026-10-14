@@ -30,6 +30,7 @@ import {
   CircleCheckIcon,
   CircleXIcon,
   MessageSquareWarningIcon,
+  MessagesSquareIcon,
   XIcon,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -55,6 +56,7 @@ import { EjercicioTestMixto } from './ejercicio-test-mixto'
 import { EjercicioTextoIa } from './ejercicio-texto-ia'
 import { EjercicioVoz } from './ejercicio-voz'
 import { FasePresentacion } from './fase-presentacion'
+import { ModoChat } from './modo-chat'
 import { PanelGramatica } from './panel-gramatica'
 
 type DetalleCorreccion =
@@ -103,6 +105,7 @@ export function ReproductorLeccion({
   const [resultados, setResultados] = useState<(ResultadoEjercicio | undefined)[]>([])
   const [reinicio, setReinicio] = useState(0)
   const [completado, setCompletado] = useState(false)
+  const [vista, setVista] = useState<'ejercicios' | 'chat'>('ejercicios')
   const [enviando, setEnviando] = useState(false)
   const [detalle, setDetalle] = useState<DetalleCorreccion | null>(null)
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
@@ -834,11 +837,28 @@ export function ReproductorLeccion({
             <span className="truncate font-display text-sm font-semibold tracking-tight">
               {leccion.titulo}
             </span>
-            <span className="text-xs text-muted-foreground">{NOMBRES_FASE[fase]}</span>
+            <span className="text-xs text-muted-foreground">
+              {vista === 'chat' ? 'Modo chat' : NOMBRES_FASE[fase]}
+            </span>
           </div>
-          <Badge variant="periwinkle" className="hidden sm:inline-flex">
-            {cursor + 1} de {total}
-          </Badge>
+          {vista === 'ejercicios' ? (
+            <Badge variant="periwinkle" className="hidden sm:inline-flex">
+              {cursor + 1} de {total}
+            </Badge>
+          ) : null}
+          {modo === 'leccion' ? (
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-full"
+              onClick={() => setVista(vista === 'chat' ? 'ejercicios' : 'chat')}
+            >
+              <MessagesSquareIcon />
+              <span className="hidden sm:inline">
+                {vista === 'chat' ? 'Ejercicios' : 'Modo chat'}
+              </span>
+            </Button>
+          ) : null}
           {leccion.regla ? (
             <Dialog>
               <DialogTrigger
@@ -859,7 +879,11 @@ export function ReproductorLeccion({
         </div>
       </header>
       <main className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-4 py-8 sm:px-6">
-        {renderizarEjercicio(ejercicio)}
+        {vista === 'chat' && modo === 'leccion' ? (
+          <ModoChat leccion={leccion} onSalir={() => setVista('ejercicios')} />
+        ) : (
+          renderizarEjercicio(ejercicio)
+        )}
         {resultado ? (
           <div
             role="status"
@@ -1015,43 +1039,45 @@ export function ReproductorLeccion({
           </div>
         ) : null}
       </main>
-      <footer className="sticky bottom-0 border-t border-border/40 bg-background px-4 py-4 transition-all duration-300 sm:px-6">
-        <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
-          <span className="text-xs text-muted-foreground">
-            Ejercicio {cursor + 1} de {total}
-          </span>
-          <div className="flex gap-2">
-            {ejercicio.tipo === 'presentacion' ? (
-              <Button className="rounded-full px-6" onClick={continuar}>
-                Continuar
-              </Button>
-            ) : resultado ? (
-              <>
-                {!resultado.correcto && modo === 'leccion' ? (
-                  <Button variant="outline" className="rounded-full" onClick={reintentar}>
-                    Reintentar
-                  </Button>
-                ) : null}
+      {vista === 'ejercicios' ? (
+        <footer className="sticky bottom-0 border-t border-border/40 bg-background px-4 py-4 transition-all duration-300 sm:px-6">
+          <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
+            <span className="text-xs text-muted-foreground">
+              Ejercicio {cursor + 1} de {total}
+            </span>
+            <div className="flex gap-2">
+              {ejercicio.tipo === 'presentacion' ? (
                 <Button className="rounded-full px-6" onClick={continuar}>
-                  {!resultado.correcto &&
-                  modo === 'repaso' &&
-                  (intentos[indice] ?? 0) < MAX_INTENTOS_REPASO - 1
-                    ? 'Volver a practicar'
-                    : 'Continuar'}
+                  Continuar
                 </Button>
-              </>
-            ) : ejercicio.tipo === 'conversacion' ? null : (
-              <Button
-                className="rounded-full px-6"
-                onClick={() => void comprobar()}
-                disabled={!comprobacionPermitida() || enviando}
-              >
-                {enviando ? 'Comprobando...' : 'Comprobar'}
-              </Button>
-            )}
+              ) : resultado ? (
+                <>
+                  {!resultado.correcto && modo === 'leccion' ? (
+                    <Button variant="outline" className="rounded-full" onClick={reintentar}>
+                      Reintentar
+                    </Button>
+                  ) : null}
+                  <Button className="rounded-full px-6" onClick={continuar}>
+                    {!resultado.correcto &&
+                    modo === 'repaso' &&
+                    (intentos[indice] ?? 0) < MAX_INTENTOS_REPASO - 1
+                      ? 'Volver a practicar'
+                      : 'Continuar'}
+                  </Button>
+                </>
+              ) : ejercicio.tipo === 'conversacion' ? null : (
+                <Button
+                  className="rounded-full px-6"
+                  onClick={() => void comprobar()}
+                  disabled={!comprobacionPermitida() || enviando}
+                >
+                  {enviando ? 'Comprobando...' : 'Comprobar'}
+                </Button>
+              )}
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      ) : null}
     </div>
   )
 }

@@ -1,6 +1,9 @@
 import type {
+  ContextoChat,
+  MensajeConversacion,
   MetadataProveedorIa,
   ProveedorIA,
+  ResultadoChatIa,
   ResultadoCorreccionIa,
   ResultadoDiagnosticoIa,
   ResultadoTestIa,
@@ -9,6 +12,8 @@ import type {
 
 import { leerCuerpo, mensajeDeError, peticionJson } from '../peticion-json'
 import {
+  esquemaRespuestaChatEvaluacion,
+  esquemaRespuestaChatMensaje,
   esquemaRespuestaConversacion,
   esquemaRespuestaCorreccion,
   esquemaRespuestaDiagnostico,
@@ -76,6 +81,45 @@ export async function solicitarConversacion(
 
   if (!resultado.success) {
     throw new Error('La respuesta de la conversación no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
+export async function iniciarChat(contexto: ContextoChat): Promise<RespuestaConversacionIa> {
+  const datos = await peticionJson('/api/chat', { accion: 'iniciar', contexto })
+  const resultado = esquemaRespuestaChatMensaje.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('El chat no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
+export async function responderChat(
+  contexto: ContextoChat,
+  historial: MensajeConversacion[],
+): Promise<RespuestaConversacionIa> {
+  const datos = await peticionJson('/api/chat', { accion: 'responder', contexto, historial })
+  const resultado = esquemaRespuestaChatMensaje.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('El chat no tuvo el formato esperado')
+  }
+
+  return resultado.data
+}
+
+export async function evaluarChat(
+  contexto: ContextoChat,
+  historial: MensajeConversacion[],
+): Promise<{ resultado: ResultadoChatIa; metadata: MetadataProveedorIa }> {
+  const datos = await peticionJson('/api/chat', { accion: 'evaluar', contexto, historial })
+  const resultado = esquemaRespuestaChatEvaluacion.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('La evaluación del chat no tuvo el formato esperado')
   }
 
   return resultado.data

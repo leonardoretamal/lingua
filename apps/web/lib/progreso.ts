@@ -15,6 +15,7 @@ import { and, count, desc, eq, inArray, isNull, lte, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
+import { UMBRAL_APROBACION_CHAT } from './chat-leccion'
 import { corregirEjercicio, esEjercicioLocal } from './correctores'
 import { construirEjercicio, type EjercicioReproducible, type FilaEjercicio } from './lecciones'
 import { nivelDesbloqueado } from './panel'
@@ -446,6 +447,91 @@ export async function registrarLeccionCompletada(
   if (!resumen) {
     return { estado: 'datos-invalidos' }
   }
+
+  return { estado: 'ok', resumen }
+}
+
+// Cierra la leccion cuando la persona aprueba el modo chat. Otorga el mismo
+// cierre que completar la leccion (XP, racha y logros) sin reprogramar tarjetas
+// de repaso, porque el chat no evalua ejercicios concretos.
+export async function registrarChatAprobado(
+  usuarioId: string,
+  leccionSlug: string,
+  puntaje: number,
+): Promise<RegistroLeccion> {
+  if (puntaje < UMBRAL_APROBACION_CHAT) {
+    return { estado: 'datos-invalidos' }
+  }
+
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const filasLeccion = await baseDeDatos
+    .select({ id: lessons.id, nivelCefr: lessons.cefrLevel })
+    .from(lessons)
+    .where(and(eq(lessons.slug, leccionSlug), isNull(lessons.deletedAt)))
+    .limit(1)
+
+  const leccion = filasLeccion[0]
+
+  if (!leccion) {
+    return { estado: 'no-existe' }
+  }
+
+  if (!(await nivelDesbloqueado(usuarioId, leccion.nivelCefr))) {
+    return { estado: 'bloqueada' }
+  }
+
+  const resumen = await baseDeDatos.transaction(async (tx) => {
+    const filasEjercicios = await tx
+      .select({ id: exercises.id, difficulty: exercises.difficulty })
+      .from(exercises)
+      .where(eq(exercises.lessonId, leccion.id))
+
+    const progresoExistente = await tx.query.userProgress.findFirst({
+      where: (campos, operadores) =>
+        operadores.and(
+          operadores.eq(campos.userId, usuarioId),
+          operadores.eq(campos.lessonId, leccion.id),
+        ),
+    })
+
+    const primeraVez = progresoExistente?.completed !== true
+    let xpOtorgado = 0
+
+    if (primeraVez) {
+      for (const ejercicio of filasEjercicios) {
+        xpOtorgado += calcularXpEjercicio(ejercicio.difficulty, puntaje)
+      }
+
+      if (progresoExistente) {
+        await tx
+          .update(userProgress)
+          .set({ completed: true, score: puntaje, xp: progresoExistente.xp + xpOtorgado })
+          .where(eq(userProgress.id, progresoExistente.id))
+      } else {
+        await tx.insert(userProgress).values({
+          userId: usuarioId,
+          lessonId: leccion.id,
+          completed: true,
+          score: puntaje,
+          xp: xpOtorgado,
+        })
+      }
+    }
+
+    const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
+    const logros = await evaluarLogros(tx, usuarioId)
+
+    return {
+      xpGanado: xpOtorgado,
+      xpTotal: resumenXp.xpTotal,
+      nivel: resumenXp.nivel,
+      racha: resumenXp.racha,
+      congeladaUsada: resumenXp.congeladaUsada,
+      tarjetasActualizadas: 0,
+      logros,
+    }
+  })
 
   return { estado: 'ok', resumen }
 }

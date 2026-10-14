@@ -1,10 +1,14 @@
 import type {
+  ContextoChat,
   MensajeAclaracion,
+  MensajeConversacion,
   MetadataProveedorIa,
   ResultadoAclaracionIa,
+  ResultadoChatIa,
   ResultadoCorreccionIa,
   ResultadoDiarioIa,
   ResultadoDiagnosticoIa,
+  ResultadoEvaluacionChatIa,
   ResultadoRetoIa,
   ResultadoTestIa,
   RespuestaConversacion,
@@ -180,6 +184,64 @@ export const esquemaRespuestaConversacionIa: z.ZodType<RespuestaConversacion> = 
   romanizacion: z.string().min(1),
   traduccion: z.string().min(1),
   correccion: z.string().optional(),
+})
+
+export const esquemaContextoChat: z.ZodType<ContextoChat> = z.object({
+  tituloLeccion: z.string().min(1).max(200),
+  unidadTitulo: z.string().min(1).max(200),
+  nivel: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+  reglaNombre: z.string().min(1).max(200).optional(),
+  reglaFormula: z.string().min(1).max(300).optional(),
+  frases: z.array(z.string().min(1).max(200)).max(12).optional(),
+})
+
+export const esquemaMensajeChat: z.ZodType<MensajeConversacion> = z.object({
+  rol: z.enum(['usuario', 'asistente']),
+  coreano: z.string().min(1).max(1000),
+  romanizacion: z.string().max(1000).optional(),
+  traduccion: z.string().max(1000).optional(),
+})
+
+export const esquemaSolicitudChat = z.discriminatedUnion('accion', [
+  z.object({
+    accion: z.literal('iniciar'),
+    contexto: esquemaContextoChat,
+  }),
+  z.object({
+    accion: z.literal('responder'),
+    contexto: esquemaContextoChat,
+    historial: z.array(esquemaMensajeChat).min(1).max(20),
+  }),
+  z.object({
+    accion: z.literal('evaluar'),
+    contexto: esquemaContextoChat,
+    historial: z.array(esquemaMensajeChat).min(1).max(20),
+  }),
+])
+
+export type SolicitudChat = z.infer<typeof esquemaSolicitudChat>
+
+export const esquemaEvaluacionChatIa: z.ZodType<ResultadoEvaluacionChatIa> = z.object({
+  puntaje: z.number().int().min(0).max(100),
+  feedback: z.string().min(1),
+  resumen: z.string().optional(),
+})
+
+export const esquemaResultadoChatIa: z.ZodType<ResultadoChatIa> = z.object({
+  aprobado: z.boolean(),
+  puntaje: z.number().int().min(0).max(100),
+  feedback: z.string().min(1),
+  resumen: z.string().optional(),
+})
+
+export const esquemaRespuestaChatMensaje = z.object({
+  mensaje: esquemaRespuestaConversacionIa,
+  metadata: esquemaMetadataProveedorIa,
+})
+
+export const esquemaRespuestaChatEvaluacion = z.object({
+  resultado: esquemaResultadoChatIa,
+  metadata: esquemaMetadataProveedorIa,
 })
 
 export const esquemaRespuestaCorreccion = z.object({
