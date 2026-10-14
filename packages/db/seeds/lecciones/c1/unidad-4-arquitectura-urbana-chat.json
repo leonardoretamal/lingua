@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "arquitectura-urbana",
+  "lecciones": [
+    {
+      "slug": "arquitectura-urbana-chat",
+      "titulo": "Chat: Arquitectura urbana",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Arquitectura urbana",
+            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "이 건물은 오래된 반면에 잘 관리되어 있어요.",
+              "romanizacion": "i geonmureun oraedoen banmyeone jal gwallidoeeo isseoyo",
+              "traduccion": "Este edificio es antiguo, mientras que está bien cuidado."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

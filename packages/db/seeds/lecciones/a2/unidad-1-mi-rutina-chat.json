@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "mi-rutina",
+  "lecciones": [
+    {
+      "slug": "mi-rutina-chat",
+      "titulo": "Chat: Mi rutina",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Mi rutina",
+            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "아침에 일어나고 세수를 해요.",
+              "romanizacion": "achime ireonago sesureul haeyo.",
+              "traduccion": "En la mañana me levanto y me lavo la cara."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "nuevos-encuentros",
+  "lecciones": [
+    {
+      "slug": "nuevos-encuentros-chat",
+      "titulo": "Chat: Nuevos encuentros",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Nuevos encuentros",
+            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "제 이름은 민수라고 해요.",
+              "romanizacion": "je ireumeun minsurago haeyo.",
+              "traduccion": "Me llamo Minsu."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

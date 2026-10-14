@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "planes-de-vacaciones",
+  "lecciones": [
+    {
+      "slug": "planes-de-vacaciones-chat",
+      "titulo": "Chat: Planes de vacaciones",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Planes de vacaciones",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "두 시간 동안 공부했어요.",
+              "romanizacion": "du sigan dongan gongbuhaesseoyo",
+              "traduccion": "Estudié durante dos horas."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

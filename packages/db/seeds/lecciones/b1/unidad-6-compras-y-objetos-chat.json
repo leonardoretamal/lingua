@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "compras-y-objetos",
+  "lecciones": [
+    {
+      "slug": "compras-y-objetos-chat",
+      "titulo": "Chat: Compras y objetos",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Compras y objetos",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "커피 말고 차를 주세요.",
+              "romanizacion": "keopi malgo chareul juseyo",
+              "traduccion": "Deme té, no café."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

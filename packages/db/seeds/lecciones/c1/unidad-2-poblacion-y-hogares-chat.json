@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "poblacion-y-hogares",
+  "lecciones": [
+    {
+      "slug": "poblacion-y-hogares-chat",
+      "titulo": "Chat: Población y hogares",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Población y hogares",
+            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "내일 비가 올지도 몰라요.",
+              "romanizacion": "naeil biga oljido mollayo",
+              "traduccion": "Quizá llueva mañana."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

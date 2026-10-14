@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "reglas-pronunciacion",
+  "lecciones": [
+    {
+      "slug": "reglas-pronunciacion-chat",
+      "titulo": "Chat: Reglas de pronunciación",
+      "dificultad": 1,
+      "orden": 4,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Reglas de pronunciación",
+            "situacion": "Practica los sonidos y las letras de la unidad conversando en coreano.",
+            "apertura": {
+              "coreano": "한국어",
+              "romanizacion": "hangugeo",
+              "traduccion": "idioma coreano"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

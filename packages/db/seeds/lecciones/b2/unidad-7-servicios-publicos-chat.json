@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "servicios-publicos",
+  "lecciones": [
+    {
+      "slug": "servicios-publicos-chat",
+      "titulo": "Chat: Uso de servicios públicos",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Uso de servicios públicos",
+            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "안내문에 쓰인 대로 하세요.",
+              "romanizacion": "annaemune sseuin daero haseyo",
+              "traduccion": "Haga tal como está escrito en el aviso."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

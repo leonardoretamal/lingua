@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "consonantes-basicas",
+  "lecciones": [
+    {
+      "slug": "consonantes-basicas-chat",
+      "titulo": "Chat: Las consonantes básicas",
+      "dificultad": 1,
+      "orden": 4,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Las consonantes básicas",
+            "situacion": "Practica los sonidos y las letras de la unidad conversando en coreano.",
+            "apertura": {
+              "coreano": "ㄱ",
+              "romanizacion": "g / k",
+              "traduccion": "Consonante giyeok"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

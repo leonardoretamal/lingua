@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "batchim",
+  "lecciones": [
+    {
+      "slug": "batchim-chat",
+      "titulo": "Chat: El batchim",
+      "dificultad": 1,
+      "orden": 4,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "El batchim",
+            "situacion": "Practica los sonidos y las letras de la unidad conversando en coreano.",
+            "apertura": {
+              "coreano": "물",
+              "romanizacion": "mul",
+              "traduccion": "agua"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

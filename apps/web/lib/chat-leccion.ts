@@ -12,15 +12,42 @@ export const MAX_INTERCAMBIOS_CHAT = 5
 export const UMBRAL_APROBACION_CHAT = 70
 
 const MAX_FRASES = 8
+const MAX_LARGO_FRASE = 200
+
+function textoValido(valor: unknown): string | null {
+  return typeof valor === 'string' &&
+    valor.trim().length > 0 &&
+    valor.trim().length <= MAX_LARGO_FRASE
+    ? valor.trim()
+    : null
+}
 
 function fraseDePayload(payload: unknown): string | null {
   if (!payload || typeof payload !== 'object') {
     return null
   }
 
-  const coreano = (payload as { coreano?: unknown }).coreano
+  const directa = textoValido((payload as { coreano?: unknown }).coreano)
 
-  return typeof coreano === 'string' && coreano.trim().length > 0 ? coreano.trim() : null
+  if (directa) {
+    return directa
+  }
+
+  // Los ejercicios de conversacion (y las lecciones de chat, que usan uno)
+  // traen la frase en `apertura`, no en `coreano` directo.
+  const apertura = (payload as { apertura?: unknown }).apertura
+
+  if (!apertura || typeof apertura !== 'object') {
+    return null
+  }
+
+  return textoValido((apertura as { coreano?: unknown }).coreano)
+}
+
+// Las lecciones de chat son lecciones dedicadas de un solo ejercicio de
+// conversacion que se resuelven conversando con la IA, sin ejercicios previos.
+export function esLeccionChat(leccion: Pick<LeccionCompleta, 'tipo'>): boolean {
+  return leccion.tipo === 'chat'
 }
 
 export function contarIntercambiosChat(mensajes: { rol: 'usuario' | 'asistente' }[]): number {
@@ -36,9 +63,10 @@ export function historialParaChat(mensajes: MensajeConversacion[]): MensajeConve
   }))
 }
 
-// Deriva el escenario del chat a partir del contexto real de la leccion. Asi el
-// modo sirve para cualquier leccion de cualquier unidad y nivel sin sembrar
-// contenido de chat por leccion.
+// Deriva el escenario del chat a partir del contexto real de la leccion. En
+// las lecciones de chat el escenario viene del ejercicio de conversacion
+// (tema en el titulo y apertura como frase conocida); en las demas, de las
+// frases de sus ejercicios.
 export function construirContextoChat(leccion: LeccionCompleta): ContextoChat {
   const frases: string[] = []
 

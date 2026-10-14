@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "casa-y-tareas",
+  "lecciones": [
+    {
+      "slug": "casa-y-tareas-chat",
+      "titulo": "Chat: Casa y tareas",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Casa y tareas",
+            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "시간이 있을 때 청소해요.",
+              "romanizacion": "sigani isseul ttae cheongsohaeyo.",
+              "traduccion": "Cuando tengo tiempo, limpio."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

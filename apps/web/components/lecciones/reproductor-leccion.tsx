@@ -30,13 +30,13 @@ import {
   CircleCheckIcon,
   CircleXIcon,
   MessageSquareWarningIcon,
-  MessagesSquareIcon,
   XIcon,
 } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
+import { esLeccionChat } from '@/lib/chat-leccion'
 import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from '@/lib/correctores'
 import { refutarCorreccion, solicitarCorreccion, solicitarDiagnostico } from '@/lib/ia/cliente'
 import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
@@ -105,7 +105,6 @@ export function ReproductorLeccion({
   const [resultados, setResultados] = useState<(ResultadoEjercicio | undefined)[]>([])
   const [reinicio, setReinicio] = useState(0)
   const [completado, setCompletado] = useState(false)
-  const [vista, setVista] = useState<'ejercicios' | 'chat'>('ejercicios')
   const [enviando, setEnviando] = useState(false)
   const [detalle, setDetalle] = useState<DetalleCorreccion | null>(null)
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
@@ -121,6 +120,9 @@ export function ReproductorLeccion({
   const indice = cola[cursor] ?? 0
   const total = cola.length
   const ejercicio = leccion.ejercicios[indice]
+  // Las lecciones de chat se resuelven conversando con la IA y no pasan por
+  // el flujo de ejercicios: el reproductor muestra el chat directamente.
+  const esChat = esLeccionChat(leccion)
 
   // Guarda el valor crudo del ejercicio actual. Los ejercicios locales lo
   // envian al servidor para que recalcule el puntaje por su cuenta.
@@ -838,26 +840,13 @@ export function ReproductorLeccion({
               {leccion.titulo}
             </span>
             <span className="text-xs text-muted-foreground">
-              {vista === 'chat' ? 'Modo chat' : NOMBRES_FASE[fase]}
+              {esChat ? 'Chat' : NOMBRES_FASE[fase]}
             </span>
           </div>
-          {vista === 'ejercicios' ? (
+          {!esChat ? (
             <Badge variant="periwinkle" className="hidden sm:inline-flex">
               {cursor + 1} de {total}
             </Badge>
-          ) : null}
-          {modo === 'leccion' ? (
-            <Button
-              variant="outline"
-              size="sm"
-              className="rounded-full"
-              onClick={() => setVista(vista === 'chat' ? 'ejercicios' : 'chat')}
-            >
-              <MessagesSquareIcon />
-              <span className="hidden sm:inline">
-                {vista === 'chat' ? 'Ejercicios' : 'Modo chat'}
-              </span>
-            </Button>
           ) : null}
           {leccion.regla ? (
             <Dialog>
@@ -879,11 +868,7 @@ export function ReproductorLeccion({
         </div>
       </header>
       <main className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-4 py-8 sm:px-6">
-        {vista === 'chat' && modo === 'leccion' ? (
-          <ModoChat leccion={leccion} onSalir={() => setVista('ejercicios')} />
-        ) : (
-          renderizarEjercicio(ejercicio)
-        )}
+        {esChat ? <ModoChat leccion={leccion} /> : renderizarEjercicio(ejercicio)}
         {resultado ? (
           <div
             role="status"
@@ -1039,7 +1024,7 @@ export function ReproductorLeccion({
           </div>
         ) : null}
       </main>
-      {vista === 'ejercicios' ? (
+      {!esChat ? (
         <footer className="sticky bottom-0 border-t border-border/40 bg-background px-4 py-4 transition-all duration-300 sm:px-6">
           <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
             <span className="text-xs text-muted-foreground">

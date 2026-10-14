@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "emociones-y-salud",
+  "lecciones": [
+    {
+      "slug": "emociones-y-salud-chat",
+      "titulo": "Chat: Emociones y salud",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Emociones y salud",
+            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "비가 와서 집에 있었어요.",
+              "romanizacion": "biga waseo jibe isseosseoyo.",
+              "traduccion": "Como llovía, me quedé en casa."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

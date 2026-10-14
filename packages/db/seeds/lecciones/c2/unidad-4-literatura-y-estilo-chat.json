@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "literatura-y-estilo",
+  "lecciones": [
+    {
+      "slug": "literatura-y-estilo-chat",
+      "titulo": "Chat: Literatura y estilo",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Literatura y estilo",
+            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "반드시 성공하리라 믿습니다.",
+              "romanizacion": "bandeusi seonggongharira mitseumnida",
+              "traduccion": "Creo que ciertamente tendré éxito."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

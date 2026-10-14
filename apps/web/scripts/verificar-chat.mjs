@@ -9,6 +9,7 @@ import {
   UMBRAL_APROBACION_CHAT,
   construirContextoChat,
   contarIntercambiosChat,
+  esLeccionChat,
   historialParaChat,
 } from '../lib/chat-leccion.ts'
 
@@ -27,6 +28,7 @@ function leccionDePrueba(sobreescrituras = {}) {
   return {
     slug: 'saludos-1',
     titulo: 'Saludos básicos',
+    tipo: 'estandar',
     unidadTitulo: 'Saludos',
     nivelCefr: 'A1',
     regla: { nombre: 'Terminación cortés', formula: 'verbo + 아요/어요' },
@@ -35,6 +37,32 @@ function leccionDePrueba(sobreescrituras = {}) {
       { payload: { coreano: '감사합니다' } },
       { payload: { coreano: '안녕하세요' } },
       { payload: { otro: 'sin coreano' } },
+    ],
+    ...sobreescrituras,
+  }
+}
+
+function leccionChatDePrueba(sobreescrituras = {}) {
+  return {
+    slug: 'saludos-chat',
+    titulo: 'Chat: Los saludos',
+    tipo: 'chat',
+    unidadTitulo: 'Saludos',
+    nivelCefr: 'A1',
+    regla: null,
+    ejercicios: [
+      {
+        tipo: 'conversacion',
+        payload: {
+          tema: 'Los saludos',
+          situacion: 'Practica los saludos conversando en coreano.',
+          apertura: {
+            coreano: '안녕하세요?',
+            romanizacion: 'annyeonghaseyo?',
+            traduccion: '¿Hola?',
+          },
+        },
+      },
     ],
     ...sobreescrituras,
   }
@@ -79,6 +107,35 @@ const historial = historialParaChat([
 comprobar(
   historial.length === 1 && historial[0].coreano === '안녕' && !('extra' in historial[0]),
   'el historial conserva rol, coreano, romanización y traducción sin campos extra',
+)
+
+comprobar(esLeccionChat({ tipo: 'chat' }) === true, 'detecta la lección solo de chat')
+comprobar(esLeccionChat({ tipo: 'estandar' }) === false, 'la lección normal no es de chat')
+comprobar(esLeccionChat({ tipo: 'prueba-nivel' }) === false, 'la prueba de nivel no es de chat')
+
+const contextoChat = construirContextoChat(leccionChatDePrueba())
+
+comprobar(
+  contextoChat.tituloLeccion === 'Chat: Los saludos',
+  'el contexto de la lección de chat usa su título',
+)
+comprobar(contextoChat.reglaNombre === undefined, 'la lección de chat no aporta regla al contexto')
+comprobar(
+  Array.isArray(contextoChat.frases) &&
+    contextoChat.frases.length === 1 &&
+    contextoChat.frases[0] === '안녕하세요?',
+  'la apertura del ejercicio de conversación entra al contexto',
+)
+
+const contextoLargo = construirContextoChat(
+  leccionChatDePrueba({
+    ejercicios: [{ payload: { apertura: { coreano: `안녕${'하'.repeat(300)}` } } }],
+  }),
+)
+
+comprobar(
+  contextoLargo.frases === undefined,
+  'las frases de más de 200 caracteres no entran al contexto',
 )
 
 if (fallos > 0) {

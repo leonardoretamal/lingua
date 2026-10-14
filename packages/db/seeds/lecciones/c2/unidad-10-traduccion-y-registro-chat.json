@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c2",
+  "unidadSlug": "traduccion-y-registro",
+  "lecciones": [
+    {
+      "slug": "traduccion-y-registro-chat",
+      "titulo": "Chat: Traducción y registro",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Traducción y registro",
+            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "그렇게 하시면 저희도 맞춰 드릴 수 있습니다.",
+              "romanizacion": "geureoke hasimyeon jeohuido matchwo deuril su itseumnida",
+              "traduccion": "Si lo hacen así, nosotros también podemos ajustarnos."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -466,7 +466,7 @@ export async function registrarChatAprobado(
   const baseDeDatos = obtenerBaseDeDatos()
 
   const filasLeccion = await baseDeDatos
-    .select({ id: lessons.id, nivelCefr: lessons.cefrLevel })
+    .select({ id: lessons.id, tipo: lessons.tipo, nivelCefr: lessons.cefrLevel })
     .from(lessons)
     .where(and(eq(lessons.slug, leccionSlug), isNull(lessons.deletedAt)))
     .limit(1)
@@ -475,6 +475,12 @@ export async function registrarChatAprobado(
 
   if (!leccion) {
     return { estado: 'no-existe' }
+  }
+
+  // El modo chat solo cierra lecciones de chat: las demas se completan con
+  // sus ejercicios por el modo leccion.
+  if (leccion.tipo !== 'chat') {
+    return { estado: 'datos-invalidos' }
   }
 
   if (!(await nivelDesbloqueado(usuarioId, leccion.nivelCefr))) {

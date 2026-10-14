@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "casa-y-suenos",
+  "lecciones": [
+    {
+      "slug": "casa-y-suenos-chat",
+      "titulo": "Chat: Casa y sueños",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Casa y sueños",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "바다가 보이는 집에 살았으면 좋겠어요.",
+              "romanizacion": "badaga boineun jibe sarasseumyeon jokesseoyo",
+              "traduccion": "Me gustaría vivir en una casa con vista al mar."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -33,7 +33,7 @@ interface MensajeVista extends MensajeConversacion {
 
 interface PropsModoChat {
   leccion: LeccionCompleta
-  onSalir: () => void
+  onSalir?: () => void
 }
 
 export function ModoChat({ leccion, onSalir }: PropsModoChat) {
@@ -240,9 +240,20 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
           descripcion="Revisa tu conexión e inténtalo de nuevo."
           onReintentar={repetir}
         />
-        <Button variant="outline" className="self-center rounded-full" onClick={onSalir}>
-          Volver a los ejercicios
-        </Button>
+        {onSalir ? (
+          <Button variant="outline" className="self-center rounded-full" onClick={onSalir}>
+            Volver a los ejercicios
+          </Button>
+        ) : (
+          <Button
+            variant="outline"
+            className="self-center rounded-full"
+            nativeButton={false}
+            render={<Link href="/panel" />}
+          >
+            Volver al panel
+          </Button>
+        )}
       </div>
     )
   }
@@ -252,7 +263,7 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
       <div className="flex flex-col gap-1 text-center">
         <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">Modo chat</p>
         <p className="font-display text-xl leading-tight font-semibold tracking-tight">
-          Conversa sobre {leccion.titulo}
+          {leccion.titulo}
         </p>
         <p className="text-sm text-muted-foreground">
           Responde en coreano {MIN_INTERCAMBIOS_CHAT} o {MAX_INTERCAMBIOS_CHAT} veces y la IA evalúa
@@ -376,9 +387,20 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
             <Button variant="outline" className="rounded-full" onClick={repetir}>
               Repetir chat
             </Button>
-            <Button variant="ghost" className="rounded-full" onClick={onSalir}>
-              Volver a los ejercicios
-            </Button>
+            {onSalir ? (
+              <Button variant="ghost" className="rounded-full" onClick={onSalir}>
+                Volver a los ejercicios
+              </Button>
+            ) : (
+              <Button
+                variant="ghost"
+                className="rounded-full"
+                nativeButton={false}
+                render={<Link href="/panel" />}
+              >
+                Volver al panel
+              </Button>
+            )}
           </div>
           {guardando ? <EstadoCarga titulo="Guardando tu progreso" /> : null}
         </div>

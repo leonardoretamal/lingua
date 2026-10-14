@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a2",
+  "unidadSlug": "cambios-y-reparaciones",
+  "lecciones": [
+    {
+      "slug": "cambios-y-reparaciones-chat",
+      "titulo": "Chat: Cambios y reparaciones",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Cambios y reparaciones",
+            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "apertura": {
+              "coreano": "문을 열어 주세요.",
+              "romanizacion": "muneul yeoreo juseyo.",
+              "traduccion": "Ábrame la puerta, por favor."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

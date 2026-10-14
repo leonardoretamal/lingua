@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-c1",
+  "unidadSlug": "ritos-de-paso",
+  "lecciones": [
+    {
+      "slug": "ritos-de-paso-chat",
+      "titulo": "Chat: Ritos de paso",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Ritos de paso",
+            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "여행은커녕 시간도 없어요.",
+              "romanizacion": "yeohaengeunkeonyeong sigando eopseoyo",
+              "traduccion": "Ni hablar de viajar, no tengo ni tiempo."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

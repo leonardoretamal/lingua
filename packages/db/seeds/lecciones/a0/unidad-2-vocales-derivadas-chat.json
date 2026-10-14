@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-a0",
+  "unidadSlug": "vocales-derivadas",
+  "lecciones": [
+    {
+      "slug": "vocales-derivadas-chat",
+      "titulo": "Chat: Vocales derivadas y diptongos",
+      "dificultad": 1,
+      "orden": 4,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Vocales derivadas y diptongos",
+            "situacion": "Practica los sonidos y las letras de la unidad conversando en coreano.",
+            "apertura": {
+              "coreano": "ㅑ",
+              "romanizacion": "ya",
+              "traduccion": "Vocal ya"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

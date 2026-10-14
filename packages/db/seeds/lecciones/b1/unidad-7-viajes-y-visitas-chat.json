@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "viajes-y-visitas",
+  "lecciones": [
+    {
+      "slug": "viajes-y-visitas-chat",
+      "titulo": "Chat: Viajes y visitas",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Viajes y visitas",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "한국어를 할 수 있어요.",
+              "romanizacion": "hangugeoreul hal su isseoyo",
+              "traduccion": "Puedo hablar coreano."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cursoSlug": "coreano-b1",
+  "unidadSlug": "favores-y-situaciones",
+  "lecciones": [
+    {
+      "slug": "favores-y-situaciones-chat",
+      "titulo": "Chat: Favores y situaciones",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "chat",
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Favores y situaciones",
+            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "apertura": {
+              "coreano": "문을 닫아 줄래요?",
+              "romanizacion": "muneul dada jullaeyo",
+              "traduccion": "¿Me cierras la puerta?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}
