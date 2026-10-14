@@ -344,8 +344,7 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
       const leccionesUnidad = (leccionesPorUnidad.get(unidad.id) ?? []).sort(
         (a, b) => a.orden - b.orden,
       )
-      const normalesUnidad = leccionesUnidad.filter((leccion) => leccion.tipo !== 'prueba-nivel')
-      const completadasUnidad = normalesUnidad.filter((leccion) =>
+      const completadasUnidad = leccionesUnidad.filter((leccion) =>
         progresoPorLeccion.has(leccion.id),
       ).length
 
@@ -397,7 +396,7 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
         orden: unidad.orden,
         lecciones: nodos,
         completadas: completadasUnidad,
-        total: normalesUnidad.length,
+        total: leccionesUnidad.length,
       })
     }
 
