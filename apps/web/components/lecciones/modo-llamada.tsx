@@ -2,26 +2,26 @@
 
 import type { MensajeConversacion, MetadataProveedorIa, ResultadoLlamadaIa } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
-import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
 import { EstadoCarga } from '@lingua/ui/components/estado-carga'
 import { EstadoError } from '@lingua/ui/components/estado-error'
 import { Input } from '@lingua/ui/components/input'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
-import {
-  CircleCheckIcon,
-  CircleXIcon,
-  LoaderCircleIcon,
-  MicIcon,
-  PhoneIcon,
-  SendIcon,
-  SquareIcon,
-} from 'lucide-react'
+import { CircleCheckIcon, CircleXIcon, SendIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
+import {
+  AvatarLlamada,
+  BotonColgar,
+  BotonMicrofonoLlamada,
+  PanelTranscripcion,
+  SubtitulosLlamada,
+  formatearDuracion,
+  useTemporizadorLlamada,
+} from '@/components/llamada/pantalla-llamada'
 import { useTranscripcion } from '@/hooks/use-transcripcion'
 import { evaluarLlamada, iniciarLlamada, responderLlamada } from '@/lib/ia/cliente'
 import type { LeccionCompleta } from '@/lib/lecciones'
@@ -48,6 +48,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const contexto = useMemo(() => construirContextoLlamadaLeccion(leccion), [leccion])
   const [mensajes, setMensajes] = useState<MensajeVista[]>([])
   const [texto, setTexto] = useState('')
+  const [transcripcionPropia, setTranscripcionPropia] = useState<string | null>(null)
   const [iniciando, setIniciando] = useState(true)
   const [errorInicio, setErrorInicio] = useState(false)
   const [enviando, setEnviando] = useState(false)
@@ -60,12 +61,17 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const [errorGuardado, setErrorGuardado] = useState(false)
   const { estado, iniciar, detener } = useTranscripcion()
   const habladosRef = useRef<Set<string>>(new Set())
-  const finRef = useRef<HTMLDivElement>(null)
 
   const intercambios = contarIntercambiosLlamada(mensajes)
   const puedeEvaluar = intercambios >= MIN_INTERCAMBIOS_LLAMADA && !veredicto
   const topeAlcanzado = intercambios >= MAX_INTERCAMBIOS_LLAMADA
   const grabando = estado === 'grabando'
+  const transcribiendo = estado === 'transcribiendo'
+  const enLlamada = !iniciando && !errorInicio && mensajes.length > 0 && !veredicto
+  const segundos = useTemporizadorLlamada(enLlamada)
+  const ultimoIa = [...mensajes].reverse().find((mensaje) => mensaje.rol === 'asistente') ?? null
+  const microfonoDeshabilitado =
+    enviando || evaluando || transcribiendo || topeAlcanzado || veredicto !== null
 
   useEffect(() => {
     let cancelado = false
@@ -110,10 +116,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     }
   }, [contexto])
 
-  useEffect(() => {
-    finRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
-  }, [mensajes, enviando])
-
   // La IA habla sola con la voz del navegador: cada respuesta nueva se
   // reproduce al llegar y se cancela la anterior para que nunca suenen dos
   // voces a la vez.
@@ -139,8 +141,8 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     window.speechSynthesis.speak(locucion)
   }, [mensajes])
 
-  async function enviar() {
-    const limpio = texto.trim()
+  async function enviar(textoDirecto?: string) {
+    const limpio = (textoDirecto ?? texto).trim()
 
     if (!limpio || enviando || veredicto || topeAlcanzado) {
       return
@@ -156,6 +158,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     const siguientes = [...mensajes, mensajeUsuario]
 
     setMensajes(siguientes)
+    setTranscripcionPropia(limpio)
     setTexto('')
     setEnviando(true)
 
@@ -185,12 +188,16 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       const transcripcion = await detener()
 
       if (transcripcion) {
-        setTexto(transcripcion)
+        await enviar(transcripcion)
       }
 
       return
     }
 
+    // La persona toma la palabra: se corta la voz de la IA para que no se
+    // pisen y la IA espera la frase completa antes de responder.
+    window.speechSynthesis?.cancel()
+    setHablando(false)
     await iniciar()
   }
 
@@ -255,6 +262,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     setHablando(false)
     setMensajes([])
     setTexto('')
+    setTranscripcionPropia(null)
     setVeredicto(null)
     setMetadata(null)
     setResumen(null)
@@ -283,8 +291,20 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
 
   if (iniciando) {
     return (
-      <div className="mx-auto flex w-full max-w-lg flex-col gap-4 py-6">
-        <EstadoCarga titulo="Llamando..." />
+      <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-4 py-10 text-center">
+        <AvatarLlamada estado="llamando" />
+        <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+          Llamada con IA
+        </p>
+        <p className="font-display text-xl leading-tight font-semibold tracking-tight">
+          {contexto.tema}
+        </p>
+        <p role="status" className="text-sm text-muted-foreground">
+          Llamando…
+        </p>
+        <div className="w-full max-w-xs">
+          <BotonColgar etiqueta="Colgar" href="/panel" />
+        </div>
       </div>
     )
   }
@@ -312,24 +332,19 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   return (
     <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
       <div className="flex flex-col items-center gap-2 text-center">
-        <span
-          className={cn(
-            'grid size-14 place-items-center rounded-xl bg-primary/10 text-primary [&_svg]:size-6',
-            hablando && 'animate-latido',
-          )}
-          aria-hidden="true"
-        >
-          <PhoneIcon />
-        </span>
+        <AvatarLlamada estado={hablando ? 'hablando' : 'reposo'} />
         <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
           Llamada con IA
         </p>
         <p className="font-display text-xl leading-tight font-semibold tracking-tight">
           {contexto.tema}
         </p>
-        <p className="text-sm text-muted-foreground">
-          Habla {MIN_INTERCAMBIOS_LLAMADA} o {MAX_INTERCAMBIOS_LLAMADA} veces y la IA evalúa si
-          apruebas la lección.
+        <p
+          role="timer"
+          aria-label={`Duración de la llamada: ${formatearDuracion(segundos)}`}
+          className="font-sans text-lg font-semibold tabular-nums"
+        >
+          {formatearDuracion(segundos)}
         </p>
       </div>
       <div className="flex items-center justify-center gap-2">
@@ -338,46 +353,13 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
         </Badge>
         {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : null}
       </div>
-      <div className="flex max-h-[50dvh] flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-card p-4">
-        {mensajes.map((mensaje) => (
-          <div
-            key={mensaje.id}
-            className={cn(
-              'flex max-w-[85%] flex-col gap-1 rounded-2xl px-3.5 py-2.5 text-sm',
-              mensaje.rol === 'usuario'
-                ? 'self-end rounded-br-md bg-primary/12 ring-1 ring-primary/20'
-                : 'self-start rounded-bl-md bg-background ring-1 ring-border/60',
-            )}
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="font-sans font-medium">{mensaje.coreano}</span>
-                {mensaje.romanizacion ? (
-                  <span className="text-xs text-muted-foreground">{mensaje.romanizacion}</span>
-                ) : null}
-                {mensaje.traduccion ? (
-                  <span className="text-muted-foreground">{mensaje.traduccion}</span>
-                ) : null}
-              </div>
-              {mensaje.rol === 'asistente' ? (
-                <BotonAudio texto={mensaje.coreano} etiqueta="Reproducir respuesta" />
-              ) : null}
-            </div>
-            {mensaje.correccion ? (
-              <p className="rounded-xl bg-background/60 px-2 py-1 text-xs text-muted-foreground">
-                {mensaje.correccion}
-              </p>
-            ) : null}
-          </div>
-        ))}
-        {enviando ? (
-          <div className="flex items-center gap-2 self-start rounded-2xl bg-background px-3.5 py-2.5 text-sm text-muted-foreground ring-1 ring-border/60">
-            <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
-            La otra persona está hablando...
-          </div>
-        ) : null}
-        <div ref={finRef} />
-      </div>
+      <SubtitulosLlamada
+        mensajeIa={ultimoIa}
+        transcripcionPropia={transcripcionPropia}
+        enviando={enviando}
+        grabando={grabando}
+        transcribiendo={transcribiendo}
+      />
       {veredicto ? (
         <div
           role="status"
@@ -461,64 +443,62 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
           {guardando ? <EstadoCarga titulo="Guardando tu progreso" /> : null}
         </div>
       ) : (
-        <form
-          className="flex items-center gap-2"
-          onSubmit={(evento) => {
-            evento.preventDefault()
-            void enviar()
-          }}
-        >
-          <Input
-            value={texto}
-            disabled={enviando || evaluando || topeAlcanzado}
-            placeholder={
-              topeAlcanzado
-                ? 'Ya tienes 5 mensajes. Pide tu veredicto.'
-                : 'Escribe o dicta tu respuesta'
-            }
-            aria-label="Tu respuesta"
-            onChange={(evento) => setTexto(evento.target.value)}
-            className="h-11 rounded-full border-border/60 px-4"
-          />
-          <Button
-            type="button"
-            variant={grabando ? 'destructive' : 'outline'}
-            size="icon"
-            disabled={enviando || evaluando || topeAlcanzado}
-            aria-label={grabando ? 'Detener grabación' : 'Dictar respuesta'}
+        <div className="flex flex-col gap-3">
+          <BotonMicrofonoLlamada
+            grabando={grabando}
+            deshabilitado={microfonoDeshabilitado}
+            transcribiendo={transcribiendo}
             onClick={() => void alternarMicrofono()}
-            className={cn('rounded-full', grabando && 'animate-latido')}
-          >
-            {grabando ? <SquareIcon /> : <MicIcon />}
-          </Button>
-          <Button
-            type="submit"
-            size="icon"
-            disabled={enviando || evaluando || topeAlcanzado || texto.trim().length === 0}
-            aria-label="Enviar respuesta"
-            className="rounded-full"
-          >
-            <SendIcon />
-          </Button>
-        </form>
-      )}
-      {!veredicto ? (
-        <div className="flex flex-col items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!puedeEvaluar || enviando || evaluando}
-            className="rounded-full"
+          />
+          <BotonColgar
+            etiqueta="Colgar y pedir veredicto"
+            deshabilitado={!puedeEvaluar}
+            cargando={evaluando}
             onClick={() => void pedirVeredicto()}
-          >
-            {evaluando ? 'Evaluando...' : 'Colgar y pedir veredicto'}
-          </Button>
+          />
           {!puedeEvaluar ? (
             <p className="text-center text-xs text-muted-foreground">
               Conversa al menos {MIN_INTERCAMBIOS_LLAMADA} veces para colgar.
             </p>
           ) : null}
         </div>
+      )}
+      {!veredicto ? (
+        <>
+          <PanelTranscripcion mensajes={mensajes} />
+          <details className="rounded-xl border border-border bg-card px-4 py-3">
+            <summary className="cursor-pointer text-sm font-medium">Escribir en su lugar</summary>
+            <form
+              className="mt-3 flex items-center gap-2"
+              onSubmit={(evento) => {
+                evento.preventDefault()
+                void enviar()
+              }}
+            >
+              <Input
+                value={texto}
+                disabled={enviando || evaluando || topeAlcanzado}
+                placeholder={
+                  topeAlcanzado
+                    ? 'Ya tienes 5 mensajes. Pide tu veredicto.'
+                    : 'Escribe tu respuesta'
+                }
+                aria-label="Tu respuesta escrita"
+                onChange={(evento) => setTexto(evento.target.value)}
+                className="h-11 rounded-full border-border/60 px-4"
+              />
+              <Button
+                type="submit"
+                size="icon"
+                disabled={enviando || evaluando || topeAlcanzado || texto.trim().length === 0}
+                aria-label="Enviar respuesta escrita"
+                className="rounded-full"
+              >
+                <SendIcon />
+              </Button>
+            </form>
+          </details>
+        </>
       ) : null}
     </div>
   )
