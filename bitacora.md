@@ -49,3 +49,27 @@ Una entrada por issue resuelto: que pedia, que se hizo, cuando y quien lo soluci
 - **PR:**
 - **Que pedia:** endurecer el servidor sin inteligencia artificial para que no confie en el puntaje ni en el resultado que manda el cliente, y cerrar ademas el vector de abrir por URL una leccion de un nivel lejano para desbloquear la progresion.
 - **Que se hizo:** el cliente adjunta la respuesta cruda de los ejercicios cuya correccion ya es local (opcion multiple, ordenar palabras, emparejar, lectura y gramatica) y el servidor la valida con Zod y recalcula el puntaje con los mismos correctores locales, en lugar de aceptar el numero recibido. Los ejercicios corregidos con inteligencia artificial o voz, que el servidor no puede recomputar, siguen informando su puntaje. La pagina de la leccion comprueba el bloqueo por nivel antes de abrir y redirige al panel si el nivel todavia no esta desbloqueado, y el servidor vuelve a validar ese bloqueo al registrar el progreso, con lo que tampoco sirve enviar el progreso directamente al endpoint.
+
+## #21: [bug] La prueba de nivel no corrige el test final (Datos inválidos)
+
+- **Fecha:** 2026-10-14
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** #24
+- **Qué pedía:** Al terminar la prueba de nivel aparecía "No se pudo corregir el ejercicio" con detalle "Datos inválidos" y la prueba no terminaba ni dejaba avanzar. Pasaba en la última pregunta y probablemente en todas las pruebas de nivel.
+- **Qué se hizo:** Se amplió el límite de preguntas del esquema de validación de la corrección de tests, que aceptaba 12 como máximo mientras las pruebas de nivel envían entre 20 y 24. Ahora acepta hasta 40 y las siete pruebas de nivel se corrigen bien.
+
+## #22: Modo chat con IA en las lecciones (estilo Busuu)
+
+- **Fecha:** 2026-10-14
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** #25
+- **Qué pedía:** Un modo chat como en Busuu dentro de las lecciones, donde la persona chatea con la IA acorde a la lección y la unidad (4 a 5 mensajes) y la IA decide si pasa a la siguiente lección o reprueba el chat, en todas las lecciones de todas las unidades y niveles.
+- **Qué se hizo:** Cada unidad cierra con una lección solo de chat (79 en total, de A0 a C2) donde se conversa en coreano con la IA sobre el tema de la unidad; tras 4 o 5 intercambios la IA da un veredicto aprobado o reprobado con feedback, y al aprobar se cierra la lección con XP, racha y desbloqueo de la siguiente. Hay que completarlas para desbloquear la prueba de nivel.
+
+## #23: Modo llamada con IA por unidad y modulo de llamada
+
+- **Fecha:** 2026-10-14
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** #26
+- **Qué pedía:** Un modo llamada con IA que sepa en qué unidad y lección va la persona para hablar de esos temas, con 3 o 4 lecciones de llamada por unidad y un módulo nuevo de llamada libre con contexto del progreso.
+- **Qué se hizo:** La llamada va como lección sola, igual que el chat: 1 lección de llamada por unidad en A0 a C2 (79 en total), después del chat, cada una con tema específico y veredicto aprobado o reprobado de la IA. La llamada libre se mantiene y ve nivel, unidad y lección actual más lo ya pasado.
