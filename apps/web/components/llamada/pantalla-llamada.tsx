@@ -210,7 +210,7 @@ export function ErrorMicrofonoLlamada({ onReintentar }: { onReintentar: () => vo
   return (
     <EstadoError
       titulo="No se pudo usar el micrófono"
-      descripcion="Revisa el permiso del navegador e inténtalo de nuevo. Mientras tanto puedes seguir escribiendo: la lección se completa igual con texto."
+      descripcion="Revisa el permiso del navegador e inténtalo de nuevo. Alternativa sin micrófono: usa Escribir en su lugar, la lección se completa igual con texto."
       onReintentar={onReintentar}
     />
   )

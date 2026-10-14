@@ -2,11 +2,11 @@ import type { ContextoLlamadaLeccion, MensajeConversacion } from '@lingua/types'
 
 import type { LeccionCompleta } from './lecciones'
 
-// La leccion de llamada pide entre 4 y 5 intercambios de la persona antes de
+// La leccion de llamada pide entre 5 y 10 intercambios de la persona antes de
 // evaluar, igual que el chat. Estos limites se comparten con el servidor para
-// no divergir.
-export const MIN_INTERCAMBIOS_LLAMADA = 4
-export const MAX_INTERCAMBIOS_LLAMADA = 5
+// no divergir. Al llegar a 10 la llamada se cierra sola con el veredicto.
+export const MIN_INTERCAMBIOS_LLAMADA = 5
+export const MAX_INTERCAMBIOS_LLAMADA = 10
 
 // Puntaje minimo del veredicto de la IA para aprobar la llamada y pasar a la
 // siguiente leccion, igual que en el chat.

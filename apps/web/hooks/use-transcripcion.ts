@@ -16,6 +16,7 @@ export type EstadoTranscripcion = 'inactivo' | 'grabando' | 'transcribiendo'
 
 export interface OpcionesTranscripcion {
   onAutoDetener?: (texto: string | null) => void
+  silencioMs?: number
 }
 
 export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
@@ -25,6 +26,8 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
   const montadoRef = useRef(true)
   const autoDetenerRef = useRef(opciones.onAutoDetener)
   autoDetenerRef.current = opciones.onAutoDetener
+  const silencioRef = useRef(opciones.silencioMs)
+  silencioRef.current = opciones.silencioMs
   const detenerRef = useRef<() => Promise<string | null>>(async () => null)
 
   useEffect(() => {
@@ -43,14 +46,17 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
     }
 
     try {
+      const conSilencio =
+        silencioRef.current === undefined ? {} : { silencioMs: silencioRef.current }
       grabacionRef.current = await iniciarGrabacion(
         autoDetenerRef.current
           ? {
+              ...conSilencio,
               onSilencio: () => {
                 void detenerRef.current().then((texto) => autoDetenerRef.current?.(texto))
               },
             }
-          : {},
+          : conSilencio,
       )
       setEstado('grabando')
       return true

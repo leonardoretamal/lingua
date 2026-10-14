@@ -3,7 +3,7 @@
 const TIPOS_GRABACION = ['audio/ogg;codecs=opus', 'audio/webm;codecs=opus', 'audio/webm']
 const DURACION_MAXIMA_GRABACION_MS = 15000
 const DURACION_RECONOCIMIENTO_MS = 8000
-const SILENCIO_AUTODETENCION_MS = 2500
+export const SILENCIO_AUTODETENCION_MS = 2500
 const HABLA_MINIMA_MS = 400
 const UMBRAL_RUIDO = 0.02
 const INTERVALO_SONDEO_MS = 150
@@ -15,6 +15,7 @@ export interface GrabacionEnCurso {
 
 export interface OpcionesGrabacion {
   onSilencio?: () => void
+  silencioMs?: number
 }
 
 export async function iniciarGrabacion(
@@ -55,7 +56,9 @@ export async function iniciarGrabacion(
     resolverDetencion?.(new Blob(fragmentos, tipo ? { type: tipo.split(';')[0] } : undefined))
   }
 
-  const silencio = opciones.onSilencio ? monitorearSilencio(flujo, opciones.onSilencio) : null
+  const silencio = opciones.onSilencio
+    ? monitorearSilencio(flujo, opciones.onSilencio, opciones.silencioMs)
+    : null
 
   function limpiar() {
     silencio?.detener()
@@ -100,7 +103,11 @@ interface MonitorSilencio {
   detener: () => void
 }
 
-function monitorearSilencio(flujo: MediaStream, onSilencio: () => void): MonitorSilencio {
+function monitorearSilencio(
+  flujo: MediaStream,
+  onSilencio: () => void,
+  silencioMs: number = SILENCIO_AUTODETENCION_MS,
+): MonitorSilencio {
   const contexto = new AudioContext()
   const analizador = contexto.createAnalyser()
   analizador.fftSize = 2048
@@ -137,7 +144,7 @@ function monitorearSilencio(flujo: MediaStream, onSilencio: () => void): Monitor
 
     const hablo = inicioHabla !== null && ahora - inicioHabla >= HABLA_MINIMA_MS
 
-    if (hablo && ahora - ultimoSonido >= SILENCIO_AUTODETENCION_MS) {
+    if (hablo && ahora - ultimoSonido >= silencioMs) {
       disparado = true
       onSilencio()
     }

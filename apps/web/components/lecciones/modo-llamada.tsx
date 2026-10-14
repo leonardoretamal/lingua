@@ -65,7 +65,10 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const [silenciado, setSilenciado] = useState(false)
   const [altavoz, setAltavoz] = useState(true)
   const [errorMicrofono, setErrorMicrofono] = useState(false)
+  const [cancelada, setCancelada] = useState(false)
+  const cierreAutomaticoRef = useRef(false)
   const { estado, iniciar, cancelar } = useTranscripcion({
+    silencioMs: 1000,
     onAutoDetener: (texto) => {
       if (texto) {
         void enviar(texto)
@@ -79,7 +82,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const topeAlcanzado = intercambios >= MAX_INTERCAMBIOS_LLAMADA
   const grabando = estado === 'grabando'
   const transcribiendo = estado === 'transcribiendo'
-  const enLlamada = !iniciando && !errorInicio && mensajes.length > 0 && !veredicto
+  const enLlamada = !iniciando && !errorInicio && !cancelada && mensajes.length > 0 && !veredicto
   const segundos = useTemporizadorLlamada(enLlamada)
   const ultimoIa = [...mensajes].reverse().find((mensaje) => mensaje.rol === 'asistente') ?? null
   const fase: FaseLlamada = hablando
@@ -158,12 +161,14 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   }, [mensajes, altavoz])
 
   // Micrófono abierto: cuando la llamada está activa y nadie habla ni piensa,
-  // se escucha solo. La auto-detención por silencio (2,5 s tras detectar habla,
-  // con tope de 15 s) corta y envía sin tocar nada.
+  // se escucha solo. La auto-detención por silencio (1 s tras detectar habla,
+  // con tope de 15 s) corta y envía sin tocar nada. El resto de la app sigue
+  // con el valor por defecto de 2,5 s.
   useEffect(() => {
     if (
       !enLlamada ||
       veredicto ||
+      cancelada ||
       silenciado ||
       errorMicrofono ||
       hablando ||
@@ -190,6 +195,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   }, [
     enLlamada,
     veredicto,
+    cancelada,
     silenciado,
     errorMicrofono,
     hablando,
@@ -265,7 +271,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   }
 
   async function pedirVeredicto() {
-    if (!puedeEvaluar || evaluando) {
+    if (!puedeEvaluar || evaluando || cancelada) {
       return
     }
 
@@ -293,6 +299,34 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       setEvaluando(false)
     }
   }
+
+  function colgar() {
+    if (veredicto || cancelada || evaluando) {
+      return
+    }
+
+    // Colgar antes del mínimo cancela la lección: sin veredicto, sin XP y sin
+    // progreso. Desde el mínimo se pide el veredicto normal.
+    if (!puedeEvaluar) {
+      cancelar()
+      window.speechSynthesis?.cancel()
+      setHablando(false)
+      setCancelada(true)
+      return
+    }
+
+    void pedirVeredicto()
+  }
+
+  // Al llegar al tope la llamada se cierra sola con el veredicto. El ref evita
+  // pedirlo dos veces con el modo estricto.
+  useEffect(() => {
+    if (topeAlcanzado && !veredicto && !cancelada && !cierreAutomaticoRef.current) {
+      cierreAutomaticoRef.current = true
+      void pedirVeredicto()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topeAlcanzado, veredicto, cancelada])
 
   async function guardarCierre(puntaje: number) {
     setGuardando(true)
@@ -324,6 +358,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
 
   function repetir() {
     habladosRef.current = new Set()
+    cierreAutomaticoRef.current = false
     cancelar()
     window.speechSynthesis?.cancel()
     setHablando(false)
@@ -336,6 +371,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     setErrorGuardado(false)
     setErrorInicio(false)
     setErrorMicrofono(false)
+    setCancelada(false)
     setIniciando(true)
 
     void iniciarLlamada(contexto)
@@ -393,6 +429,41 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
         >
           Volver al panel
         </Button>
+      </div>
+    )
+  }
+
+  if (cancelada) {
+    return (
+      <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-4 py-6 text-center">
+        <span
+          className="grid size-11 place-items-center rounded-2xl bg-muted text-muted-foreground [&_svg]:size-6"
+          aria-hidden="true"
+        >
+          <CircleXIcon />
+        </span>
+        <div className="flex flex-col gap-1">
+          <p className="font-display text-lg leading-tight font-semibold tracking-tight">
+            Llamada cancelada
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Colgaste antes de los {MIN_INTERCAMBIOS_LLAMADA} intercambios mínimos: no hay veredicto,
+            ni XP, ni progreso guardado.
+          </p>
+        </div>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button className="rounded-full px-6" onClick={repetir}>
+            Llamar de nuevo
+          </Button>
+          <Button
+            variant="outline"
+            className="rounded-full"
+            nativeButton={false}
+            render={<Link href="/panel" />}
+          >
+            Volver al panel
+          </Button>
+        </div>
       </div>
     )
   }
@@ -522,14 +593,14 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
             onCambiarAltavoz={setAltavoz}
           />
           <BotonColgar
-            etiqueta="Colgar y pedir veredicto"
-            deshabilitado={!puedeEvaluar}
+            etiqueta={puedeEvaluar ? 'Colgar y pedir veredicto' : 'Colgar'}
             cargando={evaluando}
-            onClick={() => void pedirVeredicto()}
+            onClick={colgar}
           />
           {!puedeEvaluar ? (
             <p className="text-center text-xs text-muted-foreground">
-              Conversa al menos {MIN_INTERCAMBIOS_LLAMADA} veces para colgar.
+              Si cuelgas ahora, la llamada se cancela sin veredicto ni XP. Conversa al menos{' '}
+              {MIN_INTERCAMBIOS_LLAMADA} veces para evaluarla.
             </p>
           ) : null}
         </div>
@@ -537,38 +608,42 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       {!veredicto ? (
         <>
           <PanelTranscripcion mensajes={mensajes} />
-          <details className="rounded-xl border border-border bg-card px-4 py-3">
-            <summary className="cursor-pointer text-sm font-medium">Escribir en su lugar</summary>
-            <form
-              className="mt-3 flex items-center gap-2"
-              onSubmit={(evento) => {
-                evento.preventDefault()
-                void enviar()
-              }}
-            >
-              <Input
-                value={texto}
-                disabled={textoDeshabilitado}
-                placeholder={
-                  topeAlcanzado
-                    ? 'Ya tienes 5 mensajes. Pide tu veredicto.'
-                    : 'Escribe tu respuesta'
-                }
-                aria-label="Tu respuesta escrita"
-                onChange={(evento) => setTexto(evento.target.value)}
-                className="h-11 rounded-full border-border/60 px-4"
-              />
-              <Button
-                type="submit"
-                size="icon"
-                disabled={textoDeshabilitado || texto.trim().length === 0}
-                aria-label="Enviar respuesta escrita"
-                className="rounded-full"
+          {errorMicrofono ? (
+            <details className="rounded-xl border border-border bg-card px-4 py-3">
+              <summary className="cursor-pointer text-sm font-medium">
+                Alternativa sin micrófono: escribir en su lugar
+              </summary>
+              <form
+                className="mt-3 flex items-center gap-2"
+                onSubmit={(evento) => {
+                  evento.preventDefault()
+                  void enviar()
+                }}
               >
-                <SendIcon />
-              </Button>
-            </form>
-          </details>
+                <Input
+                  value={texto}
+                  disabled={textoDeshabilitado}
+                  placeholder={
+                    topeAlcanzado
+                      ? 'Ya tienes 10 mensajes. Pide tu veredicto.'
+                      : 'Escribe tu respuesta'
+                  }
+                  aria-label="Tu respuesta escrita"
+                  onChange={(evento) => setTexto(evento.target.value)}
+                  className="h-11 rounded-full border-border/60 px-4"
+                />
+                <Button
+                  type="submit"
+                  size="icon"
+                  disabled={textoDeshabilitado || texto.trim().length === 0}
+                  aria-label="Enviar respuesta escrita"
+                  className="rounded-full"
+                >
+                  <SendIcon />
+                </Button>
+              </form>
+            </details>
+          ) : null}
         </>
       ) : null}
     </div>

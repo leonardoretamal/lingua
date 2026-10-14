@@ -51,8 +51,8 @@ function leccionLlamadaDePrueba(sobreescrituras = {}) {
   }
 }
 
-comprobar(MIN_INTERCAMBIOS_LLAMADA === 4, 'el mínimo de intercambios es 4')
-comprobar(MAX_INTERCAMBIOS_LLAMADA === 5, 'el máximo de intercambios es 5')
+comprobar(MIN_INTERCAMBIOS_LLAMADA === 5, 'el mínimo de intercambios es 5')
+comprobar(MAX_INTERCAMBIOS_LLAMADA === 10, 'el máximo de intercambios es 10')
 comprobar(UMBRAL_APROBACION_LLAMADA === 70, 'el umbral de aprobación es 70')
 
 comprobar(esLeccionLlamada({ tipo: 'llamada' }) === true, 'detecta la lección solo de llamada')

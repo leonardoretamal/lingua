@@ -31,7 +31,7 @@ function construirPayload(contexto: ContextoLlamada): PayloadLlamada {
           romanizacion: 'Annyeonghaseyo! Oneul mwo haesseoyo?',
           traduccion: '¡Hola! ¿Qué hiciste hoy?',
         },
-    minimoIntercambios: 4,
+    minimoIntercambios: 5,
   }
 }
 
