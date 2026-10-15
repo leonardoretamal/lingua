@@ -13,6 +13,8 @@ import {
   historialParaChat,
 } from '../lib/chat-leccion.ts'
 
+import { promptChat, promptChatEvaluacion, promptConversacion } from '../lib/ia/prompts.ts'
+
 let fallos = 0
 
 function comprobar(condicion, mensaje) {
@@ -136,6 +138,64 @@ const contextoLargo = construirContextoChat(
 comprobar(
   contextoLargo.frases === undefined,
   'las frases de más de 200 caracteres no entran al contexto',
+)
+
+// La IA del chat habla acorde al nivel: A0 restringe, C2 libera.
+const sistemaChatA0 = promptChat({
+  contexto: {
+    tituloLeccion: 'Las vocales',
+    unidadTitulo: 'El alfabeto',
+    nivel: 'A0',
+    frases: ['안녕하세요'],
+  },
+  historial: [],
+}).sistema
+
+comprobar(sistemaChatA0.includes('8 palabras'), 'el chat en A0 limita las frases a 8 palabras')
+comprobar(
+  sistemaChatA0.includes('pasado') && sistemaChatA0.includes('futuro'),
+  'el chat en A0 prohíbe pasado y futuro',
+)
+
+const sistemaChatC2 = promptChat({
+  contexto: {
+    tituloLeccion: 'Debate avanzado',
+    unidadTitulo: 'Opinión',
+    nivel: 'C2',
+    frases: ['안녕하세요'],
+  },
+  historial: [],
+}).sistema
+
+comprobar(!sistemaChatC2.includes('8 palabras'), 'el chat en C2 libera el tope de palabras')
+comprobar(
+  !sistemaChatC2.includes('pasado') && !sistemaChatC2.includes('futuro'),
+  'el chat en C2 libera pasado y futuro',
+)
+
+const sistemaConversacionA0 = promptConversacion({
+  nivel: 'A0',
+  tema: 'Saludos',
+  historial: [],
+}).sistema
+
+comprobar(
+  sistemaConversacionA0.includes('8 palabras'),
+  'la conversación libre en A0 limita las frases a 8 palabras',
+)
+
+const veredictoChatA0 = promptChatEvaluacion({
+  contexto: {
+    tituloLeccion: 'Las vocales',
+    unidadTitulo: 'El alfabeto',
+    nivel: 'A0',
+  },
+  historial: [],
+}).sistema
+
+comprobar(
+  !veredictoChatA0.includes('8 palabras'),
+  'el veredicto del chat no limita a la IA: juzga a la persona',
 )
 
 if (fallos > 0) {
