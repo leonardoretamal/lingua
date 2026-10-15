@@ -40,3 +40,11 @@ export function nivelDesbloqueadoEnMapa(
 
   return false
 }
+
+// En el nivel A0 Introducción no se ofrecen el chat ni la llamada: aún no se
+// forman frases y la conversación no puede continuar de forma coherente.
+// Esta regla filtra las lecciones de tipo chat y llamada del nivel A0 aunque
+// queden filas viejas en la base (el sembrador no borra lecciones ausentes).
+export function esChatOLlamadaDeA0(nivel: NivelCEFR, tipo: string): boolean {
+  return nivel === 'A0' && (tipo === 'chat' || tipo === 'llamada')
+}
