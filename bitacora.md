@@ -121,3 +121,11 @@ Una entrada por issue resuelto: que pedia, que se hizo, cuando y quien lo soluci
 - **PR:** #34
 - **Qué pedía:** La traducción del diario era frágil ante saltos de línea, el lector de audio tenía una carrera al encadenar y faltaba cobertura automatizada del progreso, los niveles, el emparejar, los seeds y el diario.
 - **Qué se hizo:** La traducción viaja entre marcadores que admiten saltos de línea, el lector usa token de solicitud y hay 9 suites automatizadas sin dependencias nuevas.
+
+## #37: La IA del chat y la llamada debe hablar acorde al nivel
+
+- **Fecha:** 2026-10-15
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** #38
+- **Qué pedía:** La IA usaba frases demasiado complicadas para el nivel en curso, visto en Introducción.
+- **Qué se hizo:** Los prompts del chat y la llamada limitan el lenguaje por banda CEFR (en A0 frases de máximo 8 palabras sin pasado ni futuro, hasta habla natural en C1 y C2), con cobertura automatizada y sin tocar el veredicto.
