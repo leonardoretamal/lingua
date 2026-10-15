@@ -1,6 +1,7 @@
 import type { ResultadoEjercicio, ValorEjercicio, ValorVoz } from '@lingua/types'
 
 import type { EjercicioReproducible } from './lecciones'
+import { claseEjercicioServidor } from './progreso-integridad'
 import { compararPronunciacion } from './voz/comparacion'
 
 export type EjercicioLocal = Extract<
@@ -20,22 +21,11 @@ export type EjercicioLocal = Extract<
 export type EjercicioVoz = Extract<EjercicioReproducible, { tipo: 'pronunciar' | 'dictado' }>
 
 export function esEjercicioLocal(ejercicio: EjercicioReproducible): ejercicio is EjercicioLocal {
-  switch (ejercicio.tipo) {
-    case 'presentacion':
-    case 'escuchar-elegir':
-    case 'leer-elegir':
-    case 'ordenar-palabras':
-    case 'emparejar':
-    case 'lectura':
-    case 'gramatica':
-      return true
-    default:
-      return false
-  }
+  return claseEjercicioServidor(ejercicio.tipo) === 'local'
 }
 
 export function esEjercicioVoz(ejercicio: EjercicioReproducible): ejercicio is EjercicioVoz {
-  return ejercicio.tipo === 'pronunciar' || ejercicio.tipo === 'dictado'
+  return claseEjercicioServidor(ejercicio.tipo) === 'voz'
 }
 
 function normalizarOracion(oracion: string): string {

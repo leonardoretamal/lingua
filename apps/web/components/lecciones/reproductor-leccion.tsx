@@ -130,8 +130,8 @@ export function ReproductorLeccion({
   const esChat = esLeccionChat(leccion)
   const esLlamada = esLeccionLlamada(leccion)
 
-  // Guarda el valor crudo del ejercicio actual. Los ejercicios locales lo
-  // envian al servidor para que recalcule el puntaje por su cuenta.
+  // Guarda el valor crudo del ejercicio actual. Los ejercicios locales y los
+  // de voz lo envian al servidor para que recalcule el puntaje por su cuenta.
   const registrarValor = useCallback(
     (nuevo: ValorEjercicio) => {
       setValor(nuevo)
@@ -159,7 +159,7 @@ export function ReproductorLeccion({
 
           const valorItem = valores[posicion]
 
-          if (esEjercicioLocal(item) && valorItem) {
+          if ((esEjercicioLocal(item) || esEjercicioVoz(item)) && valorItem) {
             return [{ ejercicioId: item.id, valor: valorItem }]
           }
 
