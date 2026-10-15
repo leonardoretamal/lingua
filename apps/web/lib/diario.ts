@@ -1,15 +1,11 @@
 import { XP_POR_DIARIO } from '@lingua/config'
 import { courses, journalEntries, type BaseDeDatos } from '@lingua/db'
-import type {
-  MensajeAclaracion,
-  MetadataProveedorIa,
-  NivelCEFR,
-  ResultadoDiarioIa,
-} from '@lingua/types'
+import type { MensajeAclaracion, MetadataProveedorIa, NivelCEFR } from '@lingua/types'
 import { and, asc, count, desc, eq, gte, isNull, lt } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
+import { componerFeedbackDiario, interpretarFeedbackDiario } from './diario-feedback'
 import type { EntradaDiario, RespuestaDiario } from './diario-esquemas'
 import { ejecutarCascada } from './ia/cascada'
 import { esquemaResultadoAclaracionIa, esquemaResultadoDiarioIa } from './ia/esquemas'
@@ -17,42 +13,6 @@ import { generarAclaracionDiario, generarCorreccionDiario } from './ia/generar'
 import { otorgarPracticaEnTransaccion } from './progreso'
 
 const ENTRADAS_POR_PAGINA = 10
-const PREFIJO_INTENCION = 'Lo que quisiste decir: '
-
-// La tabla journal_entries solo guarda un texto de feedback. Para no migrar la base,
-// la traducción de la intención viaja como primer párrafo del feedback con este prefijo.
-function componerFeedback(valor: ResultadoDiarioIa): string {
-  const partes = [
-    valor.traduccion ? `${PREFIJO_INTENCION}${valor.traduccion}` : null,
-    valor.feedback,
-    valor.sugerencia ?? null,
-  ]
-
-  return partes.filter((parte): parte is string => Boolean(parte)).join('\n\n')
-}
-
-function interpretarFeedback(feedback: string | null): {
-  retroalimentacion: string | null
-  traduccion: string | null
-} {
-  if (!feedback) {
-    return { retroalimentacion: null, traduccion: null }
-  }
-
-  const [primera, ...resto] = feedback.split('\n\n')
-
-  if (!primera || !primera.startsWith(PREFIJO_INTENCION)) {
-    return { retroalimentacion: feedback, traduccion: null }
-  }
-
-  const traduccion = primera.slice(PREFIJO_INTENCION.length).trim()
-  const retroalimentacion = resto.join('\n\n').trim()
-
-  return {
-    retroalimentacion: retroalimentacion.length > 0 ? retroalimentacion : null,
-    traduccion: traduccion.length > 0 ? traduccion : null,
-  }
-}
 
 function inicioDelDiaUtc(): Date {
   const inicio = Temporal.Now.instant().toZonedDateTimeISO('UTC').startOfDay().toInstant()
@@ -79,7 +39,7 @@ function entradaDesdeFila(fila: {
   clarifications: MensajeAclaracion[]
   createdAt: Date
 }): EntradaDiario {
-  const { retroalimentacion, traduccion } = interpretarFeedback(fila.feedback)
+  const { retroalimentacion, traduccion } = interpretarFeedbackDiario(fila.feedback)
 
   return {
     id: fila.id,
@@ -176,7 +136,7 @@ export async function crearEntradaDiario(
         userId: usuarioId,
         content: texto,
         correction: valor.correction,
-        feedback: componerFeedback(valor),
+        feedback: componerFeedbackDiario(valor),
         score: valor.score,
       })
       .returning()

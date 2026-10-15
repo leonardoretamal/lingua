@@ -21,6 +21,12 @@ export function useLectorAudio({ titulo, frases }: OpcionesLector) {
 
   const timerRef = useRef<number | null>(null)
   const activoRef = useRef(false)
+  // Token de solicitud: cada reproducción lo incrementa y los onend, onerror
+  // y temporizadores viejos se ignoran si ya no es el vigente. Sin esto, el
+  // cancel() previo al speak() dispara el onend de la locución anterior y se
+  // programa un avance extra. Mismo patrón que los refs de cancelación del
+  // reproductor de lecciones.
+  const solicitudRef = useRef(0)
   const pausaRef = useRef<PausaAudio>(pausa)
   const indiceRef = useRef(0)
   const frasesRef = useRef(frases)
@@ -36,6 +42,7 @@ export function useLectorAudio({ titulo, frases }: OpcionesLector) {
 
   const detener = useCallback(() => {
     activoRef.current = false
+    solicitudRef.current += 1
     cancelarTimer()
 
     if (typeof window !== 'undefined') {
@@ -56,6 +63,8 @@ export function useLectorAudio({ titulo, frases }: OpcionesLector) {
       }
 
       cancelarTimer()
+      solicitudRef.current += 1
+      const solicitud = solicitudRef.current
       const normalizado = ((posicion % total) + total) % total
       setIndice(normalizado)
       indiceRef.current = normalizado
@@ -72,8 +81,16 @@ export function useLectorAudio({ titulo, frases }: OpcionesLector) {
 
       const locucion = new SpeechSynthesisUtterance(frasesRef.current[normalizado]?.coreano ?? '')
       locucion.lang = 'ko-KR'
-      locucion.onend = () => manejarFinRef.current()
-      locucion.onerror = () => setReproduciendo(false)
+      locucion.onend = () => {
+        if (solicitudRef.current === solicitud) {
+          manejarFinRef.current()
+        }
+      }
+      locucion.onerror = () => {
+        if (solicitudRef.current === solicitud) {
+          setReproduciendo(false)
+        }
+      }
       window.speechSynthesis.cancel()
       window.speechSynthesis.speak(locucion)
       setReproduciendo(true)
@@ -87,7 +104,12 @@ export function useLectorAudio({ titulo, frases }: OpcionesLector) {
     }
 
     cancelarTimer()
+    const solicitud = solicitudRef.current
     timerRef.current = window.setTimeout(() => {
+      if (solicitudRef.current !== solicitud || !activoRef.current) {
+        return
+      }
+
       reproducirEn(indiceRef.current + 1)
     }, pausaRef.current * 1000)
   }, [cancelarTimer, reproducirEn])
@@ -117,6 +139,7 @@ export function useLectorAudio({ titulo, frases }: OpcionesLector) {
   useEffect(() => {
     return () => {
       activoRef.current = false
+      solicitudRef.current += 1
 
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current)
