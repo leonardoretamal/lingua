@@ -15,12 +15,7 @@
     },
     "rea": {
       "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "rea-agents@6.5.0",
-        "mcp"
-      ],
+      "command": ["npx", "-y", "rea-agents@6.5.0", "mcp"],
       "enabled": true
     }
   }
