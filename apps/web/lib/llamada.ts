@@ -18,6 +18,13 @@ export async function obtenerContextoLlamada(usuarioId: string): Promise<Context
     return null
   }
 
+  // La llamada libre no se ofrece en A0 Introducción: aún no se forman frases
+  // y la conversación no puede continuar de forma coherente. La página muestra
+  // el estado vacío en este caso.
+  if (nivel.nivelCefr === 'A0') {
+    return null
+  }
+
   const unidad =
     nivel.unidades.find((candidata) =>
       candidata.lecciones.some((leccion) => leccion.estado === 'actual'),

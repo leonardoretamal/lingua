@@ -12,6 +12,11 @@
         "/home/b0nfire/.cache/playwright-mcp"
       ],
       "enabled": true
+    },
+    "rea": {
+      "type": "local",
+      "command": ["npx", "-y", "rea-agents@6.5.0", "mcp"],
+      "enabled": true
     }
   }
 }
