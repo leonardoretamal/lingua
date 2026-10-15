@@ -48,6 +48,7 @@ import type {
 import { TIPOS_LECCION } from '@lingua/types'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
+import { esChatOLlamadaDeA0 } from './niveles-desbloqueo'
 
 export type EjercicioReproducible =
   | { id: string; tipo: 'presentacion'; orden: number; payload: PayloadPresentacion }
@@ -241,6 +242,12 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
     return null
   }
 
+  // El chat y la llamada no se ofrecen en A0 aunque queden filas viejas en la
+  // base. La página convierte este nulo en un 404.
+  if (esChatOLlamadaDeA0(leccion.nivelCefr, leccion.tipo)) {
+    return null
+  }
+
   const filasEjercicios = await baseDeDatos
     .select({
       id: exercises.id,
@@ -314,7 +321,13 @@ async function obtenerSiguienteLeccion(
   leccionId: string,
 ): Promise<LeccionSiguiente | null> {
   const filas = await baseDeDatos
-    .select({ id: lessons.id, slug: lessons.slug, titulo: lessons.titulo })
+    .select({
+      id: lessons.id,
+      slug: lessons.slug,
+      titulo: lessons.titulo,
+      tipo: lessons.tipo,
+      nivelCefr: units.cefrLevel,
+    })
     .from(lessons)
     .innerJoin(units, eq(lessons.unitId, units.id))
     .where(and(eq(units.courseId, cursoId), isNull(lessons.deletedAt)))
@@ -326,7 +339,11 @@ async function obtenerSiguienteLeccion(
     return null
   }
 
-  const siguiente = filas[indice + 1]
+  // Salta el chat y la llamada de A0 para que el botón de siguiente lección
+  // nunca caiga en una lección que ya no se ofrece.
+  const siguiente = filas
+    .slice(indice + 1)
+    .find((fila) => !esChatOLlamadaDeA0(fila.nivelCefr, fila.tipo))
 
   return siguiente ? { slug: siguiente.slug, titulo: siguiente.titulo } : null
 }

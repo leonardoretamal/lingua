@@ -1,4 +1,4 @@
-import { and, asc, count, eq, gte, isNull, lte, notInArray, sql } from 'drizzle-orm'
+import { and, asc, count, eq, gte, isNull, lte, ne, notInArray, or, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { NIVELES_CEFR } from '@lingua/config'
@@ -14,7 +14,7 @@ import {
 import type { NivelCEFR } from '@lingua/types'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
-import { nivelDesbloqueadoEnMapa } from './niveles-desbloqueo'
+import { esChatOLlamadaDeA0, nivelDesbloqueadoEnMapa } from './niveles-desbloqueo'
 
 export interface ResumenXp {
   totalXp: number
@@ -149,7 +149,7 @@ interface NivelCrudo {
 export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles> {
   const baseDeDatos = obtenerBaseDeDatos()
 
-  const [filasCursos, filasUnidades, filasLecciones, filasProgreso, filasReglas] =
+  const [filasCursos, filasUnidades, filasLeccionesCrudas, filasProgreso, filasReglas] =
     await Promise.all([
       baseDeDatos
         .select({
@@ -202,6 +202,13 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
     ])
 
   const progresoPorLeccion = new Map(filasProgreso.map((fila) => [fila.lessonId, fila.puntaje]))
+  const nivelPorUnidad = new Map(filasUnidades.map((unidad) => [unidad.id, unidad.nivelCefr]))
+  // El chat y la llamada no se ofrecen en A0 aunque queden filas viejas en la
+  // base. Al filtrar aquí, los nodos, los conteos y el desbloqueo quedan
+  // consistentes en todo el mapa.
+  const filasLecciones = filasLeccionesCrudas.filter(
+    (fila) => !esChatOLlamadaDeA0(nivelPorUnidad.get(fila.unitId) ?? 'A1', fila.tipo),
+  )
   const slugPorLeccion = new Map(filasLecciones.map((fila) => [fila.id, fila.slug]))
   const leccionesGramatica = new Set(
     filasLecciones.filter((fila) => fila.tipo === 'gramatica').map((fila) => fila.id),
@@ -445,6 +452,14 @@ interface ProgresoNivel {
   completadas: number
 }
 
+// Condición SQL espejo de `esChatOLlamadaDeA0`: excluye el chat y la llamada
+// del nivel A0 en los conteos por nivel y en la próxima lección, para que las
+// filas viejas que queden en la base no inflen totales ni bloqueen el avance.
+// Se escribe como disyunción para que el tipo encaje en el `and()` exterior.
+function excluirConversacionA0() {
+  return or(ne(courses.targetLevel, 'A0'), notInArray(lessons.tipo, ['chat', 'llamada']))
+}
+
 // Consulta ligera (tres lecturas agregadas) para conocer el nivel alcanzado y
 // el bloqueo por nivel sin reconstruir el mapa completo (`obtenerMapaNiveles`).
 // Las tres consultas filtran cursos activos: con un curso inactivo en un nivel
@@ -463,7 +478,7 @@ async function obtenerProgresoPorNivel(usuarioId: string): Promise<Map<NivelCEFR
       .from(lessons)
       .innerJoin(units, eq(lessons.unitId, units.id))
       .innerJoin(courses, eq(units.courseId, courses.id))
-      .where(and(isNull(lessons.deletedAt), eq(courses.isActive, true)))
+      .where(and(isNull(lessons.deletedAt), eq(courses.isActive, true), excluirConversacionA0()))
       .groupBy(courses.targetLevel),
     baseDeDatos
       .select({ nivel: courses.targetLevel, total: count() })
@@ -477,6 +492,7 @@ async function obtenerProgresoPorNivel(usuarioId: string): Promise<Map<NivelCEFR
           eq(userProgress.completed, true),
           isNull(lessons.deletedAt),
           eq(courses.isActive, true),
+          excluirConversacionA0(),
         ),
       )
       .groupBy(courses.targetLevel),
@@ -625,8 +641,12 @@ export async function obtenerProximaLeccion(usuarioId: string): Promise<ProximaL
     .innerJoin(courses, eq(units.courseId, courses.id))
     .where(
       idsCompletadas.length > 0
-        ? and(isNull(lessons.deletedAt), notInArray(lessons.id, idsCompletadas))
-        : isNull(lessons.deletedAt),
+        ? and(
+            isNull(lessons.deletedAt),
+            notInArray(lessons.id, idsCompletadas),
+            excluirConversacionA0(),
+          )
+        : and(isNull(lessons.deletedAt), excluirConversacionA0()),
     )
     .orderBy(courses.targetLevel, units.orden, lessons.orden)
     .limit(1)

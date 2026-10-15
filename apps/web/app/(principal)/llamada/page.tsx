@@ -65,7 +65,7 @@ export default async function PaginaLlamada() {
           <Card className="flex flex-col items-center gap-4 rounded-xl border-border p-5 text-center shadow-sm ring-0">
             <EstadoVacio
               titulo="Todavía no hay contexto"
-              descripcion="Completa tu primera lección para que la llamada sepa de qué hablar."
+              descripcion="La llamada se activa al avanzar en el curso, fuera del nivel Introducción."
               icono={<PhoneIcon aria-hidden="true" />}
               accion={
                 <Button
