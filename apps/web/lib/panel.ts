@@ -14,6 +14,7 @@ import {
 import type { NivelCEFR } from '@lingua/types'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
+import { nivelDesbloqueadoEnMapa } from './niveles-desbloqueo'
 
 export interface ResumenXp {
   totalXp: number
@@ -529,27 +530,8 @@ export async function obtenerNivelAlcanzado(usuarioId: string): Promise<NivelCEF
 // empezo el nivel. Misma regla que usa el mapa del panel.
 export async function nivelDesbloqueado(usuarioId: string, nivel: NivelCEFR): Promise<boolean> {
   const porNivel = await obtenerProgresoPorNivel(usuarioId)
-  let anteriorCompleto = true
 
-  for (const actual of NIVELES_CEFR) {
-    const datos = porNivel.get(actual)
-
-    if (!datos?.tieneCurso) {
-      continue
-    }
-
-    const completo = datos.total > 0 && datos.completadas === datos.total
-    const iniciado = datos.completadas > 0
-    const desbloqueado = anteriorCompleto || iniciado
-
-    if (actual === nivel) {
-      return desbloqueado
-    }
-
-    anteriorCompleto = anteriorCompleto && completo
-  }
-
-  return false
+  return nivelDesbloqueadoEnMapa(porNivel, NIVELES_CEFR, nivel)
 }
 
 export async function obtenerUsuarioXp(usuarioId: string): Promise<ResumenXp> {
