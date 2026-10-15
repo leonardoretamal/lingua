@@ -73,3 +73,51 @@ Una entrada por issue resuelto: que pedia, que se hizo, cuando y quien lo soluci
 - **PR:** #26
 - **Qué pedía:** Un modo llamada con IA que sepa en qué unidad y lección va la persona para hablar de esos temas, con 3 o 4 lecciones de llamada por unidad y un módulo nuevo de llamada libre con contexto del progreso.
 - **Qué se hizo:** La llamada va como lección sola, igual que el chat: 1 lección de llamada por unidad en A0 a C2 (79 en total), después del chat, cada una con tema específico y veredicto aprobado o reprobado de la IA. La llamada libre se mantiene y ve nivel, unidad y lección actual más lo ya pasado.
+
+## #27: La unidad de la prueba de nivel muestra 0 de 0 aunque la prueba está aprobada
+
+- **Fecha:** 2026-10-15
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** #28
+- **Qué pedía:** La tarjeta de la unidad de la prueba mostraba 0% y 0 de 0 aunque la prueba estaba aprobada, porque el progreso de la unidad contaba solo lecciones normales.
+- **Qué se hizo:** La unidad cuenta todas sus lecciones, así que la unidad de la prueba muestra 1 de 1 y 100% al aprobarla, sin tocar el desbloqueo.
+
+## #29: El audio del chat falla cuando el teléfono no tiene voz coreana instalada
+
+- **Fecha:** 2026-10-15
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** #32
+- **Qué pedía:** En el chat, el botón de audio fallaba con "No se pudo reproducir el audio" en teléfonos sin voz coreana, porque nunca se elegía una voz.
+- **Qué se hizo:** El botón de audio elige una voz coreana explícita y, si no hay ninguna, guía a instalarla en vez del error genérico. Vale para el chat, las lecciones y el alfabeto.
+
+## #30: Acelerar el seed con inserciones en lote por nivel
+
+- **Fecha:** 2026-10-15
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** #31
+- **Qué pedía:** El seed tardaba unos 19 minutos por miles de escrituras secuenciales a la base.
+- **Qué se hizo:** El sembrador inserta en lote por nivel con las mismas filas y claves, y el seed completo bajó a menos de 30 segundos, con conteos idénticos.
+
+## #19: Progreso, endurecer del todo la integridad
+
+- **Fecha:** 2026-10-15
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** #33
+- **Qué pedía:** La voz confiaba el puntaje del cliente, una lección se cerraba con un solo ejercicio, la prueba de nivel no exigía el 80 y no había candado intra-nivel.
+- **Qué se hizo:** La voz se recomputa en el servidor desde la transcripción, la lección exige todos sus ejercicios, la prueba de nivel exige 80 o más y hay candado intra-nivel, sin romper el veredicto 70 del chat y la llamada.
+
+## #35: Nivel por XP ilimitado, sin techo
+
+- **Fecha:** 2026-10-15
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** #36
+- **Qué pedía:** El nivel por XP tenía techo y ya no se podía seguir subiendo.
+- **Qué se hizo:** Se mantienen los umbrales actuales hasta el nivel 16 y desde ahí cada tramo pide 200 XP más que el anterior, sin techo y con cobertura automatizada.
+
+## #20: Diario y voz, robustez y cobertura
+
+- **Fecha:** 2026-10-15
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** #34
+- **Qué pedía:** La traducción del diario era frágil ante saltos de línea, el lector de audio tenía una carrera al encadenar y faltaba cobertura automatizada del progreso, los niveles, el emparejar, los seeds y el diario.
+- **Qué se hizo:** La traducción viaja entre marcadores que admiten saltos de línea, el lector usa token de solicitud y hay 9 suites automatizadas sin dependencias nuevas.
