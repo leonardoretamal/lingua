@@ -9,11 +9,12 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "pnpm test:pronunciacion && pnpm test:chat && pnpm test:llamada && pnpm test:progreso",
+    "test": "pnpm test:pronunciacion && pnpm test:chat && pnpm test:llamada && pnpm test:progreso && pnpm test:nivel",
     "test:pronunciacion": "node --experimental-strip-types --no-warnings scripts/verificar-pronunciacion.mjs",
     "test:chat": "node --experimental-strip-types --no-warnings scripts/verificar-chat.mjs",
     "test:llamada": "node --experimental-strip-types --no-warnings scripts/verificar-llamada.mjs",
     "test:progreso": "node --experimental-strip-types --no-warnings scripts/verificar-progreso.mjs",
+    "test:nivel": "node --experimental-strip-types --no-warnings scripts/verificar-nivel.mjs",
     "test:e2e": "playwright test --grep-invert @ia",
     "test:e2e:ia": "playwright test --grep @ia",
     "test:e2e:ui": "playwright test --ui"
