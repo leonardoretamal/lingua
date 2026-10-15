@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-import { and, eq, inArray, ne } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import { z } from 'zod'
 
 import type { BaseDeDatos } from './cliente'
@@ -63,203 +63,257 @@ function formalityDesdePayload(payload: unknown): FormalidadEjercicio | null {
   }
 }
 
+// Serializa un valor JSON con claves ordenadas para comparar el contenido real de
+// un ejercicio sin depender del orden de claves que devuelve jsonb de Postgres.
+function cadenaEstable(valor: unknown): string {
+  if (valor === null || typeof valor !== 'object') {
+    return JSON.stringify(valor) ?? 'null'
+  }
+
+  if (Array.isArray(valor)) {
+    return `[${valor.map((elemento) => cadenaEstable(elemento)).join(',')}]`
+  }
+
+  const entradas = Object.entries(valor).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+
+  return `{${entradas.map(([clave, subvalor]) => `${JSON.stringify(clave)}:${cadenaEstable(subvalor)}`).join(',')}}`
+}
+
 export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
+  const inicio = Date.now()
+
+  // La validacion Zod de todos los JSON ocurre antes de escribir, igual que antes
+  // pero por adelantado: si un archivo trae datos invalidos no se escribe nada.
   const reglas = archivosJsonDeNiveles(new URL('../seeds/gramatica', import.meta.url)).map((ruta) =>
     leerJson(ruta, esquemaReglaContenido),
   )
-
-  for (const regla of reglas) {
-    await baseDeDatos
-      .insert(grammarRules)
-      .values({
-        cefrLevel: regla.cefrLevel,
-        slug: regla.slug,
-        name: regla.nombre,
-        formula: regla.formula,
-        examples: regla.ejemplos,
-        exceptions: regla.excepciones,
-        comparisonEs: regla.comparacionEs ?? null,
-        comparisonEn: regla.comparacionEn ?? null,
-        comparisonZh: regla.comparacionZh ?? null,
-        advancedExamples: regla.ejemplosAvanzados ?? [],
-        etymology: regla.etimologia ?? null,
-        orden: regla.orden,
-      })
-      .onConflictDoUpdate({
-        target: grammarRules.slug,
-        set: {
-          cefrLevel: regla.cefrLevel,
-          name: regla.nombre,
-          formula: regla.formula,
-          examples: regla.ejemplos,
-          exceptions: regla.excepciones,
-          comparisonEs: regla.comparacionEs ?? null,
-          comparisonEn: regla.comparacionEn ?? null,
-          comparisonZh: regla.comparacionZh ?? null,
-          advancedExamples: regla.ejemplosAvanzados ?? [],
-          etymology: regla.etimologia ?? null,
-          orden: regla.orden,
-          deletedAt: null,
-        },
-      })
-  }
-
-  const filasReglas = await baseDeDatos
-    .select({ id: grammarRules.id, slug: grammarRules.slug })
-    .from(grammarRules)
-  const idPorRegla = new Map(filasReglas.map((fila) => [fila.slug, fila.id]))
-
   const cursos = archivosJson(new URL('../seeds/cursos', import.meta.url)).map((ruta) =>
     leerJson(ruta, esquemaCursoContenido),
   )
+  const archivosLecciones = archivosJsonDeNiveles(
+    new URL('../seeds/lecciones', import.meta.url),
+  ).map((ruta) => leerJson(ruta, esquemaLeccionesContenido))
 
-  for (const curso of cursos) {
-    const [filaCurso] = await baseDeDatos
-      .insert(courses)
-      .values({
-        sourceLanguage: curso.sourceLanguage,
-        targetLanguage: curso.targetLanguage,
-        targetLevel: curso.targetLevel,
-        slug: curso.slug,
-        title: curso.titulo,
-        description: curso.descripcion ?? null,
-        isActive: true,
-      })
-      .onConflictDoUpdate({
-        target: courses.slug,
-        set: {
-          sourceLanguage: curso.sourceLanguage,
-          targetLanguage: curso.targetLanguage,
-          targetLevel: curso.targetLevel,
-          title: curso.titulo,
-          description: curso.descripcion ?? null,
-          isActive: true,
-        },
-      })
-      .returning()
-
-    if (!filaCurso) {
-      throw new Error(`No se pudo sembrar el curso ${curso.slug}`)
-    }
-
-    for (const unidad of curso.unidades) {
-      await baseDeDatos
-        .insert(units)
-        .values({
-          courseId: filaCurso.id,
-          cefrLevel: unidad.cefrLevel,
-          topikLevel: unidad.topikLevel,
-          orden: unidad.orden,
-          titulo: unidad.titulo,
-          slug: unidad.slug,
-          descripcion: unidad.descripcion ?? null,
-        })
+  // Lote 1: reglas gramaticales con la misma clave de upsert (slug) y los mismos
+  // campos de antes. El set usa excluded para que cada fila conserve sus valores.
+  const idPorRegla = await baseDeDatos.transaction(async (tx) => {
+    if (reglas.length > 0) {
+      await tx
+        .insert(grammarRules)
+        .values(
+          reglas.map((regla) => ({
+            cefrLevel: regla.cefrLevel,
+            slug: regla.slug,
+            name: regla.nombre,
+            formula: regla.formula,
+            examples: regla.ejemplos,
+            exceptions: regla.excepciones,
+            comparisonEs: regla.comparacionEs ?? null,
+            comparisonEn: regla.comparacionEn ?? null,
+            comparisonZh: regla.comparacionZh ?? null,
+            advancedExamples: regla.ejemplosAvanzados ?? [],
+            etymology: regla.etimologia ?? null,
+            orden: regla.orden,
+          })),
+        )
         .onConflictDoUpdate({
-          target: [units.courseId, units.slug],
+          target: grammarRules.slug,
           set: {
-            cefrLevel: unidad.cefrLevel,
-            topikLevel: unidad.topikLevel,
-            orden: unidad.orden,
-            titulo: unidad.titulo,
-            descripcion: unidad.descripcion ?? null,
+            cefrLevel: sql`excluded.cefr_level`,
+            name: sql`excluded.name`,
+            formula: sql`excluded.formula`,
+            examples: sql`excluded.examples`,
+            exceptions: sql`excluded.exceptions`,
+            comparisonEs: sql`excluded.comparison_es`,
+            comparisonEn: sql`excluded.comparison_en`,
+            comparisonZh: sql`excluded.comparison_zh`,
+            advancedExamples: sql`excluded.advanced_examples`,
+            etymology: sql`excluded.etymology`,
+            orden: sql`excluded.orden`,
+            deletedAt: null,
           },
         })
     }
-  }
 
-  const archivosLecciones = archivosJsonDeNiveles(new URL('../seeds/lecciones', import.meta.url))
+    const filas = await tx
+      .select({ id: grammarRules.id, slug: grammarRules.slug })
+      .from(grammarRules)
 
-  for (const ruta of archivosLecciones) {
-    const archivo = leerJson(ruta, esquemaLeccionesContenido)
+    return new Map(filas.map((fila) => [fila.slug, fila.id]))
+  })
 
-    const [filaCurso] = await baseDeDatos
-      .select({ id: courses.id })
-      .from(courses)
-      .where(eq(courses.slug, archivo.cursoSlug))
-      .limit(1)
+  // Lote 2: cursos y unidades con sus mismas claves de upsert (slug, y courseId
+  // mas slug). Una sola transaccion para todo el lote.
+  const { idPorCurso, idPorUnidad } = await baseDeDatos.transaction(async (tx) => {
+    const filasCursos =
+      cursos.length > 0
+        ? await tx
+            .insert(courses)
+            .values(
+              cursos.map((curso) => ({
+                sourceLanguage: curso.sourceLanguage,
+                targetLanguage: curso.targetLanguage,
+                targetLevel: curso.targetLevel,
+                slug: curso.slug,
+                title: curso.titulo,
+                description: curso.descripcion ?? null,
+                isActive: true,
+              })),
+            )
+            .onConflictDoUpdate({
+              target: courses.slug,
+              set: {
+                sourceLanguage: sql`excluded.source_language`,
+                targetLanguage: sql`excluded.target_language`,
+                targetLevel: sql`excluded.target_level`,
+                title: sql`excluded.title`,
+                description: sql`excluded.description`,
+                isActive: true,
+              },
+            })
+            .returning({ id: courses.id, slug: courses.slug })
+        : []
+    const porCurso = new Map(filasCursos.map((fila) => [fila.slug, fila.id]))
 
-    if (!filaCurso) {
+    const filasUnidades = cursos.flatMap((curso) => {
+      const idCurso = porCurso.get(curso.slug)
+
+      if (!idCurso) {
+        throw new Error(`No se pudo sembrar el curso ${curso.slug}`)
+      }
+
+      return curso.unidades.map((unidad) => ({
+        courseId: idCurso,
+        cefrLevel: unidad.cefrLevel,
+        topikLevel: unidad.topikLevel,
+        orden: unidad.orden,
+        titulo: unidad.titulo,
+        slug: unidad.slug,
+        descripcion: unidad.descripcion ?? null,
+      }))
+    })
+
+    if (filasUnidades.length > 0) {
+      await tx
+        .insert(units)
+        .values(filasUnidades)
+        .onConflictDoUpdate({
+          target: [units.courseId, units.slug],
+          set: {
+            cefrLevel: sql`excluded.cefr_level`,
+            topikLevel: sql`excluded.topik_level`,
+            orden: sql`excluded.orden`,
+            titulo: sql`excluded.titulo`,
+            descripcion: sql`excluded.descripcion`,
+          },
+        })
+    }
+
+    const idsCursos = [...porCurso.values()]
+    const filasUnidadesSembradas =
+      idsCursos.length > 0
+        ? await tx
+            .select({
+              id: units.id,
+              courseId: units.courseId,
+              slug: units.slug,
+              cefrLevel: units.cefrLevel,
+            })
+            .from(units)
+            .where(inArray(units.courseId, idsCursos))
+        : []
+
+    const porUnidad = new Map(
+      filasUnidadesSembradas.map((fila) => [
+        `${fila.courseId}|${fila.slug}`,
+        { id: fila.id, cefrLevel: fila.cefrLevel },
+      ]),
+    )
+
+    return { idPorCurso: porCurso, idPorUnidad: porUnidad }
+  })
+
+  // Se resuelven todas las referencias de los archivos de lecciones antes de
+  // escribir, con los mismos mensajes de error de antes.
+  const leccionesDeseadas: {
+    unitId: string
+    cefrLevel: 'A0' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+    difficulty: number
+    orden: number
+    tipo: string
+    titulo: string
+    slug: string
+  }[] = []
+  const ejerciciosDeseados = new Map<
+    string,
+    {
+      cefrLevel: 'A0' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+      tipo:
+        | 'presentacion'
+        | 'escuchar-elegir'
+        | 'leer-elegir'
+        | 'ordenar-palabras'
+        | 'emparejar'
+        | 'escribir-coreano'
+        | 'completar-hueco'
+        | 'pronunciar'
+        | 'dictado'
+        | 'conversacion'
+        | 'test-mixto'
+        | 'construir-oracion'
+        | 'detectar-error'
+        | 'lectura'
+        | 'gramatica'
+        | 'llamada'
+      formality: FormalidadEjercicio | null
+      difficulty: number
+      orden: number
+      payload: Record<string, unknown>
+    }[]
+  >()
+  const reglaPorLeccion = new Map<string, string | null>()
+
+  for (const archivo of archivosLecciones) {
+    const idCurso = idPorCurso.get(archivo.cursoSlug)
+
+    if (!idCurso) {
       throw new Error(`No existe el curso ${archivo.cursoSlug}`)
     }
 
-    const [filaUnidad] = await baseDeDatos
-      .select({ id: units.id, cefrLevel: units.cefrLevel })
-      .from(units)
-      .where(and(eq(units.courseId, filaCurso.id), eq(units.slug, archivo.unidadSlug)))
-      .limit(1)
+    const unidad = idPorUnidad.get(`${idCurso}|${archivo.unidadSlug}`)
 
-    if (!filaUnidad) {
+    if (!unidad) {
       throw new Error(`No existe la unidad ${archivo.unidadSlug} en ${archivo.cursoSlug}`)
     }
 
     for (const leccion of archivo.lecciones) {
-      const [filaLeccion] = await baseDeDatos
-        .insert(lessons)
-        .values({
-          unitId: filaUnidad.id,
-          cefrLevel: filaUnidad.cefrLevel,
-          difficulty: leccion.dificultad,
-          orden: leccion.orden,
-          tipo: leccion.tipo,
-          titulo: leccion.titulo,
-          slug: leccion.slug,
-        })
-        .onConflictDoUpdate({
-          target: [lessons.unitId, lessons.slug],
-          set: {
-            cefrLevel: filaUnidad.cefrLevel,
-            difficulty: leccion.dificultad,
-            orden: leccion.orden,
-            tipo: leccion.tipo,
-            titulo: leccion.titulo,
-            deletedAt: null,
-          },
-        })
-        .returning()
+      const claveLeccion = `${unidad.id}|${leccion.slug}`
+      leccionesDeseadas.push({
+        unitId: unidad.id,
+        cefrLevel: unidad.cefrLevel,
+        difficulty: leccion.dificultad,
+        orden: leccion.orden,
+        tipo: leccion.tipo,
+        titulo: leccion.titulo,
+        slug: leccion.slug,
+      })
 
-      if (!filaLeccion) {
-        throw new Error(`No se pudo sembrar la lección ${leccion.slug}`)
-      }
-
-      const existentes = await baseDeDatos
-        .select({ id: exercises.id, orden: exercises.orden })
-        .from(exercises)
-        .where(eq(exercises.lessonId, filaLeccion.id))
-      const idPorOrden = new Map(existentes.map((fila) => [fila.orden, fila.id]))
-      const ordenesNuevos = new Set(leccion.ejercicios.map((ejercicio) => ejercicio.orden))
-
-      for (const ejercicio of leccion.ejercicios) {
-        const formality = ejercicio.formality ?? formalityDesdePayload(ejercicio.payload) ?? null
-        const valores = {
-          lessonId: filaLeccion.id,
-          cefrLevel: filaUnidad.cefrLevel,
+      ejerciciosDeseados.set(
+        claveLeccion,
+        leccion.ejercicios.map((ejercicio) => ({
+          cefrLevel: unidad.cefrLevel,
           tipo: ejercicio.tipo,
-          formality,
+          formality: ejercicio.formality ?? formalityDesdePayload(ejercicio.payload) ?? null,
           difficulty: ejercicio.difficulty ?? leccion.dificultad,
           orden: ejercicio.orden,
           payload: { ...ejercicio.payload },
-        }
-        const existente = idPorOrden.get(ejercicio.orden)
+        })),
+      )
 
-        if (existente) {
-          await baseDeDatos.update(exercises).set(valores).where(eq(exercises.id, existente))
-        } else {
-          await baseDeDatos.insert(exercises).values(valores)
-        }
-      }
-
-      const sobrantes = existentes
-        .filter((fila) => !ordenesNuevos.has(fila.orden))
-        .map((fila) => fila.id)
-
-      if (sobrantes.length > 0) {
-        await baseDeDatos.delete(exercises).where(inArray(exercises.id, sobrantes))
-      }
-
-      // Las lecciones de chat y de llamada no enlazan regla: se limpia cualquier
-      // asociacion previa y se deja la leccion sin gramatica.
       if (!leccion.reglaSlug) {
-        await baseDeDatos.delete(lessonGrammar).where(eq(lessonGrammar.lessonId, filaLeccion.id))
+        // Las lecciones de chat y de llamada no enlazan regla: se limpia
+        // cualquier asociacion previa y se deja la leccion sin gramatica.
+        reglaPorLeccion.set(claveLeccion, null)
         continue
       }
 
@@ -269,19 +323,213 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
         throw new Error(`No existe la regla ${leccion.reglaSlug} para la lección ${leccion.slug}`)
       }
 
-      await baseDeDatos
-        .delete(lessonGrammar)
-        .where(
-          and(eq(lessonGrammar.lessonId, filaLeccion.id), ne(lessonGrammar.grammarRuleId, idRegla)),
-        )
-      await baseDeDatos
-        .insert(lessonGrammar)
-        .values({ lessonId: filaLeccion.id, grammarRuleId: idRegla })
-        .onConflictDoNothing()
+      reglaPorLeccion.set(claveLeccion, idRegla)
     }
   }
 
+  // Lote 3: lecciones con la misma clave de upsert (unitId mas slug). El upsert
+  // por lote conserva los ids existentes igual que el upsert por fila.
+  const idPorLeccion = await baseDeDatos.transaction(async (tx) => {
+    const filas =
+      leccionesDeseadas.length > 0
+        ? await tx
+            .insert(lessons)
+            .values(leccionesDeseadas)
+            .onConflictDoUpdate({
+              target: [lessons.unitId, lessons.slug],
+              set: {
+                cefrLevel: sql`excluded.cefr_level`,
+                difficulty: sql`excluded.difficulty`,
+                orden: sql`excluded.orden`,
+                tipo: sql`excluded.tipo`,
+                titulo: sql`excluded.titulo`,
+                deletedAt: null,
+              },
+            })
+            .returning({ id: lessons.id, unitId: lessons.unitId, slug: lessons.slug })
+        : []
+
+    const mapa = new Map(filas.map((fila) => [`${fila.unitId}|${fila.slug}`, fila.id]))
+
+    for (const leccion of leccionesDeseadas) {
+      if (!mapa.has(`${leccion.unitId}|${leccion.slug}`)) {
+        throw new Error(`No se pudo sembrar la lección ${leccion.slug}`)
+      }
+    }
+
+    return mapa
+  })
+
+  // Lote 4: ejercicios y enlaces de gramatica. Los ids de ejercicios se
+  // conservan por (lessonId, orden) como antes, para no romper las tarjetas de
+  // repaso; solo se escribe lo que cambio respecto a la base.
+  await baseDeDatos.transaction(async (tx) => {
+    const idsLecciones = [...idPorLeccion.values()]
+
+    const existentes =
+      idsLecciones.length > 0
+        ? await tx
+            .select({
+              id: exercises.id,
+              lessonId: exercises.lessonId,
+              cefrLevel: exercises.cefrLevel,
+              tipo: exercises.tipo,
+              formality: exercises.formality,
+              difficulty: exercises.difficulty,
+              orden: exercises.orden,
+              payload: exercises.payload,
+            })
+            .from(exercises)
+            .where(inArray(exercises.lessonId, idsLecciones))
+        : []
+
+    const idPorOrden = new Map(
+      existentes.map((fila) => [`${fila.lessonId}|${fila.orden}`, fila.id]),
+    )
+    const huellaPorOrden = new Map(
+      existentes.map((fila) => [
+        `${fila.lessonId}|${fila.orden}`,
+        `${fila.lessonId}|${fila.cefrLevel}|${fila.tipo}|${String(fila.formality)}|${fila.difficulty}|${fila.orden}|${cadenaEstable(fila.payload)}`,
+      ]),
+    )
+    const ordenesDeseados = new Map<string, Set<number>>()
+    const paraInsertar: {
+      lessonId: string
+      cefrLevel: 'A0' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+      tipo:
+        | 'presentacion'
+        | 'escuchar-elegir'
+        | 'leer-elegir'
+        | 'ordenar-palabras'
+        | 'emparejar'
+        | 'escribir-coreano'
+        | 'completar-hueco'
+        | 'pronunciar'
+        | 'dictado'
+        | 'conversacion'
+        | 'test-mixto'
+        | 'construir-oracion'
+        | 'detectar-error'
+        | 'lectura'
+        | 'gramatica'
+        | 'llamada'
+      formality: FormalidadEjercicio | null
+      difficulty: number
+      orden: number
+      payload: Record<string, unknown>
+    }[] = []
+
+    for (const [claveLeccion, deseados] of ejerciciosDeseados) {
+      const idLeccion = idPorLeccion.get(claveLeccion)
+
+      if (!idLeccion) {
+        continue
+      }
+
+      const vistos = new Set<number>()
+      ordenesDeseados.set(idLeccion, vistos)
+
+      for (const ejercicio of deseados) {
+        vistos.add(ejercicio.orden)
+        const valores = { lessonId: idLeccion, ...ejercicio }
+        const claveOrden = `${idLeccion}|${ejercicio.orden}`
+        const existente = idPorOrden.get(claveOrden)
+
+        if (!existente) {
+          paraInsertar.push(valores)
+          continue
+        }
+
+        const huellaDeseada = `${idLeccion}|${ejercicio.cefrLevel}|${ejercicio.tipo}|${String(ejercicio.formality)}|${ejercicio.difficulty}|${ejercicio.orden}|${cadenaEstable(ejercicio.payload)}`
+
+        if (huellaPorOrden.get(claveOrden) !== huellaDeseada) {
+          await tx.update(exercises).set(valores).where(eq(exercises.id, existente))
+        }
+      }
+    }
+
+    if (paraInsertar.length > 0) {
+      await tx.insert(exercises).values(paraInsertar)
+    }
+
+    // Como antes, solo se borran ejercicios sobrantes de lecciones presentes en
+    // el seed; las lecciones ausentes del JSON no se tocan.
+    const sobrantes = existentes
+      .filter((fila) => {
+        const vistos = ordenesDeseados.get(fila.lessonId)
+
+        return vistos !== undefined && !vistos.has(fila.orden)
+      })
+      .map((fila) => fila.id)
+
+    if (sobrantes.length > 0) {
+      await tx.delete(exercises).where(inArray(exercises.id, sobrantes))
+    }
+
+    const enlacesExistentes =
+      idsLecciones.length > 0
+        ? await tx
+            .select({
+              lessonId: lessonGrammar.lessonId,
+              grammarRuleId: lessonGrammar.grammarRuleId,
+            })
+            .from(lessonGrammar)
+            .where(inArray(lessonGrammar.lessonId, idsLecciones))
+        : []
+
+    const deseadosPorLeccion = new Map<string, string | null>()
+    for (const [claveLeccion, idRegla] of reglaPorLeccion) {
+      const idLeccion = idPorLeccion.get(claveLeccion)
+
+      if (idLeccion) {
+        deseadosPorLeccion.set(idLeccion, idRegla)
+      }
+    }
+
+    const existentesPorLeccion = new Map<string, Set<string>>()
+    for (const enlace of enlacesExistentes) {
+      const reglasLeccion = existentesPorLeccion.get(enlace.lessonId) ?? new Set<string>()
+      reglasLeccion.add(enlace.grammarRuleId)
+      existentesPorLeccion.set(enlace.lessonId, reglasLeccion)
+    }
+
+    const enlacesParaInsertar: { lessonId: string; grammarRuleId: string }[] = []
+
+    for (const [idLeccion, idRegla] of deseadosPorLeccion) {
+      const actuales = existentesPorLeccion.get(idLeccion) ?? new Set<string>()
+
+      if (idRegla === null) {
+        if (actuales.size > 0) {
+          await tx.delete(lessonGrammar).where(eq(lessonGrammar.lessonId, idLeccion))
+        }
+        continue
+      }
+
+      const obsoletos = [...actuales].filter((actual) => actual !== idRegla)
+
+      if (obsoletos.length > 0) {
+        await tx
+          .delete(lessonGrammar)
+          .where(
+            and(
+              eq(lessonGrammar.lessonId, idLeccion),
+              inArray(lessonGrammar.grammarRuleId, obsoletos),
+            ),
+          )
+      }
+
+      if (!actuales.has(idRegla)) {
+        enlacesParaInsertar.push({ lessonId: idLeccion, grammarRuleId: idRegla })
+      }
+    }
+
+    if (enlacesParaInsertar.length > 0) {
+      await tx.insert(lessonGrammar).values(enlacesParaInsertar).onConflictDoNothing()
+    }
+  })
+
+  const segundos = ((Date.now() - inicio) / 1000).toFixed(1)
   console.log(
-    `Contenido sembrado: ${cursos.length} curso(s), ${reglas.length} regla(s) y ${archivosLecciones.length} archivo(s) de lecciones`,
+    `Contenido sembrado: ${cursos.length} curso(s), ${reglas.length} regla(s) y ${archivosLecciones.length} archivo(s) de lecciones en ${segundos} s`,
   )
 }
