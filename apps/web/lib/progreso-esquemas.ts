@@ -39,9 +39,9 @@ export const esquemaValorEjercicio: z.ZodType<ValorEjercicio> = z.discriminatedU
   }),
 ])
 
-// Los ejercicios locales envian `valor` y el servidor recalcula. Los que se
-// corrigen con IA o voz no se pueden recomputar en el servidor, asi que envian
-// `puntaje` y `correcto` (el alcance de la opcion 2 del issue #12).
+// Los ejercicios locales y los de voz envian `valor` y el servidor recalcula.
+// Los que se corrigen con IA no se pueden recomputar en el servidor, asi que
+// envian `puntaje` y `correcto` (el alcance de la opcion 2 del issue #12).
 export const esquemaResultadoProgreso = z.union([
   z.object({
     ejercicioId: z.uuid(),

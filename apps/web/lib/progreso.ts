@@ -6,6 +6,7 @@ import {
   exercises,
   lessons,
   reviewCards,
+  units,
   userAchievements,
   userProgress,
   userXp,
@@ -16,7 +17,7 @@ import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
 import { UMBRAL_APROBACION_CHAT } from './chat-leccion'
-import { corregirEjercicio, esEjercicioLocal } from './correctores'
+import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from './correctores'
 import { construirEjercicio, type EjercicioReproducible, type FilaEjercicio } from './lecciones'
 import { UMBRAL_APROBACION_LLAMADA } from './llamada-leccion'
 import { nivelDesbloqueado } from './panel'
@@ -25,6 +26,13 @@ import type {
   ResultadoEjercicioProgreso,
   ResumenProgreso,
 } from './progreso-esquemas'
+import {
+  ordenarParaCandado,
+  predecesorasPendientes,
+  pruebaNivelAprobada,
+  puedeCerrarPorModoLeccion,
+  validarConjuntoCompleto,
+} from './progreso-integridad'
 import { calidadDesdePuntaje, calcularSm2, type EstadoSm2 } from './repaso'
 
 type Transaccion = Parameters<Parameters<BaseDeDatos['transaction']>[0]>[0]
@@ -35,9 +43,10 @@ export type RegistroLeccion =
   | { estado: 'bloqueada' }
   | { estado: 'datos-invalidos' }
 
-// Recalcula en el servidor el puntaje de los ejercicios locales con los mismos
-// correctores que usa el navegador. Para los ejercicios de IA o voz, que no se
-// pueden recomputar aqui, se usa lo que informa el cliente.
+// Recalcula en el servidor el puntaje de los ejercicios locales y de voz con
+// los mismos correctores que usa el navegador. Los ejercicios de IA conservan
+// lo que informa el cliente porque no se pueden recomputar aqui. Sin valor
+// valido el puntaje es 0 y nunca se confia en el numero del cliente.
 function calcularPuntajesPorEjercicio(
   filas: FilaEjercicio[],
   resultados: ResultadoEjercicioProgreso[],
@@ -65,10 +74,65 @@ function calcularPuntajesPorEjercicio(
       continue
     }
 
+    // La voz se recomputa desde la transcripcion enviada, igual que los
+    // locales: sin valor de voz valido el puntaje es 0 y el numero del
+    // cliente se ignora.
+    if (esEjercicioVoz(ejercicio)) {
+      const puntaje =
+        'valor' in resultado && resultado.valor.tipo === 'voz'
+          ? corregirVoz(ejercicio, resultado.valor).puntaje
+          : 0
+      puntajePorId.set(resultado.ejercicioId, puntaje)
+      continue
+    }
+
     puntajePorId.set(resultado.ejercicioId, 'puntaje' in resultado ? resultado.puntaje : 0)
   }
 
   return puntajePorId
+}
+
+// Candado intra-nivel: la leccion solo se puede registrar si todas sus
+// predecesoras en el orden del nivel estan completadas. Repetir una leccion
+// ya completada siempre se permite. Falla cerrada ante lecciones ajenas.
+async function intraNivelDesbloqueada(
+  usuarioId: string,
+  leccion: { id: string; courseId: string },
+): Promise<boolean> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const filas = await baseDeDatos
+    .select({
+      id: lessons.id,
+      orden: lessons.orden,
+      tipo: lessons.tipo,
+      unidadOrden: units.orden,
+    })
+    .from(lessons)
+    .innerJoin(units, eq(lessons.unitId, units.id))
+    .where(and(eq(units.courseId, leccion.courseId), isNull(lessons.deletedAt)))
+
+  const ordenadas = ordenarParaCandado(
+    filas.map((fila) => ({
+      id: fila.id,
+      unidadOrden: fila.unidadOrden,
+      leccionOrden: fila.orden,
+      esPrueba: fila.tipo === 'prueba-nivel',
+    })),
+  )
+
+  const filasProgreso = await baseDeDatos
+    .select({ lessonId: userProgress.lessonId })
+    .from(userProgress)
+    .where(and(eq(userProgress.userId, usuarioId), eq(userProgress.completed, true)))
+
+  const completadas = new Set(filasProgreso.map((fila) => fila.lessonId))
+
+  if (completadas.has(leccion.id)) {
+    return true
+  }
+
+  return predecesorasPendientes(ordenadas, completadas, leccion.id).length === 0
 }
 
 export interface LogroEstadistica {
@@ -338,8 +402,14 @@ export async function registrarLeccionCompletada(
   const baseDeDatos = obtenerBaseDeDatos()
 
   const filasLeccion = await baseDeDatos
-    .select({ id: lessons.id, nivelCefr: lessons.cefrLevel })
+    .select({
+      id: lessons.id,
+      nivelCefr: lessons.cefrLevel,
+      tipo: lessons.tipo,
+      courseId: units.courseId,
+    })
     .from(lessons)
+    .innerJoin(units, eq(lessons.unitId, units.id))
     .where(and(eq(lessons.slug, leccionSlug), isNull(lessons.deletedAt)))
     .limit(1)
 
@@ -349,11 +419,23 @@ export async function registrarLeccionCompletada(
     return { estado: 'no-existe' }
   }
 
+  // Las lecciones de chat y de llamada solo se cierran con su modo propio y
+  // su veredicto de la IA, nunca con el modo leccion.
+  if (!puedeCerrarPorModoLeccion(leccion.tipo)) {
+    return { estado: 'datos-invalidos' }
+  }
+
   if (!(await nivelDesbloqueado(usuarioId, leccion.nivelCefr))) {
     return { estado: 'bloqueada' }
   }
 
+  if (!(await intraNivelDesbloqueada(usuarioId, leccion))) {
+    return { estado: 'bloqueada' }
+  }
+
   const resumen = await baseDeDatos.transaction(async (tx) => {
+    // Se traen todos los ejercicios de la leccion: el conjunto enviado debe
+    // ser exactamente este, sin faltantes ni sobrantes.
     const filasEjercicios = await tx
       .select({
         id: exercises.id,
@@ -363,22 +445,12 @@ export async function registrarLeccionCompletada(
         payload: exercises.payload,
       })
       .from(exercises)
-      .where(
-        and(
-          eq(exercises.lessonId, leccion.id),
-          inArray(
-            exercises.id,
-            resultados.map((resultado) => resultado.ejercicioId),
-          ),
-        ),
-      )
+      .where(eq(exercises.lessonId, leccion.id))
 
-    // Cada resultado enviado debe pertenecer a la leccion. Si algun id es ajeno
-    // (o no hay ninguno que pertenezca), no se completa ni se otorgan logros.
-    const idsEnviados = new Set(resultados.map((resultado) => resultado.ejercicioId))
-    const idsEncontrados = new Set(filasEjercicios.map((ejercicio) => ejercicio.id))
+    const idsLeccion = filasEjercicios.map((ejercicio) => ejercicio.id)
+    const idsEnviados = resultados.map((resultado) => resultado.ejercicioId)
 
-    if (idsEnviados.size === 0 || idsEncontrados.size !== idsEnviados.size) {
+    if (!validarConjuntoCompleto(idsLeccion, idsEnviados)) {
       return null
     }
 
@@ -392,6 +464,11 @@ export async function registrarLeccionCompletada(
             ) / filasEjercicios.length,
           )
         : 0
+
+    // La prueba de nivel solo se registra aprobada con 80 o mas.
+    if (!pruebaNivelAprobada(leccion.tipo, promedio)) {
+      return null
+    }
 
     const progresoExistente = await tx.query.userProgress.findFirst({
       where: (campos, operadores) =>
@@ -467,8 +544,14 @@ export async function registrarChatAprobado(
   const baseDeDatos = obtenerBaseDeDatos()
 
   const filasLeccion = await baseDeDatos
-    .select({ id: lessons.id, tipo: lessons.tipo, nivelCefr: lessons.cefrLevel })
+    .select({
+      id: lessons.id,
+      tipo: lessons.tipo,
+      nivelCefr: lessons.cefrLevel,
+      courseId: units.courseId,
+    })
     .from(lessons)
+    .innerJoin(units, eq(lessons.unitId, units.id))
     .where(and(eq(lessons.slug, leccionSlug), isNull(lessons.deletedAt)))
     .limit(1)
 
@@ -485,6 +568,10 @@ export async function registrarChatAprobado(
   }
 
   if (!(await nivelDesbloqueado(usuarioId, leccion.nivelCefr))) {
+    return { estado: 'bloqueada' }
+  }
+
+  if (!(await intraNivelDesbloqueada(usuarioId, leccion))) {
     return { estado: 'bloqueada' }
   }
 
@@ -559,8 +646,14 @@ export async function registrarLlamadaAprobada(
   const baseDeDatos = obtenerBaseDeDatos()
 
   const filasLeccion = await baseDeDatos
-    .select({ id: lessons.id, tipo: lessons.tipo, nivelCefr: lessons.cefrLevel })
+    .select({
+      id: lessons.id,
+      tipo: lessons.tipo,
+      nivelCefr: lessons.cefrLevel,
+      courseId: units.courseId,
+    })
     .from(lessons)
+    .innerJoin(units, eq(lessons.unitId, units.id))
     .where(and(eq(lessons.slug, leccionSlug), isNull(lessons.deletedAt)))
     .limit(1)
 
@@ -577,6 +670,10 @@ export async function registrarLlamadaAprobada(
   }
 
   if (!(await nivelDesbloqueado(usuarioId, leccion.nivelCefr))) {
+    return { estado: 'bloqueada' }
+  }
+
+  if (!(await intraNivelDesbloqueada(usuarioId, leccion))) {
     return { estado: 'bloqueada' }
   }
 

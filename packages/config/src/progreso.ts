@@ -4,6 +4,27 @@ export const UMBRALES_NIVEL = [
   0, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200, 4000, 5000, 6200, 7600, 9200, 11000,
 ]
 
+// El nivel no tiene techo: del nivel 16 en adelante cada tramo pide 200 XP
+// mas que el anterior (1800, 2000, 2200, ...), en linea con el final de la
+// tabla, donde los saltos ya crecen de a 200 por nivel.
+const UMBRAL_BASE_FORMULA = 11000
+const SALTO_FINAL_TABLA = 1800
+const CRECIMIENTO_POR_NIVEL = 200
+
+export function umbralParaIndice(indice: number): number {
+  if (indice < UMBRALES_NIVEL.length) {
+    return UMBRALES_NIVEL[indice] ?? 0
+  }
+
+  const tramosExtra = indice - (UMBRALES_NIVEL.length - 1)
+
+  return (
+    UMBRAL_BASE_FORMULA +
+    SALTO_FINAL_TABLA * tramosExtra +
+    (CRECIMIENTO_POR_NIVEL / 2) * tramosExtra * (tramosExtra + 1)
+  )
+}
+
 export const XP_POR_MINUTO_META = 6
 
 export const XP_POR_DIFICULTAD: Record<number, number> = {
@@ -40,26 +61,12 @@ export interface NivelXp {
 export function calcularNivel(totalXp: number): NivelXp {
   let indiceNivel = 0
 
-  for (let indice = 0; indice < UMBRALES_NIVEL.length; indice += 1) {
-    const umbral = UMBRALES_NIVEL[indice]
-
-    if (umbral !== undefined && totalXp >= umbral) {
-      indiceNivel = indice
-    }
+  while (totalXp >= umbralParaIndice(indiceNivel + 1)) {
+    indiceNivel += 1
   }
 
-  const xpBase = UMBRALES_NIVEL[indiceNivel] ?? 0
-  const xpSiguiente = UMBRALES_NIVEL[indiceNivel + 1]
-
-  if (xpSiguiente === undefined) {
-    return {
-      nivel: indiceNivel + 1,
-      xpEnNivel: totalXp - xpBase,
-      xpDelNivel: 0,
-      progreso: 1,
-    }
-  }
-
+  const xpBase = umbralParaIndice(indiceNivel)
+  const xpSiguiente = umbralParaIndice(indiceNivel + 1)
   const xpDelNivel = xpSiguiente - xpBase
   const xpEnNivel = totalXp - xpBase
 
