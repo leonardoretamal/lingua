@@ -13,6 +13,7 @@ import {
   historialParaLlamada,
 } from '../lib/llamada-leccion.ts'
 import { describirFaseLlamada } from '../lib/llamada-fase.ts'
+import { promptLlamada, promptLlamadaEvaluacion, promptLlamadaLeccion } from '../lib/ia/prompts.ts'
 
 let fallos = 0
 
@@ -141,6 +142,77 @@ comprobar(
 )
 comprobar(describirFaseLlamada('pensando') === 'Pensando...', 'la fase de espera tiene su texto')
 comprobar(describirFaseLlamada('hablando') === 'Hablando...', 'la fase de voz tiene su texto')
+
+// La IA de la llamada habla acorde al nivel: A0 restringe, C2 libera.
+const sistemaLlamadaA0 = promptLlamadaLeccion({
+  contexto: {
+    tituloLeccion: 'Llamada: Las vocales',
+    unidadTitulo: 'El alfabeto',
+    nivel: 'A0',
+    tema: 'Las vocales',
+    frases: ['안녕하세요?'],
+  },
+  historial: [],
+}).sistema
+
+comprobar(
+  sistemaLlamadaA0.includes('8 palabras'),
+  'la llamada en A0 limita las frases a 8 palabras',
+)
+comprobar(
+  sistemaLlamadaA0.includes('pasado') && sistemaLlamadaA0.includes('futuro'),
+  'la llamada en A0 prohíbe pasado y futuro',
+)
+
+const sistemaLlamadaC2 = promptLlamadaLeccion({
+  contexto: {
+    tituloLeccion: 'Llamada: Debate avanzado',
+    unidadTitulo: 'Opinión',
+    nivel: 'C2',
+    tema: 'Debate avanzado',
+    frases: ['안녕하세요?'],
+  },
+  historial: [],
+}).sistema
+
+comprobar(!sistemaLlamadaC2.includes('8 palabras'), 'la llamada en C2 libera el tope de palabras')
+comprobar(
+  !sistemaLlamadaC2.includes('pasado') && !sistemaLlamadaC2.includes('futuro'),
+  'la llamada en C2 libera pasado y futuro',
+)
+
+const sistemaLlamadaLibreA0 = promptLlamada({
+  nivel: 'A0',
+  tema: 'Saludos',
+  historial: [],
+  contexto: {
+    cursoTitulo: 'Introducción',
+    nivelCefr: 'A0',
+    unidadTitulo: 'El alfabeto',
+    leccionTitulo: 'Las vocales',
+    temas: ['Las vocales'],
+  },
+}).sistema
+
+comprobar(
+  sistemaLlamadaLibreA0.includes('8 palabras'),
+  'la llamada libre en A0 limita las frases a 8 palabras',
+)
+
+const veredictoLlamadaA0 = promptLlamadaEvaluacion({
+  contexto: {
+    tituloLeccion: 'Llamada: Las vocales',
+    unidadTitulo: 'El alfabeto',
+    nivel: 'A0',
+    tema: 'Las vocales',
+  },
+  historial: [],
+}).sistema
+
+comprobar(
+  !veredictoLlamadaA0.includes('8 palabras'),
+  'el veredicto de la llamada no limita a la IA: juzga a la persona',
+)
 
 if (fallos > 0) {
   console.log(`${fallos} comprobaciones fallaron`)

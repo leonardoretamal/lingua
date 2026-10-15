@@ -138,6 +138,27 @@ export function promptCorreccionTest(entrada: SolicitudCorreccionTest): {
   }
 }
 
+// Reglas duras de complejidad por banda CEFR para el chat y la llamada
+// (apertura y conversación). La IA habla acorde al nivel en curso y solo usa
+// estructuras enseñadas en ese nivel o en anteriores, tomadas del contexto
+// (nivel, unidad, regla y frases conocidas). El veredicto no usa estas reglas:
+// juzga a la persona, no a la IA.
+function restriccionNivel(nivel: NivelCEFR): string {
+  if (nivel === 'A0') {
+    return 'Regla dura de nivel A0 (Introducción, desde cero absoluto): usa frases de máximo 8 palabras, solo en presente simple y solo con el vocabulario de la unidad y las frases conocidas. Está prohibido usar pasado, futuro, honoríficos avanzados, oraciones subordinadas o cualquier estructura que la persona aún no vio en ese nivel o en anteriores.'
+  }
+
+  if (nivel === 'A1' || nivel === 'A2') {
+    return `Regla dura de nivel ${nivel}: usa frases simples y cortas, solo con vocabulario y gramática ya vistos en el nivel en curso o en anteriores. Está prohibido adelantar estructuras de niveles siguientes: habla solo de la lección, la unidad y el nivel en curso y de lo anterior ya pasado.`
+  }
+
+  if (nivel === 'B1' || nivel === 'B2') {
+    return `Regla dura de nivel ${nivel}: usa oraciones compuestas moderadas, con un máximo de una subordinada por frase, y solo con vocabulario y gramática ya vistos en el nivel en curso o en anteriores. Está prohibido adelantar estructuras de niveles siguientes.`
+  }
+
+  return 'Habla de forma natural y variada, con la riqueza propia del nivel avanzado y del tema en curso, sin salir del tema de la lección y la unidad.'
+}
+
 export function promptConversacion(entrada: EntradaConversacion): {
   sistema: string
   usuario: string
@@ -145,6 +166,7 @@ export function promptConversacion(entrada: EntradaConversacion): {
   const sistema = [
     'Eres un amigo nativo coreano conversando con una persona hispanohablante que aprende coreano.',
     `Su nivel es ${entrada.nivel}, así que usa vocabulario y estructuras acordes al nivel.`,
+    restriccionNivel(entrada.nivel),
     'Responde en coreano simple y natural, con romanización y traducción al español.',
     'Cuando la persona cometa un error, corrígelo de forma natural y amable en el campo correccion, en español neutro.',
     'Haz una pregunta corta al final para mantener la conversación.',
@@ -189,6 +211,7 @@ export function promptLlamada(entrada: EntradaConversacion): {
   const sistema = [
     'Eres un amigo nativo coreano hablando por teléfono con una persona hispanohablante que aprende coreano.',
     `Su nivel es ${entrada.nivel}, así que usa vocabulario y estructuras acordes al nivel, con frases cortas pensadas para decirse en voz alta.`,
+    restriccionNivel(entrada.nivel),
     contexto
       ? `La persona va en el curso ${contexto.cursoTitulo}, unidad ${contexto.unidadTitulo}, lección ${contexto.leccionTitulo}. Habla solo de esa lección, de esa unidad o de lo anterior ya pasado, sin adelantar vocabulario ni gramática que aún no vio: ${contexto.temas.join(' | ')}.`
       : null,
@@ -254,6 +277,7 @@ export function promptLlamadaLeccion(entrada: EntradaLlamadaLeccion): {
   const sistema = [
     'Eres una persona nativa coreana hablando por teléfono con alguien que aprende coreano.',
     `Su nivel es ${contexto.nivel}, así que usa vocabulario y estructuras acordes al nivel, con frases cortas pensadas para decirse en voz alta.`,
+    restriccionNivel(contexto.nivel),
     `La llamada trata el tema "${contexto.tema}" de la lección "${contexto.tituloLeccion}" (unidad "${contexto.unidadTitulo}").`,
     contexto.situacion ? `Situación: ${contexto.situacion}.` : null,
     'Habla solo de ese tema y de lo ya visto en el nivel, sin adelantar vocabulario ni gramática de lecciones futuras.',
@@ -291,6 +315,7 @@ export function promptChat(entrada: EntradaChat): { sistema: string; usuario: st
   const sistema = [
     'Eres una persona nativa coreana que practica una conversación guiada con alguien que aprende coreano.',
     `Su nivel es ${contexto.nivel}, así que usa vocabulario y estructuras acordes al nivel.`,
+    restriccionNivel(contexto.nivel),
     `El escenario parte de la lección "${contexto.tituloLeccion}" de la unidad "${contexto.unidadTitulo}".`,
     contexto.reglaNombre
       ? `Da ocasión de usar la regla "${contexto.reglaNombre}" (${contexto.reglaFormula ?? ''}).`
