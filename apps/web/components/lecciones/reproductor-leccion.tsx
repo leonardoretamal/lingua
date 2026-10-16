@@ -950,7 +950,10 @@ export function ReproductorLeccion({
                       <p className="text-xs text-muted-foreground">{detalle.datos.explanation}</p>
                     ) : null}
                     {detalle.datos.grammarRuleApplied ? (
-                      <p className="text-xs">Regla aplicada: {detalle.datos.grammarRuleApplied}</p>
+                      <HintEjercicio
+                        hint={{ tipo: 'regla', texto: detalle.datos.grammarRuleApplied }}
+                        className="text-xs"
+                      />
                     ) : null}
                     {detalle.datos.nextHint ? (
                       <HintEjercicio
