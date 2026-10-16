@@ -9,6 +9,7 @@ import type {
   ResultadoEjercicio,
 } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
+import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
 import { Input } from '@lingua/ui/components/input'
 import { toast } from '@lingua/ui/components/toast'
@@ -30,7 +31,11 @@ import {
 import { useTranscripcion } from '@/hooks/use-transcripcion'
 import { solicitarConversacion } from '@/lib/ia/cliente'
 import type { FaseLlamada } from '@/lib/llamada-fase'
-import { MAX_INTERCAMBIOS_LLAMADA, MIN_INTERCAMBIOS_LLAMADA } from '@/lib/llamada-leccion'
+import {
+  MAX_INTERCAMBIOS_LLAMADA,
+  MIN_INTERCAMBIOS_LLAMADA,
+  textoTranscripcionLlamada,
+} from '@/lib/llamada-leccion'
 
 interface PropsEjercicioLlamada {
   payload: PayloadLlamada
@@ -246,6 +251,28 @@ export function EjercicioLlamada({
     setErrorMicrofono(false)
   }
 
+  // Al terminar, la transcripción acumulada queda debajo para releerla y se
+  // puede copiar entera al portapapeles.
+  async function copiarTranscripcion() {
+    const texto = textoTranscripcionLlamada(mensajes)
+
+    try {
+      await navigator.clipboard.writeText(texto)
+      toast.add({
+        title: 'Transcripción copiada',
+        description: 'Ya puedes pegarla donde quieras para repasarla.',
+        type: 'success',
+      })
+    } catch (excepcion) {
+      toast.add({
+        title: 'No se pudo copiar la transcripción',
+        description:
+          excepcion instanceof Error ? excepcion.message : 'Inténtalo de nuevo en un momento.',
+        type: 'error',
+      })
+    }
+  }
+
   function colgar() {
     if (bloqueado || terminada || cancelada) {
       return
@@ -265,11 +292,6 @@ export function EjercicioLlamada({
     window.speechSynthesis?.cancel()
     setHablando(false)
     setTerminada(true)
-    onResultado({
-      correcto: true,
-      puntaje: 100,
-      explicacion: `Llamada completada con ${intercambios} intercambios.`,
-    })
   }
 
   // Al llegar al tope la llamada se cierra sola. El ref evita cerrarla dos
@@ -335,7 +357,61 @@ export function EjercicioLlamada({
       {errorMicrofono && !terminada && !cancelada ? (
         <ErrorMicrofonoLlamada onReintentar={reintentarMicrofono} />
       ) : null}
-      {cancelada ? (
+      {terminada ? (
+        <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 text-center">
+          <p className="font-display text-lg leading-tight font-semibold tracking-tight">
+            Llamada terminada
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Completaste {intercambios} intercambios. ¡Buen trabajo!
+          </p>
+          <div className="flex flex-col gap-2 border-t border-border pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                Transcripción de la llamada
+              </p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-full"
+                onClick={() => void copiarTranscripcion()}
+              >
+                Copiar transcripción
+              </Button>
+            </div>
+            <ol className="flex max-h-72 flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-card p-4 text-left">
+              {mensajes.map((mensaje) => (
+                <li key={mensaje.id} className="flex flex-col gap-0.5 text-sm">
+                  <span className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                    {mensaje.rol === 'asistente' ? 'La otra persona' : 'Tú'}
+                  </span>
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="font-sans font-medium">{mensaje.coreano}</span>
+                    {mensaje.rol === 'asistente' ? (
+                      <BotonAudio texto={mensaje.coreano} etiqueta="Reproducir turno" />
+                    ) : null}
+                  </span>
+                  {mensaje.traduccion ? (
+                    <span className="text-muted-foreground">{mensaje.traduccion}</span>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <Button
+            className="rounded-full px-6"
+            onClick={() =>
+              onResultado({
+                correcto: true,
+                puntaje: 100,
+                explicacion: `Llamada completada con ${intercambios} intercambios.`,
+              })
+            }
+          >
+            Continuar lección
+          </Button>
+        </div>
+      ) : cancelada ? (
         <div
           role="status"
           className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4 text-center"

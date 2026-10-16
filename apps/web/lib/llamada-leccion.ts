@@ -64,6 +64,35 @@ export function historialParaLlamada(mensajes: MensajeConversacion[]): MensajeCo
   }))
 }
 
+// Texto plano de la transcripción acumulada de la llamada, para ofrecerla en
+// la pantalla de cierre y poder copiarla. Cada línea dice quién habló y qué
+// dijo, con la traducción y la corrección cuando la IA las envió.
+export function textoTranscripcionLlamada(
+  mensajes: {
+    rol: 'usuario' | 'asistente'
+    coreano: string
+    traduccion?: string
+    correccion?: string
+  }[],
+): string {
+  return mensajes
+    .map((mensaje) => {
+      const hablante = mensaje.rol === 'asistente' ? 'La otra persona' : 'Tú'
+      const partes = [mensaje.coreano]
+
+      if (mensaje.traduccion) {
+        partes.push(mensaje.traduccion)
+      }
+
+      if (mensaje.correccion) {
+        partes.push(`Corrección: ${mensaje.correccion}`)
+      }
+
+      return `${hablante}: ${partes.join(' - ')}`
+    })
+    .join('\n')
+}
+
 // Deriva el escenario de la llamada a partir del contexto real de la leccion:
 // el tema especifico viene del ejercicio de llamada y la apertura entra como
 // frase conocida.

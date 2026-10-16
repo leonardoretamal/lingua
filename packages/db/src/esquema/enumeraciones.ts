@@ -23,4 +23,8 @@ export const tipoEjercicio = pgEnum('tipo_ejercicio', [
 
 export const formalidad = pgEnum('formalidad', ['formal', 'informal', 'a_mayor', 'a_amigo'])
 
+export const estadoError = pgEnum('estado_error', ['pendiente', 'en_aprendizaje', 'resuelto'])
+
+export const origenError = pgEnum('origen_error', ['leccion', 'repaso', 'prueba'])
+
 export const proveedorIa = pgEnum('proveedor_ia', ['deepseek', 'gemini', 'groq', 'nvidia', 'ling'])

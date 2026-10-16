@@ -8,11 +8,12 @@ import {
   reviewCards,
   units,
   userAchievements,
+  userMistakes,
   userProgress,
   userXp,
   type BaseDeDatos,
 } from '@lingua/db'
-import { and, count, desc, eq, inArray, isNull, lte, sql } from 'drizzle-orm'
+import { and, count, desc, eq, inArray, isNull, lte, ne, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
@@ -157,6 +158,10 @@ export interface RepasoPendiente {
   ejercicios: EjercicioReproducible[]
   nivelCefr: NivelCEFR
 }
+
+// Sesion en la que se origino el error: la leccion, el repaso o la prueba de
+// nivel.
+export type OrigenError = 'leccion' | 'repaso' | 'prueba'
 
 export const CONGELADAS_POR_MES = 2
 
@@ -303,6 +308,85 @@ async function actualizarTarjetasRepaso(
   }
 
   return ejercicios.length
+}
+
+// Un ejercicio se considera superado con el mismo umbral con el que se aprueba
+// una leccion.
+const UMBRAL_ACIERTO = 80
+
+// Bandeja de errores. Un fallo crea la fila en pendiente o la reabre en
+// aprendizaje sumando un intento, y un acierto la resuelve si ya existia. La
+// restriccion unica (persona, ejercicio) y el upsert mantienen una sola fila
+// por par, asi que reenviar la misma sesion no duplica entradas ni vuelve a
+// resolver lo resuelto.
+async function actualizarBandejaDeErrores(
+  tx: Transaccion,
+  usuarioId: string,
+  ejercicios: { id: string; lessonId: string }[],
+  puntajePorId: Map<string, number>,
+  origen: OrigenError,
+): Promise<void> {
+  if (ejercicios.length === 0) {
+    return
+  }
+
+  const existentes = await tx
+    .select()
+    .from(userMistakes)
+    .where(
+      and(
+        eq(userMistakes.userId, usuarioId),
+        inArray(
+          userMistakes.exerciseId,
+          ejercicios.map((ejercicio) => ejercicio.id),
+        ),
+        isNull(userMistakes.deletedAt),
+      ),
+    )
+  const porEjercicio = new Map(existentes.map((fila) => [fila.exerciseId, fila]))
+
+  for (const ejercicio of ejercicios) {
+    const puntaje = puntajePorId.get(ejercicio.id) ?? 0
+    const fila = porEjercicio.get(ejercicio.id)
+
+    if (puntaje >= UMBRAL_ACIERTO) {
+      if (!fila || fila.estado === 'resuelto') {
+        continue
+      }
+
+      await tx
+        .update(userMistakes)
+        .set({ estado: 'resuelto', aciertos: fila.aciertos + 1 })
+        .where(eq(userMistakes.id, fila.id))
+      continue
+    }
+
+    if (fila) {
+      await tx
+        .update(userMistakes)
+        .set({ estado: 'en_aprendizaje', intentos: fila.intentos + 1 })
+        .where(eq(userMistakes.id, fila.id))
+      continue
+    }
+
+    await tx
+      .insert(userMistakes)
+      .values({
+        userId: usuarioId,
+        exerciseId: ejercicio.id,
+        lessonId: ejercicio.lessonId,
+        estado: 'pendiente',
+        origen,
+        aciertos: 0,
+        intentos: 1,
+      })
+      // Si otra sesion la creo al mismo tiempo se suma el intento en lugar de
+      // fallar.
+      .onConflictDoUpdate({
+        target: [userMistakes.userId, userMistakes.exerciseId],
+        set: { estado: 'en_aprendizaje', intentos: sql`${userMistakes.intentos} + 1` },
+      })
+  }
 }
 
 async function evaluarLogros(tx: Transaccion, usuarioId: string): Promise<LogroDesbloqueado[]> {
@@ -508,6 +592,13 @@ export async function registrarLeccionCompletada(
       usuarioId,
       filasEjercicios,
       puntajePorId,
+    )
+    await actualizarBandejaDeErrores(
+      tx,
+      usuarioId,
+      filasEjercicios.map((ejercicio) => ({ id: ejercicio.id, lessonId: leccion.id })),
+      puntajePorId,
+      leccion.tipo === 'prueba-nivel' ? 'prueba' : 'leccion',
     )
     const logros = await evaluarLogros(tx, usuarioId)
 
@@ -747,6 +838,7 @@ export async function registrarRepaso(
         orden: exercises.orden,
         difficulty: exercises.difficulty,
         payload: exercises.payload,
+        lessonId: exercises.lessonId,
       })
       .from(exercises)
       .where(
@@ -788,6 +880,10 @@ export async function registrarRepaso(
         })
         .where(eq(reviewCards.id, tarjeta.id))
     }
+
+    // El repaso consume la bandeja de errores: acertar resuelve la entrada y
+    // fallar la reabre con un intento mas.
+    await actualizarBandejaDeErrores(tx, usuarioId, filasEjercicios, puntajePorId, 'repaso')
 
     const resumenXp = await actualizarXpYRacha(tx, usuarioId, 0)
     const logros = await evaluarLogros(tx, usuarioId)
@@ -857,6 +953,88 @@ export async function obtenerEjerciciosParaRepaso(
   }
 
   return { ejercicios: ejerciciosRepaso, nivelCefr }
+}
+
+// Sesion "Practicar errores": toma de la bandeja los ejercicios que todavia no
+// estan resueltos, los mas fallados primero. Se guarda igual que el repaso, y
+// un acierto deja la entrada resuelta.
+export async function obtenerEjerciciosParaErrores(
+  usuarioId: string,
+  limite: number,
+): Promise<RepasoPendiente> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const bandeja = await baseDeDatos
+    .select({ exerciseId: userMistakes.exerciseId })
+    .from(userMistakes)
+    .where(
+      and(
+        eq(userMistakes.userId, usuarioId),
+        isNull(userMistakes.deletedAt),
+        ne(userMistakes.estado, 'resuelto'),
+      ),
+    )
+    .orderBy(desc(userMistakes.intentos), userMistakes.createdAt)
+    .limit(limite)
+
+  if (bandeja.length === 0) {
+    return { ejercicios: [], nivelCefr: 'A1' }
+  }
+
+  const filas = await baseDeDatos
+    .select({
+      id: exercises.id,
+      tipo: exercises.tipo,
+      orden: exercises.orden,
+      payload: exercises.payload,
+      cefrLevel: exercises.cefrLevel,
+    })
+    .from(exercises)
+    .where(
+      inArray(
+        exercises.id,
+        bandeja.map((fila) => fila.exerciseId),
+      ),
+    )
+
+  const porId = new Map(filas.map((fila) => [fila.id, fila]))
+  const ejerciciosError: EjercicioReproducible[] = []
+  let nivelCefr: NivelCEFR = 'A1'
+
+  for (const entrada of bandeja) {
+    const fila = porId.get(entrada.exerciseId)
+
+    if (!fila) {
+      continue
+    }
+
+    const ejercicio = construirEjercicio(fila)
+
+    if (ejercicio) {
+      ejerciciosError.push(ejercicio)
+      nivelCefr = fila.cefrLevel
+    }
+  }
+
+  return { ejercicios: ejerciciosError, nivelCefr }
+}
+
+// Conteo de la bandeja para la seccion de /repasos.
+export async function contarErroresPendientes(usuarioId: string): Promise<number> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const [fila] = await baseDeDatos
+    .select({ total: count() })
+    .from(userMistakes)
+    .where(
+      and(
+        eq(userMistakes.userId, usuarioId),
+        isNull(userMistakes.deletedAt),
+        ne(userMistakes.estado, 'resuelto'),
+      ),
+    )
+
+  return fila?.total ?? 0
 }
 
 export async function obtenerEstadisticas(usuarioId: string): Promise<EstadisticasUsuario> {

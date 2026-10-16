@@ -176,6 +176,60 @@ export interface ResultadoPronunciacion {
   explicacion: string
 }
 
+// Desglose por sonido para la interfaz: alinea las sílabas del objetivo con las
+// que devolvió el reconocimiento y explica, sonido por sonido, qué se acertó y
+// qué se confundió. Reutiliza las mismas clases de sonido del puntaje, así que
+// no introduce un criterio distinto: solo hace visible el que ya se aplica.
+export type EstadoSonido = 'correcto' | 'confundido' | 'omitido' | 'agregado'
+
+export interface DetalleSonido {
+  objetivo: string
+  obtenido: string | null
+  estado: EstadoSonido
+  detalle: string
+}
+
+export interface AnalisisPronunciacion extends ResultadoPronunciacion {
+  sonidos: DetalleSonido[]
+}
+
+interface UnidadSonido {
+  caracter: string
+  clases: string[]
+  jamo: string[] | null
+}
+
+interface ParAlineado {
+  objetivo: UnidadSonido | null
+  obtenido: UnidadSonido | null
+}
+
+// Descompone un carácter en su forma fonética: para una sílaba Hangul devuelve
+// las clases de la consonante inicial, la vocal y la coda; para cualquier otro
+// carácter devuelve el propio carácter. `jamo` expone los jamo originales para
+// poder explicar después dónde estuvo la confusión.
+function descomponerCaracter(caracter: string): { clases: string[]; jamo: string[] | null } {
+  const codigo = caracter.codePointAt(0) ?? 0
+
+  if (codigo >= 0xac00 && codigo <= 0xd7a3) {
+    const indice = codigo - 0xac00
+    const inicial = CONSONANTES_INICIALES[Math.floor(indice / 588)] ?? ''
+    const vocal = VOCALES[Math.floor((indice % 588) / 28)] ?? ''
+    const final = CONSONANTES_FINALES[indice % 28] ?? ''
+
+    return {
+      clases: [
+        CLASES_INICIALES[inicial] ?? inicial,
+        CLASES_VOCALES[vocal] ?? vocal,
+        CLASES_FINALES[final] ?? final,
+      ],
+      jamo: [inicial, vocal, final],
+    }
+  }
+
+  return { clases: [caracter], jamo: null }
+}
+
 // Convierte un texto en su forma fonética comparable: quita espacios y signos,
 // descompone cada sílaba Hangul en jamo y los agrupa en clases de sonido.
 export function fonetizar(texto: string): string {
@@ -183,20 +237,7 @@ export function fonetizar(texto: string): string {
   let resultado = ''
 
   for (const caracter of limpio) {
-    const codigo = caracter.codePointAt(0) ?? 0
-
-    if (codigo >= 0xac00 && codigo <= 0xd7a3) {
-      const indice = codigo - 0xac00
-      const inicial = CONSONANTES_INICIALES[Math.floor(indice / 588)] ?? ''
-      const vocal = VOCALES[Math.floor((indice % 588) / 28)] ?? ''
-      const final = CONSONANTES_FINALES[indice % 28] ?? ''
-
-      resultado += CLASES_INICIALES[inicial] ?? inicial
-      resultado += CLASES_VOCALES[vocal] ?? vocal
-      resultado += CLASES_FINALES[final] ?? final
-    } else {
-      resultado += caracter
-    }
+    resultado += descomponerCaracter(caracter).clases.join('')
   }
 
   return resultado
@@ -276,4 +317,176 @@ export function elegirMejorTranscripcion(esperado: string, transcripciones: stri
   }
 
   return mejor
+}
+
+// Divide el texto en unidades comparables: una por sílaba Hangul (o carácter)
+// una vez quitados espacios y signos, igual que hace el puntaje.
+function descomponerEnUnidades(texto: string): UnidadSonido[] {
+  const limpio = texto.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+  const unidades: UnidadSonido[] = []
+
+  for (const caracter of limpio) {
+    const { clases, jamo } = descomponerCaracter(caracter)
+    unidades.push({ caracter, clases, jamo })
+  }
+
+  return unidades
+}
+
+// Alinea las unidades del objetivo con las escuchadas por distancia de
+// Levenshtein, donde sustituir dos sílabas de la misma clase de sonido no
+// cuesta nada. El resultado conserva el orden de la frase objetivo.
+function alinearUnidades(objetivo: UnidadSonido[], dicho: UnidadSonido[]): ParAlineado[] {
+  const filas = objetivo.length
+  const columnas = dicho.length
+  const costo: number[][] = Array.from({ length: filas + 1 }, (_, fila) =>
+    Array.from({ length: columnas + 1 }, (_, columna) =>
+      fila === 0 ? columna : columna === 0 ? fila : 0,
+    ),
+  )
+
+  for (let fila = 1; fila <= filas; fila += 1) {
+    const actual = costo[fila] ?? []
+    const anterior = costo[fila - 1] ?? []
+
+    for (let columna = 1; columna <= columnas; columna += 1) {
+      const mismoSonido =
+        (objetivo[fila - 1]?.clases.join('') ?? '') === (dicho[columna - 1]?.clases.join('') ?? '')
+      const superior = (anterior[columna] ?? 0) + 1
+      const izquierdo = (actual[columna - 1] ?? 0) + 1
+      const diagonal = (anterior[columna - 1] ?? 0) + (mismoSonido ? 0 : 1)
+
+      actual[columna] = Math.min(superior, izquierdo, diagonal)
+    }
+  }
+
+  const pares: ParAlineado[] = []
+  let fila = filas
+  let columna = columnas
+
+  while (fila > 0 || columna > 0) {
+    if (fila > 0 && columna > 0) {
+      const mismoSonido =
+        (objetivo[fila - 1]?.clases.join('') ?? '') === (dicho[columna - 1]?.clases.join('') ?? '')
+      const porDiagonal = (costo[fila - 1]?.[columna - 1] ?? 0) + (mismoSonido ? 0 : 1)
+
+      if ((costo[fila]?.[columna] ?? 0) === porDiagonal) {
+        pares.unshift({
+          objetivo: objetivo[fila - 1] ?? null,
+          obtenido: dicho[columna - 1] ?? null,
+        })
+        fila -= 1
+        columna -= 1
+        continue
+      }
+    }
+
+    if (fila > 0 && (costo[fila]?.[columna] ?? 0) === (costo[fila - 1]?.[columna] ?? 0) + 1) {
+      pares.unshift({ objetivo: objetivo[fila - 1] ?? null, obtenido: null })
+      fila -= 1
+      continue
+    }
+
+    pares.unshift({ objetivo: null, obtenido: dicho[columna - 1] ?? null })
+    columna -= 1
+  }
+
+  return pares
+}
+
+// Explica qué jamo difieren dentro de un par de sílabas confundidas. Solo
+// señala las posiciones cuya clase de sonido cambia, que es justo lo que el
+// puntaje ya penaliza.
+function describirPosicion(
+  esperado: UnidadSonido,
+  dicho: UnidadSonido,
+  posicion: number,
+): string | null {
+  if ((esperado.clases[posicion] ?? '') === (dicho.clases[posicion] ?? '')) {
+    return null
+  }
+
+  const jamoEsperado = esperado.jamo?.[posicion] ?? ''
+  const jamoDicho = dicho.jamo?.[posicion] ?? ''
+
+  if (posicion === 1) {
+    return `Se confundió la vocal ${jamoEsperado} con ${jamoDicho}`
+  }
+
+  const consonante = posicion === 0
+  const nombre = consonante ? 'la consonante' : 'la coda'
+  const lugar = consonante ? ' al inicio' : ''
+
+  if (!esperado.clases[posicion]) {
+    return `Se agregó ${nombre} ${jamoDicho}${lugar}`
+  }
+
+  if (!dicho.clases[posicion]) {
+    return `Faltó ${nombre} ${jamoEsperado}${lugar}`
+  }
+
+  return `Se confundió ${nombre} ${jamoEsperado} con ${jamoDicho}`
+}
+
+function describirConfusion(objetivo: UnidadSonido, obtenido: UnidadSonido): string {
+  if (objetivo.jamo && obtenido.jamo) {
+    const diferencias = [0, 1, 2]
+      .map((posicion) => describirPosicion(objetivo, obtenido, posicion))
+      .filter((texto): texto is string => texto !== null)
+
+    if (diferencias.length > 0) {
+      return diferencias.join(' ')
+    }
+  }
+
+  return `Se escuchó ${obtenido.caracter} en lugar de ${objetivo.caracter}`
+}
+
+function describirPar(par: ParAlineado): DetalleSonido {
+  const { objetivo, obtenido } = par
+
+  if (objetivo && obtenido) {
+    const mismoSonido = objetivo.clases.join('') === obtenido.clases.join('')
+
+    return {
+      objetivo: objetivo.caracter,
+      obtenido: obtenido.caracter,
+      estado: mismoSonido ? 'correcto' : 'confundido',
+      detalle: mismoSonido ? '' : describirConfusion(objetivo, obtenido),
+    }
+  }
+
+  if (objetivo) {
+    return {
+      objetivo: objetivo.caracter,
+      obtenido: null,
+      estado: 'omitido',
+      detalle: 'No se escuchó este sonido',
+    }
+  }
+
+  return {
+    objetivo: '',
+    obtenido: obtenido?.caracter ?? null,
+    estado: 'agregado',
+    detalle: 'Se escuchó un sonido de más',
+  }
+}
+
+// Devuelve el mismo veredicto que `compararPronunciacion` más el desglose por
+// sonido. La puntuación y los umbrales no cambian: se recalculan con la función
+// existente para que la interfaz nunca muestre un detalle que la contradiga.
+export function analizarPronunciacion(esperado: string, obtenido: string): AnalisisPronunciacion {
+  const base = compararPronunciacion(esperado, obtenido)
+  const unidadesObjetivo = descomponerEnUnidades(esperado)
+  const unidadesObtenido = descomponerEnUnidades(obtenido)
+
+  if (unidadesObjetivo.length === 0 || unidadesObtenido.length === 0) {
+    return { ...base, sonidos: [] }
+  }
+
+  return {
+    ...base,
+    sonidos: alinearUnidades(unidadesObjetivo, unidadesObtenido).map(describirPar),
+  }
 }

@@ -222,7 +222,7 @@ export function ReproductorLeccion({
   }, [completado, guardarProgreso])
 
   useEffect(() => {
-    if (modo !== 'repaso' || !ejercicio || !resultado || resultado.correcto || !valor) {
+    if (!ejercicio || !resultado || resultado.correcto || !valor) {
       return
     }
 
@@ -260,7 +260,7 @@ export function ReproductorLeccion({
     return () => {
       cancelado = true
     }
-  }, [modo, ejercicio, resultado, valor, indice, leccion.nivelCefr])
+  }, [ejercicio, resultado, valor, indice, leccion.nivelCefr])
 
   if (total === 0) {
     return (
@@ -546,10 +546,9 @@ export function ReproductorLeccion({
 
   function continuar() {
     const resultadoActual = resultados[indice]
-    const esRepaso = modo === 'repaso'
     let longitudCola = cola.length
 
-    if (esRepaso && resultadoActual && !resultadoActual.correcto) {
+    if (resultadoActual && !resultadoActual.correcto) {
       const intentosActuales = intentos[indice] ?? 0
 
       if (intentosActuales < MAX_INTENTOS_REPASO - 1) {
@@ -990,7 +989,7 @@ export function ReproductorLeccion({
                 {!detalle && resultado.explicacion ? (
                   <p className="text-muted-foreground">{resultado.explicacion}</p>
                 ) : null}
-                {modo === 'repaso' && !resultado.correcto ? (
+                {!resultado.correcto ? (
                   <div className="rounded-2xl border border-warning/40 bg-warning/10 p-3 text-xs">
                     {cargandoDiagnostico ? (
                       <p className="text-muted-foreground">Analizando tu error...</p>
@@ -1072,9 +1071,7 @@ export function ReproductorLeccion({
                     </Button>
                   ) : null}
                   <Button className="rounded-full px-6" onClick={continuar}>
-                    {!resultado.correcto &&
-                    modo === 'repaso' &&
-                    (intentos[indice] ?? 0) < MAX_INTENTOS_REPASO - 1
+                    {!resultado.correcto && (intentos[indice] ?? 0) < MAX_INTENTOS_REPASO - 1
                       ? 'Volver a practicar'
                       : 'Continuar'}
                   </Button>

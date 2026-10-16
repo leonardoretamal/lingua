@@ -2,6 +2,7 @@
 
 import type { MensajeConversacion, MetadataProveedorIa, ResultadoLlamadaIa } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
+import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
 import { EstadoCarga } from '@lingua/ui/components/estado-carga'
 import { EstadoError } from '@lingua/ui/components/estado-error'
@@ -33,6 +34,7 @@ import {
   construirContextoLlamadaLeccion,
   contarIntercambiosLlamada,
   historialParaLlamada,
+  textoTranscripcionLlamada,
 } from '@/lib/llamada-leccion'
 import type { FaseLlamada } from '@/lib/llamada-fase'
 import { guardarProgresoLlamada } from '@/lib/progreso-cliente'
@@ -318,6 +320,28 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     void pedirVeredicto()
   }
 
+  // La transcripción acumulada se ofrece al cierre junto al veredicto, para
+  // releerla o copiarla entera al portapapeles.
+  async function copiarTranscripcion() {
+    const texto = textoTranscripcionLlamada(mensajes)
+
+    try {
+      await navigator.clipboard.writeText(texto)
+      toast.add({
+        title: 'Transcripción copiada',
+        description: 'Ya puedes pegarla donde quieras para repasarla.',
+        type: 'success',
+      })
+    } catch (excepcion) {
+      toast.add({
+        title: 'No se pudo copiar la transcripción',
+        description:
+          excepcion instanceof Error ? excepcion.message : 'Inténtalo de nuevo en un momento.',
+        type: 'error',
+      })
+    }
+  }
+
   // Al llegar al tope la llamada se cierra sola con el veredicto. El ref evita
   // pedirlo dos veces con el modo estricto.
   useEffect(() => {
@@ -582,6 +606,39 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
             </Button>
           </div>
           {guardando ? <EstadoCarga titulo="Guardando tu progreso" /> : null}
+          <div className="flex flex-col gap-2 border-t border-border pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                Transcripción de la llamada
+              </p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-full"
+                onClick={() => void copiarTranscripcion()}
+              >
+                Copiar transcripción
+              </Button>
+            </div>
+            <ol className="flex max-h-72 flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-card p-4">
+              {mensajes.map((mensaje) => (
+                <li key={mensaje.id} className="flex flex-col gap-0.5 text-sm">
+                  <span className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                    {mensaje.rol === 'asistente' ? 'La otra persona' : 'Tú'}
+                  </span>
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="font-sans font-medium">{mensaje.coreano}</span>
+                    {mensaje.rol === 'asistente' ? (
+                      <BotonAudio texto={mensaje.coreano} etiqueta="Reproducir turno" />
+                    ) : null}
+                  </span>
+                  {mensaje.traduccion ? (
+                    <span className="text-muted-foreground">{mensaje.traduccion}</span>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       ) : (
         <div className="flex flex-col gap-3">

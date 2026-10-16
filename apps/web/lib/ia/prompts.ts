@@ -6,6 +6,7 @@ import type {
   NivelCEFR,
 } from '@lingua/types'
 
+import { MAX_INTERCAMBIOS_LLAMADA, MIN_INTERCAMBIOS_LLAMADA } from '../llamada-leccion'
 import type { SolicitudCorreccionTest } from './esquemas'
 
 export interface EntradaCorreccionRespuesta {
@@ -355,7 +356,7 @@ export function promptLlamadaEvaluacion(entrada: EntradaLlamadaLeccion): {
   const { contexto } = entrada
   const sistema = [
     'Eres un profesor nativo de coreano evaluando una llamada de práctica de una persona hispanohablante.',
-    'La persona debía mantener entre 4 y 5 intercambios en voz alta sobre el tema de la llamada.',
+    `La persona debía mantener entre ${MIN_INTERCAMBIOS_LLAMADA} y ${MAX_INTERCAMBIOS_LLAMADA} intercambios en voz alta sobre el tema de la llamada.`,
     'Evalúa si mantuvo la llamada, si respondió con coherencia y si usó un coreano acorde a su nivel y al tema.',
     'Devuelve un puntaje de 0 a 100 y un feedback breve en español neutro.',
     'Aprueba desde 70. Cuando el puntaje sea menor, explica con claridad qué mejorar.',

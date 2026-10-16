@@ -10,65 +10,130 @@ import { redirect } from 'next/navigation'
 
 import { ReproductorLeccion } from '@/components/lecciones/reproductor-leccion'
 import type { LeccionCompleta } from '@/lib/lecciones'
-import { obtenerEjerciciosParaRepaso } from '@/lib/progreso'
+import {
+  contarErroresPendientes,
+  obtenerEjerciciosParaErrores,
+  obtenerEjerciciosParaRepaso,
+} from '@/lib/progreso'
 import { obtenerSesion } from '@/lib/sesion'
+
+import { SeccionErrores } from './seccion-errores'
 
 export const metadata: Metadata = {
   title: 'Repasos',
 }
 
-export default async function PaginaRepasos() {
+export default async function PaginaRepasos({
+  searchParams,
+}: {
+  searchParams: Promise<{ sesion?: string }>
+}) {
   const sesion = await obtenerSesion()
 
   if (!sesion) {
     redirect('/iniciar-sesion')
   }
 
-  const { ejercicios, nivelCefr } = await obtenerEjerciciosParaRepaso(
-    sesion.user.id,
-    LIMITE_REPASOS_SESION,
-  )
+  const { sesion: sesionElegida } = await searchParams
 
-  if (ejercicios.length === 0) {
-    return (
-      <div className="flex min-h-dvh items-center justify-center px-6 py-12">
-        <Revelar className="w-full max-w-md">
-          <Card className="flex flex-col items-center gap-5 rounded-xl border-border p-6 text-center shadow-sm ring-0">
-            <span className="text-xs font-semibold tracking-wide text-primary uppercase">
-              Repasos
-            </span>
-            <EstadoVacio
-              titulo="No tienes repasos pendientes"
-              descripcion="Cuando toque repasar tus tarjetas, aparecerán aquí."
-              icono={<RepeatIcon aria-hidden="true" />}
-            />
-            <Button
-              className="w-full rounded-full active:scale-[0.98]"
-              nativeButton={false}
-              render={<Link href="/panel" />}
-            >
-              Volver al panel
-            </Button>
-          </Card>
-        </Revelar>
-      </div>
+  if (sesionElegida === 'errores') {
+    const { ejercicios, nivelCefr } = await obtenerEjerciciosParaErrores(
+      sesion.user.id,
+      LIMITE_REPASOS_SESION,
     )
+
+    if (ejercicios.length === 0) {
+      redirect('/repasos')
+    }
+
+    const leccion: LeccionCompleta = {
+      id: 'errores',
+      titulo: 'Práctica de errores',
+      slug: 'errores',
+      dificultad: 1,
+      tipo: 'estandar',
+      nivelCefr,
+      topikLevel: 1,
+      cursoTitulo: 'Errores',
+      unidadTitulo: 'Bandeja de errores',
+      ejercicios,
+      regla: null,
+      siguiente: null,
+    }
+
+    return <ReproductorLeccion leccion={leccion} modo="repaso" />
   }
 
-  const leccion: LeccionCompleta = {
-    id: 'repaso',
-    titulo: 'Repaso del día',
-    slug: 'repaso',
-    dificultad: 1,
-    tipo: 'estandar',
-    nivelCefr,
-    topikLevel: 1,
-    cursoTitulo: 'Repaso',
-    unidadTitulo: 'Repaso',
-    ejercicios,
-    regla: null,
-    siguiente: null,
+  const [{ ejercicios, nivelCefr }, erroresPendientes] = await Promise.all([
+    obtenerEjerciciosParaRepaso(sesion.user.id, LIMITE_REPASOS_SESION),
+    contarErroresPendientes(sesion.user.id),
+  ])
+
+  if (sesionElegida === 'repaso' || (ejercicios.length > 0 && erroresPendientes === 0)) {
+    const leccion: LeccionCompleta = {
+      id: 'repaso',
+      titulo: 'Repaso del día',
+      slug: 'repaso',
+      dificultad: 1,
+      tipo: 'estandar',
+      nivelCefr,
+      topikLevel: 1,
+      cursoTitulo: 'Repaso',
+      unidadTitulo: 'Repaso',
+      ejercicios,
+      regla: null,
+      siguiente: null,
+    }
+
+    return <ReproductorLeccion leccion={leccion} modo="repaso" />
   }
 
-  return <ReproductorLeccion leccion={leccion} modo="repaso" />
+  return (
+    <div className="flex min-h-dvh items-center justify-center px-6 py-12">
+      <Revelar className="w-full max-w-md">
+        <div className="flex flex-col gap-4">
+          {ejercicios.length === 0 ? (
+            <Card className="flex flex-col items-center gap-5 rounded-xl border-border p-6 text-center shadow-sm ring-0">
+              <span className="text-xs font-semibold tracking-wide text-primary uppercase">
+                Repasos
+              </span>
+              <EstadoVacio
+                titulo="No tienes repasos pendientes"
+                descripcion="Cuando toque repasar tus tarjetas, aparecerán aquí."
+                icono={<RepeatIcon aria-hidden="true" />}
+              />
+              <Button
+                className="w-full rounded-full active:scale-[0.98]"
+                nativeButton={false}
+                render={<Link href="/panel" />}
+              >
+                Volver al panel
+              </Button>
+            </Card>
+          ) : (
+            <Card className="flex flex-col items-center gap-5 rounded-xl border-border p-6 text-center shadow-sm ring-0">
+              <span className="text-xs font-semibold tracking-wide text-primary uppercase">
+                Repasos
+              </span>
+              <h1 className="font-display text-2xl leading-tight font-semibold tracking-tight">
+                ¿Qué quieres practicar?
+              </h1>
+              <p className="text-sm text-balance text-muted-foreground">
+                Tienes {ejercicios.length} tarjetas listas para repasar. También puedes practicar
+                tus errores pendientes.
+              </p>
+              <Button
+                className="w-full rounded-full active:scale-[0.98]"
+                nativeButton={false}
+                render={<Link href="/repasos?sesion=repaso" />}
+              >
+                Empezar repaso del día
+              </Button>
+            </Card>
+          )}
+          {erroresPendientes > 0 ? <SeccionErrores total={erroresPendientes} /> : null}
+        </div>
+      </Revelar>
+    </div>
+  )
 }
