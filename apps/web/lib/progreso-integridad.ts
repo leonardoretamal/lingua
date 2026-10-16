@@ -6,7 +6,7 @@ export const UMBRAL_APROBACION_PRUEBA_NIVEL = 80
 
 // Puntaje minimo para completar una leccion regular. La voz ya se recalcula
 // en el servidor; este umbral se aplica al promedio de todos los ejercicios.
-export const UMBRAL_APROBACION_LECCION = 80
+export const UMBRAL_APROBACION_LECCION = 60
 
 // Como confia el servidor en cada tipo de ejercicio: los locales y los de voz
 // se recomputan desde el valor enviado con los mismos correctores que el
