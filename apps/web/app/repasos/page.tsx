@@ -13,7 +13,7 @@ import type { LeccionCompleta } from '@/lib/lecciones'
 import {
   contarErroresPendientes,
   obtenerEjerciciosParaErrores,
-  obtenerEjerciciosParaRepaso,
+  obtenerEjerciciosParaSesion,
 } from '@/lib/progreso'
 import { obtenerSesion } from '@/lib/sesion'
 
@@ -65,11 +65,11 @@ export default async function PaginaRepasos({
   }
 
   const [{ ejercicios, nivelCefr }, erroresPendientes] = await Promise.all([
-    obtenerEjerciciosParaRepaso(sesion.user.id, LIMITE_REPASOS_SESION),
+    obtenerEjerciciosParaSesion(sesion.user.id, LIMITE_REPASOS_SESION),
     contarErroresPendientes(sesion.user.id),
   ])
 
-  if (sesionElegida === 'repaso' || (ejercicios.length > 0 && erroresPendientes === 0)) {
+  if (sesionElegida === 'repaso' || ejercicios.length > 0) {
     const leccion: LeccionCompleta = {
       id: 'repaso',
       titulo: 'Repaso del día',

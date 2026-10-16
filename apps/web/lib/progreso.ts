@@ -1019,6 +1019,92 @@ export async function obtenerEjerciciosParaErrores(
   return { ejercicios: ejerciciosError, nivelCefr }
 }
 
+// Sesion combinada: repaso del dia (tarjetas SM-2 vencidas) mas practica de
+// errores (bandeja pendiente). Los errores van primero porque son mas urgentes,
+// seguidos de las tarjetas de repaso. Se guarda igual que el repaso.
+export async function obtenerEjerciciosParaSesion(
+  usuarioId: string,
+  limite: number,
+): Promise<RepasoPendiente> {
+  const baseDeDatos = obtenerBaseDeDatos()
+  const ahora = new Date()
+
+  const [pendientesRepaso, bandejaErrores] = await Promise.all([
+    baseDeDatos
+      .select({ exerciseId: reviewCards.exerciseId })
+      .from(reviewCards)
+      .where(and(eq(reviewCards.userId, usuarioId), lte(reviewCards.nextReview, ahora)))
+      .orderBy(desc(reviewCards.failureCount), reviewCards.nextReview)
+      .limit(limite),
+    baseDeDatos
+      .select({ exerciseId: userMistakes.exerciseId })
+      .from(userMistakes)
+      .where(
+        and(
+          eq(userMistakes.userId, usuarioId),
+          isNull(userMistakes.deletedAt),
+          ne(userMistakes.estado, 'resuelto'),
+        ),
+      )
+      .orderBy(desc(userMistakes.intentos), userMistakes.createdAt)
+      .limit(limite),
+  ])
+
+  // Errores primero, luego repaso. Sin duplicados (si un ejercicio esta en
+  // ambas listas, solo aparece una vez).
+  const idsErrores = new Set(bandejaErrores.map((fila) => fila.exerciseId))
+  const idsUnicos: string[] = []
+  const vistos = new Set<string>()
+
+  for (const id of idsErrores) {
+    idsUnicos.push(id)
+    vistos.add(id)
+  }
+
+  for (const pendiente of pendientesRepaso) {
+    if (!vistos.has(pendiente.exerciseId)) {
+      idsUnicos.push(pendiente.exerciseId)
+      vistos.add(pendiente.exerciseId)
+    }
+  }
+
+  if (idsUnicos.length === 0) {
+    return { ejercicios: [], nivelCefr: 'A1' }
+  }
+
+  const filas = await baseDeDatos
+    .select({
+      id: exercises.id,
+      tipo: exercises.tipo,
+      orden: exercises.orden,
+      payload: exercises.payload,
+      cefrLevel: exercises.cefrLevel,
+    })
+    .from(exercises)
+    .where(inArray(exercises.id, idsUnicos))
+
+  const porId = new Map(filas.map((fila) => [fila.id, fila]))
+  const ejerciciosSesion: EjercicioReproducible[] = []
+  let nivelCefr: NivelCEFR = 'A1'
+
+  for (const id of idsUnicos) {
+    const fila = porId.get(id)
+
+    if (!fila) {
+      continue
+    }
+
+    const ejercicio = construirEjercicio(fila)
+
+    if (ejercicio) {
+      ejerciciosSesion.push(ejercicio)
+      nivelCefr = fila.cefrLevel
+    }
+  }
+
+  return { ejercicios: ejerciciosSesion, nivelCefr }
+}
+
 // Conteo de la bandeja para la seccion de /repasos.
 export async function contarErroresPendientes(usuarioId: string): Promise<number> {
   const baseDeDatos = obtenerBaseDeDatos()
