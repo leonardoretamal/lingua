@@ -7,6 +7,7 @@ import type {
   PayloadEscribirCoreano,
   ValorTexto,
 } from '@lingua/types'
+import { HintEjercicio } from '@lingua/ui/components/hint-ejercicio'
 import { Input } from '@lingua/ui/components/input'
 import { InfoIcon } from 'lucide-react'
 
@@ -34,7 +35,7 @@ function Encabezado(props: PropsEjercicioTextoIa) {
             {props.payload.espanol}
           </p>
           {props.payload.pista ? (
-            <p className="text-sm text-muted-foreground">Pista: {props.payload.pista}</p>
+            <HintEjercicio hint={{ tipo: 'pista', texto: props.payload.pista }} />
           ) : null}
         </div>
       )

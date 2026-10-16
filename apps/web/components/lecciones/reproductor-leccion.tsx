@@ -35,6 +35,7 @@ import {
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { HintEjercicio } from '@lingua/ui/components/hint-ejercicio'
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { esLeccionChat } from '@/lib/chat-leccion'
 import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from '@/lib/correctores'
@@ -952,9 +953,10 @@ export function ReproductorLeccion({
                       <p className="text-xs">Regla aplicada: {detalle.datos.grammarRuleApplied}</p>
                     ) : null}
                     {detalle.datos.nextHint ? (
-                      <p className="text-xs text-muted-foreground">
-                        Pista: {detalle.datos.nextHint}
-                      </p>
+                      <HintEjercicio
+                        hint={{ tipo: 'pista', texto: detalle.datos.nextHint }}
+                        className="text-xs"
+                      />
                     ) : null}
                     {metadata ? (
                       <EtiquetaProveedorIa metadata={metadata} className="self-start" />
@@ -994,9 +996,11 @@ export function ReproductorLeccion({
                     {cargandoDiagnostico ? (
                       <p className="text-muted-foreground">Analizando tu error...</p>
                     ) : diagnostico ? (
-                      <div className="flex flex-col gap-1">
-                        <p className="font-medium text-foreground">{diagnostico.diagnostico}</p>
-                        <p className="text-muted-foreground">{diagnostico.pista}</p>
+                      <div className="flex flex-col gap-2">
+                        <p className="text-sm font-medium text-foreground">
+                          {diagnostico.diagnostico}
+                        </p>
+                        <HintEjercicio hint={{ tipo: 'pista', texto: diagnostico.pista }} />
                       </div>
                     ) : null}
                   </div>

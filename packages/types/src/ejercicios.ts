@@ -219,3 +219,10 @@ export interface ResultadoEjercicio {
   puntaje: number
   explicacion?: string
 }
+
+export type TipoHint = 'pista' | 'explicacion' | 'ejemplo' | 'regla'
+
+export interface HintEjercicio {
+  tipo: TipoHint
+  texto: string
+}
