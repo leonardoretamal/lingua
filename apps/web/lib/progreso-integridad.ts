@@ -4,6 +4,10 @@ import type { TipoEjercicio } from '@lingua/types'
 // lecciones de chat y de llamada usan su propio umbral de 70.
 export const UMBRAL_APROBACION_PRUEBA_NIVEL = 80
 
+// Puntaje minimo para completar una leccion regular. La voz ya se recalcula
+// en el servidor; este umbral se aplica al promedio de todos los ejercicios.
+export const UMBRAL_APROBACION_LECCION = 80
+
 // Como confia el servidor en cada tipo de ejercicio: los locales y los de voz
 // se recomputan desde el valor enviado con los mismos correctores que el
 // navegador, y sin valor valido el puntaje es 0; los de IA conservan el
@@ -61,15 +65,15 @@ export function validarConjuntoCompleto(idsLeccion: string[], idsEnviados: strin
   return true
 }
 
-// Solo la prueba de nivel exige umbral: 80 o mas. Las demas lecciones se
-// completan con cualquier promedio y las de chat o llamada usan su umbral de
-// 70 en su propio modo.
+// Tanto la prueba de nivel como las lecciones regulares exigen 80 o mas de
+// promedio. Las lecciones de chat y de llamada usan su umbral de 70 en su
+// propio modo.
 export function pruebaNivelAprobada(tipoLeccion: string, promedio: number): boolean {
-  if (tipoLeccion !== 'prueba-nivel') {
-    return true
+  if (tipoLeccion === 'prueba-nivel') {
+    return promedio >= UMBRAL_APROBACION_PRUEBA_NIVEL
   }
 
-  return promedio >= UMBRAL_APROBACION_PRUEBA_NIVEL
+  return promedio >= UMBRAL_APROBACION_LECCION
 }
 
 export interface LeccionOrdenada {
