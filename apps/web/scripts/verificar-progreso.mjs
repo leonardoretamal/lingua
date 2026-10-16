@@ -249,12 +249,13 @@ comprobar(
   'la lección de un ejercicio cuenta bien',
 )
 
-// 3. El umbral 80 es solo para la prueba de nivel.
+// 3. Umbral: 80 para prueba de nivel, 60 para lecciones regulares.
 comprobar(pruebaNivelAprobada('prueba-nivel', 80) === true, 'la prueba con 80 aprueba')
 comprobar(pruebaNivelAprobada('prueba-nivel', 79) === false, 'la prueba con 79 no aprueba')
 comprobar(pruebaNivelAprobada('prueba-nivel', 0) === false, 'la prueba con 0 no aprueba')
-comprobar(pruebaNivelAprobada('estandar', 0) === true, 'la lección normal no exige umbral')
-comprobar(pruebaNivelAprobada('gramatica', 50) === true, 'la gramática no exige umbral')
+comprobar(pruebaNivelAprobada('estandar', 60) === true, 'la lección normal aprueba con 60')
+comprobar(pruebaNivelAprobada('estandar', 59) === false, 'la lección normal no aprueba con 59')
+comprobar(pruebaNivelAprobada('gramatica', 60) === true, 'la gramática aprueba con 60')
 
 // El modo lección no cierra chat ni llamada, que usan su veredicto de 70.
 comprobar(puedeCerrarPorModoLeccion('estandar') === true, 'la estándar cierra por modo lección')
