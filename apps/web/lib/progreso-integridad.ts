@@ -65,6 +65,13 @@ export function validarConjuntoCompleto(idsLeccion: string[], idsEnviados: strin
   return true
 }
 
+// La presentacion es informativa (no se responde ni se aprueba) y el cliente
+// nunca la envia. Se excluye del conjunto exigido y del puntaje para que la
+// validacion de "conjunto completo" no la reclame.
+export function ejerciciosCalificables<T extends { tipo: string }>(ejercicios: T[]): T[] {
+  return ejercicios.filter((ejercicio) => ejercicio.tipo !== 'presentacion')
+}
+
 // Tanto la prueba de nivel como las lecciones regulares exigen 80 o mas de
 // promedio. Las lecciones de chat y de llamada usan su umbral de 70 en su
 // propio modo.
