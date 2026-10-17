@@ -28,6 +28,7 @@ import type {
   ResumenProgreso,
 } from './progreso-esquemas'
 import {
+  ejerciciosCalificables,
   ordenarParaCandado,
   predecesorasPendientes,
   pruebaNivelAprobada,
@@ -518,8 +519,9 @@ export async function registrarLeccionCompletada(
   }
 
   const resumen = await baseDeDatos.transaction(async (tx) => {
-    // Se traen todos los ejercicios de la leccion: el conjunto enviado debe
-    // ser exactamente este, sin faltantes ni sobrantes.
+    // Se traen todos los ejercicios de la leccion. Las presentaciones no se
+    // responden ni se envian desde el cliente, asi que se excluyen del conjunto
+    // exigido y del puntaje (calificables).
     const filasEjercicios = await tx
       .select({
         id: exercises.id,
@@ -531,21 +533,29 @@ export async function registrarLeccionCompletada(
       .from(exercises)
       .where(eq(exercises.lessonId, leccion.id))
 
-    const idsLeccion = filasEjercicios.map((ejercicio) => ejercicio.id)
-    const idsEnviados = resultados.map((resultado) => resultado.ejercicioId)
+    const calificables = ejerciciosCalificables(filasEjercicios)
+    const idsPresentacion = new Set(
+      filasEjercicios
+        .filter((ejercicio) => ejercicio.tipo === 'presentacion')
+        .map((ejercicio) => ejercicio.id),
+    )
+    const idsLeccion = calificables.map((ejercicio) => ejercicio.id)
+    const idsEnviados = resultados
+      .map((resultado) => resultado.ejercicioId)
+      .filter((id) => !idsPresentacion.has(id))
 
     if (!validarConjuntoCompleto(idsLeccion, idsEnviados)) {
       return null
     }
 
-    const puntajePorId = calcularPuntajesPorEjercicio(filasEjercicios, resultados)
+    const puntajePorId = calcularPuntajesPorEjercicio(calificables, resultados)
     const promedio =
-      filasEjercicios.length > 0
+      calificables.length > 0
         ? Math.round(
-            filasEjercicios.reduce(
+            calificables.reduce(
               (suma, ejercicio) => suma + (puntajePorId.get(ejercicio.id) ?? 0),
               0,
-            ) / filasEjercicios.length,
+            ) / calificables.length,
           )
         : 0
 
@@ -566,7 +576,7 @@ export async function registrarLeccionCompletada(
     let xpOtorgado = 0
 
     if (primeraVez) {
-      for (const ejercicio of filasEjercicios) {
+      for (const ejercicio of calificables) {
         xpOtorgado += calcularXpEjercicio(ejercicio.difficulty, puntajePorId.get(ejercicio.id) ?? 0)
       }
 
@@ -590,13 +600,13 @@ export async function registrarLeccionCompletada(
     const tarjetasActualizadas = await actualizarTarjetasRepaso(
       tx,
       usuarioId,
-      filasEjercicios,
+      calificables,
       puntajePorId,
     )
     await actualizarBandejaDeErrores(
       tx,
       usuarioId,
-      filasEjercicios.map((ejercicio) => ({ id: ejercicio.id, lessonId: leccion.id })),
+      calificables.map((ejercicio) => ({ id: ejercicio.id, lessonId: leccion.id })),
       puntajePorId,
       leccion.tipo === 'prueba-nivel' ? 'prueba' : 'leccion',
     )

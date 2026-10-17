@@ -11,6 +11,7 @@ import { corregirEjercicio, corregirVoz, esEjercicioLocal } from '../lib/correct
 import {
   UMBRAL_APROBACION_PRUEBA_NIVEL,
   claseEjercicioServidor,
+  ejerciciosCalificables,
   ordenarParaCandado,
   predecesorasPendientes,
   pruebaNivelAprobada,
@@ -248,6 +249,41 @@ comprobar(
   validarConjuntoCompleto(['unico'], ['unico']) === true,
   'la lección de un ejercicio cuenta bien',
 )
+
+// Regresion 17/10/2026: las presentaciones no se envian desde el cliente y no
+// deben exigirse en el conjunto ni contar en el promedio.
+const filasEstandar = [
+  { id: 'p1', tipo: 'presentacion' },
+  { id: 'p2', tipo: 'presentacion' },
+  { id: 'e1', tipo: 'escuchar-elegir' },
+  { id: 'e2', tipo: 'test-mixto' },
+]
+const calificables = ejerciciosCalificables(filasEstandar)
+
+comprobar(calificables.length === 2, 'la presentacion se excluye del conjunto calificable')
+comprobar(
+  calificables.every((fila) => fila.tipo !== 'presentacion'),
+  'ninguna presentacion queda en el conjunto calificable',
+)
+comprobar(
+  validarConjuntoCompleto(
+    calificables.map((fila) => fila.id),
+    ['e1', 'e2'],
+  ) === true,
+  'una leccion con presentaciones cierra con sus ejercicios calificables',
+)
+comprobar(
+  validarConjuntoCompleto(
+    calificables.map((fila) => fila.id),
+    ['e1'],
+  ) === false,
+  'si falta un ejercicio calificable la leccion no cierra',
+)
+comprobar(
+  ejerciciosCalificables([{ id: 'e1', tipo: 'gramatica' }]).length === 1,
+  'sin presentaciones el conjunto no cambia',
+)
+comprobar(ejerciciosCalificables([]).length === 0, 'el conjunto vacio sigue vacio')
 
 // 3. Umbral: 80 para prueba de nivel, 60 para lecciones regulares.
 comprobar(pruebaNivelAprobada('prueba-nivel', 80) === true, 'la prueba con 80 aprueba')
