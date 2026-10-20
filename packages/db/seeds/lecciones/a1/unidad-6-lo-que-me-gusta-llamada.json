@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "lo-que-me-gusta-llamada",
-      "titulo": "Llamada: Lo que me gusta",
-      "dificultad": 2,
+      "titulo": "Llamada: Recomendar una afición",
+      "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
         {
           "tipo": "llamada",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Lo que me gusta",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Recomendar una afición",
+            "situacion": "Llamas a un amigo para recomendarle una actividad.",
             "apertura": {
-              "coreano": "커피를 좋아해요.",
-              "romanizacion": "keopireul joahaeyo.",
-              "traduccion": "Me gusta el café."
+              "coreano": "여보세요? 뭐 하고 있어요?",
+              "romanizacion": "yeoboseyo? mwo hago isseoyo?",
+              "traduccion": "¿Diga? ¿Qué estás haciendo?"
             },
             "minimoIntercambios": 5
-          }
+          },
+          "orden": 1
         }
       ]
     }

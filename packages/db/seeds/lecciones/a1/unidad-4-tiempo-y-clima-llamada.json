@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "tiempo-y-clima-llamada",
-      "titulo": "Llamada: Hora y clima",
+      "titulo": "Llamada: Preguntar el clima",
       "dificultad": 2,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
         {
           "tipo": "llamada",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Hora y clima",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Preguntar el clima",
+            "situacion": "Llamas a un amigo para preguntar cómo está el clima en su ciudad.",
             "apertura": {
-              "coreano": "지금 몇 시예요?",
-              "romanizacion": "jigeum myeot siyeyo?",
-              "traduccion": "¿Qué hora es ahora?"
+              "coreano": "여보세요? 거기 날씨가 어때요?",
+              "romanizacion": "yeoboseyo? geogi nalssiga eottaeyo?",
+              "traduccion": "¿Diga? ¿Cómo está el clima allá?"
             },
             "minimoIntercambios": 5
-          }
+          },
+          "orden": 1
         }
       ]
     }

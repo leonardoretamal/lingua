@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "먹고 보니 정말 매웠어요.",
-            "romanizacion": "meokgo boni jeongmal maewosseoyo",
-            "traduccion": "Al comerlo, me di cuenta de que era muy picante.",
-            "nota": "-고 보니 = al hacerlo y ver.",
+            "coreano": "먹고 보니 간이 조금 싱거웠어요.",
+            "romanizacion": "meokgo boni gani jogeum singeowosseoyo",
+            "traduccion": "Al comerlo, me di cuenta de que estaba un poco soso.",
+            "nota": "-고 보니 expone un descubrimiento posterior a la acción.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "만들고 보니 쉬웠어요.",
-            "romanizacion": "mandeulgo boni swiwosseoyo",
-            "traduccion": "Al hacerlo, resultó fácil.",
-            "nota": "만들다 + -고 보니.",
+            "coreano": "양념을 넣고 보니 냄새가 훨씬 좋아졌어요.",
+            "romanizacion": "yangnyeomeul neoko boni naemsaega hwolssin joajyeosseoyo",
+            "traduccion": "Al echar el condimento, el olor mejoró mucho.",
+            "nota": "양념 es el condimento; 냄새, el olor.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "사고 보니 필요 없는 물건이었어요.",
-            "romanizacion": "sago boni pillyo eomneun mulgeonieosseoyo",
-            "traduccion": "Al comprarlo, me di cuenta de que no lo necesitaba.",
-            "nota": "Descubrimiento posterior.",
+            "coreano": "직접 만들어 보니 생각보다 간단했어요.",
+            "romanizacion": "jikjeop mandeureo boni saenggakboda gandanhaesseoyo",
+            "traduccion": "Al hacerlo yo mismo, me di cuenta de que era más simple de lo que pensaba.",
+            "nota": "직접 es en persona; 간단하다, ser simple.",
             "formalidad": "formal"
           }
         },
@@ -51,10 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "듣고 보니 이해가 됐어요.",
-            "opciones": ["Al escucharlo, lo entendí.", "No entendí nada.", "Lo escuché dos veces."],
+            "coreano": "먹고 보니 생각보다 매웠어요.",
+            "opciones": [
+              "Al comerlo, me di cuenta de que era más picante de lo que pensaba.",
+              "No era picante en absoluto.",
+              "No lo probé."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "-고 보니 marca el descubrimiento."
+            "explicacion": "먹고 보니 introduce el descubrimiento al probar."
           }
         },
         {
@@ -62,10 +66,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "해 보고 보니 어렵지 않았어요.",
-            "opciones": ["Al intentarlo, no era difícil.", "Era imposible.", "No lo intenté."],
+            "coreano": "재료를 바꾸고 보니 맛이 달라졌어요.",
+            "opciones": [
+              "Al cambiar los ingredientes, el sabor cambió.",
+              "El sabor no cambió nada.",
+              "No cociné nada."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "La experiencia cambia la percepción."
+            "explicacion": "바꾸고 보니 presenta el resultado del cambio."
           }
         },
         {
@@ -76,30 +84,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "먹고 보니",
-                "romanizacion": "meokgo boni",
-                "espanol": "al comerlo"
+                "coreano": "양념",
+                "romanizacion": "yangnyeom",
+                "espanol": "condimento"
               },
               {
                 "id": "p2",
-                "coreano": "만들고 보니",
-                "romanizacion": "mandeulgo boni",
-                "espanol": "al hacerlo"
+                "coreano": "간",
+                "romanizacion": "gan",
+                "espanol": "sazón"
               },
               {
                 "id": "p3",
-                "coreano": "사고 보니",
-                "romanizacion": "sago boni",
-                "espanol": "al comprarlo"
+                "coreano": "싱겁다",
+                "romanizacion": "singeopda",
+                "espanol": "estar soso"
               },
               {
                 "id": "p4",
-                "coreano": "듣고 보니",
-                "romanizacion": "deutgo boni",
-                "espanol": "al escucharlo"
+                "coreano": "비법",
+                "romanizacion": "bibeop",
+                "espanol": "secreto"
               }
             ],
-            "explicacion": "Verbo + -고 보니."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Al darme cuenta: -고 보니."
           }
         },
         {
@@ -107,94 +115,176 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "먹고 ___ 정말 매웠어요.",
-            "traduccion": "Al comerlo, me di cuenta de que era muy picante.",
-            "respuesta": "보니",
-            "alternativas": ["보니"],
-            "explicacion": "-고 보니."
+            "oracionConHueco": "먹___ 보니 간이 조금 싱거웠어요.",
+            "traduccion": "Al comerlo, me di cuenta de que estaba un poco soso.",
+            "respuesta": "고",
+            "alternativas": ["고"],
+            "explicacion": "먹다 + -고 보니: 먹고 보니."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Al echar el condimento, el olor mejoró.",
+            "palabras": ["양념을", "넣고 보니", "냄새가", "좋아졌어요"],
+            "oracionCorrecta": "양념을 넣고 보니 냄새가 좋아졌어요.",
+            "explicacion": "La acción va antes del descubrimiento."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Al darme cuenta: -고 보니",
+            "reglaFormula": "verbo + -고 보니 = al hacerlo y ver, después de hacerlo me di cuenta",
+            "contexto": "Decir que al probarlo te diste cuenta de que era picante",
+            "palabras": ["먹고 보니", "생각보다", "매웠어요"],
+            "oracionCorrecta": "먹고 보니 생각보다 매웠어요.",
+            "explicacion": "먹다 + -고 보니."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "먹어고 보니 간이 싱거웠어요.",
+            "traduccion": "Al comerlo, me di cuenta de que estaba soso.",
+            "reglaNombre": "Al darme cuenta: -고 보니",
+            "reglaFormula": "verbo + -고 보니 = al hacerlo y ver, después de hacerlo me di cuenta",
+            "correccion": "먹고 보니 간이 싱거웠어요.",
+            "explicacion": "-고 se une a la raíz sin agregar 어: 먹고 보니."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Al hacerlo, resultó fácil.",
-            "coreano": "만들고 보니 쉬웠어요.",
-            "romanizacion": "mandeulgo boni swiwosseoyo",
-            "pista": "만들다 + -고 보니."
+            "espanol": "Al comerlo, me di cuenta de que estaba un poco soso.",
+            "coreano": "먹고 보니 간이 조금 싱거웠어요.",
+            "romanizacion": "meokgo boni gani jogeum singeowosseoyo",
+            "pista": "먹다 + -고 보니."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "양념을 넣고 보니 냄새가 훨씬 좋아졌어요.",
+            "romanizacion": "yangnyeomeul neoko boni naemsaega hwolssin joajyeosseoyo",
+            "traduccion": "Al echar el condimento, el olor mejoró mucho."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Cocinando kimchi",
-            "texto": "처음에는 김치 만들기가 어려워 보였어요.\n만들고 보니 생각보다 쉬웠어요.\n먹고 보니 정말 맛있었어요.",
-            "traduccion": "Al principio, hacer kimchi parecía difícil.\nAl hacerlo, resultó más fácil de lo esperado.\nAl comerlo, estaba realmente rico.",
+            "titulo": "El secreto de la receta",
+            "texto": "처음에는 김치를 집에서 만들기 어려울 것 같았어요. 그래서 인터넷에서 가장 쉬운 조리법을 찾아서 따라 했어요. 양념을 넣고 보니 냄새가 정말 좋았어요. 하루 뒤에 먹어 보니 간이 조금 싱거웠어요. 그래서 소금을 조금 더 넣고 다시 기다렸어요. 이틀 뒤에 먹고 보니 맛이 훨씬 깊어졌어요. 요리의 비법은 좋은 재료보다 기다림이라는 것을 알게 됐어요. 다음에는 매운 양념도 넣어 볼 생각이에요. 가족들은 제가 만든 김치를 맛있게 먹었어요. 저는 다음에는 양념 비율을 기록해 두려고 해요. 그래야 나중에 같은 맛을 다시 만들 수 있어요. 요리는 생각보다 인내가 필요한 일이었어요.",
+            "traduccion": "Al principio me parecía difícil hacer kimchi en casa. Así que busqué en internet la receta más fácil y la seguí. Al echar el condimento, el olor era realmente bueno. Al probarlo un día después, me di cuenta de que estaba un poco soso. Por eso añadí un poco más de sal y esperé de nuevo. Al probarlo dos días después, el sabor se había vuelto mucho más profundo. Descubrí que el secreto de la cocina es la espera más que los buenos ingredientes. La próxima vez pienso añadir también un condimento picante. Mi familia comió con gusto el kimchi que preparé. La próxima vez pienso anotar la proporción de los condimentos. Así podré volver a conseguir el mismo sabor más adelante. Cocinar resultó ser un trabajo que requiere más paciencia de lo que pensaba.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cómo parecía hacer kimchi al principio?",
-                "opciones": ["Difícil", "Fácil", "Divertido"],
+                "enunciado": "¿Qué le parecía difícil al principio?",
+                "opciones": [
+                  "Hacer kimchi en casa",
+                  "Comprar ingredientes",
+                  "Encontrar una receta"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 어려워 보였어요."
+                "explicacion": "Dice 김치를 집에서 만들기 어려울 것 같았어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Cómo resultó al hacerlo?",
-                "opciones": ["Más fácil de lo esperado", "Imposible", "Aburrido"],
+                "enunciado": "¿Qué le faltaba al probarlo al día siguiente?",
+                "opciones": ["Sazón", "Olor", "Color"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 만들고 보니 쉬웠어요."
+                "explicacion": "Dice 간이 조금 싱거웠어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cuál es el secreto según el texto?",
+                "opciones": ["La espera", "El fuego alto", "Los utensilios"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 요리의 비법은 기다림이라는 것을 알게 됐어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -고 보니.",
+            "instrucciones": "Repasa Al darme cuenta: -고 보니 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 먹고 보니 정말 매웠어요?",
+                "enunciado": "¿Qué significa 먹고 보니 간이 조금 싱거웠어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Al comerlo, me di cuenta de que era muy picante.",
-                  "Sabía que era picante.",
-                  "No lo probé."
+                  "Al comerlo, me di cuenta de que estaba un poco soso.",
+                  "Antes de comerlo, ya sabía que estaba soso.",
+                  "No lo probé porque estaba soso."
                 ],
-                "respuesta": "Al comerlo, me di cuenta de que era muy picante.",
-                "explicacion": "Descubrimiento al hacer."
+                "respuesta": "Al comerlo, me di cuenta de que estaba un poco soso.",
+                "explicacion": "-고 보니 marca el descubrimiento posterior."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 만들___ 보니 쉬웠어요",
+                "enunciado": "Completa: 먹___ 보니 간이 조금 싱거웠어요",
                 "tipo": "escribir",
                 "respuesta": "고",
-                "explicacion": "만들다 + -고 보니."
+                "explicacion": "먹다 + -고 보니."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Al comprarlo, me di cuenta de que no lo necesitaba en coreano",
-                "tipo": "escribir",
-                "respuesta": "사고 보니 필요 없는 물건이었어요.",
-                "explicacion": "사다 + -고 보니."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "듣고 보니 이해가 됐어요.",
-                  "듣고 본니 이해가 됐어요.",
-                  "듣고 보니 이해가 됐어요."
+                  "먹고 보니 생각보다 매웠어요.",
+                  "먹어고 보니 생각보다 매웠어요.",
+                  "먹고 보니가 생각보다 매웠어요."
                 ],
-                "respuesta": "듣고 보니 이해가 됐어요.",
-                "explicacion": "-고 보니."
+                "respuesta": "먹고 보니 생각보다 매웠어요.",
+                "explicacion": "-고 se une directamente a la raíz."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Al comerlo, me di cuenta de que estaba un poco soso.",
+                "tipo": "escribir",
+                "respuesta": "먹고 보니 간이 조금 싱거웠어요.",
+                "explicacion": "먹다 + -고 보니."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 양념을 넣고 보니 냄새가 훨씬 좋아졌어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Al echar el condimento, el olor mejoró mucho.",
+                  "El olor empeoró después de echar el condimento.",
+                  "No había condimento en la cocina."
+                ],
+                "respuesta": "Al echar el condimento, el olor mejoró mucho.",
+                "explicacion": "훨씬 refuerza la diferencia."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 인기 있다더니 생각보다 조용했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decían que era popular, pero estaba más tranquilo de lo que pensaba.",
+                  "Era popular y estaba lleno de gente.",
+                  "No era popular y estaba vacío."
+                ],
+                "respuesta": "Decían que era popular, pero estaba más tranquilo de lo que pensaba.",
+                "explicacion": "Repaso de -다더니: expectativa frente a realidad."
               }
             ]
           }
@@ -214,10 +304,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "계속 공부하다 보면 잘하게 돼요.",
-            "romanizacion": "gyesok gongbuhada bomyeon jalhage dwaeyo",
-            "traduccion": "Si sigues estudiando, con el tiempo lo harás bien.",
-            "nota": "-다 보면 = si sigues haciendo.",
+            "coreano": "요리를 계속 하다 보면 솜씨가 늘어요.",
+            "romanizacion": "yorireul gyesok hada bomyeon somssiga neureoyo",
+            "traduccion": "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+            "nota": "-다 보면 indica un resultado que aparece tras repetir una acción.",
             "formalidad": "formal"
           }
         },
@@ -226,10 +316,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "매일 연습하다 보면 늘어요.",
-            "romanizacion": "maeil yeonseuphada bomyeon neureoyo",
-            "traduccion": "Si practicas todos los días, mejoras.",
-            "nota": "Resultado gradual por repetición.",
+            "coreano": "실패를 하다 보면 무엇이 문제인지 알게 돼요.",
+            "romanizacion": "silpaereul hada bomyeon mueosi munjerinji alge dwaeyo",
+            "traduccion": "A medida que fracasas, con el tiempo descubres cuál es el problema.",
+            "nota": "실패 es el fracaso; 문제, el problema.",
             "formalidad": "formal"
           }
         },
@@ -238,10 +328,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "살다 보면 좋은 일도 있어요.",
-            "romanizacion": "salda bomyeon joeun ildo isseoyo",
-            "traduccion": "Con el tiempo, también hay cosas buenas en la vida.",
-            "nota": "살다 + -다 보면.",
+            "coreano": "매일 연습하다 보면 차츰 자신감이 생겨요.",
+            "romanizacion": "maeil yeonseuphada bomyeon chachim jasingami saenggyeoyo",
+            "traduccion": "Si practicas todos los días, poco a poco nace la confianza.",
+            "nota": "차츰 significa poco a poco; 자신감, confianza.",
             "formalidad": "formal"
           }
         },
@@ -250,14 +340,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "만나다 보면 친해져요.",
+            "coreano": "자주 만들다 보면 요리 실력이 늘어요.",
             "opciones": [
-              "Con el tiempo, a fuerza de verse, uno se hace cercano.",
-              "Nunca se hacen cercanos.",
-              "Se conocieron una vez."
+              "Si cocinas seguido, con el tiempo tu habilidad mejora.",
+              "Aunque cocines seguido, nunca mejorarás.",
+              "Ya eres un chef famoso."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-다 보면 con resultado gradual."
+            "explicacion": "-다 보면 proyecta un resultado gradual."
           }
         },
         {
@@ -265,14 +355,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "요리하다 보면 실력이 늘어요.",
+            "coreano": "혼자 살다 보면 요리를 배우게 돼요.",
             "opciones": [
-              "Si cocinas, con el tiempo mejoras.",
-              "Cocinar no ayuda.",
-              "Es imposible cocinar."
+              "Si vives solo, con el tiempo aprendes a cocinar.",
+              "Si vives solo, nunca cocinas.",
+              "Vives con tu familia y no cocinas."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "La práctica trae mejora."
+            "explicacion": "살다 보면 indica el aprendizaje que llega con la experiencia."
           }
         },
         {
@@ -283,30 +373,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "공부하다 보면",
-                "romanizacion": "gongbuhada bomyeon",
-                "espanol": "si sigues estudiando"
+                "coreano": "연습",
+                "romanizacion": "yeonseup",
+                "espanol": "práctica"
               },
               {
                 "id": "p2",
-                "coreano": "연습하다 보면",
-                "romanizacion": "yeonseuphada bomyeon",
-                "espanol": "si sigues practicando"
+                "coreano": "실패",
+                "romanizacion": "silpae",
+                "espanol": "fracaso"
               },
               {
                 "id": "p3",
-                "coreano": "살다 보면",
-                "romanizacion": "salda bomyeon",
-                "espanol": "con el tiempo, viviendo"
+                "coreano": "솜씨",
+                "romanizacion": "somssi",
+                "espanol": "habilidad"
               },
               {
                 "id": "p4",
-                "coreano": "만나다 보면",
-                "romanizacion": "mannada bomyeon",
-                "espanol": "a fuerza de verse"
+                "coreano": "자신감",
+                "romanizacion": "jasingam",
+                "espanol": "confianza"
               }
             ],
-            "explicacion": "-다 보면 con verbos de acción."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Con el tiempo: -다 보면."
           }
         },
         {
@@ -314,94 +404,176 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "계속 공부하다 ___ 잘하게 돼요.",
-            "traduccion": "Si sigues estudiando, con el tiempo lo harás bien.",
-            "respuesta": "보면",
-            "alternativas": ["보면"],
-            "explicacion": "-다 보면."
+            "oracionConHueco": "요리를 계속 하___ 보면 솜씨가 늘어요.",
+            "traduccion": "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+            "respuesta": "다",
+            "alternativas": ["다"],
+            "explicacion": "하다 + -다 보면: 하다 보면."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Si practicas todos los días, poco a poco nace la confianza.",
+            "palabras": ["매일", "연습하다 보면", "차츰", "자신감이", "생겨요"],
+            "oracionCorrecta": "매일 연습하다 보면 차츰 자신감이 생겨요.",
+            "explicacion": "La acción repetida va antes del resultado."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Con el tiempo: -다 보면",
+            "reglaFormula": "verbo + -다 보면 = si sigues haciendo, con el tiempo",
+            "contexto": "Decir que si sigues practicando, con el tiempo dominarás la cocina",
+            "palabras": ["계속", "연습하다 보면", "요리를", "익히게 돼요"],
+            "oracionCorrecta": "계속 연습하다 보면 요리를 익히게 돼요.",
+            "explicacion": "연습하다 + -다 보면."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "요리를 하면 보면 솜씨가 늘어요.",
+            "traduccion": "Si sigues cocinando, tu habilidad mejora.",
+            "reglaNombre": "Con el tiempo: -다 보면",
+            "reglaFormula": "verbo + -다 보면 = si sigues haciendo, con el tiempo",
+            "correccion": "요리를 하다 보면 솜씨가 늘어요.",
+            "explicacion": "La forma fija es -다 보면, no -면 보면."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Si practicas todos los días, mejoras.",
-            "coreano": "매일 연습하다 보면 늘어요.",
-            "romanizacion": "maeil yeonseuphada bomyeon neureoyo",
-            "pista": "연습하다 + -다 보면."
+            "espanol": "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+            "coreano": "요리를 계속 하다 보면 솜씨가 늘어요.",
+            "romanizacion": "yorireul gyesok hada bomyeon somssiga neureoyo",
+            "pista": "하다 + -다 보면."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "매일 연습하다 보면 차츰 자신감이 생겨요.",
+            "romanizacion": "maeil yeonseuphada bomyeon chachim jasingami saenggyeoyo",
+            "traduccion": "Si practicas todos los días, poco a poco nace la confianza."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
             "titulo": "Aprender cocinando",
-            "texto": "처음에는 요리가 어려웠어요.\n그런데 요리하다 보면 실력이 늘어요.\n매일 하다 보면 누구나 잘하게 돼요.",
-            "traduccion": "Al principio cocinar era difícil.\nPero si cocinas, con el tiempo mejoras.\nSi lo haces todos los días, cualquiera termina haciéndolo bien.",
+            "texto": "작년까지 저는 라면만 끓일 수 있었어요. 이사한 뒤에 혼자 살다 보면 요리를 배우게 됐어요. 처음에는 재료를 너무 많이 사서 자주 버렸어요. 실패를 하다 보면 무엇이 문제인지 조금씩 알게 됐어요. 유튜브를 보면서 매일 한 가지씩 연습했어요. 차츰 손이 빨라지고 간도 맞기 시작했어요. 지금은 친구들에게 요리를 대접할 만큼 자신감이 생겼어요. 꾸준히 하다 보면 누구나 솜씨를 익힐 수 있어요. 친구들은 이제 제 요리를 먹으러 오겠다고 해요. 저는 간단한 조리법을 노트에 정리하고 있어요. 요리를 하면서 마음도 조금씩 편해졌어요. 앞으로는 새로운 요리에도 도전해 보고 싶어요.",
+            "traduccion": "Hasta el año pasado solo sabía preparar fideos instantáneos. Después de mudarme, al vivir solo, llegué a aprender a cocinar. Al principio compraba demasiados ingredientes y los tiraba a menudo. A medida que fracasaba, poco a poco descubría cuál era el problema. Viendo videos, practicaba un plato cada día. Poco a poco mis manos se volvieron más rápidas y empecé a acertar con la sazón. Ahora tengo la confianza suficiente para cocinar para mis amigos. Si uno sigue practicando, cualquiera puede dominar la habilidad. Mis amigos dicen que ahora vendrán a comer mi comida. Estoy ordenando recetas sencillas en un cuaderno. Cocinar también me ha tranquilizado poco a poco. En el futuro quiero atreverme con platos nuevos.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué pasa si sigues cocinando?",
-                "opciones": ["Mejoras", "Empeoras", "Nada"],
+                "enunciado": "¿Qué sabía cocinar antes?",
+                "opciones": ["Solo fideos instantáneos", "Muchos platos coreanos", "Nada"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 실력이 늘어요."
+                "explicacion": "Dice 라면만 끓일 수 있었어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué pasa si lo haces todos los días?",
-                "opciones": ["Cualquiera lo hace bien", "Nadie mejora", "Es imposible"],
+                "enunciado": "¿Qué hacía al principio con los ingredientes?",
+                "opciones": [
+                  "Compraba demasiados y los tiraba",
+                  "Los compraba justos",
+                  "No compraba"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 누구나 잘하게 돼요."
+                "explicacion": "Dice 재료를 너무 많이 사서 자주 버렸어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hace ahora con confianza?",
+                "opciones": ["Cocinar para sus amigos", "Abrir un restaurante", "Dar clases"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 친구들에게 요리를 대접할 만큼 자신감이 생겼어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -다 보면.",
+            "instrucciones": "Repasa Con el tiempo: -다 보면 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 계속 공부하다 보면 잘하게 돼요?",
+                "enunciado": "¿Qué significa 요리를 계속 하다 보면 솜씨가 늘어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Si sigues estudiando, con el tiempo lo harás bien.",
-                  "Si estudias una vez, ya está.",
-                  "Nunca mejorarás."
+                  "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                  "Si cocinas una vez, ya eres experto.",
+                  "Aunque cocines mucho, no mejorarás."
                 ],
-                "respuesta": "Si sigues estudiando, con el tiempo lo harás bien.",
-                "explicacion": "Resultado gradual."
+                "respuesta": "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                "explicacion": "-다 보면 indica un resultado gradual."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 연습하___ 보면 늘어요",
+                "enunciado": "Completa: 요리를 계속 하___ 보면 솜씨가 늘어요",
                 "tipo": "escribir",
                 "respuesta": "다",
-                "explicacion": "연습하다 + -다 보면."
+                "explicacion": "하다 + -다 보면."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Con el tiempo, también hay cosas buenas en la vida en coreano",
-                "tipo": "escribir",
-                "respuesta": "살다 보면 좋은 일도 있어요.",
-                "explicacion": "살다 + -다 보면."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "만나다 보면 친해져요.",
-                  "만나고 보면 친해져요.",
-                  "만나면 보면 친해져요."
+                  "요리를 하다 보면 솜씨가 늘어요.",
+                  "요리를 하면 보면 솜씨가 늘어요.",
+                  "요리를 하다 보면가 솜씨가 늘어요."
                 ],
-                "respuesta": "만나다 보면 친해져요.",
-                "explicacion": "-다 보면."
+                "respuesta": "요리를 하다 보면 솜씨가 늘어요.",
+                "explicacion": "La forma correcta es -다 보면."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                "tipo": "escribir",
+                "respuesta": "요리를 계속 하다 보면 솜씨가 늘어요.",
+                "explicacion": "하다 + -다 보면."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 매일 연습하다 보면 차츰 자신감이 생겨요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si practicas todos los días, poco a poco nace la confianza.",
+                  "La confianza aparece de inmediato sin practicar.",
+                  "Practicar todos los días quita la confianza."
+                ],
+                "respuesta": "Si practicas todos los días, poco a poco nace la confianza.",
+                "explicacion": "차츰 marca la progresión."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 먹고 보니 간이 조금 싱거웠어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Al comerlo, me di cuenta de que estaba un poco soso.",
+                  "Antes de comerlo ya sabía que estaba soso.",
+                  "No lo probé porque estaba soso."
+                ],
+                "respuesta": "Al comerlo, me di cuenta de que estaba un poco soso.",
+                "explicacion": "Repaso de -고 보니: descubrimiento posterior."
               }
             ]
           }

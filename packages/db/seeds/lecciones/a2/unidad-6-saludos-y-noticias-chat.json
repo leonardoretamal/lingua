@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "saludos-y-noticias-chat",
-      "titulo": "Chat: Saludos y noticias",
+      "titulo": "Chat: Noticias de la semana",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Saludos y noticias",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Comentar noticias",
+            "situacion": "Dos amigos comentan una noticia de la escuela y hacen suposiciones.",
             "apertura": {
-              "coreano": "한국어는 어렵지만 재미있어요.",
-              "romanizacion": "hangugeoneun eoryeopjiman jaemiisseoyo.",
-              "traduccion": "El coreano es difícil pero divertido."
+              "coreano": "오늘 좋은 소식 들었어요?",
+              "romanizacion": "oneul joeun sosik deureosseoyo?",
+              "traduccion": "¿Escuchaste una buena noticia hoy?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "politica-y-sociedad-llamada",
-      "titulo": "Llamada: Política y sociedad",
+      "titulo": "Llamada: La entrevista delicada",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Política y sociedad",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "La entrevista delicada",
+            "situacion": "Llama a un concejal para confirmar una declaración sin ponerlo a la defensiva.",
             "apertura": {
-              "coreano": "그는 최고의 작가로 알려져 있다.",
-              "romanizacion": "geuneun choegoui jakgaro allyeojyeo itda",
-              "traduccion": "Es conocido como el mejor escritor."
+              "coreano": "바쁘신데 죄송합니다. 발언 내용을 한 가지만 확인하고 싶습니다.",
+              "romanizacion": "bappeusinde joesonghamnida. baleon naeyongeul han gajiman hwagin-hago sipeumnida.",
+              "traduccion": "Perdone que le interrumpa. Solo quiero confirmar un punto de su declaración."
             },
             "minimoIntercambios": 5
           }

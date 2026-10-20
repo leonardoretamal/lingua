@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c1-ensayo-1-a-pesar-de",
-      "titulo": "A pesar de",
+      "titulo": "Un ensayo frente a la crítica",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "노력했음에도 불구하고 실패했어요.",
-            "romanizacion": "noryeokhaesseumedo bulguhago silpaehaesseoyo",
-            "traduccion": "A pesar de que me esforcé, fracasé.",
-            "nota": "-음에도 불구하고 = a pesar de (formal).",
+            "coreano": "노력했음에도 불구하고 결과가 좋지 않았습니다.",
+            "romanizacion": "noryeokhaesseumeudobulguhago gyeolgwaga jochi anatseumnida",
+            "traduccion": "A pesar de que me esforcé, el resultado no fue bueno.",
+            "nota": "Registro formal escrito. Reconoce el hecho y luego presenta el contraste.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "비가 왔음에도 불구하고 경기는 계속됐습니다.",
-            "romanizacion": "biga wasseumedo bulguhago gyeonggineun gyesokdwaetseumnida",
-            "traduccion": "A pesar de que llovió, el partido continuó.",
-            "nota": "경기 = partido.",
+            "coreano": "날씨가 추웠음에도 불구하고 많은 사람이 모였어요.",
+            "romanizacion": "nalssiga chuweosseumeudobulguhago maneun sarami moyeosseoyo",
+            "traduccion": "A pesar de que hacía frío, se reunió mucha gente.",
+            "nota": "En conversación se usa 불구하고; la forma completa es -음에도 불구하고.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "여러 문제에도 불구하고 일정이 유지됐습니다.",
-            "romanizacion": "yeoreo munjedo bulguhago iljeongi yujidwaetseumnida",
-            "traduccion": "A pesar de varios problemas, el plan se mantuvo.",
-            "nota": "Con sustantivos: N에도 불구하고.",
+            "coreano": "비판이 많았음에도 불구하고 그는 글을 계속 썼습니다.",
+            "romanizacion": "bipani manhasseumeudobulguhago geuneun geureul gyesok sseotseumnida",
+            "traduccion": "A pesar de las muchas críticas, él siguió escribiendo.",
+            "nota": "No se usa con imperativo ni propositivo; es una concesión descriptiva.",
             "formalidad": "formal"
           }
         },
@@ -51,14 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "어려움에도 불구하고 성공했어요.",
+            "coreano": "자료가 부족했음에도 불구하고 발표는 설득력이 있었습니다.",
             "opciones": [
-              "A pesar de las dificultades, tuvo éxito.",
-              "No tuvo éxito.",
-              "No hubo dificultades."
+              "A pesar de que faltaban datos, la presentación fue convincente.",
+              "La presentación fue convincente porque había muchos datos.",
+              "La presentación no convenció a nadie."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "N에도 불구하고."
+            "explicacion": "La concesión reconoce el límite y destaca el logro."
           }
         },
         {
@@ -66,14 +66,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "많은 반대에도 불구하고 결정을 밀어붙였습니다.",
+            "coreano": "그는 바빴음에도 불구하고 매일 글을 썼습니다.",
+            "romanizacion": "geuneun bappasseumeudobulguhago maeil geureul sseotseumnida",
             "opciones": [
-              "A pesar de mucha oposición, impuso la decisión.",
-              "No hubo oposición.",
-              "Cambió de decisión."
+              "A pesar de estar ocupado, escribió todos los días.",
+              "Escribió porque no tenía nada que hacer.",
+              "Dejó de escribir por falta de tiempo."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "반대 = oposición."
+            "explicacion": "바쁘다 en pasado + -음에도 불구하고."
           }
         },
         {
@@ -84,30 +85,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "노력했음에도",
-                "romanizacion": "noryeokhaesseumedo",
-                "espanol": "a pesar de que me esforcé"
+                "coreano": "비판",
+                "romanizacion": "bipan",
+                "espanol": "crítica"
               },
               {
                 "id": "p2",
-                "coreano": "비가 왔음에도",
-                "romanizacion": "biga wasseumedo",
-                "espanol": "a pesar de que llovió"
+                "coreano": "논리",
+                "romanizacion": "nolli",
+                "espanol": "lógica"
               },
               {
                 "id": "p3",
-                "coreano": "문제에도",
-                "romanizacion": "munjedo",
-                "espanol": "a pesar de los problemas"
+                "coreano": "주장",
+                "romanizacion": "jujang",
+                "espanol": "afirmación, postura"
               },
               {
                 "id": "p4",
-                "coreano": "반대에도",
-                "romanizacion": "bandaedo",
-                "espanol": "a pesar de la oposición"
+                "coreano": "글쓰기",
+                "romanizacion": "geulsseugi",
+                "espanol": "escritura"
               }
             ],
-            "explicacion": "-음에도 불구하고 con verbos y N에도 불구하고 con sustantivos."
+            "explicacion": "Términos para comentar un texto de opinión."
           }
         },
         {
@@ -115,11 +116,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "노력했음에도 ___ 실패했어요.",
-            "traduccion": "A pesar de que me esforcé, fracasé.",
-            "respuesta": "불구하고",
-            "alternativas": ["불구하고"],
-            "explicacion": "-음에도 불구하고."
+            "oracionConHueco": "노력했___ 불구하고 결과가 좋지 않았습니다.",
+            "traduccion": "A pesar de que me esforcé, el resultado no fue bueno.",
+            "respuesta": "음에도",
+            "alternativas": ["음에도"],
+            "explicacion": "노력하다 + -음에도 불구하고."
           }
         },
         {
@@ -127,82 +128,163 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "A pesar de las dificultades, tuvo éxito.",
-            "coreano": "어려움에도 불구하고 성공했어요.",
-            "romanizacion": "eoryeoumedo bulguhago seonggonghaesseoyo",
-            "pista": "어려움 + 에도 불구하고."
+            "espanol": "A pesar de las muchas críticas, él siguió escribiendo.",
+            "coreano": "비판이 많았음에도 불구하고 그는 글을 계속 썼습니다.",
+            "romanizacion": "bipani manhasseumeudobulguhago geuneun geureul gyesok sseotseumnida",
+            "pista": "많다 en pasado + -음에도 불구하고.",
+            "explicacion": "La forma completa es -음에도 불구하고."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "A pesar de: -음에도 불구하고",
+            "reglaFormula": "verbo o adjetivo + -음에도 불구하고 = a pesar de que",
+            "contexto": "Comentas un ensayo que recibió malas críticas, pero tenía una idea valiosa.",
+            "palabras": ["비판이", "많았음에도", "불구하고", "글의", "논리는", "분명했습니다."],
+            "oracionCorrecta": "비판이 많았음에도 불구하고 글의 논리는 분명했습니다.",
+            "explicacion": "La concesión abre y el reconocimiento cierra."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "노력했음에 불구하고 결과가 좋지 않았습니다.",
+            "traduccion": "A pesar de que me esforcé, el resultado no fue bueno.",
+            "reglaNombre": "A pesar de: -음에도 불구하고",
+            "reglaFormula": "verbo o adjetivo + -음에도 불구하고 = a pesar de que",
+            "correccion": "노력했음에도 불구하고 결과가 좋지 않았습니다.",
+            "explicacion": "La forma fija usa 도: -음에도 불구하고."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "Un ensayo",
-            "texto": "한국은 자원이 부족함에도 불구하고 빠르게 성장했습니다.\n어려운 역사에도 불구하고 국민들은 희망을 잃지 않았습니다.\n이 점이 매우 인상적입니다.",
-            "traduccion": "Corea creció rápidamente a pesar de que tiene pocos recursos.\nA pesar de una historia difícil, el pueblo no perdió la esperanza.\nEste punto es muy impresionante.",
+            "titulo": "El ensayo que no se rindió",
+            "texto": "한 작가가 사회 문제를 다룬 긴 글을 발표했습니다. 그는 오랫동안 자료를 모았음에도 불구하고 첫 원고를 완성하는 데 많은 시간이 걸렸습니다. 글을 공개한 뒤에는 비판이 쏟아졌습니다. 표현이 너무 딱딱하고 논리가 복잡하다는 지적이었습니다. 많은 사람이 그에게 글쓰기를 그만두라고 했습니다. 그러나 그는 비판이 많았음에도 불구하고 계속 썼습니다. 대신 문장을 하나씩 고치고, 독자의 질문에 답하는 글을 덧붙였습니다. 일 년 뒤 같은 주제로 다시 발표했을 때 반응은 달랐습니다. 사람들은 그의 성실함을 인정했습니다. 완벽한 글이 아니라, 끝까지 쓰는 태도가 사람을 움직인 것입니다. 그는 독자의 편지를 모두 읽었습니다. 어떤 편지는 칭찬이었고, 어떤 편지는 날카로운 비판이었습니다. 그는 비판을 지우지 않고 글의 마지막에 인용했습니다. 독자와 함께 생각을 키우고 싶었기 때문입니다. 그 태도가 글의 신뢰를 높였습니다. 좋은 글은 혼자 완성되지 않습니다. 읽는 사람의 질문이 글을 더 깊게 만듭니다. 비판을 두려워하지 않는 작가는 오래 살아남습니다.",
+            "traduccion": "Un escritor publicó un largo texto sobre un problema social. Aunque había reunido materiales durante mucho tiempo, tardó mucho en terminar el primer borrador. Después de publicarlo, llegaron muchas críticas: decían que la expresión era demasiado rígida y la lógica compleja. Mucha gente le dijo que dejara de escribir. Sin embargo, a pesar de las muchas críticas, siguió escribiendo. En cambio, corrigió las frases una por una y añadió un texto que respondía a las preguntas de los lectores. Un año después, cuando volvió a publicar sobre el mismo tema, la reacción fue distinta. La gente reconoció su constancia. No fue un texto perfecto, sino la actitud de escribir hasta el final lo que conmovió a la gente. Leyó todas las cartas de los lectores. Algunas eran elogios y otras, críticas duras. No borró las críticas: las citó al final del texto, porque quería desarrollar sus ideas junto con los lectores. Esa actitud aumentó la confianza en su escrito. Un buen texto no se completa solo. Las preguntas de quien lee hacen que el texto sea más profundo. El escritor que no teme la crítica sobrevive mucho tiempo.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué pasó a pesar de la falta de recursos?",
-                "opciones": ["Creció rápido", "Se estancó", "Perdió todo"],
+                "enunciado": "¿Qué dificultad tuvo el autor con el primer borrador?",
+                "opciones": [
+                  "Tardó mucho en terminarlo pese a reunir materiales",
+                  "No encontró ningún material",
+                  "Lo escribió en una noche"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 빠르게 성장했습니다."
+                "explicacion": "Dice 자료를 모았음에도 불구하고 원고를 완성하는 데 많은 시간이 걸렸습니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué no perdió el pueblo?",
-                "opciones": ["La esperanza", "El trabajo", "La casa"],
+                "enunciado": "¿Qué hizo ante las críticas?",
+                "opciones": [
+                  "Siguió escribiendo y corrigió el texto",
+                  "Abandonó la escritura",
+                  "Borró todos sus textos"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 희망을 잃지 않았습니다."
+                "explicacion": "Menciona 비판이 많았음에도 불구하고 계속 썼습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué valoraron los lectores después?",
+                "opciones": ["Su constancia", "Su riqueza", "Su rapidez"],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 그의 성실함을 인정했습니다."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -음에도 불구하고.",
+            "coreano": "끝까지 쓰는 태도가 사람을 움직였습니다.",
+            "romanizacion": "kkeutkkaji sseuneun taedoga sarameul umjikyeotseumnida",
+            "traduccion": "La actitud de escribir hasta el final conmovió a la gente."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비판이 많았음에도 불구하고 그는 글을 계속 썼습니다.",
+            "romanizacion": "bipani manhasseumeudobulguhago geuneun geureul gyesok sseotseumnida",
+            "traduccion": "A pesar de las muchas críticas, él siguió escribiendo."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "A pesar de que me esforcé, el resultado no fue bueno.",
+            "palabras": ["노력했음에도", "불구하고", "결과가", "좋지", "않았습니다."],
+            "oracionCorrecta": "노력했음에도 불구하고 결과가 좋지 않았습니다.",
+            "explicacion": "La concesión se marca con -음에도 불구하고."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Practica -음에도 불구하고 y recicla el miedo de la lección anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 노력했음에도 불구하고 실패했어요?",
+                "enunciado": "¿Qué significa 실수할까 봐 연습을 더 했어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "A pesar de que me esforcé, fracasé.",
-                  "Me esforcé y triunfé.",
-                  "No me esforcé."
+                  "Practiqué más por miedo a equivocarme.",
+                  "Practiqué porque quería equivocarme.",
+                  "No practiqué nada."
                 ],
-                "respuesta": "A pesar de que me esforcé, fracasé.",
-                "explicacion": "Concesión formal."
+                "respuesta": "Practiqué más por miedo a equivocarme.",
+                "explicacion": "Reciclaje: -(으)ㄹ까 봐."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 노력했음에도 ___ 실패했어요",
+                "enunciado": "Completa: 바빴음에도 ___ 매일 글을 썼습니다.",
                 "tipo": "escribir",
                 "respuesta": "불구하고",
-                "explicacion": "-음에도 불구하고."
+                "explicacion": "La forma completa es -음에도 불구하고."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe A pesar de que llovió, el partido continuó en coreano",
+                "enunciado": "Escribe A pesar de las muchas críticas, él siguió escribiendo en coreano.",
                 "tipo": "escribir",
-                "respuesta": "비가 왔음에도 불구하고 경기는 계속됐습니다.",
-                "explicacion": "왔다 + -음에도 불구하고."
+                "respuesta": "비판이 많았음에도 불구하고 그는 글을 계속 썼습니다.",
+                "explicacion": "Pasado + -음에도 불구하고."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "어려움에도 불구하고 성공했어요.",
-                  "어려움음에도 불구하고 성공했어요.",
-                  "어려웠음에도 불구하고 성공했어요."
+                  "날씨가 추웠음에도 불구하고 많은 사람이 모였어요.",
+                  "날씨가 추웠음에 불구하고 많은 사람이 모였어요.",
+                  "날씨가 추웠음에도 불구 많은 사람이 모였어요."
                 ],
-                "respuesta": "어려움에도 불구하고 성공했어요.",
-                "explicacion": "Sustantivo + 에도 불구하고."
+                "respuesta": "날씨가 추웠음에도 불구하고 많은 사람이 모였어요.",
+                "explicacion": "La forma fija incluye 도 y 하고."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa crítica?",
+                "tipo": "elegir",
+                "opciones": ["비판", "논리", "주장"],
+                "respuesta": "비판",
+                "explicacion": "비판 es crítica; 논리 es lógica."
               }
             ]
           }
@@ -211,7 +293,7 @@
     },
     {
       "slug": "c1-ensayo-2-nominalizacion-formal",
-      "titulo": "Nominalización formal",
+      "titulo": "Nombrar las ideas con precisión",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -222,10 +304,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "그의 성공은 노력의 결과임이 분명합니다.",
-            "romanizacion": "geuui seonggongeun noryeogui gyeolgwaimi bunmyeonghamnida",
-            "traduccion": "Es claro que su éxito es resultado del esfuerzo.",
-            "nota": "-(으)ㅁ nominaliza en registro escrito.",
+            "coreano": "새로운 말이 생겨남은 자연스러운 일입니다.",
+            "romanizacion": "saeroun mari saenggyeonameseun jayeonseureoun irimnida",
+            "traduccion": "Que nazcan palabras nuevas es algo natural.",
+            "nota": "Registro escrito y académico. En conversación se prefiere -는 것.",
             "formalidad": "formal"
           }
         },
@@ -234,10 +316,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "경제가 발전함에 따라 생활이 나아졌습니다.",
-            "romanizacion": "gyeongjega baljeonhame ttara saenghwari naajyeotseumnida",
-            "traduccion": "A medida que la economía se desarrolló, la vida mejoró.",
-            "nota": "-(으)ㅁ에 따라.",
+            "coreano": "그의 주장이 옳음은 여러 자료로 확인되었습니다.",
+            "romanizacion": "geuui jujangi oreumseun yeoreo jaryoro hwagindoeeotseumnida",
+            "traduccion": "Que su afirmación sea correcta quedó confirmado por varios materiales.",
+            "nota": "La nominalización permite usar el contenido como sujeto de la oración.",
             "formalidad": "formal"
           }
         },
@@ -246,10 +328,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "이 사실이 중요함을 강조하고 싶습니다.",
-            "romanizacion": "i sasiri jungyohameul gangjohago sipeumnida",
-            "traduccion": "Quiero enfatizar que este hecho es importante.",
-            "nota": "중요하다 → 중요함.",
+            "coreano": "문제를 해결함이 이 토론의 목적입니다.",
+            "romanizacion": "munjereul haegyeolhami i toronui mokjeogimnida",
+            "traduccion": "Resolver el problema es el objetivo de este debate.",
+            "nota": "No se usa en habla casual ni con verbos de mandato.",
             "formalidad": "formal"
           }
         },
@@ -258,14 +340,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "연구 결과가 발표됨에 따라 논의가 시작됐습니다.",
+            "coreano": "근거가 부족함은 글의 약점입니다.",
             "opciones": [
-              "Al anunciarse los resultados, comenzó el debate.",
-              "La investigación no terminó.",
-              "No hubo debate."
+              "Que falten fundamentos es una debilidad del texto.",
+              "El texto tiene demasiados fundamentos.",
+              "El texto no necesita fundamentos."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "발표되다 + -ㅁ에 따라."
+            "explicacion": "부족하다 + -음 nominaliza la idea."
           }
         },
         {
@@ -273,10 +355,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "그가 떠남을 모두가 아쉬워했습니다.",
-            "opciones": ["Todos lamentaron que se fuera.", "Nadie notó su partida.", "Se quedó."],
+            "coreano": "글을 요약함은 독자의 이해를 돕습니다.",
+            "romanizacion": "geureul yoyakhamseun dokjaui ihaereul dopseumnida",
+            "opciones": [
+              "Resumir el texto ayuda a la comprensión del lector.",
+              "Resumir el texto confunde al lector.",
+              "El lector no necesita resumen."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "떠나다 → 떠남."
+            "explicacion": "요약하다 + -ㅁ como sujeto."
           }
         },
         {
@@ -287,25 +374,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "중요함",
-                "romanizacion": "jungyoham",
-                "espanol": "el que sea importante"
+                "coreano": "주장하다",
+                "romanizacion": "jujanghada",
+                "espanol": "sostener, afirmar"
               },
               {
                 "id": "p2",
-                "coreano": "발전함",
-                "romanizacion": "baljeonham",
-                "espanol": "el desarrollo"
+                "coreano": "근거",
+                "romanizacion": "geungeo",
+                "espanol": "fundamento"
               },
-              { "id": "p3", "coreano": "떠남", "romanizacion": "tteonam", "espanol": "la partida" },
+              {
+                "id": "p3",
+                "coreano": "요약",
+                "romanizacion": "yoyak",
+                "espanol": "resumen"
+              },
               {
                 "id": "p4",
-                "coreano": "결과임",
-                "romanizacion": "gyeolgwaim",
-                "espanol": "el ser resultado"
+                "coreano": "논하다",
+                "romanizacion": "nonhada",
+                "espanol": "discutir, tratar un tema"
               }
             ],
-            "explicacion": "-(으)ㅁ crea sustantivos formales."
+            "explicacion": "Verbos y sustantivos propios del ensayo argumentativo."
           }
         },
         {
@@ -313,11 +405,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "경제가 발전함에 ___ 생활이 나아졌습니다.",
-            "traduccion": "A medida que la economía se desarrolló, la vida mejoró.",
-            "respuesta": "따라",
-            "alternativas": ["따라"],
-            "explicacion": "-음에 따라."
+            "oracionConHueco": "새로운 말이 생겨___은 자연스러운 일입니다.",
+            "traduccion": "Que nazcan palabras nuevas es algo natural.",
+            "respuesta": "남",
+            "alternativas": ["남"],
+            "explicacion": "생겨나다 + -ㅁ."
           }
         },
         {
@@ -325,86 +417,159 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Quiero enfatizar que este hecho es importante.",
-            "coreano": "이 사실이 중요함을 강조하고 싶습니다.",
-            "romanizacion": "i sasiri jungyohameul gangjohago sipeumnida",
-            "pista": "중요하다 + -ㅁ을."
+            "espanol": "Que su afirmación sea correcta quedó confirmado por varios materiales.",
+            "coreano": "그의 주장이 옳음은 여러 자료로 확인되었습니다.",
+            "romanizacion": "geuui jujangi oreumseun yeoreo jaryoro hwagindoeeotseumnida",
+            "pista": "옳다 + -(으)ㅁ.",
+            "explicacion": "La nominalización 옳음 funciona como sujeto."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Nominalización formal: -(으)ㅁ",
+            "reglaFormula": "verbo o adjetivo + -(으)ㅁ = nominalización de registro escrito",
+            "contexto": "Escribes la introducción de un ensayo sobre el debate público.",
+            "palabras": ["문제를", "해결함이", "이", "토론의", "목적입니다."],
+            "oracionCorrecta": "문제를 해결함이 이 토론의 목적입니다.",
+            "explicacion": "La nominalización permite expresar el objetivo con registro formal."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "그의 주장이 옳음는 여러 자료로 확인되었습니다.",
+            "traduccion": "Que su afirmación sea correcta quedó confirmado por varios materiales.",
+            "reglaNombre": "Nominalización formal: -(으)ㅁ",
+            "reglaFormula": "verbo o adjetivo + -(으)ㅁ = nominalización de registro escrito",
+            "correccion": "그의 주장이 옳음은 여러 자료로 확인되었습니다.",
+            "explicacion": "옳음 termina en consonante ㅁ: la partícula es 은, no 는."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "Ensayo sobre el cambio",
-            "texto": "사회가 변함에 따라 언어도 변합니다.\n새로운 말이 생겨남은 자연스러운 일입니다.\n그러나 옛말이 사라짐을 아쉬워하는 사람도 많습니다.",
-            "traduccion": "A medida que la sociedad cambia, la lengua también.\nQue nazcan palabras nuevas es algo natural.\nPero muchos lamentan que las palabras antiguas desaparezcan.",
+            "titulo": "El arte de nombrar una idea",
+            "texto": "좋은 글은 화려한 문장보다 분명한 생각에서 시작됩니다. 생각을 분명하게 하려면 먼저 이름을 붙여야 합니다. 어떤 문제가 있음은 인정하되, 그것이 왜 문제인지 설명해야 합니다. 근거가 부족함은 주장의 약점이 됩니다. 반대로 자료가 풍부함은 글의 힘이 됩니다. 그래서 글을 쓸 때는 먼저 핵심을 요약하고, 그 요약을 다시 한 문장으로 줄여 봅니다. 이 과정에서 생각이 흐려짐을 발견하기도 합니다. 그때는 욕심을 버리고 문장을 고칩니다. 결국 글쓰기는 자신의 생각을 정확히 이름 붙이는 일입니다. 이름이 분명하면 독자도 길을 잃지 않습니다. 글을 다 쓴 뒤에는 반드시 소리 내어 읽어 봅니다. 소리로 읽으면 어색한 문장이 잘 보입니다. 긴 문장은 두 개로 나누고, 어려운 말은 쉬운 말로 바꿉니다. 그 과정을 거치면 생각이 더 선명해집니다. 처음 쓴 글과 마지막 글은 거의 다릅니다. 그러나 주제는 변하지 않습니다. 좋은 글은 많이 쓰는 것보다 여러 번 고치는 데서 나옵니다. 이름을 붙이는 일은 결국 생각을 정리하는 일입니다.",
+            "traduccion": "Un buen texto empieza por una idea clara más que por frases llamativas. Para aclarar una idea, primero hay que ponerle nombre. Hay que reconocer que existe un problema, pero también explicar por qué es un problema. Que falten fundamentos es una debilidad de la afirmación. En cambio, que haya abundantes materiales es la fuerza del texto. Por eso, al escribir, primero se resume lo esencial y luego se reduce ese resumen a una sola frase. En ese proceso también se descubre que el pensamiento se vuelve borroso. Entonces se abandona la ambición y se corrigen las frases. Al final, escribir es nombrar con precisión el propio pensamiento. Si el nombre es claro, el lector tampoco se pierde. Después de terminar un texto, siempre lo leo en voz alta. Al leerlo en voz alta se ven bien las frases torpes. Las frases largas se dividen en dos y las palabras difíciles se cambian por otras sencillas. Al pasar por ese proceso, el pensamiento se vuelve más nítido. El primer texto y el último son casi distintos. Sin embargo, el tema no cambia. Un buen texto nace más de corregir varias veces que de escribir mucho. Poner nombre es, al final, ordenar el pensamiento.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué cambia junto con la sociedad?",
-                "opciones": ["La lengua", "El clima", "La economía"],
+                "enunciado": "¿Con qué empieza un buen texto según el texto?",
+                "opciones": ["Con una idea clara", "Con frases largas", "Con muchas citas"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 언어도 변합니다."
+                "explicacion": "Dice 분명한 생각에서 시작됩니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué lamentan algunas personas?",
+                "enunciado": "¿Qué debilidad menciona el texto?",
+                "opciones": ["La falta de fundamentos", "El exceso de resumen", "La claridad"],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 근거가 부족함은 주장의 약점이 됩니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué es escribir al final?",
                 "opciones": [
-                  "Que desaparezcan palabras antiguas",
-                  "Que nazcan palabras",
-                  "Que cambie la sociedad"
+                  "Nombrar con precisión el propio pensamiento",
+                  "Copiar muchas fuentes",
+                  "Evitar el resumen"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 옛말이 사라짐을 아쉬워합니다."
+                "explicacion": "Cierra con 자신의 생각을 정확히 이름 붙이는 일입니다."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㅁ.",
+            "coreano": "이름이 분명하면 독자도 길을 잃지 않습니다.",
+            "romanizacion": "ireumi bunmyeonghamyeon dokjado gireul ilchi anseumnida",
+            "traduccion": "Si el nombre es claro, el lector tampoco se pierde."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그의 주장이 옳음은 여러 자료로 확인되었습니다.",
+            "romanizacion": "geuui jujangi oreumseun yeoreo jaryoro hwagindoeeotseumnida",
+            "traduccion": "Que su afirmación sea correcta quedó confirmado por varios materiales."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Resolver el problema es el objetivo de este debate.",
+            "palabras": ["문제를", "해결함이", "이", "토론의", "목적입니다."],
+            "oracionCorrecta": "문제를 해결함이 이 토론의 목적입니다.",
+            "explicacion": "La nominalización -ㅁ funciona como sujeto."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la nominalización -(으)ㅁ y recicla la concesión anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 그의 성공은 노력의 결과임이 분명합니다?",
+                "enunciado": "¿Qué significa 비판이 많았음에도 불구하고 그는 글을 계속 썼습니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Es claro que su éxito es resultado del esfuerzo.",
-                  "Su éxito fue casualidad.",
-                  "No tuvo éxito."
+                  "A pesar de las muchas críticas, siguió escribiendo.",
+                  "Dejó de escribir por las críticas.",
+                  "Escribió porque no había críticas."
                 ],
-                "respuesta": "Es claro que su éxito es resultado del esfuerzo.",
-                "explicacion": "Nominalización formal."
+                "respuesta": "A pesar de las muchas críticas, siguió escribiendo.",
+                "explicacion": "Reciclaje: -음에도 불구하고."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 경제가 발전함에 ___ 생활이 나아졌습니다",
+                "enunciado": "Completa: 근거가 부족___은 글의 약점입니다.",
                 "tipo": "escribir",
-                "respuesta": "따라",
-                "explicacion": "-음에 따라."
+                "respuesta": "함",
+                "explicacion": "부족하다 + -(으)ㅁ."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Que nazcan palabras nuevas es natural en coreano",
+                "enunciado": "Escribe Que nazcan palabras nuevas es natural en coreano.",
                 "tipo": "escribir",
                 "respuesta": "새로운 말이 생겨남은 자연스러운 일입니다.",
-                "explicacion": "생겨나다 + -ㅁ."
+                "explicacion": "생겨나다 + -ㅁ + 은."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "그가 떠남을 모두가 아쉬워했습니다.",
-                  "그가 떠나음을 모두가 아쉬워했습니다.",
-                  "그가 떠났음을 모두가 아쉬워했습니다."
+                  "글을 요약함은 독자의 이해를 돕습니다.",
+                  "글을 요약함는 독자의 이해를 돕습니다.",
+                  "글을 요약하음은 독자의 이해를 돕습니다."
                 ],
-                "respuesta": "그가 떠남을 모두가 아쉬워했습니다.",
-                "explicacion": "떠나다 → 떠남."
+                "respuesta": "글을 요약함은 독자의 이해를 돕습니다.",
+                "explicacion": "La nominalización de 요약하다 es 요약함."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa fundamento?",
+                "tipo": "elegir",
+                "opciones": ["근거", "요약", "주장"],
+                "respuesta": "근거",
+                "explicacion": "근거 es fundamento; 요약 es resumen."
               }
             ]
           }

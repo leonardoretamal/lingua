@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "vida-sin-arrepentimientos-chat",
-      "titulo": "Chat: Una vida sin arrepentimientos",
+      "titulo": "Chat: Elegir sin quedarse paralizado",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Una vida sin arrepentimientos",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Decisiones, arrepentimiento y aprendizaje",
+            "situacion": "Un grupo de amigos conversa sobre una decisión difícil. Uno quiere cambiar de carrera y teme arrepentirse.",
             "apertura": {
-              "coreano": "공부할수록 재미있어요.",
-              "romanizacion": "gongbuhalsurok jaemiisseoyo",
-              "traduccion": "Cuanto más estudio, más divertido es."
+              "coreano": "전공을 바꾸고 싶은데 후회할까 봐 계속 망설이고 있어요.",
+              "romanizacion": "jeongongeul bakkugo sipeunde huhoehalkkwa bwa gyesok mangseorigo isseoyo",
+              "traduccion": "Quiero cambiar de carrera, pero sigo dudando por miedo a arrepentirme."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

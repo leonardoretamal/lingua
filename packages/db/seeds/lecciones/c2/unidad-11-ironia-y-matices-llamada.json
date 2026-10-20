@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "ironia-y-matices-llamada",
-      "titulo": "Llamada: Ironía y matices",
+      "titulo": "Llamada: La disculpa a medias",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Ironía y matices",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "La disculpa a medias",
+            "situacion": "Llama a una amiga para aclarar una frase irónica que sonó ofensiva.",
             "apertura": {
-              "coreano": "이것이야말로 진정한 우정이다.",
-              "romanizacion": "igeosiyamallo jinjeonghan ujeongida",
-              "traduccion": "Esto es precisamente la verdadera amistad."
+              "coreano": "아까 제가 한 말이 빈정처럼 들렸다면 미안해요.",
+              "romanizacion": "akka jega han mari binjeongcheoreom deullyeotdamyeon mianhaeyo.",
+              "traduccion": "Si lo que dije antes sonó sarcástico, lo siento."
             },
             "minimoIntercambios": 5
           }

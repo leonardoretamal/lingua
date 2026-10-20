@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Cine, dramas y moda",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Hablan de una serie o película reciente. Opina sobre el rodaje, el vestuario y la diferencia entre la fama y la vida real.",
             "apertura": {
-              "coreano": "한국어를 배우는 데에 시간이 걸려요.",
-              "romanizacion": "hangugeoreul baeuneun dee sigani geollyeoyo",
-              "traduccion": "Aprender coreano lleva tiempo."
+              "coreano": "요즘 재미있게 본 드라마 있어요?",
+              "romanizacion": "yojeum jaemiitge bon deurama isseoyo",
+              "traduccion": "¿Hay algún drama que hayas visto y te haya gustado últimamente?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "supervivencia-chat",
-      "titulo": "Chat: Supervivencia",
+      "titulo": "Chat: Pedir ayuda en la calle",
       "dificultad": 2,
       "orden": 4,
       "tipo": "chat",
       "ejercicios": [
         {
           "tipo": "conversacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Supervivencia",
-            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "tema": "Pedir ayuda en la calle",
+            "situacion": "Estás en Seúl, no encuentras el baño y necesitas ayuda.",
             "apertura": {
-              "coreano": "화장실이 어디예요?",
-              "romanizacion": "hwajangsiri eodiyeyo?",
-              "traduccion": "¿Dónde está el baño?"
+              "coreano": "네, 도와드릴까요?",
+              "romanizacion": "ne, dowadeurilkkayo?",
+              "traduccion": "Sí, ¿puedo ayudarle?"
             },
-            "minimoIntercambios": 4
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 1
         }
       ]
     }

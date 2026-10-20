@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "casa-y-tareas-llamada",
-      "titulo": "Llamada: Casa y tareas",
+      "titulo": "Llamada: Ayuda con la mudanza",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Casa y tareas",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Pedir ayuda con la casa",
+            "situacion": "Llamas a un amigo para organizar la limpieza y el tiempo que tienes.",
             "apertura": {
-              "coreano": "시간이 있을 때 청소해요.",
-              "romanizacion": "sigani isseul ttae cheongsohaeyo.",
-              "traduccion": "Cuando tengo tiempo, limpio."
+              "coreano": "여보세요. 오늘 집 청소를 도와줄 수 있어요?",
+              "romanizacion": "yeoboseyo. oneul jip cheongso reul dowajul su isseoyo?",
+              "traduccion": "¿Aló? ¿Puedes ayudarme a limpiar la casa hoy?"
             },
             "minimoIntercambios": 5
           }

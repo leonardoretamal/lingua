@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "mi-espacio-chat",
-      "titulo": "Chat: Mi espacio",
+      "titulo": "Chat: Cómo es tu casa",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Mi espacio",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Describir tu casa",
+            "situacion": "Un amigo te pregunta cómo es tu casa y qué no te gusta de ella.",
             "apertura": {
-              "coreano": "이 집은 조용한데 좋아요.",
-              "romanizacion": "i jibeun joyonghande joayo.",
-              "traduccion": "Esta casa es tranquila y me gusta."
+              "coreano": "집이 어때요? 조용해요?",
+              "romanizacion": "jibi eottaeyo? joyonghaeyo?",
+              "traduccion": "¿Cómo es tu casa? ¿Es tranquila?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

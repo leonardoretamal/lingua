@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Mis favoritos",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Comparar gustos y planes",
+            "situacion": "Dos amigos hablan de lo que les gusta más y de lo que piensan hacer el fin de semana.",
             "apertura": {
-              "coreano": "여름보다 겨울이 더 추워요.",
-              "romanizacion": "yeoreumboda gyeouri deo chuwoyo.",
-              "traduccion": "El invierno es más frío que el verano."
+              "coreano": "커피하고 차 중에 뭐를 더 좋아해요?",
+              "romanizacion": "keopihago cha junge mworeul deo joahaeyo?",
+              "traduccion": "Entre café y té, ¿qué te gusta más?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

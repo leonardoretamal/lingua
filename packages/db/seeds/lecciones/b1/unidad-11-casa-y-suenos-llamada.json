@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Casa y sueños",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "tema": "El sueño de comprar una casa",
+            "situacion": "Un amigo te llama para contarte que está ahorrando para comprar una casa y te pide consejo.",
             "apertura": {
-              "coreano": "바다가 보이는 집에 살았으면 좋겠어요.",
-              "romanizacion": "badaga boineun jibe sarasseumyeon jokesseoyo",
-              "traduccion": "Me gustaría vivir en una casa con vista al mar."
+              "coreano": "여보세요? 요즘 집을 알아보고 있다면서요?",
+              "romanizacion": "yeoboseyo? yojeum jibeul arabogo itdamentyeoyo?",
+              "traduccion": "¿Hola? ¿Dicen que estás buscando casa estos días?"
             },
             "minimoIntercambios": 5
           }

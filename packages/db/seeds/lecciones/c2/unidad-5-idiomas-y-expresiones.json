@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c2-idiomas-1-sajaeseong",
-      "titulo": "Modismos de cuatro caracteres",
+      "titulo": "Cuatro caracteres, mucha historia",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -12,201 +12,296 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "이번 계획은 일석이조입니다.",
-            "romanizacion": "ibeon gyehoekeun ilseokijoimnida",
-            "traduccion": "Este plan mata dos pájaros de un tiro.",
-            "nota": "일석이조 = una piedra, dos pájaros.",
+            "coreano": "이번 협업은 일석이조였다. 시간도 아끼고 신뢰도 쌓았다.",
+            "romanizacion": "ibeon hyeobeobi ilseogijoyeotda. sigando akkigo sinroedo ssaatda.",
+            "traduccion": "Esta colaboración fue matar dos pájaros de un tiro: ahorramos tiempo y ganamos confianza.",
+            "nota": "일석이조: una piedra, dos pájaros; dos beneficios con un solo esfuerzo.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "유비무환, 준비하는 게 좋습니다.",
-            "romanizacion": "yubimuhwan, junbihaneun ge joseumnida",
-            "traduccion": "Prevenir es mejor (sin preparación no hay tranquilidad).",
-            "nota": "유비무환 = con preparación, sin preocupación."
-          }
+            "coreano": "유비무환이라고, 미리 준비한 팀이 결국 웃었다.",
+            "romanizacion": "yubimuhwanirago, miri junbihan timi gyeolguk useotda.",
+            "traduccion": "Como dice el refrán, prepararse con antelación da tranquilidad; el equipo que se preparó fue el que sonrió al final.",
+            "nota": "유비무환: con preparación no hay preocupación.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "인생은 새옹지마라고 합니다.",
-            "romanizacion": "insaengeun saeongjimarago hamnida",
-            "traduccion": "Dicen que la vida da muchas vueltas.",
-            "nota": "새옹지마 = la desgracia del viejo y su caballo."
-          }
+            "coreano": "그의 실패는 새옹지마가 되었다. 몇 달 뒤 더 큰 기회가 왔다.",
+            "romanizacion": "geuui silpaeneun sae-ongjimaga doeeotda. myeot dal dwi deo keun gihoega watda.",
+            "traduccion": "Su fracaso se volvió una bendición disfrazada: meses después llegó una oportunidad mayor.",
+            "nota": "새옹지마: el viejo de la frontera; lo que parece desgracia puede traer suerte.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "제자가 스승보다 낫다니, 청출어람이다.",
+            "romanizacion": "jejaga seungseungboda natdani, cheongchureoramida.",
+            "traduccion": "Que el discípulo supere al maestro es 청출어람: el azul sale del índigo y es más azul.",
+            "nota": "청출어람: el discípulo supera al maestro.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "그는 청출어람이라고 불린다.",
+            "coreano": "이번 일은 일석이조였다.",
             "opciones": [
-              "Se dice que superó a su maestro.",
-              "Copió a su maestro.",
-              "No aprendió nada."
+              "Este trabajo fue matar dos pájaros de un tiro.",
+              "Este trabajo fue una pérdida total.",
+              "Este trabajo no terminó."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "청출어람 = el discípulo supera al maestro."
-          }
+            "explicacion": "일석이조 describe dos beneficios con un solo esfuerzo.",
+            "romanizacion": "ibeon ireun ilseogijoyeotda."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "그는 견물생심이라고 했어요.",
+            "coreano": "그의 말은 오십보백보였다.",
             "opciones": [
-              "Dijo que ver algo despierta el deseo.",
-              "Dijo que no le interesa.",
-              "Dijo que no vio nada."
+              "Lo suyo era como huir cincuenta pasos en vez de cien: casi lo mismo.",
+              "Su palabra era completamente distinta.",
+              "Su palabra era la única verdad."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "견물생심 = ver la cosa genera el deseo."
-          }
+            "explicacion": "오십보백보 señala una diferencia insignificante.",
+            "romanizacion": "geuui mareun osipbobaekboyeotda."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
                 "coreano": "일석이조",
-                "romanizacion": "ilseokijo",
-                "espanol": "matar dos pájaros de un tiro"
+                "romanizacion": "ilseogijo",
+                "espanol": "dos pájaros de un tiro"
               },
               {
                 "id": "p2",
                 "coreano": "유비무환",
                 "romanizacion": "yubimuhwan",
-                "espanol": "prevenir es mejor"
+                "espanol": "prevenir evita preocupaciones"
               },
               {
                 "id": "p3",
                 "coreano": "새옹지마",
-                "romanizacion": "saeongjima",
-                "espanol": "la vida da vueltas"
+                "romanizacion": "sae-ongjima",
+                "espanol": "una desgracia puede volverse suerte"
               },
               {
                 "id": "p4",
                 "coreano": "청출어람",
                 "romanizacion": "cheongchureoram",
                 "espanol": "el discípulo supera al maestro"
+              },
+              {
+                "id": "p5",
+                "coreano": "견물생심",
+                "romanizacion": "gyeonmulsangsim",
+                "espanol": "ver algo despierta el deseo"
               }
             ],
-            "explicacion": "사자성어 comprimen una idea."
-          }
+            "explicacion": "Cuatro caracteres con historia propia."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "이번 계획은 ___ 입니다.",
-            "traduccion": "Este plan mata dos pájaros de un tiro.",
-            "respuesta": "일석이조",
-            "alternativas": ["일석이조"],
-            "explicacion": "Expresión fija."
-          }
+            "oracionConHueco": "미리 준비하는 것이 ___.",
+            "traduccion": "Prepararse con antelación es 유비무환.",
+            "respuesta": "유비무환",
+            "explicacion": "La fórmula completa es 유비무환이다.",
+            "alternativas": ["유비무환"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "사자성어",
+            "reglaFormula": "cuatro caracteres con sentido figurado",
+            "contexto": "Escribe: pensar desde el lugar del otro reduce los malentendidos.",
+            "palabras": ["역지사지로", "생각하면", "오해가", "줄어든다"],
+            "oracionCorrecta": "역지사지로 생각하면 오해가 줄어든다.",
+            "explicacion": "역지사지: ponerse en el lugar del otro."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "청출어람은 스승이 제자보다 뛰어나다는 뜻이다.",
+            "traduccion": "청출어람 significa que el maestro supera al discípulo.",
+            "reglaNombre": "사자성어",
+            "reglaFormula": "청출어람: el discípulo supera al maestro",
+            "correccion": "청출어람은 제자가 스승보다 뛰어나다는 뜻이다.",
+            "explicacion": "El sentido se invierte si se cambia quién supera a quién."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Dicen que la vida da muchas vueltas.",
-            "coreano": "인생은 새옹지마라고 합니다.",
-            "romanizacion": "insaengeun saeongjimarago hamnida",
-            "pista": "새옹지마 + 라고 하다."
-          }
+            "espanol": "La colaboración fue matar dos pájaros de un tiro.",
+            "coreano": "이번 협업은 일석이조였다.",
+            "romanizacion": "ibeon hyeobeobi ilseogijoyeotda.",
+            "pista": "일석이조 + 이다.",
+            "explicacion": "Se usa como predicado nominal."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "유비무환, 미리 준비한 팀이 웃었다.",
+            "romanizacion": "yubimuhwan, miri junbihan timi useotda.",
+            "traduccion": "Prepararse con antelación, el equipo que se preparó sonrió."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "새옹지마라고, 오늘의 실패가 내일의 기회가 될 수도 있다.",
+            "romanizacion": "sae-ongjimarago, oneurui silpaega naeirui gihoega doel sudo itda.",
+            "traduccion": "Como enseña 새옹지마, el fracaso de hoy puede ser la oportunidad de mañana."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Sabiduría en cuatro caracteres",
-            "texto": "한국 사람들은 사자성어를 자주 씁니다.\n이번 결정은 일석이조라고 할 수 있습니다.\n그러나 인생은 새옹지마이므로 조심해야 합니다.",
-            "traduccion": "Los coreanos usan mucho los 사자성어.\nEsta decisión puede llamarse 일석이조.\nPero la vida es 새옹지마, así que hay que tener cuidado.",
+            "titulo": "El carro vacío de la oficina",
+            "texto": "우리 팀에 새로 온 김 대리는 말이 많다. 회의마다 아이디어를 쏟아 내지만, 정작 실행으로 옮기는 일은 드물다. 동료들은 그를 두고 \"빈 수레가 요란하다\"고 수군거린다. 물론 직접 말하지는 않는다. 직장에서 그런 말은 조심해야 하니까.\n\n어느 날, 김 대리가 맡은 보고서가 큰 문제를 일으켰다. 마감 하루 전에야 자료를 모으기 시작한 것이다. 결국 팀 전체가 밤을 새웠다. 다음 날 아침, 그는 \"이제야 방법을 알겠다\"고 말했다. 옆자리 선배가 조용히 답했다. \"소 잃고 외양간 고치는 격이지.\"\n\n그러나 시간이 지나자 상황은 달라졌다. 김 대리는 그 실수를 잊지 않았고, 다음 프로젝트에서는 미리 준비했다. 유비무환이 무엇인지 몸으로 익혔다. 팀의 평가도 조금씩 바뀌었다. 처음의 실패가 새옹지마가 된 것이다.\n\n한 후배는 그를 보며 말했다. \"선배님, 이제 청출어람이네요.\" 김 대리는 웃으며 손을 저었다. \"아직 멀었어. 나는 겨우 일석이조를 배운 정도야.\" 모두가 웃었다.\n\n팀장은 그 대화를 듣고 한마디 덧붙였다. \"청출어람도 좋지만, 겸손을 잃으면 오래가지 못해.\" 김 대리는 고개를 끄덕였다. 칭찬은 순간이지만, 태도는 오래 남는다.\n\n결국 사람을 판단하기는 이르다. 오늘의 실수가 내일의 기회가 될 수도 있고, 오늘의 자만이 내일의 실패가 될 수도 있다. 그래서 선배들은 말한다. 일희일비하지 말라고.",
+            "traduccion": "El señor Kim, recién llegado al equipo, habla mucho. En cada reunión derrama ideas, pero rara vez las lleva a la práctica. Los compañeros murmuran que es \"un carro vacío que hace mucho ruido\". Claro que no se lo dicen a la cara: en el trabajo hay que cuidar ese tipo de palabras.\n\nUn día, el informe que asumió el señor Kim causó un gran problema. Empezó a reunir materiales apenas un día antes de la entrega. Al final, todo el equipo pasó la noche en vela. A la mañana siguiente dijo: \"Ahora sí entiendo el método\". Un colega mayor respondió en voz baja: \"Es como cerrar la puerta del establo después de perder la vaca\".\n\nSin embargo, con el tiempo la situación cambió. El señor Kim no olvidó el error y en el siguiente proyecto se preparó con antelación. Aprendió en carne propia qué significa 유비무환. La evaluación del equipo también fue cambiando. El fracaso inicial se había convertido en un 새옹지마.\n\nUn compañero más joven le dijo: \"Señor, ahora sí es 청출어람\". El señor Kim sonrió y negó con la mano: \"Todavía falta mucho. Apenas he aprendido un 일석이조\". Todos se rieron.\n\nEl jefe del equipo escuchó la conversación y añadió: \"청출어람 está bien, pero si se pierde la humildad no dura\". El señor Kim asintió. El elogio dura un momento; la actitud permanece.\n\nAl final, es pronto para juzgar a una persona. El error de hoy puede ser la oportunidad de mañana, y la soberbia de hoy puede ser el fracaso de mañana. Por eso los mayores dicen que no hay que exaltarse ni hundirse por cada cosa.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué usan mucho los coreanos?",
-                "opciones": ["Los 사자성어", "Los números", "Los refranes en inglés"],
+                "enunciado": "¿Qué dicen los compañeros de Kim?",
+                "opciones": [
+                  "Que es como un carro vacío que hace mucho ruido",
+                  "Que es muy silencioso",
+                  "Que es el mejor del equipo"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 사자성어를 자주 씁니다."
+                "explicacion": "Dice 빈 수레가 요란하다고 수군거린다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Cómo se describe la vida?",
-                "opciones": ["Como 새옹지마", "Como 일석이조", "Como 유비무환"],
+                "enunciado": "¿Qué aprendió Kim tras el error?",
+                "opciones": ["A prepararse con antelación", "A renunciar", "A culpar a otros"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 인생은 새옹지마입니다."
+                "explicacion": "Dice 다음 프로젝트에서는 미리 준비했다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué significa 새옹지마 en el texto?",
+                "opciones": [
+                  "Que un fracaso puede volverse una oportunidad",
+                  "Que todo está perdido",
+                  "Que la suerte no existe"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 처음의 실패가 새옹지마가 되었다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa los 사자성어.",
+            "instrucciones": "Repasa los 사자성어 y su uso en contexto.",
             "preguntas": [
               {
                 "id": "q1",
                 "enunciado": "¿Qué significa 일석이조?",
                 "tipo": "elegir",
-                "opciones": ["Matar dos pájaros de un tiro", "Perder el tiempo", "Trabajar solo"],
-                "respuesta": "Matar dos pájaros de un tiro",
-                "explicacion": "Literal: una piedra, dos pájaros."
+                "opciones": [
+                  "Dos beneficios con un solo esfuerzo",
+                  "Perder el tiempo",
+                  "Trabajar solo"
+                ],
+                "respuesta": "Dos beneficios con un solo esfuerzo",
+                "explicacion": "Una piedra, dos pájaros."
               },
               {
                 "id": "q2",
-                "enunciado": "Escribe Prevenir es mejor en coreano con 사자성어",
+                "enunciado": "Completa: 미리 준비하는 것이 ___.",
                 "tipo": "escribir",
                 "respuesta": "유비무환",
-                "explicacion": "유비무환."
+                "explicacion": "La fórmula es 유비무환이다."
               },
               {
                 "id": "q3",
                 "enunciado": "¿Qué significa 청출어람?",
                 "tipo": "elegir",
-                "opciones": ["El discípulo supera al maestro", "El maestro gana", "Nadie aprende"],
+                "opciones": [
+                  "El discípulo supera al maestro",
+                  "El maestro lo sabe todo",
+                  "Nadie aprende"
+                ],
                 "respuesta": "El discípulo supera al maestro",
                 "explicacion": "El azul sale del índigo y es más azul."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Escribe: Esta colaboración fue matar dos pájaros de un tiro.",
+                "tipo": "escribir",
+                "respuesta": "이번 협업은 일석이조였다.",
+                "explicacion": "일석이조 como predicado nominal."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 새옹지마?",
                 "tipo": "elegir",
                 "opciones": [
-                  "인생은 새옹지마라고 합니다.",
-                  "인생은 새옹지마를 합니다.",
-                  "인생은 새옹지마가 합니다."
+                  "Lo que parece desgracia puede traer suerte",
+                  "La suerte nunca cambia",
+                  "El que ríe último ríe mejor"
                 ],
-                "respuesta": "인생은 새옹지마라고 합니다.",
-                "explicacion": "Expresión + 라고 하다."
+                "respuesta": "Lo que parece desgracia puede traer suerte",
+                "explicacion": "Proviene del viejo de la frontera."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Su fracaso se volvió una bendición disfrazada.",
+                "tipo": "escribir",
+                "respuesta": "그의 실패는 새옹지마가 되었다.",
+                "explicacion": "새옹지마 + 가 되다."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     },
     {
       "slug": "c2-idiomas-2-refranes",
-      "titulo": "Refranes coreanos",
+      "titulo": "La sabiduría del refrán",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -214,198 +309,297 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "가는 말이 고와야 오는 말이 곱다.",
-            "romanizacion": "ganeun mari gowaya oneun mari gopda",
-            "traduccion": "Si hablas con dulzura, te responderán con dulzura.",
-            "nota": "Refrán sobre el trato."
-          }
+            "coreano": "말을 고와야 대답도 곱다더니, 그의 말투는 늘 정중하다.",
+            "romanizacion": "mareul gowaya daedapdo gopdadeoni, geuui maltuneun neul jeongjunghada.",
+            "traduccion": "Dicen que si hablas con dulzura la respuesta también es dulce; su forma de hablar siempre es respetuosa.",
+            "nota": "속담 completo: 가는 말이 고와야 오는 말이 곱다.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "백문이 불여일견.",
-            "romanizacion": "baekmuni buryeoilgyeon",
-            "traduccion": "Ver una vez es mejor que oír cien veces.",
-            "nota": "Es un 사자성어 hecho refrán."
-          }
+            "coreano": "원숭이도 나무에서 떨어진다더니, 전문가도 실수는 한다.",
+            "romanizacion": "wonsungido namueseo tteoreojindadeoni, jeonmungado silsuneun handa.",
+            "traduccion": "Hasta el mono se cae del árbol: incluso un experto comete errores.",
+            "nota": "El refrán humaniza el error y quita dramatismo.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "티끌 모아 태산.",
-            "romanizacion": "tikkeul moa taesan",
-            "traduccion": "De grano en grano se hace una montaña.",
-            "nota": "Sobre el ahorro y el esfuerzo."
-          }
+            "coreano": "낮말은 새가 듣고 밤말은 쥐가 듣는다고, 소문은 결국 돌아온다.",
+            "romanizacion": "nanmareun saega deutgo bammareun jwiga deunneundago, somuneun gyeolguk doraonda.",
+            "traduccion": "Las palabras del día las oye el pájaro y las de la noche el ratón: los rumores siempre vuelven.",
+            "nota": "Advertencia sobre hablar mal de otros.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "티끌 모아 태산이라고, 작은 습관이 결국 사람을 만든다.",
+            "romanizacion": "tikkeul moa taesanirago, jageun seupgwani gyeolguk sarameul mandeunda.",
+            "traduccion": "Con polvo reunido se forma una montaña: los pequeños hábitos acaban formando a la persona.",
+            "nota": "Registro de consejo, sin sermonear.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "천 리 길도 한 걸음부터.",
+            "coreano": "빈 수레가 요란하다.",
             "opciones": [
-              "Un camino de mil li empieza con un paso.",
-              "Hay que correr.",
-              "No vale caminar."
+              "Un carro vacío hace mucho ruido.",
+              "Un carro lleno avanza rápido.",
+              "Nadie usa carros."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "천 리 길도 한 걸음부터."
-          }
+            "explicacion": "Se dice de quien presume sin tener mucho que mostrar.",
+            "romanizacion": "bin surega yoranhada."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "우물 안 개구리.",
+            "coreano": "소 잃고 외양간 고친다.",
             "opciones": [
-              "Alguien de visión estrecha (rana en el pozo).",
-              "Alguien valiente.",
-              "Alguien rico."
+              "Cerrar el establo después de perder la vaca.",
+              "Comprar una vaca nueva.",
+              "Cuidar el establo antes de perder la vaca."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "우물 안 개구리 = rana en el pozo."
-          }
+            "explicacion": "El refrán critica la prevención tardía.",
+            "romanizacion": "so ilko oeyanggan gochinda."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "가는 말이 고와야",
-                "romanizacion": "ganeun mari gowaya",
-                "espanol": "si hablas bien"
+                "coreano": "가는 말이 고와야 오는 말이 곱다",
+                "romanizacion": "ganeun mari gowaya oneun mari gopda",
+                "espanol": "si hablas bien, te responden bien"
               },
               {
                 "id": "p2",
-                "coreano": "백문이 불여일견",
-                "romanizacion": "baekmuni buryeoilgyeon",
-                "espanol": "ver es mejor que oír"
+                "coreano": "원숭이도 나무에서 떨어진다",
+                "romanizacion": "wonsungido namueseo tteoreojinda",
+                "espanol": "hasta el experto se equivoca"
               },
               {
                 "id": "p3",
-                "coreano": "티끌 모아 태산",
-                "romanizacion": "tikkeul moa taesan",
-                "espanol": "de grano en grano"
+                "coreano": "소 잃고 외양간 고친다",
+                "romanizacion": "so ilko oeyanggan gochinda",
+                "espanol": "cerrar el establo tras perder la vaca"
               },
               {
                 "id": "p4",
-                "coreano": "우물 안 개구리",
-                "romanizacion": "umul an gaeguri",
-                "espanol": "visión estrecha"
+                "coreano": "빈 수레가 요란하다",
+                "romanizacion": "bin surega yoranhada",
+                "espanol": "mucho ruido y pocas nueces"
+              },
+              {
+                "id": "p5",
+                "coreano": "티끌 모아 태산",
+                "romanizacion": "tikkeul moa taesan",
+                "espanol": "los pequeños esfuerzos se acumulan"
               }
             ],
-            "explicacion": "속담 como sabiduría popular."
-          }
+            "explicacion": "Refranes de uso frecuente y su equivalencia aproximada."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "가는 말이 ___ 오는 말이 곱다.",
-            "traduccion": "Si hablas con dulzura, te responderán con dulzura.",
-            "respuesta": "고와야",
-            "alternativas": ["고와야"],
-            "explicacion": "Refrán fijo."
-          }
+            "oracionConHueco": "가는 말이 고와야 ___.",
+            "traduccion": "Si hablas con dulzura, la respuesta también es dulce.",
+            "respuesta": "오는 말이 곱다",
+            "explicacion": "El refrán completo tiene dos partes.",
+            "alternativas": ["오는 말이 곱다"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Refrán",
+            "reglaFormula": "속담 como argumento breve",
+            "contexto": "Escribe: las palabras de la noche también se oyen, así que cuida lo que dices.",
+            "palabras": ["낮말은", "새가", "듣고", "밤말은", "쥐가", "듣는다"],
+            "oracionCorrecta": "낮말은 새가 듣고 밤말은 쥐가 듣는다.",
+            "explicacion": "El refrán advierte sin acusar."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "빈 수레가 요란한다.",
+            "traduccion": "Un carro vacío hace mucho ruido.",
+            "reglaNombre": "Refrán",
+            "reglaFormula": "빈 수레가 요란하다, adjetivo",
+            "correccion": "빈 수레가 요란하다.",
+            "explicacion": "요란하다 es adjetivo; no se conjuga como 요란한다."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Ver una vez es mejor que oír cien veces.",
-            "coreano": "백문이 불여일견.",
-            "romanizacion": "baekmuni buryeoilgyeon",
-            "pista": "Refrán fijo."
-          }
+            "espanol": "Quien mucho presume, poco tiene: siempre habla fuerte.",
+            "coreano": "빈 수레가 요란하다더니, 그는 늘 큰소리만 친다.",
+            "romanizacion": "bin surega yoranhadadeoni, geuneun neul keunsoriman chinda.",
+            "pista": "속담 + -다더니 para aplicarlo a alguien.",
+            "explicacion": "El refrán se cita y luego se aplica."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "가는 말이 고와야 오는 말이 곱다.",
+            "romanizacion": "ganeun mari gowaya oneun mari gopda.",
+            "traduccion": "Si hablas con dulzura, la respuesta también es dulce."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "티끌 모아 태산이라고, 작은 습관이 결국 사람을 만든다.",
+            "romanizacion": "tikkeul moa taesanirago, jageun seupgwani gyeolguk sarameul mandeunda.",
+            "traduccion": "Con polvo reunido se forma una montaña: los pequeños hábitos acaban formando a la persona."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Consejo de un mayor",
-            "texto": "가는 말이 고와야 오는 말이 곱다고 합니다.\n그리고 티끌 모아 태산이라고 했습니다.\n작은 노력도 모이면 큰 결과가 됩니다.",
-            "traduccion": "Dicen que si hablas bien, te responden bien.\nY también que de grano en grano se hace una montaña.\nUn pequeño esfuerzo, acumulado, da un gran resultado.",
+            "titulo": "El refrán en la mesa",
+            "texto": "요즘 젊은 직장인들 사이에서 \"조언\"이라는 말은 반갑지 않다. 그러나 오래된 말에는 여전히 힘이 있다. 할머니 세대는 말로 훈계하기보다 속담을 던진다. 짧지만, 오래 생각하게 만든다.\n\n친구가 이직을 고민한다고 하자, 할머니는 \"가는 말이 고와야 오는 말이 곱다\"고 했다. 친구는 처음에 무슨 뜻인지 몰랐다. 나중에야 전 직장에 인사를 제대로 하지 않은 일이 떠올랐다. 관계는 어디서 끝나지 않는다.\n\n또 다른 친구는 작은 실수 하나에 너무 낙심했다. 할머니는 \"원숭이도 나무에서 떨어진다\"고 말했다. 완벽한 사람은 없다는 뜻이다. 그 말을 듣고 친구는 조금 웃었다. 실수는 끝이 아니라 과정이라는 걸 알았기 때문이다.\n\n물론 속담이 항상 정답은 아니다. 때로는 \"빈 수레가 요란하다\"는 말이 조용한 사람을 억울하게 만들 수도 있다. 그래서 속담은 상황을 보고 골라 써야 한다. 말의 힘은 정확할 때 커진다.\n\n식탁에서는 종종 웃음이 터진다. 한 삼촌이 \"소 잃고 외양간 고친다\"고 했는데, 옆에 있던 아이가 \"그럼 외양간을 먼저 고치면 되잖아요\"라고 답한 것이다. 어른들은 잠시 말을 잃었다. 아이의 말이 틀린 것은 아니었다.\n\n할머니는 늘 덧붙인다. \"티끌 모아 태산이라고, 작은 습관이 결국 사람을 만든다.\" 그래서 나는 오늘도 작은 일부터 시작한다. 거창한 결심보다, 지금 할 수 있는 한 가지가 낫다.",
+            "traduccion": "Hoy, entre los jóvenes trabajadores, la palabra \"consejo\" no es bien recibida. Sin embargo, las palabras antiguas conservan fuerza. La generación de la abuela, más que sermonear, lanza un refrán. Es breve, pero obliga a pensar.\n\nCuando un amigo dudaba sobre cambiar de trabajo, la abuela dijo: \"Si hablas con dulzura, la respuesta también es dulce\". Al principio no entendió. Después recordó que no se había despedido como es debido de su antiguo empleo. Las relaciones no terminan en cualquier parte.\n\nOtro amigo estaba muy desanimado por un pequeño error. La abuela le dijo: \"Hasta el mono se cae del árbol\". Significa que nadie es perfecto. Al oírlo, el amigo sonrió un poco. Entendió que el error no es el final, sino parte del proceso.\n\nClaro que un refrán no siempre es la respuesta. A veces \"un carro vacío hace mucho ruido\" puede ser injusto con una persona callada. Por eso hay que elegir el refrán según la situación. La fuerza de la palabra crece cuando es precisa.\n\nEn la mesa suelen estallar las risas. Un tío dijo \"hay que cerrar el establo después de perder la vaca\", y un niño respondió: \"Entonces habría que arreglarlo antes\". Los adultos se quedaron sin palabras. El niño no estaba equivocado.\n\nLa abuela siempre añade: \"Con polvo reunido se forma una montaña; los pequeños hábitos acaban formando a la persona\". Por eso hoy también empiezo por lo pequeño. Mejor una cosa que pueda hacer ahora que una gran promesa.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué dice el primer refrán?",
-                "opciones": ["Que hay que hablar bien", "Que hay que callar", "Que hay que gritar"],
+                "enunciado": "¿Qué refrán usa la abuela para hablar de las relaciones?",
+                "opciones": [
+                  "가는 말이 고와야 오는 말이 곱다",
+                  "소 잃고 외양간 고친다",
+                  "우물 안 개구리"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 가는 말이 고와야."
+                "explicacion": "El texto lo aplica a no despedirse bien del antiguo trabajo."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué pasa con el esfuerzo pequeño?",
-                "opciones": ["Se acumula y da un gran resultado", "No sirve", "Desaparece"],
+                "enunciado": "¿Qué significa 원숭이도 나무에서 떨어진다?",
+                "opciones": [
+                  "Que nadie es perfecto",
+                  "Que los monos no trepan",
+                  "Que hay que tener cuidado"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 큰 결과가 됩니다."
+                "explicacion": "El texto lo explica como 완벽한 사람은 없다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué advierte el texto sobre los refranes?",
+                "opciones": [
+                  "Que hay que elegirlos según la situación",
+                  "Que siempre son ciertos",
+                  "Que ya no sirven"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 속담은 상황을 보고 골라 써야 한다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa los 속담.",
+            "instrucciones": "Repasa los refranes y su aplicación.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 백문이 불여일견?",
+                "enunciado": "¿Qué significa 빈 수레가 요란하다?",
                 "tipo": "elegir",
-                "opciones": [
-                  "Ver una vez es mejor que oír cien veces.",
-                  "Oír es mejor que ver.",
-                  "No hay que ver."
-                ],
-                "respuesta": "Ver una vez es mejor que oír cien veces.",
-                "explicacion": "Refrán."
+                "opciones": ["Mucho ruido y pocas nueces", "Un carro lleno avanza", "Nadie habla"],
+                "respuesta": "Mucho ruido y pocas nueces",
+                "explicacion": "Se dice de quien presume sin sustento."
               },
               {
                 "id": "q2",
-                "enunciado": "Escribe De grano en grano se hace una montaña en coreano",
+                "enunciado": "Completa: 가는 말이 고와야 ___.",
                 "tipo": "escribir",
-                "respuesta": "티끌 모아 태산.",
-                "explicacion": "속담."
+                "respuesta": "오는 말이 곱다",
+                "explicacion": "El refrán tiene dos partes."
               },
               {
                 "id": "q3",
-                "enunciado": "¿Qué significa 우물 안 개구리?",
+                "enunciado": "¿Cuándo se usa 소 잃고 외양간 고친다?",
                 "tipo": "elegir",
-                "opciones": ["Alguien de visión estrecha", "Alguien valiente", "Alguien famoso"],
-                "respuesta": "Alguien de visión estrecha",
-                "explicacion": "Rana en el pozo."
+                "opciones": [
+                  "Cuando la prevención llega tarde",
+                  "Cuando se compra una vaca",
+                  "Cuando se cierra el establo a tiempo"
+                ],
+                "respuesta": "Cuando la prevención llega tarde",
+                "explicacion": "Critica la reacción tardía."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige el refrán sobre el trato",
+                "enunciado": "Escribe: Hasta el experto se equivoca.",
+                "tipo": "escribir",
+                "respuesta": "원숭이도 나무에서 떨어진다.",
+                "explicacion": "Refrán equivalente."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 티끌 모아 태산?",
                 "tipo": "elegir",
                 "opciones": [
-                  "가는 말이 고와야 오는 말이 곱다.",
-                  "티끌 모아 태산.",
-                  "우물 안 개구리."
+                  "Los pequeños esfuerzos se acumulan",
+                  "La montaña es peligrosa",
+                  "El polvo no sirve"
                 ],
-                "respuesta": "가는 말이 고와야 오는 말이 곱다.",
-                "explicacion": "Sobre cómo se trata a los demás."
+                "respuesta": "Los pequeños esfuerzos se acumulan",
+                "explicacion": "Se usa para animar la constancia."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Hay que cuidar lo que se dice.",
+                "tipo": "escribir",
+                "respuesta": "낮말은 새가 듣고 밤말은 쥐가 듣는다.",
+                "explicacion": "Advertencia sobre las palabras."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Completa: 이번 협업은 ___였다.",
+                "tipo": "escribir",
+                "respuesta": "일석이조",
+                "explicacion": "Recicla 일석이조 de la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     }

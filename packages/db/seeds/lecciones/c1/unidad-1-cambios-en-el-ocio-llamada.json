@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "cambios-en-el-ocio-llamada",
-      "titulo": "Llamada: Cambios en el ocio",
+      "titulo": "Llamada: Un domingo en el parque",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cambios en el ocio",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "Observar el ocio de un domingo y deducir qué busca la gente",
+            "situacion": "Una amiga te llama desde un parque lleno de gente. Te cuenta lo que ve y quiere saber si aceptarías acompañarla el próximo fin de semana.",
             "apertura": {
-              "coreano": "그 사람이 거짓말을 할 리가 없어요.",
-              "romanizacion": "geu sarami geojinmareul hal riga eopseoyo",
-              "traduccion": "No puede ser que esa persona mienta."
+              "coreano": "지금 공원에 나와 있는데 사람이 정말 많아요. 다들 무언가를 기다리는 것 같아요.",
+              "romanizacion": "jigeum gongwone naawa inneunde sarami jeongmal manayo. dadeul mueongareul gidarineun geot gatayo",
+              "traduccion": "Estoy en el parque y hay muchísima gente. Parece que todos esperan algo."
             },
             "minimoIntercambios": 5
           }

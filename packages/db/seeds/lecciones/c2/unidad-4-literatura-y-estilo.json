@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c2-literatura-1-futuro-literario",
-      "titulo": "El futuro literario",
+      "titulo": "Promesas que el tiempo no borra",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -12,182 +12,272 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "반드시 성공하리라 믿습니다.",
-            "romanizacion": "bandeusi seonggongharira mitseumnida",
-            "traduccion": "Creo que ciertamente tendré éxito.",
-            "nota": "-(으)리라 = futuro literario.",
+            "coreano": "그날의 약속은 오래도록 기억되리라.",
+            "romanizacion": "geunare yaksogeun oraedorok gieokdoerira.",
+            "traduccion": "La promesa de aquel día será recordada por mucho tiempo.",
+            "nota": "-(으)리라 da un futuro solemne, propio de la prosa literaria.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "그날이 오리라.",
-            "romanizacion": "geunari orira",
-            "traduccion": "Ese día llegará.",
-            "nota": "Registro poético o solemne."
-          }
+            "coreano": "세월이 흘러도 우리는 서로를 잊지 않으리라 맹세했다.",
+            "romanizacion": "sewori heulleodo urineun seororeul itji aneumira maengsehhaetda.",
+            "traduccion": "Juramos que, aunque pase el tiempo, no nos olvidaríamos.",
+            "nota": "La forma literaria convive con un verbo cotidiano como 맹세하다.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "봄이 오면 꽃이 피리라.",
-            "romanizacion": "bomi omyeon kkochi pirira",
-            "traduccion": "Cuando llegue la primavera, las flores florecerán.",
-            "nota": "Equivale a -(으)ㄹ 것이다."
-          }
+            "coreano": "화자의 목소리는 나직하지만, 문체는 단단하다.",
+            "romanizacion": "hwajaui moksorineun najik-hajiman, muncheneun dandanhada.",
+            "traduccion": "La voz del narrador es baja, pero el estilo es firme.",
+            "nota": "Vocabulario del análisis literario: 화자, 문체, 목소리.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 문장은 은유로 남아 오래 여운을 주리라.",
+            "romanizacion": "i munjangeun eunyuro nama orae yeoun-eul jurira.",
+            "traduccion": "Esta frase quedará como metáfora y dejará una larga resonancia.",
+            "nota": "El futuro literario cierra la idea con distancia y solemnidad.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "우리는 이겨 내리라.",
-            "opciones": ["Ciertamente lo superaremos.", "No lo superaremos.", "Ya lo superamos."],
+            "coreano": "그날이 오리라.",
+            "opciones": ["Ese día llegará.", "Ese día ya pasó.", "Ese día no existe."],
             "indiceCorrecto": 0,
-            "explicacion": "Determinación literaria."
-          }
+            "explicacion": "-(으)리라 expresa un futuro con carga emotiva.",
+            "romanizacion": "geunari orira."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "희망은 사라지지 않으리라.",
-            "opciones": [
-              "La esperanza no desaparecerá.",
-              "La esperanza desapareció.",
-              "No hay esperanza."
-            ],
+            "coreano": "우리는 다시 만나리라.",
+            "opciones": ["Volveremos a encontrarnos.", "No nos veremos nunca.", "Nos vimos ayer."],
             "indiceCorrecto": 0,
-            "explicacion": "Futuro enfático."
-          }
+            "explicacion": "La forma literaria no se usa en una conversación cotidiana.",
+            "romanizacion": "urineun dasi mannarira."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "성공하리라",
-                "romanizacion": "seonggongharira",
-                "espanol": "ciertamente triunfaré"
+                "coreano": "서사",
+                "romanizacion": "seosa",
+                "espanol": "narración"
               },
-              { "id": "p2", "coreano": "오리라", "romanizacion": "orira", "espanol": "llegará" },
-              { "id": "p3", "coreano": "피리라", "romanizacion": "pirira", "espanol": "florecerá" },
+              {
+                "id": "p2",
+                "coreano": "화자",
+                "romanizacion": "hwaja",
+                "espanol": "voz narrativa"
+              },
+              {
+                "id": "p3",
+                "coreano": "정조",
+                "romanizacion": "jeongjo",
+                "espanol": "tono emotivo"
+              },
               {
                 "id": "p4",
-                "coreano": "사라지지 않으리라",
-                "romanizacion": "sarajiji aneura",
-                "espanol": "no desaparecerá"
+                "coreano": "여운",
+                "romanizacion": "yeoun",
+                "espanol": "resonancia"
+              },
+              {
+                "id": "p5",
+                "coreano": "은유",
+                "romanizacion": "eunyu",
+                "espanol": "metáfora"
               }
             ],
-            "explicacion": "-(으)리라 en contexto literario."
-          }
+            "explicacion": "Herramientas para hablar de un texto literario."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "반드시 성공하___ 믿습니다.",
-            "traduccion": "Creo que ciertamente tendré éxito.",
-            "respuesta": "리라",
-            "alternativas": ["리라"],
-            "explicacion": "성공하다 + -(으)리라."
-          }
+            "oracionConHueco": "세월이 흘러도 이 마음은 변하지 않___.",
+            "traduccion": "Aunque pase el tiempo, este sentimiento no cambiará.",
+            "respuesta": "으리라",
+            "explicacion": "변하지 않다 + -(으)리라.",
+            "alternativas": ["으리라"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Futuro literario",
+            "reglaFormula": "verbo + -(으)리라",
+            "contexto": "Escribe con tono solemne: aunque pase el tiempo, este recuerdo permanecerá.",
+            "palabras": ["세월이", "흘러도", "이", "기억은", "남으리라"],
+            "oracionCorrecta": "세월이 흘러도 이 기억은 남으리라.",
+            "explicacion": "남다 + -(으)리라 da 남으리라."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "그날이 오으리라.",
+            "traduccion": "Ese día llegará.",
+            "reglaNombre": "Futuro literario",
+            "reglaFormula": "verbo + -(으)리라, sin 으 después de vocal",
+            "correccion": "그날이 오리라.",
+            "explicacion": "오다 termina en vocal, así que se une directamente -리라."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Ese día llegará.",
-            "coreano": "그날이 오리라.",
-            "romanizacion": "geunari orira",
-            "pista": "오다 + -리라."
-          }
+            "espanol": "El narrador promete que volverá, aunque nadie lo escuche.",
+            "coreano": "화자는 아무도 듣지 않아도 돌아오리라 맹세한다.",
+            "romanizacion": "hwajaneun amudo deutji anado doraorira maengsehanda.",
+            "pista": "돌아오다 + -(으)리라.",
+            "explicacion": "El futuro literario subraya la promesa."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "세월이 흘러도 우리는 서로를 잊지 않으리라.",
+            "romanizacion": "sewori heulleodo urineun seororeul itji aneumira.",
+            "traduccion": "Aunque pase el tiempo, no nos olvidaremos."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "기억은 흐려져도 문장은 남으리라.",
+            "romanizacion": "gieogeun heuryeojyeodo munjangeun nameurira.",
+            "traduccion": "Aunque los recuerdos se desvanezcan, las frases permanecerán."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Un poema",
-            "texto": "겨울이 지나면 봄이 오리라.\n어둠이 걷히면 빛이 비치리라.\n우리는 다시 일어서리라.",
-            "traduccion": "Cuando pase el invierno, llegará la primavera.\nCuando se disipe la oscuridad, brillará la luz.\nNos levantaremos de nuevo.",
+            "titulo": "El caqui del patio",
+            "texto": "할머니는 내게 늘 같은 말을 하셨다. \"네가 커서 이 마을로 돌아오리라.\" 나는 그 말을 믿지 않았다. 도시의 불빛이 더 밝아 보였고, 마을의 저녁은 너무 조용했다.\n\n십 년 뒤, 나는 정말로 돌아왔다. 원해서가 아니라 일이 없어서였다. 할머니는 이미 세상을 떠나셨고, 집은 비어 있었다. 마당의 감나무만 그대로였다. 나는 문 앞에 서서 오래도록 아무 말도 하지 못했다.\n\n이웃들은 나를 반갑게 맞아 주었다. 그러나 그들의 눈에는 궁금증이 섞여 있었다. 도시에서 무엇을 했는지, 왜 돌아왔는지, 언제 다시 떠날 것인지. 나는 웃으며 대답을 흐렸다. 대답할 말이 없었기 때문이다.\n\n그 밤, 나는 마당에 앉아 별을 보았다. 도시에서는 잊고 있던 소리가 들렸다. 바람이 감나무 잎을 건드리는 소리, 멀리서 개가 짖는 소리, 누군가 부엌에서 물을 따르는 소리. 그 소리들이 나를 천천히 깨웠다.\n\n나는 그날 밤 조용히 맹세했다. 다음에 떠나더라도, 이번에는 돌아올 길을 잊지 않으리라. 물론 그 맹세가 얼마나 오래갈지는 나도 알지 못했다. 사람은 늘 그런 약속을 하면서 산다.\n\n다음 날 아침, 나는 마을을 천천히 걸었다. 십 년 전과 달라진 것도 많았다. 작은 가게가 문을 닫았고, 학교는 더 조용해졌다. 그러나 사람들은 여전히 같은 자리에서 아침을 먹고, 같은 이야기를 나누었다. 그 익숙함이 낯설게 느껴졌다.",
+            "traduccion": "Mi abuela siempre me decía lo mismo: \"Cuando crezcas, volverás a este pueblo\". Yo no la creía. Las luces de la ciudad parecían más brillantes y las tardes del pueblo, demasiado silenciosas.\n\nDiez años después, volví de verdad. No porque quisiera, sino porque no tenía trabajo. La abuela ya había fallecido y la casa estaba vacía. Solo el caqui del patio seguía igual. Me quedé frente a la puerta mucho tiempo sin poder decir nada.\n\nLos vecinos me recibieron con alegría. Sin embargo, en sus ojos había curiosidad. Qué había hecho en la ciudad, por qué había vuelto, cuándo me iría otra vez. Sonreí y esquivé las respuestas. No tenía nada que decir.\n\nEsa noche me senté en el patio a mirar las estrellas. Escuché sonidos que había olvidado en la ciudad. El viento que rozaba las hojas del caqui, un perro que ladraba a lo lejos, alguien que servía agua en la cocina. Esos sonidos me despertaron poco a poco.\n\nAquella noche hice una promesa en silencio. Aunque me fuera otra vez, esta vez no olvidaría el camino de vuelta. Claro que yo tampoco sabía cuánto duraría esa promesa. La gente vive haciendo promesas así.\n\nA la mañana siguiente caminé despacio por el pueblo. Muchas cosas habían cambiado en diez años. Una tienda pequeña había cerrado y la escuela estaba más silenciosa. Sin embargo, la gente seguía desayunando en el mismo lugar y contando las mismas historias. Esa familiaridad me resultó extraña.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué llegará cuando pase el invierno?",
-                "opciones": ["La primavera", "El otoño", "La nieve"],
+                "enunciado": "¿Por qué volvió el narrador?",
+                "opciones": [
+                  "Porque no tenía trabajo",
+                  "Porque ganó un premio",
+                  "Porque se lo pidió la abuela"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 봄이 오리라."
+                "explicacion": "Dice 원해서가 아니라 일이 없어서였다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué haremos según el poema?",
-                "opciones": ["Levantarnos de nuevo", "Rendirnos", "Dormir"],
+                "enunciado": "¿Qué encuentra igual en la casa?",
+                "opciones": ["El caqui del patio", "La abuela", "La ciudad"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 다시 일어서리라."
+                "explicacion": "Dice 마당의 감나무만 그대로였다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué promete el narrador?",
+                "opciones": ["No olvidar el camino de vuelta", "Vender la casa", "No volver nunca"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 돌아올 길을 잊지 않으리라."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)리라.",
+            "instrucciones": "Repasa el futuro literario y el léxico del análisis.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 그날이 오리라?",
+                "enunciado": "¿Qué valor aporta -(으)리라?",
                 "tipo": "elegir",
-                "opciones": ["Ese día llegará.", "Ese día pasó.", "Ese día no llega."],
-                "respuesta": "Ese día llegará.",
-                "explicacion": "Futuro literario."
+                "opciones": ["Un futuro solemne y literario", "Una orden cotidiana", "Una duda"],
+                "respuesta": "Un futuro solemne y literario",
+                "explicacion": "No se usa en una charla informal."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 반드시 성공하___ 믿습니다",
+                "enunciado": "Completa: 세월이 흘러도 이 마음은 변하지 ___.",
                 "tipo": "escribir",
-                "respuesta": "리라",
-                "explicacion": "-(으)리라."
+                "respuesta": "않으리라",
+                "explicacion": "않다 + -(으)리라."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Cuando llegue la primavera, las flores florecerán en coreano",
-                "tipo": "escribir",
-                "respuesta": "봄이 오면 꽃이 피리라.",
-                "explicacion": "피다 + -리라."
+                "enunciado": "¿Qué significa 여운?",
+                "tipo": "elegir",
+                "opciones": ["Resonancia que queda", "Ruido fuerte", "Final abrupto"],
+                "respuesta": "Resonancia que queda",
+                "explicacion": "Es lo que el texto deja después de leerse."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Escribe: Aunque pase el tiempo, este recuerdo permanecerá.",
+                "tipo": "escribir",
+                "respuesta": "세월이 흘러도 이 기억은 남으리라.",
+                "explicacion": "남다 + -(으)리라."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué es el 화자?",
                 "tipo": "elegir",
-                "opciones": ["우리는 이겨 내리라.", "우리는 이겨 내으리라.", "우리는 이기리라 내."],
-                "respuesta": "우리는 이겨 내리라.",
-                "explicacion": "내다 + -리라."
+                "opciones": ["La voz que narra", "El lector", "El autor real siempre"],
+                "respuesta": "La voz que narra",
+                "explicacion": "No siempre coincide con el autor."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Volveremos a encontrarnos.",
+                "tipo": "escribir",
+                "respuesta": "우리는 다시 만나리라.",
+                "explicacion": "만나다 + -(으)리라."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     },
     {
       "slug": "c2-literatura-2-inversion",
-      "titulo": "La inversión poética",
+      "titulo": "El orden que sorprende",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -195,186 +285,289 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
-          "formality": "formal",
-          "payload": {
-            "coreano": "아름답구나, 이 세상은.",
-            "romanizacion": "areumdapguna, i sesangeun",
-            "traduccion": "Qué hermoso, este mundo.",
-            "nota": "도치: el sujeto se coloca al final.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 2,
-          "formality": "formal",
-          "payload": {
-            "coreano": "간다, 나는.",
-            "romanizacion": "ganda, naneun",
-            "traduccion": "Me voy, yo.",
-            "nota": "Orden invertido con intención."
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
             "coreano": "흘러간다, 세월이.",
-            "romanizacion": "heulleoganda, sewori",
+            "romanizacion": "heulleoganda, sewori.",
             "traduccion": "Pasa, el tiempo.",
-            "nota": "Recurso poético."
-          }
+            "nota": "El predicado abre la frase y el sujeto queda al final: 도치.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "조용했다. 정말로 조용했다.",
+            "romanizacion": "joyonghaetda. jeongmallo joyonghaetda.",
+            "traduccion": "Estaba en silencio. Realmente en silencio.",
+            "nota": "La repetición refuerza el tono y crea ritmo.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "웃었다, 그는. 아무 말 없이.",
+            "romanizacion": "useotda, geuneun. amu mal eopsi.",
+            "traduccion": "Sonrió, él. Sin decir nada.",
+            "nota": "La inversión y la omisión imitan el ritmo de la narración oral culta.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "파격은 독자를 흔들고, 대조는 의미를 세운다.",
+            "romanizacion": "pagyeogeun dokjareul heundeulgo, daejoneun uimireul seunda.",
+            "traduccion": "La ruptura sacude al lector y el contraste afirma el sentido.",
+            "nota": "Registro de crítica literaria.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "조용히, 아주 조용히, 문이 열렸다.",
-            "opciones": [
-              "En silencio, muy en silencio, la puerta se abrió.",
-              "La puerta se cerró con ruido.",
-              "Nadie abrió la puerta."
-            ],
+            "coreano": "흘러간다, 세월이.",
+            "opciones": ["Pasa, el tiempo.", "El tiempo se detuvo.", "El tiempo no existe."],
             "indiceCorrecto": 0,
-            "explicacion": "Los adverbios se anteponen para dar ritmo."
-          }
+            "explicacion": "La inversión pone el foco en el movimiento.",
+            "romanizacion": "heulleoganda, sewori."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "내려온다, 눈이.",
-            "opciones": ["Cae la nieve.", "La nieve se derrite.", "No nieva."],
+            "coreano": "무서웠다, 그 밤이.",
+            "opciones": [
+              "Daba miedo, aquella noche.",
+              "Aquella noche era tranquila.",
+              "Aquella noche no llegó."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "Sujeto pospuesto."
-          }
+            "explicacion": "El predicado primero crea suspenso.",
+            "romanizacion": "museowotda, geu bami."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "아름답구나, 이 세상은",
-                "romanizacion": "areumdapguna, i sesangeun",
-                "espanol": "qué hermoso, este mundo"
+                "coreano": "도치",
+                "romanizacion": "dochi",
+                "espanol": "inversión"
               },
               {
                 "id": "p2",
-                "coreano": "간다, 나는",
-                "romanizacion": "ganda, naneun",
-                "espanol": "me voy, yo"
+                "coreano": "강조",
+                "romanizacion": "gangjo",
+                "espanol": "énfasis"
               },
               {
                 "id": "p3",
-                "coreano": "흘러간다, 세월이",
-                "romanizacion": "heulleoganda, sewori",
-                "espanol": "pasa, el tiempo"
+                "coreano": "생략",
+                "romanizacion": "saengnyak",
+                "espanol": "elipsis"
               },
               {
                 "id": "p4",
-                "coreano": "내려온다, 눈이",
-                "romanizacion": "naeryeonda, nuni",
-                "espanol": "cae, la nieve"
+                "coreano": "대조",
+                "romanizacion": "daejo",
+                "espanol": "contraste"
+              },
+              {
+                "id": "p5",
+                "coreano": "리듬",
+                "romanizacion": "rideum",
+                "espanol": "ritmo"
+              },
+              {
+                "id": "p6",
+                "coreano": "반복",
+                "romanizacion": "banbok",
+                "espanol": "repetición"
+              },
+              {
+                "id": "p7",
+                "coreano": "긴장",
+                "romanizacion": "ginjang",
+                "espanol": "tensión"
               }
             ],
-            "explicacion": "Inversión del orden habitual."
-          }
+            "explicacion": "Recursos de estilo que se reconocen por su efecto."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "흘러간다, ___.",
+            "oracionConHueco": "___, 세월이.",
             "traduccion": "Pasa, el tiempo.",
-            "respuesta": "세월이",
-            "alternativas": ["세월이"],
-            "explicacion": "Sujeto pospuesto por énfasis."
-          }
+            "respuesta": "흘러간다",
+            "explicacion": "El predicado va primero en la inversión.",
+            "alternativas": ["흘러간다"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Inversión estilística",
+            "reglaFormula": "alterar el orden para enfatizar o crear suspenso",
+            "contexto": "Construye con inversión: el silencio llegó de repente.",
+            "palabras": ["찾아왔다", "침묵이", "갑자기"],
+            "oracionCorrecta": "찾아왔다, 침묵이. 갑자기.",
+            "explicacion": "El orden alterado produce un efecto de sorpresa."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "흘러간다, 세월이 흘러간다.",
+            "traduccion": "Pasa, el tiempo pasa.",
+            "reglaNombre": "Inversión estilística",
+            "reglaFormula": "evitar la redundancia al invertir",
+            "correccion": "흘러간다, 세월이.",
+            "explicacion": "La inversión gana fuerza si no repite el predicado."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Qué hermoso, este mundo.",
-            "coreano": "아름답구나, 이 세상은.",
-            "romanizacion": "areumdapguna, i sesangeun",
-            "pista": "Inversión poética del sujeto."
-          }
+            "espanol": "Con inversión y repetición: la noche era silenciosa, demasiado silenciosa.",
+            "coreano": "고요했다, 그 밤이. 지나치게 고요했다.",
+            "romanizacion": "goyohaetda, geu bami. jinachige goyohaetda.",
+            "pista": "Predicado + sujeto, y luego repetición.",
+            "explicacion": "La repetición final intensifica el tono."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "웃었다, 그는. 아무 말 없이.",
+            "romanizacion": "useotda, geuneun. amu mal eopsi.",
+            "traduccion": "Sonrió, él. Sin decir nada."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "파격은 독자를 흔들고 대조는 의미를 세운다.",
+            "romanizacion": "pagyeogeun dokjareul heundeulgo daejoneun uimireul seunda.",
+            "traduccion": "La ruptura sacude al lector y el contraste afirma el sentido."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Un fragmento",
-            "texto": "내려온다, 눈이. 소리 없이.\n덮인다, 거리가. 하얗게.\n잠든다, 도시가. 조용히.",
-            "traduccion": "Cae la nieve. Sin ruido.\nSe cubre la calle. De blanco.\nSe duerme la ciudad. En silencio.",
+            "titulo": "El poema que no se deja traducir",
+            "texto": "시 한 편을 읽는다고 생각해 보자. 첫 줄은 이렇게 시작한다. \"고요하다, 새벽이.\" 문법적으로 보면 어색하다. 보통은 \"새벽이 고요하다\"라고 쓴다. 그러나 시인은 순서를 바꾸었다. 그 작은 파격이 독자의 시선을 붙잡는다.\n\n도치는 문장 성분의 자리를 바꾸는 기법이다. 목적어를 앞에 두거나, 서술어를 뒤로 보내거나, 주어를 문장 끝에 남긴다. 이때 독자는 잠시 멈추게 된다. 멈춤은 곧 강조다. 강조는 리듬을 만들고, 리듬은 의미를 바꾼다.\n\n그러나 도치를 남용하면 글이 어지러워진다. 모든 문장이 거꾸로 서 있으면 독자는 피로해진다. 그래서 좋은 글은 도치를 아껴 쓴다. 결정적인 순간에 한 번, 독자가 숨을 멈출 때 사용한다.\n\n한 편집자는 농담처럼 말했다. \"도치를 세 번 쓰면 시가 되고, 다섯 번 쓰면 번역이 안 된다.\" 물론 농담이지만, 핵심은 있다. 기법은 절제될 때 힘을 얻는다.\n\n문체란 결국 선택의 연속이다. 어떤 단어를 고르고, 어떤 순서로 놓고, 무엇을 생략할지 정하는 일. 독자는 그 선택을 의식하지 못해도 느낀다. 좋은 문장은 소리 없이 마음에 남는다. 그리고 오래도록 다시 읽히게 된다.\n\n편집자는 내 원고에 빨간 펜으로 표시를 남겼다. \"이 문장은 거꾸로 두는 편이 낫겠습니다.\" 나는 처음에 고집을 부렸다. 그러나 소리 내어 읽어 보니 그의 말이 맞았다. 소리로 읽을 때 리듬이 살아났다. 문장은 눈이 아니라 귀로도 검사해야 한다.",
+            "traduccion": "Imagina que lees un poema. La primera línea empieza así: \"Está en calma, el amanecer\". Gramaticalmente resulta extraño. Lo normal sería \"El amanecer está en calma\". Pero el poeta cambió el orden. Esa pequeña ruptura atrapa la mirada de quien lee.\n\nLa inversión es el recurso de cambiar de lugar los componentes de la frase. Se pone el objeto delante, se envía el predicado al final o se deja el sujeto para el cierre. En ese momento el lector se detiene. La pausa es énfasis. El énfasis crea ritmo y el ritmo cambia el sentido.\n\nSin embargo, abusar de la inversión vuelve el texto confuso. Si todas las frases están al revés, el lector se cansa. Por eso un buen texto la usa con moderación. Una sola vez, en el momento decisivo, cuando el lector contiene la respiración.\n\nUn editor lo dijo en broma: \"Con tres inversiones tienes un poema; con cinco, ya no se puede traducir\". Es una broma, pero tiene un fondo cierto. El recurso gana fuerza cuando se contiene.\n\nEl estilo es, al final, una sucesión de elecciones. Qué palabra elegir, en qué orden colocarla, qué omitir. El lector no las percibe conscientemente, pero las siente. Una buena frase se queda en la memoria sin hacer ruido. Y se vuelve a leer con el tiempo.\n\nEl editor marcó mi manuscrito con lápiz rojo. \"Esta frase queda mejor al revés\". Al principio me resistí. Pero cuando la leí en voz alta, entendí que tenía razón. El ritmo despertaba al oírla. Las frases hay que revisarlas también con el oído, no solo con los ojos.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué recurso usa el texto?",
-                "opciones": ["Inversión del orden", "Preguntas", "Diálogo"],
+                "enunciado": "¿Qué ejemplo de inversión abre el texto?",
+                "opciones": ["고요하다, 새벽이", "새벽이 고요하다", "고요한 새벽"],
                 "indiceCorrecto": 0,
-                "explicacion": "El verbo va primero, luego el sujeto."
+                "explicacion": "El texto cita 고요하다, 새벽이."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Cómo cae la nieve?",
-                "opciones": ["Sin ruido", "Con fuerza", "Con lluvia"],
+                "enunciado": "¿Qué produce la pausa según el texto?",
+                "opciones": ["Énfasis y ritmo", "Confusión total", "Error gramatical"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 소리 없이."
+                "explicacion": "Dice 멈춤은 곧 강조다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué aconseja el texto sobre la inversión?",
+                "opciones": ["Usarla con moderación", "Usarla en cada frase", "Evitarla siempre"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 좋은 글은 도치를 아껴 쓴다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa la inversión estilística.",
+            "instrucciones": "Repasa la inversión y los recursos de estilo.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 아름답구나, 이 세상은?",
+                "enunciado": "¿Qué es la 도치?",
                 "tipo": "elegir",
-                "opciones": ["Qué hermoso, este mundo.", "El mundo es feo.", "No hay mundo."],
-                "respuesta": "Qué hermoso, este mundo.",
-                "explicacion": "Sujeto pospuesto."
+                "opciones": [
+                  "Alterar el orden de la frase",
+                  "Repetir una palabra",
+                  "Omitir el verbo"
+                ],
+                "respuesta": "Alterar el orden de la frase",
+                "explicacion": "Busca énfasis, ritmo o suspenso."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 흘러간다, ___.",
+                "enunciado": "Completa la inversión: ___, 세월이.",
                 "tipo": "escribir",
-                "respuesta": "세월이",
-                "explicacion": "Sujeto al final."
+                "respuesta": "흘러간다",
+                "explicacion": "El predicado abre la frase."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Cae la nieve con inversión poética en coreano",
-                "tipo": "escribir",
-                "respuesta": "내려온다, 눈이.",
-                "explicacion": "Verbo primero, sujeto después."
+                "enunciado": "¿Qué efecto crea la repetición?",
+                "tipo": "elegir",
+                "opciones": ["Refuerza el tono", "Elimina el sentido", "Acorta la frase"],
+                "respuesta": "Refuerza el tono",
+                "explicacion": "조용했다. 정말로 조용했다."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase con inversión",
+                "enunciado": "Escribe con inversión: daba miedo, aquella noche.",
+                "tipo": "escribir",
+                "respuesta": "무서웠다, 그 밤이.",
+                "explicacion": "Predicado primero, sujeto al final."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 생략?",
                 "tipo": "elegir",
-                "opciones": ["간다, 나는.", "나는 간다.", "내가 간다."],
-                "respuesta": "간다, 나는.",
-                "explicacion": "El sujeto se pospone."
+                "opciones": ["Elipsis", "Inversión", "Contraste"],
+                "respuesta": "Elipsis",
+                "explicacion": "Se omite un elemento que el contexto recupera."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: la ruptura sacude al lector.",
+                "tipo": "escribir",
+                "respuesta": "파격은 독자를 흔든다.",
+                "explicacion": "파격 + 은/는."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Escribe: La frase deja una larga resonancia.",
+                "tipo": "escribir",
+                "respuesta": "그 문장은 오래 여운을 남긴다.",
+                "explicacion": "Recicla 여운 de la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     }

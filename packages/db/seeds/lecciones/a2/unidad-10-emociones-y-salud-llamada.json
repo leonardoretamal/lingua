@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "emociones-y-salud-llamada",
-      "titulo": "Llamada: Emociones y salud",
+      "titulo": "Llamada: Consulta en la farmacia",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Emociones y salud",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Llamar a la farmacia",
+            "situacion": "Llamas a la farmacia porque estás cansado y te duele el estómago.",
             "apertura": {
-              "coreano": "비가 와서 집에 있었어요.",
-              "romanizacion": "biga waseo jibe isseosseoyo.",
-              "traduccion": "Como llovía, me quedé en casa."
+              "coreano": "여보세요. 배가 아파서 약을 사고 싶은데요.",
+              "romanizacion": "yeoboseyo. baega apaseo yageul sago sipeundeyo.",
+              "traduccion": "¿Aló? Quiero comprar medicina porque me duele el estómago."
             },
             "minimoIntercambios": 5
           }

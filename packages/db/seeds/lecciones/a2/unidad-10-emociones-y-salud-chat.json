@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "emociones-y-salud-chat",
-      "titulo": "Chat: Emociones y salud",
+      "titulo": "Chat: Cómo te sientes",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Emociones y salud",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Expresar cómo se siente alguien",
+            "situacion": "Una persona nota que su amiga está cansada y le pregunta por qué.",
             "apertura": {
-              "coreano": "비가 와서 집에 있었어요.",
-              "romanizacion": "biga waseo jibe isseosseoyo.",
-              "traduccion": "Como llovía, me quedé en casa."
+              "coreano": "오늘 피곤해 보여요. 왜 그래요?",
+              "romanizacion": "oneul pigonhae boyeoyo. wae geuraeyo?",
+              "traduccion": "Hoy te ves cansada. ¿Por qué?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Planes de vacaciones",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "Planear un viaje juntos",
+            "situacion": "Dos amigas hablan de la duración, el lugar y el presupuesto de sus próximas vacaciones.",
             "apertura": {
-              "coreano": "두 시간 동안 공부했어요.",
-              "romanizacion": "du sigan dongan gongbuhaesseoyo",
-              "traduccion": "Estudié durante dos horas."
+              "coreano": "이번 휴가에 어디로 갈지 같이 정해요.",
+              "romanizacion": "ibeon hyugae eodiro galji gachi jeonghaeyo.",
+              "traduccion": "Decidamos juntos adónde ir en estas vacaciones."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

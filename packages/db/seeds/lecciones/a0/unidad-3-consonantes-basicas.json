@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "a0-consonantes-1-basicas",
-      "titulo": "Las consonantes básicas",
+      "titulo": "Las consonantes ㄱ ㄴ ㄷ ㄹ",
       "dificultad": 2,
       "orden": 1,
       "tipo": "estandar",
@@ -13,148 +13,66 @@
         {
           "tipo": "presentacion",
           "orden": 1,
-          "formality": "formal",
           "payload": {
             "coreano": "ㄱ",
             "romanizacion": "g / k",
             "traduccion": "Consonante giyeok",
-            "nota": "Como la g de gato. Al inicio de sílaba se parece más a una k suave.",
-            "formalidad": "formal"
+            "nota": "Como la g de gato. Al inicio de sílaba se parece más a una k suave. Con ㅏ forma 가, la primera sílaba de 사과."
           }
         },
         {
           "tipo": "presentacion",
           "orden": 2,
-          "formality": "formal",
           "payload": {
             "coreano": "ㄴ",
             "romanizacion": "n",
             "traduccion": "Consonante nieun",
-            "nota": "Como la n del español.",
-            "formalidad": "formal"
+            "nota": "Como la n del español. La lengua toca el paladar detrás de los dientes."
           }
         },
         {
           "tipo": "presentacion",
           "orden": 3,
-          "formality": "formal",
           "payload": {
             "coreano": "ㄷ",
             "romanizacion": "d / t",
             "traduccion": "Consonante digeut",
-            "nota": "Como la d de dado, más suave entre vocales.",
-            "formalidad": "formal"
+            "nota": "Como la d de dado, más suave entre vocales."
           }
         },
         {
           "tipo": "presentacion",
           "orden": 4,
-          "formality": "formal",
           "payload": {
             "coreano": "ㄹ",
             "romanizacion": "r / l",
             "traduccion": "Consonante rieul",
-            "nota": "Entre la r y la l, con la lengua tocando el paladar.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 5,
-          "formality": "formal",
-          "payload": {
-            "coreano": "ㅁ",
-            "romanizacion": "m",
-            "traduccion": "Consonante mieum",
-            "nota": "Como la m del español. Su forma dibuja los labios cerrados.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 6,
-          "formality": "formal",
-          "payload": {
-            "coreano": "ㅂ",
-            "romanizacion": "b / p",
-            "traduccion": "Consonante bieup",
-            "nota": "Como la b de boca, más suave entre vocales.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 7,
-          "formality": "formal",
-          "payload": {
-            "coreano": "ㅅ",
-            "romanizacion": "s",
-            "traduccion": "Consonante siot",
-            "nota": "Como la s del español, más suave antes de i.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 8,
-          "formality": "formal",
-          "payload": {
-            "coreano": "ㅇ",
-            "romanizacion": "ng",
-            "traduccion": "Consonante ieung",
-            "nota": "Al inicio de sílaba no suena. Al final suena como ng.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 9,
-          "formality": "formal",
-          "payload": {
-            "coreano": "ㅈ",
-            "romanizacion": "j",
-            "traduccion": "Consonante jieut",
-            "nota": "Como la j inglesa de job, entre la ch y la y.",
-            "formalidad": "formal"
+            "nota": "Entre la r y la l, con la lengua tocando el paladar una sola vez."
           }
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 10,
-          "formality": "formal",
+          "orden": 5,
           "payload": {
             "coreano": "나",
-            "opciones": ["na", "da", "ma"],
+            "opciones": ["na", "da", "ra"],
             "indiceCorrecto": 0,
             "explicacion": "ㄴ suena n, así que 나 se lee na."
           }
         },
         {
-          "tipo": "escuchar-elegir",
-          "orden": 11,
-          "formality": "formal",
-          "payload": {
-            "coreano": "마",
-            "opciones": ["ba", "ma", "pa"],
-            "indiceCorrecto": 1,
-            "explicacion": "ㅁ suena m, así que 마 se lee ma."
-          }
-        },
-        {
           "tipo": "leer-elegir",
-          "orden": 12,
-          "formality": "formal",
+          "orden": 6,
           "payload": {
-            "coreano": "사",
-            "opciones": ["sa", "ja", "da"],
+            "coreano": "의",
+            "opciones": ["ui", "wi", "wa"],
             "indiceCorrecto": 0,
-            "explicacion": "ㅅ suena s, así que 사 se lee sa."
+            "explicacion": "의 es el diptongo ui de la lección anterior."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 13,
-          "formality": "formal",
+          "orden": 7,
           "payload": {
             "pares": [
               {
@@ -171,6 +89,333 @@
               },
               {
                 "id": "p3",
+                "coreano": "ㄷ",
+                "espanol": "Sonido d",
+                "audio": "다"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㄹ",
+                "espanol": "Sonido r o l",
+                "audio": "라"
+              }
+            ],
+            "modo": "audio",
+            "explicacion": "Cada consonante básica tiene un sonido estable."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 8,
+          "payload": {
+            "coreano": "가",
+            "opciones": ["ga", "na", "da"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄱ a la izquierda de la vocal vertical ㅏ: 가 se lee ga."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 9,
+          "payload": {
+            "instrucciones": "Repasa las cuatro primeras consonantes.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué consonante suena como la n?",
+                "tipo": "elegir",
+                "opciones": ["ㄴ", "ㄷ", "ㄹ"],
+                "respuesta": "ㄴ",
+                "explicacion": "ㄴ suena n."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué consonante suena entre r y l?",
+                "tipo": "elegir",
+                "opciones": ["ㄹ", "ㄱ", "ㄴ"],
+                "respuesta": "ㄹ",
+                "explicacion": "ㄹ es el sonido líquido del coreano."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la consonante que suena g",
+                "tipo": "escribir",
+                "respuesta": "ㄱ",
+                "explicacion": "ㄱ suena g al inicio."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe la sílaba ga",
+                "tipo": "escribir",
+                "respuesta": "가",
+                "explicacion": "ㄱ más ㅏ forman 가."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-consonantes-2-nasales-liquidas",
+      "titulo": "Las consonantes ㅁ ㅂ ㅅ",
+      "dificultad": 2,
+      "orden": 2,
+      "tipo": "estandar",
+      "reglaSlug": "consonantes-hangul",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "payload": {
+            "coreano": "ㅁ",
+            "romanizacion": "m",
+            "traduccion": "Consonante mieum",
+            "nota": "Como la m del español. Su forma dibuja los labios cerrados."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "payload": {
+            "coreano": "ㅂ",
+            "romanizacion": "b / p",
+            "traduccion": "Consonante bieup",
+            "nota": "Como la b de boca, más suave entre vocales."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "payload": {
+            "coreano": "ㅅ",
+            "romanizacion": "s",
+            "traduccion": "Consonante siot",
+            "nota": "Como la s del español, más suave antes de i."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "payload": {
+            "coreano": "마",
+            "romanizacion": "ma",
+            "traduccion": "Sílaba ma",
+            "nota": "ㅁ a la izquierda de la vocal vertical ㅏ."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "사",
+            "opciones": ["sa", "ba", "ma"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅅ suena s, así que 사 se lee sa."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "마",
+            "opciones": ["ma", "ba", "na"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅁ suena m, así que 마 se lee ma."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "ㅁ",
+                "espanol": "Sonido m",
+                "audio": "마"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㅂ",
+                "espanol": "Sonido b",
+                "audio": "바"
+              },
+              {
+                "id": "p3",
+                "coreano": "ㅅ",
+                "espanol": "Sonido s",
+                "audio": "사"
+              },
+              {
+                "id": "p4",
+                "coreano": "ㄴ",
+                "espanol": "Sonido n",
+                "audio": "나"
+              }
+            ],
+            "modo": "audio",
+            "explicacion": "La nasal ㄴ vuelve a aparecer junto a las nasales ㅁ y ㅂ."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "la sílaba ba",
+            "coreano": "바",
+            "romanizacion": "ba",
+            "pista": "Consonante ㅂ a la izquierda de la vocal vertical ㅏ."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 9,
+          "payload": {
+            "instrucciones": "Repasa las consonantes nasales y la s.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué consonante suena como la m?",
+                "tipo": "elegir",
+                "opciones": ["ㅁ", "ㅂ", "ㅅ"],
+                "respuesta": "ㅁ",
+                "explicacion": "ㅁ cierra los labios y suena m."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué consonante suena como la s?",
+                "tipo": "elegir",
+                "opciones": ["ㅅ", "ㅁ", "ㅂ"],
+                "respuesta": "ㅅ",
+                "explicacion": "ㅅ suena s."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe la consonante que suena b",
+                "tipo": "escribir",
+                "respuesta": "ㅂ",
+                "explicacion": "ㅂ suena b al inicio."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué sílaba se lee ba?",
+                "tipo": "elegir",
+                "opciones": ["바", "마", "사"],
+                "respuesta": "바",
+                "explicacion": "ㅂ más ㅏ forman 바."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a0-consonantes-3-practica",
+      "titulo": "La consonante ㅈ y la sílaba 자",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "estandar",
+      "reglaSlug": "consonantes-hangul",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "payload": {
+            "coreano": "ㅈ",
+            "romanizacion": "j",
+            "traduccion": "Consonante jieut",
+            "nota": "Como la j inglesa de job, entre la ch y la y."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "payload": {
+            "coreano": "자",
+            "romanizacion": "ja",
+            "traduccion": "Sílaba ja",
+            "nota": "ㅈ a la izquierda de la vocal vertical ㅏ."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "payload": {
+            "coreano": "너",
+            "romanizacion": "neo",
+            "traduccion": "Sílaba neo",
+            "nota": "ㄴ con la vocal ㅓ: la consonante va a la izquierda."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "payload": {
+            "coreano": "다",
+            "romanizacion": "da",
+            "traduccion": "Sílaba da",
+            "nota": "Es la misma ㄷ de 달, con la vocal ㅏ."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "payload": {
+            "coreano": "자",
+            "opciones": ["ja", "sa", "da"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㅈ suena j, así que 자 se lee ja."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "payload": {
+            "coreano": "너",
+            "opciones": ["neo", "nu", "no"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄴ suena n y la vocal es ㅓ, así que 너 se lee neo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 7,
+          "payload": {
+            "coreano": "다",
+            "opciones": ["da", "na", "ra"],
+            "indiceCorrecto": 0,
+            "explicacion": "ㄷ suena d, así que 다 se lee da."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "payload": {
+            "espanol": "la sílaba ra",
+            "coreano": "라",
+            "romanizacion": "ra",
+            "pista": "Consonante ㄹ a la izquierda de la vocal vertical ㅏ."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 9,
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "ㅈ",
+                "espanol": "Sonido j",
+                "audio": "자"
+              },
+              {
+                "id": "p2",
+                "coreano": "ㄱ",
+                "espanol": "Sonido g",
+                "audio": "가"
+              },
+              {
+                "id": "p3",
                 "coreano": "ㅁ",
                 "espanol": "Sonido m",
                 "audio": "마"
@@ -182,433 +427,46 @@
                 "audio": "사"
               }
             ],
-            "explicacion": "Cada consonante básica tiene un sonido fijo.",
-            "modo": "audio"
-          }
-        },
-        {
-          "tipo": "escribir-coreano",
-          "orden": 14,
-          "formality": "formal",
-          "payload": {
-            "espanol": "sílaba na",
-            "coreano": "나",
-            "romanizacion": "na",
-            "pista": "Empieza con la consonante ㄴ y sigue con la vocal ㅏ."
-          }
-        },
-        {
-          "tipo": "pronunciar",
-          "orden": 15,
-          "formality": "formal",
-          "payload": {
-            "coreano": "나라",
-            "romanizacion": "nara",
-            "traduccion": "país"
-          }
-        },
-        {
-          "tipo": "test-mixto",
-          "orden": 16,
-          "formality": "formal",
-          "payload": {
-            "instrucciones": "Repasa las consonantes básicas.",
-            "preguntas": [
-              {
-                "id": "q1",
-                "enunciado": "¿Qué consonante suena como la n?",
-                "tipo": "elegir",
-                "opciones": ["ㄴ", "ㄷ", "ㅁ"],
-                "respuesta": "ㄴ",
-                "explicacion": "ㄴ suena n."
-              },
-              {
-                "id": "q2",
-                "enunciado": "¿Qué consonante suena como la m?",
-                "tipo": "elegir",
-                "opciones": ["ㅂ", "ㅁ", "ㅅ"],
-                "respuesta": "ㅁ",
-                "explicacion": "ㅁ cierra los labios."
-              },
-              {
-                "id": "q3",
-                "enunciado": "Escribe la consonante que suena s",
-                "tipo": "escribir",
-                "respuesta": "ㅅ",
-                "explicacion": "ㅅ suena s."
-              },
-              {
-                "id": "q4",
-                "enunciado": "¿Qué consonante no suena al inicio de sílaba?",
-                "tipo": "elegir",
-                "opciones": ["ㅇ", "ㄱ", "ㄹ"],
-                "respuesta": "ㅇ",
-                "explicacion": "ㅇ es muda al inicio."
-              },
-              {
-                "id": "q5",
-                "enunciado": "Escribe la consonante que suena entre r y l",
-                "tipo": "escribir",
-                "respuesta": "ㄹ",
-                "explicacion": "ㄹ es el sonido líquido del coreano."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "slug": "a0-consonantes-2-nasales-liquidas",
-      "titulo": "Nasales y líquidas",
-      "dificultad": 2,
-      "orden": 2,
-      "tipo": "estandar",
-      "reglaSlug": "consonantes-hangul",
-      "ejercicios": [
-        {
-          "tipo": "presentacion",
-          "orden": 1,
-          "formality": "formal",
-          "payload": {
-            "coreano": "나",
-            "romanizacion": "na",
-            "traduccion": "Sílaba na",
-            "nota": "ㄴ es nasal: el aire sale por la nariz.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 2,
-          "formality": "formal",
-          "payload": {
-            "coreano": "마",
-            "romanizacion": "ma",
-            "traduccion": "Sílaba ma",
-            "nota": "ㅁ cierra los labios y deja salir el aire por la nariz.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 3,
-          "formality": "formal",
-          "payload": {
-            "coreano": "라",
-            "romanizacion": "ra",
-            "traduccion": "Sílaba ra",
-            "nota": "ㄹ es líquida: la lengua toca el paladar una sola vez.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 4,
-          "formality": "formal",
-          "payload": {
-            "coreano": "아",
-            "romanizacion": "a",
-            "traduccion": "Sílaba a",
-            "nota": "ㅇ es muda al inicio: solo marca que la sílaba empieza con vocal.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
-          "payload": {
-            "coreano": "나라",
-            "opciones": ["nara", "dara", "mara"],
-            "indiceCorrecto": 0,
-            "explicacion": "ㄴ suena n y ㄹ suena r."
-          }
-        },
-        {
-          "tipo": "leer-elegir",
-          "orden": 6,
-          "formality": "formal",
-          "payload": {
-            "coreano": "머리",
-            "opciones": ["meori", "mori", "beri"],
-            "indiceCorrecto": 0,
-            "explicacion": "ㅁ suena m y ㅓ suena eo."
-          }
-        },
-        {
-          "tipo": "escuchar-elegir",
-          "orden": 7,
-          "formality": "formal",
-          "payload": {
-            "coreano": "아이",
-            "opciones": ["ai", "nai", "ari"],
-            "indiceCorrecto": 0,
-            "explicacion": "ㅇ es muda al inicio, así que 아이 se lee ai."
-          }
-        },
-        {
-          "tipo": "emparejar",
-          "orden": 8,
-          "formality": "formal",
-          "payload": {
-            "pares": [
-              {
-                "id": "p1",
-                "coreano": "나",
-                "espanol": "Sílaba na"
-              },
-              {
-                "id": "p2",
-                "coreano": "마",
-                "espanol": "Sílaba ma"
-              },
-              {
-                "id": "p3",
-                "coreano": "라",
-                "espanol": "Sílaba ra"
-              },
-              {
-                "id": "p4",
-                "coreano": "아",
-                "espanol": "Sílaba a"
-              }
-            ],
-            "explicacion": "Nasales por la nariz, líquida con la lengua y muda al inicio.",
-            "modo": "audio"
-          }
-        },
-        {
-          "tipo": "escribir-coreano",
-          "orden": 9,
-          "formality": "formal",
-          "payload": {
-            "espanol": "sílaba ra",
-            "coreano": "라",
-            "romanizacion": "ra",
-            "pista": "Consonante ㄹ a la izquierda de la vocal vertical ㅏ."
+            "modo": "audio",
+            "explicacion": "Repasa las consonantes de las dos lecciones anteriores."
           }
         },
         {
           "tipo": "test-mixto",
           "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa las nasales y la líquida.",
+            "instrucciones": "Practica la consonante j y las sílabas conocidas.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué sílaba se lee na?",
+                "enunciado": "¿Qué consonante suena como la j?",
                 "tipo": "elegir",
-                "opciones": ["나", "마", "라"],
-                "respuesta": "나",
-                "explicacion": "ㄴ suena n."
+                "opciones": ["ㅈ", "ㅅ", "ㄷ"],
+                "respuesta": "ㅈ",
+                "explicacion": "ㅈ suena j."
               },
               {
                 "id": "q2",
-                "enunciado": "¿Qué sílaba se lee ma?",
+                "enunciado": "¿Cómo se lee 자?",
                 "tipo": "elegir",
-                "opciones": ["바", "마", "나"],
-                "respuesta": "마",
-                "explicacion": "ㅁ suena m."
+                "opciones": ["ja", "sa", "da"],
+                "respuesta": "ja",
+                "explicacion": "ㅈ más ㅏ se lee ja."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe la sílaba ra",
+                "enunciado": "Escribe la sílaba neo",
                 "tipo": "escribir",
-                "respuesta": "라",
-                "explicacion": "ㄹ más ㅏ."
+                "respuesta": "너",
+                "explicacion": "ㄴ más ㅓ forman 너."
               },
               {
                 "id": "q4",
-                "enunciado": "Escribe la sílaba a",
-                "tipo": "escribir",
-                "respuesta": "아",
-                "explicacion": "Consonante muda ㅇ más ㅏ."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "slug": "a0-consonantes-3-practica",
-      "titulo": "Practicar consonantes",
-      "dificultad": 3,
-      "orden": 3,
-      "tipo": "estandar",
-      "reglaSlug": "consonantes-hangul",
-      "ejercicios": [
-        {
-          "tipo": "presentacion",
-          "orden": 1,
-          "formality": "formal",
-          "payload": {
-            "coreano": "가",
-            "romanizacion": "ga",
-            "traduccion": "Sílaba ga",
-            "nota": "ㄱ a la izquierda de la vocal vertical ㅏ.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 2,
-          "formality": "formal",
-          "payload": {
-            "coreano": "고",
-            "romanizacion": "go",
-            "traduccion": "Sílaba go",
-            "nota": "ㄱ arriba de la vocal horizontal ㅗ.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 3,
-          "formality": "formal",
-          "payload": {
-            "coreano": "바다",
-            "romanizacion": "bada",
-            "traduccion": "mar",
-            "nota": "Dos sílabas con la consonante ㅂ y la ㅁ del medio.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
-          "payload": {
-            "coreano": "가방",
-            "opciones": ["gabang", "kabang", "gabong"],
-            "indiceCorrecto": 0,
-            "explicacion": "ㄱ suena g, ㅂ suena b y el batchim ㅇ suena ng."
-          }
-        },
-        {
-          "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
-          "payload": {
-            "coreano": "바다",
-            "opciones": ["bada", "pada", "mada"],
-            "indiceCorrecto": 0,
-            "explicacion": "ㅂ suena b y ㄷ suena d."
-          }
-        },
-        {
-          "tipo": "leer-elegir",
-          "orden": 6,
-          "formality": "formal",
-          "payload": {
-            "direccion": "es-ko",
-            "espanol": "Elige la sílaba que se lee go",
-            "coreano": "고",
-            "opciones": ["고", "가", "도"],
-            "indiceCorrecto": 0,
-            "explicacion": "ㄱ más ㅗ forman 고."
-          }
-        },
-        {
-          "tipo": "ordenar-palabras",
-          "orden": 7,
-          "formality": "formal",
-          "payload": {
-            "traduccion": "niño",
-            "palabras": ["이", "아"],
-            "oracionCorrecta": "아이",
-            "explicacion": "아 va primero y luego 이."
-          }
-        },
-        {
-          "tipo": "completar-hueco",
-          "orden": 8,
-          "formality": "formal",
-          "payload": {
-            "oracionConHueco": "ㅁ + ㅏ = ___",
-            "traduccion": "Combina la consonante m con la vocal a",
-            "respuesta": "마",
-            "alternativas": ["마"],
-            "explicacion": "ㅁ suena m y ㅏ suena a, así que el bloque es 마."
-          }
-        },
-        {
-          "tipo": "emparejar",
-          "orden": 9,
-          "formality": "formal",
-          "payload": {
-            "pares": [
-              {
-                "id": "p1",
-                "coreano": "가",
-                "espanol": "Sílaba ga"
-              },
-              {
-                "id": "p2",
-                "coreano": "고",
-                "espanol": "Sílaba go"
-              },
-              {
-                "id": "p3",
-                "coreano": "바",
-                "espanol": "Sílaba ba"
-              },
-              {
-                "id": "p4",
-                "coreano": "다",
-                "espanol": "Sílaba da"
-              }
-            ],
-            "explicacion": "Desarma cada bloque para leerlo.",
-            "modo": "audio"
-          }
-        },
-        {
-          "tipo": "pronunciar",
-          "orden": 10,
-          "formality": "formal",
-          "payload": {
-            "coreano": "바다",
-            "romanizacion": "bada",
-            "traduccion": "mar"
-          }
-        },
-        {
-          "tipo": "test-mixto",
-          "orden": 11,
-          "formality": "formal",
-          "payload": {
-            "instrucciones": "Practica la lectura de sílabas.",
-            "preguntas": [
-              {
-                "id": "q1",
-                "enunciado": "¿Cómo se lee 고?",
+                "enunciado": "¿Cómo se lee 다?",
                 "tipo": "elegir",
-                "opciones": ["go", "ko", "no"],
-                "respuesta": "go",
-                "explicacion": "ㄱ suena g."
-              },
-              {
-                "id": "q2",
-                "enunciado": "¿Cómo se lee 바다?",
-                "tipo": "elegir",
-                "opciones": ["bada", "pada", "mada"],
-                "respuesta": "bada",
-                "explicacion": "ㅂ suena b y ㄷ suena d."
-              },
-              {
-                "id": "q3",
-                "enunciado": "Escribe la sílaba ga",
-                "tipo": "escribir",
-                "respuesta": "가",
-                "explicacion": "ㄱ más ㅏ."
-              },
-              {
-                "id": "q4",
-                "enunciado": "Escribe la sílaba ma",
-                "tipo": "escribir",
-                "respuesta": "마",
-                "explicacion": "ㅁ más ㅏ."
+                "opciones": ["da", "na", "ra"],
+                "respuesta": "da",
+                "explicacion": "ㄷ más ㅏ se lee da."
               }
             ]
           }

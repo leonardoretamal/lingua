@@ -15,11 +15,11 @@
           "formality": "formal",
           "payload": {
             "tema": "Decisiones",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "situacion": "Tu hermano te llama para pedir consejo sobre una decisión importante. Explícale tu elección y lo que harías aunque el resultado no sea bueno.",
             "apertura": {
-              "coreano": "한국어를 배우기 위해서 공부해요.",
-              "romanizacion": "hangugeoreul baeugi wihaeseo gongbuhaeyo",
-              "traduccion": "Estudio para aprender coreano."
+              "coreano": "여보세요, 요즘 고민이 많아요.",
+              "romanizacion": "yeoboseyo, yojeum gomini manayo",
+              "traduccion": "Hola, estos días tengo muchas preocupaciones."
             },
             "minimoIntercambios": 5
           }

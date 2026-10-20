@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "objetos-practicos-chat",
-      "titulo": "Chat: Objetos prácticos",
+      "titulo": "Chat: El objeto que cambió la rutina",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Objetos prácticos",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Inventos cotidianos y su efecto en el tiempo libre",
+            "situacion": "Dos amigos hablan de objetos que les simplificaron la vida. Uno defiende el carrito plegable y el otro la caja automática.",
             "apertura": {
-              "coreano": "그 일을 겪은 이래로 생각이 바뀌었어요.",
-              "romanizacion": "geu ireul gyeokkeun iraero saenggagi bakkwieosseoyo",
-              "traduccion": "Desde que pasé por eso, cambié de opinión."
+              "coreano": "접이식 카트가 나온 이래로 장보는 시간이 절반으로 줄었어요.",
+              "romanizacion": "jeopisi kateuga naon iraero jangboneun sigani jeolbaneuro jureosseoyo",
+              "traduccion": "Desde que salió el carrito plegable, el tiempo de compra se redujo a la mitad."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

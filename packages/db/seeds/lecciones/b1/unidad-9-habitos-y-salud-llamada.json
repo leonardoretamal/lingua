@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Hábitos y salud",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "tema": "Revisar la rutina antes de entrenar",
+            "situacion": "Tu entrenador te llama para revisar tu rutina y recordarte qué debes hacer antes de empezar.",
             "apertura": {
-              "coreano": "날마다 한국어를 공부해요.",
-              "romanizacion": "nalmada hangugeoreul gongbuhaeyo",
-              "traduccion": "Estudio coreano todos los días."
+              "coreano": "여보세요? 오늘 운동하기 전에 준비됐어요?",
+              "romanizacion": "yeoboseyo? oneul undonghagi jeone junbidwaesseoyo?",
+              "traduccion": "¿Hola? ¿Estás listo antes de hacer ejercicio hoy?"
             },
             "minimoIntercambios": 5
           }

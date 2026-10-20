@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "viaje-agradable-chat",
-      "titulo": "Chat: Viaje agradable",
+      "titulo": "Chat: Un viaje inolvidable",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Viaje agradable",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Organizar un viaje",
+            "situacion": "Dos amigos acuerdan un viaje y recuerdan experiencias anteriores.",
             "apertura": {
-              "coreano": "내일 만나기로 했어요.",
-              "romanizacion": "naeil mannagiro haesseoyo.",
-              "traduccion": "Quedamos en vernos mañana."
+              "coreano": "이번 주말에 어디에 가기로 했어요?",
+              "romanizacion": "ibeon jumare eodie gagiro haesseoyo?",
+              "traduccion": "¿A dónde quedaron en ir este fin de semana?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

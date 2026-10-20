@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "casa-y-tareas-chat",
-      "titulo": "Chat: Casa y tareas",
+      "titulo": "Chat: Tareas de la casa",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Casa y tareas",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Repartir tareas de la casa",
+            "situacion": "Dos compañeros de piso organizan la limpieza y el tiempo de estudio.",
             "apertura": {
-              "coreano": "시간이 있을 때 청소해요.",
-              "romanizacion": "sigani isseul ttae cheongsohaeyo.",
-              "traduccion": "Cuando tengo tiempo, limpio."
+              "coreano": "우리 집 청소는 언제 하는 게 좋아요?",
+              "romanizacion": "uri jip cheongso neun eonje haneun ge joayo?",
+              "traduccion": "¿Cuándo es bueno limpiar nuestra casa?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

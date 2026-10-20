@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "fin-de-semana-llamada",
-      "titulo": "Llamada: El fin de semana",
+      "titulo": "Llamada: Planes del fin de semana",
       "dificultad": 2,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
         {
           "tipo": "llamada",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "El fin de semana",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Planes del fin de semana",
+            "situacion": "Llamas a un amigo para preguntar qué quiere hacer el fin de semana.",
             "apertura": {
-              "coreano": "주말에 뭐 했어요?",
-              "romanizacion": "jumare mwo haesseoyo?",
-              "traduccion": "¿Qué hiciste el fin de semana?"
+              "coreano": "여보세요? 주말에 뭐 하고 싶어요?",
+              "romanizacion": "yeoboseyo? jumare mwo hago sipeoyo?",
+              "traduccion": "¿Diga? ¿Qué quieres hacer el fin de semana?"
             },
             "minimoIntercambios": 5
-          }
+          },
+          "orden": 1
         }
       ]
     }

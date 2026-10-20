@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "b2-cine-1-para-eso",
-      "titulo": "Para eso",
+      "titulo": "En eso se va el tiempo",
       "dificultad": 4,
       "orden": 1,
       "tipo": "estandar",
@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "한국어를 배우는 데에 시간이 걸려요.",
-            "romanizacion": "hangugeoreul baeuneun dee sigani geollyeoyo",
-            "traduccion": "Aprender coreano lleva tiempo.",
-            "nota": "-는 데에 = en el proceso de, para.",
+            "coreano": "장면 하나를 만드는 데에 시간이 오래 걸려요.",
+            "romanizacion": "jangmyeon hanareul mandeuneun dee sigani orae geollyeoyo",
+            "traduccion": "Hacer una sola escena lleva mucho tiempo.",
+            "nota": "-는 데에 indica el proceso o el ámbito en el que se emplea algo.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "이 앱은 공부하는 데에 유용해요.",
-            "romanizacion": "i aebeun gongbuhaneun dee yuyonghaeyo",
-            "traduccion": "Esta app es útil para estudiar.",
-            "nota": "유용하다 = útil.",
+            "coreano": "의상을 고르는 데에 많은 비용이 들어요.",
+            "romanizacion": "uisangeul goreuneun dee maneun biyongi deureoyo",
+            "traduccion": "Elegir el vestuario cuesta mucho dinero.",
+            "nota": "의상 es el vestuario; 비용, el costo.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "드라마를 보는 데에 도움이 돼요.",
-            "romanizacion": "deuramareul boneun dee doumi dwaeyo",
-            "traduccion": "Ver dramas ayuda.",
-            "nota": "도움이 되다 = ayudar, ser de ayuda.",
+            "coreano": "드라마를 연출하는 데에 가장 중요한 것은 디테일이에요.",
+            "romanizacion": "deuramareul yeonchulhaneun dee gajang jungyohan geoseun diteirieyo",
+            "traduccion": "Lo más importante al dirigir un drama es el detalle.",
+            "nota": "연출하다 es dirigir; 디테일, el detalle.",
             "formalidad": "formal"
           }
         },
@@ -51,14 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "이 영화는 이해하는 데에 어려워요.",
+            "coreano": "촬영하는 데에 하루 종일 걸렸어요.",
             "opciones": [
-              "Esta película es difícil de entender.",
-              "Esta película es fácil.",
-              "No vi la película."
+              "El rodaje llevó todo el día.",
+              "El rodaje terminó en una hora.",
+              "No hubo rodaje."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-는 데에 señala el ámbito."
+            "explicacion": "촬영 es el rodaje; -는 데에 indica el proceso."
           }
         },
         {
@@ -66,10 +66,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "옷을 고르는 데에 시간이 걸려요.",
-            "opciones": ["Elegir ropa lleva tiempo.", "Elijo ropa rápido.", "No me gusta la ropa."],
+            "coreano": "좋은 장면을 만드는 데에 많은 노력이 필요해요.",
+            "opciones": [
+              "Hacer una buena escena requiere mucho esfuerzo.",
+              "Hacer una buena escena no requiere esfuerzo.",
+              "La escena ya está terminada."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "고르다 + -는 데에."
+            "explicacion": "만드는 데에 señala el proceso de crear."
           }
         },
         {
@@ -80,30 +84,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "배우는 데에",
-                "romanizacion": "baeuneun dee",
-                "espanol": "para aprender"
+                "coreano": "촬영",
+                "romanizacion": "chwaryeong",
+                "espanol": "rodaje"
               },
               {
                 "id": "p2",
-                "coreano": "공부하는 데에",
-                "romanizacion": "gongbuhaneun dee",
-                "espanol": "para estudiar"
+                "coreano": "장면",
+                "romanizacion": "jangmyeon",
+                "espanol": "escena"
               },
               {
                 "id": "p3",
-                "coreano": "보는 데에",
-                "romanizacion": "boneun dee",
-                "espanol": "para ver"
+                "coreano": "의상",
+                "romanizacion": "uisang",
+                "espanol": "vestuario"
               },
               {
                 "id": "p4",
-                "coreano": "고르는 데에",
-                "romanizacion": "goreuneun dee",
-                "espanol": "para elegir"
+                "coreano": "비용",
+                "romanizacion": "biyong",
+                "espanol": "costo"
               }
             ],
-            "explicacion": "-는 데에 indica el ámbito o el proceso."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla En el proceso de: -는 데에."
           }
         },
         {
@@ -111,94 +115,172 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "한국어를 배우___ 데에 시간이 걸려요.",
-            "traduccion": "Aprender coreano lleva tiempo.",
+            "oracionConHueco": "장면 하나를 만드___ 데에 시간이 오래 걸려요.",
+            "traduccion": "Hacer una escena lleva mucho tiempo.",
             "respuesta": "는",
             "alternativas": ["는"],
-            "explicacion": "배우다 + -는 데에."
+            "explicacion": "만들다 + -는 데에: 만드는 데에."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Elegir el vestuario cuesta mucho dinero.",
+            "palabras": ["의상을", "고르는 데에", "비용이", "많이 들어요"],
+            "oracionCorrecta": "의상을 고르는 데에 비용이 많이 들어요.",
+            "explicacion": "El proceso va antes del costo."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "En el proceso de: -는 데에",
+            "reglaFormula": "verbo + -는 데에 = en el proceso de, para (hacer algo)",
+            "contexto": "Decir que el rodaje de una escena lleva mucho tiempo",
+            "palabras": ["장면 하나를", "촬영하는 데에", "시간이", "많이 걸려요"],
+            "oracionCorrecta": "장면 하나를 촬영하는 데에 시간이 많이 걸려요.",
+            "explicacion": "촬영하다 + -는 데에."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "장면을 만드는 데에가 시간이 걸려요.",
+            "traduccion": "Hacer una escena lleva tiempo.",
+            "reglaNombre": "En el proceso de: -는 데에",
+            "reglaFormula": "verbo + -는 데에 = en el proceso de, para (hacer algo)",
+            "correccion": "장면을 만드는 데에 시간이 걸려요.",
+            "explicacion": "데에 no lleva 가 en esta estructura."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Esta app es útil para estudiar.",
-            "coreano": "이 앱은 공부하는 데에 유용해요.",
-            "romanizacion": "i aebeun gongbuhaneun dee yuyonghaeyo",
-            "pista": "공부하다 + -는 데에."
+            "espanol": "Elegir el vestuario cuesta mucho dinero.",
+            "coreano": "의상을 고르는 데에 많은 비용이 들어요.",
+            "romanizacion": "uisangeul goreuneun dee maneun biyongi deureoyo",
+            "pista": "고르다 + -는 데에."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "드라마를 연출하는 데에 가장 중요한 것은 디테일이에요.",
+            "romanizacion": "deuramareul yeonchulhaneun dee gajang jungyohan geoseun diteirieyo",
+            "traduccion": "Lo más importante al dirigir un drama es el detalle."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Ver dramas",
-            "texto": "드라마를 보는 데에 시간이 많이 걸려요.\n그런데 한국어를 배우는 데에 도움이 돼요.\n새 표현을 외우는 데에도 좋아요.",
-            "traduccion": "Ver dramas lleva mucho tiempo.\nPero ayuda a aprender coreano.\nTambién es bueno para memorizar expresiones nuevas.",
+            "titulo": "Detrás de una escena",
+            "texto": "드라마 한 편을 만드는 데에는 많은 사람이 함께해요. 배우가 연기하는 장면 하나를 찍는 데에만 몇 시간이 걸려요. 의상과 분장을 준비하는 데에도 긴 시간이 필요해요. 감독은 연출하는 데에 집중하고 작가는 대사를 다듬어요. 소품 하나를 고르는 데에도 회의를 여러 번 해요. 촬영이 끝난 뒤에는 편집하는 데에 몇 달이 걸리기도 해요. 우리가 보는 장면은 수많은 노력의 결과예요. 배우들은 같은 장면을 여러 번 반복해서 연기해요. 스태프들은 밤늦게까지 다음 촬영을 준비해요. 우리가 짧게 보는 장면일수록 더 많은 시간이 들어요. 그래서 드라마를 볼 때 마지막에 이름이 나오는 사람들에게도 관심이 가요.",
+            "traduccion": "Para hacer un solo drama trabajan muchas personas. Solo para grabar una escena que interpreta un actor se necesitan varias horas. También hace falta mucho tiempo para preparar el vestuario y el maquillaje. El director se concentra en la dirección y el guionista pule los diálogos. Incluso para elegir un objeto de utilería se hacen varias reuniones. Después de terminar el rodaje, la edición puede llevar varios meses. La escena que vemos es el resultado de un gran esfuerzo. Los actores interpretan la misma escena muchas veces. El equipo prepara el siguiente rodaje hasta tarde. Cuanto más corta parece la escena que vemos, más tiempo requiere. Por eso, cuando veo un drama, también me interesan las personas cuyos nombres aparecen al final.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Para qué ayuda ver dramas?",
-                "opciones": ["Para aprender coreano", "Para dormir", "Para cocinar"],
+                "enunciado": "¿Cuánto tiempo se necesita para grabar una escena?",
+                "opciones": ["Varias horas", "Unos minutos", "No se menciona"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 한국어를 배우는 데에 도움이 돼요."
+                "explicacion": "Dice 장면 하나를 찍는 데에만 몇 시간이 걸려요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Para qué más es bueno?",
-                "opciones": ["Para memorizar expresiones", "Para viajar", "Para ahorrar"],
+                "enunciado": "¿Qué hace el guionista?",
+                "opciones": ["Pule los diálogos", "Prepara el vestuario", "Edita el video"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 새 표현을 외우는 데에도 좋아요."
+                "explicacion": "Dice 작가는 대사를 다듬어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cuánto puede tardar la edición?",
+                "opciones": ["Varios meses", "Un día", "Una hora"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 편집하는 데에 몇 달이 걸리기도 해요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -는 데에.",
+            "instrucciones": "Repasa En el proceso de: -는 데에 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 한국어를 배우는 데에 시간이 걸려요?",
+                "enunciado": "¿Qué significa 장면 하나를 만드는 데에 시간이 오래 걸려요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Aprender coreano lleva tiempo.",
-                  "Aprender coreano es rápido.",
-                  "No estudio coreano."
+                  "Hacer una sola escena lleva mucho tiempo.",
+                  "Hacer una escena es rapidísimo.",
+                  "No hay ninguna escena."
                 ],
-                "respuesta": "Aprender coreano lleva tiempo.",
-                "explicacion": "-는 데에 señala el proceso."
+                "respuesta": "Hacer una sola escena lleva mucho tiempo.",
+                "explicacion": "-는 데에 indica el proceso."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 공부하___ 데에 유용해요",
+                "enunciado": "Completa: 장면 하나를 만드___ 데에 시간이 오래 걸려요",
                 "tipo": "escribir",
                 "respuesta": "는",
-                "explicacion": "공부하다 + -는 데에."
+                "explicacion": "만들다 + -는 데에."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Ver dramas ayuda en coreano",
-                "tipo": "escribir",
-                "respuesta": "드라마를 보는 데에 도움이 돼요.",
-                "explicacion": "보다 + -는 데에."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "이 영화는 이해하는 데에 어려워요.",
-                  "이 영화는 이해한 데에 어려워요.",
-                  "이 영화는 이해하은 데에 어려워요."
+                  "의상을 고르는 데에 많은 비용이 들어요.",
+                  "의상을 고르는 데에가 많은 비용이 들어요.",
+                  "의상을 고르는 데에를 많은 비용이 들어요."
                 ],
-                "respuesta": "이 영화는 이해하는 데에 어려워요.",
-                "explicacion": "이해하다 + -는 데에."
+                "respuesta": "의상을 고르는 데에 많은 비용이 들어요.",
+                "explicacion": "데에 no lleva partícula adicional."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Elegir el vestuario cuesta mucho dinero.",
+                "tipo": "escribir",
+                "respuesta": "의상을 고르는 데에 많은 비용이 들어요.",
+                "explicacion": "고르다 + -는 데에."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 드라마를 연출하는 데에 가장 중요한 것은 디테일이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Lo más importante al dirigir un drama es el detalle.",
+                  "El detalle no importa al dirigir.",
+                  "Dirigir un drama es muy fácil."
+                ],
+                "respuesta": "Lo más importante al dirigir un drama es el detalle.",
+                "explicacion": "연출하는 데에 sitúa el ámbito de la dirección."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 요리를 계속 하다 보면 솜씨가 늘어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                  "Si cocinas una vez, ya eres experto.",
+                  "Aunque cocines mucho, no mejorarás."
+                ],
+                "respuesta": "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                "explicacion": "Repaso de -다 보면: resultado gradual."
               }
             ]
           }
@@ -218,10 +300,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "알면서도 모르는 척했어요.",
-            "romanizacion": "almyeonseodo moreuneun cheokhaesseoyo",
-            "traduccion": "Aunque lo sabía, fingí no saberlo.",
-            "nota": "-면서도 = aunque, con contradicción.",
+            "coreano": "그 배우는 인기가 많으면서도 겸손해요.",
+            "romanizacion": "geu baeuneun ingiga manheumyeonseodo gyeomsonhaeyo",
+            "traduccion": "Ese actor es popular y aun así humilde.",
+            "nota": "-(으)면서도 une dos cualidades que parecen opuestas.",
             "formalidad": "formal"
           }
         },
@@ -230,10 +312,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "비싸면서도 잘 팔려요.",
-            "romanizacion": "bissamyeonseodo jal pallyeoyo",
-            "traduccion": "Aunque es caro, se vende bien.",
-            "nota": "비싸다 → 비싸면서도.",
+            "coreano": "유행하는 스타일이면서도 편하게 입을 수 있어요.",
+            "romanizacion": "yuhaenghaneun seutairimyeonseodo pyeonhage ibeul su isseoyo",
+            "traduccion": "Es un estilo de moda y a la vez se puede vestir cómodamente.",
+            "nota": "유행하다 es estar de moda; 편하다, ser cómodo.",
             "formalidad": "formal"
           }
         },
@@ -242,10 +324,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "힘들면서도 계속했어요.",
-            "romanizacion": "himdeumyeonseodo gyesokhaesseoyo",
-            "traduccion": "Aunque era difícil, seguí.",
-            "nota": "Contradicción interna.",
+            "coreano": "겉모습은 화려하면서도 실제 생활은 단순해요.",
+            "romanizacion": "geotmoseubeun hwaryeohamyeonseodo silje saenghwareun dansunhaeyo",
+            "traduccion": "Su apariencia es llamativa, pero su vida real es sencilla.",
+            "nota": "겉모습 es la apariencia; 화려하다, ser llamativo.",
             "formalidad": "formal"
           }
         },
@@ -254,14 +336,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "싫으면서도 참았어요.",
+            "coreano": "그는 바쁘면서도 팬들과 소통해요.",
             "opciones": [
-              "Aunque no me gustaba, lo aguanté.",
-              "Me gustaba y lo dejé.",
-              "No lo aguanté."
+              "Aunque está ocupado, se comunica con sus fans.",
+              "No tiene fans con quienes hablar.",
+              "No está ocupado nunca."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-면서도 marca la contradicción."
+            "explicacion": "-면서도 expresa concesión."
           }
         },
         {
@@ -269,14 +351,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "바쁘면서도 시간을 내요.",
+            "coreano": "비싸면서도 품질이 좋아서 인기가 많아요.",
             "opciones": [
-              "Aunque está ocupado, hace tiempo.",
-              "No tiene tiempo nunca.",
-              "No está ocupado."
+              "Aunque es caro, la calidad es buena y es popular.",
+              "Es barato y de mala calidad.",
+              "No se vende nada."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "바쁘다 → 바쁘면서도."
+            "explicacion": "비싸면서도 reconoce dos lados a la vez."
           }
         },
         {
@@ -287,30 +369,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "알면서도",
-                "romanizacion": "almyeonseodo",
-                "espanol": "aunque lo sé"
+                "coreano": "배우",
+                "romanizacion": "baeu",
+                "espanol": "actor"
               },
               {
                 "id": "p2",
-                "coreano": "비싸면서도",
-                "romanizacion": "bissamyeonseodo",
-                "espanol": "aunque es caro"
+                "coreano": "유행",
+                "romanizacion": "yuhaeng",
+                "espanol": "moda"
               },
               {
                 "id": "p3",
-                "coreano": "힘들면서도",
-                "romanizacion": "himdeumyeonseodo",
-                "espanol": "aunque es duro"
+                "coreano": "스타일",
+                "romanizacion": "seutail",
+                "espanol": "estilo"
               },
               {
                 "id": "p4",
-                "coreano": "싫으면서도",
-                "romanizacion": "sireumyeonseodo",
-                "espanol": "aunque no me gusta"
+                "coreano": "팬",
+                "romanizacion": "paen",
+                "espanol": "fan"
               }
             ],
-            "explicacion": "-면서도 con adjetivos y verbos."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Aunque: -(으)면서도."
           }
         },
         {
@@ -318,86 +400,176 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "알___ 모르는 척했어요.",
-            "traduccion": "Aunque lo sabía, fingí no saberlo.",
-            "respuesta": "면서도",
-            "alternativas": ["면서도"],
-            "explicacion": "알다 + -면서도."
+            "oracionConHueco": "그 배우는 인기가 많___ 겸손해요.",
+            "traduccion": "Ese actor es popular y aun así humilde.",
+            "respuesta": "으면서도",
+            "alternativas": ["으면서도"],
+            "explicacion": "많다 + -(으)면서도: 많으면서도."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Su apariencia es llamativa, pero su vida es sencilla.",
+            "palabras": ["겉모습은", "화려하면서도", "생활은", "단순해요"],
+            "oracionCorrecta": "겉모습은 화려하면서도 생활은 단순해요.",
+            "explicacion": "Las dos cualidades se presentan en contraste."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Aunque: -(으)면서도",
+            "reglaFormula": "verbo o adjetivo + -(으)면서도 = aunque, a pesar de que",
+            "contexto": "Decir que aunque es caro, la calidad es buena",
+            "palabras": ["비싸면서도", "품질이", "좋아요"],
+            "oracionCorrecta": "비싸면서도 품질이 좋아요.",
+            "explicacion": "비싸다 + -(으)면서도."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "그는 바쁘면서 팬들과 소통해요.",
+            "traduccion": "Aunque está ocupado, se comunica con sus fans.",
+            "reglaNombre": "Aunque: -(으)면서도",
+            "reglaFormula": "verbo o adjetivo + -(으)면서도 = aunque, a pesar de que",
+            "correccion": "그는 바쁘면서도 팬들과 소통해요.",
+            "explicacion": "-면서도 añade concesión; -면서 solo indica simultaneidad."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Aunque es caro, se vende bien.",
-            "coreano": "비싸면서도 잘 팔려요.",
-            "romanizacion": "bissamyeonseodo jal pallyeoyo",
-            "pista": "비싸다 + -면서도."
+            "espanol": "Aunque está ocupado, se comunica con sus fans.",
+            "coreano": "그는 바쁘면서도 팬들과 소통해요.",
+            "romanizacion": "geuneun bappeumyeonseodo paendeulgwa sotonghaeyo",
+            "pista": "바쁘다 + -(으)면서도."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "유행하는 스타일이면서도 편하게 입을 수 있어요.",
+            "romanizacion": "yuhaenghaneun seutairimyeonseodo pyeonhage ibeul su isseoyo",
+            "traduccion": "Es un estilo de moda y a la vez se puede vestir cómodamente."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Una reseña",
-            "texto": "이 드라마는 길면서도 재미있어요.\n주인공은 바쁘면서도 가족을 챙겨요.\n저는 알면서도 매번 울어요.",
-            "traduccion": "Este drama es largo y aun así entretenido.\nEl protagonista, aunque ocupado, cuida de su familia.\nAunque lo sé, lloro cada vez.",
+            "titulo": "La otra cara de la fama",
+            "texto": "요즘 인기 있는 배우 한 명을 보면 겉모습은 아주 화려해요. 하지만 그는 바쁘면서도 매일 팬들에게 짧은 편지를 써요. 인터뷰에서도 인기가 많으면서도 겸손한 태도를 보여 줬어요. 작품을 고르는 데에 신중하고 비판도 열린 마음으로 들어요. 유행하는 스타일을 따르면서도 자기만의 분위기를 지켜요. 팬들은 그런 모습을 좋아해요. 겉모습만 보고 평가하면 그의 진짜 매력을 놓칠 수 있어요. 그는 인터뷰에서 실수도 인정하고 배우는 자세를 보여 줬어요. 팬들은 완벽한 모습보다 솔직한 태도를 더 좋아했어요. 유행은 빠르게 바뀌지만 진정한 매력은 오래 남아요. 그래서 겉모습보다 꾸준한 노력을 보려고 해요.",
+            "traduccion": "Si miro a un actor popular de estos días, su apariencia es muy llamativa. Sin embargo, aunque está ocupado, escribe cada día una carta breve a sus fans. En las entrevistas también mostró una actitud humilde a pesar de su popularidad. Es cuidadoso al elegir sus obras y escucha las críticas con mente abierta. Sigue las tendencias de moda, pero conserva su propio ambiente. Los fans aprecian esa faceta. Si lo juzgamos solo por su apariencia, podemos perdernos su verdadero encanto. En la entrevista reconoció sus errores y mostró una actitud de aprendizaje. Los fans apreciaron más su sinceridad que una imagen perfecta. La moda cambia rápido, pero el verdadero encanto permanece. Por eso intento fijarme en el esfuerzo constante más que en la apariencia.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cómo es el drama?",
-                "opciones": ["Largo pero entretenido", "Corto y aburrido", "Corto y entretenido"],
+                "enunciado": "¿Qué hace el actor a pesar de estar ocupado?",
+                "opciones": [
+                  "Escribe cartas breves a sus fans",
+                  "Duerme todo el día",
+                  "No habla con nadie"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 길면서도 재미있어요."
+                "explicacion": "Dice 바쁘면서도 매일 팬들에게 짧은 편지를 써요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué hace el hablante aunque lo sabe?",
-                "opciones": ["Llora", "Ríe", "Duerme"],
+                "enunciado": "¿Cómo escucha las críticas?",
+                "opciones": ["Con mente abierta", "Con enojo", "No las escucha"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 알면서도 매번 울어요."
+                "explicacion": "Dice 비판도 열린 마음으로 들어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué conserva además de seguir la moda?",
+                "opciones": ["Su propio ambiente", "Su antigua casa", "Su primer papel"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 자기만의 분위기를 지켜요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)면서도.",
+            "instrucciones": "Repasa Aunque: -(으)면서도 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 알면서도 모르는 척했어요?",
+                "enunciado": "¿Qué significa 그 배우는 인기가 많으면서도 겸손해요?",
                 "tipo": "elegir",
-                "opciones": ["Aunque lo sabía, fingí no saberlo.", "No lo sabía.", "Lo aprendí."],
-                "respuesta": "Aunque lo sabía, fingí no saberlo.",
-                "explicacion": "-면서도 marca contradicción."
+                "opciones": [
+                  "Ese actor es popular y aun así humilde.",
+                  "Ese actor es popular porque es humilde.",
+                  "Ese actor no es popular ni humilde."
+                ],
+                "respuesta": "Ese actor es popular y aun así humilde.",
+                "explicacion": "-면서도 expresa concesión."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 비싸___ 잘 팔려요",
+                "enunciado": "Completa: 그 배우는 인기가 많___ 겸손해요",
                 "tipo": "escribir",
-                "respuesta": "면서도",
-                "explicacion": "비싸다 + -면서도."
+                "respuesta": "으면서도",
+                "explicacion": "많다 + -(으)면서도."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Aunque es difícil, seguí en coreano",
-                "tipo": "escribir",
-                "respuesta": "힘들면서도 계속했어요.",
-                "explicacion": "힘들다 + -면서도."
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그는 바쁘면서도 팬들과 소통해요.",
+                  "그는 바쁘면서 팬들과 소통해요.",
+                  "그는 바쁘면서도가 팬들과 소통해요."
+                ],
+                "respuesta": "그는 바쁘면서도 팬들과 소통해요.",
+                "explicacion": "-면서 solo indica simultaneidad; -면서도 añade concesión."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Escribe: Aunque está ocupado, se comunica con sus fans.",
+                "tipo": "escribir",
+                "respuesta": "그는 바쁘면서도 팬들과 소통해요.",
+                "explicacion": "바쁘다 + -(으)면서도."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 겉모습은 화려하면서도 실제 생활은 단순해요?",
                 "tipo": "elegir",
-                "opciones": ["싫으면서도 참았어요.", "싫면면서도 참았어요.", "싫으면서 참았어요."],
-                "respuesta": "싫으면서도 참았어요.",
-                "explicacion": "싫다 + -으면서도."
+                "opciones": [
+                  "Su apariencia es llamativa, pero su vida real es sencilla.",
+                  "Su apariencia y su vida son igual de llamativas.",
+                  "No tiene vida social."
+                ],
+                "respuesta": "Su apariencia es llamativa, pero su vida real es sencilla.",
+                "explicacion": "-면서도 presenta dos lados contrastantes."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 의상을 고르는 데에 많은 비용이 들어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Elegir el vestuario cuesta mucho dinero.",
+                  "El vestuario no cuesta nada.",
+                  "No hay vestuario."
+                ],
+                "respuesta": "Elegir el vestuario cuesta mucho dinero.",
+                "explicacion": "Repaso de -는 데에: proceso o ámbito."
               }
             ]
           }

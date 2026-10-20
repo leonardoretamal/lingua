@@ -1,13 +1,13 @@
 import type { LanguageModel } from 'ai'
-import { generateObject } from 'ai'
+import { generateObject, generateText } from 'ai'
 
+import { normalizarResultadoReto } from '../reto-normalizacion'
 import {
   esquemaEvaluacionChatIa,
   esquemaResultadoAclaracionIa,
   esquemaResultadoCorreccionIa,
   esquemaResultadoDiarioIa,
   esquemaResultadoDiagnosticoIa,
-  esquemaResultadoRetoIa,
   esquemaResultadoTestIa,
   esquemaEvaluacionLlamadaIa,
   esquemaRespuestaConversacionIa,
@@ -283,9 +283,10 @@ export async function generarReto(
   signal: AbortSignal,
 ) {
   const { sistema, usuario } = promptReto(entrada)
-  const { object } = await generateObject({
+  // generateText con un normalizador tolerante evita que un proveedor tumbe
+  // la cascada por devolver otro nombre de campo o un JSON envuelto en texto.
+  const { text } = await generateText({
     model: modelo,
-    schema: esquemaResultadoRetoIa,
     system: sistema,
     prompt: usuario,
     temperature: 0.3,
@@ -293,5 +294,5 @@ export async function generarReto(
     providerOptions: OPCIONES_PROVEEDOR,
   })
 
-  return object
+  return normalizarResultadoReto(text)
 }

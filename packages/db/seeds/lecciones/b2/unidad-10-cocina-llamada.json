@@ -15,11 +15,11 @@
           "formality": "formal",
           "payload": {
             "tema": "Cocina",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "situacion": "Llamas a tu madre para pedirle una receta. Explica qué te salió mal, qué descubriste al probar y cómo piensas mejorarlo.",
             "apertura": {
-              "coreano": "먹고 보니 정말 매웠어요.",
-              "romanizacion": "meokgo boni jeongmal maewosseoyo",
-              "traduccion": "Al comerlo, me di cuenta de que era muy picante."
+              "coreano": "여보세요, 엄마, 요리를 배우고 싶어요.",
+              "romanizacion": "yeoboseyo, eomma, yorireul baeugo sipeoyo",
+              "traduccion": "Hola, mamá, quiero aprender a cocinar."
             },
             "minimoIntercambios": 5
           }

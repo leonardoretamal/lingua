@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "cosas-y-acciones-llamada",
-      "titulo": "Llamada: Cosas y acciones",
+      "titulo": "Llamada: Preguntar si hay algo",
       "dificultad": 2,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
         {
           "tipo": "llamada",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cosas y acciones",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Preguntar si hay un objeto",
+            "situacion": "Llamas a una tienda para preguntar si tienen un producto.",
             "apertura": {
-              "coreano": "이거 뭐예요?",
-              "romanizacion": "igeo mwoyeyo?",
-              "traduccion": "¿Qué es esto?"
+              "coreano": "여보세요? 무엇을 찾으세요?",
+              "romanizacion": "yeoboseyo? mueoseul chajeuseyo?",
+              "traduccion": "¿Diga? ¿Qué busca?"
             },
             "minimoIntercambios": 5
-          }
+          },
+          "orden": 1
         }
       ]
     }

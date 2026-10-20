@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c2-honorificos-1-clasicos",
-      "titulo": "Honoríficos clásicos",
+      "titulo": "Palabras que inclinan la cabeza",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -12,192 +12,276 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "하옵소서.",
-            "romanizacion": "haopsoseo",
-            "traduccion": "Hágase, por favor (ruego humilde y solemne).",
-            "nota": "-옵- es un infijo honorífico clásico."
-          }
+            "coreano": "신이 왕께 아뢰옵니다.",
+            "romanizacion": "sini wangkke aeroeomnida.",
+            "traduccion": "Yo, su servidor, se lo comunico a su majestad.",
+            "nota": "-옵- marca humildad ante alguien de rango superior.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "말씀을 받자옵나이다.",
-            "romanizacion": "malsseumeul batjaomnaida",
-            "traduccion": "Recibo vuestra palabra (humilde ante un superior).",
-            "nota": "-자옵- marca humildad extrema."
-          }
+            "coreano": "부디 너그러이 보아 주시옵소서.",
+            "romanizacion": "budi neogeureoi boa jusiopseo.",
+            "traduccion": "Por favor, mírelo con indulgencia.",
+            "nota": "-옵소서 es un ruego solemne, propio de cartas y oraciones.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "삼가 아뢰옵니다.",
-            "romanizacion": "samga aeroeomnida",
-            "traduccion": "Me permito informar humildemente.",
-            "nota": "Fórmula de respeto."
-          }
+            "coreano": "삼가 아뢰자옵니다.",
+            "romanizacion": "samga aeroejamnida.",
+            "traduccion": "Me permito informar con el mayor respeto.",
+            "nota": "-자옵- acumula humildad y cortesía en el registro clásico.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "어르신께서 진지를 드시고 댁으로 돌아가셨다.",
+            "romanizacion": "areusinkkeseo jinjireul deusigo daekkeuro doragasyeotda.",
+            "traduccion": "El mayor comió y regresó a su casa.",
+            "nota": "Los honoríficos modernos conservan la misma lógica de respeto.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "가시옵니까?",
-            "opciones": ["¿Se va (su merced)?", "¿Vienes?", "¿Te vas rápido?"],
+            "coreano": "신이 왕께 아뢰옵니다.",
+            "opciones": [
+              "Yo, su servidor, se lo comunico a su majestad.",
+              "Yo mando al rey.",
+              "El rey me informa."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "Forma honorífica clásica."
-          }
+            "explicacion": "아뢰다 es informar a un superior; -옵- refuerza la humildad.",
+            "romanizacion": "sini wangkke aeroeomnida."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "이 말씀을 기억하옵소서.",
-            "opciones": [
-              "Recuerde estas palabras, por favor (solemne).",
-              "Olvide esto.",
-              "No importa."
-            ],
+            "coreano": "부디 너그러이 보아 주시옵소서.",
+            "opciones": ["Por favor, mírelo con indulgencia.", "No lo mire.", "Mírelo con enojo."],
             "indiceCorrecto": 0,
-            "explicacion": "-옵소서 en ruego."
-          }
+            "explicacion": "-옵소서 cierra un ruego solemne.",
+            "romanizacion": "budi neogeureoi boa jusiopseo."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "하옵소서",
-                "romanizacion": "haopsoseo",
-                "espanol": "hágase, por favor"
+                "coreano": "아뢰다",
+                "romanizacion": "aeroeda",
+                "espanol": "informar a un superior"
               },
               {
                 "id": "p2",
-                "coreano": "받자옵나이다",
-                "romanizacion": "batjaomnaida",
-                "espanol": "recibo (humilde)"
+                "coreano": "여쭙다",
+                "romanizacion": "yeojjupda",
+                "espanol": "preguntar con respeto"
               },
               {
                 "id": "p3",
-                "coreano": "아뢰옵니다",
-                "romanizacion": "aeroeomnida",
-                "espanol": "informo humildemente"
+                "coreano": "뵙다",
+                "romanizacion": "boepda",
+                "espanol": "ver a un superior"
               },
               {
                 "id": "p4",
-                "coreano": "가시옵니까",
-                "romanizacion": "gasiomnikka",
-                "espanol": "¿se va (su merced)?"
+                "coreano": "모시다",
+                "romanizacion": "mosida",
+                "espanol": "acompañar, servir"
+              },
+              {
+                "id": "p5",
+                "coreano": "댁",
+                "romanizacion": "daek",
+                "espanol": "casa (de un superior)"
               }
             ],
-            "explicacion": "Infijos honoríficos clásicos."
-          }
+            "explicacion": "Verbos y sustantivos del respeto formal."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
             "oracionConHueco": "삼가 ___.",
-            "traduccion": "Me permito informar humildemente.",
-            "respuesta": "아뢰옵니다",
-            "alternativas": ["아뢰옵니다"],
-            "explicacion": "Fórmula clásica."
-          }
+            "traduccion": "Me permito informar con el mayor respeto.",
+            "respuesta": "아뢰자옵니다",
+            "explicacion": "La forma clásica acumula 삼가 y -자옵-.",
+            "alternativas": ["아뢰자옵니다"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Honoríficos clásicos",
+            "reglaFormula": "-옵-, -삽-, -자옵- en cartas y ruegos",
+            "contexto": "Escribe: iré a ver al director y le entregaré el informe.",
+            "palabras": ["원장님을", "뵙고", "보고서를", "드리겠습니다"],
+            "oracionCorrecta": "원장님을 뵙고 보고서를 드리겠습니다.",
+            "explicacion": "뵙다 y 드리다 pertenecen al mismo campo de respeto."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "원장님을 뵈고 보고서를 드리겠습니다.",
+            "traduccion": "Iré a ver al director y le entregaré el informe.",
+            "reglaNombre": "Honoríficos clásicos",
+            "reglaFormula": "뵙다 es irregular: 뵙고",
+            "correccion": "원장님을 뵙고 보고서를 드리겠습니다.",
+            "explicacion": "뵙다 pierde la ㅂ ante la terminación -고."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Recibo vuestra palabra (humilde).",
-            "coreano": "말씀을 받자옵나이다.",
-            "romanizacion": "malsseumeul batjaomnaida",
-            "pista": "-자옵- marca humildad."
-          }
+            "espanol": "Le preguntaré a la profesora y le informaré el resultado.",
+            "coreano": "선생님께 여쭙고 결과를 아뢰겠습니다.",
+            "romanizacion": "seonsaengnimkke yeojjupgo gyeolgwareul aeroegetseumnida.",
+            "pista": "여쭙다 y 아뢰다 comparten el eje de respeto.",
+            "explicacion": "Preguntar y informar a un superior exige verbos propios."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "부디 너그러이 보아 주시옵소서.",
+            "romanizacion": "budi neogeureoi boa jusiopseo.",
+            "traduccion": "Por favor, mírelo con indulgencia."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "어르신께서 진지를 드시고 댁으로 돌아가셨다.",
+            "romanizacion": "areusinkkeseo jinjireul deusigo daekkeuro doragasyeotda.",
+            "traduccion": "El mayor comió y regresó a su casa."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Una carta antigua",
-            "texto": "전하, 삼가 아뢰옵니다.\n이 뜻을 받자옵고 나라를 위하여 힘쓰옵소서.\n신은 명을 기다리옵나이다.",
-            "traduccion": "Majestad, me permito informar humildemente.\nReciba esta intención y esfuércese por el país.\nEste servidor espera su orden.",
+            "titulo": "La carta demasiado cortés",
+            "texto": "조선 시대의 한 관리가 왕에게 편지를 올렸다. 편지의 첫 문장부터 존칭이 겹겹이 쌓여 있었다. \"신이 삼가 아뢰옵니다.\" 이어서 \"황송하옵게도\"라는 말이 세 번 나왔다. 읽는 사람은 고개를 숙이지 않고도 허리가 아플 지경이었다.\n\n그러나 내용은 사소했다. 마을의 다리가 조금 낡아서 수리를 청하는 일이었다. 관리들은 같은 내용을 더 짧게 쓸 수도 있었다. 그러나 당시에는 형식이 곧 예의였다. 짧은 편지는 오히려 무례하게 읽힐 수 있었다.\n\n흥미로운 점은 왕의 답장이었다. 답장은 훨씬 간결했다. \"알았다. 수리하라.\" 몇 글자 안에 결정이 담겨 있었다. 권력이 높을수록 말은 짧아진다는 옛말이 떠오른다.\n\n오늘날에도 비슷한 일이 있다. 이메일 첫머리에 \"바쁘신 중에 죄송합니다\"를 쓰고, 끝에 \"감사드립니다\"를 세 번 반복한다. 정중함은 중요하지만, 지나치면 핵심이 흐려진다.\n\n언어 예절은 관계를 지키는 장치다. 그러나 예절이 내용을 가리면 본래의 목적을 잃는다. 좋은 편지는 존중과 간결함을 함께 갖춘다. 지금도 그 균형은 쉽지 않다.\n\n현대 한국어에도 옛 존칭의 흔적이 남아 있다. \"아뢰다\", \"여쭙다\", \"뵙다\"는 일상에서도 쓰인다. 다만 모든 문장에 -옵-을 붙이면 지나치게 고풍스러워진다. 그래서 현대인은 상황에 따라 적당히 섞어 쓴다.\n\n외국인 학습자에게 이 구분은 특히 어렵다. 존댓말을 배우면 모든 사람에게 같은 높임말을 쓰고 싶어지기 때문이다. 그러나 한국어는 상대와의 관계에 따라 높임의 정도가 달라진다. 이 차이를 이해하는 것이 언어 예절의 시작이다.",
+            "traduccion": "Un funcionario de la era Joseon envió una carta al rey. Desde la primera frase, los tratamientos respetuosos se acumulaban uno sobre otro: \"Yo, su servidor, se lo comunico con respeto\". Después, la expresión \"con profunda humildad\" apareció tres veces. Quien leía podía sentir dolor de espalda sin siquiera inclinarse.\n\nSin embargo, el contenido era menor. Se trataba de pedir la reparación de un puente algo viejo del pueblo. Los funcionarios podían haber escrito lo mismo en mucho menos espacio. Pero en aquella época la forma era la cortesía. Una carta breve podía leerse como falta de respeto.\n\nLo interesante fue la respuesta del rey. Fue mucho más concisa: \"Enterado. Repárese\". La decisión cabía en pocas letras. Viene a la memoria el dicho de que cuanto mayor es el poder, más breve es el habla.\n\nHoy ocurre algo parecido. En el correo se escribe \"perdone que le interrumpa\" al inicio y se repite \"gracias\" tres veces al final. La cortesía importa, pero en exceso difumina lo esencial.\n\nLa etiqueta del lenguaje protege la relación. Sin embargo, cuando tapa el contenido, pierde su propósito. Una buena carta combina respeto y concisión. Todavía hoy ese equilibrio no es fácil.\n\nEn el coreano moderno quedan huellas del tratamiento antiguo. \"아뢰다\", \"여쭙다\" y \"뵙다\" también se usan en la vida diaria. Pero añadir -옵- a todas las frases resulta demasiado arcaico. Por eso hoy se mezclan las formas según la situación.\n\nPara quien aprende coreano como lengua extranjera, esta distinción es especialmente difícil. Al aprender el tratamiento respetuoso, uno quiere usarlo igual con todo el mundo. Sin embargo, en coreano el grado de respeto cambia según la relación. Entender esa diferencia es el comienzo de la etiqueta lingüística.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿A quién se dirige la carta?",
-                "opciones": ["Al rey", "A un amigo", "A un niño"],
+                "enunciado": "¿Qué pedía el funcionario?",
+                "opciones": ["Reparar un puente", "Aumentar impuestos", "Cambiar de rey"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 전하."
+                "explicacion": "Dice 마을의 다리가 조금 낡아서 수리를 청하는 일이었다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué espera el servidor?",
-                "opciones": ["La orden", "Dinero", "Un regalo"],
+                "enunciado": "¿Cómo era la respuesta del rey?",
+                "opciones": ["Breve y directa", "Más larga que la carta", "No respondió"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 명을 기다리옵나이다."
+                "explicacion": "Dice 답장은 훨씬 간결했다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué defiende el texto?",
+                "opciones": [
+                  "Equilibrar respeto y concisión",
+                  "Escribir cartas largas siempre",
+                  "Eliminar todo saludo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 좋은 편지는 존중과 간결함을 함께 갖춘다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa los honoríficos clásicos.",
+            "instrucciones": "Repasa los honoríficos clásicos y modernos.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 하옵소서?",
+                "enunciado": "¿Qué marca -옵-?",
                 "tipo": "elegir",
-                "opciones": ["Hágase, por favor (solemne)", "No lo hagas", "Hazlo tú"],
-                "respuesta": "Hágase, por favor (solemne)",
-                "explicacion": "Ruego clásico."
+                "opciones": ["Humildad ante un superior", "Familiaridad", "Enfado"],
+                "respuesta": "Humildad ante un superior",
+                "explicacion": "Es un infijo del registro clásico."
               },
               {
                 "id": "q2",
-                "enunciado": "Escribe Me permito informar humildemente en coreano",
+                "enunciado": "Completa: 삼가 ___.",
                 "tipo": "escribir",
-                "respuesta": "삼가 아뢰옵니다.",
-                "explicacion": "Fórmula de humildad."
+                "respuesta": "아뢰자옵니다",
+                "explicacion": "Fórmula clásica de informe respetuoso."
               },
               {
                 "id": "q3",
-                "enunciado": "¿Dónde aparecen estas formas?",
+                "enunciado": "¿Qué significa 뵙다?",
                 "tipo": "elegir",
-                "opciones": ["En textos históricos y oraciones", "En chats", "En menús"],
-                "respuesta": "En textos históricos y oraciones",
-                "explicacion": "No se producen en el coreano moderno."
+                "opciones": ["Ver a un superior", "Ver la televisión", "Mirar el suelo"],
+                "respuesta": "Ver a un superior",
+                "explicacion": "Es el verbo respetuoso de ver."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la forma moderna equivalente a 가시옵니까",
+                "enunciado": "Escribe: Iré a ver al director.",
+                "tipo": "escribir",
+                "respuesta": "원장님을 뵙겠습니다.",
+                "explicacion": "뵙다 en futuro cortés."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra es más respetuosa para la casa de un mayor?",
                 "tipo": "elegir",
-                "opciones": ["가십니까?", "가요?", "가니?"],
-                "respuesta": "가십니까?",
-                "explicacion": "-(으)시- + -ㅂ니까."
+                "opciones": ["댁", "집", "방"],
+                "respuesta": "댁",
+                "explicacion": "댁 se usa para la casa de un superior."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: El mayor comió.",
+                "tipo": "escribir",
+                "respuesta": "어르신께서 진지를 드셨다.",
+                "explicacion": "진지 + 드시다."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     },
     {
       "slug": "c2-honorificos-2-registro-traduccion",
-      "titulo": "Elegir el registro",
+      "titulo": "Traducir el tono, no solo las palabras",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -205,185 +289,294 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "본 안내문은 참고용입니다.",
-            "romanizacion": "bon annaemuneun chamgoyongimnida",
-            "traduccion": "Este aviso es solo de referencia.",
-            "nota": "Aviso institucional con 합니다체."
-          }
+            "coreano": "직역은 정확하지만, 때로는 어조를 잃는다.",
+            "romanizacion": "jigyeogeun jeonghwakhajiman, ttaeroneun eojoreul irneunda.",
+            "traduccion": "La traducción literal es exacta, pero a veces pierde el tono.",
+            "nota": "직역 prioriza la forma; el tono puede quedar fuera.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "이거 참고하세요.",
-            "romanizacion": "igeo chamgohaseyo",
-            "traduccion": "Tome esto como referencia.",
-            "nota": "Registro cortés hablado."
-          }
+            "coreano": "의역은 자유롭지만, 원문의 뉘앙스를 흐릴 수 있다.",
+            "romanizacion": "uiyeogeun jayuropjiman, wonmunui nyuangseureul heuril su itda.",
+            "traduccion": "La traducción libre es más natural, pero puede difuminar el matiz del original.",
+            "nota": "의역 gana naturalidad y pierde literalidad.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "해당 자료를 참조하기 바란다.",
-            "romanizacion": "haedang jaryoreul chamjohagi baranda",
-            "traduccion": "Se ruega consultar el material correspondiente.",
-            "nota": "Escrito neutro."
-          }
+            "coreano": "문어체와 구어체를 구분하지 않으면 번역이 어색해진다.",
+            "romanizacion": "muneochewa gueoche-reul gubunhaji aneumyeon beonyeogi eosaekhaejinda.",
+            "traduccion": "Si no se distingue el registro escrito del oral, la traducción suena extraña.",
+            "nota": "La coherencia de registro es parte del sentido.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "경어체를 평서체로 바꾸면 관계가 달라진다.",
+            "romanizacion": "gyeong-eoche-reul pyeongseoche-ro bakkumyeon gwangyega dallajinda.",
+            "traduccion": "Si se cambia el registro honorífico por el llano, cambia la relación.",
+            "nota": "El nivel de habla construye distancia social.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "문의 사항은 담당자에게 연락하시기 바랍니다.",
+            "coreano": "직역은 정확하지만 어조를 잃을 수 있다.",
             "opciones": [
-              "Para consultas, contacte con el responsable.",
-              "No consulte a nadie.",
-              "Llame al cliente."
+              "La traducción literal es exacta pero puede perder el tono.",
+              "La traducción literal siempre mejora el texto.",
+              "El tono no importa."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Registro institucional."
-          }
+            "explicacion": "La exactitud no garantiza el efecto.",
+            "romanizacion": "jigyeogeun jeonghwakhajiman eojoreul ireul su itda."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "다음 사항을 유의하시기 바랍니다.",
-            "opciones": ["Tenga en cuenta lo siguiente.", "Ignore lo siguiente.", "No lea esto."],
+            "coreano": "경어체를 평서체로 바꾸면 관계가 달라진다.",
+            "opciones": [
+              "Cambiar el honorífico por el llano altera la relación.",
+              "El registro no cambia nada.",
+              "Toda traducción debe ser llana."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "Aviso formal."
-          }
+            "explicacion": "El nivel de habla expresa distancia y respeto.",
+            "romanizacion": "gyeong-eoche-reul pyeongseoche-ro bakkumyeon gwangyega dallajinda."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "참고용입니다",
-                "romanizacion": "chamgoyongimnida",
-                "espanol": "es de referencia (formal)"
+                "coreano": "직역",
+                "romanizacion": "jigyeok",
+                "espanol": "traducción literal"
               },
               {
                 "id": "p2",
-                "coreano": "참고하세요",
-                "romanizacion": "chamgohaseyo",
-                "espanol": "tome como referencia (cortés)"
+                "coreano": "의역",
+                "romanizacion": "uiyeok",
+                "espanol": "traducción libre"
               },
               {
                 "id": "p3",
-                "coreano": "참조하기 바란다",
-                "romanizacion": "chamjohagi baranda",
-                "espanol": "se ruega consultar (escrito)"
+                "coreano": "문어체",
+                "romanizacion": "muneoche",
+                "espanol": "registro escrito"
               },
               {
                 "id": "p4",
-                "coreano": "유의하시기 바랍니다",
-                "romanizacion": "yuuisihagi baramnida",
-                "espanol": "tenga en cuenta (formal)"
+                "coreano": "구어체",
+                "romanizacion": "gueoche",
+                "espanol": "registro oral"
+              },
+              {
+                "id": "p5",
+                "coreano": "경어체",
+                "romanizacion": "gyeong-eoche",
+                "espanol": "registro honorífico"
               }
             ],
-            "explicacion": "El mismo contenido en distintos registros."
-          }
+            "explicacion": "Etiquetas para decidir el registro de una traducción."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "본 안내문은 참고용___.",
-            "traduccion": "Este aviso es solo de referencia.",
-            "respuesta": "입니다",
-            "alternativas": ["입니다"],
-            "explicacion": "Registro formal escrito."
-          }
+            "oracionConHueco": "직역은 정확하지만 ___ 잃을 수 있다.",
+            "traduccion": "La traducción literal es exacta pero puede perder el tono.",
+            "respuesta": "어조를",
+            "explicacion": "어조 es el tono del enunciado.",
+            "alternativas": ["어조를"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Elección de registro",
+            "reglaFormula": "직역, 의역 y nivel de habla según el destinatario",
+            "contexto": "Escribe: traducir no es cambiar palabras, sino conservar el tono.",
+            "palabras": [
+              "번역은",
+              "단어를",
+              "바꾸는",
+              "일이",
+              "아니라",
+              "어조를",
+              "지키는",
+              "일이다"
+            ],
+            "oracionCorrecta": "번역은 단어를 바꾸는 일이 아니라 어조를 지키는 일이다.",
+            "explicacion": "La definición corrige una idea común de traducción."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "선생님께서 말씀했다.",
+            "traduccion": "El profesor habló.",
+            "reglaNombre": "Elección de registro",
+            "reglaFormula": "말씀하시다 en pasado honorífico",
+            "correccion": "선생님께서 말씀하셨다.",
+            "explicacion": "El sujeto honorífico exige el infijo -시-."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Tenga en cuenta lo siguiente.",
-            "coreano": "다음 사항을 유의하시기 바랍니다.",
-            "romanizacion": "daeum sahangeul yuuisihagi baramnida",
-            "pista": "유의하다 + -시기 바랍니다."
-          }
+            "espanol": "La traducción literal pierde el matiz; la libre puede traicionar el tono.",
+            "coreano": "직역은 뉘앙스를 잃고, 의역은 어조를 배신할 수 있다.",
+            "romanizacion": "jigyeogeun nyuangseureul ilko, uiyeogeun eojoreul baesinhal su itda.",
+            "pista": "직역/의역 + 잃다/배신하다.",
+            "explicacion": "El contraste muestra dos riesgos opuestos."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "번역은 단어가 아니라 어조를 옮기는 일이다.",
+            "romanizacion": "beonyeogeun daneoga anira eojoreul omgineun irida.",
+            "traduccion": "Traducir es trasladar el tono, no las palabras."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "문어체와 구어체를 구분하지 않으면 번역이 어색해진다.",
+            "romanizacion": "muneochewa gueoche-reul gubunhaji aneumyeon beonyeogi eosaekhaejinda.",
+            "traduccion": "Si no se distingue el registro escrito del oral, la traducción suena extraña."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Un aviso oficial",
-            "texto": "본 안내문은 참고용입니다.\n문의 사항은 담당자에게 연락하시기 바랍니다.\n다음 사항을 반드시 유의하시기 바랍니다.",
-            "traduccion": "Este aviso es solo de referencia.\nPara consultas, contacte con el responsable.\nTenga en cuenta obligatoriamente lo siguiente.",
+            "titulo": "Dos traducciones del mismo silencio",
+            "texto": "번역가들은 흔히 두 가지 함정을 이야기한다. 하나는 직역의 함정이고, 다른 하나는 의역의 함정이다. 직역은 정확해 보이지만 어조를 잃기 쉽다. 의역은 자연스럽지만 원문의 뉘앙스를 흐릴 수 있다.\n\n한 소설의 첫 문장을 두 사람이 번역했다고 하자. 첫 번째 번역가는 문장을 그대로 옮겼다. 두 번째 번역가는 문장을 짧게 끊었다. 독자들은 두 문장이 전혀 다른 작품처럼 느껴진다고 말했다. 뜻은 같았지만 숨소리가 달랐다.\n\n존댓말도 마찬가지다. 원문의 인물이 상사에게 말하는 장면에서, 번역가가 평서체를 쓰면 관계가 달라진다. 반대로 모든 대사에 존댓말을 넣으면 인물이 지나치게 딱딱해진다. 등장인물의 거리감은 문장 하나로 결정된다.\n\n번역은 단어를 바꾸는 일이 아니라 관계를 옮기는 일이다. 누가 누구에게 말하는지, 얼마나 가까운지, 무엇을 숨기는지까지 고려해야 한다. 그래서 번역가는 사전보다 문맥을 먼저 본다.\n\n한 편집자는 \"번역은 유리창과 같다\"고 말했다. 유리가 보이지 않을수록 좋은 번역이라는 뜻이다. 그러나 유리가 완전히 사라지면 바깥이 보이지 않는다. 적당한 두께가 필요하다.\n\n물론 완벽한 번역은 없다. 모든 선택에는 손실이 따른다. 그러나 손실을 의식하는 번역은 독자에게 더 정직하다. 좋은 번역은 원문의 그림자를 남긴다.\n\n어떤 번역가는 초고를 쓰고 나서 소리 내어 읽는다. 문장이 자연스럽지 않으면 다시 고친다. 이 습관 하나로 어색한 직역이 크게 줄어든다고 한다.",
+            "traduccion": "Los traductores suelen hablar de dos trampas. Una es la de la traducción literal y otra la de la traducción libre. La literal parece exacta, pero pierde el tono con facilidad. La libre resulta natural, pero puede difuminar el matiz del original.\n\nSupongamos que dos personas traducen la primera frase de una novela. La primera traslada la frase tal cual. La segunda la corta en fragmentos breves. Los lectores dicen que las dos frases se sienten como obras completamente distintas. El significado era el mismo, pero la respiración no.\n\nCon el tratamiento respetuoso pasa lo mismo. En una escena donde un personaje habla con su jefe, si el traductor usa el registro llano, la relación cambia. A la inversa, si pone honoríficos en todos los diálogos, el personaje se vuelve demasiado rígido. La distancia entre los personajes se decide en una sola frase.\n\nTraducir no es cambiar palabras, sino trasladar relaciones. Hay que considerar quién habla con quién, cuánta cercanía hay y qué se oculta. Por eso el traductor mira el contexto antes que el diccionario.\n\nUn editor dijo: \"La traducción es como una ventana de vidrio\". Cuanto menos se ve el vidrio, mejor es la traducción. Pero si el vidrio desaparece del todo, tampoco se ve el exterior. Hace falta un grosor adecuado.\n\nClaro que no existe la traducción perfecta. Toda elección implica una pérdida. Sin embargo, una traducción consciente de esa pérdida es más honesta con quien lee. Una buena traducción deja la sombra del original.\n\nHay traductores que leen en voz alta su primer borrador. Si la frase no suena natural, la corrigen otra vez. Dicen que ese solo hábito reduce mucho las traducciones literales torpes.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué es el aviso?",
-                "opciones": ["Solo de referencia", "Una orden", "Una multa"],
+                "enunciado": "¿Cuál es el peligro de la traducción literal?",
+                "opciones": ["Perder el tono", "Cambiar el argumento", "Añadir capítulos"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 참고용입니다."
+                "explicacion": "Dice 어조를 잃기 쉽다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Con quién hay que contactar?",
-                "opciones": ["Con el responsable", "Con la policía", "Con nadie"],
+                "enunciado": "¿Qué decide el uso de honoríficos en un diálogo?",
+                "opciones": [
+                  "La distancia entre los personajes",
+                  "El precio del libro",
+                  "El número de páginas"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 담당자에게 연락하시기 바랍니다."
+                "explicacion": "Dice 등장인물의 거리감은 문장 하나로 결정된다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué defiende el texto?",
+                "opciones": [
+                  "Que no hay traducción perfecta y hay que ser honesto sobre la pérdida",
+                  "Que la literal siempre gana",
+                  "Que el contexto no importa"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "El último párrafo lo afirma."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa la elección de registro.",
+            "instrucciones": "Repasa el registro y la traducción.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué registro usa 본 안내문은 참고용입니다?",
+                "enunciado": "¿Qué prioriza la 직역?",
                 "tipo": "elegir",
-                "opciones": ["Formal escrito", "Hablado casual", "Poético"],
-                "respuesta": "Formal escrito",
-                "explicacion": "합니다체 institucional."
+                "opciones": ["La forma literal", "La naturalidad", "El resumen"],
+                "respuesta": "La forma literal",
+                "explicacion": "Puede perder el tono."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 본 안내문은 참고용___",
+                "enunciado": "Completa: 직역은 정확하지만 ___ 잃을 수 있다.",
                 "tipo": "escribir",
-                "respuesta": "입니다",
-                "explicacion": "Registro formal."
+                "respuesta": "어조를",
+                "explicacion": "어조 es el tono."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Se ruega consultar el material correspondiente en coreano",
-                "tipo": "escribir",
-                "respuesta": "해당 자료를 참조하기 바란다.",
-                "explicacion": "Escrito neutro."
+                "enunciado": "¿Qué es el 문어체?",
+                "tipo": "elegir",
+                "opciones": ["El registro escrito", "El registro oral", "El registro humorístico"],
+                "respuesta": "El registro escrito",
+                "explicacion": "Se opone al 구어체."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la opción más cortés para un aviso",
+                "enunciado": "Escribe: El profesor habló.",
+                "tipo": "escribir",
+                "respuesta": "선생님께서 말씀하셨다.",
+                "explicacion": "말씀하시다 en pasado."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué expresa el nivel de habla?",
                 "tipo": "elegir",
-                "opciones": ["유의하시기 바랍니다.", "유의해.", "유의해라."],
-                "respuesta": "유의하시기 바랍니다.",
-                "explicacion": "Registro institucional."
+                "opciones": ["La relación entre hablantes", "El clima", "La hora"],
+                "respuesta": "La relación entre hablantes",
+                "explicacion": "Construye distancia y respeto."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Traducir es trasladar el tono.",
+                "tipo": "escribir",
+                "respuesta": "번역은 어조를 옮기는 일이다.",
+                "explicacion": "번역 + 은/는."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Completa: 내일 어르신을 ___.",
+                "tipo": "escribir",
+                "respuesta": "뵙겠습니다",
+                "explicacion": "Recicla 뵙다 con su forma irregular."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     }

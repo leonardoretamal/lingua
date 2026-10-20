@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Decisiones",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Estás con un amigo y deciden qué hacer el próximo año. Habla de tus metas, de lo que harías para lograrlas y de lo que harías aunque sea difícil.",
             "apertura": {
-              "coreano": "한국어를 배우기 위해서 공부해요.",
-              "romanizacion": "hangugeoreul baeugi wihaeseo gongbuhaeyo",
-              "traduccion": "Estudio para aprender coreano."
+              "coreano": "내년에 뭐 할 거예요?",
+              "romanizacion": "naenyeone mwo hal geoyeyo",
+              "traduccion": "¿Qué vas a hacer el próximo año?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

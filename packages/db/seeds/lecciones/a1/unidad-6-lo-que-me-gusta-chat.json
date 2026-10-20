@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "lo-que-me-gusta-chat",
-      "titulo": "Chat: Lo que me gusta",
-      "dificultad": 2,
+      "titulo": "Chat: Hablar de gustos",
+      "dificultad": 3,
       "orden": 3,
       "tipo": "chat",
       "ejercicios": [
         {
           "tipo": "conversacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Lo que me gusta",
-            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "tema": "Hablar de gustos y aficiones",
+            "situacion": "Conoces a alguien y hablan de lo que les gusta hacer.",
             "apertura": {
-              "coreano": "커피를 좋아해요.",
-              "romanizacion": "keopireul joahaeyo.",
-              "traduccion": "Me gusta el café."
+              "coreano": "뭐 하는 것을 좋아해요?",
+              "romanizacion": "mwo haneun geoseul joahaeyo?",
+              "traduccion": "¿Qué te gusta hacer?"
             },
-            "minimoIntercambios": 4
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 1
         }
       ]
     }

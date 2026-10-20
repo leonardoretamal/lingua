@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "cultura-y-patrimonio-chat",
-      "titulo": "Chat: Cultura y patrimonio",
+      "titulo": "Chat: Preservar sin congelar el pasado",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cultura y patrimonio",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Qué significa conservar el patrimonio en una ciudad que cambia",
+            "situacion": "Dos vecinos discuten sobre la restauración de una casa antigua. Uno quiere convertirla en museo y el otro en centro comunitario.",
             "apertura": {
-              "coreano": "한국은 경제가 발전하며 문화도 성장했습니다.",
-              "romanizacion": "hangugeun gyeongjega baljeonhamye munhwado seongjanghaetseumnida",
-              "traduccion": "Corea desarrolló su economía y también creció en cultura."
+              "coreano": "이 유산은 후손에게 전해지며 지역의 정체성을 보여 주는 공간이 되어야 합니다.",
+              "romanizacion": "i yusaneun husonege jeonhaejimyeo jiyeogui jeongcheseongeul boyeo juneun gonggani doeeoya hamnida",
+              "traduccion": "Este patrimonio debe ser un espacio que se transmita a los descendientes y muestre la identidad de la región."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

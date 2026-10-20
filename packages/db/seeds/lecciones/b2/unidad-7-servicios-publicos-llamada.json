@@ -15,11 +15,11 @@
           "formality": "formal",
           "payload": {
             "tema": "Uso de servicios públicos",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "situacion": "Llamas a un servicio de atención para preguntar por un trámite que se retrasó por una avería. Explica qué pasó y pide instrucciones.",
             "apertura": {
-              "coreano": "안내문에 쓰인 대로 하세요.",
-              "romanizacion": "annaemune sseuin daero haseyo",
-              "traduccion": "Haga tal como está escrito en el aviso."
+              "coreano": "여보세요, 신청한 서류가 아직 안 왔어요.",
+              "romanizacion": "yeoboseyo, sincheonghan seoryuga ajik an wasseoyo",
+              "traduccion": "Hola, los documentos que solicité todavía no llegaron."
             },
             "minimoIntercambios": 5
           }

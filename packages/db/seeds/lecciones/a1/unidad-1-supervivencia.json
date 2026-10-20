@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "supervivencia-1",
-      "titulo": "Frases de emergencia",
+      "titulo": "Pedir ayuda",
       "dificultad": 1,
       "orden": 1,
       "tipo": "estandar",
@@ -12,196 +12,201 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "화장실이 어디예요?",
-            "romanizacion": "hwajangsiri eodiyeyo?",
-            "traduccion": "¿Dónde está el baño?",
-            "nota": "Se usa para preguntar por cualquier lugar.",
+            "coreano": "저기요.",
+            "romanizacion": "jeogiyo.",
+            "traduccion": "Disculpe.",
+            "nota": "Se usa para llamar la atención de alguien con cortesía.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "도와주세요.",
+            "romanizacion": "dowajuseyo.",
+            "traduccion": "Ayúdeme, por favor.",
+            "nota": "주세요 agrega el matiz de pedir un favor.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
           "formality": "formal",
           "payload": {
             "coreano": "이해가 안 돼요.",
             "romanizacion": "ihaega an dwaeyo.",
             "traduccion": "No entiendo.",
-            "nota": "안 antes del verbo niega la frase.",
+            "nota": "안 se coloca antes del verbo para negar.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 3
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "천천히 다시 말해 주세요.",
-            "romanizacion": "cheoncheonhi dasi malhae juseyo.",
-            "traduccion": "¿Puede repetir más despacio?",
-            "nota": "주세요 agrega el matiz de pedir un favor.",
+            "coreano": "화장실이 어디예요?",
+            "romanizacion": "hwajangsiri eodiyeyo?",
+            "traduccion": "¿Dónde está el baño?",
+            "nota": "어디예요 pregunta por un lugar.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
           "payload": {
-            "coreano": "천천히 다시 말해 주세요.",
-            "opciones": ["¿Puede repetir más despacio?", "¿Dónde está el baño?", "No entiendo."],
+            "coreano": "도와주세요.",
+            "opciones": ["Ayúdeme, por favor.", "No entiendo.", "¿Dónde está el baño?"],
             "indiceCorrecto": 0,
-            "explicacion": "천천히 significa despacio y 다시, otra vez."
-          }
+            "explicacion": "도와주세요 es una petición de ayuda."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
           "payload": {
             "coreano": "이해가 안 돼요.",
-            "opciones": ["No entiendo.", "¿Cuánto cuesta?", "¿Dónde está el baño?"],
+            "opciones": ["No entiendo.", "Disculpe.", "¿Dónde está el baño?"],
             "indiceCorrecto": 0,
             "explicacion": "이해 significa comprensión y 돼요, funcionar."
-          }
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "화장실이 어디예요?",
-                "romanizacion": "hwajangsiri eodiyeyo?",
-                "espanol": "¿Dónde está el baño?"
+                "coreano": "저기요.",
+                "romanizacion": "jeogiyo.",
+                "espanol": "Disculpe."
               },
               {
                 "id": "p2",
-                "coreano": "이해가 안 돼요.",
-                "romanizacion": "ihaega an dwaeyo.",
-                "espanol": "No entiendo."
+                "coreano": "도와주세요.",
+                "romanizacion": "dowajuseyo.",
+                "espanol": "Ayúdeme, por favor."
               },
               {
                 "id": "p3",
-                "coreano": "천천히 다시 말해 주세요.",
-                "romanizacion": "cheoncheonhi dasi malhae juseyo.",
-                "espanol": "¿Puede repetir más despacio?"
+                "coreano": "화장실이 어디예요?",
+                "romanizacion": "hwajangsiri eodiyeyo?",
+                "espanol": "¿Dónde está el baño?"
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 7,
           "payload": {
             "espanol": "No entiendo.",
             "coreano": "이해가 안 돼요.",
             "romanizacion": "ihaega an dwaeyo.",
             "pista": "Empieza con 이해가 y usa 안.",
             "explicacion": "안 se coloca justo antes del verbo."
-          }
+          },
+          "orden": 8
         },
         {
           "tipo": "completar-hueco",
-          "orden": 8,
           "payload": {
-            "oracionConHueco": "이해가 ___ 돼요.",
-            "traduccion": "No entiendo.",
-            "respuesta": "안",
-            "explicacion": "El adverbio 안 niega la frase y va antes del verbo."
-          }
-        },
-        {
-          "tipo": "ordenar-palabras",
-          "orden": 9,
-          "payload": {
-            "traduccion": "¿Puede repetir más despacio?",
-            "palabras": ["천천히", "다시", "말해", "주세요"],
-            "oracionCorrecta": "천천히 다시 말해 주세요.",
-            "explicacion": "El orden es adverbio, adverbio, verbo y petición."
-          }
+            "oracionConHueco": "화장실이 ___?",
+            "traduccion": "¿Dónde está el baño?",
+            "respuesta": "어디예요",
+            "explicacion": "어디예요 pregunta por el lugar."
+          },
+          "orden": 9
         },
         {
           "tipo": "pronunciar",
-          "orden": 10,
           "payload": {
-            "coreano": "화장실이 어디예요?",
-            "romanizacion": "hwajangsiri eodiyeyo?",
-            "traduccion": "¿Dónde está el baño?"
-          }
-        },
-        {
-          "tipo": "dictado",
-          "orden": 11,
-          "payload": {
-            "coreano": "이해가 안 돼요.",
-            "romanizacion": "ihaega an dwaeyo.",
-            "traduccion": "No entiendo."
-          }
+            "coreano": "도와주세요.",
+            "romanizacion": "dowajuseyo.",
+            "traduccion": "Ayúdeme, por favor."
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 12,
+          "formality": "formal",
           "payload": {
-            "tema": "Pedir ayuda en la calle",
-            "situacion": "Estás en Seúl y necesitas encontrar el baño.",
+            "tema": "Pedir ayuda para encontrar el baño",
+            "situacion": "Estás en Seúl y no encuentras el baño.",
             "apertura": {
               "coreano": "네, 무슨 일이세요?",
               "romanizacion": "ne, museun iriseyo?",
               "traduccion": "Sí, ¿qué necesita?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
             "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo se dice \"No entiendo\"?",
+                "enunciado": "¿Cómo se dice \"Disculpe\"?",
                 "tipo": "elegir",
-                "opciones": ["이해가 안 돼요.", "얼마예요?", "천천히 다시 말해 주세요."],
-                "respuesta": "이해가 안 돼요."
+                "opciones": ["저기요.", "도와주세요.", "이해가 안 돼요."],
+                "indiceCorrecto": 0,
+                "respuesta": "저기요."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 화장실이 어디예요?",
+                "enunciado": "¿Qué significa 도와주세요?",
                 "tipo": "elegir",
-                "opciones": ["¿Dónde está el baño?", "¿Cuánto cuesta?", "Mucho gusto."],
-                "respuesta": "¿Dónde está el baño?"
+                "opciones": ["Ayúdeme, por favor.", "No entiendo.", "¿Dónde está el baño?"],
+                "indiceCorrecto": 0,
+                "respuesta": "Ayúdeme, por favor."
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"¿Puede repetir más despacio?\" en coreano",
+                "enunciado": "Escribe \"No entiendo\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "천천히 다시 말해 주세요."
+                "respuesta": "이해가 안 돼요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 이해가 ___ 돼요.",
+                "enunciado": "Completa: 화장실이 ___?",
                 "tipo": "escribir",
-                "respuesta": "안"
+                "respuesta": "어디예요"
               },
               {
                 "id": "p5",
-                "enunciado": "Si no entiendes, ¿qué dices?",
+                "enunciado": "¿Qué dices para llamar la atención de alguien?",
                 "tipo": "elegir",
-                "opciones": ["이해가 안 돼요.", "반갑습니다.", "얼마예요?"],
-                "respuesta": "이해가 안 돼요."
+                "opciones": ["저기요.", "화장실이 어디예요?", "이해가 안 돼요."],
+                "indiceCorrecto": 0,
+                "respuesta": "저기요."
+              },
+              {
+                "id": "p6",
+                "enunciado": "En A0 aprendiste a decir \"es agua\". Escríbelo.",
+                "tipo": "escribir",
+                "respuesta": "물이에요",
+                "explicacion": "Recicla el contenido de A0."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     },
     {
       "slug": "supervivencia-2",
-      "titulo": "En la calle",
+      "titulo": "Estoy aprendiendo",
       "dificultad": 1,
       "orden": 2,
       "tipo": "estandar",
@@ -209,198 +214,207 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "얼마예요?",
-            "romanizacion": "eolmayeyo?",
-            "traduccion": "¿Cuánto cuesta?",
-            "nota": "Sirve para preguntar el precio de cualquier cosa.",
+            "coreano": "지금 한국어를 배우고 있어요.",
+            "romanizacion": "jigeum hangugeoreul baeugo isseoyo.",
+            "traduccion": "Ahora estoy aprendiendo coreano.",
+            "nota": "La forma -고 있어요 indica una acción en curso.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "영어 할 줄 아세요?",
-            "romanizacion": "yeongeo hal jul aseyo?",
-            "traduccion": "¿Habla inglés?",
-            "nota": "할 줄 아세요 significa saber hacer algo.",
+            "coreano": "밥을 먹고 있어요.",
+            "romanizacion": "babeul meokgo isseoyo.",
+            "traduccion": "Estoy comiendo.",
+            "nota": "밥 es comida y 먹다, comer.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "한국어를 배우고 있어요.",
-            "romanizacion": "hangugeoreul baeugo isseoyo.",
-            "traduccion": "Estoy aprendiendo coreano.",
-            "nota": "-고 있어요 indica una acción en curso.",
+            "coreano": "친구를 기다리고 있어요.",
+            "romanizacion": "chingureul gidarigo isseoyo.",
+            "traduccion": "Estoy esperando a un amigo.",
+            "nota": "기다리다 es esperar.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "지금 일하고 있어요.",
+            "romanizacion": "jigeum ilhago isseoyo.",
+            "traduccion": "Ahora estoy trabajando.",
+            "nota": "일하다 es trabajar.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
           "payload": {
-            "coreano": "얼마예요?",
-            "opciones": ["¿Cuánto cuesta?", "¿Habla inglés?", "Estoy aprendiendo coreano."],
+            "coreano": "지금 한국어를 배우고 있어요.",
+            "opciones": [
+              "Ahora estoy aprendiendo coreano.",
+              "Estoy comiendo.",
+              "Estoy esperando a un amigo."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "얼마 pregunta por la cantidad o el precio."
-          }
+            "explicacion": "한국어 es el idioma coreano."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
           "payload": {
-            "coreano": "한국어를 배우고 있어요.",
-            "opciones": ["Estoy aprendiendo coreano.", "¿Habla inglés?", "¿Cuánto cuesta?"],
+            "coreano": "친구를 기다리고 있어요.",
+            "opciones": ["Estoy esperando a un amigo.", "Estoy trabajando.", "Estoy comiendo."],
             "indiceCorrecto": 0,
-            "explicacion": "배우다 es aprender y 한국어, idioma coreano."
-          }
+            "explicacion": "친구 es amigo y 기다리다, esperar."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "얼마예요?",
-                "romanizacion": "eolmayeyo?",
-                "espanol": "¿Cuánto cuesta?"
+                "coreano": "먹고 있어요.",
+                "romanizacion": "meokgo isseoyo.",
+                "espanol": "Estoy comiendo."
               },
               {
                 "id": "p2",
-                "coreano": "영어 할 줄 아세요?",
-                "romanizacion": "yeongeo hal jul aseyo?",
-                "espanol": "¿Habla inglés?"
+                "coreano": "기다리고 있어요.",
+                "romanizacion": "gidarigo isseoyo.",
+                "espanol": "Estoy esperando."
               },
               {
                 "id": "p3",
-                "coreano": "한국어를 배우고 있어요.",
-                "romanizacion": "hangugeoreul baeugo isseoyo.",
-                "espanol": "Estoy aprendiendo coreano."
+                "coreano": "일하고 있어요.",
+                "romanizacion": "ilhago isseoyo.",
+                "espanol": "Estoy trabajando."
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 7,
           "payload": {
-            "espanol": "¿Cuánto cuesta?",
-            "coreano": "얼마예요?",
-            "romanizacion": "eolmayeyo?",
-            "pista": "Es una pregunta corta de tres sílabas.",
-            "explicacion": "얼마예요 termina en -예요, la forma cortés de ser."
-          }
-        },
-        {
-          "tipo": "construir-oracion",
-          "orden": 8,
-          "payload": {
-            "reglaNombre": "Presente progresivo -고 있어요",
-            "reglaFormula": "raíz del verbo + -고 있어요",
-            "contexto": "Decir que estás aprendiendo coreano",
-            "palabras": ["한국어를", "배우고", "있어요"],
-            "oracionCorrecta": "한국어를 배우고 있어요.",
-            "explicacion": "배우다 pierde -다 y recibe -고 있어요."
-          }
+            "espanol": "Estoy comiendo.",
+            "coreano": "밥을 먹고 있어요.",
+            "romanizacion": "babeul meokgo isseoyo.",
+            "pista": "Usa 밥을 y la forma -고 있어요.",
+            "explicacion": "El verbo 먹다 pierde -다 y recibe -고 있어요."
+          },
+          "orden": 8
         },
         {
           "tipo": "completar-hueco",
-          "orden": 9,
           "payload": {
-            "oracionConHueco": "영어 할 줄 ___?",
-            "traduccion": "¿Habla inglés?",
-            "respuesta": "아세요",
-            "explicacion": "아세요 es la forma cortés de saber."
-          }
-        },
-        {
-          "tipo": "pronunciar",
-          "orden": 10,
-          "payload": {
-            "coreano": "한국어를 배우고 있어요.",
-            "romanizacion": "hangugeoreul baeugo isseoyo.",
-            "traduccion": "Estoy aprendiendo coreano."
-          }
+            "oracionConHueco": "지금 한국어를 ___.",
+            "traduccion": "Ahora estoy aprendiendo coreano.",
+            "respuesta": "배우고 있어요",
+            "explicacion": "배우다 es aprender."
+          },
+          "orden": 9
         },
         {
           "tipo": "dictado",
-          "orden": 11,
           "payload": {
-            "coreano": "얼마예요?",
-            "romanizacion": "eolmayeyo?",
-            "traduccion": "¿Cuánto cuesta?"
-          }
+            "coreano": "지금 일하고 있어요.",
+            "romanizacion": "jigeum ilhago isseoyo.",
+            "traduccion": "Ahora estoy trabajando."
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 12,
+          "formality": "formal",
           "payload": {
-            "tema": "Comprar en un mercado",
-            "situacion": "Quieres saber el precio de una camiseta.",
+            "tema": "Qué estás haciendo",
+            "situacion": "Un amigo te llama por teléfono y te pregunta qué haces.",
             "apertura": {
-              "coreano": "어서 오세요! 뭘 찾으세요?",
-              "romanizacion": "eoseo oseyo! mwol chajeuseyo?",
-              "traduccion": "¡Bienvenido! ¿Qué busca?"
+              "coreano": "지금 뭐 해요?",
+              "romanizacion": "jigeum mwo haeyo?",
+              "traduccion": "¿Qué haces ahora?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
             "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo se dice \"¿Cuánto cuesta?\"",
+                "enunciado": "¿Qué significa 배우고 있어요?",
                 "tipo": "elegir",
-                "opciones": ["얼마예요?", "영어 할 줄 아세요?", "한국어를 배우고 있어요."],
-                "respuesta": "얼마예요?"
+                "opciones": ["Estoy aprendiendo.", "Estoy comiendo.", "Estoy trabajando."],
+                "indiceCorrecto": 0,
+                "respuesta": "Estoy aprendiendo."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 영어 할 줄 아세요?",
+                "enunciado": "Elige la forma correcta para \"estoy comiendo\".",
                 "tipo": "elegir",
-                "opciones": ["¿Habla inglés?", "Estoy aprendiendo coreano.", "¿Cuánto cuesta?"],
-                "respuesta": "¿Habla inglés?"
+                "opciones": ["먹고 있어요.", "먹어요.", "먹었어요."],
+                "indiceCorrecto": 0,
+                "respuesta": "먹고 있어요."
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"Estoy aprendiendo coreano\" en coreano",
+                "enunciado": "Escribe \"Estoy esperando a un amigo\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "한국어를 배우고 있어요."
+                "respuesta": "친구를 기다리고 있어요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 한국어를 배우고 ___.",
+                "enunciado": "Completa: 지금 일하고 ___.",
                 "tipo": "escribir",
                 "respuesta": "있어요"
               },
               {
                 "id": "p5",
-                "enunciado": "Para preguntar el precio de algo dices:",
+                "enunciado": "¿Qué palabra significa \"ahora\"?",
                 "tipo": "elegir",
-                "opciones": ["얼마예요?", "이해가 안 돼요.", "천천히 다시 말해 주세요."],
-                "respuesta": "얼마예요?"
+                "opciones": ["지금", "친구", "밥"],
+                "indiceCorrecto": 0,
+                "respuesta": "지금"
+              },
+              {
+                "id": "p6",
+                "enunciado": "Si no entiendes, ¿qué dices?",
+                "tipo": "elegir",
+                "opciones": ["이해가 안 돼요.", "지금 일하고 있어요.", "밥을 먹고 있어요."],
+                "indiceCorrecto": 0,
+                "respuesta": "이해가 안 돼요.",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     },
     {
       "slug": "supervivencia-3",
-      "titulo": "Comprar y pedir",
+      "titulo": "Pedir y pagar",
       "dificultad": 2,
       "orden": 3,
       "tipo": "estandar",
@@ -408,7 +422,18 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이거 주세요.",
+            "romanizacion": "igeo juseyo.",
+            "traduccion": "Deme esto, por favor.",
+            "nota": "주세요 pide algo con cortesía.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
           "formality": "formal",
           "payload": {
             "coreano": "얼마예요?",
@@ -416,35 +441,23 @@
             "traduccion": "¿Cuánto cuesta?",
             "nota": "Se usa en tiendas y mercados.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
-          "formality": "formal",
-          "payload": {
-            "coreano": "이거 주세요.",
-            "romanizacion": "igeo juseyo.",
-            "traduccion": "Deme esto, por favor.",
-            "nota": "주세요 pide un favor con cortesía.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
             "coreano": "카드 돼요?",
             "romanizacion": "kadeu dwaeyo?",
             "traduccion": "¿Acepta tarjeta?",
-            "nota": "La palabra 카드 viene del inglés card.",
+            "nota": "카드 viene del inglés card.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 3
         },
         {
           "tipo": "presentacion",
-          "orden": 4,
           "formality": "formal",
           "payload": {
             "coreano": "감사합니다.",
@@ -452,59 +465,44 @@
             "traduccion": "Gracias.",
             "nota": "Forma formal de agradecer.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "얼마예요?",
-            "opciones": ["¿Cuánto cuesta?", "¿Dónde está?", "¿Qué es?"],
+            "coreano": "이거 주세요.",
+            "opciones": ["Deme esto, por favor.", "Un momento.", "Gracias."],
             "indiceCorrecto": 0,
-            "explicacion": "얼마 pregunta por el precio."
-          }
+            "explicacion": "이거 es esto y 주세요, por favor."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
-            "coreano": "이거 주세요.",
-            "opciones": ["Deme esto, por favor.", "Gracias.", "¿Acepta tarjeta?"],
+            "coreano": "잠시만요.",
+            "opciones": ["Un momento, por favor.", "¿Acepta tarjeta?", "¿Cuánto cuesta?"],
             "indiceCorrecto": 0,
-            "explicacion": "이거 es esto y 주세요 es por favor."
-          }
-        },
-        {
-          "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
-          "payload": {
-            "oracionConHueco": "이거 ___.",
-            "traduccion": "Deme esto, por favor.",
-            "respuesta": "주세요",
-            "alternativas": ["주세요"],
-            "explicacion": "주세요 pide algo con cortesía."
-          }
+            "explicacion": "잠시만요 se usa para pedir un momento."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "얼마예요?",
-                "romanizacion": "eolmayeyo?",
-                "espanol": "¿Cuánto cuesta?"
-              },
-              {
-                "id": "p2",
                 "coreano": "이거 주세요.",
                 "romanizacion": "igeo juseyo.",
                 "espanol": "Deme esto, por favor."
+              },
+              {
+                "id": "p2",
+                "coreano": "얼마예요?",
+                "romanizacion": "eolmayeyo?",
+                "espanol": "¿Cuánto cuesta?"
               },
               {
                 "id": "p3",
@@ -518,104 +516,108 @@
                 "romanizacion": "gamsahamnida.",
                 "espanol": "Gracias."
               }
-            ],
-            "explicacion": "Frases para comprar."
-          }
-        },
-        {
-          "tipo": "ordenar-palabras",
-          "orden": 9,
-          "formality": "formal",
-          "payload": {
-            "traduccion": "¿Cuánto cuesta?",
-            "palabras": ["얼마", "예요?"],
-            "oracionCorrecta": "얼마예요?",
-            "explicacion": "얼마 más 예요."
-          }
+            ]
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "espanol": "Gracias.",
-            "coreano": "감사합니다.",
-            "romanizacion": "gamsahamnida.",
-            "pista": "Frase hecha, se escribe tal cual."
-          }
+            "espanol": "Deme esto, por favor.",
+            "coreano": "이거 주세요.",
+            "romanizacion": "igeo juseyo.",
+            "pista": "Empieza con 이거."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "payload": {
+            "traduccion": "Deme esto, por favor.",
+            "palabras": ["이거", "주세요"],
+            "oracionCorrecta": "이거 주세요.",
+            "explicacion": "El orden es el objeto y luego la petición."
+          },
+          "orden": 9
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
-          "formality": "formal",
           "payload": {
-            "coreano": "얼마예요?",
-            "romanizacion": "eolmayeyo?",
-            "traduccion": "¿Cuánto cuesta?"
-          }
+            "coreano": "감사합니다.",
+            "romanizacion": "gamsahamnida.",
+            "traduccion": "Gracias."
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 12,
           "formality": "formal",
           "payload": {
-            "tema": "Comprar en una tienda",
-            "situacion": "Estás en una tienda de Seúl y quieres comprar algo.",
+            "tema": "Pagar en una tienda",
+            "situacion": "Quieres comprar una camiseta y pagar con tarjeta.",
             "apertura": {
-              "coreano": "어서 오세요! 무엇을 찾으세요?",
-              "romanizacion": "eoseo oseyo! mueoseul chajeuseyo?",
-              "traduccion": "¡Bienvenido! ¿Qué busca?"
+              "coreano": "어서 오세요. 뭘 찾으세요?",
+              "romanizacion": "eoseo oseyo. mwol chajeuseyo?",
+              "traduccion": "Bienvenido. ¿Qué busca?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 13,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa las frases para comprar.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
-                "id": "q1",
+                "id": "p1",
                 "enunciado": "¿Cómo preguntas el precio?",
                 "tipo": "elegir",
-                "opciones": ["얼마예요?", "감사합니다.", "이거 주세요."],
-                "respuesta": "얼마예요?",
-                "explicacion": "얼마 pregunta el precio."
+                "opciones": ["얼마예요?", "감사합니다.", "잠시만요."],
+                "indiceCorrecto": 0,
+                "respuesta": "얼마예요?"
               },
               {
-                "id": "q2",
+                "id": "p2",
                 "enunciado": "¿Qué significa 감사합니다?",
                 "tipo": "elegir",
                 "opciones": ["Gracias.", "Hola.", "Adiós."],
-                "respuesta": "Gracias.",
-                "explicacion": "Es la forma formal de agradecer."
+                "indiceCorrecto": 0,
+                "respuesta": "Gracias."
               },
               {
-                "id": "q3",
-                "enunciado": "Escribe la frase Deme esto, por favor.",
+                "id": "p3",
+                "enunciado": "Escribe \"Deme esto, por favor\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "이거 주세요.",
-                "explicacion": "이거 es esto y 주세요 es por favor."
+                "respuesta": "이거 주세요."
               },
               {
-                "id": "q4",
+                "id": "p4",
                 "enunciado": "¿Cómo preguntas si aceptan tarjeta?",
                 "tipo": "elegir",
-                "opciones": ["카드 돼요?", "얼마예요?", "주세요."],
-                "respuesta": "카드 돼요?",
-                "explicacion": "카드 es tarjeta y 돼요 pregunta si es posible."
+                "opciones": ["카드 돼요?", "얼마예요?", "이거 주세요."],
+                "indiceCorrecto": 0,
+                "respuesta": "카드 돼요?"
               },
               {
-                "id": "q5",
-                "enunciado": "Escribe la palabra gracias.",
+                "id": "p5",
+                "enunciado": "Para pedir un momento dices:",
+                "tipo": "elegir",
+                "opciones": ["잠시만요.", "감사합니다.", "얼마예요?"],
+                "indiceCorrecto": 0,
+                "respuesta": "잠시만요."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Escribe \"Ahora estoy aprendiendo coreano\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "감사합니다.",
-                "explicacion": "감사합니다 es gracias en formal."
+                "respuesta": "지금 한국어를 배우고 있어요.",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     }

@@ -15,7 +15,25 @@ import { useAccionAsincrona } from '@/hooks/use-accion-asincrona'
 import { enviarReto } from '@/lib/reto-cliente'
 import type { Reto } from '@/lib/reto-esquemas'
 
-const TOTAL_ORACIONES = 5
+const TOTAL_RESPUESTAS = 5
+
+const ETIQUETAS_FORMATO = {
+  palabras: {
+    singular: 'Palabra',
+    placeholder: 'Escribe una palabra en coreano',
+    maxLength: 40,
+  },
+  frases: {
+    singular: 'Frase',
+    placeholder: 'Escribe una frase corta en coreano',
+    maxLength: 80,
+  },
+  oraciones: {
+    singular: 'Oración',
+    placeholder: 'Escribe una oración en coreano',
+    maxLength: 200,
+  },
+} satisfies Record<Reto['formato'], { singular: string; placeholder: string; maxLength: number }>
 
 interface PropsRetoSemanal {
   retoInicial: Reto
@@ -24,15 +42,16 @@ interface PropsRetoSemanal {
 export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
   const router = useRouter()
   const [reto, setReto] = useState(retoInicial)
-  const [oraciones, setOraciones] = useState<string[]>(
-    Array.from({ length: TOTAL_ORACIONES }, () => ''),
+  const [respuestas, setRespuestas] = useState<string[]>(
+    Array.from({ length: TOTAL_RESPUESTAS }, () => ''),
   )
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
-  const oracionesRef = useRef<string[]>(oraciones)
+  const respuestasRef = useRef<string[]>(respuestas)
+  const etiquetaFormato = ETIQUETAS_FORMATO[reto.formato]
 
   const enviar = useAccionAsincrona(async () => {
     try {
-      const respuesta = await enviarReto(oracionesRef.current.map((oracion) => oracion.trim()))
+      const respuesta = await enviarReto(respuestasRef.current.map((respuesta) => respuesta.trim()))
       setReto(respuesta.reto)
       setMetadata(respuesta.metadata)
       toast.add({ title: 'Reto enviado y evaluado', type: 'success' })
@@ -65,15 +84,15 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
   })
 
   function actualizar(indice: number, valor: string) {
-    setOraciones((actuales) => {
+    setRespuestas((actuales) => {
       const copia = [...actuales]
       copia[indice] = valor
-      oracionesRef.current = copia
+      respuestasRef.current = copia
       return copia
     })
   }
 
-  const completo = oraciones.every((oracion) => oracion.trim().length > 0)
+  const completo = respuestas.every((respuesta) => respuesta.trim().length > 0)
 
   if (reto.estado === 'completado') {
     return (
@@ -114,7 +133,7 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
                   Buen trabajo
                 </span>
                 <span className="text-sm text-muted-foreground">
-                  Revisa el detalle de cada oración.
+                  Revisa el detalle de cada respuesta.
                 </span>
               </div>
             </div>
@@ -169,13 +188,13 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
               {reto.reglaNombre}
             </p>
             <p className="text-sm text-muted-foreground">
-              Usa esta regla en 5 oraciones nuevas: {reto.reglaFormula}
+              {reto.consigna} ({reto.reglaFormula})
             </p>
           </div>
         </div>
       </div>
       <div className="flex flex-col gap-3 p-6">
-        {oraciones.map((oracion, indice) => (
+        {respuestas.map((respuesta, indice) => (
           <Revelar key={indice} retraso={Math.min(indice * 0.05, 0.25)}>
             <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5 transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
@@ -183,12 +202,12 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
               </span>
               <input
                 type="text"
-                value={oracion}
-                maxLength={200}
+                value={respuesta}
+                maxLength={etiquetaFormato.maxLength}
                 disabled={enviar.cargando}
                 onChange={(evento) => actualizar(indice, evento.target.value)}
-                placeholder="Escribe una oración en coreano"
-                aria-label={`Oración ${indice + 1}`}
+                placeholder={etiquetaFormato.placeholder}
+                aria-label={`${etiquetaFormato.singular} ${indice + 1}`}
                 className="h-8 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
               />
             </div>

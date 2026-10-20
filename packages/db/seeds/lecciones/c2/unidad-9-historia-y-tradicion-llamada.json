@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "historia-y-tradicion-llamada",
-      "titulo": "Llamada: Historia y tradición",
+      "titulo": "Llamada: La visita al museo",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Historia y tradición",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "La visita al museo",
+            "situacion": "Llama a una guía para confirmar el horario de una visita y preguntar por una pieza antigua.",
             "apertura": {
-              "coreano": "내가 이 일을 하노라.",
-              "romanizacion": "naega i ireul hanora",
-              "traduccion": "Yo haré este trabajo (declaración solemne)."
+              "coreano": "내일 오전에 전시 해설을 들을 수 있을까요?",
+              "romanizacion": "naeil ojeone jeonsi haeseoreul deureul su isseulkkayo?",
+              "traduccion": "¿Se puede escuchar la explicación de la exposición mañana por la mañana?"
             },
             "minimoIntercambios": 5
           }

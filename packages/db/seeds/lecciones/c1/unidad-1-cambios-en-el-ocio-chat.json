@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "cambios-en-el-ocio-chat",
-      "titulo": "Chat: Cambios en el ocio",
+      "titulo": "Chat: El ocio que cambia de forma",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cambios en el ocio",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Cómo cambia el ocio y por qué conviene observarlo antes de opinar",
+            "situacion": "En una tertulia cultural, dos personas comparan el ocio de antes con el de ahora. Una cree que la lectura se perdió; la otra defiende que solo cambió el formato.",
             "apertura": {
-              "coreano": "그 사람이 거짓말을 할 리가 없어요.",
-              "romanizacion": "geu sarami geojinmareul hal riga eopseoyo",
-              "traduccion": "No puede ser que esa persona mienta."
+              "coreano": "요즘 사람들이 책을 전혀 읽지 않는다고 하는데, 저는 그렇게 생각하지 않습니다.",
+              "romanizacion": "yojeum saramdeuri chaegeul jeonhyeo ilji anneundago haneunde, jeoneun geureoke saenggakhaji anseumnida",
+              "traduccion": "Dicen que hoy la gente no lee nada, pero yo no lo creo."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

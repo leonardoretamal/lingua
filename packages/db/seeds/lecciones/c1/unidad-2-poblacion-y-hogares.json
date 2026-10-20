@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c1-poblacion-1-quiza",
-      "titulo": "Puede que",
+      "titulo": "El futuro incierto de los pueblos",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "내일 비가 올지도 몰라요.",
-            "romanizacion": "naeil biga oljido mollayo",
-            "traduccion": "Quizá llueva mañana.",
-            "nota": "-(으)ㄹ지도 모르다 expresa posibilidad incierta.",
+            "coreano": "앞으로 작은 마을이 더 줄어들지도 모릅니다.",
+            "romanizacion": "apeuro jageun maeuri deo jureodeuljido moreumnida",
+            "traduccion": "Puede que en el futuro los pueblos pequeños disminuyan aún más.",
+            "nota": "Registro formal. La duda es real: no equivale a una predicción segura.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "인구가 줄어들지도 몰라요.",
-            "romanizacion": "inguga jureodeuljido mollayo",
-            "traduccion": "Puede que la población disminuya.",
-            "nota": "인구 = población.",
+            "coreano": "청년들이 다시 고향으로 돌아올지도 몰라요.",
+            "romanizacion": "cheongnyeondeuri dasi gohyangeuro doraoljido mollayo",
+            "traduccion": "Quizá los jóvenes vuelvan a su pueblo natal.",
+            "nota": "En conversación cortés se usa 몰라요; en informe, 모릅니다.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "이미 끝났을지도 몰라요.",
-            "romanizacion": "imi kkeutnasseuljido mollayo",
-            "traduccion": "Puede que ya haya terminado.",
-            "nota": "Pasado + -(으)ㄹ지도 모르다.",
+            "coreano": "이 정책이 출산율을 높일지도 모릅니다.",
+            "romanizacion": "i jeongchaegi chulsannyureul nopiljido moreumnida",
+            "traduccion": "Puede que esta política aumente la tasa de natalidad.",
+            "nota": "No se usa en pasado para hechos ya confirmados; expresa posibilidad abierta.",
             "formalidad": "formal"
           }
         },
@@ -51,10 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "그 사람이 올지도 몰라요.",
-            "opciones": ["Puede que venga esa persona.", "Seguro viene.", "No viene nunca."],
+            "coreano": "아이를 키우기 어려워서 결혼을 미룰지도 몰라요.",
+            "opciones": [
+              "Puede que aplacen el matrimonio porque es difícil criar hijos.",
+              "Ya se casaron y tienen hijos.",
+              "No quieren casarse nunca."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "Posibilidad incierta."
+            "explicacion": "미루다 + -(으)ㄹ지도 모르다 expresa una posibilidad."
           }
         },
         {
@@ -62,14 +66,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "1인 가구가 늘어날지도 몰라요.",
+            "coreano": "집값이 오르면 사람들이 다른 도시로 이사할지도 모릅니다.",
+            "romanizacion": "jipgachi oreumyeon saramdeuri dareun dosiro isahaljido moreumnida",
             "opciones": [
-              "Puede que aumenten los hogares unipersonales.",
-              "Los hogares unipersonales disminuyen.",
-              "No hay hogares unipersonales."
+              "Puede que la gente se mude a otra ciudad si sube el precio de la vivienda.",
+              "La gente ya se mudó por el precio de la vivienda.",
+              "El precio de la vivienda no afecta a nadie."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "1인 가구 = hogar de una persona."
+            "explicacion": "La condición con -(으)면 abre una consecuencia posible."
           }
         },
         {
@@ -80,30 +85,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "올지도 몰라요",
-                "romanizacion": "oljido mollayo",
-                "espanol": "puede que venga"
+                "coreano": "인구",
+                "romanizacion": "ingu",
+                "espanol": "población"
               },
               {
                 "id": "p2",
-                "coreano": "줄어들지도 몰라요",
-                "romanizacion": "jureodeuljido mollayo",
-                "espanol": "puede que disminuya"
+                "coreano": "출산율",
+                "romanizacion": "chulsannyul",
+                "espanol": "tasa de natalidad"
               },
               {
                 "id": "p3",
-                "coreano": "끝났을지도 몰라요",
-                "romanizacion": "kkeutnasseuljido mollayo",
-                "espanol": "puede que haya terminado"
+                "coreano": "고향",
+                "romanizacion": "gohyang",
+                "espanol": "pueblo natal"
               },
               {
                 "id": "p4",
-                "coreano": "바뀔지도 몰라요",
-                "romanizacion": "bakkwiljido mollayo",
-                "espanol": "puede que cambie"
+                "coreano": "이사하다",
+                "romanizacion": "isahada",
+                "espanol": "mudarse de casa"
               }
             ],
-            "explicacion": "-(으)ㄹ지도 모르다 con verbos y adjetivos."
+            "explicacion": "Todos los pares pertenecen al debate demográfico de la unidad."
           }
         },
         {
@@ -111,11 +116,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "내일 비가 올지도 ___.",
-            "traduccion": "Quizá llueva mañana.",
-            "respuesta": "몰라요",
-            "alternativas": ["몰라요"],
-            "explicacion": "올지도 몰라요."
+            "oracionConHueco": "청년들이 다시 고향으로 ___지도 몰라요.",
+            "traduccion": "Quizá los jóvenes vuelvan a su pueblo natal.",
+            "respuesta": "돌아올",
+            "alternativas": ["돌아올"],
+            "explicacion": "돌아오다 + -(으)ㄹ지도 모르다."
           }
         },
         {
@@ -123,82 +128,167 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Puede que la población disminuya.",
-            "coreano": "인구가 줄어들지도 몰라요.",
-            "romanizacion": "inguga jureodeuljido mollayo",
-            "pista": "줄어들다 + -(으)ㄹ지도 모르다."
+            "espanol": "Puede que la población de este pueblo disminuya.",
+            "coreano": "이 마을의 인구가 줄어들지도 모릅니다.",
+            "romanizacion": "i maeului inguga jureodeuljido moreumnida",
+            "pista": "줄어들다 + -(으)ㄹ지도 모르다.",
+            "explicacion": "La raíz termina en consonante ㄹ, así que se añade 지도 directamente."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Quizá, no sé si: -(으)ㄹ지도 모르다",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ지도 모르다 = quizá, puede que",
+            "contexto": "En una reunión vecinal comentas una posibilidad sobre la tasa de natalidad.",
+            "palabras": ["이", "정책이", "출산율을", "높일지도", "모릅니다."],
+            "oracionCorrecta": "이 정책이 출산율을 높일지도 모릅니다.",
+            "explicacion": "El objeto lleva 을 y la duda se cierra con -(으)ㄹ지도 모릅니다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "인구가 줄어들지도 모르지 않습니다.",
+            "traduccion": "Puede que la población disminuya.",
+            "reglaNombre": "Quizá, no sé si: -(으)ㄹ지도 모르다",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ지도 모르다 = quizá, puede que",
+            "correccion": "인구가 줄어들지도 모릅니다.",
+            "explicacion": "La regla ya expresa duda; no se niega con -지 않습니다."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "Hogares que cambian",
-            "texto": "요즘 1인 가구가 많아지고 있습니다.\n앞으로 가족의 모습이 더 바뀔지도 모릅니다.\n그래서 정책도 달라져야 할 것입니다.",
-            "traduccion": "Últimamente aumentan los hogares unipersonales.\nPuede que en el futuro la familia cambie aún más.\nPor eso las políticas también deberán cambiar.",
+            "titulo": "Un pueblo que espera",
+            "texto": "우리 고향은 작은 산골 마을입니다. 예전에는 학교에 아이들이 가득했지만 지금은 교실 두 개만 남았습니다. 젊은 사람들이 일자리를 찾아 도시로 떠났기 때문입니다. 어른들은 앞으로 마을이 더 줄어들지도 모른다고 걱정합니다. 그러나 최근에는 조금 다른 움직임도 있습니다. 도시에서 일하던 사람들이 조용한 곳에서 살고 싶어서 고향으로 돌아올지도 모릅니다. 인터넷으로 일할 수 있는 직업이 늘었기 때문입니다. 마을 회관에서는 빈집을 고쳐서 새 가족을 맞이하는 계획을 세우고 있습니다. 이 계획이 성공하면 아이들도 다시 늘어날지도 모릅니다. 물론 쉽지는 않을 것입니다. 그래도 희망을 완전히 버릴 필요는 없습니다. 작은 변화 하나가 마을의 미래를 바꿀 수도 있습니다. 마을 학교에는 아직 두 개의 교실이 남아 있습니다. 선생님들은 아이들이 줄어도 수업을 포기하지 않습니다. 도시에서 온 젊은 부부가 빈집을 고쳐 살기 시작한 것도 좋은 신호입니다. 물론 모든 문제가 한 번에 해결되지는 않을 것입니다. 그래도 작은 시도가 쌓이면 마을은 다시 활기를 찾을 수 있습니다.",
+            "traduccion": "Mi pueblo natal es una pequeña aldea de montaña. Antes las escuelas estaban llenas de niños, pero ahora solo quedan dos aulas. Fue porque los jóvenes se marcharon a la ciudad en busca de trabajo. Los mayores temen que el pueblo disminuya aún más. Sin embargo, últimamente hay otro movimiento. Puede que personas que trabajaban en la ciudad vuelvan al pueblo porque quieren vivir en un lugar tranquilo. Aumentaron los empleos que se pueden hacer por internet. En el centro comunitario preparan un plan para arreglar casas vacías y recibir nuevas familias. Si el plan tiene éxito, quizá también vuelvan a aumentar los niños. Claro que no será fácil. Aun así, no hay que perder del todo la esperanza. Un pequeño cambio puede transformar el futuro del pueblo. En la escuela del pueblo todavía quedan dos aulas. Los maestros no abandonan las clases aunque disminuyan los niños. También es una buena señal que una pareja joven llegada de la ciudad empezara a arreglar una casa vacía y a vivir allí. Claro que no todos los problemas se resolverán de una vez. Aun así, si se acumulan los pequeños intentos, el pueblo puede recuperar la vitalidad.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué está aumentando?",
-                "opciones": ["Los hogares unipersonales", "Las familias numerosas", "La población"],
+                "enunciado": "¿Por qué se fueron los jóvenes?",
+                "opciones": [
+                  "Para buscar trabajo en la ciudad",
+                  "Para estudiar coreano",
+                  "Por una inundación"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 1인 가구가 많아지고 있습니다."
+                "explicacion": "El texto dice 일자리를 찾아 도시로 떠났기 때문입니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué puede pasar en el futuro?",
+                "enunciado": "¿Qué posibilidad existe según el texto?",
                 "opciones": [
-                  "Que cambie la familia",
-                  "Que no cambie nada",
-                  "Que desaparezca la familia"
+                  "Que algunos regresen al pueblo",
+                  "Que la escuela cierre mañana",
+                  "Que el pueblo se convierta en ciudad"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 가족의 모습이 더 바뀔지도 모릅니다."
+                "explicacion": "Menciona 고향으로 돌아올지도 모릅니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué plan tiene el centro comunitario?",
+                "opciones": [
+                  "Arreglar casas vacías para nuevas familias",
+                  "Construir un centro comercial",
+                  "Cerrar el pueblo al turismo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 빈집을 고쳐서 새 가족을 맞이하는 계획을 세우고 있습니다."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㄹ지도 모르다.",
+            "coreano": "작은 변화 하나가 마을의 미래를 바꿀 수도 있습니다.",
+            "romanizacion": "jageun byeonyeol hanaga maeului miraereul bakkul sudo itseumnida",
+            "traduccion": "Un pequeño cambio también puede transformar el futuro del pueblo."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "청년들이 다시 고향으로 돌아올지도 몰라요.",
+            "romanizacion": "cheongnyeondeuri dasi gohyangeuro doraoljido mollayo",
+            "traduccion": "Quizá los jóvenes vuelvan a su pueblo natal."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Puede que esta política aumente la tasa de natalidad.",
+            "palabras": ["이", "정책이", "출산율을", "높일지도", "모릅니다."],
+            "oracionCorrecta": "이 정책이 출산율을 높일지도 모릅니다.",
+            "explicacion": "La posibilidad abierta se cierra con 모릅니다."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ지도 모르다 y recicla la deducción de la unidad anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 내일 비가 올지도 몰라요?",
+                "enunciado": "¿Qué significa 공원에 사람이 많은가 봐요?",
                 "tipo": "elegir",
-                "opciones": ["Quizá llueva mañana.", "Seguro llueve mañana.", "No lloverá."],
-                "respuesta": "Quizá llueva mañana.",
-                "explicacion": "Posibilidad incierta."
+                "opciones": [
+                  "Por lo visto hay mucha gente en el parque.",
+                  "Puede que haya gente en el parque.",
+                  "No hay gente en el parque."
+                ],
+                "respuesta": "Por lo visto hay mucha gente en el parque.",
+                "explicacion": "Reciclaje: -나 보다 expresa deducción por indicios."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 인구가 줄어들지도 ___",
+                "enunciado": "Completa: 아이를 키우기 어려워서 결혼을 ___지도 몰라요.",
                 "tipo": "escribir",
-                "respuesta": "몰라요",
-                "explicacion": "-(으)ㄹ지도 모르다."
+                "respuesta": "미룰",
+                "explicacion": "미루다 + -(으)ㄹ지도 모르다."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Puede que ya haya terminado en coreano",
+                "enunciado": "Escribe Puede que la población disminuya en coreano.",
                 "tipo": "escribir",
-                "respuesta": "이미 끝났을지도 몰라요.",
-                "explicacion": "Pasado + -(으)ㄹ지도 모르다."
+                "respuesta": "인구가 줄어들지도 모릅니다.",
+                "explicacion": "La duda se expresa con -(으)ㄹ지도 모릅니다."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "그 사람이 올지도 몰라요.",
-                  "그 사람이 오지도 몰라요.",
-                  "그 사람이 왔지도 몰라요."
+                  "청년들이 다시 고향으로 돌아올지도 몰라요.",
+                  "청년들이 다시 고향으로 돌아오를지도 몰라요.",
+                  "청년들이 다시 고향으로 돌아올지도 몰라요 않아요."
                 ],
-                "respuesta": "그 사람이 올지도 몰라요.",
-                "explicacion": "Con vocal: -ㄹ지도 모르다."
+                "respuesta": "청년들이 다시 고향으로 돌아올지도 몰라요.",
+                "explicacion": "La forma correcta es -(으)ㄹ지도 모르다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa tasa de natalidad?",
+                "tipo": "elegir",
+                "opciones": ["출산율", "인구", "고향"],
+                "respuesta": "출산율",
+                "explicacion": "출산율 es tasa de natalidad; 인구 es población."
               }
             ]
           }
@@ -207,7 +297,7 @@
     },
     {
       "slug": "c1-poblacion-2-no-queda-otra",
-      "titulo": "No queda otra",
+      "titulo": "Una decisión sin alternativa",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -218,10 +308,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "이제 기다릴 수밖에 없어요.",
-            "romanizacion": "ije gidaril subakke eopseoyo",
-            "traduccion": "Ahora no queda más remedio que esperar.",
-            "nota": "-(으)ㄹ 수밖에 없다 = no queda otra.",
+            "coreano": "대중교통이 끊겨서 택시를 탈 수밖에 없었습니다.",
+            "romanizacion": "daejunggyotongi kkeunhyeoseo taeksireul tal subakke eopseotseumnida",
+            "traduccion": "Como se cortó el transporte público, no tuve más remedio que tomar un taxi.",
+            "nota": "Registro formal escrito. La causa con -아서/어서 prepara la única opción.",
             "formalidad": "formal"
           }
         },
@@ -230,10 +320,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "인구 문제를 해결할 수밖에 없습니다.",
-            "romanizacion": "ingu munjereul haegyeolhal subakke eopseumnida",
-            "traduccion": "No queda otra que resolver el problema de población.",
-            "nota": "해결하다 = resolver.",
+            "coreano": "집값이 비싸서 도시 밖으로 이사할 수밖에 없어요.",
+            "romanizacion": "jipgachi bissaseo dosi bakkeuro isahal subakke eopseoyo",
+            "traduccion": "Como la vivienda es cara, no queda más remedio que mudarse fuera de la ciudad.",
+            "nota": "En conversación cortés se usa 없어요; con pasado, 없었어요.",
             "formalidad": "formal"
           }
         },
@@ -242,10 +332,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "그렇게 할 수밖에 없었어요.",
-            "romanizacion": "geureoke hal subakke eopseosseoyo",
-            "traduccion": "No tuve más remedio que hacerlo así.",
-            "nota": "En pasado marca la obligación ya cumplida.",
+            "coreano": "아이가 어려서 부모가 도와줄 수밖에 없습니다.",
+            "romanizacion": "aiga eoryeoseo bumoga dowajul subakke eopseumnida",
+            "traduccion": "Como el niño es pequeño, los padres no tienen más remedio que ayudarlo.",
+            "nota": "No se usa con intención de mandato; describe una situación obligada.",
             "formalidad": "formal"
           }
         },
@@ -254,14 +344,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "택시를 탈 수밖에 없어요.",
+            "coreano": "일자리가 없어서 다른 도시로 갈 수밖에 없어요.",
             "opciones": [
-              "No me queda otra que tomar un taxi.",
-              "Puedo caminar.",
-              "No tomaré taxi."
+              "Como no hay trabajo, no queda más remedio que ir a otra ciudad.",
+              "Hay trabajo en otra ciudad y quiero ir.",
+              "No quiero ir a otra ciudad."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Sin alternativa."
+            "explicacion": "갈 수밖에 없어요 indica que no hay otra opción."
           }
         },
         {
@@ -269,14 +359,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "정책을 바꿀 수밖에 없습니다.",
+            "coreano": "부모님을 모시려면 넓은 집으로 이사할 수밖에 없습니다.",
+            "romanizacion": "bumonimeul mosiryeomyeon neolbeun jibeuro isahal subakke eopseumnida",
             "opciones": [
-              "No queda otra que cambiar la política.",
-              "La política no cambiará.",
-              "Es fácil cambiar la política."
+              "Para vivir con los padres no queda más remedio que mudarse a una casa más grande.",
+              "Los padres se mudaron solos.",
+              "No hace falta una casa grande."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "바꾸다 + -(으)ㄹ 수밖에 없다."
+            "explicacion": "-(으)려면 plantea el objetivo y 수밖에 없다 la única vía."
           }
         },
         {
@@ -287,30 +378,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "기다릴 수밖에",
-                "romanizacion": "gidaril subakke",
-                "espanol": "no queda otra que esperar"
+                "coreano": "대중교통",
+                "romanizacion": "daejunggyotong",
+                "espanol": "transporte público"
               },
               {
                 "id": "p2",
-                "coreano": "해결할 수밖에",
-                "romanizacion": "haegyeolhal subakke",
-                "espanol": "no queda otra que resolver"
+                "coreano": "집값",
+                "romanizacion": "jipgap",
+                "espanol": "precio de la vivienda"
               },
               {
                 "id": "p3",
-                "coreano": "바꿀 수밖에",
-                "romanizacion": "bakkwil subakke",
-                "espanol": "no queda otra que cambiar"
+                "coreano": "어쩔 수 없다",
+                "romanizacion": "eojjeol su eopda",
+                "espanol": "no hay remedio"
               },
               {
                 "id": "p4",
-                "coreano": "인정할 수밖에",
-                "romanizacion": "injeonghal subakke",
-                "espanol": "no queda otra que admitir"
+                "coreano": "살림",
+                "romanizacion": "sallim",
+                "espanol": "economía doméstica"
               }
             ],
-            "explicacion": "-(으)ㄹ 수밖에 없다."
+            "explicacion": "Expresiones útiles para hablar de decisiones económicas y familiares."
           }
         },
         {
@@ -318,11 +409,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "이제 기다릴 수밖에 ___.",
-            "traduccion": "Ahora no queda más remedio que esperar.",
-            "respuesta": "없어요",
-            "alternativas": ["없어요"],
-            "explicacion": "수밖에 없다."
+            "oracionConHueco": "대중교통이 끊겨서 택시를 ___ 수밖에 없었습니다.",
+            "traduccion": "Como se cortó el transporte público, no tuve más remedio que tomar un taxi.",
+            "respuesta": "탈",
+            "alternativas": ["탈"],
+            "explicacion": "타다 + -(으)ㄹ 수밖에 없다."
           }
         },
         {
@@ -330,82 +421,163 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "No queda otra que resolver el problema de población.",
-            "coreano": "인구 문제를 해결할 수밖에 없습니다.",
-            "romanizacion": "ingu munjereul haegyeolhal subakke eopseumnida",
-            "pista": "해결하다 + -(으)ㄹ 수밖에 없다."
+            "espanol": "Como subió el alquiler, no tuve más remedio que mudarme.",
+            "coreano": "월세가 올라서 이사할 수밖에 없었습니다.",
+            "romanizacion": "wolsega ollaseo isahal subakke eopseotseumnida",
+            "pista": "이사하다 + -(으)ㄹ 수밖에 없다 en pasado.",
+            "explicacion": "El pasado se marca solo en 없다: 없었습니다."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "No tener más remedio: -(으)ㄹ 수밖에 없다",
+            "reglaFormula": "verbo + -(으)ㄹ 수밖에 없다 = no tener más remedio que",
+            "contexto": "Explains a un amigo por qué aceptaste un trabajo lejos de casa.",
+            "palabras": ["일자리가", "없어서", "다른", "도시로", "갈", "수밖에", "없었어요."],
+            "oracionCorrecta": "일자리가 없어서 다른 도시로 갈 수밖에 없었어요.",
+            "explicacion": "La causa va primero y la obligación se cierra con 수밖에 없었어요."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "집값이 비싸서 이사할 수밖에 있습니다.",
+            "traduccion": "Como la vivienda es cara, no queda más remedio que mudarse.",
+            "reglaNombre": "No tener más remedio: -(으)ㄹ 수밖에 없다",
+            "reglaFormula": "verbo + -(으)ㄹ 수밖에 없다 = no tener más remedio que",
+            "correccion": "집값이 비싸서 이사할 수밖에 없습니다.",
+            "explicacion": "La construcción fija incluye 없다; sin 없다 la oración no existe."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "Una conclusión obligada",
-            "texto": "인구가 줄어들고 있습니다.\n이 문제를 해결할 수밖에 없습니다.\n시간이 걸리더라도 정책을 바꿀 수밖에 없어요.",
-            "traduccion": "La población está disminuyendo.\nNo queda otra que resolver este problema.\nAunque lleve tiempo, no queda otra que cambiar la política.",
+            "titulo": "La casa de los abuelos",
+            "texto": "우리 가족은 작은 아파트에서 살았습니다. 그런데 할머니가 편찮으시면서 부모님은 할머니를 모셔야 했습니다. 아파트에는 방이 하나뿐이어서 넓은 집으로 이사할 수밖에 없었습니다. 처음에는 걱정이 많았습니다. 대출도 받아야 했고, 이사 비용도 만만치 않았습니다. 그러나 가족이 함께 살면서 살림이 조금씩 안정되었습니다. 할머니는 손자를 보며 웃는 날이 많아졌고, 부모님도 마음이 편해졌습니다. 저는 그때 알게 되었습니다. 때로는 선택지가 하나뿐인 것처럼 보여도, 그 선택이 가족을 지키는 길일 수 있다는 것을요. 지금 우리 집은 크지 않지만 아주 따뜻합니다. 어려운 결정이었지만 후회하지 않습니다. 이사한 뒤에도 한동안 적응이 어려웠습니다. 새로운 동네에는 아는 사람이 없었고, 교통도 익숙하지 않았습니다. 그래도 가족이 함께 있었기 때문에 두렵지 않았습니다. 조금씩 이웃과 인사를 나누고, 동네 가게도 알게 되었습니다. 지금은 이 집이 우리 가족에게 가장 편한 곳이 되었습니다. 어려운 선택이었지만, 그 선택 덕분에 새로운 생활을 시작할 수 있었습니다.",
+            "traduccion": "Mi familia vivía en un apartamento pequeño. Cuando mi abuela enfermó, mis padres tuvieron que cuidarla. Como el apartamento tenía una sola habitación, no quedó más remedio que mudarse a una casa más grande. Al principio había muchas preocupaciones. Había que pedir un préstamo y los gastos de mudanza no eran menores. Sin embargo, al vivir juntos, la economía doméstica se fue estabilizando. Mi abuela sonríe más al ver a su nieto y mis padres están más tranquilos. Entonces entendí que a veces, aunque parezca que solo hay una opción, esa opción puede ser el camino para proteger a la familia. Ahora nuestra casa no es grande, pero es muy cálida. Fue una decisión difícil, pero no me arrepiento. Aun después de mudarnos, la adaptación fue difícil por un tiempo. En el barrio nuevo no conocíamos a nadie y el transporte tampoco era familiar. Aun así, no teníamos miedo porque estábamos juntos en familia. Poco a poco intercambiamos saludos con los vecinos y conocimos las tiendas del barrio. Ahora esta casa es el lugar más cómodo para nuestra familia. Fue una decisión difícil, pero gracias a ella pudimos empezar una vida nueva.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué está pasando con la población?",
-                "opciones": ["Está disminuyendo", "Está aumentando", "No cambia"],
+                "enunciado": "¿Por qué tuvieron que mudarse?",
+                "opciones": [
+                  "Porque la abuela se enfermó y necesitaban más espacio",
+                  "Porque el alquiler era barato",
+                  "Porque querían vivir en el campo"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 인구가 줄어들고 있습니다."
+                "explicacion": "El texto explica que había una sola habitación y debían cuidar a la abuela."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué no queda otra que hacer?",
-                "opciones": ["Cambiar la política", "Esperar", "Ignorar el problema"],
+                "enunciado": "¿Qué mejoró después de la mudanza?",
+                "opciones": [
+                  "La economía familiar se estabilizó",
+                  "El padre cambió de trabajo",
+                  "La abuela se fue a otro país"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 정책을 바꿀 수밖에 없어요."
+                "explicacion": "Dice 살림이 조금씩 안정되었습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cómo valora el narrador la decisión?",
+                "opciones": ["No se arrepiente", "Se arrepiente mucho", "Ya no recuerda"],
+                "indiceCorrecto": 0,
+                "explicacion": "Termina con 후회하지 않습니다."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㄹ 수밖에 없다.",
+            "coreano": "가족이 함께 살면서 살림이 조금씩 안정되었습니다.",
+            "romanizacion": "gajogi hamkke salmyeonseo sallimi jogeumssik anjeongdoeeotseumnida",
+            "traduccion": "Al vivir juntos, la economía familiar se fue estabilizando poco a poco."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "월세가 올라서 이사할 수밖에 없었습니다.",
+            "romanizacion": "wolsega ollaseo isahal subakke eopseotseumnida",
+            "traduccion": "Como subió el alquiler, no tuve más remedio que mudarme."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Como no hay trabajo, no queda más remedio que ir a otra ciudad.",
+            "palabras": ["일자리가", "없어서", "다른", "도시로", "갈", "수밖에", "없어요."],
+            "oracionCorrecta": "일자리가 없어서 다른 도시로 갈 수밖에 없어요.",
+            "explicacion": "La obligación se expresa al final con 수밖에 없다."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Practica -(으)ㄹ 수밖에 없다 y recuerda la duda de la lección anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 이제 기다릴 수밖에 없어요?",
+                "enunciado": "¿Qué significa 이 정책이 출산율을 높일지도 모릅니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Ahora no queda más remedio que esperar.",
-                  "Puedo elegir esperar.",
-                  "No esperaré."
+                  "Puede que esta política aumente la tasa de natalidad.",
+                  "Esta política aumentó la tasa de natalidad.",
+                  "Esta política no tiene relación con la natalidad."
                 ],
-                "respuesta": "Ahora no queda más remedio que esperar.",
-                "explicacion": "Sin alternativa."
+                "respuesta": "Puede que esta política aumente la tasa de natalidad.",
+                "explicacion": "Reciclaje: -(으)ㄹ지도 모르다 expresa posibilidad."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 인구 문제를 해결할 수밖에 ___",
+                "enunciado": "Completa: 부모님을 모시려면 넓은 집으로 이사할 수밖에 ___.",
                 "tipo": "escribir",
                 "respuesta": "없습니다",
-                "explicacion": "수밖에 없다."
+                "explicacion": "La fórmula completa es 수밖에 없다."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe No me queda otra que tomar un taxi en coreano",
+                "enunciado": "Escribe Como no hay trabajo, no queda más remedio que ir a otra ciudad en coreano.",
                 "tipo": "escribir",
-                "respuesta": "택시를 탈 수밖에 없어요.",
-                "explicacion": "타다 + -ㄹ 수밖에 없다."
+                "respuesta": "일자리가 없어서 다른 도시로 갈 수밖에 없어요.",
+                "explicacion": "Causa con -아서 y cierre con 수밖에 없어요."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "정책을 바꿀 수밖에 없습니다.",
-                  "정책을 바꾸을 수밖에 없습니다.",
-                  "정책을 바꾸기 수밖에 없습니다."
+                  "집값이 비싸서 이사할 수밖에 없습니다.",
+                  "집값이 비싸서 이사할 수밖에 있습니다.",
+                  "집값이 비싸서 이사하 수밖에 없습니다."
                 ],
-                "respuesta": "정책을 바꿀 수밖에 없습니다.",
-                "explicacion": "바꾸다 + -ㄹ 수밖에 없다."
+                "respuesta": "집값이 비싸서 이사할 수밖에 없습니다.",
+                "explicacion": "No se puede omitir 없다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa transporte público?",
+                "tipo": "elegir",
+                "opciones": ["대중교통", "집값", "살림"],
+                "respuesta": "대중교통",
+                "explicacion": "대중교통 es transporte público; 집값 es precio de la vivienda."
               }
             ]
           }

@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Objetos y clima",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "tema": "Un cambio de planes por el clima",
+            "situacion": "Un amigo te llama porque el clima cambió y quiere cambiar el plan del fin de semana.",
             "apertura": {
-              "coreano": "내일 여행할 거예요.",
-              "romanizacion": "naeil yeohaenghal geoyeyo",
-              "traduccion": "Mañana voy a viajar."
+              "coreano": "여보세요? 내일 비가 온대요. 계획을 바꿀까요?",
+              "romanizacion": "yeoboseyo? naeil biga ondaeyo. gyehoekeul bakkulkka yo?",
+              "traduccion": "¿Hola? Dicen que mañana llueve. ¿Cambiamos el plan?"
             },
             "minimoIntercambios": 5
           }

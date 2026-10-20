@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Favores y situaciones",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "Pedir ayuda en una mudanza",
+            "situacion": "Pides un favor a un amigo que se muda y explicas qué necesitas y cuándo.",
             "apertura": {
-              "coreano": "문을 닫아 줄래요?",
-              "romanizacion": "muneul dada jullaeyo",
-              "traduccion": "¿Me cierras la puerta?"
+              "coreano": "이번 주말에 이사하는데 좀 도와줄래요?",
+              "romanizacion": "ibeon jumare isahaneunde jom dowajullaeyo?",
+              "traduccion": "Este fin de semana me mudo, ¿me ayudas un poco?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

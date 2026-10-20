@@ -1,6 +1,5 @@
-import { XP_POR_RETO } from '@lingua/config'
+import { NIVELES_CEFR, XP_POR_RETO } from '@lingua/config'
 import {
-  courses,
   grammarRules,
   lessonGrammar,
   lessons,
@@ -16,7 +15,9 @@ import { obtenerBaseDeDatos } from './base-de-datos'
 import { ejecutarCascada } from './ia/cascada'
 import { esquemaResultadoRetoIa } from './ia/esquemas'
 import { generarReto } from './ia/generar'
+import { obtenerNivelAlcanzado } from './panel'
 import { otorgarPracticaEnTransaccion } from './progreso'
+import { consignaRetoPorFormato, formatoRetoPorNivel, type FormatoReto } from './reto-normalizacion'
 import type { OracionReto, Reto } from './reto-esquemas'
 
 const ORIGEN_SEMANAS = '2025-01-06'
@@ -27,26 +28,16 @@ function semanaActualUtc(): string {
   return lunes.toString()
 }
 
-async function obtenerNivelCurso(baseDeDatos: BaseDeDatos): Promise<NivelCEFR> {
-  const [curso] = await baseDeDatos
-    .select({ nivel: courses.targetLevel })
-    .from(courses)
-    .where(eq(courses.isActive, true))
-    .orderBy(asc(courses.targetLevel))
-    .limit(1)
-
-  return curso?.nivel ?? 'A1'
-}
-
 interface ReglaResumen {
   id: string
   name: string
   formula: string
 }
 
-async function obtenerReglasAprendidas(
+async function consultarReglas(
   baseDeDatos: BaseDeDatos,
   usuarioId: string,
+  nivel: NivelCEFR | null,
 ): Promise<ReglaResumen[]> {
   const filas = await baseDeDatos
     .select({
@@ -64,6 +55,7 @@ async function obtenerReglasAprendidas(
         eq(userProgress.userId, usuarioId),
         eq(userProgress.completed, true),
         isNull(grammarRules.deletedAt),
+        nivel ? eq(grammarRules.cefrLevel, nivel) : undefined,
       ),
     )
     .orderBy(asc(grammarRules.orden), asc(grammarRules.name))
@@ -77,6 +69,33 @@ async function obtenerReglasAprendidas(
   }
 
   return [...unicas.values()]
+}
+
+async function obtenerReglasAprendidas(
+  baseDeDatos: BaseDeDatos,
+  usuarioId: string,
+  nivel: NivelCEFR,
+): Promise<ReglaResumen[]> {
+  const delNivel = await consultarReglas(baseDeDatos, usuarioId, nivel)
+
+  if (delNivel.length > 0) {
+    return delNivel
+  }
+
+  const indice = NIVELES_CEFR.indexOf(nivel)
+  const anterior = indice > 0 ? NIVELES_CEFR[indice - 1] : undefined
+
+  if (anterior) {
+    const delAnterior = await consultarReglas(baseDeDatos, usuarioId, anterior)
+
+    if (delAnterior.length > 0) {
+      return delAnterior
+    }
+  }
+
+  // Fallback historico: si la persona no tiene reglas en su nivel ni en el
+  // anterior, se conserva la rotacion entre todas las reglas aprendidas.
+  return consultarReglas(baseDeDatos, usuarioId, null)
 }
 
 function elegirReglaDeLaSemana(semana: string, reglas: ReglaResumen[]): ReglaResumen {
@@ -95,7 +114,7 @@ interface FilaReto {
   grammarRuleId: string | null
 }
 
-function mapearReto(fila: FilaReto, regla: ReglaResumen | null): Reto {
+function mapearReto(fila: FilaReto, regla: ReglaResumen | null, formato: FormatoReto): Reto {
   const oraciones = Array.isArray(fila.sentences) ? (fila.sentences as OracionReto[]) : []
 
   return {
@@ -103,6 +122,8 @@ function mapearReto(fila: FilaReto, regla: ReglaResumen | null): Reto {
     estado: fila.status === 'completado' ? 'completado' : 'pendiente',
     reglaNombre: regla?.name ?? 'Regla de la semana',
     reglaFormula: regla?.formula ?? '',
+    formato,
+    consigna: consignaRetoPorFormato(formato),
     oraciones,
     puntaje: fila.score,
     resumen: fila.feedback,
@@ -145,14 +166,16 @@ async function filaDeLaSemana(
 export async function obtenerOCrearReto(usuarioId: string): Promise<Reto | null> {
   const baseDeDatos = obtenerBaseDeDatos()
   const semana = semanaActualUtc()
+  const nivel = await obtenerNivelAlcanzado(usuarioId)
+  const formato = formatoRetoPorNivel(nivel)
   const existente = await filaDeLaSemana(baseDeDatos, usuarioId, semana)
 
   if (existente) {
     const regla = await reglaDeFila(baseDeDatos, existente.grammarRuleId)
-    return mapearReto(existente, regla)
+    return mapearReto(existente, regla, formato)
   }
 
-  const reglasAprendidas = await obtenerReglasAprendidas(baseDeDatos, usuarioId)
+  const reglasAprendidas = await obtenerReglasAprendidas(baseDeDatos, usuarioId, nivel)
 
   if (reglasAprendidas.length === 0) {
     return null
@@ -177,7 +200,7 @@ export async function obtenerOCrearReto(usuarioId: string): Promise<Reto | null>
     throw new Error('No se pudo crear el reto de la semana')
   }
 
-  return mapearReto(fila, await reglaDeFila(baseDeDatos, fila.grammarRuleId))
+  return mapearReto(fila, await reglaDeFila(baseDeDatos, fila.grammarRuleId), formato)
 }
 
 export interface ResultadoEnvioReto {
@@ -212,21 +235,35 @@ export async function enviarReto(
     throw new Error('La regla del reto ya no está disponible')
   }
 
+  const nivel = await obtenerNivelAlcanzado(usuarioId)
+  const formato = formatoRetoPorNivel(nivel)
+  const consigna = consignaRetoPorFormato(formato)
+
   if (fila.status === 'completado') {
-    return { reto: mapearReto(fila, regla), metadata: null, resumen: null }
+    return { reto: mapearReto(fila, regla, formato), metadata: null, resumen: null }
   }
 
-  const nivel = await obtenerNivelCurso(baseDeDatos)
   const { valor, metadata } = await ejecutarCascada({
     endpoint: '/api/weekly-challenge',
     userId: usuarioId,
-    entrada: { nivel, regla: regla.name, oraciones },
-    resumen: { regla: regla.name, oraciones: oraciones.length },
+    entrada: { nivel, formato, regla: regla.name, oraciones },
+    resumen: { regla: regla.name, formato, oraciones: oraciones.length },
     validar: (valorBruto) => esquemaResultadoRetoIa.parse(valorBruto),
+    // Este endpoint usa salida JSON libre con normalizador, asi que NVIDIA
+    // queda fuera y se da mas margen a los proveedores que responden bien.
+    proveedores: ['gemini', 'groq', 'ling'],
+    timeoutMs: 15000,
     ejecutar: (modelo, signal) =>
       generarReto(
         modelo,
-        { nivel, reglaNombre: regla.name, reglaFormula: regla.formula, oraciones },
+        {
+          nivel,
+          reglaNombre: regla.name,
+          reglaFormula: regla.formula,
+          formato,
+          consigna,
+          oraciones,
+        },
         signal,
       ),
   })
@@ -261,6 +298,8 @@ export async function enviarReto(
         estado: 'completado',
         reglaNombre: regla.name,
         reglaFormula: regla.formula,
+        formato,
+        consigna,
         oraciones: oracionesGuardadas,
         puntaje: valor.puntaje,
         resumen: valor.resumen,

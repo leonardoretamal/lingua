@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c2-cultura-1-pedir-con-tacto",
-      "titulo": "Pedir con tacto",
+      "titulo": "Pedir sin imponer",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -12,199 +12,292 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "조심스럽게 말씀드리자면, 일정이 어려울 것 같습니다.",
-            "romanizacion": "josimseureopge malsseumdeurijamyeon, iljeongi eoryeoul geot gatseumnida",
-            "traduccion": "Si me permite decirlo con cuidado, el calendario parece difícil.",
-            "nota": "-자면 suaviza la opinión."
-          }
+            "coreano": "조심스럽게 말씀드리자면, 일정이 다소 빠듯해 보입니다.",
+            "romanizacion": "josimseureopge malsseumdeurijamyeon, iljeongi daso ppadeuthae boimnida.",
+            "traduccion": "Si me permite decirlo con cuidado, el calendario parece algo ajustado.",
+            "nota": "La fórmula prepara una observación incómoda.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "혹시 괜찮으시다면 다시 한번 검토해 주시겠습니까?",
-            "romanizacion": "hoksi gwaenchaneusidamyeon dasi hanbeon geomtohae jusigetseumnikka",
-            "traduccion": "Si no le importa, ¿podría revisarlo una vez más?",
-            "nota": "Petición indirecta y cortés."
-          }
+            "coreano": "혹시 괜찮으시다면, 의견을 한 말씀 듣고 싶습니다.",
+            "romanizacion": "hoksi gwaenchaneusidamyeon, uigyeoneul han malsseum deutgo sipeumnida.",
+            "traduccion": "Si no le importa, me gustaría escuchar su opinión.",
+            "nota": "혹시 괜찮으시다면 deja la decisión en manos del otro.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "다시 한번 생각해 주실 수 있을까요?",
-            "romanizacion": "dasi hanbeon saenggakhae jusil su isseulkkayo",
-            "traduccion": "¿Podría considerarlo una vez más?",
-            "nota": "-실 수 있을까요 = petición suave."
-          }
+            "coreano": "번거롭게 해서 죄송하지만, 한 가지만 확인하고 싶습니다.",
+            "romanizacion": "beongeoropge haeseo joesonghajiman, han gajiman hwagin-hago sipeumnida.",
+            "traduccion": "Perdone la molestia, pero quiero confirmar un solo punto.",
+            "nota": "La disculpa previa reduce la carga de la petición.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "삼가 말씀드리지만, 이 결정은 신중히 검토되어야 합니다.",
+            "romanizacion": "samga malsseumdeurijiman, i gyeoljeongeun sinjunghi geomto-doeeoya hamnida.",
+            "traduccion": "Con todo respeto, esta decisión debe revisarse con prudencia.",
+            "nota": "삼가 marca distancia y solemnidad.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "한 가지 우려되는 점은 예산입니다.",
+            "coreano": "혹시 괜찮으시다면 의견을 듣고 싶습니다.",
             "opciones": [
-              "Un punto que me preocupa es el presupuesto.",
-              "Todo está bien.",
-              "No hay presupuesto."
+              "Si no le importa, me gustaría escuchar su opinión.",
+              "Exijo su opinión ahora.",
+              "No quiero su opinión."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Objeción indirecta."
-          }
+            "explicacion": "La fórmula deja la elección al interlocutor.",
+            "romanizacion": "hoksi gwaenchaneusidamyeon uigyeoneul deutgo sipeumnida."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "이해해 주시면 감사하겠습니다.",
+            "coreano": "번거롭게 해서 죄송하지만 한 가지만 확인하고 싶습니다.",
             "opciones": [
-              "Le agradecería que lo comprendiera.",
-              "No me importa.",
-              "Exijo comprensión."
+              "Perdone la molestia, pero quiero confirmar un punto.",
+              "No me disculpo y exijo.",
+              "No quiero confirmar nada."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Fórmula cortés."
-          }
+            "explicacion": "La disculpa suaviza la interrupción.",
+            "romanizacion": "beongeoropge haeseo joesonghajiman han gajiman hwagin-hago sipeumnida."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "말씀드리자면",
-                "romanizacion": "malsseumdeurijamyeon",
-                "espanol": "si me permite decir"
+                "coreano": "양해",
+                "romanizacion": "yanghae",
+                "espanol": "comprensión, venia"
               },
               {
                 "id": "p2",
-                "coreano": "괜찮으시다면",
-                "romanizacion": "gwaenchaneusidamyeon",
-                "espanol": "si no le importa"
+                "coreano": "부탁드리다",
+                "romanizacion": "butakdeurida",
+                "espanol": "solicitar con respeto"
               },
               {
                 "id": "p3",
-                "coreano": "주시겠습니까?",
-                "romanizacion": "jusigetseumnikka",
-                "espanol": "¿podría hacerlo?"
+                "coreano": "삼가다",
+                "romanizacion": "samgada",
+                "espanol": "abstenerse por respeto"
               },
               {
                 "id": "p4",
-                "coreano": "감사하겠습니다",
-                "romanizacion": "gamsahagetseumnida",
-                "espanol": "le agradecería"
+                "coreano": "부디",
+                "romanizacion": "budi",
+                "espanol": "por favor, encarecidamente"
+              },
+              {
+                "id": "p5",
+                "coreano": "번거롭다",
+                "romanizacion": "beongeoropda",
+                "espanol": "ser molesto, engorroso"
               }
             ],
-            "explicacion": "Estrategias de cortesía."
-          }
+            "explicacion": "Léxico de la petición cortés."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "조심스럽게 말씀드리자면, 일정이 어려울 것 ___.",
-            "traduccion": "Si me permite decirlo con cuidado, el calendario parece difícil.",
-            "respuesta": "같습니다",
-            "alternativas": ["같습니다"],
-            "explicacion": "것 같습니다 = parece."
-          }
+            "oracionConHueco": "___ 괜찮으시다면 의견을 듣고 싶습니다.",
+            "traduccion": "Si no le importa, me gustaría escuchar su opinión.",
+            "respuesta": "혹시",
+            "explicacion": "La fórmula es 혹시 괜찮으시다면.",
+            "alternativas": ["혹시"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Pedir con cortesía",
+            "reglaFormula": "petición indirecta + reconocimiento del otro",
+            "contexto": "Escribe: le agradecería que comprendiera la situación.",
+            "palabras": ["상황을", "양해해", "주시면", "감사하겠습니다"],
+            "oracionCorrecta": "상황을 양해해 주시면 감사하겠습니다.",
+            "explicacion": "El condicional deja la decisión al otro."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "상황을 양해해 주시면 감사합니다.",
+            "traduccion": "Le agradezco que comprenda la situación.",
+            "reglaNombre": "Pedir con cortesía",
+            "reglaFormula": "감사하겠습니다 para la petición cortés",
+            "correccion": "상황을 양해해 주시면 감사하겠습니다.",
+            "explicacion": "El condicional -겠- suaviza y proyecta la cortesía."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Si no le importa, ¿podría revisarlo una vez más?",
-            "coreano": "혹시 괜찮으시다면 다시 한번 검토해 주시겠습니까?",
-            "romanizacion": "hoksi gwaenchaneusidamyeon dasi hanbeon geomtohae jusigetseumnikka",
-            "pista": "괜찮으시다면 + 주시겠습니까."
-          }
+            "espanol": "Disculpe la molestia, pero necesito confirmar un solo punto.",
+            "coreano": "번거롭게 해서 죄송하지만 한 가지만 확인하고 싶습니다.",
+            "romanizacion": "beongeoropge haeseo joesonghajiman han gajiman hwagin-hago sipeumnida.",
+            "pista": "번거롭게 해서 죄송하지만 + 확인하고 싶습니다.",
+            "explicacion": "La disculpa abre paso a la petición."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "조심스럽게 말씀드리자면 일정이 다소 빠듯해 보입니다.",
+            "romanizacion": "josimseureopge malsseumdeurijamyeon iljeongi daso ppadeuthae boimnida.",
+            "traduccion": "Si me permite decirlo con cuidado, el calendario parece algo ajustado."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "부탁은 명령이 아니라 상대의 선택을 존중하는 말이다.",
+            "romanizacion": "butageun myeongnyeongi anira sangdaeui seontaekeul jonjunghaneun marida.",
+            "traduccion": "Una petición no es una orden, sino una palabra que respeta la elección del otro."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Un correo profesional",
-            "texto": "조심스럽게 말씀드리자면, 일정이 조금 어려울 것 같습니다.\n혹시 괜찮으시다면 다시 한번 검토해 주시겠습니까?\n이해해 주시면 감사하겠습니다.",
-            "traduccion": "Si me permite decirlo con cuidado, el calendario parece algo difícil.\nSi no le importa, ¿podría revisarlo una vez más?\nLe agradecería que lo comprendiera.",
+            "titulo": "La petición que no pesa",
+            "texto": "회사에서 부탁을 잘하는 사람이 있다. 그는 절대 명령하지 않는다. 대신 이렇게 말한다. \"조심스럽게 말씀드리자면, 이 부분을 한 번 더 확인해 주시면 좋겠습니다.\" 같은 내용인데도 듣는 사람의 기분은 전혀 다르다.\n\n부탁의 기술은 세 가지다. 첫째, 상대의 시간을 존중한다. 둘째, 이유를 짧게 설명한다. 셋째, 선택의 여지를 남긴다. 이 세 가지가 갖춰지면 거절도 덜 어색해진다.\n\n반대로 명령처럼 들리는 부탁이 있다. \"이거 오늘까지 해 주세요\"는 부탁이 아니라 지시다. 물론 급한 상황에서는 지시가 필요하다. 그러나 모든 부탁을 지시로 하면 관계가 소모된다.\n\n문화에 따라 부탁의 방식도 다르다. 어떤 문화에서는 직접 말하는 것이 정직으로 여겨진다. 한국에서는 완곡한 표현이 배려로 읽히는 경우가 많다. 그래서 같은 문장이 다른 의미로 들릴 수 있다.\n\n한 외국인 동료는 처음에 한국식 부탁을 이해하지 못했다. \"혹시 괜찮으시다면\"이라는 말을 들으면, 정말 괜찮지 않아도 된다고 생각했다. 나중에 그것이 정중한 요청이라는 것을 배웠다.\n\n결국 부탁은 관계를 확인하는 일이다. 말의 형식은 상대를 향한 태도다. 부탁을 잘하는 사람은 일을 잘하는 사람이 아니라, 사람을 잘 대하는 사람이다.\n\n같은 부탁도 타이밍에 따라 다르게 들린다. 상대가 급할 때 길게 설명하면 부담이 된다. 짧게, 그러나 분명하게 말하는 것이 오히려 배려다.",
+            "traduccion": "En la empresa hay alguien que sabe pedir muy bien. Nunca da órdenes. En su lugar dice: \"Si me permite decirlo con cuidado, le agradecería que revisara una vez más esta parte\". El contenido es el mismo, pero la sensación de quien escucha es completamente distinta.\n\nLa técnica de pedir tiene tres elementos. Primero, respetar el tiempo del otro. Segundo, explicar el motivo en pocas palabras. Tercero, dejar un margen de elección. Cuando se cumplen los tres, incluso un rechazo resulta menos incómodo.\n\nA la inversa, hay peticiones que suenan a orden. \"Haga esto para hoy\" no es una petición, es una instrucción. Claro que en una urgencia hace falta dar instrucciones. Pero si toda petición se convierte en orden, la relación se desgasta.\n\nEl modo de pedir también cambia según la cultura. En algunas culturas, hablar directo se considera honestidad. En Corea, la expresión indirecta suele leerse como cuidado. Por eso una misma frase puede sonar distinta.\n\nUn colega extranjero no entendió al principio la forma coreana de pedir. Cuando oía \"si no le importa\", pensaba que realmente podía negarse. Después aprendió que era una petición cortés.\n\nAl final, pedir es confirmar la relación. La forma de la palabra es una actitud hacia el otro. Quien sabe pedir no es solo quien trabaja bien, sino quien trata bien a las personas.\n\nLa misma petición suena distinta según el momento. Si el otro tiene prisa, una explicación larga se vuelve una carga. Hablar breve, pero con claridad, es más bien un cuidado.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué parece difícil?",
-                "opciones": ["El calendario", "El presupuesto", "El viaje"],
+                "enunciado": "¿Qué tres elementos tiene una buena petición?",
+                "opciones": [
+                  "Respetar el tiempo, explicar el motivo y dejar opción",
+                  "Hablar rápido, exigir y repetir",
+                  "Evitar el contacto"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 일정이 조금 어려울 것 같습니다."
+                "explicacion": "El segundo párrafo los enumera."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué pide al final?",
-                "opciones": ["Comprensión", "Dinero", "Una llamada"],
+                "enunciado": "¿Qué problema tuvo el colega extranjero?",
+                "opciones": [
+                  "Interpretó \"혹시 괜찮으시다면\" como una opción real de rechazo",
+                  "No entendía el coreano",
+                  "No quería trabajar"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 이해해 주시면 감사하겠습니다."
+                "explicacion": "El texto lo explica."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué defiende el texto?",
+                "opciones": [
+                  "Que pedir bien es tratar bien a la persona",
+                  "Que hay que ordenar siempre",
+                  "Que las palabras no importan"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "El último párrafo lo afirma."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa las peticiones con tacto.",
+            "instrucciones": "Repasa las fórmulas de la petición cortés.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 괜찮으시다면 검토해 주시겠습니까?",
+                "enunciado": "¿Qué efecto tiene 혹시 괜찮으시다면?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Si no le importa, ¿podría revisarlo?",
-                  "Revise ahora mismo.",
-                  "No revise."
+                  "Deja la decisión al otro",
+                  "Exige una respuesta",
+                  "Cierra la conversación"
                 ],
-                "respuesta": "Si no le importa, ¿podría revisarlo?",
-                "explicacion": "Petición indirecta."
+                "respuesta": "Deja la decisión al otro",
+                "explicacion": "Es una petición indirecta."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 일정이 어려울 것 ___",
+                "enunciado": "Completa: ___ 괜찮으시다면 의견을 듣고 싶습니다.",
                 "tipo": "escribir",
-                "respuesta": "같습니다",
-                "explicacion": "것 같습니다."
+                "respuesta": "혹시",
+                "explicacion": "La fórmula empieza con 혹시."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Le agradecería que lo comprendiera en coreano",
-                "tipo": "escribir",
-                "respuesta": "이해해 주시면 감사하겠습니다.",
-                "explicacion": "Fórmula cortés."
+                "enunciado": "¿Qué significa 양해?",
+                "tipo": "elegir",
+                "opciones": ["Comprensión o venia", "Pago", "Silencio"],
+                "respuesta": "Comprensión o venia",
+                "explicacion": "Se pide antes de una molestia."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la petición más cortés",
+                "enunciado": "Escribe: Le agradecería que comprendiera la situación.",
+                "tipo": "escribir",
+                "respuesta": "상황을 양해해 주시면 감사하겠습니다.",
+                "explicacion": "Condicional de cortesía."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué aporta 삼가?",
                 "tipo": "elegir",
-                "opciones": ["다시 한번 생각해 주실 수 있을까요?", "다시 생각해.", "생각해라."],
-                "respuesta": "다시 한번 생각해 주실 수 있을까요?",
-                "explicacion": "-실 수 있을까요."
+                "opciones": ["Distancia y solemnidad", "Familiaridad", "Humor"],
+                "respuesta": "Distancia y solemnidad",
+                "explicacion": "Se usa en contextos formales."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Perdone la molestia.",
+                "tipo": "escribir",
+                "respuesta": "번거롭게 해서 죄송합니다.",
+                "explicacion": "Fórmula de disculpa previa."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     },
     {
       "slug": "c2-cultura-2-solo",
-      "titulo": "No es más que",
+      "titulo": "No es más que un comienzo",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -212,193 +305,311 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 최선을 다했을 뿐입니다.",
-            "romanizacion": "jeoneun choeseoneul dahaesseul ppunimnida",
-            "traduccion": "No hice más que dar lo mejor de mí.",
-            "nota": "-(으)ㄹ 뿐이다 = no es más que."
-          }
+            "coreano": "이 성과는 시작일 뿐이다.",
+            "romanizacion": "i seonggwaneun sijagil ppunida.",
+            "traduccion": "Este logro no es más que un comienzo.",
+            "nota": "-(으)ㄹ 뿐이다 limita el alcance sin negar el valor.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "그는 조용히 웃었을 뿐이었다.",
-            "romanizacion": "geuneun joyonghi useosseul ppunieotda",
-            "traduccion": "Él solo sonrió en silencio.",
-            "nota": "Minimiza la acción."
-          }
+            "coreano": "그의 말은 변명에 지나지 않았다.",
+            "romanizacion": "geuui mareun byeongmyeonge jinaji anatda.",
+            "traduccion": "Sus palabras no fueron más que una excusa.",
+            "nota": "지나지 않다 equivale a no ser sino.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "사실을 말했을 뿐이에요.",
-            "romanizacion": "sasireul malhaesseul ppunieyo",
-            "traduccion": "Solo dije la verdad.",
-            "nota": "Delimita."
-          }
+            "coreano": "숫자는 불과 몇 개였지만, 의미는 컸다.",
+            "romanizacion": "sutjaneun bulgwa myeot gae-yeotjiman, uimineun keotda.",
+            "traduccion": "Eran solo unos pocos números, pero el significado era grande.",
+            "nota": "불과 subraya la pequeñez de la cantidad.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "한낱 소문일 뿐이라고 말하기에는 증거가 너무 많다.",
+            "romanizacion": "hannat somunil ppunirago malhagieneun jeunggeoga neomu manta.",
+            "traduccion": "Hay demasiadas pruebas para decir que no es más que un rumor.",
+            "nota": "한낱 añade desprecio o insignificancia.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "그저 지나가는 말이었을 뿐입니다.",
+            "coreano": "이 성과는 시작일 뿐이다.",
             "opciones": [
-              "No fue más que un comentario al pasar.",
-              "Fue un discurso serio.",
-              "No dijo nada."
+              "Este logro no es más que un comienzo.",
+              "Este logro es el final.",
+              "No hubo ningún logro."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "뿐이다 minimiza."
-          }
+            "explicacion": "뿐이다 limita a un punto del proceso.",
+            "romanizacion": "i seonggwaneun sijagil ppunida."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "우리는 서로 도왔을 뿐이다.",
-            "opciones": ["Solo nos ayudamos mutuamente.", "Nos peleamos.", "No nos ayudamos."],
+            "coreano": "그의 말은 변명에 지나지 않았다.",
+            "opciones": [
+              "Sus palabras no fueron más que una excusa.",
+              "Su palabra era una verdad.",
+              "No dijo nada."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "Delimita la acción."
-          }
+            "explicacion": "지나지 않다 enmarca el hecho como algo menor.",
+            "romanizacion": "geuui mareun byeongmyeonge jinaji anatda."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "다했을 뿐이다",
-                "romanizacion": "dahaesseul ppunida",
-                "espanol": "no hice más que dar"
+                "coreano": "뿐이다",
+                "romanizacion": "ppunida",
+                "espanol": "no es más que"
               },
               {
                 "id": "p2",
-                "coreano": "웃었을 뿐이다",
-                "romanizacion": "useosseul ppunida",
-                "espanol": "solo sonrió"
+                "coreano": "불과",
+                "romanizacion": "bulgwa",
+                "espanol": "solo, apenas"
               },
               {
                 "id": "p3",
-                "coreano": "말했을 뿐이다",
-                "romanizacion": "malhaesseul ppunida",
-                "espanol": "solo dije"
+                "coreano": "지나지 않다",
+                "romanizacion": "jinaji anta",
+                "espanol": "no ser sino"
               },
               {
                 "id": "p4",
-                "coreano": "도왔을 뿐이다",
-                "romanizacion": "dowasseul ppunida",
-                "espanol": "solo ayudamos"
+                "coreano": "한낱",
+                "romanizacion": "hannat",
+                "espanol": "mero, simple"
+              },
+              {
+                "id": "p5",
+                "coreano": "여전히",
+                "romanizacion": "yeojeonhi",
+                "espanol": "todavía, aún"
+              },
+              {
+                "id": "p6",
+                "coreano": "다름없다",
+                "romanizacion": "dareumeopda",
+                "espanol": "no ser diferente, equivaler"
+              },
+              {
+                "id": "p7",
+                "coreano": "그저",
+                "romanizacion": "geujeo",
+                "espanol": "simplemente"
+              },
+              {
+                "id": "p8",
+                "coreano": "오로지",
+                "romanizacion": "oroji",
+                "espanol": "únicamente"
               }
             ],
-            "explicacion": "-았/었을 뿐이다."
-          }
+            "explicacion": "Recursos para medir el alcance de algo."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "저는 최선을 다했을 ___.",
-            "traduccion": "No hice más que dar lo mejor de mí.",
-            "respuesta": "뿐입니다",
-            "alternativas": ["뿐입니다"],
-            "explicacion": "-(으)ㄹ 뿐이다."
-          }
+            "oracionConHueco": "이 성과는 시작일 ___.",
+            "traduccion": "Este logro no es más que un comienzo.",
+            "respuesta": "뿐이다",
+            "explicacion": "La fórmula es -(으)ㄹ 뿐이다.",
+            "alternativas": ["뿐이다"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "No es más que",
+            "reglaFormula": "verbo + -(으)ㄹ 뿐이다",
+            "contexto": "Escribe: sus palabras no fueron más que una excusa.",
+            "palabras": ["그의", "말은", "변명에", "지나지", "않았다"],
+            "oracionCorrecta": "그의 말은 변명에 지나지 않았다.",
+            "explicacion": "지나지 않다 restringe el valor de lo dicho."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "그의 말은 변명일 지나지 않았다.",
+            "traduccion": "Sus palabras no fueron más que una excusa.",
+            "reglaNombre": "No es más que",
+            "reglaFormula": "명사 + 에 지나지 않다",
+            "correccion": "그의 말은 변명에 지나지 않았다.",
+            "explicacion": "La partícula que acompaña a 지나지 않다 es 에."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "No fue más que un comentario al pasar.",
-            "coreano": "그저 지나가는 말이었을 뿐입니다.",
-            "romanizacion": "geujeo jinaganeun marieosseul ppunimnida",
-            "pista": "말이다 + -았을 뿐이다."
-          }
+            "espanol": "Solo quedan tres días, pero todavía podemos cambiar el resultado.",
+            "coreano": "남은 것은 사흘뿐이지만 여전히 결과를 바꿀 수 있다.",
+            "romanizacion": "nameun geoseun saheul-ppunijiman yeojeonhi gyeolgwareul bakkul su itda.",
+            "pista": "뿐이다 + 여전히.",
+            "explicacion": "El límite no elimina la posibilidad."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "한낱 소문일 뿐이라고 말하기에는 증거가 너무 많다.",
+            "romanizacion": "hannat somunil ppunirago malhagieneun jeunggeoga neomu manta.",
+            "traduccion": "Hay demasiadas pruebas para decir que no es más que un rumor."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "이 성과는 끝이 아니라 시작일 뿐이다.",
+            "romanizacion": "i seonggwaneun kkeuchi anira sijagil ppunida.",
+            "traduccion": "Este logro no es el final, sino solo el comienzo."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Humildad",
-            "texto": "저는 그저 도왔을 뿐입니다.\n최선을 다했을 뿐이지, 특별한 일은 아닙니다.\n이해해 주시면 감사하겠습니다.",
-            "traduccion": "Solo ayudé, nada más.\nNo hice más que dar lo mejor de mí, no es nada especial.\nLe agradecería que lo comprendiera.",
+            "titulo": "Solo un comienzo",
+            "texto": "우리는 자주 성과를 크기로 판단한다. 매출, 팔로워, 점수. 숫자가 크면 성공이고, 작으면 실패라고 생각한다. 그러나 어떤 성과는 시작일 뿐이다.\n\n작은 회사가 첫 계약을 따냈다. 금액은 크지 않았다. 직원들은 잠시 실망했다. 그러나 대표는 말했다. \"이건 시작일 뿐이야.\" 그 계약은 신뢰를 쌓는 첫 걸음이었다. 1년 뒤, 회사는 세 배로 성장했다.\n\n반대로 큰 성과가 끝일 때도 있다. 한 번의 성공에 만족하면, 다음 준비를 게을리하게 된다. 그때 성공은 정거장이 아니라 종착역이 된다. 그래서 오래가는 사람은 성과를 가볍게 본다.\n\n물론 모든 것을 가볍게 보라는 말은 아니다. 한낱 소문일 뿐이라고 말하기에는 증거가 너무 많은 상황도 있다. 중요한 것은 균형이다. 성과를 과대평가하지도, 과소평가하지도 않는 것.\n\n어떤 철학자는 \"행복은 목적지가 아니라 방식\"이라고 말했다. 비슷하다. 성과는 결론이 아니라 과정의 표시일 뿐이다. 그 표시를 읽고 다음으로 가는 것이 중요하다.\n\n그래서 나는 오늘의 결과를 이렇게 적는다. \"아직 부족하지만, 어제보다는 나아졌다.\" 이것은 변명이 아니라 기록이다. 기록은 다시 시작할 수 있는 힘을 준다.\n\n기록을 쓰는 습관은 생각보다 큰 힘이 된다. 지난달의 기록을 보면, 얼마나 왔는지 알 수 있다. 그래서 나는 하루에 한 줄만 적는다. 한 줄이 쌓이면 방향이 보인다.",
+            "traduccion": "Con frecuencia juzgamos los logros por su tamaño. Ventas, seguidores, puntajes. Si el número es grande, éxito; si es pequeño, fracaso. Sin embargo, algunos logros no son más que un comienzo.\n\nUna pequeña empresa consiguió su primer contrato. La suma no era grande. Los empleados se desanimaron un momento. Pero el director dijo: \"Esto es solo el comienzo\". Ese contrato fue el primer paso para construir confianza. Un año después, la empresa había crecido tres veces.\n\nA la inversa, a veces un gran logro es el final. Si uno se conforma con un éxito, descuida la siguiente preparación. Entonces el éxito deja de ser una estación y se convierte en terminal. Por eso quienes duran miran los logros con ligereza.\n\nClaro que no se trata de tomar todo a la ligera. Hay situaciones con demasiadas pruebas para decir que no son más que un rumor. Lo importante es el equilibrio. Ni sobrevalorar ni subestimar el resultado.\n\nUn filósofo dijo: \"La felicidad no es un destino, sino una manera\". Algo parecido. El logro no es la conclusión, sino una señal del proceso. Lo importante es leer esa señal y seguir adelante.\n\nPor eso anoto el resultado de hoy así: \"Todavía es insuficiente, pero es mejor que ayer\". No es una excusa, es un registro. El registro da la fuerza para volver a empezar.\n\nEl hábito de escribir un registro da más fuerza de lo que parece. Al mirar el registro del mes pasado, se ve cuánto se ha avanzado. Por eso escribo solo una línea al día. Cuando las líneas se acumulan, aparece la dirección.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué hizo la persona?",
-                "opciones": ["Solo ayudó", "Ganó un premio", "Viajó"],
+                "enunciado": "¿Qué dijo el director tras el primer contrato?",
+                "opciones": [
+                  "Que era solo el comienzo",
+                  "Que había que cerrar la empresa",
+                  "Que el contrato era un fracaso"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 그저 도왔을 뿐입니다."
+                "explicacion": "Dice 이건 시작일 뿐이야."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Cómo califica lo que hizo?",
-                "opciones": ["Nada especial", "Extraordinario", "Imposible"],
+                "enunciado": "¿Qué pasa si uno se conforma con un gran éxito?",
+                "opciones": [
+                  "Deja de prepararse para lo siguiente",
+                  "Mejora siempre",
+                  "No pasa nada"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 특별한 일은 아닙니다."
+                "explicacion": "Dice 다음 준비를 게을리하게 된다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué defiende el texto?",
+                "opciones": [
+                  "Que el logro es una señal del proceso, no el final",
+                  "Que los números no importan",
+                  "Que hay que evitar los contratos"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 성과는 과정의 표시일 뿐이다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㄹ 뿐이다.",
+            "instrucciones": "Repasa las expresiones de alcance limitado.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 저는 최선을 다했을 뿐입니다?",
+                "enunciado": "¿Qué significa 뿐이다?",
                 "tipo": "elegir",
-                "opciones": [
-                  "No hice más que dar lo mejor de mí.",
-                  "No hice nada.",
-                  "Gané el primer lugar."
-                ],
-                "respuesta": "No hice más que dar lo mejor de mí.",
-                "explicacion": "Delimita la acción."
+                "opciones": ["No es más que", "Es exactamente todo", "Es imposible"],
+                "respuesta": "No es más que",
+                "explicacion": "Limita el alcance."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 그저 지나가는 말이었을 ___",
+                "enunciado": "Completa: 이 성과는 시작일 ___.",
                 "tipo": "escribir",
-                "respuesta": "뿐입니다",
+                "respuesta": "뿐이다",
                 "explicacion": "-(으)ㄹ 뿐이다."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Solo dije la verdad en coreano",
-                "tipo": "escribir",
-                "respuesta": "사실을 말했을 뿐이에요.",
-                "explicacion": "말하다 + -았을 뿐이다."
+                "enunciado": "¿Qué aporta 불과?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Subraya que la cantidad es pequeña",
+                  "Aumenta la cantidad",
+                  "Niega la frase"
+                ],
+                "respuesta": "Subraya que la cantidad es pequeña",
+                "explicacion": "Se usa con números."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Escribe: Sus palabras no fueron más que una excusa.",
+                "tipo": "escribir",
+                "respuesta": "그의 말은 변명에 지나지 않았다.",
+                "explicacion": "명사 + 에 지나지 않다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué matiz tiene 한낱?",
                 "tipo": "elegir",
-                "opciones": [
-                  "그는 조용히 웃었을 뿐이었다.",
-                  "그는 조용히 웃었 뿐이었다.",
-                  "그는 조용히 웃을 뿐이었다."
-                ],
-                "respuesta": "그는 조용히 웃었을 뿐이었다.",
-                "explicacion": "웃다 + -었을 뿐이다."
+                "opciones": ["Mero, de poca importancia", "Enorme", "Sagrado"],
+                "respuesta": "Mero, de poca importancia",
+                "explicacion": "Añade desprecio o pequeñez."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Todavía podemos cambiar el resultado.",
+                "tipo": "escribir",
+                "respuesta": "여전히 결과를 바꿀 수 있다.",
+                "explicacion": "여전히 + posibilidad."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Completa: 상황을 ___해 주시면 감사하겠습니다.",
+                "tipo": "escribir",
+                "respuesta": "양해",
+                "explicacion": "Recicla 양해 de la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     }

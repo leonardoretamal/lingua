@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Cocina",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Estás en la cocina con una amiga y preparan juntos una receta. Cuenta qué descubriste al probarla y cómo mejoró con la práctica.",
             "apertura": {
-              "coreano": "먹고 보니 정말 매웠어요.",
-              "romanizacion": "meokgo boni jeongmal maewosseoyo",
-              "traduccion": "Al comerlo, me di cuenta de que era muy picante."
+              "coreano": "오늘은 같이 김치를 만들어 볼까요?",
+              "romanizacion": "oneureun gachi kimchireul mandeureo bolkkayo",
+              "traduccion": "¿Hacemos kimchi juntos hoy?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "fin-de-semana-chat",
-      "titulo": "Chat: El fin de semana",
+      "titulo": "Chat: Contar el fin de semana",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
       "ejercicios": [
         {
           "tipo": "conversacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "El fin de semana",
-            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "tema": "Contar el fin de semana",
+            "situacion": "El lunes hablas con un amigo sobre lo que hiciste el fin de semana.",
             "apertura": {
-              "coreano": "주말에 뭐 했어요?",
-              "romanizacion": "jumare mwo haesseoyo?",
-              "traduccion": "¿Qué hiciste el fin de semana?"
+              "coreano": "주말 잘 보냈어요?",
+              "romanizacion": "jumal jal bonaesseoyo?",
+              "traduccion": "¿Pasaste bien el fin de semana?"
             },
-            "minimoIntercambios": 4
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 1
         }
       ]
     }

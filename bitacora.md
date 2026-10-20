@@ -129,3 +129,11 @@ Una entrada por issue resuelto: que pedia, que se hizo, cuando y quien lo soluci
 - **PR:** #38
 - **Qué pedía:** La IA usaba frases demasiado complicadas para el nivel en curso, visto en Introducción.
 - **Qué se hizo:** Los prompts del chat y la llamada limitan el lenguaje por banda CEFR (en A0 frases de máximo 8 palabras sin pasado ni futuro, hasta habla natural en C1 y C2), con cobertura automatizada y sin tocar el veredicto.
+
+## 2026-10-20: Reto por nivel, Diario oculto y reescritura de contenido
+
+- **Fecha:** 2026-10-20
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** pendiente
+- **Qué pedía:** Que el reto semanal siguiera el nivel real de la persona y no pidiera oraciones en A0, que el envío dejara de fallar, ocultar el botón de Diario sin eliminarlo y rehacer las lecciones con la estructura de Busuu investigada con REA y Playwright.
+- **Qué se hizo:** El reto usa el nivel CEFR alcanzado, pide palabras en A0, frases cortas en A1 y oraciones en A2 o superior, con un parser tolerante para los proveedores de IA y 15 s de margen. Se ocultó Diario del navbar conservando ruta y API. Se reescribieron las 320 lecciones (2.429 ejercicios) con una especificación de contenido y un validador nuevos, y el seed por lotes bajó a unos 10 s. La investigación quedó en `docs/busuu-benchmark.md` y `docs/especificacion-contenido.md`.

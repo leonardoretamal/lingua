@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "ciencia-tecnologia-etica-llamada",
-      "titulo": "Llamada: Ciencia, tecnología y ética",
+      "titulo": "Llamada: La alerta del algoritmo",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Ciencia, tecnología y ética",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "La alerta del algoritmo",
+            "situacion": "Llama a la responsable técnica porque el sistema detectó un sesgo inesperado.",
             "apertura": {
-              "coreano": "처음에는 실수하기 마련이다.",
-              "romanizacion": "cheoeumeneun silsuhagi maryeonida",
-              "traduccion": "Al principio es natural equivocarse."
+              "coreano": "방금 시스템에서 편향 경고가 떴는데, 확인해 주실 수 있나요?",
+              "romanizacion": "banggeum siseutem-eseo pyeonhyang gyeonggoga tteotneunde, hwagin-hae jusil su innayo?",
+              "traduccion": "Acaba de aparecer una alerta de sesgo en el sistema, ¿puede revisarla?"
             },
             "minimoIntercambios": 5
           }

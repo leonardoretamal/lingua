@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "aniversarios-llamada",
-      "titulo": "Llamada: Aniversarios",
+      "titulo": "Llamada: Invitación de cumpleaños",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Aniversarios",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Invitar a un cumpleaños",
+            "situacion": "Llamas a un amigo para invitarlo a una fiesta y confirmar la fecha.",
             "apertura": {
-              "coreano": "한국어를 배운 지 일 년 됐어요.",
-              "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo.",
-              "traduccion": "Hace un año que aprendo coreano."
+              "coreano": "여보세요. 다음 주 토요일에 시간이 있어요?",
+              "romanizacion": "yeoboseyo. daeum ju toyoire sigani isseoyo?",
+              "traduccion": "¿Aló? ¿Tienes tiempo el próximo sábado?"
             },
             "minimoIntercambios": 5
           }

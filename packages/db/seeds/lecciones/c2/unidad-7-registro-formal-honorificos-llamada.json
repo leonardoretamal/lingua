@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "registro-formal-honorificos-llamada",
-      "titulo": "Llamada: Registro formal y honoríficos",
+      "titulo": "Llamada: La audiencia formal",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Registro formal y honoríficos",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "La audiencia formal",
+            "situacion": "Llama a la secretaría de un mayor para confirmar una visita y usar el registro adecuado.",
             "apertura": {
-              "coreano": "하옵소서.",
-              "romanizacion": "haopsoseo",
-              "traduccion": "Hágase, por favor (ruego humilde y solemne)."
+              "coreano": "내일 오후에 어르신을 뵈어도 괜찮을까요?",
+              "romanizacion": "naeil ohue areusineul boe-eodo gwaenchaneulkkayo?",
+              "traduccion": "¿Estaría bien ver al mayor mañana por la tarde?"
             },
             "minimoIntercambios": 5
           }

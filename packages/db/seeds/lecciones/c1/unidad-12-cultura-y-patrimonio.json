@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c1-cultura-1-registro-formal",
-      "titulo": "Registro formal",
+      "titulo": "El patrimonio como relato formal",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "한국은 경제가 발전하며 문화도 성장했습니다.",
-            "romanizacion": "hangugeun gyeongjega baljeonhamye munhwado seongjanghaetseumnida",
-            "traduccion": "Corea desarrolló su economía y también creció en cultura.",
-            "nota": "-(으)며 conecta en registro formal.",
+            "coreano": "이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다.",
+            "romanizacion": "i yusaneun husonege jeonhaejimyeo jiyeogui jeongcheseongeul boyeo jumnida",
+            "traduccion": "Este patrimonio se transmite a los descendientes y muestra la identidad de la región.",
+            "nota": "Registro formal escrito. -(으)며 une dos predicados y suena más culto que -고.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "이 정책은 효과가 있으므로 계속해야 합니다.",
-            "romanizacion": "i jeongchaekeun hyogwaga isseumeuro gyesokhaeya hamnida",
-            "traduccion": "Como esta política es eficaz, debe continuar.",
-            "nota": "-(으)므로 = porque (formal).",
+            "coreano": "기록이 남아 있으므로 그 가치를 확인할 수 있습니다.",
+            "romanizacion": "girogi nama isseumeuro geu gachireul hwaginhal su itseumnida",
+            "traduccion": "Como quedan registros, se puede confirmar su valor.",
+            "nota": "-(으)므로 expresa causa formal; en conversación se prefiere -아서/어서.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "이 유산은 세계적으로 알려져 있습니다.",
-            "romanizacion": "i yusaneun segyejeogeuro allyeojyeo itseumnida",
-            "traduccion": "Este patrimonio es conocido mundialmente.",
-            "nota": "유산 = patrimonio.",
+            "coreano": "우리는 이 문화를 지키고자 노력하고 있습니다.",
+            "romanizacion": "urineun i munhwareul jikigoja noryeokhago itseumnida",
+            "traduccion": "Nos esforzamos por proteger esta cultura.",
+            "nota": "하고자 expresa intención formal. No se usa en habla casual.",
             "formalidad": "formal"
           }
         },
@@ -51,14 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 이 문제를 해결하고자 합니다.",
+            "coreano": "이 건축물은 오랜 세월을 견디며 마을의 중심이 되었습니다.",
             "opciones": [
-              "Deseo resolver este problema.",
-              "No quiero resolverlo.",
-              "Ya está resuelto."
+              "Este edificio resistió mucho tiempo y se convirtió en el centro del pueblo.",
+              "El edificio se derrumbó hace mucho.",
+              "El edificio nunca fue importante."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-고자 합니다 = deseo (formal)."
+            "explicacion": "견디며 une dos acciones en registro formal."
           }
         },
         {
@@ -66,14 +66,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "한국 문화는 다양하며 깊은 역사를 지닙니다.",
+            "coreano": "기록을 남기므로 다음 세대가 가치를 알 수 있습니다.",
+            "romanizacion": "girogeul namgimeuro daeum sedaega gachireul al su itseumnida",
             "opciones": [
-              "La cultura coreana es diversa y tiene una historia profunda.",
-              "La cultura coreana es simple.",
-              "No tiene historia."
+              "Como dejamos registros, la próxima generación puede conocer el valor.",
+              "Si no hay registros, todos conocen el valor.",
+              "Los registros no sirven para nada."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-(으)며 conecta cualidades."
+            "explicacion": "-(으)므로 introduce la causa formal."
           }
         },
         {
@@ -84,30 +85,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "발전하며",
-                "romanizacion": "baljeonhamye",
-                "espanol": "y se desarrolla"
+                "coreano": "유산",
+                "romanizacion": "yusan",
+                "espanol": "patrimonio, herencia"
               },
               {
                 "id": "p2",
-                "coreano": "있으므로",
-                "romanizacion": "isseumeuro",
-                "espanol": "como hay/tiene"
+                "coreano": "후손",
+                "romanizacion": "huson",
+                "espanol": "descendientes"
               },
               {
                 "id": "p3",
-                "coreano": "해결하고자",
-                "romanizacion": "haegyeolhagoja",
-                "espanol": "deseando resolver"
+                "coreano": "정체성",
+                "romanizacion": "jeongcheseong",
+                "espanol": "identidad"
               },
               {
                 "id": "p4",
-                "coreano": "다양하며",
-                "romanizacion": "dayanghamye",
-                "espanol": "y es diverso"
+                "coreano": "보존하다",
+                "romanizacion": "bojonhada",
+                "espanol": "conservar"
               }
             ],
-            "explicacion": "Conectores del registro formal escrito."
+            "explicacion": "Léxico propio de un informe cultural y patrimonial."
           }
         },
         {
@@ -115,11 +116,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "이 정책은 효과가 있___ 계속해야 합니다.",
-            "traduccion": "Como esta política es eficaz, debe continuar.",
-            "respuesta": "으므로",
-            "alternativas": ["으므로"],
-            "explicacion": "있다 termina en consonante: -으므로."
+            "oracionConHueco": "이 유산은 후손에게 전해___ 지역의 정체성을 보여 줍니다.",
+            "traduccion": "Este patrimonio se transmite a los descendientes y muestra la identidad de la región.",
+            "respuesta": "지며",
+            "alternativas": ["지며"],
+            "explicacion": "전해지다 + -며."
           }
         },
         {
@@ -127,82 +128,185 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Deseo resolver este problema.",
-            "coreano": "저는 이 문제를 해결하고자 합니다.",
-            "romanizacion": "jeoneun i munjereul haegyeolhagoja hamnida",
-            "pista": "해결하다 + -고자 하다."
+            "espanol": "Nos esforzamos por proteger esta cultura.",
+            "coreano": "우리는 이 문화를 지키고자 노력하고 있습니다.",
+            "romanizacion": "urineun i munhwareul jikigoja noryeokhago itseumnida",
+            "pista": "지키다 + -고자.",
+            "explicacion": "하고자 expresa la intención en registro formal."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Registro formal avanzado",
+            "reglaFormula": "terminaciones -(으)며, -으며, 하고자, -(으)므로 en texto formal",
+            "contexto": "Redactas la presentación de un bien patrimonial para un folleto oficial.",
+            "palabras": [
+              "이",
+              "유산은",
+              "후손에게",
+              "전해지며",
+              "지역의",
+              "정체성을",
+              "보여",
+              "줍니다."
+            ],
+            "oracionCorrecta": "이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다.",
+            "explicacion": "La terminación -(으)며 enlaza dos funciones del patrimonio."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "이 유산은 후손에게 전해지고며 지역의 정체성을 보여 줍니다.",
+            "traduccion": "Este patrimonio se transmite a los descendientes y muestra la identidad de la región.",
+            "reglaNombre": "Registro formal avanzado",
+            "reglaFormula": "terminaciones -(으)며, -으며, 하고자, -(으)므로 en texto formal",
+            "correccion": "이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다.",
+            "explicacion": "La terminación formal es -(으)며, no -고며."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "El patrimonio coreano",
-            "texto": "한국에는 소중한 문화유산이 많습니다.\n이 유산들은 역사를 보여 주며 우리에게 교훈을 줍니다.\n그러므로 우리는 이를 잘 보존해야 합니다.",
-            "traduccion": "En Corea hay muchos patrimonios culturales valiosos.\nEstos patrimonios muestran la historia y nos dan lecciones.\nPor eso debemos conservarlos bien.",
+            "titulo": "Un patrimonio que se cuenta",
+            "texto": "문화유산은 오래된 물건만을 뜻하지 않습니다. 그것은 한 공동체가 시간을 견디며 쌓아 온 이야기입니다. 이 지역의 옛 길은 사람과 물자가 오가던 통로였으며, 지금도 마을의 정체성을 보여 줍니다. 기록이 남아 있으므로 우리는 그 길이 언제 만들어졌는지 알 수 있습니다. 그러나 기록만으로는 충분하지 않습니다. 어른들이 들려주는 이야기와 노래도 중요한 자료입니다. 지역 주민은 이 이야기를 다음 세대에 전하고자 노력하고 있습니다. 축제를 열고, 아이들에게 옛 노래를 가르칩니다. 문화를 보존한다는 것은 과거를 그대로 두는 일이 아닙니다. 오늘의 삶 속에서 그 의미를 다시 발견하는 일입니다. 젊은 세대도 이 이야기에 관심을 보입니다. 그들은 사진과 영상으로 기록을 남깁니다. 할머니의 노래를 휴대폰으로 녹음해 인터넷에 올리기도 합니다. 새로운 방식이지만 내용은 오래된 것입니다. 기록은 이렇게 형태를 바꾸며 이어집니다. 중요한 것은 다음 세대가 그 의미를 이해하는 일입니다. 문화는 박물관 안에만 있지 않습니다. 사람들의 대화와 기억 속에서 계속 살아 있습니다.",
+            "traduccion": "El patrimonio cultural no significa solo objetos antiguos. Es la historia que una comunidad ha acumulado resistiendo el paso del tiempo. El antiguo camino de esta región fue una vía por la que circulaban personas y mercancías, y todavía hoy muestra la identidad del pueblo. Como quedan registros, podemos saber cuándo se construyó ese camino. Sin embargo, los registros no bastan. Las historias y canciones que cuentan los mayores también son materiales importantes. Los vecinos se esfuerzan por transmitir estas historias a la próxima generación. Organizan festivales y enseñan las canciones antiguas a los niños. Conservar la cultura no es dejar el pasado intacto, sino volver a descubrir su sentido en la vida de hoy. La generación joven también muestra interés en esta historia. Deja registros con fotos y videos. Incluso graba con el móvil la canción de la abuela y la sube a internet. El método es nuevo, pero el contenido es antiguo. Los registros continúan así, cambiando de forma. Lo importante es que la próxima generación entienda su significado. La cultura no está solo dentro de un museo: sigue viva en las conversaciones y la memoria de la gente.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué muestran los patrimonios?",
-                "opciones": ["La historia", "El futuro", "El clima"],
+                "enunciado": "¿Qué es el patrimonio según el texto?",
+                "opciones": [
+                  "La historia acumulada por una comunidad",
+                  "Solo objetos caros",
+                  "Un edificio nuevo"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 역사를 보여 주며."
+                "explicacion": "Dice 한 공동체가 시간을 견디며 쌓아 온 이야기입니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué debemos hacer con ellos?",
-                "opciones": ["Conservarlos", "Venderlos", "Olvidarlos"],
+                "enunciado": "¿Por qué se puede saber cuándo se construyó el camino?",
+                "opciones": [
+                  "Porque quedan registros",
+                  "Porque es nuevo",
+                  "Porque lo dice un turista"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 보존해야 합니다."
+                "explicacion": "Menciona 기록이 남아 있으므로."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué significa conservar la cultura?",
+                "opciones": [
+                  "Redescubrir su sentido en la vida actual",
+                  "No permitir ningún cambio",
+                  "Guardar todo en un museo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 오늘의 삶 속에서 그 의미를 다시 발견하는 일입니다."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa el registro formal.",
+            "coreano": "문화를 보존한다는 것은 과거를 그대로 두는 일이 아닙니다.",
+            "romanizacion": "munhwareul bojonhandaneun geoseun gwageoreul geudaero duneun iri animnida",
+            "traduccion": "Conservar la cultura no es dejar el pasado tal como está."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우리는 이 문화를 지키고자 노력하고 있습니다.",
+            "romanizacion": "urineun i munhwareul jikigoja noryeokhago itseumnida",
+            "traduccion": "Nos esforzamos por proteger esta cultura."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Este patrimonio se transmite a los descendientes y muestra la identidad de la región.",
+            "palabras": [
+              "이",
+              "유산은",
+              "후손에게",
+              "전해지며",
+              "지역의",
+              "정체성을",
+              "보여",
+              "줍니다."
+            ],
+            "oracionCorrecta": "이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다.",
+            "explicacion": "La terminación -(으)며 une los dos predicados."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Practica el registro formal y recicla la generalización de la lección anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 이 정책은 효과가 있으므로 계속해야 합니다?",
+                "enunciado": "¿Qué significa 누구든지 안전하게 일할 권리가 있습니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como esta política es eficaz, debe continuar.",
-                  "La política no es eficaz.",
-                  "La política terminó."
+                  "Cualquiera tiene derecho a trabajar con seguridad.",
+                  "Solo algunos tienen ese derecho.",
+                  "Nadie tiene ese derecho."
                 ],
-                "respuesta": "Como esta política es eficaz, debe continuar.",
-                "explicacion": "-(으)므로 = como, porque."
+                "respuesta": "Cualquiera tiene derecho a trabajar con seguridad.",
+                "explicacion": "Reciclaje: -든지."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 효과가 있___ 계속해야 합니다",
+                "enunciado": "Completa: 기록이 남아 있___ 그 가치를 확인할 수 있습니다.",
                 "tipo": "escribir",
                 "respuesta": "으므로",
-                "explicacion": "있다 + -으므로."
+                "explicacion": "Causa formal con -(으)므로."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Deseo resolver este problema en coreano",
+                "enunciado": "Escribe Nos esforzamos por proteger esta cultura en coreano.",
                 "tipo": "escribir",
-                "respuesta": "저는 이 문제를 해결하고자 합니다.",
-                "explicacion": "-고자 하다."
+                "respuesta": "우리는 이 문화를 지키고자 노력하고 있습니다.",
+                "explicacion": "Intención formal con -고자."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "한국 문화는 다양하며 깊은 역사를 지닙니다.",
-                  "한국 문화는 다양하고 깊은 역사를 지닙니다요.",
-                  "한국 문화는 다양하으며 깊은 역사를 지닙니다."
+                  "이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다.",
+                  "이 유산은 후손에게 전해지고며 지역의 정체성을 보여 줍니다.",
+                  "이 유산은 후손에게 전해지며서 지역의 정체성을 보여 줍니다."
                 ],
-                "respuesta": "한국 문화는 다양하며 깊은 역사를 지닙니다.",
-                "explicacion": "다양하다 + -며."
+                "respuesta": "이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다.",
+                "explicacion": "Para unir dos predicados se usa -(으)며; -(으)므로 sería causa."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa descendientes?",
+                "tipo": "elegir",
+                "opciones": ["후손", "유산", "정체성"],
+                "respuesta": "후손",
+                "explicacion": "후손 son los descendientes; 유산 es patrimonio."
               }
             ]
           }
@@ -211,7 +315,7 @@
     },
     {
       "slug": "c1-cultura-2-pasiva",
-      "titulo": "Voz pasiva",
+      "titulo": "Lo que fue construido y lo que se conserva",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -222,10 +326,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "문이 열렸어요.",
-            "romanizacion": "muni yeollyeosseoyo",
-            "traduccion": "La puerta se abrió (fue abierta).",
-            "nota": "열다 → 열리다 (pasiva).",
+            "coreano": "이 건물은 1920년에 지어졌습니다.",
+            "romanizacion": "i geonmureun 1920nyeone jieojyeotseumnida",
+            "traduccion": "Este edificio fue construido en 1920.",
+            "nota": "Registro formal. 지어지다 es la pasiva de 짓다; el foco está en el edificio, no en el constructor.",
             "formalidad": "formal"
           }
         },
@@ -234,10 +338,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "그 건물은 작년에 지어졌습니다.",
-            "romanizacion": "geu geonmureun jaknyeone jieojyeotseumnida",
-            "traduccion": "Ese edificio fue construido el año pasado.",
-            "nota": "짓다 → 지어지다 (pasiva).",
+            "coreano": "전통 음식은 지역 주민에 의해 보존됩니다.",
+            "romanizacion": "jeontong eumsigeun jiyeok jumine uihae bojondoemnida",
+            "traduccion": "La comida tradicional se conserva gracias a los vecinos.",
+            "nota": "에 의해 introduce el agente en registro escrito; en conversación se usa -한테/에.",
             "formalidad": "formal"
           }
         },
@@ -246,10 +350,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "이 책은 많이 읽혀요.",
-            "romanizacion": "i chaegeun mani ilkhyeoyo",
-            "traduccion": "Este libro se lee mucho.",
-            "nota": "읽다 → 읽히다 (pasiva).",
+            "coreano": "그 이야기는 오랫동안 전해졌습니다.",
+            "romanizacion": "geu iyagineun oraetdongan jeonhaejyeotseumnida",
+            "traduccion": "Esa historia se transmitió durante mucho tiempo.",
+            "nota": "La pasiva no siempre necesita agente; aquí importa el hecho de transmitirse.",
             "formalidad": "formal"
           }
         },
@@ -258,14 +362,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "이 문제는 쉽게 해결되었습니다.",
+            "coreano": "이 탑은 천 년 전에 세워졌습니다.",
             "opciones": [
-              "Este problema se resolvió con facilidad.",
-              "El problema sigue igual.",
-              "Nadie resolvió nada."
+              "Esta pagoda fue erigida hace mil años.",
+              "Esta pagoda será construida mañana.",
+              "Nadie sabe qué es una pagoda."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "해결되다 = ser resuelto."
+            "explicacion": "세워지다 es la pasiva de 세우다."
           }
         },
         {
@@ -273,14 +377,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "문화유산은 잘 보존되어야 합니다.",
+            "coreano": "옛 노래는 입에서 입으로 전해졌습니다.",
+            "romanizacion": "ok norae neun ibeseo ibeuro jeonhaejyeotseumnida",
             "opciones": [
-              "El patrimonio cultural debe ser bien conservado.",
-              "El patrimonio se puede destruir.",
-              "No importa el patrimonio."
+              "La canción antigua se transmitió de boca en boca.",
+              "La canción antigua se perdió.",
+              "La canción antigua fue escrita ayer."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "보존되다 = ser conservado."
+            "explicacion": "전해지다 describe la transmisión sin agente explícito."
           }
         },
         {
@@ -291,25 +396,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "열렸어요",
-                "romanizacion": "yeollyeosseoyo",
-                "espanol": "se abrió"
+                "coreano": "건물",
+                "romanizacion": "geonmul",
+                "espanol": "edificio"
               },
               {
                 "id": "p2",
-                "coreano": "지어졌습니다",
-                "romanizacion": "jieojyeotseumnida",
-                "espanol": "fue construido"
+                "coreano": "보존되다",
+                "romanizacion": "bojondoeda",
+                "espanol": "conservarse"
               },
-              { "id": "p3", "coreano": "읽혀요", "romanizacion": "ilkhyeoyo", "espanol": "se lee" },
+              {
+                "id": "p3",
+                "coreano": "전해지다",
+                "romanizacion": "jeonhaejida",
+                "espanol": "transmitirse"
+              },
               {
                 "id": "p4",
-                "coreano": "보존되어야",
-                "romanizacion": "bojondeoeoya",
-                "espanol": "debe ser conservado"
+                "coreano": "세워지다",
+                "romanizacion": "sewojida",
+                "espanol": "erigirse"
               }
             ],
-            "explicacion": "Formas pasivas."
+            "explicacion": "Verbos pasivos frecuentes en textos sobre patrimonio."
           }
         },
         {
@@ -317,11 +427,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "문이 열___.",
-            "traduccion": "La puerta se abrió.",
-            "respuesta": "렸어요",
-            "alternativas": ["렸어요"],
-            "explicacion": "열리다 → 열렸어요."
+            "oracionConHueco": "이 건물은 1920년에 ___습니다.",
+            "traduccion": "Este edificio fue construido en 1920.",
+            "respuesta": "지어졌",
+            "alternativas": ["지어졌"],
+            "explicacion": "짓다 + -어지다: 지어지다."
           }
         },
         {
@@ -329,82 +439,163 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Ese edificio fue construido el año pasado.",
-            "coreano": "그 건물은 작년에 지어졌습니다.",
-            "romanizacion": "geu geonmureun jaknyeone jieojyeotseumnida",
-            "pista": "짓다 → 지어지다."
+            "espanol": "Esa historia se transmitió durante mucho tiempo.",
+            "coreano": "그 이야기는 오랫동안 전해졌습니다.",
+            "romanizacion": "geu iyagineun oraetdongan jeonhaejyeotseumnida",
+            "pista": "전하다 + -해지다.",
+            "explicacion": "전해지다 es la forma pasiva de 전하다."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Voz pasiva: 피동",
+            "reglaFormula": "verbo + -이/-히/-리/-기 (pasiva) = ser (hecho) por otro",
+            "contexto": "Describes un edificio histórico en una audioguía.",
+            "palabras": ["이", "건물은", "1920년에", "지어졌습니다."],
+            "oracionCorrecta": "이 건물은 1920년에 지어졌습니다.",
+            "explicacion": "La pasiva 지어지다 centra la atención en el edificio."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "이 건물은 1920년에 지었졌습니다.",
+            "traduccion": "Este edificio fue construido en 1920.",
+            "reglaNombre": "Voz pasiva: 피동",
+            "reglaFormula": "verbo + -이/-히/-리/-기 (pasiva) = ser (hecho) por otro",
+            "correccion": "이 건물은 1920년에 지어졌습니다.",
+            "explicacion": "La pasiva de 짓다 es 지어지다, no 지었지다."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "Patrimonio protegido",
-            "texto": "옛 건물들은 지금도 잘 보존되고 있습니다.\n이곳은 유네스코에 등록되었습니다.\n그래서 많은 사람들이 방문하고 있습니다.",
-            "traduccion": "Los edificios antiguos siguen siendo bien conservados.\nEste lugar fue registrado en la UNESCO.\nPor eso mucha gente lo visita.",
+            "titulo": "La casa que se conserva",
+            "texto": "이 마을에는 백 년 된 한옥이 있습니다. 집은 처음에 한 가문의 사랑채로 지어졌습니다. 한국 전쟁 중에도 크게 무너지지 않았습니다. 이후 여러 사람의 손을 거치며 조금씩 고쳐졌습니다. 지금은 마을 공동의 공간으로 사용됩니다. 오래된 나무는 전문가에 의해 관리되며, 기와는 전통 방식으로 다시 만들어진다. 집 안에는 옛 생활 도구가 전시되어 있습니다. 이 도구들은 주민들에게 기증되었습니다. 방문객은 안내를 통해 집의 역사를 들을 수 있습니다. 문화유산은 이렇게 많은 사람의 손에 의해 보존됩니다. 한 사람의 노력만으로는 오래 유지되기 어렵습니다. 주민들은 자원봉사로 집을 청소하고 안내를 맡습니다. 시는 수리 비용의 일부를 지원합니다. 기업도 문을 고치는 데 필요한 자재를 보냈습니다. 여러 사람의 도움이 모여 집은 다시 살아났습니다. 그러나 유지에는 계속 관심이 필요합니다. 한 번 고친 것으로 끝나지 않습니다. 문화유산은 보존하는 사람들의 꾸준한 손길 속에서 오래 남습니다. 오늘의 작은 관심이 내일의 큰 유산을 지킵니다.",
+            "traduccion": "En este pueblo hay una casa hanok de cien años. La casa fue construida al principio como pabellón de una familia. Ni siquiera durante la guerra de Corea se derrumbó por completo. Después, al pasar por las manos de varias personas, fue reparada poco a poco. Ahora se usa como espacio común del pueblo. La madera antigua es cuidada por expertos y las tejas se rehacen con métodos tradicionales. Dentro de la casa se exhiben utensilios antiguos de la vida diaria. Estos objetos fueron donados por los vecinos. Los visitantes pueden escuchar la historia de la casa mediante una visita guiada. El patrimonio cultural se conserva así gracias a las manos de muchas personas. Es difícil que se mantenga mucho tiempo solo con el esfuerzo de una persona. Los vecinos limpian la casa y hacen de guías como voluntarios. El ayuntamiento aporta parte del costo de la reparación. Una empresa también envió los materiales necesarios para arreglar la puerta. Con la ayuda de muchas personas, la casa volvió a la vida. Sin embargo, para mantenerla hace falta interés constante. No termina con repararla una vez. El patrimonio cultural permanece mucho tiempo gracias a las manos constantes de quienes lo conservan. El pequeño interés de hoy protege el gran patrimonio de mañana.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cómo están los edificios antiguos?",
-                "opciones": ["Bien conservados", "Abandonados", "Demolidos"],
+                "enunciado": "¿Para qué se construyó originalmente la casa?",
+                "opciones": [
+                  "Como pabellón de una familia",
+                  "Como escuela",
+                  "Como estación de tren"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 잘 보존되고 있습니다."
+                "explicacion": "Dice 한 가문의 사랑채로 지어졌습니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Dónde fue registrado el lugar?",
-                "opciones": ["En la UNESCO", "En un museo", "En una escuela"],
+                "enunciado": "¿Quién cuida la madera antigua?",
+                "opciones": ["Expertos", "Los turistas", "Los niños"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 유네스코에 등록되었습니다."
+                "explicacion": "Menciona 전문가에 의해 관리되며."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué concluye el texto sobre la conservación?",
+                "opciones": [
+                  "Que depende de muchas manos",
+                  "Que basta una sola persona",
+                  "Que no es posible"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 많은 사람의 손에 의해 보존됩니다."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa la voz pasiva.",
+            "coreano": "문화유산은 많은 사람의 손에 의해 보존됩니다.",
+            "romanizacion": "munhwayusaneun maneun saramui sone uihae bojondoemnida",
+            "traduccion": "El patrimonio cultural se conserva gracias a las manos de muchas personas."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 이야기는 오랫동안 전해졌습니다.",
+            "romanizacion": "geu iyagineun oraetdongan jeonhaejyeotseumnida",
+            "traduccion": "Esa historia se transmitió durante mucho tiempo."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Esta pagoda fue erigida hace mil años.",
+            "palabras": ["이", "탑은", "천", "년", "전에", "세워졌습니다."],
+            "oracionCorrecta": "이 탑은 천 년 전에 세워졌습니다.",
+            "explicacion": "La pasiva 세워지다 centra el hecho en la pagoda."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Practica la voz pasiva y recicla el registro formal de la lección anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 그 건물은 작년에 지어졌습니다?",
+                "enunciado": "¿Qué significa 이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Ese edificio fue construido el año pasado.",
-                  "Ese edificio se derrumbó.",
-                  "Ese edificio es nuevo."
+                  "El patrimonio se transmite a los descendientes y muestra la identidad regional.",
+                  "El patrimonio se perdió y ya no muestra nada.",
+                  "Los descendientes construyeron el patrimonio ayer."
                 ],
-                "respuesta": "Ese edificio fue construido el año pasado.",
-                "explicacion": "지어지다 = ser construido."
+                "respuesta": "El patrimonio se transmite a los descendientes y muestra la identidad regional.",
+                "explicacion": "Reciclaje: registro formal con -(으)며."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 문이 열___.",
+                "enunciado": "Completa: 이 탑은 천 년 전에 ___.",
                 "tipo": "escribir",
-                "respuesta": "렸어요",
-                "explicacion": "열리다 → 열렸어요."
+                "respuesta": "세워졌습니다",
+                "explicacion": "세우다 + -어지다 en pasado formal."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe El patrimonio debe ser conservado en coreano",
+                "enunciado": "Escribe Esta casa fue construida en 1920 en coreano.",
                 "tipo": "escribir",
-                "respuesta": "문화유산은 보존되어야 합니다.",
-                "explicacion": "보존되다 + -어야 하다."
+                "respuesta": "이 집은 1920년에 지어졌습니다.",
+                "explicacion": "짓다 + -어지다."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "이 책은 많이 읽혀요.",
-                  "이 책은 많이 읽어요요.",
-                  "이 책은 많이 읽어졌어요."
+                  "옛 노래는 입에서 입으로 전해졌습니다.",
+                  "옛 노래는 입에서 입으로 전해었습니다.",
+                  "옛 노래는 입에서 입으로 전해졌어습니다."
                 ],
-                "respuesta": "이 책은 많이 읽혀요.",
-                "explicacion": "읽히다 es la pasiva de 읽다."
+                "respuesta": "옛 노래는 입에서 입으로 전해졌습니다.",
+                "explicacion": "La pasiva de 전하다 es 전해지다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa conservarse?",
+                "tipo": "elegir",
+                "opciones": ["보존되다", "전해지다", "세워지다"],
+                "respuesta": "보존되다",
+                "explicacion": "보존되다 es conservarse; 전해지다 es transmitirse."
               }
             ]
           }

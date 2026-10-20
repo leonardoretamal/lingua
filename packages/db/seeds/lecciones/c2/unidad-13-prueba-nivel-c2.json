@@ -12,212 +12,232 @@
       "ejercicios": [
         {
           "tipo": "test-mixto",
-          "orden": 1,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Prueba de nivel C2: demuestra que dominas todo el curso. Responde lo que aprendiste en las doce unidades.",
+            "instrucciones": "Bloque 1: prensa, evidencia, ciencia y sociedad. Responde solo con contenido del nivel C2.",
             "preguntas": [
               {
-                "id": "u1a",
-                "enunciado": "¿Qué registro usa 정부는 대책을 발표했다?",
-                "tipo": "elegir",
-                "opciones": ["Escrito neutro (한다체)", "Hablado casual", "Poético"],
-                "respuesta": "Escrito neutro (한다체)",
-                "explicacion": "Estilo periodístico."
-              },
-              {
-                "id": "u1b",
-                "enunciado": "Escribe Decían que el rumor era cierto, pero no lo era en coreano",
-                "tipo": "escribir",
-                "respuesta": "그 소문이 사실이라고 한다더니 아니었어요.",
-                "explicacion": "Evidencial encadenado."
-              },
-              {
-                "id": "u2a",
-                "enunciado": "¿Qué significa 처음에는 실수하기 마련이다?",
+                "id": "b1q1",
+                "enunciado": "En una noticia, ¿qué registro domina la narración?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Al principio es natural equivocarse.",
-                  "Al principio no se falla.",
-                  "Equivocarse es imposible."
+                  "한다체, el escrito neutro",
+                  "해요체, el hablado cortés",
+                  "반말, el informal"
                 ],
-                "respuesta": "Al principio es natural equivocarse.",
-                "explicacion": "-기 마련이다."
+                "respuesta": "한다체, el escrito neutro",
+                "explicacion": "La noticia narra en 한다체 y cita otras voces."
               },
               {
-                "id": "u2b",
-                "enunciado": "Completa: 너무 바빠서 쓰러질 ___ 이에요",
+                "id": "b1q2",
+                "enunciado": "Escribe: Decían que era famoso, pero no lo era.",
+                "tipo": "escribir",
+                "respuesta": "유명하다고 한다더니 아니었다.",
+                "explicacion": "Evidencial encadenado -다더니."
+              },
+              {
+                "id": "b1q3",
+                "enunciado": "¿Qué significa 실수하기 마련이다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Es natural equivocarse",
+                  "Está prohibido equivocarse",
+                  "Nadie se equivoca"
+                ],
+                "respuesta": "Es natural equivocarse",
+                "explicacion": "-기 마련이다 describe una tendencia."
+              },
+              {
+                "id": "b1q4",
+                "enunciado": "Completa: 너무 바빠서 쓰러질 ___이었다.",
                 "tipo": "escribir",
                 "respuesta": "지경",
                 "explicacion": "-(으)ㄹ 지경이다."
               },
               {
-                "id": "u3a",
-                "enunciado": "¿Qué significa 이 방법이 효과적이라고 여겨진다?",
+                "id": "b1q5",
+                "enunciado": "¿Qué significa 여겨진다?",
                 "tipo": "elegir",
-                "opciones": [
-                  "Se considera que este método es eficaz.",
-                  "El método es inútil.",
-                  "Nadie piensa nada."
-                ],
-                "respuesta": "Se considera que este método es eficaz.",
+                "opciones": ["Se considera", "Se prohíbe", "Se olvida"],
+                "respuesta": "Se considera",
                 "explicacion": "Pasiva impersonal."
               },
               {
-                "id": "u3b",
-                "enunciado": "Escribe Este plan tiene algo de riesgoso en coreano",
+                "id": "b1q6",
+                "enunciado": "Escribe: Este plan tiene algo de riesgoso.",
                 "tipo": "escribir",
-                "respuesta": "이 계획은 위험한 데가 있어요.",
-                "explicacion": "-(으)ㄴ 데가 있다."
+                "respuesta": "이 계획은 위험한 데가 있다.",
+                "explicacion": "Adjetivo + -(으)ㄴ 데가 있다."
               },
               {
-                "id": "u4a",
-                "enunciado": "¿Qué significa 그날이 오리라?",
+                "id": "b1q7",
+                "enunciado": "¿Qué expresa -(으)리라 en un texto literario?",
                 "tipo": "elegir",
-                "opciones": ["Ese día llegará.", "Ese día pasó.", "Ese día no llega."],
-                "respuesta": "Ese día llegará.",
-                "explicacion": "Futuro literario."
+                "opciones": ["Un futuro solemne", "Una orden informal", "Una pregunta cotidiana"],
+                "respuesta": "Un futuro solemne",
+                "explicacion": "Futuro literario de la unidad 4."
               },
               {
-                "id": "u4b",
-                "enunciado": "Escribe Pasa, el tiempo con inversión poética en coreano",
-                "tipo": "escribir",
-                "respuesta": "흘러간다, 세월이.",
-                "explicacion": "도치."
-              },
+                "id": "b1q8",
+                "enunciado": "En la lectura del patinete, ¿qué hará la ciudad el próximo mes?",
+                "tipo": "elegir",
+                "opciones": ["Un periodo de orientación", "Multas inmediatas", "Cerrar las calles"],
+                "respuesta": "Un periodo de orientación",
+                "explicacion": "La ciudad anunció un 계도 기간."
+              }
+            ]
+          },
+          "orden": 1,
+          "formality": "formal"
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Bloque 2: expresiones, discurso académico, honoríficos y medios.",
+            "preguntas": [
               {
-                "id": "u5a",
+                "id": "b2q1",
                 "enunciado": "¿Qué significa 일석이조?",
                 "tipo": "elegir",
-                "opciones": ["Matar dos pájaros de un tiro", "Perder el tiempo", "Trabajar solo"],
-                "respuesta": "Matar dos pájaros de un tiro",
-                "explicacion": "사자성어."
+                "opciones": ["Dos pájaros de un tiro", "Perder el tiempo", "Trabajar solo"],
+                "respuesta": "Dos pájaros de un tiro",
+                "explicacion": "Una piedra, dos pájaros."
               },
               {
-                "id": "u5b",
-                "enunciado": "Escribe Ver una vez es mejor que oír cien veces en coreano",
+                "id": "b2q2",
+                "enunciado": "Escribe: Hasta el experto se equivoca.",
                 "tipo": "escribir",
-                "respuesta": "백문이 불여일견.",
-                "explicacion": "속담."
+                "respuesta": "원숭이도 나무에서 떨어진다.",
+                "explicacion": "Refrán coreano."
               },
               {
-                "id": "u6a",
-                "enunciado": "¿Qué estilo usa oraciones largas encadenadas?",
+                "id": "b2q3",
+                "enunciado": "¿Qué conector introduce una consecuencia?",
                 "tipo": "elegir",
-                "opciones": ["El académico y literario", "El habla casual", "Los mensajes"],
-                "respuesta": "El académico y literario",
-                "explicacion": "Prosa culta."
+                "opciones": ["따라서", "반면에", "즉"],
+                "respuesta": "따라서",
+                "explicacion": "따라서 equivale a por lo tanto."
               },
               {
-                "id": "u6b",
-                "enunciado": "Elige el término más formal para secuela",
-                "tipo": "elegir",
-                "opciones": ["여파", "영향", "생각"],
-                "respuesta": "여파",
-                "explicacion": "Sinónimo de registro."
-              },
-              {
-                "id": "u7a",
-                "enunciado": "¿Qué significa 하옵소서?",
-                "tipo": "elegir",
-                "opciones": ["Hágase, por favor (solemne)", "No lo hagas", "Hazlo tú"],
-                "respuesta": "Hágase, por favor (solemne)",
-                "explicacion": "Honorífico clásico."
-              },
-              {
-                "id": "u7b",
-                "enunciado": "Completa: 본 안내문은 참고용___",
+                "id": "b2q4",
+                "enunciado": "Escribe: Los expertos pasaron por alto el riesgo.",
                 "tipo": "escribir",
-                "respuesta": "입니다",
-                "explicacion": "Registro formal escrito."
+                "respuesta": "전문가들은 위험을 간과했다.",
+                "explicacion": "간과하다 en pasado."
               },
               {
-                "id": "u8a",
-                "enunciado": "¿Qué indica 참 대단하시네요 dicho con ironía?",
+                "id": "b2q5",
+                "enunciado": "¿Qué significa 뵙다?",
+                "tipo": "elegir",
+                "opciones": ["Ver a un superior", "Ver la televisión", "Mirar el suelo"],
+                "respuesta": "Ver a un superior",
+                "explicacion": "Verbo respetuoso de ver."
+              },
+              {
+                "id": "b2q6",
+                "enunciado": "Corrige la frase: 빈 수레가 요란한다.",
+                "tipo": "escribir",
+                "respuesta": "빈 수레가 요란하다.",
+                "explicacion": "요란하다 es adjetivo."
+              },
+              {
+                "id": "b2q7",
+                "enunciado": "¿Qué indica 참 잘했다 dicho después de un desastre?",
                 "tipo": "elegir",
                 "opciones": ["Una crítica irónica", "Un elogio sincero", "Una pregunta"],
                 "respuesta": "Una crítica irónica",
-                "explicacion": "Ironía."
+                "explicacion": "La ironía invierte el valor del elogio."
               },
               {
-                "id": "u8b",
-                "enunciado": "Elige el que significa compensación",
-                "tipo": "elegir",
-                "opciones": ["보상", "보장", "보증"],
-                "respuesta": "보상",
-                "explicacion": "Homófonos."
-              },
-              {
-                "id": "u9a",
-                "enunciado": "¿Qué expresa -니라?",
-                "tipo": "elegir",
-                "opciones": ["Una verdad general", "Una pregunta", "Una orden"],
-                "respuesta": "Una verdad general",
-                "explicacion": "Clásico."
-              },
-              {
-                "id": "u9b",
-                "enunciado": "¿Qué significa 등?",
-                "tipo": "elegir",
-                "opciones": ["Etcétera, entre otros", "Solo", "Nunca"],
-                "respuesta": "Etcétera, entre otros",
-                "explicacion": "Herencia 한문."
-              },
-              {
-                "id": "u10a",
-                "enunciado": "¿Qué significa 맞춰 드릴 수 있습니다?",
-                "tipo": "elegir",
-                "opciones": ["Podemos ajustarnos.", "No podemos nada.", "Ustedes se ajustan."],
-                "respuesta": "Podemos ajustarnos.",
-                "explicacion": "Negociación cortés."
-              },
-              {
-                "id": "u10b",
-                "enunciado": "Escribe Prácticamente hemos llegado en coreano",
-                "tipo": "escribir",
-                "respuesta": "거의 다 온 셈이다.",
-                "explicacion": "-(으)ㄴ 셈이다."
-              },
-              {
-                "id": "u11a",
-                "enunciado": "¿Qué significa 이것이야말로 진정한 우정이다?",
+                "id": "b2q8",
+                "enunciado": "¿Qué significa -고 말다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Esto es precisamente la verdadera amistad.",
-                  "Esto no es amistad.",
-                  "La amistad no existe."
+                  "Terminar haciendo algo, a veces con pesar",
+                  "Empezar algo con cuidado",
+                  "Evitar algo a propósito"
                 ],
-                "respuesta": "Esto es precisamente la verdadera amistad.",
-                "explicacion": "(이)야말로."
-              },
-              {
-                "id": "u11b",
-                "enunciado": "Escribe Fingió no saber en coreano",
-                "tipo": "escribir",
-                "respuesta": "그는 모르는 척했다.",
-                "explicacion": "-는 척하다."
-              },
-              {
-                "id": "u12a",
-                "enunciado": "¿Qué significa 이해해 주시면 감사하겠습니다?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Le agradecería que lo comprendiera.",
-                  "No me importa.",
-                  "Exijo comprensión."
-                ],
-                "respuesta": "Le agradecería que lo comprendiera.",
-                "explicacion": "Petición cortés."
-              },
-              {
-                "id": "u12b",
-                "enunciado": "Escribe No hice más que dar lo mejor de mí en coreano",
-                "tipo": "escribir",
-                "respuesta": "저는 최선을 다했을 뿐입니다.",
-                "explicacion": "-(으)ㄹ 뿐이다."
+                "respuesta": "Terminar haciendo algo, a veces con pesar",
+                "explicacion": "Cierra el nivel con la regla de la prueba."
               }
             ]
-          }
+          },
+          "orden": 2,
+          "formality": "formal"
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Bloque 3: clásicos, negociación, énfasis, petición y alcance.",
+            "preguntas": [
+              {
+                "id": "b3q1",
+                "enunciado": "¿Qué expresa -도다?",
+                "tipo": "elegir",
+                "opciones": ["Exclamación solemne", "Pregunta", "Orden"],
+                "respuesta": "Exclamación solemne",
+                "explicacion": "Terminación clásica."
+              },
+              {
+                "id": "b3q2",
+                "enunciado": "Escribe el equivalente moderno de 等.",
+                "tipo": "escribir",
+                "respuesta": "등",
+                "explicacion": "Se lee 등 y significa etcétera."
+              },
+              {
+                "id": "b3q3",
+                "enunciado": "¿Qué significa 양보?",
+                "tipo": "elegir",
+                "opciones": ["Concesión", "Amenaza", "Silencio"],
+                "respuesta": "Concesión",
+                "explicacion": "Ceder parte de la postura."
+              },
+              {
+                "id": "b3q4",
+                "enunciado": "Escribe: En la práctica, es lo mismo.",
+                "tipo": "escribir",
+                "respuesta": "사실상 마찬가지인 셈이다.",
+                "explicacion": "셈이다 establece equivalencia."
+              },
+              {
+                "id": "b3q5",
+                "enunciado": "¿Qué significa 정작?",
+                "tipo": "elegir",
+                "opciones": ["Lo verdaderamente importante", "Lo primero", "Lo último"],
+                "respuesta": "Lo verdaderamente importante",
+                "explicacion": "Contrasta apariencia y fondo."
+              },
+              {
+                "id": "b3q6",
+                "enunciado": "Escribe: Fingió dormir para evitar la conversación.",
+                "tipo": "escribir",
+                "respuesta": "그는 대화를 피하려고 잠든 체했다.",
+                "explicacion": "잠들다 + -(으)ㄴ 체하다."
+              },
+              {
+                "id": "b3q7",
+                "enunciado": "¿Qué significa 시작일 뿐이다?",
+                "tipo": "elegir",
+                "opciones": ["No es más que un comienzo", "Es el final", "No existe"],
+                "respuesta": "No es más que un comienzo",
+                "explicacion": "-(으)ㄹ 뿐이다 limita el alcance."
+              },
+              {
+                "id": "b3q8",
+                "enunciado": "¿Qué efecto tiene 혹시 괜찮으시다면?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Deja la decisión al otro",
+                  "Exige una respuesta",
+                  "Cierra la conversación"
+                ],
+                "respuesta": "Deja la decisión al otro",
+                "explicacion": "Es una petición indirecta y cortés."
+              }
+            ]
+          },
+          "orden": 3,
+          "formality": "formal"
         }
       ]
     }

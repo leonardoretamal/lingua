@@ -18,7 +18,7 @@
             "coreano": "한국어를 배운 지 일 년 됐어요.",
             "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo.",
             "traduccion": "Hace un año que aprendo coreano.",
-            "nota": "-(으)ㄴ지 marca desde cuándo.",
+            "nota": "배우다 en pasado + 지.",
             "formalidad": "informal"
           }
         },
@@ -30,90 +30,108 @@
             "coreano": "여기에서 산 지 두 달 됐어요.",
             "romanizacion": "yeogieseo san ji du dal dwaesseoyo.",
             "traduccion": "Hace dos meses que vivo aquí.",
-            "nota": "살다 en pasado: 산 지.",
-            "formalidad": "informal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 3,
-          "formality": "informal",
-          "payload": {
-            "coreano": "한국에 온 지 얼마나 됐어요?",
-            "romanizacion": "hanguge on ji eolmana dwaesseoyo?",
-            "traduccion": "¿Cuánto tiempo hace que llegó a Corea?",
-            "nota": "얼마나 pregunta cuánto tiempo.",
+            "nota": "살다 en pasado + 지.",
             "formalidad": "informal"
           }
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
+          "orden": 3,
+          "formality": "formal",
           "payload": {
             "coreano": "한국어를 배운 지 일 년 됐어요.",
             "opciones": [
               "Hace un año que aprendo coreano.",
-              "Hace dos meses que vivo aquí.",
-              "¿Cuánto hace que llegó a Corea?"
+              "Aprendí coreano hace un año.",
+              "Aprenderé coreano en un año."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-(으)ㄴ지 marca el tiempo transcurrido."
+            "explicacion": "-(으)ㄴ지 indica el tiempo transcurrido."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국에 온 지 얼마나 됐어요?",
+            "romanizacion": "hanguge on ji eolmana dwaesseoyo?",
+            "traduccion": "¿Cuánto tiempo hace que llegó a Corea?",
+            "nota": "얼마나 pregunta cuánto tiempo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 회사에 다닌 지 삼 년 됐어요.",
+            "romanizacion": "i hoesae danin ji sam nyeon dwaesseoyo.",
+            "traduccion": "Hace tres años que trabajo en esta empresa.",
+            "nota": "다니다 significa asistir o trabajar en un lugar; 벌써 significa ya.",
+            "formalidad": "formal"
           }
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 6,
+          "formality": "formal",
           "payload": {
             "coreano": "여기에서 산 지 두 달 됐어요.",
             "opciones": [
               "Hace dos meses que vivo aquí.",
-              "Hace un año que aprendo coreano.",
-              "¿Cuánto hace que llegó?"
+              "Viví aquí hace dos meses.",
+              "Viviré aquí dos meses."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "산 지 두 달 es hace dos meses que vivo."
+            "explicacion": "산 지 두 달 indica la duración desde que vive aquí."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 7,
+          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "한국어를 배운 지 일 년 됐어요.",
-                "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo.",
-                "espanol": "Hace un año que aprendo coreano."
+                "coreano": "배운 지 일 년",
+                "romanizacion": "baeun ji il nyeon",
+                "espanol": "hace un año que aprendo"
               },
               {
                 "id": "p2",
-                "coreano": "여기에서 산 지 두 달 됐어요.",
-                "romanizacion": "yeogieseo san ji du dal dwaesseoyo.",
-                "espanol": "Hace dos meses que vivo aquí."
+                "coreano": "산 지 두 달",
+                "romanizacion": "san ji du dal",
+                "espanol": "hace dos meses que vivo"
               },
               {
                 "id": "p3",
-                "coreano": "한국에 온 지 얼마나 됐어요?",
-                "romanizacion": "hanguge on ji eolmana dwaesseoyo?",
-                "espanol": "¿Cuánto hace que llegó a Corea?"
+                "coreano": "다닌 지 삼 년",
+                "romanizacion": "danin ji sam nyeon",
+                "espanol": "hace tres años que trabajo"
               }
-            ]
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Desde cuándo: -(으)ㄴ지."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 7,
+          "orden": 8,
+          "formality": "formal",
           "payload": {
             "espanol": "Hace un año que aprendo coreano.",
             "coreano": "한국어를 배운 지 일 년 됐어요.",
             "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo.",
-            "pista": "배우다 en pasado más 지.",
+            "pista": "배우다 en pasado + 지.",
             "explicacion": "El verbo va en pasado antes de 지."
           }
         },
         {
           "tipo": "completar-hueco",
-          "orden": 8,
+          "orden": 9,
+          "formality": "formal",
           "payload": {
             "oracionConHueco": "여기에서 산 ___ 두 달 됐어요.",
             "traduccion": "Hace dos meses que vivo aquí.",
@@ -122,8 +140,22 @@
           }
         },
         {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Desde cuándo: -(으)ㄴ지",
+            "reglaFormula": "raíz + -(으)ㄴ지 + periodo (hace ... que)",
+            "contexto": "Decir que hace dos meses que vives aquí",
+            "palabras": ["여기에서", "산", "지", "두", "달", "됐어요"],
+            "oracionCorrecta": "여기에서 산 지 두 달 됐어요.",
+            "explicacion": "El periodo va después de 지."
+          }
+        },
+        {
           "tipo": "pronunciar",
-          "orden": 9,
+          "orden": 11,
+          "formality": "formal",
           "payload": {
             "coreano": "한국어를 배운 지 일 년 됐어요.",
             "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo.",
@@ -131,36 +163,29 @@
           }
         },
         {
-          "tipo": "conversacion",
-          "orden": 10,
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
           "payload": {
-            "tema": "Tiempo desde un inicio",
-            "situacion": "Hablas de cuánto tiempo llevas haciendo algo.",
-            "apertura": {
-              "coreano": "한국어를 배운 지 얼마나 됐어요?",
-              "romanizacion": "hangugeoreul baeun ji eolmana dwaesseoyo?",
-              "traduccion": "¿Cuánto hace que aprendes coreano?"
-            },
-            "minimoIntercambios": 2
+            "coreano": "여기에서 산 지 두 달 됐어요.",
+            "romanizacion": "yeogieseo san ji du dal dwaesseoyo.",
+            "traduccion": "Hace dos meses que vivo aquí."
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 11,
+          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa desde cuándo.",
+            "instrucciones": "Repasa Desde cuándo: -(으)ㄴ지 y recicla lo aprendido en la unidad.",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"Hace un año que aprendo coreano\"?",
+                "enunciado": "¿Qué marca -(으)ㄴ지?",
                 "tipo": "elegir",
-                "opciones": [
-                  "한국어를 배운 지 일 년 됐어요.",
-                  "한국어를 배워요.",
-                  "한국어를 배울 거예요."
-                ],
-                "respuesta": "한국어를 배운 지 일 년 됐어요.",
-                "explicacion": "-(으)ㄴ지 marca desde cuándo."
+                "opciones": ["El tiempo transcurrido", "El futuro", "La negación"],
+                "respuesta": "El tiempo transcurrido",
+                "explicacion": "-(으)ㄴ지 indica desde cuándo."
               },
               {
                 "id": "p2",
@@ -168,23 +193,55 @@
                 "tipo": "elegir",
                 "opciones": [
                   "Hace dos meses que vivo aquí.",
-                  "Viviré aquí dos meses.",
-                  "Viví aquí dos meses y me fui."
+                  "Viví aquí hace dos meses.",
+                  "Viviré aquí dos meses."
                 ],
                 "respuesta": "Hace dos meses que vivo aquí.",
-                "explicacion": "지 marca el tiempo transcurrido."
+                "explicacion": "지 marca el inicio del periodo."
               },
               {
                 "id": "p3",
+                "enunciado": "Escribe \"Hace un año que aprendo coreano\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "한국어를 배운 지 일 년 됐어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 한국에 온 ___ 얼마나 됐어요?",
+                "tipo": "escribir",
+                "respuesta": "지"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué significa 이 회사에 다닌 지 삼 년 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hace tres años que trabajo en esta empresa.",
+                  "Trabajé aquí hace tres años.",
+                  "Trabajaré aquí tres años."
+                ],
+                "respuesta": "Hace tres años que trabajo en esta empresa.",
+                "explicacion": "다닌 지 삼 년 indica la duración."
+              },
+              {
+                "id": "p6",
                 "enunciado": "Escribe \"Hace dos meses que vivo aquí\" en coreano",
                 "tipo": "escribir",
                 "respuesta": "여기에서 산 지 두 달 됐어요."
               },
               {
-                "id": "p4",
-                "enunciado": "Completa la frase: 여기에서 산 ___ 두 달 됐어요.",
+                "id": "p7",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"¿Le ayudo?\"?",
+                "tipo": "elegir",
+                "opciones": ["도와 드릴까요?", "도와 주세요.", "도와줬어요."],
+                "respuesta": "도와 드릴까요?",
+                "explicacion": "드릴까요 ofrece ayuda."
+              },
+              {
+                "id": "p8",
+                "enunciado": "Escribe \"Ya hace tres años que trabajo aquí\" en coreano",
                 "tipo": "escribir",
-                "respuesta": "지"
+                "respuesta": "벌써 여기에서 일한 지 삼 년 됐어요."
               }
             ]
           }
@@ -193,7 +250,7 @@
     },
     {
       "slug": "a2-aniversario-2",
-      "titulo": "Felicidades",
+      "titulo": "Feliz cumpleaños",
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
@@ -207,7 +264,7 @@
             "coreano": "생일 축하해요!",
             "romanizacion": "saengil chukhahaeyo!",
             "traduccion": "¡Feliz cumpleaños!",
-            "nota": "축하하다 es felicitar.",
+            "nota": "생일 significa cumpleaños.",
             "formalidad": "informal"
           }
         },
@@ -216,95 +273,131 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "합격을 축하드려요.",
-            "romanizacion": "hapgyeogeul chukhadeuryeoyo.",
+            "coreano": "합격을 축하해요.",
+            "romanizacion": "hapgyeogeul chukhahaeyo.",
             "traduccion": "Felicidades por aprobar.",
+            "nota": "합격 significa aprobación.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "생일 축하해요!",
+            "opciones": ["¡Feliz cumpleaños!", "¡Feliz año nuevo!", "¡Felicidades por la boda!"],
+            "indiceCorrecto": 0,
+            "explicacion": "생일 축하해요 se usa para cumpleaños."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "결혼을 축하드려요.",
+            "romanizacion": "gyeolhoneul chukadeuryeoyo.",
+            "traduccion": "Felicidades por su boda.",
             "nota": "축하드리다 es la forma de respeto.",
             "formalidad": "formal"
           }
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
+          "orden": 5,
           "formality": "informal",
           "payload": {
             "coreano": "정말 잘됐어요!",
-            "romanizacion": "jeongmal jaldwaesseoyo!",
+            "romanizacion": "jeongmal jal dwaesseoyo!",
             "traduccion": "¡Qué bien!",
-            "nota": "잘됐어요 es salió bien.",
+            "nota": "잘됐어요 expresa alegría por un buen resultado.",
             "formalidad": "informal"
           }
         },
         {
-          "tipo": "escuchar-elegir",
-          "orden": 4,
-          "payload": {
-            "coreano": "생일 축하해요!",
-            "opciones": ["¡Feliz cumpleaños!", "¡Felicidades por aprobar!", "¡Qué bien!"],
-            "indiceCorrecto": 0,
-            "explicacion": "축하해요 es felicidades."
-          }
-        },
-        {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 6,
+          "formality": "formal",
           "payload": {
-            "coreano": "합격을 축하드려요.",
-            "opciones": ["Felicidades por aprobar.", "¡Feliz cumpleaños!", "¡Qué bien!"],
+            "coreano": "합격을 축하해요.",
+            "opciones": [
+              "Felicidades por aprobar.",
+              "Felicidades por la boda.",
+              "Lo siento por el examen."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "축하드려요 es felicitar con respeto."
+            "explicacion": "합격을 축하해요 felicita por aprobar."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 7,
+          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "생일 축하해요!",
-                "romanizacion": "saengil chukhahaeyo!",
-                "espanol": "¡Feliz cumpleaños!"
+                "coreano": "생일 축하해요",
+                "romanizacion": "saengil chukhahaeyo",
+                "espanol": "feliz cumpleaños"
               },
               {
                 "id": "p2",
-                "coreano": "합격을 축하드려요.",
-                "romanizacion": "hapgyeogeul chukhadeuryeoyo.",
-                "espanol": "Felicidades por aprobar."
+                "coreano": "합격을 축하해요",
+                "romanizacion": "hapgyeogeul chukhahaeyo",
+                "espanol": "felicidades por aprobar"
               },
               {
                 "id": "p3",
-                "coreano": "정말 잘됐어요!",
-                "romanizacion": "jeongmal jaldwaesseoyo!",
-                "espanol": "¡Qué bien!"
+                "coreano": "결혼을 축하드려요",
+                "romanizacion": "gyeolhoneul chukadeuryeoyo",
+                "espanol": "felicidades por la boda"
               }
-            ]
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Felicitar: 축하하다 y 축하 표현."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 7,
+          "orden": 8,
+          "formality": "formal",
           "payload": {
             "espanol": "¡Feliz cumpleaños!",
             "coreano": "생일 축하해요!",
             "romanizacion": "saengil chukhahaeyo!",
-            "pista": "생일 es cumpleaños.",
-            "explicacion": "축하해요 es felicidades."
+            "pista": "생일 + 축하해요.",
+            "explicacion": "축하하다 significa felicitar."
           }
         },
         {
           "tipo": "completar-hueco",
-          "orden": 8,
+          "orden": 9,
+          "formality": "formal",
           "payload": {
-            "oracionConHueco": "생일 ___!",
-            "traduccion": "¡Feliz cumpleaños!",
+            "oracionConHueco": "합격을 ___.",
+            "traduccion": "Felicidades por aprobar.",
             "respuesta": "축하해요",
-            "explicacion": "축하해요 completa la felicitación."
+            "explicacion": "축하하다 significa felicitar."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Felicitar: 축하하다 y 축하 표현",
+            "reglaFormula": "축하해요 / 축하드려요 (felicidades) / 생일 축하해요 (feliz cumpleaños)",
+            "contexto": "Felicitar por una boda con respeto",
+            "palabras": ["결혼을", "축하드려요"],
+            "oracionCorrecta": "결혼을 축하드려요.",
+            "explicacion": "축하드리다 es la forma de respeto."
           }
         },
         {
           "tipo": "pronunciar",
-          "orden": 9,
+          "orden": 11,
+          "formality": "formal",
           "payload": {
             "coreano": "생일 축하해요!",
             "romanizacion": "saengil chukhahaeyo!",
@@ -312,40 +405,67 @@
           }
         },
         {
-          "tipo": "conversacion",
-          "orden": 10,
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
           "payload": {
-            "tema": "Felicitar a alguien",
-            "situacion": "Felicidades a alguien por su cumpleaños o un logro.",
-            "apertura": {
-              "coreano": "오늘 제 생일이에요.",
-              "romanizacion": "oneul je saengirieyo.",
-              "traduccion": "Hoy es mi cumpleaños."
-            },
-            "minimoIntercambios": 2
+            "coreano": "합격을 축하해요.",
+            "romanizacion": "hapgyeogeul chukhahaeyo.",
+            "traduccion": "Felicidades por aprobar."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una fiesta sorpresa",
+            "texto": "오늘은 민수의 생일이에요. 친구들이 선물을 준비했어요. 우리는 작은 파티를 했어요. 민수는 정말 좋아했어요.",
+            "traduccion": "Hoy es el cumpleaños de Minsu. Sus amigos prepararon un regalo. Hicimos una pequeña fiesta. Minsu se puso muy contento.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué prepararon los amigos?",
+                "opciones": ["Un regalo", "Una tarta", "Un viaje"],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 선물을 준비했어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo se sintió Minsu?",
+                "opciones": ["Muy contento", "Triste", "Cansado"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 민수는 정말 좋아했어요."
+              }
+            ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 11,
+          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa cómo felicitar.",
+            "instrucciones": "Repasa Felicitar: 축하하다 y 축하 표현 y recicla lo aprendido en la unidad.",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"¡Feliz cumpleaños!\"?",
+                "enunciado": "¿Qué significa 축하해요?",
                 "tipo": "elegir",
-                "opciones": ["생일 축하해요!", "생일이에요!", "잘됐어요!"],
-                "respuesta": "생일 축하해요!",
-                "explicacion": "축하해요 es felicidades."
+                "opciones": ["Felicidades", "Lo siento", "Gracias"],
+                "respuesta": "Felicidades",
+                "explicacion": "축하해요 se usa para felicitar."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 합격을 축하드려요?",
+                "enunciado": "¿Qué significa 결혼을 축하드려요?",
                 "tipo": "elegir",
-                "opciones": ["Felicidades por aprobar.", "¡Feliz cumpleaños!", "Lo siento."],
-                "respuesta": "Felicidades por aprobar.",
-                "explicacion": "축하드리다 es felicitar con respeto."
+                "opciones": [
+                  "Felicidades por su boda.",
+                  "Felicidades por su cumpleaños.",
+                  "Felicidades por su examen."
+                ],
+                "respuesta": "Felicidades por su boda.",
+                "explicacion": "결혼 significa boda."
               },
               {
                 "id": "p3",
@@ -355,9 +475,35 @@
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 생일 ___!",
+                "enunciado": "Completa la frase: 합격을 ___.",
                 "tipo": "escribir",
                 "respuesta": "축하해요"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué significa 정말 잘됐어요?",
+                "tipo": "elegir",
+                "opciones": ["¡Qué bien!", "¡Qué pena!", "¡Qué difícil!"],
+                "respuesta": "¡Qué bien!",
+                "explicacion": "잘됐어요 expresa alegría."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Escribe \"Felicidades por aprobar\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "합격을 축하해요."
+              },
+              {
+                "id": "p7",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 한국어를 배운 지 일 년 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hace un año que aprendo coreano.",
+                  "Aprendí coreano hace un año.",
+                  "Aprenderé coreano en un año."
+                ],
+                "respuesta": "Hace un año que aprendo coreano.",
+                "explicacion": "-(으)ㄴ지 marca el tiempo transcurrido."
               }
             ]
           }

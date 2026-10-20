@@ -15,11 +15,11 @@
           "formality": "formal",
           "payload": {
             "tema": "Personalidad y opiniones",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "situacion": "Llamas a una amiga para pedirle consejo sobre una persona que no sabes cómo interpretar. Describe sus actitudes y da tu opinión.",
             "apertura": {
-              "coreano": "날씨가 좋기에 산책했어요.",
-              "romanizacion": "nalssiga jokie sanchaeghaesseoyo",
-              "traduccion": "Como el clima estaba bueno, caminé."
+              "coreano": "여보세요, 요즘 한 사람 때문에 고민이에요.",
+              "romanizacion": "yeoboseyo, yojeum han saram ttaemune gominiyeoyo",
+              "traduccion": "Hola, estos días estoy preocupado por una persona."
             },
             "minimoIntercambios": 5
           }

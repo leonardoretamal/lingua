@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Etiqueta pública",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "Reglas de la biblioteca",
+            "situacion": "En una biblioteca preguntas qué se puede y qué no se puede hacer, y pides permiso para usar una sala.",
             "apertura": {
-              "coreano": "여기에서 사진을 찍으면 안 돼요.",
-              "romanizacion": "yeogieseo sajineul jjigeumyeon an dwaeyo",
-              "traduccion": "Aquí no se pueden tomar fotos."
+              "coreano": "도서관에서 음식을 먹어도 돼요?",
+              "romanizacion": "doseogwaneseo eumsigeul meogeodo dwaeyo?",
+              "traduccion": "¿Se puede comer en la biblioteca?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

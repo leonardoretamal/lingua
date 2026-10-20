@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "tiempo-1",
-      "titulo": "¿Qué hora es?",
+      "titulo": "Qué hora es",
       "dificultad": 2,
       "orden": 1,
       "tipo": "estandar",
@@ -12,88 +12,87 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
             "coreano": "지금 몇 시예요?",
             "romanizacion": "jigeum myeot siyeyo?",
             "traduccion": "¿Qué hora es ahora?",
-            "nota": "몇 시 pregunta la hora.",
+            "nota": "지금 es ahora.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
             "coreano": "두 시예요.",
             "romanizacion": "du siyeyo.",
             "traduccion": "Son las dos.",
-            "nota": "La hora usa números nativos: 한 시, 두 시, 세 시.",
+            "nota": "La hora 2 usa el número nativo 두.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "세 시 삼십 분이에요.",
-            "romanizacion": "se si samsip bunieyo.",
-            "traduccion": "Son las tres y treinta.",
-            "nota": "Los minutos usan números sino-coreanos: 삼십 분.",
+            "coreano": "세 시 반이에요.",
+            "romanizacion": "se si banieyo.",
+            "traduccion": "Son las tres y media.",
+            "nota": "반 significa media.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 3
         },
         {
           "tipo": "presentacion",
-          "orden": 4,
           "formality": "formal",
           "payload": {
             "coreano": "아홉 시에 만나요.",
             "romanizacion": "ahop sie mannayo.",
             "traduccion": "Nos vemos a las nueve.",
-            "nota": "La partícula 에 marca la hora.",
+            "nota": "에 marca el momento.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 5,
           "payload": {
             "coreano": "지금 몇 시예요?",
-            "opciones": ["¿Qué hora es ahora?", "¿Cómo está el clima?", "¿Qué hiciste?"],
+            "opciones": ["¿Qué hora es ahora?", "¿Nos vemos a las nueve?", "Son las dos."],
             "indiceCorrecto": 0,
-            "explicacion": "몇 시예요 pregunta la hora."
-          }
+            "explicacion": "몇 시 pregunta la hora."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
           "payload": {
-            "coreano": "두 시예요.",
-            "opciones": ["Son las dos.", "Son las tres y treinta.", "Nos vemos a las nueve."],
+            "coreano": "세 시 반이에요.",
+            "opciones": ["Son las tres y media.", "Son las dos.", "Son las nueve."],
             "indiceCorrecto": 0,
-            "explicacion": "두 시 es las dos, con número nativo."
-          }
+            "explicacion": "반 significa media."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "지금 몇 시예요?",
-                "romanizacion": "jigeum myeot siyeyo?",
-                "espanol": "¿Qué hora es ahora?"
-              },
-              {
-                "id": "p2",
                 "coreano": "두 시예요.",
                 "romanizacion": "du siyeyo.",
                 "espanol": "Son las dos."
+              },
+              {
+                "id": "p2",
+                "coreano": "세 시 반이에요.",
+                "romanizacion": "se si banieyo.",
+                "espanol": "Son las tres y media."
               },
               {
                 "id": "p3",
@@ -102,115 +101,107 @@
                 "espanol": "Nos vemos a las nueve."
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
           "payload": {
             "espanol": "Son las dos.",
             "coreano": "두 시예요.",
             "romanizacion": "du siyeyo.",
-            "pista": "La hora dos usa el número nativo 두.",
-            "explicacion": "두 시예요 es la forma cortés de decir la hora."
-          }
+            "pista": "Usa el número nativo 두."
+          },
+          "orden": 8
         },
         {
           "tipo": "completar-hueco",
-          "orden": 9,
           "payload": {
             "oracionConHueco": "지금 몇 ___?",
             "traduccion": "¿Qué hora es ahora?",
             "respuesta": "시예요",
-            "explicacion": "시 es hora y 예요, la cópula cortés."
-          }
-        },
-        {
-          "tipo": "ordenar-palabras",
-          "orden": 10,
-          "payload": {
-            "traduccion": "Nos vemos a las nueve.",
-            "palabras": ["아홉", "시에", "만나요"],
-            "oracionCorrecta": "아홉 시에 만나요.",
-            "explicacion": "Primero la hora con 에 y luego el verbo."
-          }
-        },
-        {
-          "tipo": "pronunciar",
-          "orden": 11,
-          "payload": {
-            "coreano": "지금 몇 시예요?",
-            "romanizacion": "jigeum myeot siyeyo?",
-            "traduccion": "¿Qué hora es ahora?"
-          }
+            "explicacion": "시예요 pregunta la hora."
+          },
+          "orden": 9
         },
         {
           "tipo": "dictado",
-          "orden": 12,
           "payload": {
-            "coreano": "두 시예요.",
-            "romanizacion": "du siyeyo.",
-            "traduccion": "Son las dos."
-          }
+            "coreano": "아홉 시에 만나요.",
+            "romanizacion": "ahop sie mannayo.",
+            "traduccion": "Nos vemos a las nueve."
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "tema": "Preguntar la hora",
-            "situacion": "Estás en la calle y quieres saber la hora para una cita.",
+            "tema": "Acordar la hora de una cita",
+            "situacion": "Un amigo te pregunta a qué hora se ven.",
             "apertura": {
-              "coreano": "지금 두 시예요. 왜요?",
-              "romanizacion": "jigeum du siyeyo. waeyo?",
-              "traduccion": "Ahora son las dos. ¿Por qué?"
+              "coreano": "몇 시에 만나요?",
+              "romanizacion": "myeot sie mannayo?",
+              "traduccion": "¿A qué hora nos vemos?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa cómo decir la hora.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo preguntas la hora?",
+                "enunciado": "¿Qué significa 두 시예요?",
                 "tipo": "elegir",
-                "opciones": ["지금 몇 시예요?", "날씨가 어때요?", "뭐 했어요?"],
-                "respuesta": "지금 몇 시예요?",
-                "explicacion": "몇 시예요 pregunta la hora."
+                "opciones": ["Son las dos.", "Son las tres.", "Son las nueve."],
+                "indiceCorrecto": 0,
+                "respuesta": "Son las dos."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 두 시예요?",
+                "enunciado": "Elige la hora correcta para las 9.",
                 "tipo": "elegir",
-                "opciones": ["Son las dos.", "Son las tres y treinta.", "Nos vemos a las nueve."],
-                "respuesta": "Son las dos.",
-                "explicacion": "두 시 es las dos."
+                "opciones": ["아홉 시", "구 시", "구 시예요"],
+                "indiceCorrecto": 0,
+                "respuesta": "아홉 시"
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"Nos vemos a las nueve\" en coreano",
+                "enunciado": "Escribe \"Son las tres y media\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "아홉 시에 만나요."
+                "respuesta": "세 시 반이에요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 지금 몇 ___?",
+                "enunciado": "Completa: 지금 몇 ___?",
                 "tipo": "escribir",
                 "respuesta": "시예요"
               },
               {
                 "id": "p5",
-                "enunciado": "¿Qué sistema numérico usan los minutos?",
+                "enunciado": "¿Qué significa 반?",
                 "tipo": "elegir",
-                "opciones": ["Sino-coreano", "Nativo", "Inglés"],
-                "respuesta": "Sino-coreano",
-                "explicacion": "Los minutos usan números sino-coreanos, como 삼십 분."
+                "opciones": ["Media.", "Hora.", "Minuto."],
+                "indiceCorrecto": 0,
+                "respuesta": "Media."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Para preguntar si tiene tiempo dices:",
+                "tipo": "elegir",
+                "opciones": ["시간이 있어요?", "몇 시예요?", "세 시 반이에요."],
+                "indiceCorrecto": 0,
+                "respuesta": "시간이 있어요?",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     },
@@ -224,213 +215,196 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "날씨가 어때요?",
-            "romanizacion": "nalssiga eottaeyo?",
-            "traduccion": "¿Cómo está el clima?",
-            "nota": "어때요 pregunta cómo es algo.",
+            "coreano": "날씨가 더워요.",
+            "romanizacion": "nalssiga deowoyo.",
+            "traduccion": "Hace calor.",
+            "nota": "덥다 cambia a 더워요.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "오늘은 더워요.",
-            "romanizacion": "oneureun deowoyo.",
-            "traduccion": "Hoy hace calor.",
-            "nota": "덥다 cambia la ㅂ por 우: 더워요.",
+            "coreano": "오늘은 추워요.",
+            "romanizacion": "oneureun chuwoyo.",
+            "traduccion": "Hoy hace frío.",
+            "nota": "춥다 cambia a 추워요.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
-          "formality": "formal",
-          "payload": {
-            "coreano": "겨울은 추워요.",
-            "romanizacion": "gyeoureun chuwoyo.",
-            "traduccion": "El invierno es frío.",
-            "nota": "춥다 también es irregular: 추워요.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 4,
           "formality": "formal",
           "payload": {
             "coreano": "비가 와요.",
             "romanizacion": "biga wayo.",
             "traduccion": "Llueve.",
-            "nota": "비 es lluvia y 오다, venir: 비가 와요.",
+            "nota": "비 es lluvia.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "눈이 와요.",
+            "romanizacion": "nuni wayo.",
+            "traduccion": "Nieva.",
+            "nota": "눈 es nieve.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 5,
           "payload": {
-            "coreano": "날씨가 어때요?",
-            "opciones": ["¿Cómo está el clima?", "¿Qué hora es?", "¿Qué hiciste?"],
+            "coreano": "날씨가 더워요.",
+            "opciones": ["Hace calor.", "Hace frío.", "Llueve."],
             "indiceCorrecto": 0,
-            "explicacion": "날씨 es clima y 어때요 pregunta cómo."
-          }
+            "explicacion": "더워요 describe el clima caluroso."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
           "payload": {
-            "coreano": "겨울은 추워요.",
-            "opciones": ["El invierno es frío.", "Hoy hace calor.", "Llueve."],
+            "coreano": "오늘은 추워요.",
+            "opciones": ["Hoy hace frío.", "Hoy hace calor.", "Nieva."],
             "indiceCorrecto": 0,
-            "explicacion": "겨울 es invierno y 추워요, hace frío."
-          }
+            "explicacion": "추워요 describe el clima frío."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "날씨가 어때요?",
-                "romanizacion": "nalssiga eottaeyo?",
-                "espanol": "¿Cómo está el clima?"
+                "coreano": "더워요.",
+                "romanizacion": "deowoyo.",
+                "espanol": "Hace calor."
               },
               {
                 "id": "p2",
-                "coreano": "오늘은 더워요.",
-                "romanizacion": "oneureun deowoyo.",
-                "espanol": "Hoy hace calor."
+                "coreano": "추워요.",
+                "romanizacion": "chuwoyo.",
+                "espanol": "Hace frío."
               },
               {
                 "id": "p3",
-                "coreano": "겨울은 추워요.",
-                "romanizacion": "gyeoureun chuwoyo.",
-                "espanol": "El invierno es frío."
-              },
-              {
-                "id": "p4",
                 "coreano": "비가 와요.",
                 "romanizacion": "biga wayo.",
                 "espanol": "Llueve."
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
           "payload": {
-            "espanol": "Hoy hace calor.",
-            "coreano": "오늘은 더워요.",
-            "romanizacion": "oneureun deowoyo.",
-            "pista": "덥다 es irregular: la ㅂ se vuelve 우.",
-            "explicacion": "더워요 es la forma cortés de 덥다."
-          }
-        },
-        {
-          "tipo": "construir-oracion",
-          "orden": 9,
-          "payload": {
-            "reglaNombre": "Adjetivos ㅂ irregular: 덥다 y 춥다",
-            "reglaFormula": "raíz en ㅂ + vocal → ㅂ se vuelve 우",
-            "contexto": "Decir que el invierno es frío",
-            "palabras": ["겨울은", "추워요"],
-            "oracionCorrecta": "겨울은 추워요.",
-            "explicacion": "춥다 cambia a 추워요 ante la terminación vocálica."
-          }
+            "espanol": "Hace calor.",
+            "coreano": "날씨가 더워요.",
+            "romanizacion": "nalssiga deowoyo.",
+            "pista": "Usa 날씨가 y 더워요."
+          },
+          "orden": 8
         },
         {
           "tipo": "completar-hueco",
-          "orden": 10,
           "payload": {
-            "oracionConHueco": "오늘은 ___.",
-            "traduccion": "Hoy hace calor.",
-            "respuesta": "더워요",
-            "explicacion": "덥다 se conjuga como 더워요 por la ㅂ irregular."
-          }
+            "oracionConHueco": "비가 ___.",
+            "traduccion": "Llueve.",
+            "respuesta": "와요",
+            "explicacion": "오다 es venir y 와요, llover."
+          },
+          "orden": 9
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
           "payload": {
-            "coreano": "날씨가 어때요?",
-            "romanizacion": "nalssiga eottaeyo?",
-            "traduccion": "¿Cómo está el clima?"
-          }
-        },
-        {
-          "tipo": "dictado",
-          "orden": 12,
-          "payload": {
-            "coreano": "겨울은 추워요.",
-            "romanizacion": "gyeoureun chuwoyo.",
-            "traduccion": "El invierno es frío."
-          }
+            "coreano": "오늘은 추워요.",
+            "romanizacion": "oneureun chuwoyo.",
+            "traduccion": "Hoy hace frío."
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
             "tema": "Hablar del clima",
-            "situacion": "Hablas con alguien sobre el clima de hoy.",
+            "situacion": "Hablas con un amigo sobre el clima de hoy.",
             "apertura": {
               "coreano": "오늘 날씨가 어때요?",
               "romanizacion": "oneul nalssiga eottaeyo?",
               "traduccion": "¿Cómo está el clima hoy?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa el clima y los adjetivos irregulares.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo preguntas por el clima?",
-                "tipo": "elegir",
-                "opciones": ["날씨가 어때요?", "몇 시예요?", "뭐 했어요?"],
-                "respuesta": "날씨가 어때요?",
-                "explicacion": "날씨 es clima y 어때요 pregunta cómo."
-              },
-              {
-                "id": "p2",
                 "enunciado": "¿Qué significa 더워요?",
                 "tipo": "elegir",
                 "opciones": ["Hace calor.", "Hace frío.", "Llueve."],
-                "respuesta": "Hace calor.",
-                "explicacion": "더워요 viene de 덥다."
+                "indiceCorrecto": 0,
+                "respuesta": "Hace calor."
+              },
+              {
+                "id": "p2",
+                "enunciado": "Elige la forma correcta de 춥다.",
+                "tipo": "elegir",
+                "opciones": ["추워요", "춥어요", "추버요"],
+                "indiceCorrecto": 0,
+                "respuesta": "추워요"
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"El invierno es frío\" en coreano",
+                "enunciado": "Escribe \"Llueve\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "겨울은 추워요."
+                "respuesta": "비가 와요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 오늘은 ___.",
+                "enunciado": "Completa: 날씨가 ___. (hace frío)",
                 "tipo": "escribir",
-                "respuesta": "더워요"
+                "respuesta": "추워요"
               },
               {
                 "id": "p5",
-                "enunciado": "¿Qué pasa con la ㅂ de 덥다 al conjugarse?",
+                "enunciado": "¿Qué significa 눈이 와요?",
                 "tipo": "elegir",
-                "opciones": ["Se convierte en 우", "Desaparece", "Se duplica"],
-                "respuesta": "Se convierte en 우",
-                "explicacion": "Es la regla de la ㅂ irregular."
+                "opciones": ["Nieva.", "Llueve.", "Hace calor."],
+                "indiceCorrecto": 0,
+                "respuesta": "Nieva."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Para preguntar la hora dices:",
+                "tipo": "elegir",
+                "opciones": ["지금 몇 시예요?", "오늘 날씨가 어때요?", "비가 와요."],
+                "indiceCorrecto": 0,
+                "respuesta": "지금 몇 시예요?",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     }

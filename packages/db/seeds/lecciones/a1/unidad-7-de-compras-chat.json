@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "de-compras-chat",
-      "titulo": "Chat: De compras",
-      "dificultad": 2,
+      "titulo": "Chat: En una tienda de ropa",
+      "dificultad": 3,
       "orden": 3,
       "tipo": "chat",
       "ejercicios": [
         {
           "tipo": "conversacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "De compras",
-            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "tema": "Comprar ropa",
+            "situacion": "Estás en una tienda de ropa y hablas con la vendedora.",
             "apertura": {
-              "coreano": "사과 두 개 주세요.",
-              "romanizacion": "sagwa du gae juseyo.",
-              "traduccion": "Deme dos manzanas."
+              "coreano": "어서 오세요. 옷을 찾으세요?",
+              "romanizacion": "eoseo oseyo. oseul chajeuseyo?",
+              "traduccion": "Bienvenido. ¿Busca ropa?"
             },
-            "minimoIntercambios": 4
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 1
         }
       ]
     }

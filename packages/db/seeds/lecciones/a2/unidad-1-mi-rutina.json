@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "a2-rutina-1",
-      "titulo": "Mi día",
+      "titulo": "Primero me levanto",
       "dificultad": 2,
       "orden": 1,
       "tipo": "estandar",
@@ -18,7 +18,7 @@
             "coreano": "아침에 일어나고 세수를 해요.",
             "romanizacion": "achime ireonago sesureul haeyo.",
             "traduccion": "En la mañana me levanto y me lavo la cara.",
-            "nota": "-고 une dos acciones.",
+            "nota": "-고 une dos acciones seguidas.",
             "formalidad": "informal"
           }
         },
@@ -30,20 +30,23 @@
             "coreano": "밥을 먹고 학교에 가요.",
             "romanizacion": "babeul meokgo hakgyoe gayo.",
             "traduccion": "Como y voy a la escuela.",
-            "nota": "먹다 toma -고.",
+            "nota": "El primer verbo lleva -고 y no marca el tiempo.",
             "formalidad": "informal"
           }
         },
         {
-          "tipo": "presentacion",
+          "tipo": "escuchar-elegir",
           "orden": 3,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
-            "coreano": "음악을 듣고 공부해요.",
-            "romanizacion": "eumageul deutgo gongbuhaeyo.",
-            "traduccion": "Escucho música y estudio.",
-            "nota": "El primer verbo no marca el tiempo.",
-            "formalidad": "informal"
+            "coreano": "아침에 일어나고 세수를 해요.",
+            "opciones": [
+              "En la mañana me levanto y me lavo la cara.",
+              "En la mañana como y voy a la escuela.",
+              "Escucho música y estudio."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-고 enumera las acciones en orden."
           }
         },
         {
@@ -51,103 +54,108 @@
           "orden": 4,
           "formality": "informal",
           "payload": {
-            "coreano": "주말에 친구를 만나고 영화를 봤어요.",
-            "romanizacion": "jumare chingureul mannago yeonghwareul bwassoyo.",
-            "traduccion": "El fin de semana me encontré con un amigo y vi una película.",
-            "nota": "El tiempo se marca en el último verbo.",
+            "coreano": "음악을 듣고 공부해요.",
+            "romanizacion": "eumageul deutgo gongbuhaeyo.",
+            "traduccion": "Escucho música y estudio.",
+            "nota": "듣다 cambia a 듣고.",
             "formalidad": "informal"
           }
         },
         {
-          "tipo": "escuchar-elegir",
+          "tipo": "presentacion",
           "orden": 5,
+          "formality": "informal",
           "payload": {
-            "coreano": "아침에 일어나고 세수를 해요.",
-            "opciones": [
-              "En la mañana me levanto y me lavo la cara.",
-              "Como y voy a la escuela.",
-              "Escucho música y estudio."
-            ],
-            "indiceCorrecto": 0,
-            "explicacion": "-고 une dos acciones seguidas."
+            "coreano": "주말에 친구를 만나고 영화를 봤어요.",
+            "romanizacion": "jumare chingureul mannago yeonghwareul bwasseoyo.",
+            "traduccion": "El fin de semana me encontré con un amigo y vi una película.",
+            "nota": "El pasado se marca en el último verbo.",
+            "formalidad": "informal"
           }
         },
         {
           "tipo": "leer-elegir",
           "orden": 6,
+          "formality": "formal",
           "payload": {
             "coreano": "밥을 먹고 학교에 가요.",
             "opciones": [
               "Como y voy a la escuela.",
-              "Escucho música y estudio.",
-              "Me levanto y me lavo."
+              "Como en la escuela.",
+              "Voy a la escuela y como."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "먹고 es comer y."
+            "explicacion": "먹고 indica la primera acción."
           }
         },
         {
           "tipo": "emparejar",
           "orden": 7,
+          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "아침에 일어나고 세수를 해요.",
-                "romanizacion": "achime ireonago sesureul haeyo.",
-                "espanol": "Me levanto y me lavo la cara."
+                "coreano": "일어나고 세수를 해요.",
+                "romanizacion": "ireonago sesureul haeyo.",
+                "espanol": "me levanto y me lavo la cara"
               },
               {
                 "id": "p2",
                 "coreano": "밥을 먹고 학교에 가요.",
                 "romanizacion": "babeul meokgo hakgyoe gayo.",
-                "espanol": "Como y voy a la escuela."
+                "espanol": "como y voy a la escuela"
               },
               {
                 "id": "p3",
                 "coreano": "음악을 듣고 공부해요.",
                 "romanizacion": "eumageul deutgo gongbuhaeyo.",
-                "espanol": "Escucho música y estudio."
+                "espanol": "escucho música y estudio"
               }
-            ]
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Enumerar acciones: -고."
           }
         },
         {
           "tipo": "escribir-coreano",
           "orden": 8,
+          "formality": "formal",
           "payload": {
             "espanol": "Como y voy a la escuela.",
             "coreano": "밥을 먹고 학교에 가요.",
             "romanizacion": "babeul meokgo hakgyoe gayo.",
-            "pista": "먹다 toma -고.",
+            "pista": "먹다 + 고.",
             "explicacion": "-고 une las dos acciones."
           }
         },
         {
-          "tipo": "construir-oracion",
+          "tipo": "completar-hueco",
           "orden": 9,
+          "formality": "formal",
           "payload": {
-            "reglaNombre": "Enumerar acciones: -고",
-            "reglaFormula": "raíz + -고",
-            "contexto": "Decir que escuchas música y estudias",
-            "palabras": ["음악을", "듣고", "공부해요"],
-            "oracionCorrecta": "음악을 듣고 공부해요.",
-            "explicacion": "듣다 toma -고."
+            "oracionConHueco": "아침에 일어나___ 세수를 해요.",
+            "traduccion": "En la mañana me levanto y me lavo la cara.",
+            "respuesta": "고",
+            "explicacion": "일어나다 + 고."
           }
         },
         {
-          "tipo": "completar-hueco",
+          "tipo": "construir-oracion",
           "orden": 10,
+          "formality": "formal",
           "payload": {
-            "oracionConHueco": "밥을 먹___ 학교에 가요.",
-            "traduccion": "Como y voy a la escuela.",
-            "respuesta": "고",
-            "explicacion": "-고 une las acciones."
+            "reglaNombre": "Enumerar acciones: -고",
+            "reglaFormula": "raíz del verbo + -고 (y, y luego)",
+            "contexto": "Decir que escuchas música y estudias",
+            "palabras": ["음악을", "듣고", "공부해요"],
+            "oracionCorrecta": "음악을 듣고 공부해요.",
+            "explicacion": "-고 une dos acciones."
           }
         },
         {
           "tipo": "pronunciar",
           "orden": 11,
+          "formality": "formal",
           "payload": {
             "coreano": "아침에 일어나고 세수를 해요.",
             "romanizacion": "achime ireonago sesureul haeyo.",
@@ -157,55 +165,39 @@
         {
           "tipo": "dictado",
           "orden": 12,
+          "formality": "formal",
           "payload": {
-            "coreano": "음악을 듣고 공부해요.",
-            "romanizacion": "eumageul deutgo gongbuhaeyo.",
-            "traduccion": "Escucho música y estudio."
-          }
-        },
-        {
-          "tipo": "conversacion",
-          "orden": 13,
-          "payload": {
-            "tema": "La rutina de la mañana",
-            "situacion": "Cuentas qué haces en orden por la mañana.",
-            "apertura": {
-              "coreano": "아침에 뭐 해요?",
-              "romanizacion": "achime mwo haeyo?",
-              "traduccion": "¿Qué haces en la mañana?"
-            },
-            "minimoIntercambios": 2
+            "coreano": "밥을 먹고 학교에 가요.",
+            "romanizacion": "babeul meokgo hakgyoe gayo.",
+            "traduccion": "Como y voy a la escuela."
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa cómo enumerar acciones.",
+            "instrucciones": "Repasa Enumerar acciones: -고 y recicla lo aprendido en la unidad.",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"Como y voy a la escuela\"?",
+                "enunciado": "¿Qué forma une dos acciones?",
                 "tipo": "elegir",
-                "opciones": [
-                  "밥을 먹고 학교에 가요.",
-                  "밥을 먹어서 학교에 가요.",
-                  "밥을 먹지만 학교에 가요."
-                ],
-                "respuesta": "밥을 먹고 학교에 가요.",
-                "explicacion": "-고 une acciones."
+                "opciones": ["-고", "-지만", "-(으)면서"],
+                "respuesta": "-고",
+                "explicacion": "-고 enumera acciones."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 음악을 듣고 공부해요?",
+                "enunciado": "¿Qué significa 주말에 친구를 만나고 영화를 봤어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Escucho música y estudio.",
-                  "Escucho música o estudio.",
-                  "Estudio música."
+                  "El fin de semana me encontré con un amigo y vi una película.",
+                  "El fin de semana me encontré con un amigo y veré una película.",
+                  "El fin de semana solo vi una película."
                 ],
-                "respuesta": "Escucho música y estudio.",
-                "explicacion": "-고 enlaza sin contraste."
+                "respuesta": "El fin de semana me encontré con un amigo y vi una película.",
+                "explicacion": "El pasado está en 봤어요."
               },
               {
                 "id": "p3",
@@ -215,17 +207,35 @@
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 밥을 먹___ 학교에 가요.",
+                "enunciado": "Completa la frase: 음악을 ___ 공부해요.",
                 "tipo": "escribir",
-                "respuesta": "고"
+                "respuesta": "듣고"
               },
               {
                 "id": "p5",
-                "enunciado": "¿Dónde se marca el tiempo verbal?",
+                "enunciado": "¿Qué significa 밥을 먹고 학교에 가요?",
                 "tipo": "elegir",
-                "opciones": ["En el último verbo", "En el primero", "En los dos"],
-                "respuesta": "En el último verbo",
-                "explicacion": "El primer verbo queda en -고 sin tiempo."
+                "opciones": [
+                  "Como y voy a la escuela.",
+                  "Como en la escuela.",
+                  "Voy a la escuela y como."
+                ],
+                "respuesta": "Como y voy a la escuela.",
+                "explicacion": "먹고 va antes de 가요."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Escribe \"Como y voy a la escuela\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "밥을 먹고 학교에 가요."
+              },
+              {
+                "id": "p7",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"Tomo café o té\"?",
+                "tipo": "elegir",
+                "opciones": ["커피나 차를 마셔요.", "커피와 차를 마셔요.", "커피만 마셔요."],
+                "respuesta": "커피나 차를 마셔요.",
+                "explicacion": "(이)나 da opciones."
               }
             ]
           }
@@ -234,7 +244,7 @@
     },
     {
       "slug": "a2-rutina-2",
-      "titulo": "Todos los días",
+      "titulo": "Cada mañana",
       "dificultad": 2,
       "orden": 2,
       "tipo": "estandar",
@@ -248,7 +258,7 @@
             "coreano": "날마다 한국어를 공부해요.",
             "romanizacion": "nalmada hangugeoreul gongbuhaeyo.",
             "traduccion": "Estudio coreano todos los días.",
-            "nota": "마다 significa cada.",
+            "nota": "마다 se pega al sustantivo sin partícula; 매일 también significa todos los días.",
             "formalidad": "informal"
           }
         },
@@ -260,20 +270,23 @@
             "coreano": "주말마다 운동해요.",
             "romanizacion": "jumalmada undonghaeyo.",
             "traduccion": "Hago ejercicio cada fin de semana.",
-            "nota": "주말마다 es cada fin de semana.",
+            "nota": "주말 + 마다.",
             "formalidad": "informal"
           }
         },
         {
-          "tipo": "presentacion",
+          "tipo": "escuchar-elegir",
           "orden": 3,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "아침마다 커피를 마셔요.",
-            "romanizacion": "achimmada keopireul masyeoyo.",
-            "traduccion": "Tomo café cada mañana.",
-            "nota": "아침마다 es cada mañana.",
-            "formalidad": "informal"
+            "opciones": [
+              "Tomo café cada mañana.",
+              "Tomo café todos los días.",
+              "Hago ejercicio cada mañana."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "아침마다 significa cada mañana."
           }
         },
         {
@@ -281,44 +294,44 @@
           "orden": 4,
           "formality": "informal",
           "payload": {
-            "coreano": "사람마다 달라요.",
-            "romanizacion": "sarammada dallayo.",
-            "traduccion": "Cada persona es diferente.",
-            "nota": "마다 también se usa con personas.",
+            "coreano": "아침마다 커피를 마셔요.",
+            "romanizacion": "achimmada keopireul masyeoyo.",
+            "traduccion": "Tomo café cada mañana.",
+            "nota": "아침 + 마다.",
             "formalidad": "informal"
           }
         },
         {
-          "tipo": "escuchar-elegir",
+          "tipo": "presentacion",
           "orden": 5,
+          "formality": "informal",
           "payload": {
-            "coreano": "날마다 한국어를 공부해요.",
-            "opciones": [
-              "Estudio coreano todos los días.",
-              "Hago ejercicio cada fin de semana.",
-              "Tomo café cada mañana."
-            ],
-            "indiceCorrecto": 0,
-            "explicacion": "날마다 es todos los días."
+            "coreano": "사람마다 달라요.",
+            "romanizacion": "saramnada dallayo.",
+            "traduccion": "Cada persona es diferente.",
+            "nota": "사람 + 마다; 달라요 significa ser diferente.",
+            "formalidad": "informal"
           }
         },
         {
           "tipo": "leer-elegir",
           "orden": 6,
+          "formality": "formal",
           "payload": {
-            "coreano": "주말마다 운동해요.",
+            "coreano": "사람마다 달라요.",
             "opciones": [
-              "Hago ejercicio cada fin de semana.",
-              "Estudio coreano todos los días.",
-              "Cada persona es diferente."
+              "Cada persona es diferente.",
+              "Cada persona es igual.",
+              "Todas las personas estudian."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "주말마다 es cada fin de semana."
+            "explicacion": "마다 significa cada."
           }
         },
         {
           "tipo": "emparejar",
           "orden": 7,
+          "formality": "formal",
           "payload": {
             "pares": [
               {
@@ -338,50 +351,51 @@
                 "coreano": "아침마다",
                 "romanizacion": "achimmada",
                 "espanol": "cada mañana"
-              },
-              {
-                "id": "p4",
-                "coreano": "사람마다",
-                "romanizacion": "sarammada",
-                "espanol": "cada persona"
               }
-            ]
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Frecuencia: 마다 (cada)."
           }
         },
         {
           "tipo": "escribir-coreano",
           "orden": 8,
+          "formality": "formal",
           "payload": {
             "espanol": "Hago ejercicio cada fin de semana.",
             "coreano": "주말마다 운동해요.",
             "romanizacion": "jumalmada undonghaeyo.",
-            "pista": "주말 más 마다.",
-            "explicacion": "마다 se pega al sustantivo."
+            "pista": "주말 + 마다.",
+            "explicacion": "마다 indica frecuencia."
           }
         },
         {
           "tipo": "completar-hueco",
           "orden": 9,
+          "formality": "formal",
           "payload": {
-            "oracionConHueco": "아침___ 커피를 마셔요.",
-            "traduccion": "Tomo café cada mañana.",
-            "respuesta": "마다",
-            "explicacion": "마다 significa cada."
+            "oracionConHueco": "___ 한국어를 공부해요.",
+            "traduccion": "Estudio coreano todos los días.",
+            "respuesta": "날마다",
+            "explicacion": "날 + 마다 significa todos los días."
           }
         },
         {
-          "tipo": "ordenar-palabras",
+          "tipo": "construir-oracion",
           "orden": 10,
+          "formality": "formal",
           "payload": {
-            "traduccion": "Estudio coreano todos los días.",
-            "palabras": ["날마다", "한국어를", "공부해요"],
-            "oracionCorrecta": "날마다 한국어를 공부해요.",
-            "explicacion": "날마다 va al inicio."
+            "reglaNombre": "Frecuencia: 마다 (cada)",
+            "reglaFormula": "sustantivo + 마다 (cada, todos los)",
+            "contexto": "Decir que tomas café cada mañana",
+            "palabras": ["아침마다", "커피를", "마셔요"],
+            "oracionCorrecta": "아침마다 커피를 마셔요.",
+            "explicacion": "마다 se une directamente al sustantivo."
           }
         },
         {
           "tipo": "pronunciar",
           "orden": 11,
+          "formality": "formal",
           "payload": {
             "coreano": "날마다 한국어를 공부해요.",
             "romanizacion": "nalmada hangugeoreul gongbuhaeyo.",
@@ -391,6 +405,7 @@
         {
           "tipo": "dictado",
           "orden": 12,
+          "formality": "formal",
           "payload": {
             "coreano": "주말마다 운동해요.",
             "romanizacion": "jumalmada undonghaeyo.",
@@ -398,68 +413,81 @@
           }
         },
         {
-          "tipo": "conversacion",
-          "orden": 13,
-          "payload": {
-            "tema": "Frecuencia de actividades",
-            "situacion": "Cuentas cada cuánto haces tus actividades.",
-            "apertura": {
-              "coreano": "운동을 자주 해요?",
-              "romanizacion": "undongeul jaju haeyo?",
-              "traduccion": "¿Haces ejercicio seguido?"
-            },
-            "minimoIntercambios": 2
-          }
-        },
-        {
           "tipo": "test-mixto",
-          "orden": 14,
+          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa la frecuencia con 마다.",
+            "instrucciones": "Repasa Frecuencia: 마다 (cada) y recicla lo aprendido en la unidad.",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"todos los días\"?",
+                "enunciado": "¿Qué significa 마다?",
                 "tipo": "elegir",
-                "opciones": ["날마다", "사람마다", "아침마다"],
-                "respuesta": "날마다",
-                "explicacion": "날마다 es todos los días."
+                "opciones": ["cada", "siempre", "nunca"],
+                "respuesta": "cada",
+                "explicacion": "마다 indica cada uno."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 주말마다 운동해요?",
+                "enunciado": "¿Qué significa 사람마다 달라요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Hago ejercicio cada fin de semana.",
-                  "Hago ejercicio todos los días.",
-                  "No hago ejercicio."
+                  "Cada persona es diferente.",
+                  "Cada persona es igual.",
+                  "Todas las personas trabajan."
                 ],
-                "respuesta": "Hago ejercicio cada fin de semana.",
-                "explicacion": "주말마다 es cada fin de semana."
+                "respuesta": "Cada persona es diferente.",
+                "explicacion": "달라요 significa ser diferente."
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"Tomo café cada mañana\" en coreano",
+                "enunciado": "Escribe \"Estudio coreano todos los días\" en coreano",
                 "tipo": "escribir",
-                "respuesta": "아침마다 커피를 마셔요."
+                "respuesta": "날마다 한국어를 공부해요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 아침___ 커피를 마셔요.",
+                "enunciado": "Completa la frase: 주말___ 운동해요.",
                 "tipo": "escribir",
                 "respuesta": "마다"
               },
               {
                 "id": "p5",
-                "enunciado": "¿Qué significa 사람마다 달라요?",
+                "enunciado": "¿Qué significa 아침마다 커피를 마셔요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Cada persona es diferente.",
-                  "Todas las personas son iguales.",
-                  "Hay mucha gente."
+                  "Cada mañana tomo café.",
+                  "Cada noche tomo café.",
+                  "Todos los días hago ejercicio."
                 ],
-                "respuesta": "Cada persona es diferente.",
-                "explicacion": "사람마다 es cada persona."
+                "respuesta": "Cada mañana tomo café.",
+                "explicacion": "아침마다 es cada mañana."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Escribe \"Hago ejercicio cada fin de semana\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "주말마다 운동해요."
+              },
+              {
+                "id": "p7",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 아침에 일어나고 세수를 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me levanto y me lavo la cara.",
+                  "Como y voy a la escuela.",
+                  "Escucho música y estudio."
+                ],
+                "respuesta": "Me levanto y me lavo la cara.",
+                "explicacion": "-고 une acciones."
+              },
+              {
+                "id": "p8",
+                "enunciado": "¿Qué significa 매일?",
+                "tipo": "elegir",
+                "opciones": ["Todos los días", "Cada semana", "Nunca"],
+                "respuesta": "Todos los días",
+                "explicacion": "매일 es sinónimo de 날마다."
               }
             ]
           }

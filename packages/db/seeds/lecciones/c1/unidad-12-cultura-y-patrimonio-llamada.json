@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "cultura-y-patrimonio-llamada",
-      "titulo": "Llamada: Cultura y patrimonio",
+      "titulo": "Llamada: La casa que se cae",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cultura y patrimonio",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "Restaurar un edificio antiguo con presupuesto limitado",
+            "situacion": "La encargada del centro cultural te llama porque el techo de una casa histórica se dañó. Quiere decidir qué restaurar primero.",
             "apertura": {
-              "coreano": "한국은 경제가 발전하며 문화도 성장했습니다.",
-              "romanizacion": "hangugeun gyeongjega baljeonhamye munhwado seongjanghaetseumnida",
-              "traduccion": "Corea desarrolló su economía y también creció en cultura."
+              "coreano": "지붕이 무너져서 급해요. 이 건물은 백 년 전에 지어졌는데 예산이 부족합니다.",
+              "romanizacion": "jibungi muneojyeoseo geuphaeyo. i geonmureun baek nyeon jeone jieojyeonneunde yesani bujokhamnida",
+              "traduccion": "El techo se derrumbó y es urgente. Este edificio fue construido hace cien años, pero el presupuesto no basta."
             },
             "minimoIntercambios": 5
           }

@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "donde-vivir-llamada",
-      "titulo": "Llamada: Dónde vivir",
+      "titulo": "Llamada: El barrio junto a la avenida",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Dónde vivir",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "Elegir dónde vivir y aceptar sus límites",
+            "situacion": "Una amiga te llama desde su nuevo departamento. Está feliz por el silencio, pero el transporte es incómodo. Quiere consejo.",
             "apertura": {
-              "coreano": "기다리다 못해 먼저 갔어요.",
-              "romanizacion": "gidarida motae meonjeo gasseoyo",
-              "traduccion": "De tanto esperar, me fui primero."
+              "coreano": "새 집은 정말 조용한데 지하철역까지 너무 멀어. 그래도 여기서 살아야 할까?",
+              "romanizacion": "sae jibeun jeongmal joyonghande jihacheollyeokkkaji neomu meoreo. geuraedo yeogiseo saraya halkka?",
+              "traduccion": "La casa nueva es muy silenciosa, pero está muy lejos del metro. ¿Aun así debería vivir aquí?"
             },
             "minimoIntercambios": 5
           }

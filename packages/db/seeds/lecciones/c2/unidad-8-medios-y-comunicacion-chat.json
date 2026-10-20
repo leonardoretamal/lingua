@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "medios-y-comunicacion-chat",
-      "titulo": "Chat: Medios y comunicación",
+      "titulo": "Chat: La tertulia irónica",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Medios y comunicación",
-            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "tema": "La tertulia irónica",
+            "situacion": "Comenta con una amiga un comentario irónico que no supiste interpretar.",
             "apertura": {
-              "coreano": "참 대단하시네요. (비꼬는 말투)",
-              "romanizacion": "cham daedanhasineyo",
-              "traduccion": "Qué admirable. (dicho con ironía)"
+              "coreano": "그 말이 칭찬인지 빈정인지 잘 모르겠어요.",
+              "romanizacion": "geu mari chingchaninji binjeonginji jal moreugesseoyo.",
+              "traduccion": "No sé si eso fue un elogio o un sarcasmo."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

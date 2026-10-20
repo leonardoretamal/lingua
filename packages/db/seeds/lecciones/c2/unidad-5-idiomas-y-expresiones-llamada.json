@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "idiomas-y-expresiones-llamada",
-      "titulo": "Llamada: Idiomas y expresiones",
+      "titulo": "Llamada: La sobremesa de los mayores",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Idiomas y expresiones",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "La sobremesa de los mayores",
+            "situacion": "Llama a tu abuela para pedirle un refrán que venga bien con un problema de trabajo.",
             "apertura": {
-              "coreano": "이번 계획은 일석이조입니다.",
-              "romanizacion": "ibeon gyehoekeun ilseokijoimnida",
-              "traduccion": "Este plan mata dos pájaros de un tiro."
+              "coreano": "할머니, 요즘 고민이 있는데 좋은 말씀 하나 해 주실래요?",
+              "romanizacion": "halmeoni, yojeum gominni inneunde joeun malsseum hana hae jusillaeyo?",
+              "traduccion": "Abuela, últimamente tengo una preocupación, ¿me dice una buena frase?"
             },
             "minimoIntercambios": 5
           }

@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "traduccion-y-registro-chat",
-      "titulo": "Chat: Traducción y registro",
+      "titulo": "Chat: La mesa de negociación",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Traducción y registro",
-            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "tema": "La mesa de negociación",
+            "situacion": "Conversa con un cliente sobre una contraoferta y busca un punto de acuerdo.",
             "apertura": {
-              "coreano": "그렇게 하시면 저희도 맞춰 드릴 수 있습니다.",
-              "romanizacion": "geureoke hasimyeon jeohuido matchwo deuril su itseumnida",
-              "traduccion": "Si lo hacen así, nosotros también podemos ajustarnos."
+              "coreano": "이 조건이면 저희도 검토해 볼 여지가 있을 것 같습니다.",
+              "romanizacion": "i jogeonimyeon jeohuido geomtohae bol yeojiga isseul geot gatseumnida.",
+              "traduccion": "Con estas condiciones, creo que nosotros también tendríamos margen para revisarlo."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

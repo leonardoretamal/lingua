@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Tareas de casa",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "Repartir las tareas de casa",
+            "situacion": "Dos compañeros de piso hablan de quién hace cada tarea y de lo que les cuesta.",
             "apertura": {
-              "coreano": "지금 청소하고 있어요.",
-              "romanizacion": "jigeum cheongsohago isseoyo",
-              "traduccion": "Ahora estoy limpiando."
+              "coreano": "오늘 집안일을 같이 나눠서 할까요?",
+              "romanizacion": "oneul jib-anireul gachi nanwoseo halkkayo?",
+              "traduccion": "¿Repartimos hoy las tareas de la casa?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

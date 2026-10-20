@@ -18,7 +18,7 @@
             "coreano": "문을 열어 주세요.",
             "romanizacion": "muneul yeoreo juseyo.",
             "traduccion": "Ábrame la puerta, por favor.",
-            "nota": "-아/어 주세요 pide un favor.",
+            "nota": "열다 + 어 주세요.",
             "formalidad": "formal"
           }
         },
@@ -30,92 +30,132 @@
             "coreano": "이거 도와 주세요.",
             "romanizacion": "igeo dowa juseyo.",
             "traduccion": "Ayúdeme con esto, por favor.",
-            "nota": "돕다 se conjuga como 도와.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 3,
-          "formality": "formal",
-          "payload": {
-            "coreano": "이메일을 보내 주세요.",
-            "romanizacion": "imeireul bonae juseyo.",
-            "traduccion": "Envíeme un correo, por favor.",
-            "nota": "보내다 toma -어 주세요.",
+            "nota": "돕다 cambia a 도와.",
             "formalidad": "formal"
           }
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
+          "orden": 3,
+          "formality": "formal",
           "payload": {
             "coreano": "문을 열어 주세요.",
-            "opciones": ["Ábrame la puerta, por favor.", "Ayúdeme con esto.", "Envíeme un correo."],
+            "opciones": [
+              "Ábrame la puerta, por favor.",
+              "Cierre la puerta, por favor.",
+              "Abra la ventana, por favor."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "-아/어 주세요 pide un favor."
+            "explicacion": "열어 주세요 pide el favor de abrir."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "천천히 말해 주세요.",
+            "romanizacion": "cheoncheonhi malhae juseyo.",
+            "traduccion": "Hábleme despacio, por favor.",
+            "nota": "말하다 + 해 주세요.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이메일을 보내 주세요.",
+            "romanizacion": "imeireul bonae juseyo.",
+            "traduccion": "Envíeme un correo, por favor.",
+            "nota": "보내다 + 주세요.",
+            "formalidad": "formal"
           }
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 6,
+          "formality": "formal",
           "payload": {
-            "coreano": "이거 도와 주세요.",
-            "opciones": ["Ayúdeme con esto, por favor.", "Ábrame la puerta.", "Envíeme un correo."],
+            "coreano": "천천히 말해 주세요.",
+            "opciones": [
+              "Hábleme despacio, por favor.",
+              "Hable rápido, por favor.",
+              "No me hable, por favor."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "도와 주세요 es ayúdeme."
+            "explicacion": "천천히 significa despacio."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 7,
+          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "문을 열어 주세요.",
-                "romanizacion": "muneul yeoreo juseyo.",
-                "espanol": "Ábrame la puerta, por favor."
+                "coreano": "문을 열어 주세요",
+                "romanizacion": "muneul yeoreo juseyo",
+                "espanol": "ábrame la puerta"
               },
               {
                 "id": "p2",
-                "coreano": "이거 도와 주세요.",
-                "romanizacion": "igeo dowa juseyo.",
-                "espanol": "Ayúdeme con esto, por favor."
+                "coreano": "도와 주세요",
+                "romanizacion": "dowa juseyo",
+                "espanol": "ayúdeme"
               },
               {
                 "id": "p3",
-                "coreano": "이메일을 보내 주세요.",
-                "romanizacion": "imeireul bonae juseyo.",
-                "espanol": "Envíeme un correo, por favor."
+                "coreano": "이메일을 보내 주세요",
+                "romanizacion": "imeireul bonae juseyo",
+                "espanol": "envíeme un correo"
               }
-            ]
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Pedir un favor: -아/어 주세요."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 7,
+          "orden": 8,
+          "formality": "formal",
           "payload": {
             "espanol": "Ábrame la puerta, por favor.",
             "coreano": "문을 열어 주세요.",
             "romanizacion": "muneul yeoreo juseyo.",
-            "pista": "열다 toma -어 주세요.",
-            "explicacion": "-아/어 주세요 pide el favor."
+            "pista": "열다 + 어 주세요.",
+            "explicacion": "-아/어 주세요 pide un favor."
           }
         },
         {
           "tipo": "completar-hueco",
-          "orden": 8,
+          "orden": 9,
+          "formality": "formal",
           "payload": {
-            "oracionConHueco": "문을 열어 ___.",
-            "traduccion": "Ábrame la puerta, por favor.",
-            "respuesta": "주세요",
-            "explicacion": "주세요 completa el favor."
+            "oracionConHueco": "천천히 말___ 주세요.",
+            "traduccion": "Hábleme despacio, por favor.",
+            "respuesta": "해",
+            "explicacion": "말하다 + 해 주세요."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Pedir un favor: -아/어 주세요",
+            "reglaFormula": "raíz + -아 주세요 / -어 주세요 (hágame el favor de)",
+            "contexto": "Decir que envíes un correo, por favor",
+            "palabras": ["이메일을", "보내", "주세요"],
+            "oracionCorrecta": "이메일을 보내 주세요.",
+            "explicacion": "보내다 + 주세요."
           }
         },
         {
           "tipo": "pronunciar",
-          "orden": 9,
+          "orden": 11,
+          "formality": "formal",
           "payload": {
             "coreano": "문을 열어 주세요.",
             "romanizacion": "muneul yeoreo juseyo.",
@@ -123,52 +163,83 @@
           }
         },
         {
-          "tipo": "conversacion",
-          "orden": 10,
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
           "payload": {
-            "tema": "Pedir ayuda en una tienda",
-            "situacion": "Pides que te cambien o arreglen algo.",
-            "apertura": {
-              "coreano": "어떻게 도와 드릴까요?",
-              "romanizacion": "eotteoke dowa deurilkkayo?",
-              "traduccion": "¿En qué le ayudo?"
-            },
-            "minimoIntercambios": 2
+            "coreano": "천천히 말해 주세요.",
+            "romanizacion": "cheoncheonhi malhae juseyo.",
+            "traduccion": "Hábleme despacio, por favor."
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 11,
+          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa cómo pedir favores.",
+            "instrucciones": "Repasa Pedir un favor: -아/어 주세요 y recicla lo aprendido en la unidad.",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"Ábrame la puerta, por favor\"?",
+                "enunciado": "¿Qué expresa -아/어 주세요?",
                 "tipo": "elegir",
-                "opciones": ["문을 열어 주세요.", "문을 열어요.", "문을 열었어요."],
-                "respuesta": "문을 열어 주세요.",
-                "explicacion": "-아/어 주세요 pide un favor."
+                "opciones": ["Una petición de favor", "Una comparación", "Una experiencia"],
+                "respuesta": "Una petición de favor",
+                "explicacion": "주세요 pide que alguien haga algo."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 이거 도와 주세요?",
+                "enunciado": "¿Qué significa 천천히 말해 주세요?",
                 "tipo": "elegir",
-                "opciones": ["Ayúdeme con esto, por favor.", "Abra la puerta.", "Envíe un correo."],
-                "respuesta": "Ayúdeme con esto, por favor.",
-                "explicacion": "돕다 más -아 주세요."
+                "opciones": [
+                  "Hábleme despacio, por favor.",
+                  "Hable rápido, por favor.",
+                  "No me hable, por favor."
+                ],
+                "respuesta": "Hábleme despacio, por favor.",
+                "explicacion": "천천히 significa despacio."
               },
               {
                 "id": "p3",
+                "enunciado": "Escribe \"Ábrame la puerta, por favor\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "문을 열어 주세요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 이메일을 보내 ___.",
+                "tipo": "escribir",
+                "respuesta": "주세요"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué significa 이거 도와 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ayúdeme con esto, por favor.",
+                  "Haga esto solo, por favor.",
+                  "No me ayude, por favor."
+                ],
+                "respuesta": "Ayúdeme con esto, por favor.",
+                "explicacion": "도와 주세요 pide ayuda."
+              },
+              {
+                "id": "p6",
                 "enunciado": "Escribe \"Envíeme un correo, por favor\" en coreano",
                 "tipo": "escribir",
                 "respuesta": "이메일을 보내 주세요."
               },
               {
-                "id": "p4",
-                "enunciado": "Completa la frase: 문을 열어 ___.",
-                "tipo": "escribir",
-                "respuesta": "주세요"
+                "id": "p7",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 두 시간 동안 공부했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estudié durante dos horas.",
+                  "Estudié hace dos horas.",
+                  "Estudiaré durante dos horas."
+                ],
+                "respuesta": "Estudié durante dos horas.",
+                "explicacion": "동안 indica duración."
               }
             ]
           }
@@ -177,7 +248,7 @@
     },
     {
       "slug": "a2-cambios-2",
-      "titulo": "¿Le ayudo?",
+      "titulo": "¿Le ayudo con eso?",
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
@@ -191,7 +262,7 @@
             "coreano": "가방을 들어 드릴까요?",
             "romanizacion": "gabangeul deureo deurilkkayo?",
             "traduccion": "¿Le llevo el bolso?",
-            "nota": "-아/어 드릴까요? ofrece ayuda.",
+            "nota": "들다 + 어 드릴까요?",
             "formalidad": "formal"
           }
         },
@@ -203,125 +274,180 @@
             "coreano": "도와 드릴까요?",
             "romanizacion": "dowa deurilkkayo?",
             "traduccion": "¿Le ayudo?",
-            "nota": "드리다 es la forma de respeto de 주다.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 3,
-          "formality": "formal",
-          "payload": {
-            "coreano": "물을 가져다 드릴까요?",
-            "romanizacion": "mureul gajyeoda deurilkkayo?",
-            "traduccion": "¿Le traigo agua?",
-            "nota": "가져다 드리다 es traerle.",
+            "nota": "돕다 cambia a 도와.",
             "formalidad": "formal"
           }
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
+          "orden": 3,
+          "formality": "formal",
           "payload": {
-            "coreano": "도와 드릴까요?",
-            "opciones": ["¿Le ayudo?", "¿Le llevo el bolso?", "¿Le traigo agua?"],
+            "coreano": "가방을 들어 드릴까요?",
+            "opciones": ["¿Le llevo el bolso?", "¿Me lleva el bolso?", "¿Le doy el bolso?"],
             "indiceCorrecto": 0,
-            "explicacion": "드릴까요 ofrece ayuda con respeto."
+            "explicacion": "드릴까요 ofrece ayuda a otra persona."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물을 가져다 드릴까요?",
+            "romanizacion": "mureul gajyeoda deurilkkayo?",
+            "traduccion": "¿Le traigo agua?",
+            "nota": "가져다 드리다 significa traer para alguien.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "뭐 도와 드릴까요?",
+            "romanizacion": "mwo dowa deurilkkayo?",
+            "traduccion": "¿En qué le ayudo?",
+            "nota": "뭐 pregunta qué necesita.",
+            "formalidad": "formal"
           }
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 6,
+          "formality": "formal",
           "payload": {
-            "coreano": "가방을 들어 드릴까요?",
-            "opciones": ["¿Le llevo el bolso?", "¿Le ayudo?", "¿Le traigo agua?"],
+            "coreano": "물을 가져다 드릴까요?",
+            "opciones": ["¿Le traigo agua?", "¿Me trae agua?", "¿Bebe agua?"],
             "indiceCorrecto": 0,
-            "explicacion": "들어 드릴까요 es le llevo."
+            "explicacion": "가져다 드릴까요 ofrece traer algo."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 7,
+          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
                 "coreano": "가방을 들어 드릴까요?",
                 "romanizacion": "gabangeul deureo deurilkkayo?",
-                "espanol": "¿Le llevo el bolso?"
+                "espanol": "¿le llevo el bolso?"
               },
               {
                 "id": "p2",
                 "coreano": "도와 드릴까요?",
                 "romanizacion": "dowa deurilkkayo?",
-                "espanol": "¿Le ayudo?"
+                "espanol": "¿le ayudo?"
               },
               {
                 "id": "p3",
                 "coreano": "물을 가져다 드릴까요?",
                 "romanizacion": "mureul gajyeoda deurilkkayo?",
-                "espanol": "¿Le traigo agua?"
+                "espanol": "¿le traigo agua?"
+              }
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Ofrecer ayuda: -아/어 드릴까요?."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "¿Le ayudo?",
+            "coreano": "도와 드릴까요?",
+            "romanizacion": "dowa deurilkkayo?",
+            "pista": "돕다 + 아 드릴까요?",
+            "explicacion": "-아/어 드릴까요? ofrece ayuda."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "가방을 들___ 드릴까요?",
+            "traduccion": "¿Le llevo el bolso?",
+            "respuesta": "어",
+            "explicacion": "들다 + 어 드릴까요?"
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Ofrecer ayuda: -아/어 드릴까요?",
+            "reglaFormula": "raíz + -아 드릴까요? / -어 드릴까요? (¿le ayudo con...?)",
+            "contexto": "Ofrecer traer agua",
+            "palabras": ["물을", "가져다", "드릴까요"],
+            "oracionCorrecta": "물을 가져다 드릴까요?",
+            "explicacion": "드릴까요 ofrece ayuda."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "coreano": "가방을 들어 드릴까요?",
+            "romanizacion": "gabangeul deureo deurilkkayo?",
+            "traduccion": "¿Le llevo el bolso?"
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물을 가져다 드릴까요?",
+            "romanizacion": "mureul gajyeoda deurilkkayo?",
+            "traduccion": "¿Le traigo agua?"
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "En la estación",
+            "texto": "역에서 짐이 많았어요. 한 사람이 다가왔어요. 그리고 물었어요. \"가방을 들어 드릴까요?\" 저는 \"네, 부탁합니다.\"라고 했어요.",
+            "traduccion": "En la estación tenía mucho equipaje. Una persona se acercó. Y preguntó: \"¿Le llevo el bolso?\". Yo respondí: \"Sí, por favor\".",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Dónde está?",
+                "opciones": ["En la estación", "En el cine", "En la escuela"],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 역에서."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué ofreció la persona?",
+                "opciones": ["Llevar el bolso", "Comprar un boleto", "Llamar un taxi"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 가방을 들어 드릴까요?"
               }
             ]
           }
         },
         {
-          "tipo": "escribir-coreano",
-          "orden": 7,
-          "payload": {
-            "espanol": "¿Le ayudo?",
-            "coreano": "도와 드릴까요?",
-            "romanizacion": "dowa deurilkkayo?",
-            "pista": "돕다 toma -아 드릴까요?.",
-            "explicacion": "드리다 es la forma de respeto de 주다."
-          }
-        },
-        {
-          "tipo": "completar-hueco",
-          "orden": 8,
-          "payload": {
-            "oracionConHueco": "가방을 들어 ___?",
-            "traduccion": "¿Le llevo el bolso?",
-            "respuesta": "드릴까요",
-            "explicacion": "드릴까요 ofrece con respeto."
-          }
-        },
-        {
-          "tipo": "pronunciar",
-          "orden": 9,
-          "payload": {
-            "coreano": "도와 드릴까요?",
-            "romanizacion": "dowa deurilkkayo?",
-            "traduccion": "¿Le ayudo?"
-          }
-        },
-        {
-          "tipo": "conversacion",
-          "orden": 10,
-          "payload": {
-            "tema": "Ofrecer ayuda",
-            "situacion": "Ofreces ayuda a alguien mayor o a un cliente.",
-            "apertura": {
-              "coreano": "네, 감사합니다.",
-              "romanizacion": "ne, gamsahamnida.",
-              "traduccion": "Sí, gracias."
-            },
-            "minimoIntercambios": 2
-          }
-        },
-        {
           "tipo": "test-mixto",
-          "orden": 11,
+          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa cómo ofrecer ayuda.",
+            "instrucciones": "Repasa Ofrecer ayuda: -아/어 드릴까요? y recicla lo aprendido en la unidad.",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"¿Le ayudo?\"",
+                "enunciado": "¿Qué expresa -아/어 드릴까요?",
                 "tipo": "elegir",
-                "opciones": ["도와 드릴까요?", "도와 주세요.", "도와요."],
-                "respuesta": "도와 드릴까요?",
-                "explicacion": "드릴까요 ofrece ayuda."
+                "opciones": ["Ofrecer ayuda", "Pedir ayuda", "Contar una experiencia"],
+                "respuesta": "Ofrecer ayuda",
+                "explicacion": "드릴까요 ofrece hacer algo por otra persona."
               },
               {
                 "id": "p2",
@@ -329,19 +455,41 @@
                 "tipo": "elegir",
                 "opciones": ["¿Le traigo agua?", "¿Me trae agua?", "¿Bebe agua?"],
                 "respuesta": "¿Le traigo agua?",
-                "explicacion": "드릴까요 es ofrecer."
+                "explicacion": "가져다 드릴까요 ofrece traer algo."
               },
               {
                 "id": "p3",
+                "enunciado": "Escribe \"¿Le ayudo?\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "도와 드릴까요?"
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 가방을 들___ 드릴까요?",
+                "tipo": "escribir",
+                "respuesta": "어"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué significa 뭐 도와 드릴까요?",
+                "tipo": "elegir",
+                "opciones": ["¿En qué le ayudo?", "¿Qué me ayuda?", "¿Qué está haciendo?"],
+                "respuesta": "¿En qué le ayudo?",
+                "explicacion": "뭐 pregunta qué necesita la otra persona."
+              },
+              {
+                "id": "p6",
                 "enunciado": "Escribe \"¿Le llevo el bolso?\" en coreano",
                 "tipo": "escribir",
                 "respuesta": "가방을 들어 드릴까요?"
               },
               {
-                "id": "p4",
-                "enunciado": "Completa la frase: 가방을 들어 ___?",
-                "tipo": "escribir",
-                "respuesta": "드릴까요"
+                "id": "p7",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"Ábrame la puerta, por favor\"?",
+                "tipo": "elegir",
+                "opciones": ["문을 열어 주세요.", "문을 열어 드릴까요?", "문을 열었어요."],
+                "respuesta": "문을 열어 주세요.",
+                "explicacion": "-아/어 주세요 pide un favor."
               }
             ]
           }

@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Objetos y clima",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "El pronóstico y los planes",
+            "situacion": "Comentas con un amigo el pronóstico del tiempo y deciden qué hacer el fin de semana.",
             "apertura": {
-              "coreano": "내일 여행할 거예요.",
-              "romanizacion": "naeil yeohaenghal geoyeyo",
-              "traduccion": "Mañana voy a viajar."
+              "coreano": "내일 날씨가 어떨 것 같아요?",
+              "romanizacion": "naeil nalssiga eotteol geot gatayo?",
+              "traduccion": "¿Cómo crees que estará el clima mañana?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Novedades y descripción",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Te encuentras en un café con una amiga después de varios meses. Cuéntale cómo te va, qué ha cambiado en tu rutina y cómo es una persona nueva de tu trabajo.",
             "apertura": {
               "coreano": "요즘 어떻게 지내요?",
               "romanizacion": "yojeum eotteoke jinaeyo",
               "traduccion": "¿Cómo te va estos días?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

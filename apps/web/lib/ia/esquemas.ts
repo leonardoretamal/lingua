@@ -152,14 +152,13 @@ export const esquemaResultadoRetoIa: z.ZodType<ResultadoRetoIa> = z.object({
   oraciones: z
     .array(
       z.object({
-        indice: z.number().int().min(1),
+        indice: z.number().int().min(1).max(5),
         correcto: z.boolean(),
         puntaje: z.number().int().min(0).max(100),
-        feedback: z.string().min(1),
+        feedback: z.string(),
       }),
     )
-    .min(1)
-    .max(10),
+    .length(5),
   resumen: z.string().min(1),
   puntaje: z.number().int().min(0).max(100),
 })

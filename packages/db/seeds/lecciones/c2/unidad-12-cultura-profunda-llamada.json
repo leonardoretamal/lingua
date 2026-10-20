@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "cultura-profunda-llamada",
-      "titulo": "Llamada: Cultura profunda",
+      "titulo": "Llamada: La despedida con tacto",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cultura profunda",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "La despedida con tacto",
+            "situacion": "Llama a un cliente para comunicar una mala noticia con la fórmula adecuada.",
             "apertura": {
-              "coreano": "조심스럽게 말씀드리자면, 일정이 어려울 것 같습니다.",
-              "romanizacion": "josimseureopge malsseumdeurijamyeon, iljeongi eoryeoul geot gatseumnida",
-              "traduccion": "Si me permite decirlo con cuidado, el calendario parece difícil."
+              "coreano": "조심스럽게 말씀드리자면, 일정을 조금 조정해야 할 것 같습니다.",
+              "romanizacion": "josimseureopge malsseumdeurijamyeon, iljeongeul jogeum jojeonghaeya hal geot gatseumnida.",
+              "traduccion": "Si me permite decirlo con cuidado, creo que habrá que ajustar un poco el calendario."
             },
             "minimoIntercambios": 5
           }

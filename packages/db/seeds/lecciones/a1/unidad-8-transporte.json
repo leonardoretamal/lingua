@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "transporte-1",
-      "titulo": "¿Cómo voy?",
+      "titulo": "Cómo voy",
       "dificultad": 2,
       "orden": 1,
       "tipo": "estandar",
@@ -12,75 +12,78 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "버스로 가요.",
             "romanizacion": "beoseuro gayo.",
             "traduccion": "Voy en bus.",
-            "nota": "(으)로 marca el medio de transporte.",
-            "formalidad": "informal"
-          }
+            "nota": "버스 es bus y -로, en.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "지하철로 가요.",
-            "romanizacion": "jihacheolro gayo.",
+            "romanizacion": "jihacheollo gayo.",
             "traduccion": "Voy en metro.",
             "nota": "지하철 es metro.",
-            "formalidad": "informal"
-          }
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "학교에서 집까지 걸어요.",
             "romanizacion": "hakgyoeseo jipkkaji georeoyo.",
             "traduccion": "Camino de la escuela a casa.",
-            "nota": "에서 marca el origen y 까지 el destino.",
-            "formalidad": "informal"
-          }
+            "nota": "에서 marca el origen y 까지, el destino.",
+            "formalidad": "formal"
+          },
+          "orden": 3
         },
         {
           "tipo": "presentacion",
-          "orden": 4,
           "formality": "formal",
           "payload": {
             "coreano": "여기에서 저기까지 얼마예요?",
             "romanizacion": "yeogieseo jeogikkaji eolmayeyo?",
             "traduccion": "¿Cuánto cuesta de aquí hasta allá?",
-            "nota": "Sirve para preguntar el pasaje.",
+            "nota": "여기 es aquí y 저기, allá.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 5,
           "payload": {
             "coreano": "버스로 가요.",
             "opciones": ["Voy en bus.", "Voy en metro.", "Camino a casa."],
             "indiceCorrecto": 0,
-            "explicacion": "버스 es bus y 로 marca el medio."
-          }
+            "explicacion": "버스 es bus."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
           "payload": {
             "coreano": "학교에서 집까지 걸어요.",
-            "opciones": ["Camino de la escuela a casa.", "Voy en metro.", "¿Cuánto cuesta?"],
+            "opciones": [
+              "Camino de la escuela a casa.",
+              "Voy en bus.",
+              "¿Cuánto cuesta de aquí hasta allá?"
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "에서 y 까지 marcan el trayecto."
-          }
+            "explicacion": "걷다 es caminar."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
           "payload": {
             "pares": [
               {
@@ -92,7 +95,7 @@
               {
                 "id": "p2",
                 "coreano": "지하철로 가요.",
-                "romanizacion": "jihacheolro gayo.",
+                "romanizacion": "jihacheollo gayo.",
                 "espanol": "Voy en metro."
               },
               {
@@ -102,117 +105,109 @@
                 "espanol": "Camino de la escuela a casa."
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
           "payload": {
-            "espanol": "Voy en bus.",
-            "coreano": "버스로 가요.",
-            "romanizacion": "beoseuro gayo.",
-            "pista": "버스 más 로.",
-            "explicacion": "로 marca el medio de transporte."
-          }
+            "espanol": "Voy en metro.",
+            "coreano": "지하철로 가요.",
+            "romanizacion": "jihacheollo gayo.",
+            "pista": "Usa 지하철로."
+          },
+          "orden": 8
         },
         {
           "tipo": "construir-oracion",
-          "orden": 9,
           "payload": {
             "reglaNombre": "Medio y trayecto: (으)로 y 에서 까지",
-            "reglaFormula": "N(으)로 / A에서 B까지",
-            "contexto": "Decir que vas en metro",
-            "palabras": ["지하철로", "가요"],
-            "oracionCorrecta": "지하철로 가요.",
-            "explicacion": "지하철 termina en consonante, así que lleva 으로."
-          }
-        },
-        {
-          "tipo": "completar-hueco",
-          "orden": 10,
-          "payload": {
-            "oracionConHueco": "버스___ 가요.",
-            "traduccion": "Voy en bus.",
-            "respuesta": "로",
-            "explicacion": "Tras vocal se usa 로."
-          }
+            "reglaFormula": "N(으)로 = por o en; A에서 B까지 = de A a B",
+            "contexto": "Decir que vas a la escuela en metro",
+            "palabras": ["지하철로", "학교에", "가요"],
+            "oracionCorrecta": "지하철로 학교에 가요.",
+            "explicacion": "El medio lleva (으)로 y el destino lleva 에."
+          },
+          "orden": 9
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
           "payload": {
             "coreano": "버스로 가요.",
             "romanizacion": "beoseuro gayo.",
             "traduccion": "Voy en bus."
-          }
-        },
-        {
-          "tipo": "dictado",
-          "orden": 12,
-          "payload": {
-            "coreano": "지하철로 가요.",
-            "romanizacion": "jihacheolro gayo.",
-            "traduccion": "Voy en metro."
-          }
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "tema": "Preguntar cómo llegar",
-            "situacion": "Preguntas cómo ir a un lugar y cuánto cuesta.",
+            "tema": "Cómo llegar a un lugar",
+            "situacion": "Preguntas cómo llegar a la escuela.",
             "apertura": {
-              "coreano": "어디에 가세요?",
-              "romanizacion": "eodie gaseyo?",
-              "traduccion": "¿A dónde va?"
+              "coreano": "어떻게 가요?",
+              "romanizacion": "eotteoke gayo?",
+              "traduccion": "¿Cómo voy?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa el medio y el trayecto.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"Voy en metro\"?",
+                "enunciado": "¿Qué significa 버스로 가요?",
                 "tipo": "elegir",
-                "opciones": ["지하철로 가요.", "버스로 가요.", "지하철을 좋아해요."],
-                "respuesta": "지하철로 가요.",
-                "explicacion": "(으)로 marca el medio."
+                "opciones": ["Voy en bus.", "Voy en metro.", "Camino a casa."],
+                "indiceCorrecto": 0,
+                "respuesta": "Voy en bus."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 학교에서 집까지?",
+                "enunciado": "Elige la forma correcta con vocal.",
                 "tipo": "elegir",
-                "opciones": ["De la escuela a casa", "De casa a la escuela", "En la escuela"],
-                "respuesta": "De la escuela a casa",
-                "explicacion": "에서 es origen y 까지 destino."
+                "opciones": ["지하철로 가요.", "지하철으로 가요.", "지하철로 가아요."],
+                "indiceCorrecto": 0,
+                "respuesta": "지하철로 가요."
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"Voy en bus\" en coreano",
+                "enunciado": "Escribe \"Camino de la escuela a casa\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "버스로 가요."
+                "respuesta": "학교에서 집까지 걸어요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 버스___ 가요.",
+                "enunciado": "Completa: 여기___ 저기까지 얼마예요?",
                 "tipo": "escribir",
-                "respuesta": "로"
+                "respuesta": "에서"
               },
               {
                 "id": "p5",
-                "enunciado": "¿Qué partícula marca el destino del trayecto?",
+                "enunciado": "¿Qué significa 지하철?",
                 "tipo": "elegir",
-                "opciones": ["까지", "에서", "로"],
-                "respuesta": "까지",
-                "explicacion": "까지 significa hasta."
+                "opciones": ["Metro.", "Bus.", "Escuela."],
+                "indiceCorrecto": 0,
+                "respuesta": "Metro."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Para invitar a probarse la ropa dices:",
+                "tipo": "elegir",
+                "opciones": ["이 옷을 입어 보세요.", "이거 먹어 보세요.", "한국에 가 봤어요?"],
+                "indiceCorrecto": 0,
+                "respuesta": "이 옷을 입어 보세요.",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     },
@@ -226,211 +221,202 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "밥을 먹으러 가요.",
             "romanizacion": "babeul meogeureo gayo.",
             "traduccion": "Voy a comer.",
-            "nota": "-(으)러 marca el propósito del movimiento.",
-            "formalidad": "informal"
-          }
+            "nota": "-으러 indica el propósito.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "친구를 만나러 가요.",
             "romanizacion": "chingureul mannareo gayo.",
             "traduccion": "Voy a encontrarme con un amigo.",
-            "nota": "만나다 toma -러 porque termina en vocal.",
-            "formalidad": "informal"
-          }
+            "nota": "만나다 toma 만나러.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "물을 사러 가요.",
             "romanizacion": "mureul sareo gayo.",
             "traduccion": "Voy a comprar agua.",
             "nota": "사다 es comprar.",
-            "formalidad": "informal"
-          }
+            "formalidad": "formal"
+          },
+          "orden": 3
         },
         {
           "tipo": "presentacion",
-          "orden": 4,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "영화를 보러 왔어요.",
             "romanizacion": "yeonghwareul boreo wasseoyo.",
             "traduccion": "Vine a ver una película.",
-            "nota": "Con 오다 indica venir a hacer algo.",
-            "formalidad": "informal"
-          }
+            "nota": "오다 es venir y 왔어요, vine.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 5,
           "payload": {
             "coreano": "밥을 먹으러 가요.",
             "opciones": ["Voy a comer.", "Voy a comprar agua.", "Vine a ver una película."],
             "indiceCorrecto": 0,
-            "explicacion": "먹으러 marca el propósito."
-          }
+            "explicacion": "먹으러 indica el propósito de comer."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
           "payload": {
             "coreano": "물을 사러 가요.",
-            "opciones": ["Voy a comprar agua.", "Voy a comer.", "Voy a ver a un amigo."],
+            "opciones": ["Voy a comprar agua.", "Voy a comer.", "Voy a encontrarme con un amigo."],
             "indiceCorrecto": 0,
             "explicacion": "사러 viene de 사다, comprar."
-          }
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "밥을 먹으러 가요.",
-                "romanizacion": "babeul meogeureo gayo.",
+                "coreano": "먹으러 가요.",
+                "romanizacion": "meogeureo gayo.",
                 "espanol": "Voy a comer."
               },
               {
                 "id": "p2",
-                "coreano": "친구를 만나러 가요.",
-                "romanizacion": "chingureul mannareo gayo.",
+                "coreano": "만나러 가요.",
+                "romanizacion": "mannareo gayo.",
                 "espanol": "Voy a encontrarme con un amigo."
               },
               {
                 "id": "p3",
-                "coreano": "물을 사러 가요.",
-                "romanizacion": "mureul sareo gayo.",
-                "espanol": "Voy a comprar agua."
+                "coreano": "사러 가요.",
+                "romanizacion": "sareo gayo.",
+                "espanol": "Voy a comprar."
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
           "payload": {
-            "espanol": "Voy a comprar agua.",
-            "coreano": "물을 사러 가요.",
-            "romanizacion": "mureul sareo gayo.",
-            "pista": "사다 más -러 가요.",
-            "explicacion": "El propósito se marca con -(으)러."
-          }
+            "espanol": "Voy a comer.",
+            "coreano": "밥을 먹으러 가요.",
+            "romanizacion": "babeul meogeureo gayo.",
+            "pista": "Usa 먹으러."
+          },
+          "orden": 8
         },
         {
           "tipo": "construir-oracion",
-          "orden": 9,
           "payload": {
             "reglaNombre": "Ir a hacer algo: -(으)러 가다",
-            "reglaFormula": "raíz + -(으)러 가다",
-            "contexto": "Decir que vas a encontrarte con un amigo",
-            "palabras": ["친구를", "만나러", "가요"],
-            "oracionCorrecta": "친구를 만나러 가요.",
-            "explicacion": "만나다 termina en vocal, así que lleva 러."
-          }
-        },
-        {
-          "tipo": "completar-hueco",
-          "orden": 10,
-          "payload": {
-            "oracionConHueco": "밥을 먹___ 가요.",
-            "traduccion": "Voy a comer.",
-            "respuesta": "으러",
-            "explicacion": "먹다 termina en consonante, así que lleva 으러."
-          }
+            "reglaFormula": "raíz del verbo + -(으)러 가다 / 오다",
+            "contexto": "Decir que viniste a comprar agua",
+            "palabras": ["물을", "사러", "왔어요"],
+            "oracionCorrecta": "물을 사러 왔어요.",
+            "explicacion": "El verbo 사다 toma 사러 y el final es 왔어요."
+          },
+          "orden": 9
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
-          "payload": {
-            "coreano": "밥을 먹으러 가요.",
-            "romanizacion": "babeul meogeureo gayo.",
-            "traduccion": "Voy a comer."
-          }
-        },
-        {
-          "tipo": "dictado",
-          "orden": 12,
           "payload": {
             "coreano": "물을 사러 가요.",
             "romanizacion": "mureul sareo gayo.",
             "traduccion": "Voy a comprar agua."
-          }
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "tema": "Planes del día",
-            "situacion": "Cuentas a dónde vas y para qué.",
+            "tema": "Para qué vas a un lugar",
+            "situacion": "Un amigo te pregunta para qué vas al centro.",
             "apertura": {
-              "coreano": "지금 어디에 가요?",
-              "romanizacion": "jigeum eodie gayo?",
-              "traduccion": "¿A dónde va ahora?"
+              "coreano": "어디에 가요?",
+              "romanizacion": "eodie gayo?",
+              "traduccion": "¿Adónde vas?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa cómo expresar el propósito.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"Voy a comer\"?",
+                "enunciado": "¿Qué significa 물을 사러 가요?",
                 "tipo": "elegir",
-                "opciones": ["밥을 먹으러 가요.", "밥을 먹어요.", "밥을 먹었어요."],
-                "respuesta": "밥을 먹으러 가요.",
-                "explicacion": "-(으)러 marca el propósito."
+                "opciones": ["Voy a comprar agua.", "Voy a comer.", "Vine a ver una película."],
+                "indiceCorrecto": 0,
+                "respuesta": "Voy a comprar agua."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 물을 사러 가요?",
+                "enunciado": "Elige la forma correcta.",
                 "tipo": "elegir",
-                "opciones": ["Voy a comprar agua.", "Voy a beber agua.", "Vine a comer."],
-                "respuesta": "Voy a comprar agua.",
-                "explicacion": "사러 viene de 사다."
-              },
-              {
-                "id": "p3",
-                "enunciado": "Escribe \"Voy a encontrarme con un amigo\" en coreano",
-                "tipo": "escribir",
+                "opciones": [
+                  "친구를 만나러 가요.",
+                  "친구를 만나으러 가요.",
+                  "친구를 만나러 가아요."
+                ],
+                "indiceCorrecto": 0,
                 "respuesta": "친구를 만나러 가요."
               },
               {
-                "id": "p4",
-                "enunciado": "Completa la frase: 밥을 먹___ 가요.",
+                "id": "p3",
+                "enunciado": "Escribe \"Voy a comer\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "으러"
+                "respuesta": "밥을 먹으러 가요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa: 영화를 ___ 왔어요.",
+                "tipo": "escribir",
+                "respuesta": "보러"
               },
               {
                 "id": "p5",
-                "enunciado": "¿Qué significa 영화를 보러 왔어요?",
+                "enunciado": "¿Qué significa 물?",
                 "tipo": "elegir",
-                "opciones": [
-                  "Vine a ver una película.",
-                  "Voy a ver una película.",
-                  "Vi una película."
-                ],
-                "respuesta": "Vine a ver una película.",
-                "explicacion": "와요 indica venir a hacer algo."
+                "opciones": ["Agua.", "Comida.", "Película."],
+                "indiceCorrecto": 0,
+                "respuesta": "Agua."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Para decir que vas en metro dices:",
+                "tipo": "elegir",
+                "opciones": ["지하철로 가요.", "버스로 가요.", "물을 사러 가요."],
+                "indiceCorrecto": 0,
+                "respuesta": "지하철로 가요.",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     }

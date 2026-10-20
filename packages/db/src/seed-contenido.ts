@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { and, eq, inArray, sql } from 'drizzle-orm'
@@ -36,8 +36,64 @@ function subdirectorios(directorio: URL): URL[] {
     .map((entrada) => pathToFileURL(join(ruta, entrada.name)))
 }
 
-function archivosJsonDeNiveles(directorio: URL): URL[] {
-  return subdirectorios(directorio).flatMap((nivel) => archivosJson(nivel))
+const NIVELES_CONTENIDO = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const
+type NivelContenido = (typeof NIVELES_CONTENIDO)[number]
+
+function esNivelContenido(valor: string): valor is NivelContenido {
+  return (NIVELES_CONTENIDO as readonly string[]).includes(valor)
+}
+
+// SEED_NIVELES permite sembrar solo algunos niveles, por ejemplo A0,A1.
+// Sin la variable se conserva el comportamiento anterior: se leen todos.
+function nivelesDeSemilla(): Set<NivelContenido> | null {
+  const valor = process.env.SEED_NIVELES?.trim()
+
+  if (!valor) {
+    return null
+  }
+
+  const niveles = new Set<NivelContenido>()
+  const invalidos: string[] = []
+
+  for (const parte of valor.split(',')) {
+    const nivel = parte.trim().toUpperCase()
+
+    if (nivel.length === 0) {
+      continue
+    }
+
+    if (esNivelContenido(nivel)) {
+      niveles.add(nivel)
+    } else {
+      invalidos.push(parte.trim())
+    }
+  }
+
+  if (invalidos.length > 0) {
+    throw new Error(
+      `SEED_NIVELES contiene niveles desconocidos: ${invalidos.join(', ')}. Usa A0, A1, A2, B1, B2, C1 o C2`,
+    )
+  }
+
+  if (niveles.size === 0) {
+    throw new Error('SEED_NIVELES no contiene ningún nivel válido')
+  }
+
+  return niveles
+}
+
+function archivosJsonDeNiveles(directorio: URL, niveles: Set<NivelContenido> | null): URL[] {
+  return subdirectorios(directorio)
+    .filter((nivel) => {
+      if (!niveles) {
+        return true
+      }
+
+      const nombre = basename(fileURLToPath(nivel)).toUpperCase()
+
+      return esNivelContenido(nombre) && niveles.has(nombre)
+    })
+    .flatMap((nivel) => archivosJson(nivel))
 }
 
 type FormalidadEjercicio = 'formal' | 'informal' | 'a_mayor' | 'a_amigo'
@@ -84,14 +140,21 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
 
   // La validacion Zod de todos los JSON ocurre antes de escribir, igual que antes
   // pero por adelantado: si un archivo trae datos invalidos no se escribe nada.
-  const reglas = archivosJsonDeNiveles(new URL('../seeds/gramatica', import.meta.url)).map((ruta) =>
-    leerJson(ruta, esquemaReglaContenido),
+  const niveles = nivelesDeSemilla()
+
+  if (niveles) {
+    console.log(`Sembrando solo los niveles: ${[...niveles].join(', ')}`)
+  }
+
+  const reglas = archivosJsonDeNiveles(new URL('../seeds/gramatica', import.meta.url), niveles).map(
+    (ruta) => leerJson(ruta, esquemaReglaContenido),
   )
-  const cursos = archivosJson(new URL('../seeds/cursos', import.meta.url)).map((ruta) =>
-    leerJson(ruta, esquemaCursoContenido),
-  )
+  const cursos = archivosJson(new URL('../seeds/cursos', import.meta.url))
+    .map((ruta) => leerJson(ruta, esquemaCursoContenido))
+    .filter((curso) => !niveles || niveles.has(curso.targetLevel))
   const archivosLecciones = archivosJsonDeNiveles(
     new URL('../seeds/lecciones', import.meta.url),
+    niveles,
   ).map((ruta) => leerJson(ruta, esquemaLeccionesContenido))
 
   // Lote 1: reglas gramaticales con la misma clave de upsert (slug) y los mismos
@@ -363,6 +426,32 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
   // Lote 4: ejercicios y enlaces de gramatica. Los ids de ejercicios se
   // conservan por (lessonId, orden) como antes, para no romper las tarjetas de
   // repaso; solo se escribe lo que cambio respecto a la base.
+  type ValoresEjercicioSemilla = {
+    lessonId: string
+    cefrLevel: 'A0' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+    tipo:
+      | 'presentacion'
+      | 'escuchar-elegir'
+      | 'leer-elegir'
+      | 'ordenar-palabras'
+      | 'emparejar'
+      | 'escribir-coreano'
+      | 'completar-hueco'
+      | 'pronunciar'
+      | 'dictado'
+      | 'conversacion'
+      | 'test-mixto'
+      | 'construir-oracion'
+      | 'detectar-error'
+      | 'lectura'
+      | 'gramatica'
+      | 'llamada'
+    formality: FormalidadEjercicio | null
+    difficulty: number
+    orden: number
+    payload: Record<string, unknown>
+  }
+
   await baseDeDatos.transaction(async (tx) => {
     const idsLecciones = [...idPorLeccion.values()]
 
@@ -393,31 +482,8 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
       ]),
     )
     const ordenesDeseados = new Map<string, Set<number>>()
-    const paraInsertar: {
-      lessonId: string
-      cefrLevel: 'A0' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
-      tipo:
-        | 'presentacion'
-        | 'escuchar-elegir'
-        | 'leer-elegir'
-        | 'ordenar-palabras'
-        | 'emparejar'
-        | 'escribir-coreano'
-        | 'completar-hueco'
-        | 'pronunciar'
-        | 'dictado'
-        | 'conversacion'
-        | 'test-mixto'
-        | 'construir-oracion'
-        | 'detectar-error'
-        | 'lectura'
-        | 'gramatica'
-        | 'llamada'
-      formality: FormalidadEjercicio | null
-      difficulty: number
-      orden: number
-      payload: Record<string, unknown>
-    }[] = []
+    const paraInsertar: ValoresEjercicioSemilla[] = []
+    const paraActualizar: (ValoresEjercicioSemilla & { id: string })[] = []
 
     for (const [claveLeccion, deseados] of ejerciciosDeseados) {
       const idLeccion = idPorLeccion.get(claveLeccion)
@@ -443,13 +509,42 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
         const huellaDeseada = `${idLeccion}|${ejercicio.cefrLevel}|${ejercicio.tipo}|${String(ejercicio.formality)}|${ejercicio.difficulty}|${ejercicio.orden}|${cadenaEstable(ejercicio.payload)}`
 
         if (huellaPorOrden.get(claveOrden) !== huellaDeseada) {
-          await tx.update(exercises).set(valores).where(eq(exercises.id, existente))
+          paraActualizar.push({ id: existente, ...valores })
         }
       }
     }
 
     if (paraInsertar.length > 0) {
       await tx.insert(exercises).values(paraInsertar)
+    }
+
+    // Las actualizaciones se agrupan en lotes con un upsert por id. Antes se
+    // hacia un update por ejercicio, lo que multiplicaba la latencia de red.
+    const TAMANO_LOTE_EJERCICIOS = 200
+
+    for (
+      let inicioLote = 0;
+      inicioLote < paraActualizar.length;
+      inicioLote += TAMANO_LOTE_EJERCICIOS
+    ) {
+      const lote = paraActualizar.slice(inicioLote, inicioLote + TAMANO_LOTE_EJERCICIOS)
+
+      await tx
+        .insert(exercises)
+        .values(lote)
+        .onConflictDoUpdate({
+          target: exercises.id,
+          set: {
+            lessonId: sql`excluded.lesson_id`,
+            cefrLevel: sql`excluded.cefr_level`,
+            tipo: sql`excluded.tipo`,
+            formality: sql`excluded.formality`,
+            difficulty: sql`excluded.difficulty`,
+            orden: sql`excluded.orden`,
+            payload: sql`excluded.payload`,
+            updatedAt: new Date(),
+          },
+        })
     }
 
     // Como antes, solo se borran ejercicios sobrantes de lecciones presentes en

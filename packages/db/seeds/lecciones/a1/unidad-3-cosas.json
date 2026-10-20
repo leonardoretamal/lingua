@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "cosas-1",
-      "titulo": "¿Qué es esto?",
+      "titulo": "Qué es esto",
       "dificultad": 1,
       "orden": 1,
       "tipo": "estandar",
@@ -12,7 +12,6 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
             "coreano": "이거 뭐예요?",
@@ -20,185 +19,189 @@
             "traduccion": "¿Qué es esto?",
             "nota": "이거 señala algo cerca de ti.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그거 주세요.",
+            "romanizacion": "geugeo juseyo.",
+            "traduccion": "Deme eso, por favor.",
+            "nota": "그거 señala algo cerca de la otra persona.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
           "formality": "formal",
           "payload": {
             "coreano": "저거는 뭐예요?",
             "romanizacion": "jeogeoneun mwoyeyo?",
             "traduccion": "¿Qué es aquello?",
-            "nota": "저거 señala algo lejos de ti y de la otra persona.",
+            "nota": "저거 señala algo lejos de los dos.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 3
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
             "coreano": "이거는 책이에요.",
             "romanizacion": "igeoneun chaegieyo.",
             "traduccion": "Esto es un libro.",
-            "nota": "책 es libro. 이에요 indica qué es algo.",
+            "nota": "책 es libro.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
           "payload": {
             "coreano": "이거 뭐예요?",
-            "opciones": ["¿Qué es esto?", "¿Dónde está el baño?", "¿Cuánto cuesta?"],
+            "opciones": ["¿Qué es esto?", "Deme eso.", "¿Qué es aquello?"],
             "indiceCorrecto": 0,
-            "explicacion": "뭐예요 significa qué es."
-          }
+            "explicacion": "이거 es esto."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
           "payload": {
-            "coreano": "저거는 뭐예요?",
-            "opciones": ["¿Qué es aquello?", "Esto es un libro.", "Deme eso, por favor."],
+            "coreano": "이거는 책이에요.",
+            "opciones": ["Esto es un libro.", "Eso es un libro.", "¿Qué es esto?"],
             "indiceCorrecto": 0,
-            "explicacion": "저거 señala algo lejano."
-          }
+            "explicacion": "책 es libro y 이거는, esto."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "이거 뭐예요?",
-                "romanizacion": "igeo mwoyeyo?",
-                "espanol": "¿Qué es esto?"
+                "coreano": "이거",
+                "romanizacion": "igeo",
+                "espanol": "esto"
               },
               {
                 "id": "p2",
-                "coreano": "저거는 뭐예요?",
-                "romanizacion": "jeogeoneun mwoyeyo?",
-                "espanol": "¿Qué es aquello?"
+                "coreano": "그거",
+                "romanizacion": "geugeo",
+                "espanol": "eso"
               },
               {
                 "id": "p3",
-                "coreano": "이거는 책이에요.",
-                "romanizacion": "igeoneun chaegieyo.",
-                "espanol": "Esto es un libro."
+                "coreano": "저거",
+                "romanizacion": "jeogeo",
+                "espanol": "aquello"
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 7,
           "payload": {
             "espanol": "¿Qué es esto?",
             "coreano": "이거 뭐예요?",
             "romanizacion": "igeo mwoyeyo?",
-            "pista": "Usa 이거 y 뭐예요.",
-            "explicacion": "이거 es esto y 뭐예요 es qué es."
-          }
-        },
-        {
-          "tipo": "completar-hueco",
-          "orden": 8,
-          "payload": {
-            "oracionConHueco": "이거 ___?",
-            "traduccion": "¿Qué es esto?",
-            "respuesta": "뭐예요",
-            "explicacion": "뭐예요 es la forma cortés de preguntar qué es algo."
-          }
+            "pista": "Usa 이거 y 뭐예요."
+          },
+          "orden": 8
         },
         {
           "tipo": "ordenar-palabras",
-          "orden": 9,
           "payload": {
-            "traduccion": "¿Qué es aquello?",
-            "palabras": ["저거는", "뭐예요?"],
-            "oracionCorrecta": "저거는 뭐예요?",
-            "explicacion": "Primero el demostrativo con la partícula 는 y luego la pregunta."
-          }
+            "traduccion": "Esto es un libro.",
+            "palabras": ["이거는", "책이에요"],
+            "oracionCorrecta": "이거는 책이에요.",
+            "explicacion": "El orden es el demostrativo y luego la descripción."
+          },
+          "orden": 9
         },
         {
           "tipo": "pronunciar",
-          "orden": 10,
           "payload": {
             "coreano": "이거 뭐예요?",
             "romanizacion": "igeo mwoyeyo?",
             "traduccion": "¿Qué es esto?"
-          }
-        },
-        {
-          "tipo": "dictado",
-          "orden": 11,
-          "payload": {
-            "coreano": "이거는 책이에요.",
-            "romanizacion": "igeoneun chaegieyo.",
-            "traduccion": "Esto es un libro."
-          }
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 12,
+          "formality": "formal",
           "payload": {
-            "tema": "Preguntar qué es algo",
-            "situacion": "Estás en una tienda y señalas un objeto para saber qué es.",
+            "tema": "Preguntar por objetos",
+            "situacion": "Estás en una tienda y señalas objetos.",
             "apertura": {
-              "coreano": "이거요? 이거는 한국 책이에요.",
-              "romanizacion": "igeoyo? igeoneun hanguk chaegieyo.",
-              "traduccion": "¿Esto? Esto es un libro coreano."
+              "coreano": "이거 뭐예요?",
+              "romanizacion": "igeo mwoyeyo?",
+              "traduccion": "¿Qué es esto?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa los demostrativos de esta lección.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo preguntas \"¿Qué es esto?\"",
+                "enunciado": "¿Qué significa 이거?",
                 "tipo": "elegir",
-                "opciones": ["이거 뭐예요?", "저거는 뭐예요?", "이거는 책이에요."],
-                "respuesta": "이거 뭐예요?",
-                "explicacion": "이거 señala algo cerca de ti."
+                "opciones": ["Esto.", "Eso.", "Aquello."],
+                "indiceCorrecto": 0,
+                "respuesta": "Esto."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 저거는 뭐예요?",
+                "enunciado": "Elige la palabra para algo lejos de los dos.",
                 "tipo": "elegir",
-                "opciones": ["¿Qué es aquello?", "¿Qué es esto?", "Esto es un libro."],
-                "respuesta": "¿Qué es aquello?",
-                "explicacion": "저거 señala algo lejano."
+                "opciones": ["저거", "이거", "그거"],
+                "indiceCorrecto": 0,
+                "respuesta": "저거"
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"Esto es un libro\" en coreano",
+                "enunciado": "Escribe \"¿Qué es aquello?\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "이거는 책이에요."
+                "respuesta": "저거는 뭐예요?"
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 이거 ___?",
+                "enunciado": "Completa: 이거는 ___이에요. (libro)",
                 "tipo": "escribir",
-                "respuesta": "뭐예요"
+                "respuesta": "책"
               },
               {
                 "id": "p5",
-                "enunciado": "Para señalar algo cerca de la persona con quien hablas dices:",
+                "enunciado": "¿Qué dices para pedir algo que está cerca de la otra persona?",
                 "tipo": "elegir",
-                "opciones": ["그거", "이거", "저거"],
-                "respuesta": "그거",
-                "explicacion": "그거 es lo que está cerca del oyente."
+                "opciones": ["그거 주세요.", "이거 주세요.", "저거 주세요."],
+                "indiceCorrecto": 0,
+                "respuesta": "그거 주세요."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Para preguntar el nombre con respeto dices:",
+                "tipo": "elegir",
+                "opciones": ["성함이 어떻게 되세요?", "이름이 뭐예요?", "이거 뭐예요?"],
+                "indiceCorrecto": 0,
+                "respuesta": "성함이 어떻게 되세요?",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     },
@@ -212,199 +215,196 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
             "coreano": "시간이 있어요?",
             "romanizacion": "sigani isseoyo?",
             "traduccion": "¿Tiene tiempo?",
-            "nota": "있어요 expresa que algo existe o que lo tienes.",
+            "nota": "시간 es tiempo.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
             "coreano": "시간이 없어요.",
-            "romanizacion": "sigani eopsseoyo.",
+            "romanizacion": "sigani eopseoyo.",
             "traduccion": "No tengo tiempo.",
-            "nota": "없어요 es lo contrario de 있어요.",
+            "nota": "없어요 es la negación de 있어요.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
             "coreano": "물이 있어요.",
             "romanizacion": "muri isseoyo.",
             "traduccion": "Hay agua.",
-            "nota": "이 después de consonante, 가 después de vocal.",
+            "nota": "물 es agua.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "친구가 없어요.",
+            "romanizacion": "chinguga eopseoyo.",
+            "traduccion": "No tengo amigos.",
+            "nota": "친구 es amigo.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
           "payload": {
             "coreano": "시간이 없어요.",
-            "opciones": ["No tengo tiempo.", "¿Tiene tiempo?", "Hay agua."],
+            "opciones": ["No tengo tiempo.", "Tengo tiempo.", "Hay agua."],
             "indiceCorrecto": 0,
-            "explicacion": "없어요 significa que no hay o no tienes."
-          }
+            "explicacion": "없어요 indica que no hay o no tienes."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
           "payload": {
             "coreano": "물이 있어요.",
-            "opciones": ["Hay agua.", "No tengo tiempo.", "Tengo una pregunta."],
+            "opciones": ["Hay agua.", "No hay agua.", "No tengo amigos."],
             "indiceCorrecto": 0,
-            "explicacion": "물 es agua y 있어요 indica que existe."
-          }
+            "explicacion": "있어요 indica existencia o posesión."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "시간이 있어요?",
-                "romanizacion": "sigani isseoyo?",
-                "espanol": "¿Tiene tiempo?"
+                "coreano": "시간이 있어요.",
+                "romanizacion": "sigani isseoyo.",
+                "espanol": "Tengo tiempo."
               },
               {
                 "id": "p2",
                 "coreano": "시간이 없어요.",
-                "romanizacion": "sigani eopsseoyo.",
+                "romanizacion": "sigani eopseoyo.",
                 "espanol": "No tengo tiempo."
               },
               {
                 "id": "p3",
-                "coreano": "물이 있어요.",
-                "romanizacion": "muri isseoyo.",
-                "espanol": "Hay agua."
+                "coreano": "친구가 없어요.",
+                "romanizacion": "chinguga eopseoyo.",
+                "espanol": "No tengo amigos."
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 7,
           "payload": {
             "espanol": "No tengo tiempo.",
             "coreano": "시간이 없어요.",
-            "romanizacion": "sigani eopsseoyo.",
-            "pista": "Empieza con 시간이 y usa el verbo de no existencia.",
-            "explicacion": "없어요 niega la existencia o la posesión."
-          }
-        },
-        {
-          "tipo": "construir-oracion",
-          "orden": 8,
-          "payload": {
-            "reglaNombre": "Existencia y posesión: 있어요 / 없어요",
-            "reglaFormula": "N이/가 있어요 / 없어요",
-            "contexto": "Decir que hay agua",
-            "palabras": ["물이", "있어요"],
-            "oracionCorrecta": "물이 있어요.",
-            "explicacion": "물 termina en consonante, así que lleva 이."
-          }
+            "romanizacion": "sigani eopseoyo.",
+            "pista": "Usa 시간이 y 없어요."
+          },
+          "orden": 8
         },
         {
           "tipo": "completar-hueco",
-          "orden": 9,
           "payload": {
-            "oracionConHueco": "시간이 ___.",
-            "traduccion": "No tengo tiempo.",
-            "respuesta": "없어요",
-            "explicacion": "없어요 es no hay o no tengo."
-          }
+            "oracionConHueco": "물이 ___.",
+            "traduccion": "Hay agua.",
+            "respuesta": "있어요",
+            "explicacion": "있어요 indica que hay."
+          },
+          "orden": 9
         },
         {
           "tipo": "pronunciar",
-          "orden": 10,
           "payload": {
             "coreano": "시간이 없어요.",
-            "romanizacion": "sigani eopsseoyo.",
+            "romanizacion": "sigani eopseoyo.",
             "traduccion": "No tengo tiempo."
-          }
-        },
-        {
-          "tipo": "dictado",
-          "orden": 11,
-          "payload": {
-            "coreano": "시간이 있어요?",
-            "romanizacion": "sigani isseoyo?",
-            "traduccion": "¿Tiene tiempo?"
-          }
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 12,
+          "formality": "formal",
           "payload": {
-            "tema": "Preguntar si hay algo",
-            "situacion": "Quieres saber si hay tiempo o si hay algún objeto disponible.",
+            "tema": "Tener o no tener",
+            "situacion": "Un amigo te invita a salir y le dices si tienes tiempo.",
             "apertura": {
-              "coreano": "네, 무슨 일이세요?",
-              "romanizacion": "ne, museun iriseyo?",
-              "traduccion": "Sí, ¿qué necesita?"
+              "coreano": "시간이 있어요?",
+              "romanizacion": "sigani isseoyo?",
+              "traduccion": "¿Tienes tiempo?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa 있어요 y 없어요.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo se dice \"No tengo tiempo\"?",
+                "enunciado": "¿Qué significa 시간이 있어요?",
                 "tipo": "elegir",
-                "opciones": ["시간이 없어요.", "시간이 있어요?", "물이 있어요."],
-                "respuesta": "시간이 없어요.",
-                "explicacion": "없어요 indica que no hay o no tienes."
+                "opciones": ["Tengo tiempo.", "No tengo tiempo.", "Hay agua."],
+                "indiceCorrecto": 0,
+                "respuesta": "Tengo tiempo."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 물이 있어요?",
+                "enunciado": "Elige la negación correcta de 있어요.",
                 "tipo": "elegir",
-                "opciones": ["Hay agua.", "No tengo tiempo.", "¿Tiene tiempo?"],
-                "respuesta": "Hay agua.",
-                "explicacion": "물 es agua y 있어요 indica existencia."
-              },
-              {
-                "id": "p3",
-                "enunciado": "Escribe \"Hay agua\" en coreano",
-                "tipo": "escribir",
-                "respuesta": "물이 있어요."
-              },
-              {
-                "id": "p4",
-                "enunciado": "Completa la frase: 시간이 ___.",
-                "tipo": "escribir",
+                "opciones": ["없어요", "안 있어요", "아니에요"],
+                "indiceCorrecto": 0,
                 "respuesta": "없어요"
               },
               {
+                "id": "p3",
+                "enunciado": "Escribe \"No tengo amigos\" en coreano.",
+                "tipo": "escribir",
+                "respuesta": "친구가 없어요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa: 물이 ___. (hay)",
+                "tipo": "escribir",
+                "respuesta": "있어요"
+              },
+              {
                 "id": "p5",
-                "enunciado": "¿Qué partícula lleva 친구 en 친구가 없어요?",
+                "enunciado": "¿Qué significa 물?",
                 "tipo": "elegir",
-                "opciones": [
-                  "가, porque termina en vocal",
-                  "이, porque termina en consonante",
-                  "는, porque es el tema"
-                ],
-                "respuesta": "가, porque termina en vocal",
-                "explicacion": "Tras vocal se usa 가 y tras consonante, 이."
+                "opciones": ["Agua.", "Tiempo.", "Amigo."],
+                "indiceCorrecto": 0,
+                "respuesta": "Agua."
+              },
+              {
+                "id": "p6",
+                "enunciado": "¿Cómo preguntas \"qué es esto\"?",
+                "tipo": "elegir",
+                "opciones": ["이거 뭐예요?", "시간이 있어요?", "물이 있어요?"],
+                "indiceCorrecto": 0,
+                "respuesta": "이거 뭐예요?",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     }

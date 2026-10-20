@@ -15,11 +15,11 @@
           "formality": "formal",
           "payload": {
             "tema": "Diferencias culturales",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "situacion": "Una amiga extranjera te llama porque tuvo un malentendido cultural con una familia coreana. Explícale el contexto y cómo se puede interpretar la situación.",
             "apertura": {
-              "coreano": "고기는 안 먹지만 생선은 먹어요.",
-              "romanizacion": "gogineun an meokjiman saengseoneun meogeoyo",
-              "traduccion": "No como carne, pero pescado sí."
+              "coreano": "여보세요, 오늘 이상한 일이 있었어요.",
+              "romanizacion": "yeoboseyo, oneul isanghan iri isseosseoyo",
+              "traduccion": "Hola, hoy me pasó algo extraño."
             },
             "minimoIntercambios": 5
           }

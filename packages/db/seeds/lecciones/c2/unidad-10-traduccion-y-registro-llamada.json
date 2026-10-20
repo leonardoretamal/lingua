@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "traduccion-y-registro-llamada",
-      "titulo": "Llamada: Traducción y registro",
+      "titulo": "Llamada: La contraoferta",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Traducción y registro",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "La contraoferta",
+            "situacion": "Llama a un proveedor para presentar una contraoferta sin cerrar la relación.",
             "apertura": {
-              "coreano": "그렇게 하시면 저희도 맞춰 드릴 수 있습니다.",
-              "romanizacion": "geureoke hasimyeon jeohuido matchwo deuril su itseumnida",
-              "traduccion": "Si lo hacen así, nosotros también podemos ajustarnos."
+              "coreano": "제안은 이해했지만, 예산 안에서 조정이 가능할까요?",
+              "romanizacion": "je-aneun ihaehaetjiman, yesan aneseo jojeongi ganeunghalkkayo?",
+              "traduccion": "Entiendo la propuesta, pero ¿sería posible ajustarla dentro del presupuesto?"
             },
             "minimoIntercambios": 5
           }

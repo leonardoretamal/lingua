@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "economia-y-sociedad-llamada",
-      "titulo": "Llamada: Economía y sociedad",
+      "titulo": "Llamada: El contrato de trabajo",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Economía y sociedad",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "Negociar condiciones laborales justas",
+            "situacion": "Una amiga te llama porque le ofrecieron un trabajo con un contrato temporal. Quiere saber qué condiciones debería exigir.",
             "apertura": {
-              "coreano": "경제가 좋아지기는 했어요.",
-              "romanizacion": "gyeongjega joajigineun haesseoyo",
-              "traduccion": "La economía mejoró, sí (pero...)."
+              "coreano": "계약 조건이 불안정한데, 어떤 일이든지 시작해 보는 게 좋을까?",
+              "romanizacion": "gyeyak jogeoni buranjeonghande, eotteon irideunji sijakae boneun ge joeulkka?",
+              "traduccion": "Las condiciones del contrato son inestables. ¿Será bueno empezar con cualquier trabajo?"
             },
             "minimoIntercambios": 5
           }

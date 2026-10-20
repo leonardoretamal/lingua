@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "economia-y-sociedad-chat",
-      "titulo": "Chat: Economía y sociedad",
+      "titulo": "Chat: La recuperación que no se siente",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Economía y sociedad",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Indicadores económicos frente a la vida cotidiana",
+            "situacion": "En un programa de radio, dos invitados discuten si la economía realmente mejoró. Uno cita cifras y el otro habla de los precios del barrio.",
             "apertura": {
-              "coreano": "경제가 좋아지기는 했어요.",
-              "romanizacion": "gyeongjega joajigineun haesseoyo",
-              "traduccion": "La economía mejoró, sí (pero...)."
+              "coreano": "경제가 좋아지기는 했지만 물가 때문에 체감은 아직이라는 의견이 많습니다.",
+              "romanizacion": "gyeongjega joajigineun haetjiman mulga ttaemune chegameun ajik iraneun uigyeoni manheumnida",
+              "traduccion": "Muchos opinan que la economía sí mejoró, pero que por los precios todavía no se siente."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

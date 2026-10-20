@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "palabras-que-cambian-chat",
-      "titulo": "Chat: Palabras que nacen y mueren",
+      "titulo": "Chat: Palabras que nacen y desaparecen",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Palabras que nacen y mueren",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Neologismos, diccionarios y prejuicios sobre el habla joven",
+            "situacion": "Dos personas discuten si las palabras nuevas empobrecen la lengua o la mantienen viva. Uno cita fuentes y el otro habla desde su experiencia.",
             "apertura": {
-              "coreano": "뉴스에 따르면 내일 비가 온다고 합니다.",
-              "romanizacion": "nyuseue ttareumyeon naeil biga ondago hamnida",
-              "traduccion": "Según las noticias, mañana lloverá."
+              "coreano": "국립국어원에 따르면 모든 신조어가 사전에 실리는 것은 아니라고 해요.",
+              "romanizacion": "gungnipgugeowone ttareumyeon modeun sinjoeoga sajeone sillineun geoseun anirago haeyo",
+              "traduccion": "Según el Instituto Nacional de la Lengua Coreana, no todos los neologismos entran en el diccionario."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

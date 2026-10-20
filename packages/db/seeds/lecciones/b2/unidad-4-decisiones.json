@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "한국어를 배우기 위해서 공부해요.",
-            "romanizacion": "hangugeoreul baeugi wihaeseo gongbuhaeyo",
-            "traduccion": "Estudio para aprender coreano.",
-            "nota": "-기 위해서 = con el fin de.",
+            "coreano": "한국어 시험에 합격하기 위해서 매일 공부해요.",
+            "romanizacion": "hangugeo siheome hapgyeokhagi wihaeseo maeil gongbuhaeyo",
+            "traduccion": "Para aprobar el examen de coreano, estudio todos los días.",
+            "nota": "-기 위해서 expresa el propósito de una acción.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "건강을 위해서 운동해요.",
-            "romanizacion": "geongangeul wihaeseo undonghaeyo",
-            "traduccion": "Hago ejercicio por la salud.",
-            "nota": "Con sustantivos: N을/를 위해서.",
+            "coreano": "건강을 위해서 아침마다 운동을 해요.",
+            "romanizacion": "geongangeul wihaeseo achimmada undongeul haeyo",
+            "traduccion": "Para la salud, hago ejercicio todas las mañanas.",
+            "nota": "Con sustantivos se usa 을/를 위해서.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "시험에 합격하기 위해서 매일 공부해요.",
-            "romanizacion": "siheome hapgyeokhagi wihaeseo maeil gongbuhaeyo",
-            "traduccion": "Estudio todos los días para aprobar el examen.",
-            "nota": "El sujeto de las dos cláusulas es el mismo.",
+            "coreano": "목표를 이루기 위해서는 꾸준한 노력이 필요해요.",
+            "romanizacion": "mokpyoreul irugi wihaeseoneun kkujunhan noryeogi piryohaeyo",
+            "traduccion": "Para alcanzar la meta hace falta un esfuerzo constante.",
+            "nota": "목표 es la meta; 꾸준하다, constante.",
             "formalidad": "formal"
           }
         },
@@ -51,14 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "회사에 가기 위해서 일찍 일어나요.",
+            "coreano": "더 좋은 기회를 얻기 위해서 이사했어요.",
             "opciones": [
-              "Me levanto temprano para ir a la oficina.",
-              "Llego tarde a la oficina.",
-              "No voy a la oficina."
+              "Me mudé para conseguir una mejor oportunidad.",
+              "Me mudé por casualidad.",
+              "No me mudé."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "가기 위해서 = para ir."
+            "explicacion": "얻기 위해서 expresa el propósito de la mudanza."
           }
         },
         {
@@ -66,10 +66,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "가족을 위해서 열심히 일해요.",
-            "opciones": ["Trabajo duro por mi familia.", "Trabajo poco.", "No tengo familia."],
+            "coreano": "습관을 바꾸기 위해서 작은 것부터 시작했어요.",
+            "opciones": [
+              "Empecé por cosas pequeñas para cambiar el hábito.",
+              "Cambié todos mis hábitos de golpe.",
+              "No cambié ningún hábito."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "N을 위해서 = por, para."
+            "explicacion": "바꾸기 위해서 indica el propósito del cambio."
           }
         },
         {
@@ -80,30 +84,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "배우기 위해서",
-                "romanizacion": "baeugi wihaeseo",
-                "espanol": "para aprender"
+                "coreano": "목표",
+                "romanizacion": "mokpyo",
+                "espanol": "meta"
               },
               {
                 "id": "p2",
-                "coreano": "가기 위해서",
-                "romanizacion": "gagi wihaeseo",
-                "espanol": "para ir"
+                "coreano": "노력",
+                "romanizacion": "noryeok",
+                "espanol": "esfuerzo"
               },
               {
                 "id": "p3",
-                "coreano": "건강을 위해서",
-                "romanizacion": "geongangeul wihaeseo",
-                "espanol": "por la salud"
+                "coreano": "습관",
+                "romanizacion": "seupgwan",
+                "espanol": "hábito"
               },
               {
                 "id": "p4",
-                "coreano": "가족을 위해서",
-                "romanizacion": "gajogeul wihaeseo",
-                "espanol": "por la familia"
+                "coreano": "성과",
+                "romanizacion": "seonggwa",
+                "espanol": "logro"
               }
             ],
-            "explicacion": "-기 위해서 con verbos y 을/를 위해서 con sustantivos."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Propósito: -기 위해서."
           }
         },
         {
@@ -111,94 +115,180 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "한국어를 배우___ 위해서 공부해요.",
-            "traduccion": "Estudio para aprender coreano.",
+            "oracionConHueco": "한국어 시험에 합격하___ 위해서 매일 공부해요.",
+            "traduccion": "Para aprobar el examen de coreano, estudio todos los días.",
             "respuesta": "기",
             "alternativas": ["기"],
-            "explicacion": "배우다 + -기 위해서."
+            "explicacion": "합격하다 + -기 위해서: 합격하기 위해서."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Trabajo con constancia para alcanzar mi meta.",
+            "palabras": ["목표를", "이루기 위해서", "꾸준히", "노력해요"],
+            "oracionCorrecta": "목표를 이루기 위해서 꾸준히 노력해요.",
+            "explicacion": "El propósito va antes de la acción principal."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Propósito: -기 위해서",
+            "reglaFormula": "verbo + -기 위해서 · sustantivo + 을/를 위해서 = para, con el fin de",
+            "contexto": "Decir que haces ejercicio para la salud",
+            "palabras": ["건강을", "위해서", "아침마다", "운동해요"],
+            "oracionCorrecta": "건강을 위해서 아침마다 운동해요.",
+            "explicacion": "Con un sustantivo se usa 을/를 위해서."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "합격하러 위해서 공부해요.",
+            "traduccion": "Estudio para aprobar.",
+            "reglaNombre": "Propósito: -기 위해서",
+            "reglaFormula": "verbo + -기 위해서 · sustantivo + 을/를 위해서 = para, con el fin de",
+            "correccion": "합격하기 위해서 공부해요.",
+            "explicacion": "-러 no se combina con 위해서; la forma correcta es -기 위해서."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Hago ejercicio por la salud.",
-            "coreano": "건강을 위해서 운동해요.",
-            "romanizacion": "geongangeul wihaeseo undonghaeyo",
-            "pista": "건강 + 을 위해서."
+            "espanol": "Para alcanzar mi meta, necesito un esfuerzo constante.",
+            "coreano": "목표를 이루기 위해서 꾸준한 노력이 필요해요.",
+            "romanizacion": "mokpyoreul irugi wihaeseo kkujunhan noryeogi piryohaeyo",
+            "pista": "이루다 + -기 위해서; 필요하다."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "건강을 위해서 아침마다 운동해요.",
+            "romanizacion": "geongangeul wihaeseo achimmada undonghaeyo",
+            "traduccion": "Para la salud, hago ejercicio todas las mañanas."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Mis metas",
-            "texto": "저는 한국 회사에 취직하기 위해서 한국어를 공부해요.\n그리고 건강을 위해서 매일 운동해요.\n가족을 위해서 열심히 살아요.",
-            "traduccion": "Estudio coreano para conseguir trabajo en una empresa coreana.\nY hago ejercicio todos los días por la salud.\nVivo con esfuerzo por mi familia.",
+            "titulo": "Un hábito que cambió todo",
+            "texto": "작년에 한국어 시험에 떨어졌어요. 그래서 올해는 꼭 합격하기 위해서 공부 방법을 바꾸었어요. 매일 아침 삼십 분씩 단어를 외우기로 했어요. 퇴근 후에는 드라마를 보면서 듣기 연습을 해요. 주말에는 친구와 한국어로만 대화하려고 노력해요. 처음에는 힘들었지만 한 달 뒤부터 성과가 보이기 시작했어요. 목표를 이루기 위해서는 꾸준함이 가장 중요하다는 것을 배웠어요. 올해는 포기하지 않을 거예요. 시험 전날에는 일찍 자고 컨디션을 관리했어요. 시험장에서는 긴장했지만 평소처럼 차분하게 문제를 읽었어요. 결과를 기다리는 동안에도 매일 조금씩 공부를 계속했어요. 합격 여부보다 꾸준히 해 온 시간이 더 값졌어요. 결과가 나오면 가족과 함께 축하하고 싶어요.",
+            "traduccion": "El año pasado reprobé el examen de coreano. Por eso este año, para aprobar sin falta, cambié mi método de estudio. Decidí memorizar vocabulario treinta minutos cada mañana. Después del trabajo practico la escucha viendo dramas. Los fines de semana me esfuerzo por conversar solo en coreano con una amiga. Al principio fue difícil, pero desde el segundo mes empecé a ver resultados. Aprendí que para alcanzar una meta lo más importante es la constancia. Este año no me rendiré. La noche antes del examen dormí temprano y cuidé mi estado. En la sala de examen estaba nervioso, pero leí las preguntas con calma como siempre. Mientras esperaba el resultado, seguí estudiando un poco cada día. Más que aprobar, valoré el tiempo que había dedicado con constancia. Cuando salga el resultado, quiero celebrarlo con mi familia.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Para qué estudia coreano?",
-                "opciones": ["Para trabajar en una empresa coreana", "Para viajar", "Para enseñar"],
+                "enunciado": "¿Qué le pasó el año pasado?",
+                "opciones": ["Reprobó el examen de coreano", "Aprobó el examen", "No se presentó"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 취직하기 위해서 한국어를 공부해요."
+                "explicacion": "Dice 작년에 한국어 시험에 떨어졌어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Por qué hace ejercicio?",
-                "opciones": ["Por la salud", "Por diversión", "Por trabajo"],
+                "enunciado": "¿Qué hace después del trabajo?",
+                "opciones": [
+                  "Practica la escucha viendo dramas",
+                  "Estudia matemáticas",
+                  "Sale a correr"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 건강을 위해서 운동해요."
+                "explicacion": "Dice 퇴근 후에는 드라마를 보면서 듣기 연습을 해요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué aprendió?",
+                "opciones": [
+                  "Que la constancia es lo más importante",
+                  "Que no hace falta estudiar",
+                  "Que el examen es fácil"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 꾸준함이 가장 중요하다는 것을 배웠어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -기 위해서.",
+            "instrucciones": "Repasa Propósito: -기 위해서 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 한국어를 배우기 위해서 공부해요?",
+                "enunciado": "¿Qué significa 한국어 시험에 합격하기 위해서 매일 공부해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Estudio para aprender coreano.",
-                  "Estudio porque me gusta.",
-                  "No estudio."
+                  "Para aprobar el examen de coreano, estudio todos los días.",
+                  "Aprobé el examen de coreano y dejé de estudiar.",
+                  "Estudio coreano solo los fines de semana."
                 ],
-                "respuesta": "Estudio para aprender coreano.",
-                "explicacion": "-기 위해서 = para."
+                "respuesta": "Para aprobar el examen de coreano, estudio todos los días.",
+                "explicacion": "-기 위해서 expresa el propósito."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 건강___ 위해서 운동해요",
+                "enunciado": "Completa: 한국어 시험에 합격하___ 위해서 매일 공부해요",
                 "tipo": "escribir",
-                "respuesta": "을",
-                "explicacion": "건강 termina en consonante: 을 위해서."
-              },
-              {
-                "id": "q3",
-                "enunciado": "Escribe Estudio para aprobar el examen en coreano",
-                "tipo": "escribir",
-                "respuesta": "시험에 합격하기 위해서 공부해요.",
+                "respuesta": "기",
                 "explicacion": "합격하다 + -기 위해서."
               },
               {
-                "id": "q4",
+                "id": "q3",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "회사에 가기 위해서 일찍 일어나요.",
-                  "회사에 감 위해서 일찍 일어나요.",
-                  "회사에 가서 위해서 일찍 일어나요."
+                  "건강을 위해서 아침마다 운동해요.",
+                  "건강을 위해 해서 아침마다 운동해요.",
+                  "건강을 위하서 아침마다 운동해요."
                 ],
-                "respuesta": "회사에 가기 위해서 일찍 일어나요.",
-                "explicacion": "가다 + -기 위해서."
+                "respuesta": "건강을 위해서 아침마다 운동해요.",
+                "explicacion": "La forma fija con sustantivo es 을/를 위해서."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Para alcanzar mi meta, necesito un esfuerzo constante.",
+                "tipo": "escribir",
+                "respuesta": "목표를 이루기 위해서 꾸준한 노력이 필요해요.",
+                "explicacion": "이루다 + -기 위해서."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 더 좋은 기회를 얻기 위해서 이사했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me mudé para conseguir una mejor oportunidad.",
+                  "Me mudé porque perdí una oportunidad.",
+                  "No me mudé porque no había oportunidades."
+                ],
+                "respuesta": "Me mudé para conseguir una mejor oportunidad.",
+                "explicacion": "얻기 위해서 indica el propósito."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 제가 먼저 갈 테니까 따라오세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como yo iré primero, sígame.",
+                  "Vaya usted primero, yo me quedo.",
+                  "No vaya, por favor."
+                ],
+                "respuesta": "Como yo iré primero, sígame.",
+                "explicacion": "Repaso de -(으)ㄹ 테니까: base de una petición."
               }
             ]
           }
@@ -218,10 +308,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "힘들더라도 끝까지 해요.",
-            "romanizacion": "himdeuldeorado kkeutkkaji haeyo",
-            "traduccion": "Aunque sea difícil, lo hago hasta el final.",
-            "nota": "-더라도 = aunque (concesión fuerte).",
+            "coreano": "시간이 오래 걸리더라도 끝까지 해 볼 거예요.",
+            "romanizacion": "sigani orae geollideorado kkeutkkaji hae bol geoyeyo",
+            "traduccion": "Aunque tome mucho tiempo, voy a intentarlo hasta el final.",
+            "nota": "-더라도 presenta una concesión fuerte: aun si ocurre eso.",
             "formalidad": "formal"
           }
         },
@@ -230,10 +320,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "비가 오더라도 갈 거예요.",
-            "romanizacion": "biga odeorado gal geoyeyo",
-            "traduccion": "Aunque llueva, iré.",
-            "nota": "오다 + -더라도.",
+            "coreano": "결과가 좋지 않더라도 후회하지 않을 거예요.",
+            "romanizacion": "gyeolgwaga jochi anteorado huihwihaji aneul geoyeyo",
+            "traduccion": "Aunque el resultado no sea bueno, no me arrepentiré.",
+            "nota": "후회하다 es arrepentirse; 좋지 않더라도, aunque no sea bueno.",
             "formalidad": "formal"
           }
         },
@@ -242,10 +332,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "늦더라도 꼭 와 주세요.",
-            "romanizacion": "neutdeorado kkok wa juseyo",
-            "traduccion": "Aunque llegue tarde, venga, por favor.",
-            "nota": "늦다 → 늦더라도.",
+            "coreano": "부담이 되더라도 제가 책임지고 결정할게요.",
+            "romanizacion": "budami doeodeorado jega chaegimjigo gyeoljeonghalgeyo",
+            "traduccion": "Aunque sea una carga, yo tomaré la decisión y asumiré la responsabilidad.",
+            "nota": "부담 es la carga o la presión; 책임지다, asumir la responsabilidad.",
             "formalidad": "formal"
           }
         },
@@ -254,14 +344,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "무슨 일이 있더라도 연락하세요.",
+            "coreano": "위험이 있더라도 도전하고 싶어요.",
             "opciones": [
-              "Aunque pase lo que pase, avise.",
-              "No me avise nunca.",
-              "Avíseme solo si es bueno."
+              "Aunque haya riesgo, quiero intentarlo.",
+              "No quiero intentarlo por el riesgo.",
+              "Ya logré el objetivo."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-더라도 refuerza la concesión."
+            "explicacion": "-더라도 mantiene la intención aunque exista un riesgo."
           }
         },
         {
@@ -269,14 +359,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "어렵더라도 포기하지 마세요.",
+            "coreano": "돈이 부족하더라도 여행은 갈 거예요.",
             "opciones": [
-              "Aunque sea difícil, no se rinda.",
-              "Ríndase si es difícil.",
-              "Es fácil, siga."
+              "Aunque falte dinero, iré de viaje.",
+              "No iré de viaje por falta de dinero.",
+              "Ya volví del viaje."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "포기하다 = rendirse."
+            "explicacion": "부족하더라도 expresa una concesión fuerte."
           }
         },
         {
@@ -287,30 +377,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "힘들더라도",
-                "romanizacion": "himdeuldeorado",
-                "espanol": "aunque sea difícil"
+                "coreano": "선택",
+                "romanizacion": "seontaek",
+                "espanol": "elección"
               },
               {
                 "id": "p2",
-                "coreano": "오더라도",
-                "romanizacion": "odeorado",
-                "espanol": "aunque venga"
+                "coreano": "후회",
+                "romanizacion": "huihwi",
+                "espanol": "arrepentimiento"
               },
               {
                 "id": "p3",
-                "coreano": "늦더라도",
-                "romanizacion": "neutdeorado",
-                "espanol": "aunque llegue tarde"
+                "coreano": "위험",
+                "romanizacion": "wiheom",
+                "espanol": "riesgo"
               },
               {
                 "id": "p4",
-                "coreano": "어렵더라도",
-                "romanizacion": "eoryeopdeorado",
-                "espanol": "aunque sea difícil"
+                "coreano": "책임",
+                "romanizacion": "chaegim",
+                "espanol": "responsabilidad"
               }
             ],
-            "explicacion": "-더라도 con verbos y adjetivos."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Aunque (concesión fuerte): -더라도."
           }
         },
         {
@@ -318,90 +408,184 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "힘들___ 끝까지 해요.",
-            "traduccion": "Aunque sea difícil, lo hago hasta el final.",
+            "oracionConHueco": "시간이 오래 걸리___ 끝까지 해 볼 거예요.",
+            "traduccion": "Aunque tome mucho tiempo, voy a intentarlo hasta el final.",
             "respuesta": "더라도",
             "alternativas": ["더라도"],
-            "explicacion": "힘들다 + -더라도."
+            "explicacion": "걸리다 + -더라도: 걸리더라도."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Aunque el resultado no sea bueno, no me arrepentiré.",
+            "palabras": ["결과가", "좋지 않더라도", "후회하지", "않을 거예요"],
+            "oracionCorrecta": "결과가 좋지 않더라도 후회하지 않을 거예요.",
+            "explicacion": "La concesión va antes de la conclusión."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Aunque (concesión fuerte): -더라도",
+            "reglaFormula": "verbo o adjetivo + -더라도 = aunque, aun si",
+            "contexto": "Decir que aunque sea difícil, tú vas a decidir",
+            "palabras": ["어렵더라도", "제가", "결정할게요"],
+            "oracionCorrecta": "어렵더라도 제가 결정할게요.",
+            "explicacion": "어렵다 + -더라도: 어렵더라도."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "어렵다라도 도전할 거예요.",
+            "traduccion": "Aunque sea difícil, voy a intentarlo.",
+            "reglaNombre": "Aunque (concesión fuerte): -더라도",
+            "reglaFormula": "verbo o adjetivo + -더라도 = aunque, aun si",
+            "correccion": "어렵더라도 도전할 거예요.",
+            "explicacion": "El adjetivo toma -더라도, no -다라도."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Aunque llueva, iré.",
-            "coreano": "비가 오더라도 갈 거예요.",
-            "romanizacion": "biga odeorado gal geoyeyo",
-            "pista": "오다 + -더라도."
+            "espanol": "Aunque el resultado no sea bueno, no me arrepentiré.",
+            "coreano": "결과가 좋지 않더라도 후회하지 않을 거예요.",
+            "romanizacion": "gyeolgwaga jochi anteorado huihwihaji aneul geoyeyo",
+            "pista": "좋지 않다 + -더라도."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "부담이 되더라도 제가 책임지고 결정할게요.",
+            "romanizacion": "budami doeodeorado jega chaegimjigo gyeoljeonghalgeyo",
+            "traduccion": "Aunque sea una carga, yo tomaré la decisión y asumiré la responsabilidad."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Una promesa",
-            "texto": "내일은 꼭 갈 거예요. 비가 오더라도 갈 거예요.\n일이 많더라도 시간을 만들 거예요.\n힘들더라도 포기하지 않을 거예요.",
-            "traduccion": "Mañana iré sin falta. Aunque llueva, iré.\nAunque tenga mucho trabajo, haré tiempo.\nAunque sea difícil, no me rendiré.",
+            "titulo": "Una decisión difícil",
+            "texto": "올해 저는 회사를 그만두고 유학을 가기로 했어요. 부모님은 안정적인 직장을 계속 다니라고 하셨어요. 저도 오랫동안 고민했어요. 지금 떠나면 손해가 크더라도 후회하고 싶지 않았어요. 돈이 부족하더라도 아르바이트를 하면서 공부할 수 있어요. 물론 실패할 위험도 있어요. 그래도 제가 선택한 일이니까 책임을 지려고 해요. 힘들더라도 끝까지 해 보고 싶어요. 유학 준비를 하면서 아르바이트도 시작했어요. 친구들은 안정적인 직장을 버리는 것이 아깝다고 말했어요. 그래도 저는 새로운 경험을 통해 더 많이 배우고 싶어요. 지금은 매일 조금씩 준비하고 있어요. 부모님도 시간이 지나자 제 선택을 이해해 주셨어요. 저는 그 믿음에 감사하고 있어요.",
+            "traduccion": "Este año decidí dejar la empresa e irme a estudiar al extranjero. Mis padres me dijeron que siguiera en un trabajo estable. Yo también lo pensé durante mucho tiempo. Aunque la pérdida fuera grande si me iba ahora, no quería arrepentirme. Aunque me falte dinero, puedo estudiar mientras trabajo a tiempo parcial. Claro que también existe el riesgo de fracasar. Aun así, como es algo que yo elegí, quiero asumir la responsabilidad. Aunque sea difícil, quiero intentarlo hasta el final. Mientras preparaba el viaje de estudios, también empecé a trabajar a tiempo parcial. Mis amigos decían que era una lástima dejar un trabajo estable. Aun así, quiero aprender más con nuevas experiencias. Ahora preparo todo un poco cada día. Con el tiempo, mis padres también comprendieron mi elección. Les agradezco esa confianza.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué hará aunque llueva?",
-                "opciones": ["Ir", "Quedarse en casa", "Cancelar"],
+                "enunciado": "¿Qué decidió hacer este año?",
+                "opciones": [
+                  "Dejar la empresa e irse a estudiar al extranjero",
+                  "Cambiar de departamento",
+                  "Abrir un negocio"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 비가 오더라도 갈 거예요."
+                "explicacion": "Dice 회사를 그만두고 유학을 가기로 했어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué promete al final?",
-                "opciones": ["No rendirse", "Descansar más", "Trabajar menos"],
+                "enunciado": "¿Qué le recomendaron sus padres?",
+                "opciones": [
+                  "Seguir en un trabajo estable",
+                  "Viajar por el mundo",
+                  "Dejar de estudiar"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 포기하지 않을 거예요."
+                "explicacion": "Dice 안정적인 직장을 계속 다니라고 하셨어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cómo piensa costear sus estudios?",
+                "opciones": [
+                  "Trabajando a tiempo parcial",
+                  "Con un préstamo",
+                  "Con el apoyo de sus padres"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 아르바이트를 하면서 공부할 수 있어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -더라도.",
+            "instrucciones": "Repasa Aunque (concesión fuerte): -더라도 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 비가 오더라도 갈 거예요?",
+                "enunciado": "¿Qué significa 시간이 오래 걸리더라도 끝까지 해 볼 거예요?",
                 "tipo": "elegir",
-                "opciones": ["Aunque llueva, iré.", "Si llueve, no voy.", "No llueve nunca."],
-                "respuesta": "Aunque llueva, iré.",
-                "explicacion": "-더라도 = aunque."
+                "opciones": [
+                  "Aunque tome mucho tiempo, voy a intentarlo hasta el final.",
+                  "Si tarda mucho, me rendiré.",
+                  "Ya terminé el trabajo."
+                ],
+                "respuesta": "Aunque tome mucho tiempo, voy a intentarlo hasta el final.",
+                "explicacion": "-더라도 presenta una concesión fuerte."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 힘들___ 끝까지 해요",
+                "enunciado": "Completa: 시간이 오래 걸리___ 끝까지 해 볼 거예요",
                 "tipo": "escribir",
                 "respuesta": "더라도",
-                "explicacion": "힘들다 + -더라도."
+                "explicacion": "걸리다 + -더라도."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Aunque llegue tarde, venga en coreano",
-                "tipo": "escribir",
-                "respuesta": "늦더라도 꼭 와 주세요.",
-                "explicacion": "늦다 + -더라도."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "어렵더라도 포기하지 마세요.",
-                  "어렵더라고 포기하지 마세요.",
-                  "어려웠더라도 포기하지 마세요."
+                  "결과가 좋지 않더라도 후회하지 않을 거예요.",
+                  "결과가 좋지 않다라도 후회하지 않을 거예요.",
+                  "결과가 좋지 않으더라도 후회하지 않을 거예요."
                 ],
-                "respuesta": "어렵더라도 포기하지 마세요.",
-                "explicacion": "어렵다 + -더라도."
+                "respuesta": "결과가 좋지 않더라도 후회하지 않을 거예요.",
+                "explicacion": "La forma correcta es -더라도."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Aunque el resultado no sea bueno, no me arrepentiré.",
+                "tipo": "escribir",
+                "respuesta": "결과가 좋지 않더라도 후회하지 않을 거예요.",
+                "explicacion": "좋지 않다 + -더라도."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 부담이 되더라도 제가 책임지고 결정할게요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque sea una carga, yo tomaré la decisión y asumiré la responsabilidad.",
+                  "Como es una carga, no quiero decidir.",
+                  "Otra persona decidirá por mí."
+                ],
+                "respuesta": "Aunque sea una carga, yo tomaré la decisión y asumiré la responsabilidad.",
+                "explicacion": "-더라도 no cambia la decisión principal."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 건강을 위해서 아침마다 운동해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Para la salud, hago ejercicio todas las mañanas.",
+                  "Hago ejercicio porque estoy enfermo.",
+                  "No hago ejercicio por la mañana."
+                ],
+                "respuesta": "Para la salud, hago ejercicio todas las mañanas.",
+                "explicacion": "Repaso de -기 위해서: propósito."
               }
             ]
           }

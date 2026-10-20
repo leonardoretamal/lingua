@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c2-academico-1-oraciones-largas",
-      "titulo": "Oraciones encadenadas",
+      "titulo": "Encadenar ideas sin perder el hilo",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -12,199 +12,292 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "그는 문을 열며 들어오자마자 인사를 했고, 우리는 모두 일어섰다.",
-            "romanizacion": "geuneun muneul yeolmye deureoojamaja insareul haetgo, urineun modu ireoseotda",
-            "traduccion": "Abrió la puerta y, apenas entró, saludó, y todos nos levantamos.",
-            "nota": "-며, -자마자, -고 encadenados.",
+            "coreano": "자료가 부족하며, 따라서 결론을 내리기 어렵다.",
+            "romanizacion": "jaryoga bujokhamyeo, ttaraseo gyeolloneul naerigi eoryeopda.",
+            "traduccion": "Faltan datos y, por lo tanto, es difícil concluir.",
+            "nota": "따라서 marca una consecuencia lógica dentro de la misma frase.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "비가 내리면서 바람도 불어서 우산이 소용없었다.",
-            "romanizacion": "biga naerimyeonseo baramdo bureoseo usani soyongeopseotda",
-            "traduccion": "Llovía y también soplaba el viento, así que el paraguas no servía.",
-            "nota": "Varios conectores en una oración."
-          }
+            "coreano": "문제를 규명하고, 나아가 원인을 분석해야 한다.",
+            "romanizacion": "munjereul gyumyeonghago, naaga wonineul bunseokhaeya handa.",
+            "traduccion": "Hay que esclarecer el problema y, además, analizar la causa.",
+            "nota": "나아가 añade un paso de mayor alcance.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "연구가 진행되면서 새로운 사실이 밝혀졌다.",
-            "romanizacion": "yeonguga jinhaengdoemyeonseo saeroun sasiri balkyeojyeotda",
-            "traduccion": "Al avanzar la investigación se revelaron nuevos hechos.",
-            "nota": "Estilo académico."
-          }
+            "coreano": "즉, 이 현상은 우연이 아니라 구조적 결과다.",
+            "romanizacion": "jeuk, i hyeonsangeun uyeoni anira gujojeok gyeolgwada.",
+            "traduccion": "Es decir, este fenómeno no es casual, sino un resultado estructural.",
+            "nota": "즉 reformula y fija la tesis.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "비용을 줄이면서 품질을 유지해야 한다.",
+            "romanizacion": "biyongeul jurimyeonseo pumjireul yujihaeya handa.",
+            "traduccion": "Hay que reducir costos manteniendo la calidad.",
+            "nota": "-면서 indica simultaneidad, no contraste.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "그가 도착하면 알려 주고, 늦으면 기다리지 말자.",
+            "coreano": "자료가 부족하며 따라서 결론을 내리기 어렵다.",
             "opciones": [
-              "Si llega, avisad; si se retrasa, no esperemos.",
-              "Esperemos siempre.",
-              "No avisemos."
+              "Faltan datos y por eso es difícil concluir.",
+              "Hay datos de sobra.",
+              "La conclusión ya está escrita."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Cláusulas encadenadas."
-          }
+            "explicacion": "따라서 introduce la consecuencia.",
+            "romanizacion": "jaryoga bujokhamyeo ttaraseo gyeolloneul naerigi eoryeopda."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "경제가 성장하면서 소득도 늘었고, 삶의 질도 높아졌다.",
+            "coreano": "문제를 규명하고 나아가 원인을 분석해야 한다.",
             "opciones": [
-              "Al crecer la economía aumentó el ingreso y también la calidad de vida.",
-              "La economía cayó.",
-              "La calidad de vida bajó."
+              "Hay que esclarecer el problema y además analizar la causa.",
+              "Basta con describir el problema.",
+              "No hace falta analizar nada."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-면서, -고 encadenados."
-          }
+            "explicacion": "나아가 amplía el alcance de la acción.",
+            "romanizacion": "munjereul gyumyeonghago naaga wonineul bunseokhaeya handa."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "열며", "romanizacion": "yeolmye", "espanol": "y abre" },
+              {
+                "id": "p1",
+                "coreano": "따라서",
+                "romanizacion": "ttaraseo",
+                "espanol": "por lo tanto"
+              },
               {
                 "id": "p2",
-                "coreano": "들어오자마자",
-                "romanizacion": "deureoojamaja",
-                "espanol": "apenas entra"
+                "coreano": "나아가",
+                "romanizacion": "naaga",
+                "espanol": "además, yendo más lejos"
               },
               {
                 "id": "p3",
-                "coreano": "내리면서",
-                "romanizacion": "naerimyeonseo",
-                "espanol": "mientras cae"
+                "coreano": "즉",
+                "romanizacion": "jeuk",
+                "espanol": "es decir"
               },
               {
                 "id": "p4",
-                "coreano": "진행되면서",
-                "romanizacion": "jinhaengdoemyeonseo",
-                "espanol": "a medida que avanza"
+                "coreano": "반면에",
+                "romanizacion": "banmyeone",
+                "espanol": "en cambio"
+              },
+              {
+                "id": "p5",
+                "coreano": "전제로",
+                "romanizacion": "jeonjero",
+                "espanol": "como premisa"
               }
             ],
-            "explicacion": "Conectores del estilo culto."
-          }
+            "explicacion": "Conectores que ordenan un argumento académico."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "그는 문을 열___ 들어오자마자 인사를 했고, 우리는 모두 일어섰다.",
-            "traduccion": "Abrió la puerta y, apenas entró, saludó, y todos nos levantamos.",
-            "respuesta": "며",
-            "alternativas": ["며"],
-            "explicacion": "열다 + -며."
-          }
+            "oracionConHueco": "자료가 부족하며, ___ 결론을 내리기 어렵다.",
+            "traduccion": "Faltan datos y, por lo tanto, es difícil concluir.",
+            "respuesta": "따라서",
+            "explicacion": "따라서 introduce la consecuencia lógica.",
+            "alternativas": ["따라서"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Subordinación encadenada",
+            "reglaFormula": "encadenar -고, -며, -면서 y conectores lógicos",
+            "contexto": "Escribe: hay que esclarecer la causa y además proponer una solución.",
+            "palabras": ["원인을", "규명하고", "나아가", "해결책을", "제시해야", "한다"],
+            "oracionCorrecta": "원인을 규명하고 나아가 해결책을 제시해야 한다.",
+            "explicacion": "La cadena mantiene un solo sujeto y una progresión clara."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "비용을 줄이는 반면에 품질을 유지해야 한다.",
+            "traduccion": "Hay que reducir costos mientras se mantiene la calidad.",
+            "reglaNombre": "Subordinación encadenada",
+            "reglaFormula": "-면서 para simultaneidad, -반면에 para contraste",
+            "correccion": "비용을 줄이면서 품질을 유지해야 한다.",
+            "explicacion": "반면에 exige dos ideas opuestas; aquí las acciones son simultáneas."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Al avanzar la investigación se revelaron nuevos hechos.",
-            "coreano": "연구가 진행되면서 새로운 사실이 밝혀졌다.",
-            "romanizacion": "yeonguga jinhaengdoemyeonseo saeroun sasiri balkyeojyeotda",
-            "pista": "진행되다 + -면서."
-          }
+            "espanol": "Los datos son insuficientes; por lo tanto, todavía es difícil concluir.",
+            "coreano": "자료가 부족하며 따라서 아직 결론을 내리기 어렵다.",
+            "romanizacion": "jaryoga bujokhamyeo ttaraseo ajik gyeolloneul naerigi eoryeopda.",
+            "pista": "-며 + 따라서.",
+            "explicacion": "La conclusión se presenta como consecuencia de la falta de datos."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "문제를 규명하고 나아가 원인을 분석해야 한다.",
+            "romanizacion": "munjereul gyumyeonghago naaga wonineul bunseokhaeya handa.",
+            "traduccion": "Hay que esclarecer el problema y además analizar la causa."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "현상을 설명하는 것과 원인을 규명하는 것은 다르다.",
+            "romanizacion": "hyeonsangeul seolmyeonghaneun geotgwa wonineul gyumyeonghaneun geoseun dareuda.",
+            "traduccion": "Explicar un fenómeno y esclarecer su causa son cosas distintas."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Un párrafo académico",
-            "texto": "기술이 발전하면서 사회 구조도 변했고, 사람들의 생활 방식도 달라졌다.\n이러한 변화는 긍정적 측면과 부정적 측면을 함께 가진다.\n따라서 신중한 논의가 필요하다.",
-            "traduccion": "Al desarrollarse la tecnología cambió la estructura social, y también el modo de vida de las personas.\nEstos cambios tienen aspectos positivos y negativos a la vez.\nPor lo tanto se necesita un debate cuidadoso.",
+            "titulo": "Resumen de una investigación",
+            "texto": "본 연구는 디지털 환경에서 청소년의 주의력 변화를 분석하고, 나아가 교육적 함의를 도출하는 것을 목적으로 한다. 선행 연구는 주로 학습 시간과 성취도에 초점을 맞추었으며, 따라서 일상적 주의 습관을 다룬 연구는 상대적으로 부족하다. 이에 본 연구는 세 가지 질문을 상정하고, 설문과 인터뷰를 병행하였다.\n\n첫째, 디지털 기기 사용 시간이 주의 지속 시간과 어떤 관계를 맺는가. 둘째, 알림의 빈도가 학습 몰입에 어떤 영향을 주는가. 셋째, 학교와 가정의 규칙이 그 영향을 완화하는가. 자료는 두 도시의 중학생 600명을 대상으로 수집되었으며, 분석에는 회귀 모형이 사용되었다.\n\n결과는 복합적이다. 사용 시간 자체보다 알림의 빈도가 몰입과 더 강한 상관을 보였다. 즉, 오래 쓰는 것보다 자주 방해받는 것이 문제라는 뜻이다. 반면에 규칙이 분명한 가정에서는 부정적 효과가 줄어들었다. 다만 규칙이 지나치게 엄격하면 오히려 회피 행동이 늘었다.\n\n이 결과는 규제의 방향을 시사한다. 사용 시간을 일률적으로 줄이기보다, 방해를 설계하는 환경을 바꿀 필요가 있다. 나아가 학교와 가정이 함께 기준을 만드는 것이 중요하다. 후속 연구에서는 종단 자료를 통해 인과 관계를 규명할 계획이다.\n\n본 연구의 한계는 자기 보고에 의존했다는 점이다. 따라서 결과를 해석할 때 신중해야 한다. 그럼에도 불구하고, 주의 환경을 설계의 문제로 본다는 점에서 의의가 있다. 후속 연구가 이 한계를 보완하리라 기대한다.",
+            "traduccion": "Esta investigación analiza los cambios en la atención de los adolescentes en el entorno digital y, además, busca derivar implicaciones educativas. Los estudios previos se centraron sobre todo en el tiempo de estudio y el rendimiento; por lo tanto, escasean los trabajos sobre los hábitos cotidianos de atención. Por ello, este estudio plantea tres preguntas y combina encuestas y entrevistas.\n\nPrimero, qué relación tiene el tiempo de uso de dispositivos con la duración de la atención. Segundo, cómo influye la frecuencia de las notificaciones en la concentración durante el estudio. Tercero, si las reglas de la escuela y la familia moderan ese efecto. Los datos se recogieron de 600 estudiantes de secundaria de dos ciudades y se analizaron con un modelo de regresión.\n\nLos resultados son complejos. La frecuencia de las notificaciones mostró una correlación más fuerte con la concentración que el tiempo de uso en sí. Es decir, el problema no es usar mucho, sino ser interrumpido con frecuencia. En cambio, en las familias con reglas claras el efecto negativo disminuyó. Sin embargo, cuando las reglas eran demasiado estrictas, aumentaron las conductas de evitación.\n\nEstos resultados sugieren una dirección para la regulación. Más que reducir el tiempo de uso de forma uniforme, hace falta cambiar el entorno que diseña las interrupciones. Además, es importante que la escuela y la familia construyan criterios comunes. En una investigación posterior se planea esclarecer la relación causal mediante datos longitudinales.\n\nLa limitación de este estudio es que depende del autoinforme. Por lo tanto, hay que interpretar los resultados con prudencia. Aun así, tiene valor por considerar el entorno de atención como un problema de diseño. Se espera que futuros trabajos compensen esta limitación.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué cambió con la tecnología?",
-                "opciones": ["La estructura social y el modo de vida", "Solo la economía", "Nada"],
+                "enunciado": "¿Cuál es el objetivo del estudio?",
+                "opciones": [
+                  "Analizar cambios de atención y derivar implicaciones educativas",
+                  "Vender dispositivos",
+                  "Criticar a los docentes"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 사회 구조도 변했고, 생활 방식도 달라졌다."
+                "explicacion": "El primer párrafo lo declara."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué tienen los cambios?",
-                "opciones": ["Aspectos positivos y negativos", "Solo ventajas", "Solo desventajas"],
+                "enunciado": "¿Qué factor mostró mayor correlación con la concentración?",
+                "opciones": [
+                  "La frecuencia de las notificaciones",
+                  "El tiempo total de uso",
+                  "La marca del dispositivo"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 긍정적 측면과 부정적 측면."
+                "explicacion": "Dice 알림의 빈도가 몰입과 더 강한 상관을 보였다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cuál es una limitación del estudio?",
+                "opciones": ["Depende del autoinforme", "No usó datos", "No tiene preguntas"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 자기 보고에 의존했다는 점이다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa la subordinación encadenada.",
+            "instrucciones": "Repasa la subordinación y los conectores académicos.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué estilo usa oraciones largas encadenadas?",
+                "enunciado": "¿Qué función cumple 따라서?",
                 "tipo": "elegir",
                 "opciones": [
-                  "El académico y literario",
-                  "El habla casual",
-                  "Los mensajes de texto"
+                  "Introducir una consecuencia",
+                  "Introducir un contraste",
+                  "Resumir una cita"
                 ],
-                "respuesta": "El académico y literario",
-                "explicacion": "Prosa culta."
+                "respuesta": "Introducir una consecuencia",
+                "explicacion": "Equivale a por lo tanto."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 그는 문을 열___ 들어오자마자 인사를 했다",
+                "enunciado": "Completa: 자료가 부족하며, ___ 결론을 내리기 어렵다.",
                 "tipo": "escribir",
-                "respuesta": "며",
-                "explicacion": "-며."
+                "respuesta": "따라서",
+                "explicacion": "Conector de consecuencia."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Al crecer la economía aumentó el ingreso en coreano",
-                "tipo": "escribir",
-                "respuesta": "경제가 성장하면서 소득도 늘었다.",
-                "explicacion": "성장하다 + -면서."
+                "enunciado": "¿Qué añade 나아가?",
+                "tipo": "elegir",
+                "opciones": ["Un paso de mayor alcance", "Una negación", "Una duda"],
+                "respuesta": "Un paso de mayor alcance",
+                "explicacion": "Amplía la argumentación."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Escribe: Hay que esclarecer la causa y además proponer una solución.",
+                "tipo": "escribir",
+                "respuesta": "원인을 규명하고 나아가 해결책을 제시해야 한다.",
+                "explicacion": "-고 + 나아가."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué diferencia hay entre -면서 y -반면에?",
                 "tipo": "elegir",
                 "opciones": [
-                  "비가 내리면서 바람도 불어서 우산이 소용없었다.",
-                  "비가 내리면 바람도 불어서 우산이 소용없었다.",
-                  "비가 내리면서 바람도 불어 우산이 소용없었다."
+                  "-면서 es simultaneidad y -반면에 es contraste",
+                  "Son idénticos",
+                  "-면서 es pasado"
                 ],
-                "respuesta": "비가 내리면서 바람도 불어서 우산이 소용없었다.",
-                "explicacion": "Conectores encadenados."
+                "respuesta": "-면서 es simultaneidad y -반면에 es contraste",
+                "explicacion": "No se usa 반면에 para acciones simultáneas."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Explicar un fenómeno no es lo mismo que esclarecer su causa.",
+                "tipo": "escribir",
+                "respuesta": "현상을 설명하는 것과 원인을 규명하는 것은 다르다.",
+                "explicacion": "두 것의 비교."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     },
     {
       "slug": "c2-academico-2-sinonimos",
-      "titulo": "El matiz exacto",
+      "titulo": "El matiz que cambia el tono",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -212,189 +305,289 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "그 결정은 경제에 큰 영향을 주었다.",
-            "romanizacion": "geu gyeoljeongeun gyeongjee keun yeonghyangeul jueotda",
-            "traduccion": "Esa decisión tuvo gran influencia en la economía.",
-            "nota": "영향 es el término general."
-          }
+            "coreano": "그 결정의 여파는 예상보다 컸다.",
+            "romanizacion": "geu gyeoljeongui yeopaneun yesangboda keotda.",
+            "traduccion": "La repercusión de esa decisión fue mayor de lo previsto.",
+            "nota": "여파 sugiere alcance y persistencia, más que 영향.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "그 사건의 여파가 아직 남아 있다.",
-            "romanizacion": "geu sageonui yeopaga ajik nama itda",
-            "traduccion": "La secuela de ese incidente aún permanece.",
-            "nota": "여파 es más formal."
-          }
+            "coreano": "그는 평범한 해결책이 아니라 구조적 전환을 역설했다.",
+            "romanizacion": "geuneun pyeongbeomhan haegyeolchaegi anira gujojeok jeonhwaneul yeokseolhaetda.",
+            "traduccion": "No defendió una solución común, sino una transformación estructural.",
+            "nota": "역설하다 implica defender con insistencia una tesis.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "그의 발언은 파장을 일으켰다.",
-            "romanizacion": "geuui baleoneun pajangeul ireukyeotda",
-            "traduccion": "Su declaración provocó una gran repercusión.",
-            "nota": "파장 es periodístico."
-          }
+            "coreano": "전문가들은 이 위험을 간과했다는 비판을 받는다.",
+            "romanizacion": "jeonmungadeureun i wiheomeul gan-gwahaetdaneun bipaneul batneunda.",
+            "traduccion": "Los expertos reciben la crítica de haber pasado por alto este riesgo.",
+            "nota": "간과하다 es omitir algo importante sin advertirlo.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "효율과 형평은 상충하는 듯 보이지만, 절충점은 있다.",
+            "romanizacion": "hyoyulgwa hyeongpyeongeun sangchunghaneun deut bojiman, jeolchungjeomeun itda.",
+            "traduccion": "Eficiencia y equidad parecen chocar, pero hay un punto de equilibrio.",
+            "nota": "Registro de análisis: reconoce tensión y solución parcial.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "그의 성과는 탁월하다고 평가된다.",
+            "coreano": "그 결정의 여파는 예상보다 컸다.",
             "opciones": [
-              "Se evalúa su logro como sobresaliente.",
-              "Su logro es mediocre.",
-              "No hay logro."
+              "La repercusión de esa decisión fue mayor de lo previsto.",
+              "La decisión no tuvo efecto.",
+              "La decisión fue secreta."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "탁월하다 = sobresaliente."
-          }
+            "explicacion": "여파 se usa para consecuencias amplias.",
+            "romanizacion": "geu gyeoljeongui yeopaneun yesangboda keotda."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "여파가 장기간 이어졌다.",
+            "coreano": "그는 구조적 전환을 역설했다.",
             "opciones": [
-              "La secuela se prolongó mucho tiempo.",
-              "No hubo consecuencias.",
-              "Todo terminó rápido."
+              "Defendió una transformación estructural.",
+              "Negó toda transformación.",
+              "Olvidó la estructura."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "여파 = secuela, repercusión."
-          }
+            "explicacion": "역설하다 es defender una idea con insistencia.",
+            "romanizacion": "geuneun gujojeok jeonhwaneul yeokseolhaetda."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "영향",
-                "romanizacion": "yeonghyang",
-                "espanol": "influencia (general)"
+                "coreano": "여파",
+                "romanizacion": "yeopa",
+                "espanol": "repercusión"
               },
               {
                 "id": "p2",
-                "coreano": "여파",
-                "romanizacion": "yeopa",
-                "espanol": "secuela (formal)"
+                "coreano": "탁월하다",
+                "romanizacion": "tagwolhada",
+                "espanol": "sobresalir"
               },
               {
                 "id": "p3",
-                "coreano": "파장",
-                "romanizacion": "pajang",
-                "espanol": "repercusión (periodístico)"
+                "coreano": "역설하다",
+                "romanizacion": "yeokseolhada",
+                "espanol": "defender insistentemente"
               },
               {
                 "id": "p4",
-                "coreano": "탁월하다",
-                "romanizacion": "takwolhada",
-                "espanol": "sobresaliente"
+                "coreano": "간과하다",
+                "romanizacion": "gan-gwahada",
+                "espanol": "pasar por alto"
+              },
+              {
+                "id": "p5",
+                "coreano": "절충하다",
+                "romanizacion": "jeolchunghada",
+                "espanol": "conciliar"
               }
             ],
-            "explicacion": "Sinónimos con distinto registro."
-          }
+            "explicacion": "Sinónimos que cambian el tono del juicio."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "그 사건의 ___ 가 아직 남아 있다.",
-            "traduccion": "La secuela de ese incidente aún permanece.",
-            "respuesta": "여파",
-            "alternativas": ["여파"],
-            "explicacion": "여파 = secuela."
-          }
+            "oracionConHueco": "전문가들은 위험을 ___.",
+            "traduccion": "Los expertos pasaron por alto el riesgo.",
+            "respuesta": "간과했다",
+            "explicacion": "간과하다 en 한다체.",
+            "alternativas": ["간과했다"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Sinónimos según el registro",
+            "reglaFormula": "elegir el verbo que ajusta el juicio",
+            "contexto": "Escribe: eficiencia y equidad parecen chocar, pero hay un punto de equilibrio.",
+            "palabras": ["효율과", "형평은", "상충하는", "듯", "보이지만", "절충점은", "있다"],
+            "oracionCorrecta": "효율과 형평은 상충하는 듯 보이지만 절충점은 있다.",
+            "explicacion": "El matiz evita presentar el conflicto como absoluto."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "전문가들은 위험을 간과되었다.",
+            "traduccion": "Los expertos fueron pasados por alto el riesgo.",
+            "reglaNombre": "Sinónimos según el registro",
+            "reglaFormula": "간과하다 es transitivo; 간과되다 es pasiva",
+            "correccion": "전문가들은 위험을 간과했다.",
+            "explicacion": "El sujeto expertos realiza la acción, así que va la forma activa."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Su declaración provocó una gran repercusión.",
-            "coreano": "그의 발언은 파장을 일으켰다.",
-            "romanizacion": "geuui baleoneun pajangeul ireukyeotda",
-            "pista": "파장 + 을 일으키다."
-          }
+            "espanol": "El informe destacó la repercusión, pero pasó por alto el costo social.",
+            "coreano": "보고서는 파장을 부각했지만 사회적 비용은 간과했다.",
+            "romanizacion": "bogoseoneun pajangeul bugakhaetjiman sahojeok biyongeun gan-gwahaetda.",
+            "pista": "부각하다 y 간과하다 como verbos de análisis.",
+            "explicacion": "Dos verbos de registro culto en contraste."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "효율과 형평은 상충하는 듯 보이지만 절충점은 있다.",
+            "romanizacion": "hyoyulgwa hyeongpyeongeun sangchunghaneun deut bojiman jeolchungjeomeun itda.",
+            "traduccion": "Eficiencia y equidad parecen chocar, pero hay un punto de equilibrio."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "단어 하나를 바꾸면 논조가 달라진다.",
+            "romanizacion": "daneo hanareul bakkumyeon nonjoga dallajinda.",
+            "traduccion": "Cambiar una sola palabra cambia el tono del argumento."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "El informe",
-            "texto": "이번 결정은 경제에 큰 영향을 주었다.\n그 여파는 오래 이어졌고, 사회적 파장도 컸다.\n전문가들은 대응이 탁월했다고 평가한다.",
-            "traduccion": "Esta decisión tuvo gran influencia en la economía.\nSu secuela duró mucho, y la repercusión social también fue grande.\nLos expertos evalúan la respuesta como sobresaliente.",
+            "titulo": "La palabra que inclina la balanza",
+            "texto": "같은 사건을 두고도 신문마다 다른 단어를 쓴다. 어떤 신문은 \"영향\"이라고 쓰고, 다른 신문은 \"여파\"라고 쓴다. 뜻은 비슷하지만 느낌은 다르다. 영향은 중립적이고, 여파는 파장과 지속성을 암시한다.\n\n단어 선택은 논조를 바꾼다. 어떤 정책을 \"훌륭하다\"고 하면 찬성으로 읽히고, \"탁월하다\"고 하면 다소 과장된 느낌을 준다. 반대로 \"간과했다\"고 쓰면 비판이 되고, \"놓쳤다\"고 쓰면 실수에 가까워진다. 기자는 이 차이를 의식해야 한다.\n\n최근 한 논쟁에서 이런 문제가 드러났다. 한 칼럼니스트는 상대의 주장을 \"역설했다\"고 썼다. 그러나 문맥상 그가 한 일은 주장이 아니라 반복에 가까웠다. 독자들은 곧바로 지적했다. 단어 하나가 논쟁의 초점을 바꾼 것이다.\n\n전문가들은 효율과 형평이 늘 상충하는 것은 아니라고 말한다. 그러나 두 가치가 부딪칠 때, 절충점을 찾는 과정이 필요하다. 이때 사용하는 언어가 과정의 성격을 규정한다. 비난의 언어는 대화를 닫고, 분석의 언어는 대화를 연다.\n\n한 편집자는 제목을 고를 때 사전을 세 번 본다고 했다. 첫 번째는 뜻을 확인하려고, 두 번째는 뉘앙스를 확인하려고, 세 번째는 후회하지 않으려고. 농담 같지만, 현장의 감각이 묻어 있다.\n\n결국 편집은 문장 다듬기가 아니라 판단의 문제다. 어떤 단어를 고르느냐가 어떤 세계를 보여 주느냐를 결정한다. 그래서 좋은 글은 늘 한 단어를 의심한다.",
+            "traduccion": "Sobre un mismo suceso, cada periódico usa palabras distintas. Un diario escribe \"impacto\" y otro escribe \"repercusión\". El significado es parecido, pero la sensación no. Impacto es neutral; repercusión insinúa onda y persistencia.\n\nLa elección de palabras cambia el tono. Decir que una política es \"excelente\" se lee como aprobación; decir que es \"sobresaliente\" da una sensación algo exagerada. A la inversa, escribir \"pasó por alto\" suena a crítica, y \"se le escapó\" se acerca más al error. El periodista debe ser consciente de esa diferencia.\n\nEn una polémica reciente se vio este problema. Un columnista escribió que su adversario \"había defendido insistentemente\" una posición. Pero en el contexto, lo que hizo no fue defender, sino repetir. Los lectores lo señalaron de inmediato. Una sola palabra cambió el foco de la discusión.\n\nLos expertos dicen que eficiencia y equidad no siempre chocan. Pero cuando ambos valores se enfrentan, hace falta un proceso para encontrar un punto de equilibrio. El lenguaje que se usa define el carácter de ese proceso. El lenguaje de la acusación cierra el diálogo; el del análisis lo abre.\n\nUn editor contó que mira el diccionario tres veces antes de elegir un titular. La primera para confirmar el significado, la segunda para revisar el matiz y la tercera para no arrepentirse. Parece una broma, pero contiene el instinto del oficio.\n\nAl final, editar no es pulir frases, sino juzgar. La palabra que se elige determina el mundo que se muestra. Por eso un buen texto siempre desconfía de una palabra.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cuánto duró la secuela?",
-                "opciones": ["Mucho tiempo", "Nada", "Un día"],
+                "enunciado": "¿Qué diferencia hay entre 영향 y 여파?",
+                "opciones": [
+                  "여파 sugiere mayor alcance y persistencia",
+                  "Son idénticos",
+                  "영향 es más negativo"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 그 여파는 오래 이어졌고."
+                "explicacion": "El texto dice que 여파 insinúa 파장 y 지속성."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Cómo evalúan la respuesta?",
-                "opciones": ["Sobresaliente", "Mala", "Insuficiente"],
+                "enunciado": "¿Qué problema tuvo el columnista?",
+                "opciones": [
+                  "Usó 역설하다 para algo que era repetición",
+                  "No escribió nada",
+                  "Copió a otro"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 탁월했다고 평가한다."
+                "explicacion": "Dice 문맥상 그가 한 일은 주장이 아니라 반복에 가까웠다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hace el lenguaje de la crítica según el texto?",
+                "opciones": ["Cierra el diálogo", "Abre el diálogo", "No influye"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 비난의 언어는 대화를 닫는다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa los sinónimos de registro.",
+            "instrucciones": "Repasa los sinónimos y el tono del juicio.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Cuál es más formal para 'secuela'?",
+                "enunciado": "¿Qué palabra sugiere mayor persistencia?",
                 "tipo": "elegir",
                 "opciones": ["여파", "영향", "생각"],
                 "respuesta": "여파",
-                "explicacion": "여파 es el término culto."
+                "explicacion": "여파 añade onda y duración."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 그 사건의 ___가 아직 남아 있다",
+                "enunciado": "Completa: 전문가들은 위험을 ___.",
                 "tipo": "escribir",
-                "respuesta": "여파",
-                "explicacion": "여파."
+                "respuesta": "간과했다",
+                "explicacion": "간과하다 en 한다체."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Su declaración provocó una gran repercusión en coreano",
-                "tipo": "escribir",
-                "respuesta": "그의 발언은 파장을 일으켰다.",
-                "explicacion": "파장을 일으키다."
+                "enunciado": "¿Qué implica 역설하다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Defender una tesis con insistencia",
+                  "Negar sin argumentos",
+                  "Repetir una frase"
+                ],
+                "respuesta": "Defender una tesis con insistencia",
+                "explicacion": "No es solo decir, sino sostener."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige el término periodístico para 'repercusión'",
+                "enunciado": "Escribe: Eficiencia y equidad parecen chocar, pero hay un punto de equilibrio.",
+                "tipo": "escribir",
+                "respuesta": "효율과 형평은 상충하는 듯 보이지만 절충점은 있다.",
+                "explicacion": "상충하다 + 절충점."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué verbo es más crítico?",
                 "tipo": "elegir",
-                "opciones": ["파장", "영향", "여파"],
-                "respuesta": "파장",
-                "explicacion": "파장 es el registro periodístico."
+                "opciones": ["간과하다", "놓치다", "보하다"],
+                "respuesta": "간과하다",
+                "explicacion": "Implica omitir algo que debía atenderse."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: El informe destacó la repercusión.",
+                "tipo": "escribir",
+                "respuesta": "보고서는 파장을 부각했다.",
+                "explicacion": "부각하다 en 한다체."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Escribe: Hay que esclarecer la causa.",
+                "tipo": "escribir",
+                "respuesta": "원인을 규명해야 한다.",
+                "explicacion": "Recicla 규명하다 de la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     }

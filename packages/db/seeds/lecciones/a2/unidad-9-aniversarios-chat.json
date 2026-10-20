@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "aniversarios-chat",
-      "titulo": "Chat: Aniversarios",
+      "titulo": "Chat: Una fecha especial",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Aniversarios",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Celebrar un aniversario",
+            "situacion": "Dos amigos hablan de una boda y de cuánto tiempo llevan conociéndose.",
             "apertura": {
-              "coreano": "한국어를 배운 지 일 년 됐어요.",
-              "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo.",
-              "traduccion": "Hace un año que aprendo coreano."
+              "coreano": "결혼한 지 얼마나 됐어요?",
+              "romanizacion": "gyeolhonhan ji eolmana dwaesseoyo?",
+              "traduccion": "¿Cuánto hace que se casaron?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

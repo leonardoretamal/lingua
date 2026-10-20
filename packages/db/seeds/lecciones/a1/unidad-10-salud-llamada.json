@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "salud-llamada",
-      "titulo": "Llamada: Salud",
+      "titulo": "Llamada: Pedir una cita médica",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
         {
           "tipo": "llamada",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Salud",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Pedir una cita médica",
+            "situacion": "Llamas a una clínica para pedir una cita.",
             "apertura": {
-              "coreano": "머리가 아파요.",
-              "romanizacion": "meoriga apayo.",
-              "traduccion": "Me duele la cabeza."
+              "coreano": "여보세요? 진료를 예약하시겠어요?",
+              "romanizacion": "yeoboseyo? jillyoreul yeyakhasigesseoyo?",
+              "traduccion": "¿Diga? ¿Quiere reservar una cita?"
             },
             "minimoIntercambios": 5
-          }
+          },
+          "orden": 1
         }
       ]
     }

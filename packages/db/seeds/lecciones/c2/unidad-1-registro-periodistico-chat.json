@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "registro-periodistico-chat",
-      "titulo": "Chat: Registro periodístico",
+      "titulo": "Chat: La sala de redacción",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Registro periodístico",
-            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "tema": "La sala de redacción",
+            "situacion": "Conversa con una editora sobre cómo citar fuentes sin mezclar registros.",
             "apertura": {
-              "coreano": "한국은 빠르게 변했다. 그러나 사람들은 여전히 정이 많다.",
-              "romanizacion": "hangugeun ppareuge byeonhaetda. geureona saramdeureun yeojeonhi jeongi manda",
-              "traduccion": "Corea cambió rápido. Sin embargo, la gente sigue siendo afectuosa."
+              "coreano": "기자님, 이 기사에서 인용과 서술을 어떻게 구분하셨어요?",
+              "romanizacion": "gijanim, i gisa-eseo inyong-gwa seosureul eotteoke gubunhasyeosseoyo?",
+              "traduccion": "Periodista, ¿cómo distinguió la cita de la narración en este artículo?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

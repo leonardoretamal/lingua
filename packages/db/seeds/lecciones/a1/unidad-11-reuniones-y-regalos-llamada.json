@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "reuniones-y-regalos-llamada",
-      "titulo": "Llamada: Reuniones y regalos",
+      "titulo": "Llamada: Agradecer un regalo",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
         {
           "tipo": "llamada",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Reuniones y regalos",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Agradecer un regalo",
+            "situacion": "Llamas a un amigo para agradecerle un regalo.",
             "apertura": {
-              "coreano": "바쁘니까 나중에 만나요.",
-              "romanizacion": "bappeunikka najunge mannayo.",
-              "traduccion": "Como estoy ocupado, nos vemos después."
+              "coreano": "여보세요? 선물 잘 받았어요?",
+              "romanizacion": "yeoboseyo? seonmul jal badasseoyo?",
+              "traduccion": "¿Diga? ¿Recibió bien el regalo?"
             },
             "minimoIntercambios": 5
-          }
+          },
+          "orden": 1
         }
       ]
     }

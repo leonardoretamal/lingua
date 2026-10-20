@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "poblacion-y-hogares-chat",
-      "titulo": "Chat: Población y hogares",
+      "titulo": "Chat: El pueblo que quiere volver a crecer",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Población y hogares",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Demografía, vivienda y decisiones de las familias jóvenes",
+            "situacion": "En una reunión de vecinos se discute un plan para traer familias nuevas al pueblo. Hay dudas sobre la vivienda y sobre el trabajo.",
             "apertura": {
-              "coreano": "내일 비가 올지도 몰라요.",
-              "romanizacion": "naeil biga oljido mollayo",
-              "traduccion": "Quizá llueva mañana."
+              "coreano": "빈집을 고쳐서 새 가족을 받으면 마을에 아이들이 다시 늘어날지도 모릅니다.",
+              "romanizacion": "binjibeul gochyeoseo sae gajogeul badeumyeon maeure aideuri dasi neureonaljido moreumnida",
+              "traduccion": "Si arreglamos las casas vacías y recibimos nuevas familias, puede que vuelvan a aumentar los niños en el pueblo."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

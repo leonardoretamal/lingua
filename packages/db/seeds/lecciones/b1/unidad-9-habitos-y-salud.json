@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "b1-habitos-1-todos-los-dias",
-      "titulo": "Todos los días",
+      "titulo": "Cada día, cada semana",
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "날마다 한국어를 공부해요.",
-            "romanizacion": "nalmada hangugeoreul gongbuhaeyo",
-            "traduccion": "Estudio coreano todos los días.",
-            "nota": "날마다 se escribe junto.",
+            "coreano": "저는 매일 아침에 운동해요.",
+            "romanizacion": "jeoneun maeil achime undonghaeyo",
+            "traduccion": "Hago ejercicio todas las mañanas.",
+            "nota": "매일 equivale a 날마다.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "주말마다 운동해요.",
-            "romanizacion": "jumalmada undonghaeyo",
-            "traduccion": "Hago ejercicio cada fin de semana.",
-            "nota": "주말 + 마다.",
+            "coreano": "주말마다 친구를 만나요.",
+            "romanizacion": "jumalmada chingureul mannayo",
+            "traduccion": "Cada fin de semana me reúno con un amigo.",
+            "nota": "sustantivo + 마다 = cada.",
             "formalidad": "formal"
           }
         },
@@ -39,162 +39,244 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "사람마다 달라요.",
-            "romanizacion": "sarammada dallayo",
-            "traduccion": "Cada persona es diferente.",
-            "nota": "마다 sin excepción.",
+            "coreano": "회의는 월요일마다 있어요.",
+            "romanizacion": "hoe-uineun woryoirimada isseoyo",
+            "traduccion": "Hay reunión todos los lunes.",
+            "nota": "월요일 + 마다 = cada lunes.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람마다 좋아하는 음식이 달라요.",
+            "romanizacion": "saram-mada joahaneun eumsigi dallayo",
+            "traduccion": "Cada persona tiene una comida favorita distinta.",
+            "nota": "Recuerda: 사진을 찍어도 돼요?",
             "formalidad": "formal"
           }
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
+          "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "아침마다 커피를 마셔요.",
-            "opciones": ["Tomo café cada mañana.", "Nunca tomo café.", "Tomo café una vez."],
+            "coreano": "저는 매일 아침에 운동해요.",
+            "opciones": [
+              "Hago ejercicio todas las mañanas.",
+              "Hago ejercicio una vez al mes.",
+              "No hago ejercicio."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "아침마다 = cada mañana."
+            "explicacion": "매일 = todos los días."
           }
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "요일마다 계획이 달라요.",
+            "coreano": "사람마다 좋아하는 음식이 달라요.",
             "opciones": [
-              "El plan cambia cada día de la semana.",
-              "El plan es igual.",
-              "No hay plan."
+              "Cada persona tiene una comida favorita distinta.",
+              "A todos les gusta la misma comida.",
+              "Nadie tiene comida favorita."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "요일마다 = cada día de la semana."
+            "explicacion": "사람마다 = cada persona."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 7,
           "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "날마다",
-                "romanizacion": "nalmada",
+                "coreano": "매일",
+                "romanizacion": "maeil",
                 "espanol": "todos los días"
               },
               {
                 "id": "p2",
-                "coreano": "주말마다",
-                "romanizacion": "jumalmada",
-                "espanol": "cada fin de semana"
+                "coreano": "매주",
+                "romanizacion": "maeju",
+                "espanol": "todas las semanas"
               },
               {
                 "id": "p3",
-                "coreano": "아침마다",
-                "romanizacion": "achimmada",
-                "espanol": "cada mañana"
+                "coreano": "매달",
+                "romanizacion": "maedal",
+                "espanol": "todos los meses"
               },
               {
                 "id": "p4",
-                "coreano": "사람마다",
-                "romanizacion": "sarammada",
-                "espanol": "cada persona"
+                "coreano": "건강",
+                "romanizacion": "geongang",
+                "espanol": "salud"
               }
             ],
-            "explicacion": "마다 se une al sustantivo."
+            "explicacion": "Frecuencia y bienestar."
           }
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
+          "orden": 8,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "주말___ 운동해요.",
-            "traduccion": "Hago ejercicio cada fin de semana.",
+            "oracionConHueco": "주말___ 친구를 만나요.",
+            "traduccion": "Cada fin de semana me reúno con un amigo.",
             "respuesta": "마다",
-            "alternativas": ["마다"],
-            "explicacion": "주말 + 마다."
+            "explicacion": "주말 + 마다 = cada fin de semana."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 9,
           "formality": "formal",
           "payload": {
-            "espanol": "Estudio coreano todos los días.",
-            "coreano": "날마다 한국어를 공부해요.",
-            "romanizacion": "nalmada hangugeoreul gongbuhaeyo",
-            "pista": "날마다 se escribe junto."
+            "espanol": "Hago ejercicio cada mañana.",
+            "coreano": "저는 아침마다 운동해요.",
+            "romanizacion": "jeoneun achimmada undonghaeyo",
+            "pista": "아침 + 마다.",
+            "explicacion": "마다 se une directamente al sustantivo."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Cada: 마다",
+            "reglaFormula": "sustantivo + 마다 = cada (uno)",
+            "contexto": "Di cada cuánto te reúnes con tus amigos.",
+            "palabras": ["주말마다", "친구를", "만나요"],
+            "oracionCorrecta": "주말마다 친구를 만나요",
+            "explicacion": "주말마다 = cada fin de semana."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "여기 앉어도 돼요?",
+            "traduccion": "¿Puede sentarse aquí?",
+            "reglaNombre": "Permiso: -아도/어도 되다",
+            "reglaFormula": "verbo + -아도/어도 되다 = se puede, está permitido",
+            "correccion": "여기 앉아도 돼요?",
+            "explicacion": "앉다 + -아도 되다 = 앉아도 되다."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "titulo": "Mis hábitos",
-            "texto": "저는 날마다 아침에 운동해요.\n주말마다 친구를 만나요. 사람마다 취미가 달라요.\n저는 매일 물을 많이 마셔요.",
-            "traduccion": "Todos los días hago ejercicio en la mañana.\nCada fin de semana me encuentro con amigos. Cada persona tiene un pasatiempo distinto.\nTodos los días tomo mucha agua.",
+            "titulo": "Pequeños hábitos",
+            "texto": "저는 건강을 위해 매일 작은 습관을 지켜요. 아침마다 물을 한 잔 마셔요. 매주 월요일, 수요일, 금요일에 운동해요. 주말마다 친구와 산책을 해요. 매달 마지막 주에는 새로운 운동을 하나 배워요. 사람마다 건강을 지키는 방법이 달라요. 저는 규칙적으로 움직이는 것이 가장 중요하다고 생각해요. 잠은 매일 일곱 시간 이상 자요. 식사는 매일 같은 시간에 해요. 작은 습관이 쌓이면 몸과 마음이 좋아져요. 저녁에는 가족과 짧게 이야기를 해요.",
+            "traduccion": "Para cuidar mi salud mantengo pequeños hábitos todos los días. Cada mañana bebo un vaso de agua. Hago ejercicio todos los lunes, miércoles y viernes. Cada fin de semana paseo con una amiga. El último semana de cada mes aprendo un ejercicio nuevo. Cada persona tiene una forma distinta de cuidar su salud. Creo que lo más importante es moverse con regularidad. Duermo más de siete horas todos los días. Como a la misma hora cada día. Cuando se acumulan los pequeños hábitos, mejoran el cuerpo y la mente. Por la noche converso un rato con mi familia.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué hace todos los días?",
-                "opciones": ["Ejercicio en la mañana", "Ver películas", "Viajar"],
+                "enunciado": "¿Qué hace cada mañana?",
+                "opciones": ["Bebe un vaso de agua", "Corre diez kilómetros", "Ve televisión"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 날마다 아침에 운동해요."
+                "explicacion": "Dice 아침마다 물을 한 잔 마셔요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué hace cada fin de semana?",
-                "opciones": ["Se encuentra con amigos", "Trabaja", "Duerme"],
+                "enunciado": "¿Qué días hace ejercicio?",
+                "opciones": ["Lunes, miércoles y viernes", "Solo los domingos", "Todos los días"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 주말마다 친구를 만나요."
+                "explicacion": "Dice 매주 월요일, 수요일, 금요일에 운동해요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cuántas horas duerme?",
+                "opciones": ["Más de siete horas", "Cinco horas", "Nueve horas"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 매일 일곱 시간 이상 자요."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa 마다.",
+            "coreano": "저는 아침마다 운동해요",
+            "romanizacion": "jeoneun achimmada undonghaeyo",
+            "traduccion": "Hago ejercicio cada mañana."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa 마다 y el reciclaje de -아도/어도 되다.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 날마다 한국어를 공부해요?",
+                "enunciado": "¿Qué significa 주말마다 친구를 만나요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Estudio coreano todos los días.",
-                  "Estudio coreano a veces.",
-                  "No estudio coreano."
+                  "Cada fin de semana me reúno con un amigo.",
+                  "Me reuní con un amigo una vez.",
+                  "No me reúno con amigos."
                 ],
-                "respuesta": "Estudio coreano todos los días.",
-                "explicacion": "날마다 = todos los días."
+                "respuesta": "Cada fin de semana me reúno con un amigo.",
+                "explicacion": "마다 = cada."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 주말___ 운동해요",
+                "enunciado": "Escribe en coreano: Hago ejercicio cada mañana.",
+                "tipo": "escribir",
+                "respuesta": "저는 아침마다 운동해요.",
+                "explicacion": "아침 + 마다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Completa en coreano: 주말___ 친구를 만나요",
                 "tipo": "escribir",
                 "respuesta": "마다",
                 "explicacion": "주말 + 마다."
               },
               {
-                "id": "q3",
-                "enunciado": "Escribe Tomo café cada mañana en coreano",
-                "tipo": "escribir",
-                "respuesta": "아침마다 커피를 마셔요.",
-                "explicacion": "아침 + 마다."
+                "id": "q4",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "사람마다 좋아하는 음식이 달라요.",
+                  "사람에 마다 좋아하는 음식이 달라요.",
+                  "사람마다가 좋아하는 음식이 달라요."
+                ],
+                "respuesta": "사람마다 좋아하는 음식이 달라요.",
+                "explicacion": "마다 se une sin partícula."
               },
               {
-                "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "id": "q5",
+                "enunciado": "¿Qué significa 매달 새로운 운동을 배워요?",
                 "tipo": "elegir",
-                "opciones": ["사람마다 달라요.", "사람은 마다 달라요.", "마다 사람 달라요."],
-                "respuesta": "사람마다 달라요.",
-                "explicacion": "마다 va pegado al sustantivo."
+                "opciones": [
+                  "Cada mes aprendo un ejercicio nuevo.",
+                  "Una vez aprendí un ejercicio.",
+                  "No aprendo ejercicios."
+                ],
+                "respuesta": "Cada mes aprendo un ejercicio nuevo.",
+                "explicacion": "매달 = cada mes."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe en coreano: ¿Puede sentarse aquí?",
+                "tipo": "escribir",
+                "respuesta": "여기 앉아도 돼요?",
+                "explicacion": "Reciclaje de -아도 되다."
               }
             ]
           }
@@ -203,7 +285,7 @@
     },
     {
       "slug": "b1-habitos-2-antes-de",
-      "titulo": "Antes de",
+      "titulo": "Antes de empezar el día",
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
@@ -214,16 +296,28 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "여행 가기 전에 짐을 싸요.",
-            "romanizacion": "yeohaeng gagi jeone jimeul ssayo",
-            "traduccion": "Antes de viajar, hago la maleta.",
-            "nota": "가다 + -기 전에.",
+            "coreano": "밥을 먹기 전에 손을 씻어요.",
+            "romanizacion": "babeul meokgi jeone soneul ssiseoyo",
+            "traduccion": "Antes de comer, me lavo las manos.",
+            "nota": "먹다 + -기 전에 = antes de comer.",
             "formalidad": "formal"
           }
         },
         {
           "tipo": "presentacion",
           "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "학교에 가기 전에 아침을 먹어요.",
+            "romanizacion": "hakgyoe gagi jeone achimeul meogeoyo",
+            "traduccion": "Antes de ir a la escuela, desayuno.",
+            "nota": "가다 + -기 전에.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
           "formality": "formal",
           "payload": {
             "coreano": "자기 전에 책을 읽어요.",
@@ -235,173 +329,235 @@
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
+          "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "밥을 먹기 전에 손을 씻어요.",
-            "romanizacion": "babeul meokgi jeone soneul ssiseoyo",
-            "traduccion": "Antes de comer, me lavo las manos.",
-            "nota": "먹다 + -기 전에.",
+            "coreano": "운동하기 전에 준비 운동을 해요.",
+            "romanizacion": "undonghagi jeone junbi undongeul haeyo",
+            "traduccion": "Antes de hacer ejercicio, caliento.",
+            "nota": "Recuerda: 주말마다 친구를 만나요.",
             "formalidad": "formal"
           }
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
+          "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "수업이 끝나기 전에 만나요.",
+            "coreano": "밥을 먹기 전에 손을 씻어요.",
             "opciones": [
-              "Nos vemos antes de que termine la clase.",
-              "Nos vemos después de clase.",
-              "No nos vemos."
+              "Antes de comer, me lavo las manos.",
+              "Después de comer, me lavo las manos.",
+              "No me lavo las manos."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "끝나기 전에 = antes de terminar."
+            "explicacion": "-기 전에 = antes de."
           }
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "운동하기 전에 준비 운동을 해요.",
+            "coreano": "자기 전에 책을 읽어요.",
             "opciones": [
-              "Antes de hacer ejercicio, caliento.",
-              "Después de hacer ejercicio, descanso.",
-              "No hago ejercicio."
+              "Antes de dormir, leo un libro.",
+              "Después de dormir, leo un libro.",
+              "No leo libros."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "운동하기 전에 = antes de hacer ejercicio."
+            "explicacion": "자기 전에 = antes de dormir."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 7,
           "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "가기 전에",
-                "romanizacion": "gagi jeone",
-                "espanol": "antes de ir"
+                "coreano": "일어나다",
+                "romanizacion": "ireonada",
+                "espanol": "levantarse"
               },
               {
                 "id": "p2",
-                "coreano": "먹기 전에",
-                "romanizacion": "meokgi jeone",
-                "espanol": "antes de comer"
+                "coreano": "세수하다",
+                "romanizacion": "sesuhada",
+                "espanol": "lavarse la cara"
               },
               {
                 "id": "p3",
-                "coreano": "자기 전에",
-                "romanizacion": "jagi jeone",
-                "espanol": "antes de dormir"
+                "coreano": "양치하다",
+                "romanizacion": "yangchihada",
+                "espanol": "cepillarse los dientes"
               },
               {
                 "id": "p4",
-                "coreano": "사기 전에",
-                "romanizacion": "sagi jeone",
-                "espanol": "antes de comprar"
+                "coreano": "습관",
+                "romanizacion": "seupgwan",
+                "espanol": "hábito"
               }
             ],
-            "explicacion": "Verbo + -기 전에."
+            "explicacion": "Rutina de la mañana."
           }
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
+          "orden": 8,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "여행 가___ 전에 짐을 싸요.",
-            "traduccion": "Antes de viajar, hago la maleta.",
-            "respuesta": "기",
-            "alternativas": ["기"],
-            "explicacion": "가다 + -기 전에."
+            "oracionConHueco": "밥을 ___ 전에 손을 씻어요.",
+            "traduccion": "Antes de comer, me lavo las manos.",
+            "respuesta": "먹기",
+            "explicacion": "먹다 + -기 전에."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 9,
           "formality": "formal",
           "payload": {
             "espanol": "Antes de dormir, leo un libro.",
             "coreano": "자기 전에 책을 읽어요.",
             "romanizacion": "jagi jeone chaegeul ilgeoyo",
-            "pista": "자다 + -기 전에."
+            "pista": "자다 + -기 전에.",
+            "explicacion": "La acción que ocurre después va en la oración principal."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Antes de: -기 전에",
+            "reglaFormula": "verbo + -기 전에 = antes de (hacer algo)",
+            "contexto": "Di qué haces antes de estudiar.",
+            "palabras": ["공부하기", "전에", "커피를", "마셔요"],
+            "oracionCorrecta": "공부하기 전에 커피를 마셔요",
+            "explicacion": "공부하다 + -기 전에."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "주말에 마다 친구를 만나요.",
+            "traduccion": "Cada fin de semana me reúno con un amigo.",
+            "reglaNombre": "Cada: 마다",
+            "reglaFormula": "sustantivo + 마다 = cada (uno)",
+            "correccion": "주말마다 친구를 만나요.",
+            "explicacion": "마다 se une directamente al sustantivo."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "titulo": "Rutina saludable",
-            "texto": "저는 자기 전에 꼭 물을 마셔요.\n밥을 먹기 전에 손을 씻어요.\n운동하기 전에 준비 운동을 해요.",
-            "traduccion": "Antes de dormir siempre tomo agua.\nAntes de comer me lavo las manos.\nAntes de hacer ejercicio, caliento.",
+            "titulo": "Mi rutina de la mañana",
+            "texto": "저는 아침에 일어나면 먼저 물을 마셔요. 세수하기 전에 창문을 열어요. 양치하기 전에는 아무것도 먹지 않아요. 아침을 먹기 전에 가볍게 스트레칭을 해요. 학교에 가기 전에 가방을 미리 싸 두어요. 자기 전에는 휴대 전화를 보지 않아요. 대신에 책을 조금 읽어요. 운동하기 전에 꼭 준비 운동을 해요. 이런 습관을 지키기 시작한 뒤로 아침이 훨씬 편해졌어요. 좋은 습관은 하루를 바꾸고, 하루는 한 달을 바꿔요.",
+            "traduccion": "Cuando me levanto por la mañana, primero bebo agua. Antes de lavarme la cara, abro la ventana. Antes de cepillarme los dientes no como nada. Antes de desayunar hago estiramientos suaves. Antes de ir a la escuela preparo la mochila con antelación. Antes de dormir no miro el teléfono. En cambio, leo un poco. Antes de hacer ejercicio siempre caliento. Desde que empecé a mantener estos hábitos, mis mañanas son mucho más cómodas. Un buen hábito cambia un día, y un día cambia un mes.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué hace antes de dormir?",
-                "opciones": ["Toma agua", "Lee un libro", "Corre"],
+                "enunciado": "¿Qué hace antes de abrir la ventana?",
+                "opciones": ["Bebe agua", "Se cepilla los dientes", "Desayuna"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 자기 전에 물을 마셔요."
+                "explicacion": "Dice 먼저 물을 마셔요. 세수하기 전에 창문을 열어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué hace antes de comer?",
-                "opciones": ["Se lava las manos", "Bebe agua", "Duerme"],
+                "enunciado": "¿Qué no hace antes de cepillarse los dientes?",
+                "opciones": ["No come nada", "No bebe agua", "No abre la ventana"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 밥을 먹기 전에 손을 씻어요."
+                "explicacion": "Dice 양치하기 전에는 아무것도 먹지 않아요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hace antes de dormir?",
+                "opciones": ["Lee un libro", "Mira el teléfono", "Hace ejercicio"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 자기 전에는 휴대 전화를 보지 않아요. 대신에 책을 조금 읽어요."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "dictado",
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -기 전에.",
+            "coreano": "자기 전에 책을 읽어요",
+            "romanizacion": "jagi jeone chaegeul ilgeoyo",
+            "traduccion": "Antes de dormir, leo un libro."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -기 전에 y el reciclaje de 마다.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 여행 가기 전에 짐을 싸요?",
+                "enunciado": "¿Qué significa 자기 전에 책을 읽어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Antes de viajar, hago la maleta.",
-                  "Después de viajar, hago la maleta.",
-                  "No hago la maleta."
+                  "Antes de dormir, leo un libro.",
+                  "Después de dormir, leo un libro.",
+                  "No leo libros."
                 ],
-                "respuesta": "Antes de viajar, hago la maleta.",
+                "respuesta": "Antes de dormir, leo un libro.",
                 "explicacion": "-기 전에 = antes de."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 밥을 먹___ 전에 손을 씻어요",
+                "enunciado": "Escribe en coreano: Antes de dormir, leo un libro.",
                 "tipo": "escribir",
-                "respuesta": "기",
-                "explicacion": "먹다 + -기 전에."
-              },
-              {
-                "id": "q3",
-                "enunciado": "Escribe Antes de dormir en coreano",
-                "tipo": "escribir",
-                "respuesta": "자기 전에",
+                "respuesta": "자기 전에 책을 읽어요.",
                 "explicacion": "자다 + -기 전에."
               },
               {
+                "id": "q3",
+                "enunciado": "Completa en coreano: 밥을 ___ 전에 손을 씻어요",
+                "tipo": "escribir",
+                "respuesta": "먹기",
+                "explicacion": "먹다 + -기 전에."
+              },
+              {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "수업이 끝나기 전에 만나요.",
-                  "수업이 끝난 전에 만나요.",
-                  "수업이 끝나 전에 만나요."
+                  "학교에 가기 전에 아침을 먹어요.",
+                  "학교에 갈 전에 아침을 먹어요.",
+                  "학교에 가은 전에 아침을 먹어요."
                 ],
-                "respuesta": "수업이 끝나기 전에 만나요.",
-                "explicacion": "-기 전에 se une al verbo base."
+                "respuesta": "학교에 가기 전에 아침을 먹어요.",
+                "explicacion": "La forma fija es -기 전에."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 운동하기 전에 준비 운동을 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Antes de hacer ejercicio, caliento.",
+                  "Después de hacer ejercicio, caliento.",
+                  "No hago ejercicio."
+                ],
+                "respuesta": "Antes de hacer ejercicio, caliento.",
+                "explicacion": "운동하기 전에 = antes de hacer ejercicio."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe en coreano: Cada fin de semana me reúno con un amigo.",
+                "tipo": "escribir",
+                "respuesta": "주말마다 친구를 만나요.",
+                "explicacion": "Reciclaje de 마다."
               }
             ]
           }

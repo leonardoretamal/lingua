@@ -15,11 +15,11 @@
           "formality": "formal",
           "payload": {
             "tema": "Cine, dramas y moda",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "situacion": "Un amigo te llama para convencerte de ver un drama. Cuenta qué se dice de él, qué te llama la atención y qué opinas de la moda.",
             "apertura": {
-              "coreano": "한국어를 배우는 데에 시간이 걸려요.",
-              "romanizacion": "hangugeoreul baeuneun dee sigani geollyeoyo",
-              "traduccion": "Aprender coreano lleva tiempo."
+              "coreano": "여보세요, 이 드라마 꼭 봐야 해요.",
+              "romanizacion": "yeoboseyo, i deurama kkok bwaya haeyo",
+              "traduccion": "Hola, tienes que ver este drama."
             },
             "minimoIntercambios": 5
           }

@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c2-medios-1-ironia",
-      "titulo": "Ironía y tacto",
+      "titulo": "Lo que se dice al revés",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -12,195 +12,306 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "참 대단하시네요. (비꼬는 말투)",
-            "romanizacion": "cham daedanhasineyo",
-            "traduccion": "Qué admirable. (dicho con ironía)",
-            "nota": "La ironía depende del tono."
-          }
+            "coreano": "참 잘했다, 정말. 하루 만에 다 망치다니.",
+            "romanizacion": "cham jalhaetda, jeongmal. haru mane da mangchidani.",
+            "traduccion": "Muy bien, de verdad. Arruinarlo todo en un solo día.",
+            "nota": "La frase elogia en la forma y critica en el contenido: 반어법.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "그는 좀 게으른 편이에요.",
-            "romanizacion": "geuneun jom geureun pyeonieyo",
-            "traduccion": "Es más bien algo perezoso (eufemismo).",
-            "nota": "완곡어법: crítica suavizada."
-          }
+            "coreano": "빈정대는 말투에는 웃음이 묻어 있지만 칼이 숨어 있다.",
+            "romanizacion": "binjeongdaeneun maltueneun useumi mudeo itjiman kari sumeo itda.",
+            "traduccion": "En el tono sarcástico hay risa, pero también una navaja escondida.",
+            "nota": "El sarcasmo suaviza la superficie y agudiza el filo.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "글쎄요, 그렇게 좋지는 않았어요.",
-            "romanizacion": "geulsseyo, geureoke joajineun anasseoyo",
-            "traduccion": "Pues... no fue tan bueno (con tacto).",
-            "nota": "Subestimación cortés."
-          }
+            "coreano": "완곡어법으로 말하자면, 그는 아직 준비가 덜 됐다.",
+            "romanizacion": "wangokgeobeobeuro malhajamyeon, geuneun ajik junbiga deol dwaetda.",
+            "traduccion": "Dicho con eufemismo, todavía le falta preparación.",
+            "nota": "El eufemismo permite decir algo incómodo sin romper la cortesía.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "눈치가 빠른 사람은 그 침묵의 의미를 바로 알아챈다.",
+            "romanizacion": "nunchiga ppareun sarameun geu chimmugui uimireul baro arachaenda.",
+            "traduccion": "Quien capta rápido las señales entiende de inmediato el sentido de ese silencio.",
+            "nota": "눈치 es la lectura del contexto social.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "조금 아쉬운 점이 있습니다.",
+            "coreano": "참 잘했다, 정말.",
             "opciones": [
-              "Hay algún punto algo decepcionante.",
-              "Todo fue perfecto.",
-              "No hay opinión."
+              "Dicho tras un desastre, es una crítica irónica.",
+              "Es un elogio sincero.",
+              "Es una pregunta."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Crítica matizada."
-          }
+            "explicacion": "La ironía depende del contexto, no solo de las palabras.",
+            "romanizacion": "cham jalhaetda, jeongmal."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "개선의 여지가 있습니다.",
+            "coreano": "그는 아직 준비가 덜 됐다.",
             "opciones": [
-              "Hay margen de mejora (crítica suave).",
-              "No se puede mejorar.",
-              "Está perfecto."
+              "Dicho con suavidad, todavía le falta preparación.",
+              "Está perfectamente preparado.",
+              "No tiene nada que preparar."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Eufemismo de crítica."
-          }
+            "explicacion": "완곡어법 suaviza una evaluación negativa.",
+            "romanizacion": "geuneun ajik junbiga deol dwaetda."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "참 대단하시네요",
-                "romanizacion": "cham daedanhasineyo",
-                "espanol": "qué admirable (irónico)"
+                "coreano": "반어",
+                "romanizacion": "baneo",
+                "espanol": "ironía"
               },
               {
                 "id": "p2",
-                "coreano": "게으른 편이에요",
-                "romanizacion": "geureun pyeonieyo",
-                "espanol": "es algo perezoso"
+                "coreano": "빈정",
+                "romanizacion": "binjeong",
+                "espanol": "sarcasmo"
               },
               {
                 "id": "p3",
-                "coreano": "좋지는 않았어요",
-                "romanizacion": "joajineun anasseoyo",
-                "espanol": "no fue tan bueno"
+                "coreano": "완곡어법",
+                "romanizacion": "wangokgeobeop",
+                "espanol": "eufemismo"
               },
               {
                 "id": "p4",
-                "coreano": "개선의 여지가",
-                "romanizacion": "gaeseonui yeojiga",
-                "espanol": "margen de mejora"
+                "coreano": "눈치",
+                "romanizacion": "nunchi",
+                "espanol": "lectura del ambiente"
+              },
+              {
+                "id": "p5",
+                "coreano": "아이러니",
+                "romanizacion": "a-ireoni",
+                "espanol": "ironía situacional"
+              },
+              {
+                "id": "p6",
+                "coreano": "비꼬다",
+                "romanizacion": "bikkoda",
+                "espanol": "burlarse con retintín"
+              },
+              {
+                "id": "p7",
+                "coreano": "은근히",
+                "romanizacion": "eungeunhi",
+                "espanol": "sutilmente"
+              },
+              {
+                "id": "p8",
+                "coreano": "다행",
+                "romanizacion": "dahaeng",
+                "espanol": "menos mal, alivio"
               }
             ],
-            "explicacion": "Ironía y eufemismo en el discurso."
-          }
+            "explicacion": "Matices entre ironía verbal, sarcasmo y eufemismo."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "조금 아쉬운 ___ 있습니다.",
-            "traduccion": "Hay algún punto algo decepcionante.",
-            "respuesta": "점이",
-            "alternativas": ["점이"],
-            "explicacion": "Crítica matizada."
-          }
+            "oracionConHueco": "참 ___, 정말. 하루 만에 다 망치다니.",
+            "traduccion": "Muy bien, de verdad. Arruinarlo todo en un día.",
+            "respuesta": "잘했다",
+            "explicacion": "La forma elogiosa es lo que produce la ironía.",
+            "alternativas": ["잘했다"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Ironía",
+            "reglaFormula": "decir lo contrario de lo que se quiere señalar",
+            "contexto": "Escribe con ironía: qué gran idea, arreglarlo rompiéndolo más.",
+            "palabras": ["참", "좋은", "생각이다", "더", "망가뜨려서", "고치다니"],
+            "oracionCorrecta": "참 좋은 생각이다, 더 망가뜨려서 고치다니.",
+            "explicacion": "El elogio aparente choca con la evidencia."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "빈정대는 말투에는 웃음이 묻어 있지만 칼이 숨는다.",
+            "traduccion": "En el tono sarcástico hay risa, pero la navaja se esconde.",
+            "reglaNombre": "Ironía",
+            "reglaFormula": "칼이 숨어 있다, no 칼이 숨는다",
+            "correccion": "빈정대는 말투에는 웃음이 묻어 있지만 칼이 숨어 있다.",
+            "explicacion": "La navaja no se esconde sola: está escondida."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Hay margen de mejora.",
-            "coreano": "개선의 여지가 있습니다.",
-            "romanizacion": "gaeseonui yeojiga itseumnida",
-            "pista": "Eufemismo de crítica."
-          }
+            "espanol": "Con ironía: excelente, ahora tenemos dos problemas en vez de uno.",
+            "coreano": "참 잘됐다, 이제 문제가 하나가 아니라 둘이 됐다.",
+            "romanizacion": "cham jaldoetda, ije munjega hanaga anira duri dwaetda.",
+            "pista": "참 잘됐다 como marcador irónico.",
+            "explicacion": "El contexto invierte el valor del elogio."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "참 잘했다, 정말. 하루 만에 다 망치다니.",
+            "romanizacion": "cham jalhaetda, jeongmal. haru mane da mangchidani.",
+            "traduccion": "Muy bien, de verdad. Arruinarlo todo en un solo día."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "빈정대는 말투에는 웃음이 묻어 있지만 칼이 숨어 있다.",
+            "romanizacion": "binjeongdaeneun maltueneun useumi mudeo itjiman kari sumeo itda.",
+            "traduccion": "En el tono sarcástico hay risa, pero también una navaja escondida."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Una reseña",
-            "texto": "이 영화는 기대에 비해 조금 아쉬운 점이 있습니다.\n연기는 좋았지만 이야기가 약한 편이에요.\n그래도 볼 만한 가치는 있습니다.",
-            "traduccion": "Esta película tiene algún punto algo decepcionante respecto a lo esperado.\nLa actuación fue buena, pero la historia es más bien débil.\nAun así, vale la pena verla.",
+            "titulo": "El elogio que no era elogio",
+            "texto": "우리 회사에는 \"칭찬\"을 아주 잘하는 선배가 있다. 보고서를 하루 늦게 내면 그는 이렇게 말한다. \"정말 대단하시네요. 이렇게까지 여유를 부리시다니.\" 표정은 웃고 있지만, 눈은 웃지 않는다. 듣는 사람은 곧바로 눈치를 챈다.\n\n반어법은 말과 뜻을 일부러 어긋나게 만드는 기법이다. 칭찬의 형식을 빌려 비판을 전한다. 직접 화를 내면 관계가 상할 수 있지만, 반어법은 웃음을 남기면서도 메시지를 전달한다. 물론 상대가 눈치를 채야 효과가 있다.\n\n완곡어법은 조금 다르다. 나쁜 소식을 부드럽게 포장하는 방식이다. \"조금 아쉬운 부분이 있습니다\"는 \"잘못했다\"는 뜻일 때가 많다. \"다시 생각해 보시죠\"는 사실상 \"철회하라\"는 요구다. 회의실에서는 이런 표현이 자주 오간다.\n\n그러나 반어법을 남용하면 신뢰가 무너진다. 어떤 말이 진심인지 알 수 없게 되면, 모든 대화가 피곤해진다. 그래서 유머는 관계가 건강할 때 가장 잘 작동한다.\n\n한 편집자는 \"아이러니는 칼을 꽃에 싸는 일\"이라고 말했다. 꽃이 아름다울수록 칼날은 더 선명하다. 물론 꽃만 보다가 칼을 놓치면 다칠 수 있다.\n\n결국 언어의 기술은 균형이다. 너무 직접적이면 상처를 주고, 너무 간접적이면 의미를 잃는다. 좋은 화자는 상대의 눈치를 읽으면서 그 균형을 찾는다.",
+            "traduccion": "En mi empresa hay un colega mayor que \"elogia\" muy bien. Si uno entrega el informe un día tarde, dice: \"Qué admirable, de verdad. Tomarse tanta libertad\". Su rostro sonríe, pero sus ojos no. Quien escucha capta de inmediato la señal.\n\nLa ironía es el recurso de hacer chocar a propósito lo que se dice con lo que se quiere decir. Toma la forma del elogio para transmitir una crítica. Enojarse directamente puede dañar la relación; la ironía deja una sonrisa y, aun así, envía el mensaje. Claro que funciona si la otra persona capta la intención.\n\nEl eufemismo es algo distinto. Es la manera de envolver una mala noticia con suavidad. \"Hay una parte algo lamentable\" muchas veces significa \"lo hizo mal\". \"Volvamos a pensarlo\" es, en la práctica, una petición de retirar la propuesta. En las salas de reuniones estas expresiones circulan todo el tiempo.\n\nSin embargo, abusar de la ironía destruye la confianza. Cuando ya no se sabe qué palabra es sincera, toda conversación se vuelve cansada. Por eso el humor funciona mejor cuando la relación es sana.\n\nUn editor dijo: \"La ironía es envolver una navaja en flores\". Cuanto más hermosa es la flor, más nítida parece la hoja. Claro que, si uno se queda mirando la flor y pierde de vista la navaja, puede lastimarse.\n\nAl final, la técnica del lenguaje es equilibrio. Lo demasiado directo hiere; lo demasiado indirecto pierde el sentido. Un buen hablante lee el ambiente y encuentra ese equilibrio.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cómo es la historia?",
-                "opciones": ["Más bien débil", "Excelente", "Inexistente"],
+                "enunciado": "¿Qué hace el colega al decir \"정말 대단하시네요\"?",
+                "opciones": ["Critica con ironía", "Elogia de verdad", "Pide ayuda"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 이야기가 약한 편이에요."
+                "explicacion": "El texto explica que la forma es un elogio y el contenido una crítica."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Vale la pena verla?",
-                "opciones": ["Sí", "No", "No se dice"],
+                "enunciado": "¿Qué significa \"다시 생각해 보시죠\" en la reunión?",
+                "opciones": [
+                  "Es una petición de retirar la propuesta",
+                  "Es un elogio",
+                  "Es una pregunta neutra"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 볼 만한 가치는 있습니다."
+                "explicacion": "Dice 사실상 철회하라는 요구다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué pasa si se abusa de la ironía?",
+                "opciones": ["Se rompe la confianza", "Mejora la amistad", "No pasa nada"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 반어법을 남용하면 신뢰가 무너진다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa la ironía y el eufemismo.",
+            "instrucciones": "Repasa la ironía, el eufemismo y el 눈치.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué indica 참 대단하시네요 dicho con ironía?",
+                "enunciado": "¿Qué es la 반어법?",
                 "tipo": "elegir",
-                "opciones": ["Una crítica irónica", "Un elogio sincero", "Una pregunta"],
-                "respuesta": "Una crítica irónica",
-                "explicacion": "El tono cambia el sentido."
+                "opciones": [
+                  "Decir lo contrario para criticar",
+                  "Repetir una palabra",
+                  "Hablar en pasado"
+                ],
+                "respuesta": "Decir lo contrario para criticar",
+                "explicacion": "El contexto invierte el sentido."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 조금 아쉬운 ___ 있습니다",
+                "enunciado": "Completa: 참 ___, 정말. 하루 만에 다 망치다니.",
                 "tipo": "escribir",
-                "respuesta": "점이",
-                "explicacion": "Crítica suave."
+                "respuesta": "잘했다",
+                "explicacion": "El elogio aparente produce la ironía."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Hay margen de mejora en coreano",
-                "tipo": "escribir",
-                "respuesta": "개선의 여지가 있습니다.",
-                "explicacion": "Eufemismo."
+                "enunciado": "¿Qué hace el 완곡어법?",
+                "tipo": "elegir",
+                "opciones": ["Suaviza una mala noticia", "Aumenta la acusación", "Cambia el tema"],
+                "respuesta": "Suaviza una mala noticia",
+                "explicacion": "Envuelve el contenido incómodo."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la crítica más suave",
+                "enunciado": "Escribe: Qué gran idea, arreglarlo rompiéndolo más.",
+                "tipo": "escribir",
+                "respuesta": "참 좋은 생각이다, 더 망가뜨려서 고치다니.",
+                "explicacion": "Estructura irónica."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué es el 눈치?",
                 "tipo": "elegir",
-                "opciones": ["개선의 여지가 있습니다.", "형편없어요.", "최악이에요."],
-                "respuesta": "개선의 여지가 있습니다.",
-                "explicacion": "완곡어법."
+                "opciones": [
+                  "La lectura del ambiente social",
+                  "La vista cansada",
+                  "El tono de voz"
+                ],
+                "respuesta": "La lectura del ambiente social",
+                "explicacion": "Permite captar lo no dicho."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: En el tono sarcástico hay una navaja escondida.",
+                "tipo": "escribir",
+                "respuesta": "빈정대는 말투에는 칼이 숨어 있다.",
+                "explicacion": "Metáfora del sarcasmo."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     },
     {
       "slug": "c2-medios-2-homofonos",
-      "titulo": "Palabras que se confunden",
+      "titulo": "Palabras que se parecen demasiado",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -208,175 +319,299 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "이 제품은 품질을 보장합니다.",
-            "romanizacion": "i jepumeun pumjireul bojanghamnida",
-            "traduccion": "Este producto garantiza la calidad.",
-            "nota": "보장 = garantía."
-          }
+            "coreano": "계약서에 보증이 빠지면 나중에 보상을 받기 어렵다.",
+            "romanizacion": "gyeyakseoe bojeungi ppajimyeon najunge bosangeul batgi eoryeopda.",
+            "traduccion": "Si falta la garantía en el contrato, después es difícil recibir una compensación.",
+            "nota": "보증 garantiza; 보상 compensa un daño.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "사고에 대한 보상을 받았습니다.",
-            "romanizacion": "sagoe daehan bosangeul badatseumnida",
-            "traduccion": "Recibí una compensación por el accidente.",
-            "nota": "보상 = compensación."
-          }
+            "coreano": "품질 보장과 금전 보상은 전혀 다른 말이다.",
+            "romanizacion": "pumjil bojang-gwa geumjeon bosangeun jeonhyeo dareun marida.",
+            "traduccion": "Garantía de calidad y compensación económica son cosas completamente distintas.",
+            "nota": "보장 promete; 보상 repara.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "카드 결제가 완료되었습니다.",
-            "romanizacion": "kadeu gyeoljega wallyodoeeotseumnida",
-            "traduccion": "El pago con tarjeta se completó.",
-            "nota": "결제 = pago; 결재 = aprobación."
-          }
+            "coreano": "결재는 승인이고, 결제는 돈을 내는 일이다.",
+            "romanizacion": "gyeoljaeneun seung-inigo, gyeoljeneun doneul naeneun irida.",
+            "traduccion": "결재 es aprobar; 결제 es pagar.",
+            "nota": "Una letra cambia el acto administrativo por el pago.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "지양해야 할 것은 편견이고, 지향해야 할 것은 공정이다.",
+            "romanizacion": "jiyanghaeya hal geoseun pyeongyeonigo, jihyanghaeya hal geoseun gongjeongida.",
+            "traduccion": "Lo que hay que evitar es el prejuicio; lo que hay que buscar es la equidad.",
+            "nota": "지양 evita; 지향 apunta hacia.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "서류 결재를 부탁드립니다.",
+            "coreano": "결재와 결제는 다릅니다.",
             "opciones": [
-              "Le pido la aprobación del documento.",
-              "Le pido el pago.",
-              "Le pido que lo rompa."
+              "Aprobar y pagar son cosas distintas.",
+              "Son exactamente lo mismo.",
+              "Ninguna existe."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "결재 = aprobación."
-          }
+            "explicacion": "결재 es aprobación; 결제 es pago.",
+            "romanizacion": "gyeoljae-wa gyeoljeneun dareumnida."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "우리는 개발을 지양해야 합니다.",
+            "coreano": "보장과 보상은 다릅니다.",
             "opciones": [
-              "Debemos evitar el desarrollo (en ese sentido).",
-              "Debemos buscar el desarrollo.",
-              "Debemos ignorar todo."
+              "Garantía y compensación son distintas.",
+              "Significan lo mismo.",
+              "Se usan solo en medicina."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "지양 = evitar; 지향 = buscar."
-          }
+            "explicacion": "보장 promete condiciones; 보상 repara pérdidas.",
+            "romanizacion": "bojang-gwa bosangeun dareumnida."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
-              { "id": "p1", "coreano": "보장", "romanizacion": "bojang", "espanol": "garantía" },
+              {
+                "id": "p1",
+                "coreano": "보장",
+                "romanizacion": "bojang",
+                "espanol": "garantía"
+              },
               {
                 "id": "p2",
                 "coreano": "보상",
                 "romanizacion": "bosang",
                 "espanol": "compensación"
               },
-              { "id": "p3", "coreano": "결제", "romanizacion": "gyeolje", "espanol": "pago" },
-              { "id": "p4", "coreano": "결재", "romanizacion": "gyeoljae", "espanol": "aprobación" }
+              {
+                "id": "p3",
+                "coreano": "보증",
+                "romanizacion": "bojeung",
+                "espanol": "aval, fianza"
+              },
+              {
+                "id": "p4",
+                "coreano": "결재",
+                "romanizacion": "gyeoljae",
+                "espanol": "aprobación"
+              },
+              {
+                "id": "p5",
+                "coreano": "결제",
+                "romanizacion": "gyeolje",
+                "espanol": "pago"
+              }
             ],
-            "explicacion": "Pares que suenan casi igual."
-          }
+            "explicacion": "Pares que se confunden por el sonido."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "이 제품은 품질을 ___ 합니다.",
-            "traduccion": "Este producto garantiza la calidad.",
-            "respuesta": "보장",
-            "alternativas": ["보장"],
-            "explicacion": "보장 = garantía."
-          }
+            "oracionConHueco": "계약서에 ___이 빠졌다.",
+            "traduccion": "Falta la fianza en el contrato.",
+            "respuesta": "보증",
+            "explicacion": "보증 es la garantía formal de un contrato.",
+            "alternativas": ["보증"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Homófonos",
+            "reglaFormula": "elegir la palabra por el contexto, no por el sonido",
+            "contexto": "Escribe: lo que hay que evitar es el prejuicio y lo que hay que buscar es la equidad.",
+            "palabras": [
+              "지양해야",
+              "할",
+              "것은",
+              "편견이고",
+              "지향해야",
+              "할",
+              "것은",
+              "공정이다"
+            ],
+            "oracionCorrecta": "지양해야 할 것은 편견이고 지향해야 할 것은 공정이다.",
+            "explicacion": "El contraste aclara el par 지양/지향."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "결제는 승인이고 결재는 돈을 내는 일이다.",
+            "traduccion": "El pago es la aprobación y la aprobación es pagar.",
+            "reglaNombre": "Homófonos",
+            "reglaFormula": "결재 = aprobación; 결제 = pago",
+            "correccion": "결재는 승인이고 결제는 돈을 내는 일이다.",
+            "explicacion": "Los dos términos están intercambiados."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Recibí una compensación por el accidente.",
-            "coreano": "사고에 대한 보상을 받았습니다.",
-            "romanizacion": "sagoe daehan bosangeul badatseumnida",
-            "pista": "보상 = compensación."
-          }
+            "espanol": "La garantía de calidad no es lo mismo que la compensación económica.",
+            "coreano": "품질 보장과 금전 보상은 전혀 다른 말이다.",
+            "romanizacion": "pumjil bojang-gwa geumjeon bosangeun jeonhyeo dareun marida.",
+            "pista": "보장 frente a 보상.",
+            "explicacion": "El contexto comercial exige distinguirlos."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "지양해야 할 것은 편견이고 지향해야 할 것은 공정이다.",
+            "romanizacion": "jiyanghaeya hal geoseun pyeongyeonigo, jihyanghaeya hal geoseun gongjeongida.",
+            "traduccion": "Lo que hay que evitar es el prejuicio; lo que hay que buscar es la equidad."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "한 글자 차이로 계약의 의미가 달라진다.",
+            "romanizacion": "han geulja chairo gyeyagui uimiga dallajinda.",
+            "traduccion": "Una diferencia de una letra cambia el sentido del contrato."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Aviso de la empresa",
-            "texto": "당사는 제품 품질을 보장합니다.\n문제가 생기면 보상을 해 드립니다.\n결제는 카드로 가능하며, 결재는 담당자가 합니다.",
-            "traduccion": "Nuestra empresa garantiza la calidad del producto.\nSi surge un problema, otorgamos compensación.\nEl pago puede hacerse con tarjeta, y la aprobación la realiza el responsable.",
+            "titulo": "El recibo en la hoja de aprobación",
+            "texto": "신입 사원이 첫 결재를 올렸다. 그런데 결재란에 서명 대신 영수증이 붙어 있었다. 선배가 웃으며 말했다. \"이건 결재가 아니라 결제예요.\" 신입 사원은 얼굴이 빨개졌다. 한 글자 차이였지만, 뜻은 전혀 달랐다.\n\n한국어에는 소리가 같거나 비슷한 말이 많다. 보장, 보상, 보증도 그렇다. 보장은 안전을 약속하는 일이고, 보상은 손해를 갚는 일이며, 보증은 책임을 보증하는 일이다. 계약서에서 이 셋을 바꿔 쓰면 큰 문제가 생긴다.\n\n지양과 지향도 자주 헷갈린다. 지양은 피해야 할 것을 피하는 일이고, 지향은 나아가야 할 방향을 향하는 일이다. \"편견을 지향한다\"고 쓰면 뜻이 반대가 된다.\n\n전문가들은 문맥을 먼저 보라고 조언한다. 소리만으로는 구별하기 어렵기 때문이다. 특히 계약, 의료, 행정 문서에서는 한 글자의 실수가 책임 문제로 이어질 수 있다.\n\n물론 일상에서는 실수가 웃음이 되기도 한다. 신입 사원은 그날 이후 결재와 결제를 헷갈리지 않는다. 값비싼 수업이었지만, 잊히지 않는 수업이었다. 선배는 그를 볼 때마다 조용히 웃는다.\n\n결국 언어는 맥락 속에서 살아 있다. 단어 하나를 고를 때, 그 단어가 놓일 자리를 먼저 상상해야 한다. 그것이 실수를 줄이는 가장 확실한 방법이다.",
+            "traduccion": "El nuevo empleado presentó su primera solicitud de aprobación. Pero en el campo de aprobación, en lugar de una firma, había un recibo pegado. El colega mayor dijo con una sonrisa: \"Esto no es 결재, es 결제\". Al novato se le puso la cara roja. Era una diferencia de una letra, pero el significado era completamente distinto.\n\nEn coreano hay muchas palabras que suenan igual o parecido. 보장, 보상 y 보증 son un ejemplo. 보장 es prometer seguridad; 보상 es reparar un daño, y 보증 es avalar una responsabilidad. Si se intercambian en un contrato, surge un problema serio.\n\n지양 y 지향 también se confunden a menudo. 지양 es evitar lo que debe evitarse; 지향 es orientarse hacia una dirección. Si alguien escribe \"지향한다\" donde corresponde \"지양한다\", el sentido se invierte.\n\nLos expertos aconsejan mirar primero el contexto. Solo con el sonido es difícil distinguirlos. En documentos contractuales, médicos o administrativos, un error de una letra puede convertirse en un problema de responsabilidad.\n\nClaro que en la vida diaria el error también puede volverse una risa. Desde ese día, el novato no vuelve a confundir 결재 con 결제. Fue una lección costosa, pero inolvidable. El colega mayor sonríe en silencio cada vez que lo ve.\n\nAl final, el lenguaje vive en el contexto. Al elegir una palabra, hay que imaginar primero el lugar donde va a colocarse. Esa es la manera más segura de reducir errores.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué garantiza la empresa?",
-                "opciones": ["La calidad", "El precio", "La entrega gratis"],
+                "enunciado": "¿Qué error cometió el nuevo empleado?",
+                "opciones": [
+                  "Pegó un recibo donde iba la firma de aprobación",
+                  "Firmó dos veces",
+                  "No entregó nada"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 품질을 보장합니다."
+                "explicacion": "Dice 결재란에 서명 대신 영수증이 붙어 있었다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Quién hace la aprobación (결재)?",
-                "opciones": ["El responsable", "El cliente", "La tarjeta"],
+                "enunciado": "¿Qué significa 지양?",
+                "opciones": [
+                  "Evitar algo que debe evitarse",
+                  "Buscar una dirección",
+                  "Aprobar un gasto"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 결재는 담당자가 합니다."
+                "explicacion": "El texto lo contrasta con 지향."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué recomiendan los expertos?",
+                "opciones": [
+                  "Mirar el contexto",
+                  "Guirse solo por el sonido",
+                  "No escribir contratos"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 문맥을 먼저 보라고 조언한다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa los homófonos.",
+            "instrucciones": "Repasa los homófonos y su contexto.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Cuál significa 'compensación'?",
+                "enunciado": "¿Qué significa 보상?",
                 "tipo": "elegir",
-                "opciones": ["보상", "보장", "보증"],
-                "respuesta": "보상",
-                "explicacion": "보상 = compensación."
+                "opciones": ["Compensación por un daño", "Garantía de calidad", "Aval bancario"],
+                "respuesta": "Compensación por un daño",
+                "explicacion": "Se usa cuando hay una pérdida."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 카드 ___가 완료되었습니다 (pago)",
+                "enunciado": "Completa: 계약서에 ___이 빠졌다.",
                 "tipo": "escribir",
-                "respuesta": "결제",
-                "explicacion": "결제 = pago."
+                "respuesta": "보증",
+                "explicacion": "보증 es la fianza formal."
               },
               {
                 "id": "q3",
-                "enunciado": "Elige el que significa 'aprobación'",
+                "enunciado": "¿Qué significa 결재?",
                 "tipo": "elegir",
-                "opciones": ["결재", "결제", "결정"],
-                "respuesta": "결재",
-                "explicacion": "결재 = aprobación."
+                "opciones": ["Aprobación", "Pago", "Recibo"],
+                "respuesta": "Aprobación",
+                "explicacion": "Se opone a 결제."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige el que significa 'evitar'",
+                "enunciado": "Escribe: Lo que hay que evitar es el prejuicio.",
+                "tipo": "escribir",
+                "respuesta": "지양해야 할 것은 편견이다.",
+                "explicacion": "지양하다 + -아야 하다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 지향?",
                 "tipo": "elegir",
-                "opciones": ["지양", "지향", "지연"],
-                "respuesta": "지양",
-                "explicacion": "지양 = evitar; 지향 = buscar."
+                "opciones": ["Orientarse hacia", "Evitar", "Cancelar"],
+                "respuesta": "Orientarse hacia",
+                "explicacion": "Indica dirección."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: El pago se completó.",
+                "tipo": "escribir",
+                "respuesta": "결제가 완료되었다.",
+                "explicacion": "결제 es el pago."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 눈치가 빠르다?",
+                "tipo": "elegir",
+                "opciones": ["Capta rápido el ambiente", "Ve mal de lejos", "Habla despacio"],
+                "respuesta": "Capta rápido el ambiente",
+                "explicacion": "Recicla 눈치 de la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     }

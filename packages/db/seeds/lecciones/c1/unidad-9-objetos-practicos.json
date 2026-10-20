@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c1-objetos-1-desde-que",
-      "titulo": "Desde que",
+      "titulo": "Desde que llegó el carrito plegable",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "그 일을 겪은 이래로 생각이 바뀌었어요.",
-            "romanizacion": "geu ireul gyeokkeun iraero saenggagi bakkwieosseoyo",
-            "traduccion": "Desde que pasé por eso, cambié de opinión.",
-            "nota": "-(으)ㄴ 이래로 = desde que.",
+            "coreano": "스마트폰이 보급된 이래로 쇼핑 방식이 달라졌습니다.",
+            "romanizacion": "seumateupon i bogeupdoen irae ro syoping bangsigi dallajyeotseumnida",
+            "traduccion": "Desde que se popularizó el smartphone, la forma de comprar cambió.",
+            "nota": "Registro formal escrito. El punto de partida es un hecho terminado.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "이 회사에 온 이래로 한 번도 지각한 적이 없어요.",
-            "romanizacion": "i hoesae on iraero han beondo jigakhan jeogi eopseoyo",
-            "traduccion": "Desde que llegué a esta empresa, nunca he llegado tarde.",
-            "nota": "Registro más bien escrito.",
+            "coreano": "그 회사가 문을 연 이래로 이 거리는 활기를 찾았습니다.",
+            "romanizacion": "geu hoesaga muneul yeon iraero i georineun hwalgireul chajatseumnida",
+            "traduccion": "Desde que esa empresa abrió, esta calle recuperó vitalidad.",
+            "nota": "Se usa -(으)ㄴ 이래로, no -는 이래로.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "스마트폰이 생긴 이래로 생활이 편해졌습니다.",
-            "romanizacion": "seumateuponi saenggin iraero saenghwari pyeonhaejyeotseumnida",
-            "traduccion": "Desde que apareció el smartphone, la vida se volvió cómoda.",
-            "nota": "생기다 = aparecer, surgir.",
+            "coreano": "접이식 카트가 나온 이래로 장보기가 편해졌습니다.",
+            "romanizacion": "jeopisi kateuga naon iraero jangbogiga pyeonhaejyeotseumnida",
+            "traduccion": "Desde que salió el carrito plegable, hacer la compra se volvió más cómodo.",
+            "nota": "En conversación se prefiere -ㄴ 후로 o -고 나서.",
             "formalidad": "formal"
           }
         },
@@ -51,14 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "그날 이후로 연락이 없어요.",
+            "coreano": "무인 계산기가 생긴 이래로 줄이 짧아졌어요.",
             "opciones": [
-              "Desde ese día no hay contacto.",
-              "Hay contacto todos los días.",
-              "Se contactaron ayer."
+              "Desde que aparecieron las cajas automáticas, la fila es más corta.",
+              "Las cajas automáticas hicieron la fila más larga.",
+              "No existen cajas automáticas."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "이후로 = desde entonces."
+            "explicacion": "생기다 + -(으)ㄴ 이래로 marca el inicio del cambio."
           }
         },
         {
@@ -66,14 +66,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "인터넷이 발명된 이래로 세상이 달라졌습니다.",
+            "coreano": "배달 앱이 나온 이래로 저녁 시간이 달라졌습니다.",
+            "romanizacion": "baedal aebi naon iraero jeonyeok sigani dallajyeotseumnida",
             "opciones": [
-              "Desde que se inventó internet, el mundo cambió.",
-              "Internet no cambió nada.",
-              "Internet es reciente."
+              "Desde que salió la app de reparto, cambió el horario de la cena.",
+              "La app de reparto no cambió nada.",
+              "La cena desapareció."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "발명되다 = ser inventado."
+            "explicacion": "나오다 + -(으)ㄴ 이래로."
           }
         },
         {
@@ -84,30 +85,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "겪은 이래로",
-                "romanizacion": "gyeokkeun iraero",
-                "espanol": "desde que lo viví"
+                "coreano": "보급되다",
+                "romanizacion": "bogeupdoeda",
+                "espanol": "popularizarse, distribuirse"
               },
               {
                 "id": "p2",
-                "coreano": "온 이래로",
-                "romanizacion": "on iraero",
-                "espanol": "desde que llegué"
+                "coreano": "접이식",
+                "romanizacion": "jeopisi",
+                "espanol": "plegable"
               },
               {
                 "id": "p3",
-                "coreano": "생긴 이래로",
-                "romanizacion": "saenggin iraero",
-                "espanol": "desde que apareció"
+                "coreano": "활기",
+                "romanizacion": "hwalgi",
+                "espanol": "vitalidad"
               },
               {
                 "id": "p4",
-                "coreano": "발명된 이래로",
-                "romanizacion": "balmyeongdoen iraero",
-                "espanol": "desde que se inventó"
+                "coreano": "장보다",
+                "romanizacion": "jangboda",
+                "espanol": "hacer la compra"
               }
             ],
-            "explicacion": "Verbo en pasado + 이래로."
+            "explicacion": "Objetos cotidianos y sus efectos en la vida diaria."
           }
         },
         {
@@ -115,11 +116,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "스마트폰이 생긴 ___ 생활이 편해졌습니다.",
-            "traduccion": "Desde que apareció el smartphone, la vida se volvió cómoda.",
-            "respuesta": "이래로",
-            "alternativas": ["이래로"],
-            "explicacion": "생기다 + -(으)ㄴ 이래로."
+            "oracionConHueco": "스마트폰이 ___ 이래로 쇼핑 방식이 달라졌습니다.",
+            "traduccion": "Desde que se popularizó el smartphone, la forma de comprar cambió.",
+            "respuesta": "보급된",
+            "alternativas": ["보급된"],
+            "explicacion": "보급되다 + -(으)ㄴ 이래로."
           }
         },
         {
@@ -127,82 +128,167 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Desde que llegué a esta empresa, nunca he llegado tarde.",
-            "coreano": "이 회사에 온 이래로 한 번도 지각한 적이 없어요.",
-            "romanizacion": "i hoesae on iraero han beondo jigakhan jeogi eopseoyo",
-            "pista": "오다 + -(으)ㄴ 이래로."
+            "espanol": "Desde que salió el carrito plegable, hacer la compra se volvió más cómodo.",
+            "coreano": "접이식 카트가 나온 이래로 장보기가 편해졌습니다.",
+            "romanizacion": "jeopisi kateuga naon iraero jangbogiga pyeonhaejyeotseumnida",
+            "pista": "나오다 + -(으)ㄴ 이래로.",
+            "explicacion": "El suceso inicial se marca con -(으)ㄴ 이래로."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Desde que: -(으)ㄴ 이래로",
+            "reglaFormula": "verbo + -(으)ㄴ 이래로 = desde que (ocurrió algo)",
+            "contexto": "Explicas en una nota de blog cómo cambió tu rutina con un objeto nuevo.",
+            "palabras": ["무인", "계산기가", "생긴", "이래로", "줄이", "짧아졌어요."],
+            "oracionCorrecta": "무인 계산기가 생긴 이래로 줄이 짧아졌어요.",
+            "explicacion": "El cambio se cuenta desde el momento en que apareció el objeto."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "스마트폰이 보급되는 이래로 쇼핑 방식이 달라졌습니다.",
+            "traduccion": "Desde que se popularizó el smartphone, la forma de comprar cambió.",
+            "reglaNombre": "Desde que: -(으)ㄴ 이래로",
+            "reglaFormula": "verbo + -(으)ㄴ 이래로 = desde que (ocurrió algo)",
+            "correccion": "스마트폰이 보급된 이래로 쇼핑 방식이 달라졌습니다.",
+            "explicacion": "El punto de partida es un hecho completado: -(으)ㄴ 이래로."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "La vida con inventos",
-            "texto": "전자 레인지가 생긴 이래로 요리가 쉬워졌습니다.\n스마트폰이 발명된 이래로 정보를 빨리 얻습니다.\n이런 물건들이 우리 생활을 바꾸었습니다.",
-            "traduccion": "Desde que apareció el microondas, cocinar se volvió fácil.\nDesde que se inventó el smartphone, obtenemos información rápido.\nEstos objetos cambiaron nuestra vida.",
+            "titulo": "El carrito que cambió el mercado",
+            "texto": "우리 할머니는 매주 시장에 가십니다. 예전에는 무거운 장바구니를 두 손에 들고 버스를 두 번 갈아타셨습니다. 그런데 접이식 카트가 나온 이래로 장보기가 훨씬 편해졌습니다. 카트를 끌고 다니면 무게를 덜 수 있고, 버스에서도 자리를 적게 차지합니다. 시장 상인들도 카트를 쓰는 손님을 반깁니다. 짐을 들어 드릴 필요가 줄었기 때문입니다. 작은 물건 하나가 생활을 바꾸는 경우는 생각보다 많습니다. 무인 계산기가 생긴 이래로 계산대 줄도 짧아졌습니다. 배달 앱이 나온 이래로 저녁 시간도 달라졌습니다. 좋은 도구는 사람의 시간을 아껴 주고, 그 시간을 다른 일에 쓸 수 있게 합니다. 배달 앱 덕분에 식당은 새로운 손님을 만납니다. 손님은 집에서 따뜻한 음식을 먹습니다. 그러나 배달 기사에게는 일이 늘었습니다. 좋은 도구가 모두에게 좋은 것은 아닙니다. 우리는 편리함을 누리면서 그 뒤에 있는 사람도 생각해야 합니다. 접이식 카트처럼 조용한 도구는 누군가의 일을 덜어 줍니다. 기술은 사람의 시간을 아낄 때 가장 좋은 도구가 됩니다. 무엇을 위해 쓰는지가 중요합니다.",
+            "traduccion": "Mi abuela va al mercado todas las semanas. Antes llevaba bolsas pesadas en las dos manos y cambiaba de autobús dos veces. Pero desde que salió el carrito plegable, hacer la compra es mucho más cómodo. Al arrastrar el carrito se soporta menos peso y ocupa menos sitio en el autobús. Los vendedores del mercado también reciben con gusto a los clientes que usan carrito, porque ya casi no hace falta ayudarles con la carga. Son más de lo que se cree los objetos pequeños que cambian la vida. Desde que aparecieron las cajas automáticas, la fila también es más corta. Desde que salió la app de reparto, el horario de la cena cambió. Una buena herramienta ahorra tiempo y permite dedicarlo a otra cosa. Gracias a la app de reparto, los restaurantes conocen clientes nuevos. Los clientes comen comida caliente en casa. Sin embargo, el trabajo de los repartidores aumentó. Una buena herramienta no es buena para todos. Al disfrutar la comodidad, debemos pensar también en quienes están detrás. Un objeto silencioso como el carrito plegable alivia el trabajo de alguien. La tecnología se vuelve la mejor herramienta cuando ahorra tiempo a las personas. Importa para qué se usa.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué se volvió fácil desde el microondas?",
-                "opciones": ["Cocinar", "Limpiar", "Estudiar"],
+                "enunciado": "¿Qué hacía la abuela antes de tener el carrito?",
+                "opciones": [
+                  "Llevaba bolsas pesadas y cambiaba de autobús",
+                  "Iba en taxi siempre",
+                  "No iba al mercado"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 요리가 쉬워졌습니다."
+                "explicacion": "Dice 무거운 장바구니를 두 손에 들고 버스를 두 번 갈아타셨습니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué obtenemos rápido gracias al smartphone?",
-                "opciones": ["Información", "Dinero", "Comida"],
+                "enunciado": "¿Por qué reciben bien los vendedores el carrito?",
+                "opciones": [
+                  "Porque ya casi no necesitan cargar las bolsas",
+                  "Porque el carrito es caro",
+                  "Porque ocupa mucho espacio"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 정보를 빨리 얻습니다."
+                "explicacion": "Menciona 짐을 들어 드릴 필요가 줄었기 때문입니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hacen los buenos objetos según el texto?",
+                "opciones": [
+                  "Ahorran tiempo para otras cosas",
+                  "Aumentan el trabajo",
+                  "Hacen la vida más pesada"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 사람의 시간을 아껴 주고."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㄴ 이래로.",
+            "coreano": "좋은 도구는 사람의 시간을 아껴 줍니다.",
+            "romanizacion": "joeun doguneun saramui siganeul akkyeo jumnida",
+            "traduccion": "Una buena herramienta ahorra tiempo a las personas."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "접이식 카트가 나온 이래로 장보기가 편해졌습니다.",
+            "romanizacion": "jeopisi kateuga naon iraero jangbogiga pyeonhaejyeotseumnida",
+            "traduccion": "Desde que salió el carrito plegable, hacer la compra se volvió más cómodo."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Desde que aparecieron las cajas automáticas, la fila es más corta.",
+            "palabras": ["무인", "계산기가", "생긴", "이래로", "줄이", "짧아졌어요."],
+            "oracionCorrecta": "무인 계산기가 생긴 이래로 줄이 짧아졌어요.",
+            "explicacion": "El punto de partida se marca con -(으)ㄴ 이래로."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Practica -(으)ㄴ 이래로 y recicla la variación de la lección anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 스마트폰이 생긴 이래로 생활이 편해졌습니다?",
+                "enunciado": "¿Qué significa 세대에 따라 같은 말도 다르게 들립니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Desde que apareció el smartphone, la vida se volvió cómoda.",
-                  "El smartphone no cambió nada.",
-                  "La vida es igual."
+                  "Según la generación, la misma palabra suena distinta.",
+                  "Todas las generaciones hablan igual.",
+                  "La generación no cambia la lengua."
                 ],
-                "respuesta": "Desde que apareció el smartphone, la vida se volvió cómoda.",
-                "explicacion": "Punto de partida duradero."
+                "respuesta": "Según la generación, la misma palabra suena distinta.",
+                "explicacion": "Reciclaje: -에 따라."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 이 회사에 온 ___ 한 번도 지각한 적이 없어요",
+                "enunciado": "Completa: 스마트폰이 보급된 ___ 쇼핑 방식이 달라졌습니다.",
                 "tipo": "escribir",
                 "respuesta": "이래로",
-                "explicacion": "-(으)ㄴ 이래로."
+                "explicacion": "El punto de partida se marca con 이래로."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Desde que se inventó internet, el mundo cambió en coreano",
+                "enunciado": "Escribe Desde que salió el carrito plegable, hacer la compra es más cómodo en coreano.",
                 "tipo": "escribir",
-                "respuesta": "인터넷이 발명된 이래로 세상이 달라졌습니다.",
-                "explicacion": "발명되다 + -(으)ㄴ 이래로."
+                "respuesta": "접이식 카트가 나온 이래로 장보기가 편해졌습니다.",
+                "explicacion": "나오다 + -(으)ㄴ 이래로."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "그 일을 겪은 이래로 생각이 바뀌었어요.",
-                  "그 일을 겪는 이래로 생각이 바뀌었어요.",
-                  "그 일을 겪을 이래로 생각이 바뀌었어요."
+                  "배달 앱이 나온 이래로 저녁 시간이 달라졌습니다.",
+                  "배달 앱이 나오는 이래로 저녁 시간이 달라졌습니다.",
+                  "배달 앱이 나올 이래로 저녁 시간이 달라졌습니다."
                 ],
-                "respuesta": "그 일을 겪은 이래로 생각이 바뀌었어요.",
-                "explicacion": "Verbo en pasado + 이래로."
+                "respuesta": "배달 앱이 나온 이래로 저녁 시간이 달라졌습니다.",
+                "explicacion": "El hecho completado toma -(으)ㄴ 이래로."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa plegable?",
+                "tipo": "elegir",
+                "opciones": ["접이식", "활기", "보급"],
+                "respuesta": "접이식",
+                "explicacion": "접이식 es plegable; 활기 es vitalidad."
               }
             ]
           }
@@ -211,7 +297,7 @@
     },
     {
       "slug": "c1-objetos-2-alrededor-de",
-      "titulo": "Alrededor de",
+      "titulo": "Alrededor del mediodía en la feria",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -222,10 +308,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "해가 질 무렵 집에 도착했어요.",
-            "romanizacion": "haega jil muryeop jibe dochakhaesseoyo",
-            "traduccion": "Llegué a casa alrededor del atardecer.",
-            "nota": "-(으)ㄹ 무렵 = alrededor del momento en que.",
+            "coreano": "해가 질 무렵 시장에 도착했습니다.",
+            "romanizacion": "haega jil muryeop sijange dochakaetseumnida",
+            "traduccion": "Llegué al mercado alrededor del atardecer.",
+            "nota": "Registro formal. Sitúa la acción en un momento aproximado.",
             "formalidad": "formal"
           }
         },
@@ -234,10 +320,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "그를 만난 것은 스무 살 무렵이었어요.",
-            "romanizacion": "geureul mannan geoseun seumu sal muryeobieosseoyo",
-            "traduccion": "Lo conocí alrededor de los veinte años.",
-            "nota": "Con sustantivo de tiempo: N 무렵.",
+            "coreano": "장마가 시작될 무렵 여행을 떠났어요.",
+            "romanizacion": "jangmaga sijakdoel muryeop yeohaengeul tteonasseoyo",
+            "traduccion": "Me fui de viaje alrededor de cuando empezó la temporada de lluvias.",
+            "nota": "Con verbo se usa -(으)ㄹ 무렵; no expresa una hora exacta.",
             "formalidad": "formal"
           }
         },
@@ -246,10 +332,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "아침 무렵에는 공기가 좋습니다.",
-            "romanizacion": "achim muryeobeneun gonggiga joseumnida",
-            "traduccion": "Alrededor de la mañana el aire es bueno.",
-            "nota": "Momento aproximado.",
+            "coreano": "서른이 될 무렵 진로를 바꿨습니다.",
+            "romanizacion": "seoreuni doel muryeop jilloreul bakkwotseumnida",
+            "traduccion": "Alrededor de los treinta cambié de rumbo profesional.",
+            "nota": "Puede combinarse con edad o época: 서른 무렵, 그 무렵.",
             "formalidad": "formal"
           }
         },
@@ -258,14 +344,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "시험이 끝날 무렵 비가 내리기 시작했어요.",
+            "coreano": "점심 무렵에 시장이 가장 붐빕니다.",
             "opciones": [
-              "Alrededor del fin del examen empezó a llover.",
-              "Antes del examen llovió.",
-              "Nunca llovió."
+              "Alrededor del mediodía el mercado está más lleno.",
+              "El mercado cierra al mediodía.",
+              "El mercado está vacío al mediodía."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "끝나다 + -(으)ㄹ 무렵."
+            "explicacion": "Sustantivo + 무렵 indica aproximación temporal."
           }
         },
         {
@@ -273,14 +359,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "저녁 무렵에 사람이 많아집니다.",
+            "coreano": "비가 그칠 무렵 밖으로 나갔습니다.",
+            "romanizacion": "biga geuchil muryeop bakkeuro nagatseumnida",
             "opciones": [
-              "Alrededor de la tarde se llena de gente.",
-              "En la mañana hay gente.",
-              "Nunca hay gente."
+              "Salí alrededor de cuando dejó de llover.",
+              "Salí antes de que lloviera.",
+              "No salí porque llovía."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "저녁 무렵 = alrededor de la tarde."
+            "explicacion": "그치다 + -(으)ㄹ 무렵."
           }
         },
         {
@@ -291,30 +378,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "질 무렵",
-                "romanizacion": "jil muryeop",
-                "espanol": "alrededor de ponerse (el sol)"
+                "coreano": "해가 지다",
+                "romanizacion": "haega jida",
+                "espanol": "anochecer"
               },
               {
                 "id": "p2",
-                "coreano": "스무 살 무렵",
-                "romanizacion": "seumu sal muryeop",
-                "espanol": "alrededor de los veinte"
+                "coreano": "장마",
+                "romanizacion": "jangma",
+                "espanol": "temporada de lluvias"
               },
               {
                 "id": "p3",
-                "coreano": "아침 무렵",
-                "romanizacion": "achim muryeop",
-                "espanol": "alrededor de la mañana"
+                "coreano": "진로",
+                "romanizacion": "jillo",
+                "espanol": "rumbo profesional"
               },
               {
                 "id": "p4",
-                "coreano": "끝날 무렵",
-                "romanizacion": "kkeutnal muryeop",
-                "espanol": "alrededor del final"
+                "coreano": "무렵",
+                "romanizacion": "muryeop",
+                "espanol": "alrededor de, hacia"
               }
             ],
-            "explicacion": "-(으)ㄹ 무렵 con verbos y N 무렵 con sustantivos."
+            "explicacion": "Expresiones de tiempo aproximado y etapas de la vida."
           }
         },
         {
@@ -322,10 +409,10 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "해가 질 ___ 집에 도착했어요.",
-            "traduccion": "Llegué a casa alrededor del atardecer.",
-            "respuesta": "무렵",
-            "alternativas": ["무렵"],
+            "oracionConHueco": "해가 ___ 무렵 시장에 도착했습니다.",
+            "traduccion": "Llegué al mercado alrededor del atardecer.",
+            "respuesta": "질",
+            "alternativas": ["질"],
             "explicacion": "지다 + -(으)ㄹ 무렵."
           }
         },
@@ -334,82 +421,155 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Lo conocí alrededor de los veinte años.",
-            "coreano": "그를 만난 것은 스무 살 무렵이었어요.",
-            "romanizacion": "geureul mannan geoseun seumu sal muryeobieosseoyo",
-            "pista": "스무 살 + 무렵."
+            "espanol": "Alrededor de los treinta cambié de rumbo profesional.",
+            "coreano": "서른이 될 무렵 진로를 바꿨습니다.",
+            "romanizacion": "seoreuni doel muryeop jilloreul bakkwotseumnida",
+            "pista": "되다 + -(으)ㄹ 무렵.",
+            "explicacion": "El momento aproximado se marca con 무렵."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Alrededor de, hacia: -(으)ㄹ 무렵",
+            "reglaFormula": "verbo + -(으)ㄹ 무렵 · sustantivo + 무렵 = alrededor del momento en que",
+            "contexto": "Narras una visita a una feria en una crónica de viaje.",
+            "palabras": ["점심", "무렵에", "시장이", "가장", "붐빕니다."],
+            "oracionCorrecta": "점심 무렵에 시장이 가장 붐빕니다.",
+            "explicacion": "Con sustantivo, 무렵 se une directamente."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "해가 지을 무렵 시장에 도착했습니다.",
+            "traduccion": "Llegué al mercado alrededor del atardecer.",
+            "reglaNombre": "Alrededor de, hacia: -(으)ㄹ 무렵",
+            "reglaFormula": "verbo + -(으)ㄹ 무렵 · sustantivo + 무렵 = alrededor del momento en que",
+            "correccion": "해가 질 무렵 시장에 도착했습니다.",
+            "explicacion": "La forma correcta es 지다 + -(으)ㄹ 무렵: 질 무렵."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "Un recuerdo",
-            "texto": "그 일은 스무 살 무렵에 있었습니다.\n해가 질 무렵 우리는 강가에 앉아 있었습니다.\n저녁 무렵의 공기가 아직도 기억납니다.",
-            "traduccion": "Eso ocurrió alrededor de los veinte años.\nAlrededor del atardecer estábamos sentados junto al río.\nAún recuerdo el aire de alrededor de la tarde.",
+            "titulo": "La feria del mediodía",
+            "texto": "지난 토요일에는 동네에서 작은 장터가 열렸습니다. 해가 질 무렵 도착했더니 사람들이 천천히 돌아가고 있었습니다. 조금 일찍 왔더라면 더 좋았을 것 같았습니다. 그래도 장터의 분위기는 충분히 느낄 수 있었습니다. 점심 무렵에는 이곳이 가장 붐볐다고 합니다. 상인들은 직접 만든 빵과 수제 잼을 팔았습니다. 아이들은 접이식 의자에 앉아 그림을 그렸습니다. 서른이 될 무렵 이런 작은 시장을 좋아하게 된 제 취향도 조금 신기했습니다. 장마가 시작될 무렵에는 실내 행사로 바뀐다고 하니, 다음에는 날씨를 확인하고 와야겠습니다. 장터에는 손으로 만든 물건이 많았습니다. 가방, 그릇, 작은 인형까지 종류가 다양했습니다. 상인들은 물건에 얽힌 이야기를 들려주었습니다. 손님들은 이야기를 듣고 물건을 샀습니다. 값을 깎기보다 서로의 수고를 인정하는 분위기였습니다. 해가 지기 전에 장터는 조용히 정리를 시작했습니다. 저는 작은 그릇 하나를 샀습니다. 다음에 다시 와서 다른 이야기도 듣고 싶습니다. 좋은 장터는 물건보다 기억을 남깁니다.",
+            "traduccion": "El sábado pasado se celebró un pequeño mercado en el barrio. Llegué alrededor del atardecer y la gente ya se estaba marchando despacio. Pensé que habría sido mejor llegar un poco antes. Aun así, pude sentir bastante el ambiente del mercado. Dicen que alrededor del mediodía es cuando más lleno está. Los vendedores vendían pan casero y mermelada artesanal. Los niños se sentaron en sillas plegables a dibujar. También me resultó curioso que, alrededor de los treinta, empezara a gustarme ese tipo de mercados pequeños. Dicen que, alrededor de cuando empieza la temporada de lluvias, se traslada a un espacio interior, así que la próxima vez tendré que revisar el clima. En la feria había muchos objetos hechos a mano. Había bolsos, cuencos y pequeños muñecos de todo tipo. Los vendedores contaban historias ligadas a los objetos. Los clientes escuchaban y compraban. El ambiente era de reconocer el esfuerzo del otro más que de regatear el precio. Antes del atardecer, la feria empezó a recoger en silencio. Yo compré un cuenco pequeño. Me gustaría volver otro día a escuchar más historias. Una buena feria deja recuerdos más que objetos.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cuándo ocurrió?",
-                "opciones": ["Alrededor de los veinte años", "Alrededor de los treinta", "De niño"],
+                "enunciado": "¿Cuándo llegó el narrador al mercado?",
+                "opciones": ["Al atardecer", "Al amanecer", "A medianoche"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 스무 살 무렵에."
+                "explicacion": "Dice 해가 질 무렵 도착했습니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Dónde estaban sentados?",
-                "opciones": ["Junto al río", "En la escuela", "En un café"],
+                "enunciado": "¿Cuándo está más lleno el mercado?",
+                "opciones": ["Al mediodía", "Por la noche", "Al abrir"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 강가에 앉아 있었습니다."
+                "explicacion": "Menciona 점심 무렵에는 이곳이 가장 붐볐다고 합니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hará el narrador la próxima vez?",
+                "opciones": ["Revisar el clima", "Llegar más tarde", "No volver"],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 날씨를 확인하고 와야겠습니다."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㄹ 무렵.",
+            "coreano": "다음에는 날씨를 확인하고 와야겠습니다.",
+            "romanizacion": "daeumeneun nalssireul hwaginago wayagetseumnida",
+            "traduccion": "La próxima vez tendré que revisar el clima antes de venir."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "서른이 될 무렵 진로를 바꿨습니다.",
+            "romanizacion": "seoreuni doel muryeop jilloreul bakkwotseumnida",
+            "traduccion": "Alrededor de los treinta cambié de rumbo profesional."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Llegué al mercado alrededor del atardecer.",
+            "palabras": ["해가", "질", "무렵", "시장에", "도착했습니다."],
+            "oracionCorrecta": "해가 질 무렵 시장에 도착했습니다.",
+            "explicacion": "El momento aproximado se marca con -(으)ㄹ 무렵."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 무렵 y recicla el cambio desde un objeto.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 해가 질 무렵 집에 도착했어요?",
+                "enunciado": "¿Qué significa 접이식 카트가 나온 이래로 장보기가 편해졌습니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Llegué a casa alrededor del atardecer.",
-                  "Llegué de noche.",
-                  "Llegué al mediodía."
+                  "Desde que salió el carrito plegable, comprar es más cómodo.",
+                  "El carrito dejó de usarse.",
+                  "Comprar siempre fue igual de incómodo."
                 ],
-                "respuesta": "Llegué a casa alrededor del atardecer.",
-                "explicacion": "Momento aproximado."
+                "respuesta": "Desde que salió el carrito plegable, comprar es más cómodo.",
+                "explicacion": "Reciclaje: -(으)ㄴ 이래로."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 시험이 끝날 ___ 비가 내리기 시작했어요",
+                "enunciado": "Completa: 장마가 시작될 ___ 여행을 떠났어요.",
                 "tipo": "escribir",
                 "respuesta": "무렵",
-                "explicacion": "-(으)ㄹ 무렵."
+                "explicacion": "Verbo + -(으)ㄹ 무렵."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Alrededor de la tarde hay mucha gente en coreano",
+                "enunciado": "Escribe Alrededor de los treinta cambié de rumbo profesional en coreano.",
                 "tipo": "escribir",
-                "respuesta": "저녁 무렵에 사람이 많아집니다.",
-                "explicacion": "저녁 + 무렵."
+                "respuesta": "서른이 될 무렵 진로를 바꿨습니다.",
+                "explicacion": "되다 + -(으)ㄹ 무렵."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "그를 만난 것은 스무 살 무렵이었어요.",
-                  "그를 만난 것은 스무 살 이었어요.",
-                  "그를 만난 것은 스무 살쯤이었어요."
+                  "비가 그칠 무렵 밖으로 나갔습니다.",
+                  "비가 그치을 무렵 밖으로 나갔습니다.",
+                  "비가 그치가 무렵에 밖으로 나갔습니다."
                 ],
-                "respuesta": "그를 만난 것은 스무 살 무렵이었어요.",
-                "explicacion": "스무 살 + 무렵."
+                "respuesta": "비가 그칠 무렵 밖으로 나갔습니다.",
+                "explicacion": "그치다 + -(으)ㄹ 무렵."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa temporada de lluvias?",
+                "tipo": "elegir",
+                "opciones": ["장마", "진로", "무렵"],
+                "respuesta": "장마",
+                "explicacion": "장마 es la temporada de lluvias; 진로 es rumbo profesional."
               }
             ]
           }

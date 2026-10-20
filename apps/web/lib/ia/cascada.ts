@@ -1,4 +1,4 @@
-import type { MetadataProveedorIa } from '@lingua/types'
+import type { MetadataProveedorIa, ProveedorIA } from '@lingua/types'
 import type { LanguageModel } from 'ai'
 
 import { obtenerBaseDeDatos } from '../base-de-datos'
@@ -17,6 +17,10 @@ export interface OpcionesCascada<T> {
   resumen: Record<string, unknown>
   validar: (valor: unknown) => T
   ejecutar: (modelo: LanguageModel, signal: AbortSignal) => Promise<unknown>
+  // Opcionales: sin ellos se conserva el comportamiento por defecto de la
+  // cascada (todos los proveedores configurados y 8 segundos por intento).
+  timeoutMs?: number
+  proveedores?: ProveedorIA[]
 }
 
 export interface ResultadoCascada<T> {
@@ -75,7 +79,7 @@ export async function ejecutarCascada<T>(
     }
   }
 
-  const disponibles = proveedoresDisponibles()
+  const disponibles = opciones.proveedores ?? proveedoresDisponibles()
 
   if (disponibles.length === 0) {
     throw new ErrorProveedoresIa('No hay proveedores de IA configurados')
@@ -90,7 +94,10 @@ export async function ejecutarCascada<T>(
 
     try {
       const modelo = crearModeloIa(proveedor)
-      const bruto = await opciones.ejecutar(modelo, AbortSignal.timeout(TIMEOUT_PROVEEDOR_MS))
+      const bruto = await opciones.ejecutar(
+        modelo,
+        AbortSignal.timeout(opciones.timeoutMs ?? TIMEOUT_PROVEEDOR_MS),
+      )
       const valor = opciones.validar(bruto)
       const latencyMs = Date.now() - inicio
       const metadata: MetadataProveedorIa = {

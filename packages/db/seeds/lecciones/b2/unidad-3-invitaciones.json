@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "이번 주말에 영화를 볼까 해요.",
-            "romanizacion": "ibeon jumare yeonghwareul bolkka haeyo",
-            "traduccion": "Estoy pensando ver una película este fin de semana.",
-            "nota": "Intención todavía no decidida.",
+            "coreano": "이번 주말에 친구들을 집으로 초대할까 해요.",
+            "romanizacion": "ibeon jumare chingudeureul jibeuro chodaehalkka haeyo",
+            "traduccion": "Estoy pensando invitar a mis amigos a casa este fin de semana.",
+            "nota": "-(으)ㄹ까 하다 expresa un plan todavía no decidido.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "친구를 초대할까 해요.",
-            "romanizacion": "chingureul chodaehalkka haeyo",
-            "traduccion": "Estoy pensando invitar a un amigo.",
-            "nota": "초대하다 = invitar.",
+            "coreano": "메뉴는 한국 음식으로 준비할까 해요.",
+            "romanizacion": "menyuneun hanguk eumsigeuro junbihalkka haeyo",
+            "traduccion": "Estoy pensando preparar comida coreana en el menú.",
+            "nota": "준비하다 + -(으)ㄹ까 하다: preparar como posibilidad.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "집에서 파티를 할까 해요.",
-            "romanizacion": "jibeseo patireul halkka haeyo",
-            "traduccion": "Estoy pensando hacer una fiesta en casa.",
-            "nota": "파티 = fiesta.",
+            "coreano": "인원이 많아서 장소를 고민하고 있어요.",
+            "romanizacion": "inwoni manhaseo jangsoreul gominhago isseoyo",
+            "traduccion": "Como hay mucha gente, estoy pensando en el lugar.",
+            "nota": "고민하다 es pensar con detenimiento o preocuparse por una decisión.",
             "formalidad": "formal"
           }
         },
@@ -51,10 +51,10 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "내일 쉴까 해요.",
-            "opciones": ["Pienso descansar mañana.", "Trabajé mañana.", "No descanso nunca."],
+            "coreano": "저녁에 같이 식사할까 해요.",
+            "opciones": ["Estoy pensando cenar juntos.", "Ya cenamos juntos.", "No quiero cenar."],
             "indiceCorrecto": 0,
-            "explicacion": "-ㄹ까 하다 = pienso."
+            "explicacion": "-(으)ㄹ까 해요 presenta una intención flexible."
           }
         },
         {
@@ -62,14 +62,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "새 컴퓨터를 살까 해요.",
+            "coreano": "모임 날짜를 다음 주로 바꿀까 해요.",
             "opciones": [
-              "Estoy pensando comprar una computadora nueva.",
-              "Ya compré una computadora.",
-              "No quiero computadora."
+              "Estoy pensando cambiar la fecha de la reunión a la próxima semana.",
+              "Ya cambié la fecha de la reunión.",
+              "No hay ninguna reunión."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "살까 해요 = pienso comprar."
+            "explicacion": "바꿀까 해요 expresa una posibilidad que aún se evalúa."
           }
         },
         {
@@ -80,30 +80,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "볼까 해요",
-                "romanizacion": "bolkka haeyo",
-                "espanol": "pienso ver"
+                "coreano": "초대하다",
+                "romanizacion": "chodaehada",
+                "espanol": "invitar"
               },
               {
                 "id": "p2",
-                "coreano": "초대할까 해요",
-                "romanizacion": "chodaehalkka haeyo",
-                "espanol": "pienso invitar"
+                "coreano": "모임",
+                "romanizacion": "moim",
+                "espanol": "reunión"
               },
               {
                 "id": "p3",
-                "coreano": "할까 해요",
-                "romanizacion": "halkka haeyo",
-                "espanol": "pienso hacer"
+                "coreano": "메뉴",
+                "romanizacion": "menyu",
+                "espanol": "menú"
               },
               {
                 "id": "p4",
-                "coreano": "쉴까 해요",
-                "romanizacion": "swilkka haeyo",
-                "espanol": "pienso descansar"
+                "coreano": "약속",
+                "romanizacion": "yaksok",
+                "espanol": "cita"
               }
             ],
-            "explicacion": "Verbo + -(으)ㄹ까 하다."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Pensar hacer: -(으)ㄹ까 하다."
           }
         },
         {
@@ -111,94 +111,180 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "영화를 보___ 해요.",
-            "traduccion": "Estoy pensando ver una película.",
-            "respuesta": "ㄹ까",
-            "alternativas": ["ㄹ까"],
-            "explicacion": "보다 termina en vocal: -ㄹ까 하다."
+            "oracionConHueco": "친구들을 집으로 초대___ 해요.",
+            "traduccion": "Estoy pensando invitar a mis amigos a casa.",
+            "respuesta": "할까",
+            "alternativas": ["할까"],
+            "explicacion": "초대하다 + -(으)ㄹ까 하다: 초대할까 해요."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Estoy pensando invitar a mis amigos el fin de semana.",
+            "palabras": ["주말에", "친구들을", "초대할까", "해요"],
+            "oracionCorrecta": "주말에 친구들을 초대할까 해요.",
+            "explicacion": "El plan va antes de 초대할까 해요."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Pensar hacer: -(으)ㄹ까 하다",
+            "reglaFormula": "verbo + -(으)ㄹ까 하다 = pienso hacer, estoy considerando",
+            "contexto": "Decir que estás pensando preparar comida coreana",
+            "palabras": ["한국 음식으로", "준비할까", "해요"],
+            "oracionCorrecta": "한국 음식으로 준비할까 해요.",
+            "explicacion": "준비하다 + -(으)ㄹ까 하다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "친구들을 초대하을까 해요.",
+            "traduccion": "Estoy pensando invitar a mis amigos.",
+            "reglaNombre": "Pensar hacer: -(으)ㄹ까 하다",
+            "reglaFormula": "verbo + -(으)ㄹ까 하다 = pienso hacer, estoy considerando",
+            "correccion": "친구들을 초대할까 해요.",
+            "explicacion": "초대하다 termina en vocal, así que toma -ㄹ까, no -을까."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Estoy pensando invitar a un amigo.",
-            "coreano": "친구를 초대할까 해요.",
-            "romanizacion": "chingureul chodaehalkka haeyo",
-            "pista": "초대하다 termina en consonante: -을까 하다."
+            "espanol": "Estoy pensando invitar a mis amigos a casa este fin de semana.",
+            "coreano": "이번 주말에 친구들을 집으로 초대할까 해요.",
+            "romanizacion": "ibeon jumare chingudeureul jibeuro chodaehalkka haeyo",
+            "pista": "초대하다 + -(으)ㄹ까 하다."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "메뉴는 한국 음식으로 준비할까 해요.",
+            "romanizacion": "menyuneun hanguk eumsigeuro junbihalkka haeyo",
+            "traduccion": "Estoy pensando preparar comida coreana en el menú."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Una invitación",
-            "texto": "이번 주말에 집에서 파티를 할까 해요.\n친구들을 초대할까 해요. 그리고 맛있는 음식을 만들까 해요.\n친구들도 올까요?",
-            "traduccion": "Este fin de semana estoy pensando hacer una fiesta en casa.\nEstoy pensando invitar a mis amigos. Y pensar preparar comida rica.\n¿Vendrán los amigos?",
+            "titulo": "Una cena en casa",
+            "texto": "이번 주말에 오랜만에 친구들을 집으로 초대할까 해요. 모임 인원이 여섯 명이라서 메뉴를 미리 정할까 해요. 저는 한국 음식 몇 가지를 준비할까 하는데, 친구 중 한 명은 매운 음식을 잘 못 먹어요. 그래서 매운 음식은 조금만 만들까 해요. 약속 시간은 토요일 저녁 일곱 시로 정했어요. 함께 요리하면 더 재미있을 것 같아서 친구들에게도 도와달라고 할까 해요. 준비할 것이 많지만 기대돼요. 친구들은 각자 좋아하는 음료를 가져오기로 했어요. 저는 매운 음식과 순한 음식을 함께 준비할 생각이에요. 식사 후에는 간단한 게임도 할까 해요. 모든 준비가 끝나면 사진도 찍고 싶어요.",
+            "traduccion": "Este fin de semana, después de mucho tiempo, estoy pensando invitar a mis amigos a casa. Como somos seis, estoy pensando decidir el menú con antelación. Yo estoy pensando preparar algunos platos coreanos, pero una de mis amigas no come bien la comida picante. Por eso estoy pensando hacer solo un poco de comida picante. Fijamos la cita para el sábado a las siete de la tarde. Como cocinar juntos sería más divertido, estoy pensando pedirles ayuda a mis amigos. Hay mucho que preparar, pero lo espero con ganas. Mis amigos decidieron traer cada uno su bebida favorita. Yo pienso preparar comida picante y comida suave. Después de cenar estoy pensando hacer un juego sencillo. Cuando terminemos los preparativos, también quiero sacar fotos.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué piensa hacer este fin de semana?",
-                "opciones": ["Una fiesta en casa", "Un viaje", "Una comida fuera"],
+                "enunciado": "¿A quiénes piensa invitar?",
+                "opciones": ["A sus amigos", "A sus compañeros de trabajo", "A su familia"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 집에서 파티를 할까 해요."
+                "explicacion": "Dice 친구들을 집으로 초대할까 해요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué piensa preparar?",
-                "opciones": ["Comida rica", "Café", "Postres"],
+                "enunciado": "¿Por qué hará poca comida picante?",
+                "opciones": [
+                  "Porque una amiga no come bien lo picante",
+                  "Porque no le gusta cocinar",
+                  "Porque no hay ingredientes"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 맛있는 음식을 만들까 해요."
+                "explicacion": "Dice 친구 중 한 명은 매운 음식을 잘 못 먹어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué piensa pedirles a sus amigos?",
+                "opciones": [
+                  "Que la ayuden a cocinar",
+                  "Que traigan el menú",
+                  "Que lleguen más tarde"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 친구들에게도 도와달라고 할까 해요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㄹ까 하다.",
+            "instrucciones": "Repasa Pensar hacer: -(으)ㄹ까 하다 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 영화를 볼까 해요?",
+                "enunciado": "¿Qué significa 이번 주말에 친구들을 집으로 초대할까 해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Estoy pensando ver una película.",
-                  "Ya vi una película.",
-                  "No quiero ver películas."
+                  "Estoy pensando invitar a mis amigos a casa este fin de semana.",
+                  "Ya invité a mis amigos el fin de semana pasado.",
+                  "No quiero invitar a nadie."
                 ],
-                "respuesta": "Estoy pensando ver una película.",
-                "explicacion": "Intención tentativa."
+                "respuesta": "Estoy pensando invitar a mis amigos a casa este fin de semana.",
+                "explicacion": "-(으)ㄹ까 하다 expresa un plan flexible."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 친구를 초대하___ 해요",
+                "enunciado": "Completa: 친구들을 집으로 초대___ 해요",
                 "tipo": "escribir",
-                "respuesta": "ㄹ까",
-                "explicacion": "초대하다 termina en vocal: -ㄹ까 하다."
+                "respuesta": "할까",
+                "explicacion": "초대하다 + -(으)ㄹ까 하다."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Pienso descansar mañana en coreano",
-                "tipo": "escribir",
-                "respuesta": "내일 쉴까 해요.",
-                "explicacion": "쉬다 + -ㄹ까 하다."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "집에서 파티를 할까 해요.",
-                  "집에서 파티를 하을까 해요.",
-                  "집에서 파티를 했까 해요."
+                  "친구들을 초대할까 해요.",
+                  "친구들을 초대하을까 해요.",
+                  "친구들을 초대할까 해요가."
                 ],
-                "respuesta": "집에서 파티를 할까 해요.",
-                "explicacion": "하다 termina en vocal: -ㄹ까 하다."
+                "respuesta": "친구들을 초대할까 해요.",
+                "explicacion": "La terminación correcta es -ㄹ까 해요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Estoy pensando preparar comida coreana.",
+                "tipo": "escribir",
+                "respuesta": "한국 음식으로 준비할까 해요.",
+                "explicacion": "준비하다 + -(으)ㄹ까 하다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 모임 날짜를 다음 주로 바꿀까 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estoy pensando cambiar la fecha de la reunión a la próxima semana.",
+                  "Ya cambié la fecha de la reunión.",
+                  "La reunión se canceló."
+                ],
+                "respuesta": "Estoy pensando cambiar la fecha de la reunión a la próxima semana.",
+                "explicacion": "바꿀까 해요 presenta una posibilidad."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 한국 친구를 사귀게 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Llegué a hacer amigos coreanos.",
+                  "Evité a los amigos coreanos.",
+                  "Perdí a mis amigos coreanos."
+                ],
+                "respuesta": "Llegué a hacer amigos coreanos.",
+                "explicacion": "Repaso de -게 되다: cambio que llega a ocurrir."
               }
             ]
           }
@@ -218,10 +304,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "제가 준비할 테니까 걱정하지 마세요.",
-            "romanizacion": "jega junbihal tenikka geokjeonghaji maseyo",
-            "traduccion": "Yo lo preparo, así que no se preocupe.",
-            "nota": "-(으)ㄹ 테니까 = como supongo que / yo me encargo.",
+            "coreano": "제가 재료를 미리 살 테니까 걱정하지 마세요.",
+            "romanizacion": "jega jaeryoreul miri sal tenikka geokjeonghaji maseyo",
+            "traduccion": "Yo compraré los ingredientes con antelación, así que no se preocupe.",
+            "nota": "-(으)ㄹ 테니까 indica una suposición o una promesa que sirve de base.",
             "formalidad": "formal"
           }
         },
@@ -230,10 +316,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "비가 올 테니까 우산을 챙기세요.",
-            "romanizacion": "biga ol tenikka usaneul chaenggiseyo",
-            "traduccion": "Como supongo que lloverá, lleve paraguas.",
-            "nota": "오다 + -ㄹ 테니까.",
+            "coreano": "친구들은 음료를 담당할 테니까 저는 요리를 할게요.",
+            "romanizacion": "chingudeureun eumnyoreul damdanghal tenikka jeoneun yorireul halgeyo",
+            "traduccion": "Como los amigos se encargarán de las bebidas, yo cocinaré.",
+            "nota": "담당하다 es encargarse de una tarea.",
             "formalidad": "formal"
           }
         },
@@ -242,10 +328,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "제가 먼저 갈 테니까 나중에 오세요.",
-            "romanizacion": "jega meonjeo gal tenikka najunge oseyo",
-            "traduccion": "Yo voy primero, así que venga después.",
-            "nota": "Combina suposición y consejo.",
+            "coreano": "제가 먼저 도착할 테니까 문을 열어 주세요.",
+            "romanizacion": "jega meonjeo dochakhal tenikka muneul yeoreo juseyo",
+            "traduccion": "Como yo llegaré primero, ábrame la puerta.",
+            "nota": "도착하다 es llegar; -(으)ㄹ 테니까 presenta la base de una petición.",
             "formalidad": "formal"
           }
         },
@@ -254,14 +340,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "늦을 테니까 먼저 가세요.",
+            "coreano": "제가 길을 알 테니까 따라오세요.",
             "opciones": [
-              "Como voy a llegar tarde, váyase primero.",
-              "Llegué tarde.",
-              "No llegaré tarde."
+              "Como yo conozco el camino, sígame.",
+              "Yo no sé el camino, así que no me siga.",
+              "Vaya usted solo."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-을 테니까 da la razón al otro."
+            "explicacion": "알다 + -(으)ㄹ 테니까: como yo sé."
           }
         },
         {
@@ -269,14 +355,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "제가 음식을 만들 테니까 준비해 주세요.",
+            "coreano": "제가 늦을 테니까 먼저 드세요.",
             "opciones": [
-              "Yo preparo la comida, así que prepará lo demás.",
-              "No preparo comida.",
-              "Ya comimos."
+              "Como voy a llegar tarde, coma primero.",
+              "Llegaré temprano, así que espere.",
+              "No voy a comer."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "만들 테니까 = yo me encargo de hacerlo."
+            "explicacion": "늦을 테니까 presenta la razón de la petición."
           }
         },
         {
@@ -287,30 +373,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "준비할 테니까",
-                "romanizacion": "junbihal tenikka",
-                "espanol": "yo lo preparo, así que"
+                "coreano": "도착하다",
+                "romanizacion": "dochakhada",
+                "espanol": "llegar"
               },
               {
                 "id": "p2",
-                "coreano": "올 테니까",
-                "romanizacion": "ol tenikka",
-                "espanol": "como vendrá"
+                "coreano": "재료",
+                "romanizacion": "jaeryo",
+                "espanol": "ingredientes"
               },
               {
                 "id": "p3",
-                "coreano": "갈 테니까",
-                "romanizacion": "gal tenikka",
-                "espanol": "yo iré, así que"
+                "coreano": "담당하다",
+                "romanizacion": "damdanghada",
+                "espanol": "encargarse"
               },
               {
                 "id": "p4",
-                "coreano": "만들 테니까",
-                "romanizacion": "mandeul tenikka",
-                "espanol": "yo prepararé, así que"
+                "coreano": "미리",
+                "romanizacion": "miri",
+                "espanol": "con antelación"
               }
             ],
-            "explicacion": "-(으)ㄹ 테니까 une suposición y consejo."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Como supongo que: -(으)ㄹ 테니까."
           }
         },
         {
@@ -318,94 +404,172 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "제가 준비할 ___ 걱정하지 마세요.",
-            "traduccion": "Yo lo preparo, así que no se preocupe.",
-            "respuesta": "테니까",
-            "alternativas": ["테니까"],
-            "explicacion": "준비하다 + -(으)ㄹ 테니까."
+            "oracionConHueco": "제가 재료를 준비할 테___ 걱정하지 마세요.",
+            "traduccion": "Yo prepararé los ingredientes, así que no se preocupe.",
+            "respuesta": "니까",
+            "alternativas": ["니까"],
+            "explicacion": "La forma completa es -ㄹ 테니까."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Como yo llegaré primero, espere.",
+            "palabras": ["제가", "먼저", "도착할 테니까", "기다리세요"],
+            "oracionCorrecta": "제가 먼저 도착할 테니까 기다리세요.",
+            "explicacion": "La razón va antes de la petición."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Como supongo que: -(으)ㄹ 테니까",
+            "reglaFormula": "verbo + -(으)ㄹ 테니까 = como supongo que..., así que...",
+            "contexto": "Decir que tú te encargas de las bebidas, así que no se preocupen",
+            "palabras": ["제가", "음료를", "담당할 테니까", "걱정하지 마세요"],
+            "oracionCorrecta": "제가 음료를 담당할 테니까 걱정하지 마세요.",
+            "explicacion": "담당하다 + -(으)ㄹ 테니까."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "제가 준비하 테니까 걱정하지 마세요.",
+            "traduccion": "Yo prepararé, así que no se preocupe.",
+            "reglaNombre": "Como supongo que: -(으)ㄹ 테니까",
+            "reglaFormula": "verbo + -(으)ㄹ 테니까 = como supongo que..., así que...",
+            "correccion": "제가 준비할 테니까 걱정하지 마세요.",
+            "explicacion": "준비하다 termina en vocal y toma -ㄹ 테니까."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Como supongo que lloverá, lleve paraguas.",
-            "coreano": "비가 올 테니까 우산을 챙기세요.",
-            "romanizacion": "biga ol tenikka usaneul chaenggiseyo",
-            "pista": "오다 + -ㄹ 테니까."
+            "espanol": "Como yo llegaré primero, ábrame la puerta.",
+            "coreano": "제가 먼저 도착할 테니까 문을 열어 주세요.",
+            "romanizacion": "jega meonjeo dochakhal tenikka muneul yeoreo juseyo",
+            "pista": "도착하다 + -(으)ㄹ 테니까."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "제가 재료를 미리 살 테니까 걱정하지 마세요.",
+            "romanizacion": "jega jaeryoreul miri sal tenikka geokjeonghaji maseyo",
+            "traduccion": "Yo compraré los ingredientes con antelación, así que no se preocupe."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Organizando la fiesta",
-            "texto": "제가 음식을 준비할 테니까 걱정하지 마세요.\n민수 씨는 음료수를 사 올 테니까 같이 준비해요.\n파티는 여섯 시에 시작할 테니까 일찍 오세요.",
-            "traduccion": "Yo preparo la comida, así que no se preocupen.\nMinsu traerá las bebidas, así que preparemos juntos.\nLa fiesta empezará a las seis, así que vengan temprano.",
+            "titulo": "Plan para la cena",
+            "texto": "토요일 저녁 모임 준비는 역할을 나누기로 했어요. 제가 재료를 미리 살 테니까 다른 친구들은 음료와 접시를 담당해 주세요. 지수 씨는 요리를 잘할 테니까 메인 요리를 맡아 주세요. 민수 씨는 회사 일로 늦을 테니까 우리가 먼저 시작해도 괜찮아요. 제가 도착 시간을 문자로 알려 줄 테니까 연락을 확인해 주세요. 모두 함께 준비하면 오래 걸리지 않을 거예요. 걱정하지 말고 편하게 와 주세요. 음식이 늦어지더라도 걱정하지 말고 먼저 이야기를 나누고 있어 주세요. 제가 도착하면 바로 요리를 시작할 거예요. 접시와 수저는 제가 챙길 테니까 다른 준비는 하지 않아도 돼요. 모두 즐겁게 시간을 보내면 좋겠어요.",
+            "traduccion": "Para la cena del sábado decidimos repartir las tareas. Yo compraré los ingredientes con antelación, así que los demás encárguense de las bebidas y los platos. Como Jisu cocina bien, ella se encargará del plato principal. Como Minsu llegará tarde por el trabajo, podemos empezar sin él. Yo les avisaré la hora de llegada por mensaje, así que revisen el contacto. Si preparamos todo juntos, no tardaremos mucho. No se preocupen y vengan con tranquilidad. Aunque la comida tarde, no se preocupen y conversen mientras tanto. En cuanto llegue, empezaré a cocinar. Yo me encargaré de los platos y los cubiertos, así que no hace falta que preparen nada más. Espero que todos pasemos un rato agradable.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué hará el hablante?",
-                "opciones": ["Preparar la comida", "Comprar bebidas", "Limpiar"],
+                "enunciado": "¿Quién comprará los ingredientes?",
+                "opciones": ["La persona que habla", "Jisu", "Minsu"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 제가 음식을 준비할 테니까."
+                "explicacion": "Dice 제가 재료를 미리 살 테니까."
               },
               {
                 "id": "r2",
-                "enunciado": "¿A qué hora empieza la fiesta?",
-                "opciones": ["A las seis", "A las siete", "A las cinco"],
+                "enunciado": "¿Por qué llegará tarde Minsu?",
+                "opciones": ["Por el trabajo", "Porque está enfermo", "Porque no quiere ir"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 여섯 시에 시작할 테니까."
+                "explicacion": "Dice 회사 일로 늦을 테니까."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cómo avisará la hora de llegada?",
+                "opciones": ["Por mensaje", "Por correo", "Por teléfono fijo"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 문자로 알려 줄 테니까."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㄹ 테니까.",
+            "instrucciones": "Repasa Como supongo que: -(으)ㄹ 테니까 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 제가 준비할 테니까 걱정하지 마세요?",
+                "enunciado": "¿Qué significa 제가 재료를 미리 살 테니까 걱정하지 마세요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Yo lo preparo, así que no se preocupe.",
-                  "Usted lo prepara.",
-                  "Nadie lo prepara."
+                  "Yo compraré los ingredientes con antelación, así que no se preocupe.",
+                  "Usted compre los ingredientes, yo no puedo.",
+                  "No hay ingredientes para la cena."
                 ],
-                "respuesta": "Yo lo preparo, así que no se preocupe.",
-                "explicacion": "-(으)ㄹ 테니까."
+                "respuesta": "Yo compraré los ingredientes con antelación, así que no se preocupe.",
+                "explicacion": "-(으)ㄹ 테니까 presenta la base de una tranquilización."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 비가 오___ 우산을 챙기세요",
+                "enunciado": "Completa: 제가 재료를 준비할 테___ 걱정하지 마세요",
                 "tipo": "escribir",
-                "respuesta": "ㄹ 테니까",
-                "explicacion": "오다 + -ㄹ 테니까."
+                "respuesta": "니까",
+                "explicacion": "La forma fija es -ㄹ 테니까."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Yo voy primero, así que venga después en coreano",
-                "tipo": "escribir",
-                "respuesta": "제가 먼저 갈 테니까 나중에 오세요.",
-                "explicacion": "가다 + -ㄹ 테니까."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "제가 준비할 테니까 걱정하지 마세요.",
-                  "제가 준비하을 테니까 걱정하지 마세요.",
-                  "제가 준비했을 테니까 걱정하지 마세요."
+                  "제가 먼저 도착할 테니까 문을 열어 주세요.",
+                  "제가 먼저 도착하 테니까 문을 열어 주세요.",
+                  "제가 먼저 도착할 테니까가 문을 열어 주세요."
                 ],
-                "respuesta": "제가 준비할 테니까 걱정하지 마세요.",
-                "explicacion": "준비하다 + -ㄹ 테니까."
+                "respuesta": "제가 먼저 도착할 테니까 문을 열어 주세요.",
+                "explicacion": "도착하다 toma -ㄹ 테니까."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Como yo llegaré primero, ábrame la puerta.",
+                "tipo": "escribir",
+                "respuesta": "제가 먼저 도착할 테니까 문을 열어 주세요.",
+                "explicacion": "도착하다 + -(으)ㄹ 테니까."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 지수 씨는 요리를 잘할 테니까 메인 요리를 맡아 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como Jisu cocina bien, encárgale el plato principal.",
+                  "Jisu no sabe cocinar, así que no le pidas nada.",
+                  "Jisu ya preparó el plato principal."
+                ],
+                "respuesta": "Como Jisu cocina bien, encárgale el plato principal.",
+                "explicacion": "-(으)ㄹ 테니까 expresa una suposición que justifica la petición."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 메뉴를 미리 정할까 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estoy pensando decidir el menú con antelación.",
+                  "Ya decidí el menú.",
+                  "No hay menú."
+                ],
+                "respuesta": "Estoy pensando decidir el menú con antelación.",
+                "explicacion": "Repaso de -(으)ㄹ까 하다: plan flexible."
               }
             ]
           }

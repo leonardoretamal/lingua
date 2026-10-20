@@ -7,6 +7,7 @@ import type {
 } from '@lingua/types'
 
 import { MAX_INTERCAMBIOS_LLAMADA, MIN_INTERCAMBIOS_LLAMADA } from '../llamada-leccion'
+import type { FormatoReto } from '../reto-normalizacion'
 import type { SolicitudCorreccionTest } from './esquemas'
 
 export interface EntradaCorreccionRespuesta {
@@ -45,6 +46,8 @@ export interface EntradaReto {
   nivel: NivelCEFR
   reglaNombre: string
   reglaFormula: string
+  formato: FormatoReto
+  consigna: string
   oraciones: string[]
 }
 
@@ -494,12 +497,23 @@ export function promptAclaracionDiario(entrada: EntradaAclaracionDiario): {
 }
 
 export function promptReto(entrada: EntradaReto): { sistema: string; usuario: string } {
+  const instruccionFormato =
+    entrada.formato === 'palabras'
+      ? 'En este nivel la persona escribe palabras sueltas: evalúa que cada palabra use la regla. No penalices que no forme una oración completa.'
+      : entrada.formato === 'frases'
+        ? 'En este nivel la persona escribe frases cortas de 2 a 4 palabras: evalúa que cada frase use la regla.'
+        : 'En este nivel la persona escribe oraciones completas: evalúa que cada oración use la regla.'
+
   const sistema = [
     'Eres un profesor nativo de coreano evaluando un reto semanal de gramática.',
-    'La persona debe usar la regla indicada en cada una de sus oraciones.',
-    'Evalúa por oración si aplicó bien la regla, no solo si la oración es correcta.',
+    `La persona debe cumplir esta consigna: ${entrada.consigna}.`,
+    instruccionFormato,
+    'Evalúa por respuesta si aplicó bien la regla, no solo si el coreano es correcto.',
     'Escribe el feedback en español neutro, breve y motivador.',
-    INSTRUCCION_JSON,
+    'Responde únicamente con un objeto JSON válido, sin texto adicional ni bloques de código, con esta forma exacta:',
+    '{"oraciones":[{"indice":1,"correcto":true,"puntaje":0,"feedback":"..."}],"resumen":"...","puntaje":0}',
+    'Incluye exactamente 5 elementos en "oraciones", con "indice" de 1 a 5.',
+    'Usa puntajes enteros de 0 a 100 por respuesta y también en el puntaje global.',
   ].join(' ')
 
   const oraciones = entrada.oraciones
@@ -508,10 +522,12 @@ export function promptReto(entrada: EntradaReto): { sistema: string; usuario: st
 
   const usuario = [
     `Nivel de la persona: ${entrada.nivel}`,
+    `Formato esperado: ${entrada.formato}`,
     `Regla que debe practicar: ${entrada.reglaNombre} (${entrada.reglaFormula})`,
-    'Oraciones de la persona:',
+    `Consigna: ${entrada.consigna}`,
+    'Respuestas de la persona:',
     oraciones,
-    'Devuelve el resultado por oración y un puntaje total de 0 a 100.',
+    'Devuelve el resultado por respuesta y un puntaje total de 0 a 100.',
   ].join('\n')
 
   return { sistema, usuario }

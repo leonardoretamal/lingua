@@ -4,8 +4,8 @@
   "lecciones": [
     {
       "slug": "mi-espacio-llamada",
-      "titulo": "Llamada: Mi espacio",
-      "dificultad": 2,
+      "titulo": "Llamada: Busco un departamento",
+      "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Mi espacio",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Preguntar por un departamento",
+            "situacion": "Llamas para preguntar cómo es un departamento y qué incluye.",
             "apertura": {
-              "coreano": "이 집은 조용한데 좋아요.",
-              "romanizacion": "i jibeun joyonghande joayo.",
-              "traduccion": "Esta casa es tranquila y me gusta."
+              "coreano": "여보세요. 방을 보고 싶은데요. 지금 통화 괜찮아요?",
+              "romanizacion": "yeoboseyo. bangeul bogo sipeundeyo. jigeum tonghwa gwaenchanayo?",
+              "traduccion": "¿Aló? Quiero ver un departamento. ¿Está bien si hablamos ahora?"
             },
             "minimoIntercambios": 5
           }

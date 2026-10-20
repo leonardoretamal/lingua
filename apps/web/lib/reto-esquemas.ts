@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import { esquemaMetadataProveedorIa } from './ia/esquemas'
 import { esquemaResumenProgreso } from './progreso-esquemas'
+import { FORMATOS_RETO } from './reto-normalizacion'
 
 export const esquemaOracionReto = z.object({
   texto: z.string(),
@@ -15,6 +16,8 @@ export const esquemaReto = z.object({
   estado: z.enum(['pendiente', 'completado']),
   reglaNombre: z.string(),
   reglaFormula: z.string(),
+  formato: z.enum(FORMATOS_RETO),
+  consigna: z.string(),
   oraciones: z.array(esquemaOracionReto),
   puntaje: z.number().int().nullable(),
   resumen: z.string().nullable(),

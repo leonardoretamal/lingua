@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "mis-favoritos-llamada",
-      "titulo": "Llamada: Mis favoritos",
+      "titulo": "Llamada: Planes para el fin de semana",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Mis favoritos",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Hacer un plan",
+            "situacion": "Llamas a un amigo para comparar opciones y decir qué piensas hacer.",
             "apertura": {
-              "coreano": "여름보다 겨울이 더 추워요.",
-              "romanizacion": "yeoreumboda gyeouri deo chuwoyo.",
-              "traduccion": "El invierno es más frío que el verano."
+              "coreano": "여보세요. 주말에 뭐 하려고 해요?",
+              "romanizacion": "yeoboseyo. jumare mwo haryeogo haeyo?",
+              "traduccion": "¿Aló? ¿Qué piensas hacer el fin de semana?"
             },
             "minimoIntercambios": 5
           }

@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Gustos y aficiones",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "tema": "Una invitación a un pasatiempo",
+            "situacion": "Una amiga te llama para invitarte a su clase de cerámica el próximo sábado.",
             "apertura": {
-              "coreano": "아침에 빵이나 밥을 먹어요.",
-              "romanizacion": "achime ppangina babeul meogeoyo",
-              "traduccion": "En la mañana como pan o arroz."
+              "coreano": "여보세요? 이번 주에 같이 취미 수업 들을래요?",
+              "romanizacion": "yeoboseyo? ibeon jue gachi chwimi sueop deureullaeyo?",
+              "traduccion": "¿Hola? ¿Quieres tomar una clase de pasatiempo conmigo esta semana?"
             },
             "minimoIntercambios": 5
           }

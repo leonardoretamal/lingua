@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "idiomas-y-expresiones-chat",
-      "titulo": "Chat: Idiomas y expresiones",
+      "titulo": "Chat: El refrán oportuno",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Idiomas y expresiones",
-            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "tema": "El refrán oportuno",
+            "situacion": "Conversa con una amiga sobre qué refrán le dirías a un compañero que presume demasiado.",
             "apertura": {
-              "coreano": "이번 계획은 일석이조입니다.",
-              "romanizacion": "ibeon gyehoekeun ilseokijoimnida",
-              "traduccion": "Este plan mata dos pájaros de un tiro."
+              "coreano": "그 사람에게 무슨 속담을 써 주면 좋을까요?",
+              "romanizacion": "geu saramege museun sokdameul sseo jumyeon joeulkkayo?",
+              "traduccion": "¿Qué refrán le dirías a esa persona?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

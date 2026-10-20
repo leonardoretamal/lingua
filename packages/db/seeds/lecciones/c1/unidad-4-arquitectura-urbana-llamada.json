@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "arquitectura-urbana-llamada",
-      "titulo": "Llamada: Arquitectura urbana",
+      "titulo": "Llamada: El ruido de las obras",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Arquitectura urbana",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "Las obras del metro y su efecto en el comercio del barrio",
+            "situacion": "El dueño de una tienda te llama porque las obras del metro espantaron a los clientes. Quiere saber qué puede hacer.",
             "apertura": {
-              "coreano": "이 건물은 오래된 반면에 잘 관리되어 있어요.",
-              "romanizacion": "i geonmureun oraedoen banmyeone jal gwallidoeeo isseoyo",
-              "traduccion": "Este edificio es antiguo, mientras que está bien cuidado."
+              "coreano": "공사로 인해 손님이 거의 없어요. 이대로 가게를 계속 열어야 할까요?",
+              "romanizacion": "gongsaro inhae sonnimi geoui eopseoyo. idaeroneun gagegeul gyesok yeoreoya halkkayo?",
+              "traduccion": "Debido a las obras casi no hay clientes. ¿Debo seguir con la tienda abierta así?"
             },
             "minimoIntercambios": 5
           }

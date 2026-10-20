@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "reuniones-y-regalos-chat",
-      "titulo": "Chat: Reuniones y regalos",
-      "dificultad": 2,
+      "titulo": "Chat: Quedar con un amigo",
+      "dificultad": 3,
       "orden": 3,
       "tipo": "chat",
       "ejercicios": [
         {
           "tipo": "conversacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Reuniones y regalos",
-            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "tema": "Quedar con un amigo",
+            "situacion": "Hablas con un amigo para organizar una salida y explicar por qué eliges un día.",
             "apertura": {
-              "coreano": "바쁘니까 나중에 만나요.",
-              "romanizacion": "bappeunikka najunge mannayo.",
-              "traduccion": "Como estoy ocupado, nos vemos después."
+              "coreano": "주말에 시간이 있어요?",
+              "romanizacion": "jumare sigani isseoyo?",
+              "traduccion": "¿Tiene tiempo el fin de semana?"
             },
-            "minimoIntercambios": 4
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 1
         }
       ]
     }

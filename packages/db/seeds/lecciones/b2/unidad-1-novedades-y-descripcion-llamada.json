@@ -15,11 +15,11 @@
           "formality": "formal",
           "payload": {
             "tema": "Novedades y descripción",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "situacion": "Tu amiga te llama para ponerse al día. Habla de tu salud, de tu rutina y describe con detalle a una persona que conociste hace poco.",
             "apertura": {
-              "coreano": "요즘 어떻게 지내요?",
-              "romanizacion": "yojeum eotteoke jinaeyo",
-              "traduccion": "¿Cómo te va estos días?"
+              "coreano": "여보세요, 요즘 어떻게 지내요?",
+              "romanizacion": "yeoboseyo, yojeum eotteoke jinaeyo",
+              "traduccion": "¿Hola, cómo te va estos días?"
             },
             "minimoIntercambios": 5
           }

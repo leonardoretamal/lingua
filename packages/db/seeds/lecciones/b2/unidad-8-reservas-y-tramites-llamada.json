@@ -15,11 +15,11 @@
           "formality": "formal",
           "payload": {
             "tema": "Reservas y trámites",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "situacion": "Te llaman de un hotel para informarte de un problema con tu reserva. Habla como cliente, pide una solución y aclara tus derechos.",
             "apertura": {
-              "coreano": "알다시피 예약은 필요해요.",
-              "romanizacion": "aldasipi yeyageun piryohaeyo",
-              "traduccion": "Como sabe, hace falta reservar."
+              "coreano": "여보세요, 예약 확인차 전화드렸어요.",
+              "romanizacion": "yeoboseyo, yeyak hwagincha jeonhwahatseumnida",
+              "traduccion": "Hola, llamo para confirmar mi reserva."
             },
             "minimoIntercambios": 5
           }

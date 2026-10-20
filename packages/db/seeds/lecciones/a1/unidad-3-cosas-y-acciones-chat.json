@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "cosas-y-acciones-chat",
-      "titulo": "Chat: Cosas y acciones",
+      "titulo": "Chat: Preguntar por un objeto",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
       "ejercicios": [
         {
           "tipo": "conversacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cosas y acciones",
-            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "tema": "Preguntar por un objeto",
+            "situacion": "En una tienda señalas objetos y preguntas qué son.",
             "apertura": {
-              "coreano": "이거 뭐예요?",
-              "romanizacion": "igeo mwoyeyo?",
-              "traduccion": "¿Qué es esto?"
+              "coreano": "그거 뭐예요?",
+              "romanizacion": "geugeo mwoyeyo?",
+              "traduccion": "¿Qué es eso?"
             },
-            "minimoIntercambios": 4
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 1
         }
       ]
     }

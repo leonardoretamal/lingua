@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "안내문에 쓰인 대로 하세요.",
-            "romanizacion": "annaemune sseuin daero haseyo",
-            "traduccion": "Haga tal como está escrito en el aviso.",
-            "nota": "-는 대로 = tal como, conforme.",
+            "coreano": "안내에 쓰인 대로 서류를 준비했어요.",
+            "romanizacion": "annaee ssuin daero seoryureul junbihaesseoyo",
+            "traduccion": "Preparé los documentos tal como indicaba el aviso.",
+            "nota": "-는 대로 indica que se sigue exactamente una indicación.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "도착하는 대로 전화해 주세요.",
-            "romanizacion": "dochakhaneun daero jeonhwahae juseyo",
-            "traduccion": "En cuanto llegue, llámeme.",
-            "nota": "Aquí significa en cuanto.",
+            "coreano": "창구에서 안내해 주는 대로 따라 하세요.",
+            "romanizacion": "changugeseo annaehae juneun daero ttara haseyo",
+            "traduccion": "Siga lo que le indican en la ventanilla.",
+            "nota": "창구 es la ventanilla; 따라 하다, seguir instrucciones.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "제가 말하는 대로 따라 하세요.",
-            "romanizacion": "jega malhaneun daero ttara haseyo",
-            "traduccion": "Siga tal como le digo.",
-            "nota": "따라 하다 = seguir, imitar.",
+            "coreano": "접수 순서대로 기다리면 됩니다.",
+            "romanizacion": "jeopsu sunseodaero gidarimyeon doemnida",
+            "traduccion": "Solo hay que esperar en el orden de recepción.",
+            "nota": "순서 es el orden; 순서대로, en ese orden.",
             "formalidad": "formal"
           }
         },
@@ -51,10 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "계획한 대로 여행했어요.",
-            "opciones": ["Viajé tal como lo planeé.", "Cambié el plan.", "No viajé."],
+            "coreano": "안내문에 적힌 대로 하세요.",
+            "opciones": [
+              "Haga tal como está escrito en el aviso.",
+              "Ignore el aviso.",
+              "Escriba otro aviso."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "대로 = tal como."
+            "explicacion": "적힌 대로 indica seguir lo escrito."
           }
         },
         {
@@ -62,14 +66,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "예약한 대로 방을 준비했어요.",
+            "coreano": "도착하는 대로 연락드릴게요.",
             "opciones": [
-              "Preparé el cuarto tal como se reservó.",
-              "Cambié la reserva.",
-              "No hay reserva."
+              "Le avisaré en cuanto llegue.",
+              "No le avisaré cuando llegue.",
+              "Ya llegué y no avisé."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "예약한 대로 = tal como se reservó."
+            "explicacion": "도착하는 대로 significa en cuanto llegue."
           }
         },
         {
@@ -80,30 +84,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "쓰인 대로",
-                "romanizacion": "sseuin daero",
-                "espanol": "tal como está escrito"
+                "coreano": "안내",
+                "romanizacion": "annae",
+                "espanol": "aviso"
               },
               {
                 "id": "p2",
-                "coreano": "도착하는 대로",
-                "romanizacion": "dochakhaneun daero",
-                "espanol": "en cuanto llegue"
+                "coreano": "서류",
+                "romanizacion": "seoryu",
+                "espanol": "documentos"
               },
               {
                 "id": "p3",
-                "coreano": "말하는 대로",
-                "romanizacion": "malhaneun daero",
-                "espanol": "tal como digo"
+                "coreano": "신청",
+                "romanizacion": "sincheong",
+                "espanol": "solicitud"
               },
               {
                 "id": "p4",
-                "coreano": "계획한 대로",
-                "romanizacion": "gyehoekhan daero",
-                "espanol": "tal como lo planeé"
+                "coreano": "창구",
+                "romanizacion": "changgu",
+                "espanol": "ventanilla"
               }
             ],
-            "explicacion": "대로 marca conformidad o inmediatez."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Conforme a, tal como: -는 대로."
           }
         },
         {
@@ -111,94 +115,180 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "안내문에 쓰인 ___ 하세요.",
-            "traduccion": "Haga tal como está escrito en el aviso.",
+            "oracionConHueco": "안내에 쓰인 ___ 서류를 준비했어요.",
+            "traduccion": "Preparé los documentos tal como indicaba el aviso.",
             "respuesta": "대로",
             "alternativas": ["대로"],
-            "explicacion": "쓰인 대로."
+            "explicacion": "쓰인 대로 es la forma fija."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Solo hay que esperar en el orden de recepción.",
+            "palabras": ["접수", "순서대로", "기다리면", "됩니다"],
+            "oracionCorrecta": "접수 순서대로 기다리면 됩니다.",
+            "explicacion": "순서대로 describe el orden que se debe seguir."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Conforme a, tal como: -는 대로",
+            "reglaFormula": "verbo + -는 대로 = tal como, en cuanto, conforme",
+            "contexto": "Decir que seguirás las instrucciones tal como indica el aviso",
+            "palabras": ["안내에", "쓰인 대로", "따라갈게요"],
+            "oracionCorrecta": "안내에 쓰인 대로 따라갈게요.",
+            "explicacion": "쓰인 대로 expresa conformidad con lo escrito."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "안내에 쓰인 대로로 서류를 준비했어요.",
+            "traduccion": "Preparé los documentos tal como indicaba el aviso.",
+            "reglaNombre": "Conforme a, tal como: -는 대로",
+            "reglaFormula": "verbo + -는 대로 = tal como, en cuanto, conforme",
+            "correccion": "안내에 쓰인 대로 서류를 준비했어요.",
+            "explicacion": "대로 ya incluye el sentido de conformidad; no se duplica con 로."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "En cuanto llegue, llámeme.",
-            "coreano": "도착하는 대로 전화해 주세요.",
-            "romanizacion": "dochakhaneun daero jeonhwahae juseyo",
-            "pista": "도착하다 + -는 대로."
+            "espanol": "Prepare los documentos tal como indicaba el aviso.",
+            "coreano": "안내에 쓰인 대로 서류를 준비했어요.",
+            "romanizacion": "annaee ssuin daero seoryureul junbihaesseoyo",
+            "pista": "쓰이다 + -는 대로: 쓰인 대로."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "창구에서 안내해 주는 대로 따라 하세요.",
+            "romanizacion": "changugeseo annaehae juneun daero ttara haseyo",
+            "traduccion": "Siga lo que le indican en la ventanilla."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "En la oficina",
-            "texto": "신청서에 쓰인 대로 작성하세요.\n서류가 도착하는 대로 연락드릴게요.\n제가 안내하는 대로 하시면 됩니다.",
-            "traduccion": "Complete el formulario tal como está escrito.\nEn cuanto lleguen los documentos, le aviso.\nSi hace tal como le indico, está bien.",
+            "titulo": "Un trámite en la oficina",
+            "texto": "어제 주민센터에 가서 주소 변경 신청을 했어요. 홈페이지 안내에 쓰인 대로 서류를 미리 준비했어요. 창구에 도착하는 대로 번호표를 뽑으라고 해서 바로 뽑았어요. 제 순서가 되자 직원이 천천히 설명해 주었어요. 안내해 주는 대로 신청서를 작성했더니 오래 걸리지 않았어요. 서류가 부족할 뻔했지만 미리 확인해서 괜찮았어요. 접수증을 받고 나니 마음이 편해졌어요. 다음에도 미리 확인하는 습관을 지켜야겠어요. 직원은 제가 준비한 서류를 하나씩 확인했어요. 주소가 바뀐 날짜도 다시 물어보셨어요. 모든 절차가 끝난 뒤에 접수번호를 알려 주셨어요. 다음부터는 홈페이지에서 미리 확인하라고 조언해 주셨어요. 이제는 서류를 폴더에 정리해 두려고 해요.",
+            "traduccion": "Ayer fui al centro comunitario a solicitar el cambio de dirección. Preparé los documentos tal como indicaba el aviso de la página web. En cuanto llegué a la ventanilla, me dijeron que sacara un número y lo hice de inmediato. Cuando llegó mi turno, el empleado me explicó con calma. Rellené el formulario tal como me indicaron y no tardé mucho. Casi me faltaron documentos, pero los había revisado antes y todo estaba bien. Al recibir el comprobante me sentí tranquilo. La próxima vez también debo mantener el hábito de revisar con antelación. El empleado revisó uno por uno los documentos que había preparado. También volvió a preguntar la fecha del cambio de dirección. Cuando terminó todo el procedimiento, me dio el número de recepción. Me aconsejó que la próxima vez lo confirmara antes en la página web. Ahora pienso guardar los documentos ordenados en una carpeta.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cómo hay que completar el formulario?",
-                "opciones": ["Tal como está escrito", "A mano libre", "No hay que completarlo"],
+                "enunciado": "¿Qué trámite hizo?",
+                "opciones": [
+                  "El cambio de dirección",
+                  "La renovación del pasaporte",
+                  "La solicitud de una beca"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 쓰인 대로 작성하세요."
+                "explicacion": "Dice 주소 변경 신청을 했어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué harán en cuanto lleguen los documentos?",
-                "opciones": ["Avisar", "Firmar", "Enviarlos"],
+                "enunciado": "¿Qué hizo en cuanto llegó a la ventanilla?",
+                "opciones": ["Sacar un número", "Rellenar el formulario", "Preguntar por el jefe"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 도착하는 대로 연락드릴게요."
+                "explicacion": "Dice 번호표를 뽑으라고 해서 바로 뽑았어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué casi ocurrió?",
+                "opciones": [
+                  "Que faltaran documentos",
+                  "Que cerraran la oficina",
+                  "Que perdiera el comprobante"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 서류가 부족할 뻔했어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -는 대로.",
+            "instrucciones": "Repasa Conforme a, tal como: -는 대로 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 안내문에 쓰인 대로 하세요?",
+                "enunciado": "¿Qué significa 안내에 쓰인 대로 서류를 준비했어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Haga tal como está escrito en el aviso.",
-                  "Ignore el aviso.",
-                  "Lea el aviso en voz alta."
+                  "Preparé los documentos tal como indicaba el aviso.",
+                  "Preparé los documentos al azar.",
+                  "No preparé ningún documento."
                 ],
-                "respuesta": "Haga tal como está escrito en el aviso.",
-                "explicacion": "대로 = tal como."
+                "respuesta": "Preparé los documentos tal como indicaba el aviso.",
+                "explicacion": "-는 대로 indica conformidad con una indicación."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 도착하___ 대로 전화해 주세요",
+                "enunciado": "Completa: 안내에 쓰인 ___ 서류를 준비했어요",
                 "tipo": "escribir",
-                "respuesta": "는",
-                "explicacion": "도착하다 + -는 대로."
+                "respuesta": "대로",
+                "explicacion": "La forma fija es 쓰인 대로."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Viajé tal como lo planeé en coreano",
-                "tipo": "escribir",
-                "respuesta": "계획한 대로 여행했어요.",
-                "explicacion": "계획하다 en pasado + -ㄴ 대로."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "제가 말하는 대로 따라 하세요.",
-                  "제가 말하은 대로 따라 하세요.",
-                  "제가 말한 대로 따라 하세요."
+                  "안내에 쓰인 대로 서류를 준비했어요.",
+                  "안내에 쓰인 대로로 서류를 준비했어요.",
+                  "안내에 쓰인 대로가 서류를 준비했어요."
                 ],
-                "respuesta": "제가 말하는 대로 따라 하세요.",
-                "explicacion": "말하다 + -는 대로."
+                "respuesta": "안내에 쓰인 대로 서류를 준비했어요.",
+                "explicacion": "대로 no lleva otra partícula."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Prepare los documentos tal como indicaba el aviso.",
+                "tipo": "escribir",
+                "respuesta": "안내에 쓰인 대로 서류를 준비했어요.",
+                "explicacion": "쓰이다 + -는 대로."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 도착하는 대로 연락드릴게요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Le avisaré en cuanto llegue.",
+                  "Le avisé antes de llegar.",
+                  "No le avisaré aunque llegue."
+                ],
+                "respuesta": "Le avisaré en cuanto llegue.",
+                "explicacion": "도착하는 대로 indica inmediatez."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 서류가 부족할 뻔했지만 미리 확인해서 괜찮았어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Casi faltaron documentos, pero los revisé antes y no hubo problema.",
+                  "Faltaron documentos y no pude hacer el trámite.",
+                  "No hacía falta ningún documento."
+                ],
+                "respuesta": "Casi faltaron documentos, pero los revisé antes y no hubo problema.",
+                "explicacion": "Repaso de -(으)ㄹ 뻔하다: algo que casi ocurre."
               }
             ]
           }
@@ -218,10 +308,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "아이가 우는 통에 잠을 못 잤어요.",
-            "romanizacion": "aiga uneun tonge jameul mot jasseoyo",
-            "traduccion": "Por el niño que lloraba, no pude dormir.",
-            "nota": "-는 통에 = por culpa de, causa negativa.",
+            "coreano": "지하철이 고장 나는 통에 회의에 늦었어요.",
+            "romanizacion": "jihacheori gojang naneun tonge hoeuie neujeosseoyo",
+            "traduccion": "Por culpa de que el metro se averió, llegué tarde a la reunión.",
+            "nota": "-는 통에 presenta una causa negativa que afecta a alguien.",
             "formalidad": "formal"
           }
         },
@@ -230,10 +320,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "사람이 많은 통에 못 들어갔어요.",
-            "romanizacion": "sarami maneun tonge mot deureogasseoyo",
-            "traduccion": "Por la cantidad de gente, no pude entrar.",
-            "nota": "많다 → 많은 통에.",
+            "coreano": "갑자기 비가 쏟아지는 통에 행사가 취소됐어요.",
+            "romanizacion": "gapjagi biga ssodajineun tonge haengsaga chwisodwaesseoyo",
+            "traduccion": "Por culpa de que de repente cayó un aguacero, se canceló el evento.",
+            "nota": "쏟아지다 describe la lluvia intensa; 취소되다, cancelarse.",
             "formalidad": "formal"
           }
         },
@@ -242,10 +332,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "길이 막히는 통에 늦었어요.",
-            "romanizacion": "giri makineun tonge neujeosseoyo",
-            "traduccion": "Por el embotellamiento, llegué tarde.",
-            "nota": "막히다 = atascarse.",
+            "coreano": "사람이 많이 몰리는 통에 줄이 너무 길었어요.",
+            "romanizacion": "sarami mani mollineun tonge juri neomu gireosseoyo",
+            "traduccion": "Por culpa de que se acumuló mucha gente, la fila era larguísima.",
+            "nota": "몰리다 es acumularse; 줄, la fila.",
             "formalidad": "formal"
           }
         },
@@ -254,10 +344,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "비가 오는 통에 못 갔어요.",
-            "opciones": ["Por la lluvia, no pude ir.", "Aunque llovía, fui.", "No llovió."],
+            "coreano": "교통이 막히는 통에 공항에 늦게 도착했어요.",
+            "opciones": [
+              "Por culpa del tráfico, llegué tarde al aeropuerto.",
+              "Llegué temprano al aeropuerto.",
+              "No fui al aeropuerto."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "-는 통에 = por culpa de."
+            "explicacion": "막히는 통에 presenta la causa del retraso."
           }
         },
         {
@@ -265,14 +359,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "전화가 오는 통에 공부를 못 했어요.",
+            "coreano": "시스템 고장으로 지연이 생기는 통에 기다려야 했어요.",
             "opciones": [
-              "Por las llamadas, no pude estudiar.",
-              "Estudié pese a las llamadas.",
-              "No hubo llamadas."
+              "Por culpa de una avería del sistema, tuve que esperar.",
+              "No hubo ninguna avería.",
+              "El sistema funcionó perfectamente."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Causa que impidió algo."
+            "explicacion": "-는 통에 une la causa negativa con la consecuencia."
           }
         },
         {
@@ -283,30 +377,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "우는 통에",
-                "romanizacion": "uneun tonge",
-                "espanol": "por el llanto"
+                "coreano": "지연",
+                "romanizacion": "jiyeon",
+                "espanol": "retraso"
               },
               {
                 "id": "p2",
-                "coreano": "많은 통에",
-                "romanizacion": "maneun tonge",
-                "espanol": "por la cantidad"
+                "coreano": "고장",
+                "romanizacion": "gojang",
+                "espanol": "avería"
               },
               {
                 "id": "p3",
-                "coreano": "막히는 통에",
-                "romanizacion": "makineun tonge",
-                "espanol": "por el embotellamiento"
+                "coreano": "취소",
+                "romanizacion": "chwiso",
+                "espanol": "cancelación"
               },
               {
                 "id": "p4",
-                "coreano": "오는 통에",
-                "romanizacion": "oneun tonge",
-                "espanol": "porque venía"
+                "coreano": "줄",
+                "romanizacion": "jul",
+                "espanol": "fila"
               }
             ],
-            "explicacion": "-는 통에 con causa desafortunada."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Causa desafortunada: -는 통에."
           }
         },
         {
@@ -314,98 +408,176 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "길이 막히는 ___ 늦었어요.",
-            "traduccion": "Por el embotellamiento, llegué tarde.",
-            "respuesta": "통에",
-            "alternativas": ["통에"],
-            "explicacion": "막히다 + -는 통에."
+            "oracionConHueco": "지하철이 고장 나___ 통에 회의에 늦었어요.",
+            "traduccion": "Por culpa de que el metro se averió, llegué tarde a la reunión.",
+            "respuesta": "는",
+            "alternativas": ["는"],
+            "explicacion": "고장 나다 + -는 통에: 고장 나는 통에."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Por culpa de que se acumuló mucha gente, la fila era larga.",
+            "palabras": ["사람이", "많이 몰리는 통에", "줄이", "길었어요"],
+            "oracionCorrecta": "사람이 많이 몰리는 통에 줄이 길었어요.",
+            "explicacion": "La causa negativa va primero."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Causa desafortunada: -는 통에",
+            "reglaFormula": "verbo + -는 통에 = por culpa de (algo que pasó)",
+            "contexto": "Decir que por culpa de la lluvia se canceló el evento",
+            "palabras": ["비가", "쏟아지는 통에", "행사가", "취소됐어요"],
+            "oracionCorrecta": "비가 쏟아지는 통에 행사가 취소됐어요.",
+            "explicacion": "쏟아지다 + -는 통에."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "지하철이 고장 나 통에 회의에 늦었어요.",
+            "traduccion": "Por culpa de que el metro se averió, llegué tarde a la reunión.",
+            "reglaNombre": "Causa desafortunada: -는 통에",
+            "reglaFormula": "verbo + -는 통에 = por culpa de (algo que pasó)",
+            "correccion": "지하철이 고장 나는 통에 회의에 늦었어요.",
+            "explicacion": "La forma completa es -는 통에."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Por la cantidad de gente, no pude entrar.",
-            "coreano": "사람이 많은 통에 못 들어갔어요.",
-            "romanizacion": "sarami maneun tonge mot deureogasseoyo",
-            "pista": "많다 + -은 통에."
+            "espanol": "Por culpa de que el metro se averió, llegué tarde a la reunión.",
+            "coreano": "지하철이 고장 나는 통에 회의에 늦었어요.",
+            "romanizacion": "jihacheori gojang naneun tonge hoeuie neujeosseoyo",
+            "pista": "고장 나다 + -는 통에."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "갑자기 비가 쏟아지는 통에 행사가 취소됐어요.",
+            "romanizacion": "gapjagi biga ssodajineun tonge haengsaga chwisodwaesseoyo",
+            "traduccion": "Por culpa de que de repente cayó un aguacero, se canceló el evento."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
             "titulo": "Un día complicado",
-            "texto": "아침에 아이가 우는 통에 잠을 못 잤어요.\n길이 막히는 통에 지각했어요.\n사람이 많은 통에 점심도 못 먹었어요.",
-            "traduccion": "En la mañana, por el niño que lloraba, no pude dormir.\nPor el embotellamiento, llegué tarde.\nPor la cantidad de gente, no pude ni almorzar.",
+            "texto": "어제는 아침부터 일이 꼬였어요. 지하철이 고장 나는 통에 삼십 분이나 기다렸어요. 겨우 도착했더니 회사 근처에서 교통사고가 나서 길이 막혔어요. 사람이 많이 몰리는 통에 엘리베이터도 오래 기다려야 했어요. 회의는 이미 시작했고 제 자료는 아직 준비가 덜 됐어요. 그런데 팀장님이 오늘은 늦어도 괜찮다고 해 주셨어요. 오후에는 시스템 고장으로 업무가 잠시 취소되기도 했어요. 힘든 하루였지만 동료들이 많이 도와줬어요. 점심시간에는 동료가 커피를 사 주었어요. 오후 회의는 짧게 끝났고 자료도 다시 정리할 수 있었어요. 퇴근길에는 지하철이 다시 정상으로 돌아왔어요. 힘들었지만 주변 사람들 덕분에 하루를 잘 마무리했어요.",
+            "traduccion": "Ayer todo salió mal desde la mañana. Por culpa de que el metro se averió, esperé treinta minutos. Cuando por fin llegué, hubo un accidente cerca de la oficina y el tráfico se congestionó. Por culpa de que se acumuló mucha gente, también tuve que esperar mucho el ascensor. La reunión ya había empezado y mis materiales todavía no estaban listos. Sin embargo, el jefe me dijo que hoy no importaba llegar tarde. Por la tarde, una avería del sistema hizo que el trabajo se suspendiera un rato. Fue un día difícil, pero mis compañeros me ayudaron mucho. A la hora del almuerzo un compañero me invitó un café. La reunión de la tarde terminó pronto y pude ordenar los materiales otra vez. Al volver a casa, el metro ya funcionaba con normalidad. Fue un día duro, pero gracias a las personas de alrededor lo terminé bien.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Por qué no durmió?",
-                "opciones": [
-                  "Por el niño que lloraba",
-                  "Por el trabajo",
-                  "Por el ruido de la calle"
-                ],
+                "enunciado": "¿Cuánto esperó por la avería del metro?",
+                "opciones": ["Treinta minutos", "Diez minutos", "Una hora"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 아이가 우는 통에."
+                "explicacion": "Dice 삼십 분이나 기다렸어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Por qué llegó tarde?",
-                "opciones": ["Por el embotellamiento", "Por la lluvia", "Por el bus"],
+                "enunciado": "¿Qué pasó cerca de la oficina?",
+                "opciones": ["Un accidente de tráfico", "Una manifestación", "Una obra"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 길이 막히는 통에."
+                "explicacion": "Dice 교통사고가 나서 길이 막혔어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué pasó por la tarde?",
+                "opciones": [
+                  "El trabajo se suspendió por una avería",
+                  "Llegó un cliente nuevo",
+                  "Se canceló el día libre"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 시스템 고장으로 업무가 잠시 취소됐어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -는 통에.",
+            "instrucciones": "Repasa Causa desafortunada: -는 통에 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 길이 막히는 통에 늦었어요?",
+                "enunciado": "¿Qué significa 지하철이 고장 나는 통에 회의에 늦었어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Por el embotellamiento, llegué tarde.",
-                  "Aunque había tráfico, llegué temprano.",
-                  "No había tráfico."
+                  "Por culpa de que el metro se averió, llegué tarde a la reunión.",
+                  "Llegué temprano porque el metro funcionaba bien.",
+                  "No había ninguna reunión."
                 ],
-                "respuesta": "Por el embotellamiento, llegué tarde.",
-                "explicacion": "-는 통에 = por culpa de."
+                "respuesta": "Por culpa de que el metro se averió, llegué tarde a la reunión.",
+                "explicacion": "-는 통에 introduce una causa negativa."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 아이가 우___ 통에 잠을 못 잤어요",
+                "enunciado": "Completa: 지하철이 고장 나___ 통에 회의에 늦었어요",
                 "tipo": "escribir",
                 "respuesta": "는",
-                "explicacion": "울다 + -는 통에."
+                "explicacion": "고장 나다 + -는 통에."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Por la lluvia, no pude ir en coreano",
-                "tipo": "escribir",
-                "respuesta": "비가 오는 통에 못 갔어요.",
-                "explicacion": "오다 + -는 통에."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "사람이 많은 통에 못 들어갔어요.",
-                  "사람이 많는 통에 못 들어갔어요.",
-                  "사람이 많이 통에 못 들어갔어요."
+                  "지하철이 고장 나는 통에 회의에 늦었어요.",
+                  "지하철이 고장 나 통에 회의에 늦었어요.",
+                  "지하철이 고장 나는 통에가 회의에 늦었어요."
                 ],
-                "respuesta": "사람이 많은 통에 못 들어갔어요.",
-                "explicacion": "많다 + -은 통에."
+                "respuesta": "지하철이 고장 나는 통에 회의에 늦었어요.",
+                "explicacion": "La forma completa es -는 통에."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Por culpa de que el metro se averió, llegué tarde a la reunión.",
+                "tipo": "escribir",
+                "respuesta": "지하철이 고장 나는 통에 회의에 늦었어요.",
+                "explicacion": "고장 나다 + -는 통에."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 갑자기 비가 쏟아지는 통에 행사가 취소됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Por culpa de que de repente cayó un aguacero, se canceló el evento.",
+                  "El evento se canceló porque hacía sol.",
+                  "El evento siguió aunque llovió."
+                ],
+                "respuesta": "Por culpa de que de repente cayó un aguacero, se canceló el evento.",
+                "explicacion": "-는 통에 conecta la causa con una consecuencia negativa."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 안내에 쓰인 대로 서류를 준비했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Preparé los documentos tal como indicaba el aviso.",
+                  "Preparé los documentos sin leer el aviso.",
+                  "No preparé los documentos."
+                ],
+                "respuesta": "Preparé los documentos tal como indicaba el aviso.",
+                "explicacion": "Repaso de -는 대로: conformidad con lo indicado."
               }
             ]
           }

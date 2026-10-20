@@ -15,237 +15,336 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Prueba de nivel C1: demuestra que dominas todo el curso. Responde lo que aprendiste en las doce unidades.",
+            "instrucciones": "Bloque 1: ocio, población y lugar de residencia. Responde solo con lo aprendido en las unidades 1 a 3.",
             "preguntas": [
               {
                 "id": "u1a",
-                "enunciado": "¿Qué significa 그 사람이 거짓말을 할 리가 없어요?",
+                "enunciado": "¿Qué significa 사람들이 책을 전혀 읽지 않을 리가 없습니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "No puede ser que esa persona mienta.",
-                  "Esa persona miente siempre.",
-                  "Esa persona dice la verdad."
+                  "No puede ser que la gente no lea nada en absoluto.",
+                  "La gente dejó de leer para siempre.",
+                  "Puede que la gente lea menos."
                 ],
-                "respuesta": "No puede ser que esa persona mienta.",
-                "explicacion": "-(으)ㄹ 리가 없다."
+                "respuesta": "No puede ser que la gente no lea nada en absoluto.",
+                "explicacion": "-(으)ㄹ 리가 없다 rechaza una posibilidad como imposible."
               },
               {
                 "id": "u1b",
-                "enunciado": "Escribe Parece que está lloviendo en coreano",
+                "enunciado": "Completa: 비가 오___ 봐요.",
                 "tipo": "escribir",
-                "respuesta": "비가 오나 봐요.",
-                "explicacion": "-나 보다."
+                "respuesta": "나",
+                "explicacion": "Verbo + -나 보다: 오나 봐요."
               },
               {
                 "id": "u2a",
-                "enunciado": "¿Qué significa 인구가 줄어들지도 몰라요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Puede que la población disminuya.",
-                  "La población aumentó.",
-                  "No hay población."
-                ],
-                "respuesta": "Puede que la población disminuya.",
-                "explicacion": "-(으)ㄹ지도 모르다."
+                "enunciado": "Escribe Puede que la población disminuya en coreano.",
+                "tipo": "escribir",
+                "respuesta": "인구가 줄어들지도 모릅니다.",
+                "explicacion": "-(으)ㄹ지도 모르다 expresa duda abierta."
               },
               {
                 "id": "u2b",
-                "enunciado": "Completa: 이제 기다릴 수밖에 ___",
-                "tipo": "escribir",
-                "respuesta": "없어요",
-                "explicacion": "-을 수밖에 없다."
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "일자리가 없어서 다른 도시로 갈 수밖에 없어요.",
+                  "일자리가 없어서 다른 도시로 갈 수밖에 있어요.",
+                  "일자리가 없어서 다른 도시로 가 수밖에 없어요."
+                ],
+                "respuesta": "일자리가 없어서 다른 도시로 갈 수밖에 없어요.",
+                "explicacion": "La construcción fija es -(으)ㄹ 수밖에 없다."
               },
               {
                 "id": "u3a",
-                "enunciado": "¿Qué significa 기다리다 못해 먼저 갔어요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "De tanto esperar, me fui primero.",
-                  "Esperé y me quedé.",
-                  "No esperé."
-                ],
-                "respuesta": "De tanto esperar, me fui primero.",
-                "explicacion": "-다 못해."
+                "enunciado": "Completa: 소음이 심해서 참다 ___ 창문을 닫았어요.",
+                "tipo": "escribir",
+                "respuesta": "못해",
+                "explicacion": "La forma fija es -다 못해."
               },
               {
                 "id": "u3b",
-                "enunciado": "Escribe Parece que ese barrio es tranquilo en coreano",
-                "tipo": "escribir",
-                "respuesta": "그 동네는 조용한 듯해요.",
-                "explicacion": "-(으)ㄴ 듯하다."
-              },
-              {
-                "id": "u4a",
-                "enunciado": "¿Qué significa 도시는 편리한 반면에 시끄러워요?",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "La ciudad es cómoda, mientras que es ruidosa.",
-                  "La ciudad es cómoda y silenciosa.",
-                  "La ciudad no es cómoda."
+                  "골목길이 조용한 듯해요.",
+                  "골목길이 조용하 듯해요.",
+                  "골목길이 조용하는 듯해요."
                 ],
-                "respuesta": "La ciudad es cómoda, mientras que es ruidosa.",
-                "explicacion": "-는 반면(에)."
+                "respuesta": "골목길이 조용한 듯해요.",
+                "explicacion": "Adjetivo + -(으)ㄴ 듯하다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Bloque 2: ciudad, ritos de paso y decisiones personales. Unidades 4 a 6.",
+            "preguntas": [
+              {
+                "id": "u4a",
+                "enunciado": "¿Qué significa 고층 빌딩은 공간을 효율적으로 쓰는 반면에 햇빛을 가립니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Los rascacielos usan bien el espacio, mientras que bloquean la luz solar.",
+                  "Los rascacielos no usan bien el espacio y tampoco dan sombra.",
+                  "Los rascacielos solo aportan luz solar."
+                ],
+                "respuesta": "Los rascacielos usan bien el espacio, mientras que bloquean la luz solar.",
+                "explicacion": "-는 반면에 presenta dos caras del mismo asunto."
               },
               {
                 "id": "u4b",
-                "enunciado": "Escribe Debido al incendio el edificio se derrumbó en coreano",
+                "enunciado": "Completa: 재개발로 ___ 오래된 시장이 사라졌습니다.",
                 "tipo": "escribir",
-                "respuesta": "화재로 인해 건물이 무너졌습니다.",
-                "explicacion": "(으)로 인해."
+                "respuesta": "인해",
+                "explicacion": "Sustantivo + (으)로 인해."
               },
               {
                 "id": "u5a",
-                "enunciado": "¿Qué significa 고맙기는커녕 화를 냈어요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Lejos de agradecer, se enojó.",
-                  "Agradeció y se enojó.",
-                  "No pasó nada."
-                ],
-                "respuesta": "Lejos de agradecer, se enojó.",
-                "explicacion": "-기는커녕."
+                "enunciado": "Escribe Lejos de ayudarme, más bien me criticó en coreano.",
+                "tipo": "escribir",
+                "respuesta": "도와주기는커녕 오히려 비난했어요.",
+                "explicacion": "-기는커녕 presenta lo contrario de lo esperado."
               },
               {
                 "id": "u5b",
-                "enunciado": "Completa: 눈물이 날 ___ 웃었어요",
-                "tipo": "escribir",
-                "respuesta": "정도로",
-                "explicacion": "-(으)ㄹ 정도로."
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "눈물이 날 정도로 감동했습니다.",
+                  "눈물이 나를 정도로 감동했습니다.",
+                  "눈물이 날 정도 감동했습니다."
+                ],
+                "respuesta": "눈물이 날 정도로 감동했습니다.",
+                "explicacion": "La forma completa es -(으)ㄹ 정도로."
               },
               {
                 "id": "u6a",
-                "enunciado": "¿Qué significa 공부할수록 재미있어요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Cuanto más estudio, más divertido es.",
-                  "Estudiar es aburrido.",
-                  "No estudio."
-                ],
-                "respuesta": "Cuanto más estudio, más divertido es.",
-                "explicacion": "-(으)ㄹ수록."
+                "enunciado": "Completa: 나이가 들___ 작은 일에 감사하게 됩니다.",
+                "tipo": "escribir",
+                "respuesta": "수록",
+                "explicacion": "-(으)ㄹ수록 marca la progresión."
               },
               {
                 "id": "u6b",
-                "enunciado": "Escribe Salí temprano por miedo a llegar tarde en coreano",
-                "tipo": "escribir",
-                "respuesta": "늦을까 봐 일찍 출발했어요.",
-                "explicacion": "-(으)ㄹ까 봐."
-              },
-              {
-                "id": "u7a",
-                "enunciado": "¿Qué significa 노력했음에도 불구하고 실패했어요?",
+                "enunciado": "¿Qué significa 실수할까 봐 연습을 더 했어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "A pesar de que me esforcé, fracasé.",
-                  "Me esforcé y triunfé.",
-                  "No me esforcé."
+                  "Practiqué más por miedo a equivocarme.",
+                  "Practiqué porque quería equivocarme.",
+                  "No practiqué por miedo."
                 ],
-                "respuesta": "A pesar de que me esforcé, fracasé.",
-                "explicacion": "-음에도 불구하고."
+                "respuesta": "Practiqué más por miedo a equivocarme.",
+                "explicacion": "-(으)ㄹ까 봐 expresa la preocupación que motiva la acción."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Bloque 3: ensayo, cambio léxico y objetos cotidianos. Unidades 7 a 9.",
+            "preguntas": [
+              {
+                "id": "u7a",
+                "enunciado": "¿Qué significa 비판이 많았음에도 불구하고 그는 글을 계속 썼습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A pesar de las muchas críticas, siguió escribiendo.",
+                  "Dejó de escribir por las críticas.",
+                  "Escribió porque no había críticas."
+                ],
+                "respuesta": "A pesar de las muchas críticas, siguió escribiendo.",
+                "explicacion": "-음에도 불구하고 expresa concesión."
               },
               {
                 "id": "u7b",
-                "enunciado": "Escribe Que nazcan palabras nuevas es natural en coreano",
+                "enunciado": "Completa: 근거가 부족___은 글의 약점입니다.",
                 "tipo": "escribir",
-                "respuesta": "새로운 말이 생겨남은 자연스러운 일입니다.",
-                "explicacion": "-(으)ㅁ."
+                "respuesta": "함",
+                "explicacion": "Nominalización formal: 부족함."
               },
               {
                 "id": "u8a",
-                "enunciado": "¿Qué significa 뉴스에 따르면 내일 비가 온다고 합니다?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Según las noticias, mañana lloverá.",
-                  "Las noticias no hablan del clima.",
-                  "Mañana no lloverá."
-                ],
-                "respuesta": "Según las noticias, mañana lloverá.",
-                "explicacion": "-에 따르면."
+                "enunciado": "Completa: 국립국어원에 ___ 이 단어는 1990년대에 생겼습니다.",
+                "tipo": "escribir",
+                "respuesta": "따르면",
+                "explicacion": "Fuente + 에 따르면."
               },
               {
                 "id": "u8b",
-                "enunciado": "Completa: 시간이 지남에 ___ 생각이 변했어요",
-                "tipo": "escribir",
-                "respuesta": "따라",
-                "explicacion": "-에 따라."
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "시간이 지남에 따라 표현이 자연스럽게 바뀝니다.",
+                  "시간이 지남을 따라 표현이 자연스럽게 바뀝니다.",
+                  "시간이 지남에 따름 표현이 자연스럽게 바뀝니다."
+                ],
+                "respuesta": "시간이 지남에 따라 표현이 자연스럽게 바뀝니다.",
+                "explicacion": "-ㅁ에 따라 expresa progresión, no cita una fuente."
               },
               {
                 "id": "u9a",
-                "enunciado": "¿Qué significa 스마트폰이 생긴 이래로 생활이 편해졌습니다?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Desde que apareció el smartphone, la vida se volvió cómoda.",
-                  "El smartphone no cambió nada.",
-                  "La vida es igual."
-                ],
-                "respuesta": "Desde que apareció el smartphone, la vida se volvió cómoda.",
-                "explicacion": "-(으)ㄴ 이래로."
+                "enunciado": "Escribe Desde que salió el carrito plegable, comprar es más cómodo en coreano.",
+                "tipo": "escribir",
+                "respuesta": "접이식 카트가 나온 이래로 장보기가 편해졌습니다.",
+                "explicacion": "Hecho completado + -(으)ㄴ 이래로."
               },
               {
                 "id": "u9b",
-                "enunciado": "Completa: 해가 질 ___ 집에 도착했어요",
-                "tipo": "escribir",
-                "respuesta": "무렵",
-                "explicacion": "-(으)ㄹ 무렵."
-              },
-              {
-                "id": "u10a",
-                "enunciado": "¿Qué significa 인터넷을 통해서 정보를 얻어요?",
+                "enunciado": "¿Qué significa 해가 질 무렵 시장에 도착했습니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Obtengo información a través de internet.",
-                  "No uso internet.",
-                  "La información llega sola."
+                  "Llegué al mercado alrededor del atardecer.",
+                  "Llegué antes del amanecer.",
+                  "No llegué al mercado."
                 ],
-                "respuesta": "Obtengo información a través de internet.",
-                "explicacion": "-을 통해(서)."
+                "respuesta": "Llegué al mercado alrededor del atardecer.",
+                "explicacion": "-(으)ㄹ 무렵 indica un momento aproximado."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Bloque 4: ciencia, economía y patrimonio. Unidades 10 a 12.",
+            "preguntas": [
+              {
+                "id": "u10a",
+                "enunciado": "¿Qué significa 관찰을 통해 계절의 변화를 알 수 있습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A través de la observación se puede conocer el cambio de estaciones.",
+                  "La observación impide conocer el cambio.",
+                  "No existe cambio de estaciones."
+                ],
+                "respuesta": "A través de la observación se puede conocer el cambio de estaciones.",
+                "explicacion": "-을 통해 expresa el medio."
               },
               {
                 "id": "u10b",
-                "enunciado": "Escribe Decidimos con base en los resultados del estudio en coreano",
+                "enunciado": "Completa: 조사 결과를 ___ 보고서를 작성했습니다.",
                 "tipo": "escribir",
-                "respuesta": "조사 결과를 토대로 결정했습니다.",
-                "explicacion": "-을 토대로."
+                "respuesta": "토대로",
+                "explicacion": "La base se marca con 을/를 토대로."
               },
               {
                 "id": "u11a",
-                "enunciado": "¿Qué significa 경제가 좋아지기는 했어요?",
+                "enunciado": "¿Qué significa 경제가 좋아지기는 했습니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "La economía mejoró, sí (pero...).",
-                  "La economía no mejoró.",
+                  "Sí, la economía mejoró, aunque con matices.",
+                  "La economía no mejoró nada.",
                   "La economía empeoró."
                 ],
-                "respuesta": "La economía mejoró, sí (pero...).",
-                "explicacion": "-기는 하다."
+                "respuesta": "Sí, la economía mejoró, aunque con matices.",
+                "explicacion": "-기는 하다 concede una parte y deja espacio a la objeción."
               },
               {
                 "id": "u11b",
-                "enunciado": "Escribe Cualquiera puede participar en coreano",
+                "enunciado": "Escribe Cualquiera puede participar en coreano.",
                 "tipo": "escribir",
                 "respuesta": "누구든지 참가할 수 있습니다.",
-                "explicacion": "-든지."
+                "explicacion": "-든지 generaliza sin excepción."
               },
               {
                 "id": "u12a",
-                "enunciado": "¿Qué significa 이 정책은 효과가 있으므로 계속해야 합니다?",
+                "enunciado": "Elige la oración con registro formal correcto.",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como esta política es eficaz, debe continuar.",
-                  "La política no es eficaz.",
-                  "La política terminó."
+                  "이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다.",
+                  "이 유산은 후손에게 전해지고며 지역의 정체성을 보여 줍니다.",
+                  "이 유산은 후손에게 전해지며서 지역의 정체성을 보여 줍니다."
                 ],
-                "respuesta": "Como esta política es eficaz, debe continuar.",
-                "explicacion": "-(으)므로."
+                "respuesta": "이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다.",
+                "explicacion": "-(으)며 une dos predicados; -(으)므로 sería causa."
               },
               {
                 "id": "u12b",
-                "enunciado": "Escribe Ese edificio fue construido el año pasado en coreano",
+                "enunciado": "Completa: 이 건물은 1920년에 ___.",
                 "tipo": "escribir",
-                "respuesta": "그 건물은 작년에 지어졌습니다.",
-                "explicacion": "Pasiva 지어지다."
+                "respuesta": "지어졌습니다",
+                "explicacion": "Pasiva de 짓다: 지어지다."
               }
             ]
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una ciudad que aprende de su pasado",
+            "texto": "이 도시는 오래된 골목과 높은 빌딩이 함께 있는 곳입니다. 십 년 전만 해도 골목에는 작은 가게와 오래된 집이 많았습니다. 그러나 새로운 지하철역이 생긴 이래로 사람들이 몰려들었고, 집값도 빠르게 올랐습니다. 재개발로 인해 일부 상점은 문을 닫을 수밖에 없었습니다. 시는 처음에 개발만을 토대로 정책을 세웠습니다. 그러나 주민들의 기록과 인터뷰를 토대로 다시 살펴본 결과, 오래된 골목이 지역의 정체성을 보여 주는 중요한 유산임을 알게 되었습니다. 그래서 시는 골목을 없애기는커녕 보존하는 쪽으로 방향을 바꾸었습니다. 오래된 집은 주민 공간으로 고쳐졌고, 작은 가게는 임대료를 낮추어 다시 문을 열었습니다. 경제가 좋아지기는 했지만 모든 사람이 혜택을 받은 것은 아닙니다. 그래도 이 도시는 개발과 보존을 함께 생각하는 법을 배우고 있습니다. 앞으로도 인구가 늘어나면 주택 문제는 다시 커질지도 모릅니다. 그러나 이 도시는 한 번의 경험으로 배운 것을 잊지 않을 것입니다. 주민과 행정이 함께 대화를 이어 간다면 다음 결정은 더 나아질 수 있습니다. 도시의 미래는 결국 그곳에 사는 사람들의 선택에 달려 있습니다.",
+            "traduccion": "Esta ciudad tiene a la vez callejones antiguos y edificios altos. Hace solo diez años había en los callejones pequeñas tiendas y casas viejas. Sin embargo, desde que apareció una nueva estación de metro llegó mucha gente y el precio de la vivienda subió rápido. Debido a la reurbanización, algunas tiendas no tuvieron más remedio que cerrar. Al principio el ayuntamiento diseñó su política solo con base en el desarrollo. Pero al revisar de nuevo con base en los registros y las entrevistas de los vecinos, descubrió que el callejón antiguo es un patrimonio importante que muestra la identidad de la zona. Por eso, lejos de eliminarlo, cambió de rumbo hacia la conservación. Las casas antiguas se arreglaron como espacios para los vecinos y las pequeñas tiendas reabrieron con alquileres más bajos. Sí, la economía mejoró, pero no todos recibieron sus beneficios. Aun así, esta ciudad está aprendiendo a pensar el desarrollo y la conservación al mismo tiempo. Si la población sigue creciendo, el problema de la vivienda podría volver a agrandarse. Sin embargo, esta ciudad no olvidará lo aprendido con esta experiencia. Si vecinos y administración mantienen el diálogo, la próxima decisión puede ser mejor. El futuro de la ciudad depende, al final, de las decisiones de quienes viven en ella.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué ocurrió desde que apareció la estación de metro?",
+                "opciones": [
+                  "Llegó gente y subió el precio de la vivienda",
+                  "El barrio quedó vacío",
+                  "Se cerró el transporte"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 새로운 지하철역이 생긴 이래로 사람들이 몰려들었고 집값도 올랐습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué descubrió el ayuntamiento al revisar los registros y entrevistas?",
+                "opciones": [
+                  "Que el callejón es un patrimonio importante",
+                  "Que el callejón no tiene valor",
+                  "Que los vecinos quieren irse"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 오래된 골목이 지역의 정체성을 보여 주는 중요한 유산임을 알게 되었습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hizo el ayuntamiento con el callejón?",
+                "opciones": [
+                  "Lo conservó en lugar de eliminarlo",
+                  "Lo derribó por completo",
+                  "Lo convirtió en un centro comercial"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 골목을 없애기는커녕 보존하는 쪽으로 방향을 바꾸었습니다."
+              },
+              {
+                "id": "r4",
+                "enunciado": "¿Qué matiz añade el texto sobre la economía?",
+                "opciones": [
+                  "Mejoró, pero no todos se beneficiaron",
+                  "Empeoró para todos",
+                  "No cambió en absoluto"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 경제가 좋아지기는 했지만 모든 사람이 혜택을 받은 것은 아닙니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "이 건물은 1920년에 지었졌습니다.",
+            "traduccion": "Este edificio fue construido en 1920.",
+            "reglaNombre": "Voz pasiva: 피동",
+            "reglaFormula": "verbo + -이/-히/-리/-기 (pasiva) = ser (hecho) por otro",
+            "correccion": "이 건물은 1920년에 지어졌습니다.",
+            "explicacion": "La pasiva de 짓다 es 지어지다; 지었지다 no existe."
           }
         }
       ]

@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "알다시피 예약은 필요해요.",
-            "romanizacion": "aldasipi yeyageun piryohaeyo",
-            "traduccion": "Como sabe, hace falta reservar.",
-            "nota": "-다시피 = como (sabes/viste).",
+            "coreano": "아시다시피 주말에는 예약이 꼭 필요해요.",
+            "romanizacion": "asidasipi jumareneun yeyagi kkok piryohaeyo",
+            "traduccion": "Como usted sabe, los fines de semana la reserva es imprescindible.",
+            "nota": "-다시피 indica que el interlocutor ya conoce la información.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "보다시피 지금 자리가 없어요.",
-            "romanizacion": "bodasipi jigeum jariga eopseoyo",
-            "traduccion": "Como ve, ahora no hay lugar.",
-            "nota": "보다 + -다시피.",
+            "coreano": "보시다시피 지금은 빈자리가 없어요.",
+            "romanizacion": "bosidasipi jigeumeun binjariga eopseoyo",
+            "traduccion": "Como puede ver, ahora no hay asientos libres.",
+            "nota": "빈자리 es un asiento libre.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "듣다시피 이번 주는 모두 예약됐어요.",
-            "romanizacion": "deutdasipi ibeon juneun modu yeyakdwaesseoyo",
-            "traduccion": "Como oyó, esta semana está todo reservado.",
-            "nota": "듣다 + -다시피.",
+            "coreano": "규정을 아시다시피 변경에는 절차가 필요해요.",
+            "romanizacion": "gyujeongeul asidasipi byeongyeongeneun jeolchaga piryohaeyo",
+            "traduccion": "Como conoce la norma, el cambio requiere un procedimiento.",
+            "nota": "규정 es la norma; 절차, el procedimiento.",
             "formalidad": "formal"
           }
         },
@@ -51,14 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "아시다시피 오늘은 문을 일찍 닫아요.",
+            "coreano": "아시다시피 예약금은 환불되지 않아요.",
             "opciones": [
-              "Como sabe, hoy cerramos temprano.",
-              "Hoy abrimos más tarde.",
-              "Hoy no abrimos."
+              "Como sabe, el depósito no es reembolsable.",
+              "El depósito se devuelve completo.",
+              "No hay ningún depósito."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "아시다시피 = como sabe."
+            "explicacion": "예약금 es el depósito de reserva; 환불되다, ser reembolsado."
           }
         },
         {
@@ -66,10 +66,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "보시다시피 줄이 길어요.",
-            "opciones": ["Como ve, la fila es larga.", "No hay fila.", "La fila es corta."],
+            "coreano": "보시다시피 오늘은 자리가 모두 찼어요.",
+            "opciones": [
+              "Como puede ver, hoy todos los asientos están ocupados.",
+              "Hay muchos asientos libres.",
+              "El lugar está cerrado."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "보시다시피 = como ve (formal)."
+            "explicacion": "보시다시피 remite a algo que el interlocutor puede comprobar."
           }
         },
         {
@@ -80,30 +84,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "알다시피",
-                "romanizacion": "aldasipi",
-                "espanol": "como sabes"
+                "coreano": "예약",
+                "romanizacion": "yeyak",
+                "espanol": "reserva"
               },
               {
                 "id": "p2",
-                "coreano": "보다시피",
-                "romanizacion": "bodasipi",
-                "espanol": "como ves"
+                "coreano": "규정",
+                "romanizacion": "gyujeong",
+                "espanol": "norma"
               },
               {
                 "id": "p3",
-                "coreano": "듣다시피",
-                "romanizacion": "deutdasipi",
-                "espanol": "como oíste"
+                "coreano": "자리",
+                "romanizacion": "jari",
+                "espanol": "asiento"
               },
               {
                 "id": "p4",
-                "coreano": "아시다시피",
-                "romanizacion": "asidasipi",
-                "espanol": "como sabe (formal)"
+                "coreano": "절차",
+                "romanizacion": "jeolcha",
+                "espanol": "procedimiento"
               }
             ],
-            "explicacion": "-다시피 apela a lo que ambos saben."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Como sabes: -다시피."
           }
         },
         {
@@ -111,94 +115,184 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "알___ 예약은 필요해요.",
-            "traduccion": "Como sabe, hace falta reservar.",
+            "oracionConHueco": "아시___ 주말에는 예약이 꼭 필요해요.",
+            "traduccion": "Como usted sabe, los fines de semana la reserva es imprescindible.",
             "respuesta": "다시피",
             "alternativas": ["다시피"],
-            "explicacion": "알다 + -다시피."
+            "explicacion": "알다 + -다시피: 아시다시피."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Como puede ver, hoy no hay asientos.",
+            "palabras": ["보시다시피", "오늘은", "자리가", "없어요"],
+            "oracionCorrecta": "보시다시피 오늘은 자리가 없어요.",
+            "explicacion": "El comentario compartido abre la frase."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Como sabes: -다시피",
+            "reglaFormula": "verbo + -다시피 = como (sabes / viste / oíste)",
+            "contexto": "Decir que como sabe, el cambio requiere un procedimiento",
+            "palabras": ["아시다시피", "변경에는", "절차가", "필요해요"],
+            "oracionCorrecta": "아시다시피 변경에는 절차가 필요해요.",
+            "explicacion": "아시다시피 presupone conocimiento compartido."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "아시는 다시피 주말에는 예약이 필요해요.",
+            "traduccion": "Como usted sabe, los fines de semana hace falta reservar.",
+            "reglaNombre": "Como sabes: -다시피",
+            "reglaFormula": "verbo + -다시피 = como (sabes / viste / oíste)",
+            "correccion": "아시다시피 주말에는 예약이 필요해요.",
+            "explicacion": "-다시피 se une directamente a la raíz: 아시다시피."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Como ve, ahora no hay lugar.",
-            "coreano": "보다시피 지금 자리가 없어요.",
-            "romanizacion": "bodasipi jigeum jariga eopseoyo",
-            "pista": "보다 + -다시피."
+            "espanol": "Como puede ver, ahora no hay asientos libres.",
+            "coreano": "보시다시피 지금은 빈자리가 없어요.",
+            "romanizacion": "bosidasipi jigeumeun binjariga eopseoyo",
+            "pista": "보다 + -시- + -다시피: 보시다시피."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아시다시피 주말에는 예약이 꼭 필요해요.",
+            "romanizacion": "asidasipi jumareneun yeyagi kkok piryohaeyo",
+            "traduccion": "Como usted sabe, los fines de semana la reserva es imprescindible."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "En la recepción",
-            "texto": "손님: 방을 예약하고 싶어요.\n직원: 아시다시피 이번 주는 모두 예약됐어요. 보시다시피 자리가 없어요.\n손님: 그럼 다음 주는 어때요?",
-            "traduccion": "Cliente: Quiero reservar un cuarto.\nEmpleado: Como sabe, esta semana está todo reservado. Como ve, no hay lugar.\nCliente: Entonces, ¿qué tal la próxima semana?",
+            "titulo": "Una reserva complicada",
+            "texto": "주말에 가족과 함께 식당을 예약하려고 전화했어요. 아시다시피 주말 저녁은 예약이 꼭 필요해요. 직원이 보시다시피 오늘은 자리가 모두 찼다고 했어요. 저는 인원을 줄이거나 시간을 바꿀 수 있는지 물었어요. 규정상 변경은 하루 전까지 가능하다고 안내받았어요. 하지만 오늘은 이미 예약 시간이 지나서 변경이 불가능했어요. 결국 다음 주로 예약을 옮겼어요. 절차가 복잡했지만 직원이 친절하게 설명해 줬어요. 직원은 다음 주에는 자리가 넉넉하다고 알려 주었어요. 저는 가족들과 상의해서 시간을 다시 정했어요. 예약금은 카드로 미리 결제했어요. 확인 문자를 받고 나서야 안심이 됐어요. 이번에는 규정을 미리 읽어 두었어요.",
+            "traduccion": "El fin de semana llamé para reservar un restaurante para mi familia. Como usted sabe, las cenas de fin de semana requieren reserva. El empleado me dijo que, como podía ver, hoy todos los asientos estaban ocupados. Le pregunté si podía reducir el número de personas o cambiar la hora. Me informó que, según la norma, el cambio era posible hasta un día antes. Sin embargo, hoy ya había pasado la hora de la reserva y el cambio era imposible. Al final trasladé la reserva a la próxima semana. El procedimiento fue complicado, pero el empleado me explicó con amabilidad. El empleado me avisó de que la próxima semana habría suficientes asientos. Lo consulté con mi familia y fijamos otra hora. Pagué el depósito con tarjeta por adelantado. Solo después de recibir el mensaje de confirmación me tranquilicé. Esta vez leí la norma con antelación.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué quiere el cliente?",
-                "opciones": ["Reservar un cuarto", "Cancelar una reserva", "Pagar"],
+                "enunciado": "¿Para qué llamó?",
+                "opciones": [
+                  "Para reservar un restaurante",
+                  "Para cancelar un vuelo",
+                  "Para pedir una dirección"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 방을 예약하고 싶어요."
+                "explicacion": "Dice 식당을 예약하려고 전화했어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Cómo está esta semana?",
-                "opciones": ["Todo reservado", "Vacía", "Cerrada"],
+                "enunciado": "¿Qué dijo el empleado sobre los asientos?",
+                "opciones": [
+                  "Que estaban todos ocupados",
+                  "Que había muchos libres",
+                  "Que el restaurante cerró"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 이번 주는 모두 예약됐어요."
+                "explicacion": "Dice 자리가 모두 찼다고 했어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hizo al final?",
+                "opciones": [
+                  "Trasladó la reserva a la próxima semana",
+                  "Canceló todo",
+                  "Cambió de restaurante"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 다음 주로 예약을 옮겼어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -다시피.",
+            "instrucciones": "Repasa Como sabes: -다시피 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 알다시피 예약은 필요해요?",
+                "enunciado": "¿Qué significa 아시다시피 주말에는 예약이 꼭 필요해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como sabe, hace falta reservar.",
-                  "No hace falta reservar.",
-                  "Ya reservé."
+                  "Como usted sabe, los fines de semana la reserva es imprescindible.",
+                  "No hace falta reservar los fines de semana.",
+                  "Usted no sabe si hace falta reservar."
                 ],
-                "respuesta": "Como sabe, hace falta reservar.",
-                "explicacion": "알다시피 = como sabes."
+                "respuesta": "Como usted sabe, los fines de semana la reserva es imprescindible.",
+                "explicacion": "-다시피 remite a un conocimiento compartido."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 보___ 지금 자리가 없어요",
+                "enunciado": "Completa: 아시___ 주말에는 예약이 꼭 필요해요",
                 "tipo": "escribir",
                 "respuesta": "다시피",
-                "explicacion": "보다 + -다시피."
+                "explicacion": "알다 + -다시피."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Como oyó, esta semana está todo reservado en coreano",
-                "tipo": "escribir",
-                "respuesta": "듣다시피 이번 주는 모두 예약됐어요.",
-                "explicacion": "듣다 + -다시피."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "아시다시피 오늘은 문을 일찍 닫아요.",
-                  "아시다시피 오늘은 문을 일찍 닫으세요.",
-                  "아시다시피 오늘은 문을 일찍 닫았어요."
+                  "보시다시피 지금은 빈자리가 없어요.",
+                  "보시다시피가 지금은 빈자리가 없어요.",
+                  "보는 다시피 지금은 빈자리가 없어요."
                 ],
-                "respuesta": "아시다시피 오늘은 문을 일찍 닫아요.",
-                "explicacion": "아시다시피 apela al conocimiento compartido."
+                "respuesta": "보시다시피 지금은 빈자리가 없어요.",
+                "explicacion": "La forma correcta es 보시다시피."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Como puede ver, ahora no hay asientos libres.",
+                "tipo": "escribir",
+                "respuesta": "보시다시피 지금은 빈자리가 없어요.",
+                "explicacion": "보다 + -시- + -다시피."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 아시다시피 변경에는 절차가 필요해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como sabe, el cambio requiere un procedimiento.",
+                  "El cambio no requiere ningún procedimiento.",
+                  "Usted no sabe cómo cambiar nada."
+                ],
+                "respuesta": "Como sabe, el cambio requiere un procedimiento.",
+                "explicacion": "절차 es el procedimiento."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 비가 쏟아지는 통에 행사가 취소됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Por culpa de que cayó un aguacero, se canceló el evento.",
+                  "El evento se canceló porque hacía buen tiempo.",
+                  "El evento siguió a pesar de la lluvia."
+                ],
+                "respuesta": "Por culpa de que cayó un aguacero, se canceló el evento.",
+                "explicacion": "Repaso de -는 통에: causa negativa."
               }
             ]
           }
@@ -218,10 +312,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "학생으로서 열심히 공부해야 해요.",
-            "romanizacion": "haksaengeuroseo yeolsimhi gongbuhaeya haeyo",
-            "traduccion": "Como estudiante, debo estudiar con esfuerzo.",
-            "nota": "으로서 = en calidad de (con consonante).",
+            "coreano": "고객으로서 환불을 요구할 권리가 있어요.",
+            "romanizacion": "gogaekeuronseo hwanbureul yoguhal gwonriga isseoyo",
+            "traduccion": "Como cliente, tengo derecho a exigir un reembolso.",
+            "nota": "(으)로서 indica el rol o la calidad con la que se actúa.",
             "formalidad": "formal"
           }
         },
@@ -230,10 +324,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "대표로서 인사드리겠습니다.",
-            "romanizacion": "daepyoroseo insadeurigetseumnida",
-            "traduccion": "Les saludo en calidad de representante.",
-            "nota": "대표 termina en vocal: 로서.",
+            "coreano": "직원으로서 안내할 의무가 있어요.",
+            "romanizacion": "jigwoneuroseo annaehal uimuga isseoyo",
+            "traduccion": "Como empleado, tengo el deber de informar.",
+            "nota": "의무 es el deber; 안내하다, informar u orientar.",
             "formalidad": "formal"
           }
         },
@@ -242,10 +336,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "부모로서 책임이 있어요.",
-            "romanizacion": "bumoroseo chaegimi isseoyo",
-            "traduccion": "Como padre, tengo responsabilidad.",
-            "nota": "부모 termina en vocal: 로서.",
+            "coreano": "대표로서 이 문제를 책임지고 해결하겠습니다.",
+            "romanizacion": "daepyoroseo i munjereul chaegimjigo haegyeolhagetseumnida",
+            "traduccion": "Como representante, asumiré la responsabilidad y resolveré este problema.",
+            "nota": "대표 es el representante; 해결하다, resolver.",
             "formalidad": "formal"
           }
         },
@@ -254,10 +348,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "한국 사람으로서 자랑스러워요.",
-            "opciones": ["Como coreano, me siento orgulloso.", "No soy coreano.", "Me da igual."],
+            "coreano": "학생으로서 시험을 준비할 의무가 있어요.",
+            "opciones": [
+              "Como estudiante, tengo el deber de prepararme para el examen.",
+              "Como estudiante, no tengo ningún deber.",
+              "Ya aprobé el examen."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "으로서 marca el rol."
+            "explicacion": "으로서 marca el rol de estudiante."
           }
         },
         {
@@ -265,14 +363,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "직원으로서 최선을 다하겠습니다.",
+            "coreano": "소비자로서 권리를 주장할 수 있어요.",
             "opciones": [
-              "Como empleado, daré lo mejor de mí.",
-              "Voy a renunciar.",
-              "No soy empleado."
+              "Como consumidor, puedo reclamar mis derechos.",
+              "Como consumidor, no tengo derechos.",
+              "No compré nada."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "직원으로서 = en calidad de empleado."
+            "explicacion": "소비자로서 presenta el rol desde el que se reclama."
           }
         },
         {
@@ -283,30 +381,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "학생으로서",
-                "romanizacion": "haksaengeuroseo",
-                "espanol": "como estudiante"
+                "coreano": "권리",
+                "romanizacion": "gwonri",
+                "espanol": "derecho"
               },
               {
                 "id": "p2",
-                "coreano": "대표로서",
-                "romanizacion": "daepyoroseo",
-                "espanol": "como representante"
+                "coreano": "의무",
+                "romanizacion": "uimu",
+                "espanol": "deber"
               },
               {
                 "id": "p3",
-                "coreano": "부모로서",
-                "romanizacion": "bumoroseo",
-                "espanol": "como padre"
+                "coreano": "고객",
+                "romanizacion": "gogaek",
+                "espanol": "cliente"
               },
               {
                 "id": "p4",
-                "coreano": "직원으로서",
-                "romanizacion": "jigwoneuroseo",
-                "espanol": "como empleado"
+                "coreano": "자격",
+                "romanizacion": "jagyeok",
+                "espanol": "cualificación"
               }
             ],
-            "explicacion": "(으)로서 señala el rol desde el que se actúa."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla En calidad de: (으)로서."
           }
         },
         {
@@ -314,94 +412,184 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "학생___ 열심히 공부해야 해요.",
-            "traduccion": "Como estudiante, debo estudiar con esfuerzo.",
+            "oracionConHueco": "고객___ 환불을 요구할 권리가 있어요.",
+            "traduccion": "Como cliente, tengo derecho a exigir un reembolso.",
             "respuesta": "으로서",
             "alternativas": ["으로서"],
-            "explicacion": "학생 termina en consonante: 으로서."
+            "explicacion": "고객 termina en consonante y toma 으로서."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Como empleado, tengo el deber de informar.",
+            "palabras": ["직원으로서", "안내할", "의무가", "있어요"],
+            "oracionCorrecta": "직원으로서 안내할 의무가 있어요.",
+            "explicacion": "El rol va al inicio de la frase."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "En calidad de: (으)로서",
+            "reglaFormula": "sustantivo + (으)로서 = como, en calidad de",
+            "contexto": "Decir que como representante resolverás el problema",
+            "palabras": ["대표로서", "이 문제를", "해결하겠습니다"],
+            "oracionCorrecta": "대표로서 이 문제를 해결하겠습니다.",
+            "explicacion": "대표 + 로서 marca la calidad con la que se actúa."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "고객으로써 환불을 요구할 권리가 있어요.",
+            "traduccion": "Como cliente, tengo derecho a exigir un reembolso.",
+            "reglaNombre": "En calidad de: (으)로서",
+            "reglaFormula": "sustantivo + (으)로서 = como, en calidad de",
+            "correccion": "고객으로서 환불을 요구할 권리가 있어요.",
+            "explicacion": "으로서 marca el rol; 으로써 marca el medio o instrumento."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Les saludo en calidad de representante.",
-            "coreano": "대표로서 인사드리겠습니다.",
-            "romanizacion": "daepyoroseo insadeurigetseumnida",
-            "pista": "대표 termina en vocal: 로서."
+            "espanol": "Como empleado, tengo el deber de informar.",
+            "coreano": "직원으로서 안내할 의무가 있어요.",
+            "romanizacion": "jigwoneuroseo annaehal uimuga isseoyo",
+            "pista": "직원 + 으로서."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "대표로서 이 문제를 책임지고 해결하겠습니다.",
+            "romanizacion": "daepyoroseo i munjereul chaegimjigo haegyeolhagetseumnida",
+            "traduccion": "Como representante, asumiré la responsabilidad y resolveré este problema."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Un discurso",
-            "texto": "안녕하십니까? 저는 이 회사의 대표로서 인사드립니다.\n직원으로서 최선을 다하겠습니다.\n한국 사람으로서 이 일이 자랑스러워요.",
-            "traduccion": "¿Cómo están? Les saludo en calidad de representante de esta empresa.\nComo empleado, daré lo mejor de mí.\nComo coreano, este trabajo me llena de orgullo.",
+            "titulo": "Una reclamación formal",
+            "texto": "지난주에 온라인으로 신발을 주문했어요. 그런데 배송된 상품에 문제가 있었어요. 고객으로서 환불을 요구할 권리가 있다고 생각했어요. 고객센터에 전화해서 직원에게 상황을 설명했어요. 직원은 담당자로서 확인이 필요하다고 말했어요. 저는 소비자로서 기다릴 의무는 있지만 계속 연락을 받지 못하면 다음 단계로 넘어가겠다고 했어요. 결국 대표가 직접 연락을 주었고 문제가 해결됐어요. 권리를 정확히 아는 것이 중요하다는 것을 배웠어요. 저는 주문 번호와 사진을 함께 보냈어요. 담당자는 이틀 안에 답변을 주겠다고 약속했어요. 그동안 저는 규정을 다시 읽으며 제 권리를 확인했어요. 문제가 해결된 뒤에는 직원에게 고맙다는 말도 전했어요. 다음에는 같은 문제가 생기지 않도록 확인서를 꼭 보관할 거예요.",
+            "traduccion": "La semana pasada pedí unos zapatos por internet. Sin embargo, el producto que llegó tenía un problema. Pensé que, como cliente, tenía derecho a exigir un reembolso. Llamé al servicio de atención y expliqué la situación a un empleado. El empleado dijo que, como responsable, necesitaba confirmarlo. Yo respondí que, como consumidor, tenía el deber de esperar, pero que si no recibía respuesta pasaría a la siguiente etapa. Al final el representante me contactó directamente y el problema se resolvió. Aprendí que es importante conocer bien los derechos. Envié juntos el número de pedido y las fotos. El responsable prometió responderme en dos días. Mientras tanto, volví a leer la norma para confirmar mis derechos. Cuando se resolvió el problema, también di las gracias al empleado. La próxima vez guardaré el comprobante para que no vuelva a pasar el mismo problema.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿En calidad de qué habla la persona?",
-                "opciones": ["De representante", "De cliente", "De estudiante"],
+                "enunciado": "¿Qué problema tuvo?",
+                "opciones": [
+                  "El producto llegó con un defecto",
+                  "No llegó el producto",
+                  "Llegó el producto equivocado de talla"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 대표로서 인사드립니다."
+                "explicacion": "Dice 배송된 상품에 문제가 있었어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Cómo se siente por el trabajo?",
-                "opciones": ["Orgulloso", "Cansado", "Indiferente"],
+                "enunciado": "¿Qué dijo el empleado?",
+                "opciones": [
+                  "Que necesitaba confirmarlo",
+                  "Que no había reembolso",
+                  "Que llamara más tarde"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 자랑스러워요."
+                "explicacion": "Dice 확인이 필요하다고 말했어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Quién resolvió el problema al final?",
+                "opciones": [
+                  "El representante",
+                  "El empleado de atención",
+                  "La empresa de transporte"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 대표가 직접 연락을 주었고 문제가 해결됐어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa (으)로서.",
+            "instrucciones": "Repasa En calidad de: (으)로서 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 학생으로서 열심히 공부해야 해요?",
+                "enunciado": "¿Qué significa 고객으로서 환불을 요구할 권리가 있어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como estudiante, debo estudiar con esfuerzo.",
-                  "Estudio porque me obligan.",
-                  "No soy estudiante."
+                  "Como cliente, tengo derecho a exigir un reembolso.",
+                  "Como cliente, no puedo pedir un reembolso.",
+                  "El cliente ya recibió el reembolso."
                 ],
-                "respuesta": "Como estudiante, debo estudiar con esfuerzo.",
-                "explicacion": "으로서 = en calidad de."
+                "respuesta": "Como cliente, tengo derecho a exigir un reembolso.",
+                "explicacion": "으로서 marca el rol desde el que se actúa."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 부모___ 책임이 있어요",
+                "enunciado": "Completa: 고객___ 환불을 요구할 권리가 있어요",
                 "tipo": "escribir",
-                "respuesta": "로서",
-                "explicacion": "부모 termina en vocal: 로서."
+                "respuesta": "으로서",
+                "explicacion": "고객 termina en consonante y toma 으로서."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Como empleado, daré lo mejor de mí en coreano",
-                "tipo": "escribir",
-                "respuesta": "직원으로서 최선을 다하겠습니다.",
-                "explicacion": "직원 termina en consonante: 으로서."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "한국 사람으로서 자랑스러워요.",
-                  "한국 사람로서 자랑스러워요.",
-                  "한국 사람으로써 자랑스러워요."
+                  "직원으로서 안내할 의무가 있어요.",
+                  "직원으로써 안내할 의무가 있어요.",
+                  "직원으로 하여금 안내할 의무가 있어요."
                 ],
-                "respuesta": "한국 사람으로서 자랑스러워요.",
-                "explicacion": "사람 termina en consonante: 으로서."
+                "respuesta": "직원으로서 안내할 의무가 있어요.",
+                "explicacion": "으로서 indica el rol; 으로써 indica el medio."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Como empleado, tengo el deber de informar.",
+                "tipo": "escribir",
+                "respuesta": "직원으로서 안내할 의무가 있어요.",
+                "explicacion": "직원 + 으로서."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 대표로서 이 문제를 책임지고 해결하겠습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como representante, asumiré la responsabilidad y resolveré este problema.",
+                  "Como representante, no me haré responsable.",
+                  "Otra persona resolverá el problema."
+                ],
+                "respuesta": "Como representante, asumiré la responsabilidad y resolveré este problema.",
+                "explicacion": "대표로서 indica la calidad de representante."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 아시다시피 주말에는 예약이 꼭 필요해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como usted sabe, los fines de semana la reserva es imprescindible.",
+                  "No hace falta reservar los fines de semana.",
+                  "Usted no sabe si hace falta reservar."
+                ],
+                "respuesta": "Como usted sabe, los fines de semana la reserva es imprescindible.",
+                "explicacion": "Repaso de -다시피: conocimiento compartido."
               }
             ]
           }

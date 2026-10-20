@@ -12,207 +12,206 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "내일 여행할 거예요.",
             "romanizacion": "naeil yeohaenghal geoyeyo.",
             "traduccion": "Mañana voy a viajar.",
-            "nota": "-(으)ㄹ 거예요 expresa un plan.",
-            "formalidad": "informal"
-          }
+            "nota": "내일 es mañana.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "주말에 친구를 만날 거예요.",
             "romanizacion": "jumare chingureul mannal geoyeyo.",
             "traduccion": "El fin de semana me voy a encontrar con un amigo.",
-            "nota": "만나다 termina en vocal, así que lleva ㄹ 거예요.",
-            "formalidad": "informal"
-          }
+            "nota": "-ㄹ 거예요 expresa un plan.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "집에서 쉴 거예요.",
             "romanizacion": "jibeseo swil geoyeyo.",
             "traduccion": "Voy a descansar en casa.",
-            "nota": "쉬다 termina en vocal.",
-            "formalidad": "informal"
-          }
+            "nota": "쉬다 toma 쉴 antes de 거예요.",
+            "formalidad": "formal"
+          },
+          "orden": 3
         },
         {
           "tipo": "presentacion",
-          "orden": 4,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "뭐 먹을 거예요?",
             "romanizacion": "mwo meogeul geoyeyo?",
             "traduccion": "¿Qué vas a comer?",
-            "nota": "먹다 termina en consonante, así que lleva 을 거예요.",
-            "formalidad": "informal"
-          }
+            "nota": "먹다 toma 먹을.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 5,
           "payload": {
             "coreano": "내일 여행할 거예요.",
-            "opciones": ["Mañana voy a viajar.", "Mañana viajé.", "Voy a descansar."],
+            "opciones": ["Mañana voy a viajar.", "Voy a descansar en casa.", "¿Qué vas a comer?"],
             "indiceCorrecto": 0,
-            "explicacion": "-(으)ㄹ 거예요 marca el plan futuro."
-          }
+            "explicacion": "여행하다 es viajar."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
           "payload": {
-            "coreano": "집에서 쉴 거예요.",
-            "opciones": ["Voy a descansar en casa.", "Voy a viajar.", "¿Qué vas a comer?"],
+            "coreano": "주말에 친구를 만날 거예요.",
+            "opciones": [
+              "El fin de semana me voy a encontrar con un amigo.",
+              "Mañana voy a viajar.",
+              "Voy a descansar en casa."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "쉴 거예요 es voy a descansar."
-          }
+            "explicacion": "만날 거예요 expresa un plan con un amigo."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "내일 여행할 거예요.",
-                "romanizacion": "naeil yeohaenghal geoyeyo.",
-                "espanol": "Mañana voy a viajar."
+                "coreano": "여행할 거예요.",
+                "romanizacion": "yeohaenghal geoyeyo.",
+                "espanol": "Voy a viajar."
               },
               {
                 "id": "p2",
-                "coreano": "주말에 친구를 만날 거예요.",
-                "romanizacion": "jumare chingureul mannal geoyeyo.",
-                "espanol": "El fin de semana me voy a encontrar con un amigo."
+                "coreano": "만날 거예요.",
+                "romanizacion": "mannal geoyeyo.",
+                "espanol": "Me voy a encontrar."
               },
               {
                 "id": "p3",
-                "coreano": "집에서 쉴 거예요.",
-                "romanizacion": "jibeseo swil geoyeyo.",
-                "espanol": "Voy a descansar en casa."
+                "coreano": "쉴 거예요.",
+                "romanizacion": "swil geoyeyo.",
+                "espanol": "Voy a descansar."
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
           "payload": {
             "espanol": "Voy a descansar en casa.",
             "coreano": "집에서 쉴 거예요.",
             "romanizacion": "jibeseo swil geoyeyo.",
-            "pista": "쉬다 más -ㄹ 거예요.",
-            "explicacion": "La raíz termina en vocal, así que lleva ㄹ 거예요."
-          }
+            "pista": "Usa 집에서 y 쉴 거예요."
+          },
+          "orden": 8
         },
         {
           "tipo": "construir-oracion",
-          "orden": 9,
           "payload": {
             "reglaNombre": "Plan futuro: -(으)ㄹ 거예요",
-            "reglaFormula": "raíz + -(으)ㄹ 거예요",
-            "contexto": "Decir que el fin de semana vas a encontrarte con un amigo",
-            "palabras": ["주말에", "친구를", "만날", "거예요"],
-            "oracionCorrecta": "주말에 친구를 만날 거예요.",
-            "explicacion": "만나다 toma ㄹ 거예요."
-          }
-        },
-        {
-          "tipo": "completar-hueco",
-          "orden": 10,
-          "payload": {
-            "oracionConHueco": "뭐 먹___ 거예요?",
-            "traduccion": "¿Qué vas a comer?",
-            "respuesta": "을",
-            "explicacion": "먹다 termina en consonante, así que lleva 을 거예요."
-          }
+            "reglaFormula": "raíz + -을 거예요 (tras consonante) o -ㄹ 거예요 (tras vocal)",
+            "contexto": "Decir que el fin de semana vas a viajar",
+            "palabras": ["주말에", "여행할", "거예요"],
+            "oracionCorrecta": "주말에 여행할 거예요.",
+            "explicacion": "El plan futuro se forma con -(으)ㄹ 거예요."
+          },
+          "orden": 9
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
-          "payload": {
-            "coreano": "내일 여행할 거예요.",
-            "romanizacion": "naeil yeohaenghal geoyeyo.",
-            "traduccion": "Mañana voy a viajar."
-          }
-        },
-        {
-          "tipo": "dictado",
-          "orden": 12,
           "payload": {
             "coreano": "집에서 쉴 거예요.",
             "romanizacion": "jibeseo swil geoyeyo.",
             "traduccion": "Voy a descansar en casa."
-          }
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "tema": "Planes de vacaciones",
-            "situacion": "Cuentas qué vas a hacer en las próximas vacaciones.",
+            "tema": "Planes para mañana",
+            "situacion": "Un amigo te pregunta qué vas a hacer mañana.",
             "apertura": {
-              "coreano": "방학에 뭐 할 거예요?",
-              "romanizacion": "banghage mwo hal geoyeyo?",
-              "traduccion": "¿Qué vas a hacer en las vacaciones?"
+              "coreano": "내일 뭐 할 거예요?",
+              "romanizacion": "naeil mwo hal geoyeyo?",
+              "traduccion": "¿Qué vas a hacer mañana?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa cómo hablar de planes.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"Voy a descansar en casa\"?",
+                "enunciado": "¿Qué significa 내일 여행할 거예요?",
                 "tipo": "elegir",
-                "opciones": ["집에서 쉴 거예요.", "집에서 쉬었어요.", "집에서 쉬어요."],
-                "respuesta": "집에서 쉴 거예요.",
-                "explicacion": "-(으)ㄹ 거예요 marca el plan."
+                "opciones": [
+                  "Mañana voy a viajar.",
+                  "Voy a descansar en casa.",
+                  "¿Qué vas a comer?"
+                ],
+                "indiceCorrecto": 0,
+                "respuesta": "Mañana voy a viajar."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 뭐 먹을 거예요?",
+                "enunciado": "Elige la forma correcta.",
                 "tipo": "elegir",
-                "opciones": ["¿Qué vas a comer?", "¿Qué comiste?", "¿Qué te gusta comer?"],
-                "respuesta": "¿Qué vas a comer?",
-                "explicacion": "을 거예요 marca el futuro."
+                "opciones": ["집에서 쉴 거예요.", "집에서 쉬을 거예요.", "집에서 쉬 거예요."],
+                "indiceCorrecto": 0,
+                "respuesta": "집에서 쉴 거예요."
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"Mañana voy a viajar\" en coreano",
+                "enunciado": "Escribe \"Voy a descansar en casa\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "내일 여행할 거예요."
+                "respuesta": "집에서 쉴 거예요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 뭐 먹___ 거예요?",
+                "enunciado": "Completa: 주말에 친구를 ___.",
                 "tipo": "escribir",
-                "respuesta": "을"
+                "respuesta": "만날 거예요"
               },
               {
                 "id": "p5",
-                "enunciado": "¿Qué se usa tras vocal, ㄹ 거예요 o 을 거예요?",
+                "enunciado": "¿Qué significa 여행?",
                 "tipo": "elegir",
-                "opciones": ["ㄹ 거예요", "을 거예요", "으 거예요"],
-                "respuesta": "ㄹ 거예요",
-                "explicacion": "Tras vocal se usa ㄹ 거예요."
+                "opciones": ["Viaje.", "Casa.", "Comida."],
+                "indiceCorrecto": 0,
+                "respuesta": "Viaje."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Para decir que vas a comprar agua dices:",
+                "tipo": "elegir",
+                "opciones": ["물을 사러 가요.", "밥을 먹으러 가요.", "영화를 보러 왔어요."],
+                "indiceCorrecto": 0,
+                "respuesta": "물을 사러 가요.",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     },
@@ -226,95 +225,94 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "여행 가기 전에 짐을 싸요.",
             "romanizacion": "yeohaeng gagi jeone jimeul ssayo.",
             "traduccion": "Antes de viajar, hago la maleta.",
             "nota": "-기 전에 significa antes de.",
-            "formalidad": "informal"
-          }
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "밥을 먹은 후에 커피를 마셔요.",
             "romanizacion": "babeul meogeun hue keopireul masyeoyo.",
             "traduccion": "Después de comer, tomo café.",
             "nota": "-(으)ㄴ 후에 significa después de.",
-            "formalidad": "informal"
-          }
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "자기 전에 책을 읽어요.",
             "romanizacion": "jagi jeone chaegeul ilgeoyo.",
             "traduccion": "Antes de dormir, leo un libro.",
-            "nota": "자다 más -기 전에.",
-            "formalidad": "informal"
-          }
+            "nota": "읽다 es leer.",
+            "formalidad": "formal"
+          },
+          "orden": 3
         },
         {
           "tipo": "presentacion",
-          "orden": 4,
-          "formality": "informal",
+          "formality": "formal",
           "payload": {
             "coreano": "수업이 끝난 후에 만나요.",
-            "romanizacion": "sueobi kkeutnan hue mannayo.",
-            "traduccion": "Nos vemos después de que termine la clase.",
-            "nota": "끝나다 más -(으)ㄴ 후에.",
-            "formalidad": "informal"
-          }
+            "romanizacion": "sueobi kkeunnan hue mannayo.",
+            "traduccion": "Nos vemos después de clase.",
+            "nota": "수업 es clase y 끝나다, terminar.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 5,
           "payload": {
             "coreano": "여행 가기 전에 짐을 싸요.",
             "opciones": [
               "Antes de viajar, hago la maleta.",
-              "Después de viajar, hago la maleta.",
-              "Antes de dormir, leo."
+              "Después de comer, tomo café.",
+              "Antes de dormir, leo un libro."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-기 전에 significa antes de."
-          }
+            "explicacion": "짐 es equipaje y 싸다, empacar."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
           "payload": {
             "coreano": "밥을 먹은 후에 커피를 마셔요.",
             "opciones": [
               "Después de comer, tomo café.",
-              "Antes de comer, tomo café.",
-              "Antes de dormir, leo."
+              "Antes de viajar, hago la maleta.",
+              "Nos vemos después de clase."
             ],
             "indiceCorrecto": 0,
             "explicacion": "후에 significa después."
-          }
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "여행 가기 전에",
-                "romanizacion": "yeohaeng gagi jeone",
-                "espanol": "antes de viajar"
+                "coreano": "가기 전에",
+                "romanizacion": "gagi jeone",
+                "espanol": "antes de ir"
               },
               {
                 "id": "p2",
-                "coreano": "밥을 먹은 후에",
-                "romanizacion": "babeul meogeun hue",
+                "coreano": "먹은 후에",
+                "romanizacion": "meogeun hue",
                 "espanol": "después de comer"
               },
               {
@@ -322,125 +320,119 @@
                 "coreano": "자기 전에",
                 "romanizacion": "jagi jeone",
                 "espanol": "antes de dormir"
-              },
-              {
-                "id": "p4",
-                "coreano": "수업이 끝난 후에",
-                "romanizacion": "sueobi kkeutnan hue",
-                "espanol": "después de que termine la clase"
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
           "payload": {
-            "espanol": "Antes de dormir, leo un libro.",
-            "coreano": "자기 전에 책을 읽어요.",
-            "romanizacion": "jagi jeone chaegeul ilgeoyo.",
-            "pista": "자다 más -기 전에.",
-            "explicacion": "-기 전에 no cambia con la raíz."
-          }
+            "espanol": "Antes de viajar, hago la maleta.",
+            "coreano": "여행 가기 전에 짐을 싸요.",
+            "romanizacion": "yeohaeng gagi jeone jimeul ssayo.",
+            "pista": "Usa 가기 전에 y 짐을 싸요."
+          },
+          "orden": 8
         },
         {
           "tipo": "construir-oracion",
-          "orden": 9,
           "payload": {
             "reglaNombre": "Antes y después: -기 전에 y -(으)ㄴ 후에",
-            "reglaFormula": "raíz + -기 전에 / -(으)ㄴ 후에",
-            "contexto": "Decir que antes de viajar haces la maleta",
-            "palabras": ["여행", "가기", "전에", "짐을", "싸요"],
-            "oracionCorrecta": "여행 가기 전에 짐을 싸요.",
-            "explicacion": "가다 toma -기 전에."
-          }
-        },
-        {
-          "tipo": "completar-hueco",
-          "orden": 10,
-          "payload": {
-            "oracionConHueco": "밥을 먹은 ___ 커피를 마셔요.",
-            "traduccion": "Después de comer, tomo café.",
-            "respuesta": "후에",
-            "explicacion": "후에 significa después."
-          }
+            "reglaFormula": "raíz + -기 전에 / raíz + -(으)ㄴ 후에",
+            "contexto": "Decir que después de clase tomas café",
+            "palabras": ["수업이", "끝난", "후에", "커피를", "마셔요"],
+            "oracionCorrecta": "수업이 끝난 후에 커피를 마셔요.",
+            "explicacion": "Después de clase usa 끝난 후에."
+          },
+          "orden": 9
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
           "payload": {
-            "coreano": "여행 가기 전에 짐을 싸요.",
-            "romanizacion": "yeohaeng gagi jeone jimeul ssayo.",
-            "traduccion": "Antes de viajar, hago la maleta."
-          }
-        },
-        {
-          "tipo": "dictado",
-          "orden": 12,
-          "payload": {
-            "coreano": "밥을 먹은 후에 커피를 마셔요.",
-            "romanizacion": "babeul meogeun hue keopireul masyeoyo.",
-            "traduccion": "Después de comer, tomo café."
-          }
+            "coreano": "자기 전에 책을 읽어요.",
+            "romanizacion": "jagi jeone chaegeul ilgeoyo.",
+            "traduccion": "Antes de dormir, leo un libro."
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "tema": "Rutina antes de viajar",
-            "situacion": "Cuentas qué haces antes y después de un viaje.",
+            "tema": "Preparar un viaje",
+            "situacion": "Hablas con un amigo sobre lo que haces antes de un viaje.",
             "apertura": {
-              "coreano": "여행 가기 전에 뭐 해요?",
-              "romanizacion": "yeohaeng gagi jeone mwo haeyo?",
+              "coreano": "여행 전에 뭐 해요?",
+              "romanizacion": "yeohaeng jeone mwo haeyo?",
               "traduccion": "¿Qué haces antes de viajar?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa antes y después.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"antes de viajar\"?",
+                "enunciado": "¿Qué significa 여행 가기 전에 짐을 싸요?",
                 "tipo": "elegir",
-                "opciones": ["여행 가기 전에", "여행 간 후에", "여행 가요"],
-                "respuesta": "여행 가기 전에",
-                "explicacion": "-기 전에 significa antes de."
+                "opciones": [
+                  "Antes de viajar, hago la maleta.",
+                  "Después de comer, tomo café.",
+                  "Antes de dormir, leo un libro."
+                ],
+                "indiceCorrecto": 0,
+                "respuesta": "Antes de viajar, hago la maleta."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 밥을 먹은 후에?",
+                "enunciado": "Elige la forma correcta.",
                 "tipo": "elegir",
-                "opciones": ["Después de comer", "Antes de comer", "Mientras come"],
-                "respuesta": "Después de comer",
-                "explicacion": "후에 es después."
+                "opciones": ["밥을 먹은 후에", "밥을 먹기 후에", "밥을 먹는 후에"],
+                "indiceCorrecto": 0,
+                "respuesta": "밥을 먹은 후에"
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"Antes de dormir, leo un libro\" en coreano",
+                "enunciado": "Escribe \"Antes de dormir, leo un libro\" en coreano.",
                 "tipo": "escribir",
                 "respuesta": "자기 전에 책을 읽어요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 밥을 먹은 ___ 커피를 마셔요.",
+                "enunciado": "Completa: 수업이 ___ 후에 만나요.",
                 "tipo": "escribir",
-                "respuesta": "후에"
+                "respuesta": "끝난"
               },
               {
                 "id": "p5",
-                "enunciado": "¿Qué significa 전에?",
+                "enunciado": "¿Qué significa 짐?",
                 "tipo": "elegir",
-                "opciones": ["Antes", "Después", "Durante"],
-                "respuesta": "Antes",
-                "explicacion": "전 es antes; 후 es después."
+                "opciones": ["Equipaje.", "Clase.", "Libro."],
+                "indiceCorrecto": 0,
+                "respuesta": "Equipaje."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Para decir que mañana vas a viajar dices:",
+                "tipo": "elegir",
+                "opciones": [
+                  "내일 여행할 거예요.",
+                  "여행 가기 전에 짐을 싸요.",
+                  "집에서 쉴 거예요."
+                ],
+                "indiceCorrecto": 0,
+                "respuesta": "내일 여행할 거예요.",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     }

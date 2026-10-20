@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "vida-saludable-llamada",
-      "titulo": "Llamada: Vida saludable",
+      "titulo": "Llamada: En el gimnasio",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Vida saludable",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Llamar al gimnasio",
+            "situacion": "Llamas al gimnasio para preguntar por los horarios y lo que puedes hacer allí.",
             "apertura": {
-              "coreano": "음악을 들으면서 운동해요.",
-              "romanizacion": "eumageul deureumyeonseo undonghaeyo.",
-              "traduccion": "Hago ejercicio mientras escucho música."
+              "coreano": "여보세요. 헬스장 운영 시간이 어떻게 되세요?",
+              "romanizacion": "yeoboseyo. helseujang unyeong sigani eotteoke doeseyo?",
+              "traduccion": "¿Aló? ¿Cuál es el horario del gimnasio?"
             },
             "minimoIntercambios": 5
           }

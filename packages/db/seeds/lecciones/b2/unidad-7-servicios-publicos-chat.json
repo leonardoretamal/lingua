@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Uso de servicios públicos",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Estás en una oficina municipal para renovar un documento. Pregunta los pasos, confirma qué documentos necesitas y explica un problema que tuviste.",
             "apertura": {
-              "coreano": "안내문에 쓰인 대로 하세요.",
-              "romanizacion": "annaemune sseuin daero haseyo",
-              "traduccion": "Haga tal como está escrito en el aviso."
+              "coreano": "안녕하세요, 서류를 갱신하려고 왔어요.",
+              "romanizacion": "annyeonghaseyo, seoryureul gaengsinharyeogo wasseoyo",
+              "traduccion": "Hola, vine a renovar un documento."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "ciencia-cotidiana-llamada",
-      "titulo": "Llamada: Ciencia cotidiana",
+      "titulo": "Llamada: El informe del laboratorio",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Ciencia cotidiana",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "Revisar un informe basado en datos incompletos",
+            "situacion": "Un compañero de laboratorio te llama porque su informe llegó a una conclusión demasiado rápida. Quiere que lo revises antes de entregarlo.",
             "apertura": {
-              "coreano": "인터넷을 통해서 정보를 얻어요.",
-              "romanizacion": "inteoneseul tonghaeseo jeongboreul eodeoyo",
-              "traduccion": "Obtengo información a través de internet."
+              "coreano": "조사 결과를 토대로 결론을 썼는데, 자료가 충분하지 않다는 생각이 들어. 같이 봐 줄 수 있어?",
+              "romanizacion": "josa gyeolgwareul todaero gyeolloneul sseonneunde, jaryoga chungbunhaji anta neun saenggagi deureo. gachi bwa jul su isseo?",
+              "traduccion": "Escribí la conclusión con base en los resultados de la encuesta, pero siento que los datos no bastan. ¿Puedes revisarlo conmigo?"
             },
             "minimoIntercambios": 5
           }

@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "finde-1",
-      "titulo": "¿Qué hiciste?",
+      "titulo": "Qué hiciste",
       "dificultad": 2,
       "orden": 1,
       "tipo": "estandar",
@@ -12,205 +12,196 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
-          "formality": "formal",
-          "payload": {
-            "coreano": "주말에 뭐 했어요?",
-            "romanizacion": "jumare mwo haesseoyo?",
-            "traduccion": "¿Qué hiciste el fin de semana?",
-            "nota": "했어요 es el pasado de 하다.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 2,
-          "formality": "formal",
-          "payload": {
-            "coreano": "친구를 만났어요.",
-            "romanizacion": "chingureul mannassoyo.",
-            "traduccion": "Me encontré con un amigo.",
-            "nota": "만나다 toma -았어요 porque su raíz tiene ㅏ.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
             "coreano": "영화를 봤어요.",
-            "romanizacion": "yeonghwareul bwassoyo.",
+            "romanizacion": "yeonghwareul bwasseoyo.",
             "traduccion": "Vi una película.",
-            "nota": "보다 se contrae a 봤어요.",
+            "nota": "봤어요 es el pasado de 보다.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "어제 학교에 갔어요.",
-            "romanizacion": "eoje hakgyoe gassoyo.",
-            "traduccion": "Ayer fui a la escuela.",
-            "nota": "가다 se contrae a 갔어요.",
+            "coreano": "친구를 만났어요.",
+            "romanizacion": "chingureul mannasseoyo.",
+            "traduccion": "Me encontré con un amigo.",
+            "nota": "만났어요 es el pasado de 만나다.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "집에 있었어요.",
+            "romanizacion": "jibe isseosseoyo.",
+            "traduccion": "Estuve en casa.",
+            "nota": "있었어요 es el pasado de 있다.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "맛있게 먹었어요.",
+            "romanizacion": "masitge meogeosseoyo.",
+            "traduccion": "Comí rico.",
+            "nota": "맛있게 significa de forma deliciosa.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 5,
           "payload": {
-            "coreano": "주말에 뭐 했어요?",
-            "opciones": ["¿Qué hiciste el fin de semana?", "¿Qué hora es?", "¿Cómo está el clima?"],
+            "coreano": "영화를 봤어요.",
+            "opciones": ["Vi una película.", "Me encontré con un amigo.", "Estuve en casa."],
             "indiceCorrecto": 0,
-            "explicacion": "했어요 es el pasado de hacer."
-          }
+            "explicacion": "영화 es película."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
           "payload": {
             "coreano": "친구를 만났어요.",
-            "opciones": ["Me encontré con un amigo.", "Vi una película.", "Ayer fui a la escuela."],
+            "opciones": ["Me encontré con un amigo.", "Vi una película.", "Comí rico."],
             "indiceCorrecto": 0,
-            "explicacion": "친구 es amigo y 만났어요, me encontré."
-          }
+            "explicacion": "만났어요 es el pasado de encontrarse."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "친구를 만났어요.",
-                "romanizacion": "chingureul mannassoyo.",
-                "espanol": "Me encontré con un amigo."
-              },
-              {
-                "id": "p2",
                 "coreano": "영화를 봤어요.",
-                "romanizacion": "yeonghwareul bwassoyo.",
+                "romanizacion": "yeonghwareul bwasseoyo.",
                 "espanol": "Vi una película."
               },
               {
+                "id": "p2",
+                "coreano": "집에 있었어요.",
+                "romanizacion": "jibe isseosseoyo.",
+                "espanol": "Estuve en casa."
+              },
+              {
                 "id": "p3",
-                "coreano": "어제 학교에 갔어요.",
-                "romanizacion": "eoje hakgyoe gassoyo.",
-                "espanol": "Ayer fui a la escuela."
+                "coreano": "맛있게 먹었어요.",
+                "romanizacion": "masitge meogeosseoyo.",
+                "espanol": "Comí rico."
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
           "payload": {
             "espanol": "Vi una película.",
             "coreano": "영화를 봤어요.",
-            "romanizacion": "yeonghwareul bwassoyo.",
-            "pista": "보다 en pasado se contrae.",
-            "explicacion": "봤어요 es el pasado de 보다."
-          }
+            "romanizacion": "yeonghwareul bwasseoyo.",
+            "pista": "Usa 영화를 y 봤어요."
+          },
+          "orden": 8
         },
         {
           "tipo": "completar-hueco",
-          "orden": 9,
           "payload": {
-            "oracionConHueco": "주말에 뭐 ___?",
-            "traduccion": "¿Qué hiciste el fin de semana?",
-            "respuesta": "했어요",
-            "explicacion": "했어요 es el pasado cortés de 하다."
-          }
-        },
-        {
-          "tipo": "ordenar-palabras",
-          "orden": 10,
-          "payload": {
-            "traduccion": "Ayer fui a la escuela.",
-            "palabras": ["어제", "학교에", "갔어요"],
-            "oracionCorrecta": "어제 학교에 갔어요.",
-            "explicacion": "El tiempo va primero y el verbo al final."
-          }
-        },
-        {
-          "tipo": "pronunciar",
-          "orden": 11,
-          "payload": {
-            "coreano": "주말에 뭐 했어요?",
-            "romanizacion": "jumare mwo haesseoyo?",
-            "traduccion": "¿Qué hiciste el fin de semana?"
-          }
+            "oracionConHueco": "친구를 ___.",
+            "traduccion": "Me encontré con un amigo.",
+            "respuesta": "만났어요",
+            "explicacion": "만났어요 es el pasado de 만나다."
+          },
+          "orden": 9
         },
         {
           "tipo": "dictado",
-          "orden": 12,
           "payload": {
-            "coreano": "친구를 만났어요.",
-            "romanizacion": "chingureul mannassoyo.",
-            "traduccion": "Me encontré con un amigo."
-          }
+            "coreano": "집에 있었어요.",
+            "romanizacion": "jibe isseosseoyo.",
+            "traduccion": "Estuve en casa."
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "tema": "Contar el fin de semana",
+            "tema": "Qué hiciste el sábado",
             "situacion": "Un amigo te pregunta qué hiciste el fin de semana.",
             "apertura": {
               "coreano": "주말에 뭐 했어요?",
               "romanizacion": "jumare mwo haesseoyo?",
               "traduccion": "¿Qué hiciste el fin de semana?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa el pasado.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo preguntas qué hizo alguien el fin de semana?",
+                "enunciado": "¿Qué significa 영화를 봤어요?",
                 "tipo": "elegir",
-                "opciones": ["주말에 뭐 했어요?", "몇 시예요?", "날씨가 어때요?"],
-                "respuesta": "주말에 뭐 했어요?",
-                "explicacion": "했어요 es el pasado de hacer."
+                "opciones": ["Vi una película.", "Me encontré con un amigo.", "Estuve en casa."],
+                "indiceCorrecto": 0,
+                "respuesta": "Vi una película."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 영화를 봤어요?",
+                "enunciado": "Elige el pasado de 만나다.",
                 "tipo": "elegir",
-                "opciones": ["Vi una película.", "Me encontré con un amigo.", "Fui a la escuela."],
-                "respuesta": "Vi una película.",
-                "explicacion": "봤어요 es el pasado de 보다."
+                "opciones": ["만났어요", "만나요", "만날 거예요"],
+                "indiceCorrecto": 0,
+                "respuesta": "만났어요"
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"Ayer fui a la escuela\" en coreano",
+                "enunciado": "Escribe \"Estuve en casa\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "어제 학교에 갔어요."
+                "respuesta": "집에 있었어요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 주말에 뭐 ___?",
+                "enunciado": "Completa: 맛있게 ___. (comí)",
                 "tipo": "escribir",
-                "respuesta": "했어요"
+                "respuesta": "먹었어요"
               },
               {
                 "id": "p5",
-                "enunciado": "¿Cuál es el pasado de 보다?",
+                "enunciado": "¿Qué significa 어제?",
                 "tipo": "elegir",
-                "opciones": ["봤어요", "보았어요", "보요"],
-                "respuesta": "봤어요",
-                "explicacion": "Las raíces con vocal se contraen en pasado."
+                "opciones": ["Ayer.", "Hoy.", "Mañana."],
+                "indiceCorrecto": 0,
+                "respuesta": "Ayer."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Si llueve, ¿qué dices?",
+                "tipo": "elegir",
+                "opciones": ["비가 와요.", "눈이 와요.", "날씨가 더워요."],
+                "indiceCorrecto": 0,
+                "respuesta": "비가 와요.",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     },
@@ -224,207 +215,196 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
-          "formality": "formal",
-          "payload": {
-            "coreano": "뭐 하고 싶어요?",
-            "romanizacion": "mwo hago sipeoyo?",
-            "traduccion": "¿Qué quieres hacer?",
-            "nota": "-고 싶어요 expresa un deseo.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 2,
-          "formality": "formal",
-          "payload": {
-            "coreano": "한국에 가고 싶어요.",
-            "romanizacion": "hanguge gago sipeoyo.",
-            "traduccion": "Quiero ir a Corea.",
-            "nota": "La raíz del verbo recibe -고 싶어요.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 3,
-          "formality": "formal",
-          "payload": {
-            "coreano": "물을 마시고 싶어요.",
-            "romanizacion": "mureul masigo sipeoyo.",
-            "traduccion": "Quiero beber agua.",
-            "nota": "El objeto lleva 을/를.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 4,
           "formality": "formal",
           "payload": {
             "coreano": "쉬고 싶어요.",
             "romanizacion": "swigo sipeoyo.",
             "traduccion": "Quiero descansar.",
-            "nota": "쉬다 significa descansar.",
+            "nota": "쉬다 es descansar.",
             "formalidad": "formal"
-          }
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국에 가고 싶어요.",
+            "romanizacion": "hanguge gago sipeoyo.",
+            "traduccion": "Quiero ir a Corea.",
+            "nota": "에 marca el destino.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "먹고 싶어요.",
+            "romanizacion": "meokgo sipeoyo.",
+            "traduccion": "Quiero comer.",
+            "nota": "먹다 es comer.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "자고 싶어요.",
+            "romanizacion": "jago sipeoyo.",
+            "traduccion": "Quiero dormir.",
+            "nota": "자다 es dormir.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 5,
           "payload": {
-            "coreano": "뭐 하고 싶어요?",
-            "opciones": ["¿Qué quieres hacer?", "¿Qué hiciste?", "¿Qué hora es?"],
+            "coreano": "쉬고 싶어요.",
+            "opciones": ["Quiero descansar.", "Quiero comer.", "Quiero dormir."],
             "indiceCorrecto": 0,
-            "explicacion": "-고 싶어요 expresa querer hacer algo."
-          }
+            "explicacion": "쉬다 es descansar."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
           "payload": {
             "coreano": "한국에 가고 싶어요.",
-            "opciones": ["Quiero ir a Corea.", "Quiero beber agua.", "Quiero descansar."],
+            "opciones": ["Quiero ir a Corea.", "Quiero comer.", "Quiero descansar."],
             "indiceCorrecto": 0,
-            "explicacion": "가고 싶어요 es quiero ir."
-          }
+            "explicacion": "가고 싶어요 expresa el deseo de ir."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "한국에 가고 싶어요.",
-                "romanizacion": "hanguge gago sipeoyo.",
-                "espanol": "Quiero ir a Corea."
-              },
-              {
-                "id": "p2",
-                "coreano": "물을 마시고 싶어요.",
-                "romanizacion": "mureul masigo sipeoyo.",
-                "espanol": "Quiero beber agua."
-              },
-              {
-                "id": "p3",
                 "coreano": "쉬고 싶어요.",
                 "romanizacion": "swigo sipeoyo.",
                 "espanol": "Quiero descansar."
+              },
+              {
+                "id": "p2",
+                "coreano": "먹고 싶어요.",
+                "romanizacion": "meokgo sipeoyo.",
+                "espanol": "Quiero comer."
+              },
+              {
+                "id": "p3",
+                "coreano": "자고 싶어요.",
+                "romanizacion": "jago sipeoyo.",
+                "espanol": "Quiero dormir."
               }
             ]
-          }
+          },
+          "orden": 7
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
           "payload": {
             "espanol": "Quiero descansar.",
             "coreano": "쉬고 싶어요.",
             "romanizacion": "swigo sipeoyo.",
-            "pista": "La raíz de 쉬다 más -고 싶어요.",
-            "explicacion": "-고 싶어요 se pega a la raíz del verbo."
-          }
-        },
-        {
-          "tipo": "construir-oracion",
-          "orden": 9,
-          "payload": {
-            "reglaNombre": "Querer hacer algo: -고 싶다",
-            "reglaFormula": "raíz del verbo + -고 싶어요",
-            "contexto": "Decir que quieres ir a Corea",
-            "palabras": ["한국에", "가고", "싶어요"],
-            "oracionCorrecta": "한국에 가고 싶어요.",
-            "explicacion": "가다 pierde -다 y recibe -고 싶어요."
-          }
+            "pista": "Usa la raíz 쉬- y 싶어요."
+          },
+          "orden": 8
         },
         {
           "tipo": "completar-hueco",
-          "orden": 10,
           "payload": {
-            "oracionConHueco": "물을 마시고 ___.",
-            "traduccion": "Quiero beber agua.",
-            "respuesta": "싶어요",
-            "explicacion": "싶어요 completa el deseo."
-          }
+            "oracionConHueco": "한국에 ___ 싶어요.",
+            "traduccion": "Quiero ir a Corea.",
+            "respuesta": "가고",
+            "explicacion": "El verbo 가다 toma 가고 antes de 싶어요."
+          },
+          "orden": 9
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
           "payload": {
-            "coreano": "한국에 가고 싶어요.",
-            "romanizacion": "hanguge gago sipeoyo.",
-            "traduccion": "Quiero ir a Corea."
-          }
-        },
-        {
-          "tipo": "dictado",
-          "orden": 12,
-          "payload": {
-            "coreano": "뭐 하고 싶어요?",
-            "romanizacion": "mwo hago sipeoyo?",
-            "traduccion": "¿Qué quieres hacer?"
-          }
+            "coreano": "먹고 싶어요.",
+            "romanizacion": "meokgo sipeoyo.",
+            "traduccion": "Quiero comer."
+          },
+          "orden": 10
         },
         {
           "tipo": "conversacion",
-          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "tema": "Hablar de deseos",
-            "situacion": "Cuentas qué te gustaría hacer este año.",
+            "tema": "Qué quieres hacer",
+            "situacion": "Un amigo te pregunta qué quieres hacer este fin de semana.",
             "apertura": {
-              "coreano": "올해 뭐 하고 싶어요?",
-              "romanizacion": "olhae mwo hago sipeoyo?",
-              "traduccion": "¿Qué quieres hacer este año?"
+              "coreano": "뭐 하고 싶어요?",
+              "romanizacion": "mwo hago sipeoyo?",
+              "traduccion": "¿Qué quieres hacer?"
             },
-            "minimoIntercambios": 2
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 11
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa cómo expresar deseos.",
+            "instrucciones": "Responde el test de la lección",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices que quieres ir a Corea?",
+                "enunciado": "¿Qué significa 자고 싶어요?",
                 "tipo": "elegir",
-                "opciones": ["한국에 가고 싶어요.", "한국에 갔어요.", "한국에 가요."],
-                "respuesta": "한국에 가고 싶어요.",
-                "explicacion": "-고 싶어요 expresa deseo."
+                "opciones": ["Quiero dormir.", "Quiero comer.", "Quiero descansar."],
+                "indiceCorrecto": 0,
+                "respuesta": "Quiero dormir."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 쉬고 싶어요?",
+                "enunciado": "Elige la forma correcta.",
                 "tipo": "elegir",
-                "opciones": ["Quiero descansar.", "Quiero beber agua.", "Quiero ir."],
-                "respuesta": "Quiero descansar.",
-                "explicacion": "쉬다 es descansar."
+                "opciones": ["먹고 싶어요.", "먹어 싶어요.", "먹을 싶어요."],
+                "indiceCorrecto": 0,
+                "respuesta": "먹고 싶어요."
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"Quiero beber agua\" en coreano",
+                "enunciado": "Escribe \"Quiero ir a Corea\" en coreano.",
                 "tipo": "escribir",
-                "respuesta": "물을 마시고 싶어요."
+                "respuesta": "한국에 가고 싶어요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 물을 마시고 ___.",
+                "enunciado": "Completa: 집에서 ___. (quiero descansar)",
                 "tipo": "escribir",
-                "respuesta": "싶어요"
+                "respuesta": "쉬고 싶어요"
               },
               {
                 "id": "p5",
-                "enunciado": "¿A qué se pega -고 싶어요?",
+                "enunciado": "¿Qué significa 싶어요?",
                 "tipo": "elegir",
-                "opciones": ["A la raíz del verbo", "Al sustantivo", "Al objeto"],
-                "respuesta": "A la raíz del verbo",
-                "explicacion": "Se quita -다 y se agrega -고 싶어요."
+                "opciones": ["Quiero hacer algo.", "Puedo hacer algo.", "Debo hacer algo."],
+                "indiceCorrecto": 0,
+                "respuesta": "Quiero hacer algo."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Para decir que viste una película dices:",
+                "tipo": "elegir",
+                "opciones": ["영화를 봤어요.", "영화를 봐요.", "영화를 볼 거예요."],
+                "indiceCorrecto": 0,
+                "respuesta": "영화를 봤어요.",
+                "explicacion": "Recicla la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 12
         }
       ]
     }

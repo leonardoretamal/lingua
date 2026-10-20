@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "ritos-de-paso-chat",
-      "titulo": "Chat: Ritos de paso",
+      "titulo": "Chat: Ceremonias que cambian de forma",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Ritos de paso",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Bodas y graduaciones: lo que se espera y lo que de verdad importa",
+            "situacion": "Dos amigos comparan una boda lujosa con una ceremonia pequeña. Uno defiende la tradición y el otro la sencillez.",
             "apertura": {
-              "coreano": "여행은커녕 시간도 없어요.",
-              "romanizacion": "yeohaengeunkeonyeong sigando eopseoyo",
-              "traduccion": "Ni hablar de viajar, no tengo ni tiempo."
+              "coreano": "요즘은 예식장을 예약하기는커녕 작은 공원에서 결혼하는 사람도 많아요.",
+              "romanizacion": "yojeumeun yesikjangeul yeyakhagineunkeonyeong jageun gongwoneseo gyeolhonhaneun saramdo manayo",
+              "traduccion": "Hoy, lejos de reservar un salón, mucha gente se casa en un parque pequeño."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

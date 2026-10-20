@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "poblacion-y-hogares-llamada",
-      "titulo": "Llamada: Población y hogares",
+      "titulo": "Llamada: La decisión de mudarse",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Población y hogares",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "Una familia evalúa mudarse por el precio de la vivienda",
+            "situacion": "Tu hermano te llama para contarte que el alquiler subió otra vez. Quiere saber si la familia debería mudarse a las afueras.",
             "apertura": {
-              "coreano": "내일 비가 올지도 몰라요.",
-              "romanizacion": "naeil biga oljido mollayo",
-              "traduccion": "Quizá llueva mañana."
+              "coreano": "월세가 또 올라서 우리도 이사할 수밖에 없을 것 같아. 네 생각은 어때?",
+              "romanizacion": "wolsega tto ollaseo urido isahal subakke eopseul geot gata. ne saenggageun eottae?",
+              "traduccion": "El alquiler subió otra vez, así que parece que no nos queda más remedio que mudarnos. ¿Qué piensas?"
             },
             "minimoIntercambios": 5
           }

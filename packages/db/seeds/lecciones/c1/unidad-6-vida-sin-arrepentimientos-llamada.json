@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "vida-sin-arrepentimientos-llamada",
-      "titulo": "Llamada: Una vida sin arrepentimientos",
+      "titulo": "Llamada: La decisión de los treinta",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Una vida sin arrepentimientos",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "Una conversación sobre el miedo a equivocarse",
+            "situacion": "Tu mejor amigo te llama la noche de su cumpleaños. Está pensando en dejar un trabajo estable para empezar un negocio.",
             "apertura": {
-              "coreano": "공부할수록 재미있어요.",
-              "romanizacion": "gongbuhalsurok jaemiisseoyo",
-              "traduccion": "Cuanto más estudio, más divertido es."
+              "coreano": "안정적인 일을 그만두려니까 두려워. 실패할까 봐 밤에 잠도 잘 못 자.",
+              "romanizacion": "anjeongjeogin ireul geumanduryeonikka duryeowo. silpaehalkkwa bwa bame jamdo jal mot ja",
+              "traduccion": "Me da miedo dejar un trabajo estable. Por miedo a fracasar, ni siquiera duermo bien de noche."
             },
             "minimoIntercambios": 5
           }

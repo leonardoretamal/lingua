@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Personalidad y opiniones",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "En una reunión de trabajo comentan la personalidad de un compañero nuevo. Juzga por sus acciones y añade argumentos con ejemplos.",
             "apertura": {
-              "coreano": "날씨가 좋기에 산책했어요.",
-              "romanizacion": "nalssiga jokie sanchaeghaesseoyo",
-              "traduccion": "Como el clima estaba bueno, caminé."
+              "coreano": "새로 온 동료는 어떤 사람 같아요?",
+              "romanizacion": "saero on dongnyoneun eotteon saram gatayo",
+              "traduccion": "¿Qué clase de persona les parece el compañero nuevo?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

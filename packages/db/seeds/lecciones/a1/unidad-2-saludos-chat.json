@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "saludos-chat",
-      "titulo": "Chat: Saludos",
+      "titulo": "Chat: Conocer a alguien",
       "dificultad": 2,
       "orden": 6,
       "tipo": "chat",
       "ejercicios": [
         {
           "tipo": "conversacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Saludos",
-            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "tema": "Conocer a una persona nueva",
+            "situacion": "En una clase conoces a alguien y hablan de su nombre y su origen.",
             "apertura": {
-              "coreano": "안녕하세요!",
-              "romanizacion": "annyeonghaseyo!",
-              "traduccion": "¡Hola!"
+              "coreano": "안녕하세요! 처음 뵙겠습니다.",
+              "romanizacion": "annyeonghaseyo! cheoeum boepgesseumnida.",
+              "traduccion": "Hola, mucho gusto."
             },
-            "minimoIntercambios": 4
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 1
         }
       ]
     }

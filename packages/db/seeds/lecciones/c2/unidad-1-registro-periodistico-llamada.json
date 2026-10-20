@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "registro-periodistico-llamada",
-      "titulo": "Llamada: Registro periodístico",
+      "titulo": "Llamada: La fuente anónima",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Registro periodístico",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "La fuente anónima",
+            "situacion": "Llama a una fuente para verificar un dato antes de publicar.",
             "apertura": {
-              "coreano": "한국은 빠르게 변했다. 그러나 사람들은 여전히 정이 많다.",
-              "romanizacion": "hangugeun ppareuge byeonhaetda. geureona saramdeureun yeojeonhi jeongi manda",
-              "traduccion": "Corea cambió rápido. Sin embargo, la gente sigue siendo afectuosa."
+              "coreano": "관계자분, 방금 말씀하신 내용을 확인해도 될까요?",
+              "romanizacion": "gwangyejabun, banggeum malsseumhasin naeyongeul hwaginhaedo doelkkayo?",
+              "traduccion": "Señor, ¿puedo confirmar lo que acaba de decir?"
             },
             "minimoIntercambios": 5
           }

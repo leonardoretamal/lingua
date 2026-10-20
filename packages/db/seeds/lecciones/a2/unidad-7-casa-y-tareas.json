@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "a2-tareas-1",
-      "titulo": "Cuando hago las tareas",
+      "titulo": "Cuando termino las tareas",
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
@@ -18,7 +18,7 @@
             "coreano": "시간이 있을 때 청소해요.",
             "romanizacion": "sigani isseul ttae cheongsohaeyo.",
             "traduccion": "Cuando tengo tiempo, limpio.",
-            "nota": "-(으)ㄹ 때 significa cuando.",
+            "nota": "있다 + 을 때.",
             "formalidad": "informal"
           }
         },
@@ -30,100 +30,132 @@
             "coreano": "심심할 때 음악을 들어요.",
             "romanizacion": "simsimhal ttae eumageul deureoyo.",
             "traduccion": "Cuando me aburro, escucho música.",
-            "nota": "심심하다 es aburrirse.",
-            "formalidad": "informal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 3,
-          "formality": "informal",
-          "payload": {
-            "coreano": "어릴 때 서울에 살았어요.",
-            "romanizacion": "eoril ttae seoure sarasseoyo.",
-            "traduccion": "Cuando era niño, vivía en Seúl.",
-            "nota": "En pasado: 어렸을 때.",
+            "nota": "심심하다 + ㄹ 때.",
             "formalidad": "informal"
           }
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
+          "orden": 3,
+          "formality": "formal",
           "payload": {
             "coreano": "시간이 있을 때 청소해요.",
             "opciones": [
               "Cuando tengo tiempo, limpio.",
-              "Cuando me aburro, escucho música.",
-              "Cuando era niño, vivía en Seúl."
+              "Limpio todo el tiempo.",
+              "No tengo tiempo para limpiar."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-(으)ㄹ 때 marca cuándo."
+            "explicacion": "-(으)ㄹ 때 significa cuando."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "어릴 때 서울에 살았어요.",
+            "romanizacion": "eoril ttae seoure sarasseoyo.",
+            "traduccion": "Cuando era niño, vivía en Seúl.",
+            "nota": "어리다 + ㄹ 때.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "수업이 끝날 때 전화해 주세요.",
+            "romanizacion": "sueobi kkeutnal ttae jeonhwahae juseyo.",
+            "traduccion": "Cuando termine la clase, llámame.",
+            "nota": "끝나다 + ㄹ 때.",
+            "formalidad": "formal"
           }
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 6,
+          "formality": "formal",
           "payload": {
             "coreano": "어릴 때 서울에 살았어요.",
             "opciones": [
               "Cuando era niño, vivía en Seúl.",
-              "Cuando tengo tiempo, limpio.",
-              "Cuando me aburro, escucho música."
+              "Ahora vivo en Seúl.",
+              "Cuando era niño, vivía en Busan."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "어릴 때 es cuando era niño."
+            "explicacion": "어릴 때 indica la época de la infancia."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 7,
+          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "시간이 있을 때 청소해요.",
-                "romanizacion": "sigani isseul ttae cheongsohaeyo.",
-                "espanol": "Cuando tengo tiempo, limpio."
+                "coreano": "시간이 있을 때",
+                "romanizacion": "sigani isseul ttae",
+                "espanol": "cuando tengo tiempo"
               },
               {
                 "id": "p2",
-                "coreano": "심심할 때 음악을 들어요.",
-                "romanizacion": "simsimhal ttae eumageul deureoyo.",
-                "espanol": "Cuando me aburro, escucho música."
+                "coreano": "심심할 때",
+                "romanizacion": "simsimhal ttae",
+                "espanol": "cuando me aburro"
               },
               {
                 "id": "p3",
-                "coreano": "어릴 때 서울에 살았어요.",
-                "romanizacion": "eoril ttae seoure sarasseoyo.",
-                "espanol": "Cuando era niño, vivía en Seúl."
+                "coreano": "어릴 때",
+                "romanizacion": "eoril ttae",
+                "espanol": "cuando era niño"
               }
-            ]
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Cuando: -(으)ㄹ 때."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 7,
+          "orden": 8,
+          "formality": "formal",
           "payload": {
             "espanol": "Cuando tengo tiempo, limpio.",
             "coreano": "시간이 있을 때 청소해요.",
             "romanizacion": "sigani isseul ttae cheongsohaeyo.",
-            "pista": "있다 toma -을 때.",
-            "explicacion": "Tras consonante se usa -을 때."
+            "pista": "있다 + 을 때.",
+            "explicacion": "-(으)ㄹ 때 significa cuando."
           }
         },
         {
           "tipo": "completar-hueco",
-          "orden": 8,
+          "orden": 9,
+          "formality": "formal",
           "payload": {
-            "oracionConHueco": "심심할 ___ 음악을 들어요.",
+            "oracionConHueco": "심심하___ 음악을 들어요.",
             "traduccion": "Cuando me aburro, escucho música.",
-            "respuesta": "때",
-            "explicacion": "때 significa momento."
+            "respuesta": "ㄹ 때",
+            "explicacion": "심심하다 + ㄹ 때."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Cuando: -(으)ㄹ 때",
+            "reglaFormula": "raíz + -(으)ㄹ 때 (cuando, al momento de)",
+            "contexto": "Decir que cuando era niño vivías en Seúl",
+            "palabras": ["어릴", "때", "서울에", "살았어요"],
+            "oracionCorrecta": "어릴 때 서울에 살았어요.",
+            "explicacion": "어리다 + ㄹ 때."
           }
         },
         {
           "tipo": "pronunciar",
-          "orden": 9,
+          "orden": 11,
+          "formality": "formal",
           "payload": {
             "coreano": "시간이 있을 때 청소해요.",
             "romanizacion": "sigani isseul ttae cheongsohaeyo.",
@@ -131,56 +163,79 @@
           }
         },
         {
-          "tipo": "conversacion",
-          "orden": 10,
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
           "payload": {
-            "tema": "Tareas de la casa",
-            "situacion": "Cuentas cuándo haces las tareas del hogar.",
-            "apertura": {
-              "coreano": "집안일을 자주 해요?",
-              "romanizacion": "jibannireul jaju haeyo?",
-              "traduccion": "¿Haces las tareas de la casa seguido?"
-            },
-            "minimoIntercambios": 2
+            "coreano": "심심할 때 음악을 들어요.",
+            "romanizacion": "simsimhal ttae eumageul deureoyo.",
+            "traduccion": "Cuando me aburro, escucho música."
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 11,
+          "orden": 13,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa cuando con -(으)ㄹ 때.",
+            "instrucciones": "Repasa Cuando: -(으)ㄹ 때 y recicla lo aprendido en la unidad.",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"Cuando tengo tiempo, limpio\"?",
+                "enunciado": "¿Qué significa -(으)ㄹ 때?",
                 "tipo": "elegir",
-                "opciones": [
-                  "시간이 있을 때 청소해요.",
-                  "시간이 있고 청소해요.",
-                  "시간이 없어서 청소해요."
-                ],
-                "respuesta": "시간이 있을 때 청소해요.",
-                "explicacion": "-(으)ㄹ 때 marca cuando."
+                "opciones": ["Cuando", "Porque", "Pero"],
+                "respuesta": "Cuando",
+                "explicacion": "-(으)ㄹ 때 marca el momento."
               },
               {
                 "id": "p2",
                 "enunciado": "¿Qué significa 어릴 때 서울에 살았어요?",
                 "tipo": "elegir",
-                "opciones": ["Cuando era niño, vivía en Seúl.", "Vivo en Seúl.", "Iré a Seúl."],
+                "opciones": [
+                  "Cuando era niño, vivía en Seúl.",
+                  "Ahora vivo en Seúl.",
+                  "Cuando era niño, vivía en Busan."
+                ],
                 "respuesta": "Cuando era niño, vivía en Seúl.",
-                "explicacion": "어릴 때 es cuando era niño."
+                "explicacion": "어릴 때 indica la infancia."
               },
               {
                 "id": "p3",
+                "enunciado": "Escribe \"Cuando tengo tiempo, limpio\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "시간이 있을 때 청소해요."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Completa la frase: 심심하___ 음악을 들어요.",
+                "tipo": "escribir",
+                "respuesta": "ㄹ 때"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué significa 수업이 끝날 때 전화해 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cuando termine la clase, llámame.",
+                  "Antes de la clase, llámame.",
+                  "Durante la clase, llámame."
+                ],
+                "respuesta": "Cuando termine la clase, llámame.",
+                "explicacion": "끝날 때 indica el momento en que termina."
+              },
+              {
+                "id": "p6",
                 "enunciado": "Escribe \"Cuando me aburro, escucho música\" en coreano",
                 "tipo": "escribir",
                 "respuesta": "심심할 때 음악을 들어요."
               },
               {
-                "id": "p4",
-                "enunciado": "Completa la frase: 심심할 ___ 음악을 들어요.",
-                "tipo": "escribir",
-                "respuesta": "때"
+                "id": "p7",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"Mañana probablemente llueva\"?",
+                "tipo": "elegir",
+                "opciones": ["내일 비가 오겠어요.", "내일 비가 왔어요.", "내일 비가 오지 않아요."],
+                "respuesta": "내일 비가 오겠어요.",
+                "explicacion": "-겠- expresa probabilidad."
               }
             ]
           }
@@ -189,7 +244,7 @@
     },
     {
       "slug": "a2-tareas-2",
-      "titulo": "Durante ese tiempo",
+      "titulo": "Dos horas de estudio",
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
@@ -215,13 +270,40 @@
             "coreano": "방학 동안 여행했어요.",
             "romanizacion": "banghak dongan yeohaenghaesseoyo.",
             "traduccion": "Viajé durante las vacaciones.",
-            "nota": "방학 es vacaciones escolares.",
+            "nota": "방학 significa vacaciones escolares.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "두 시간 동안 공부했어요.",
+            "opciones": [
+              "Estudié durante dos horas.",
+              "Estudié hace dos horas.",
+              "Estudiaré durante dos horas."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "동안 marca la duración."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "일주일 동안 한국에 있었어요.",
+            "romanizacion": "iljuil dongan hanguge isseosseoyo.",
+            "traduccion": "Estuve en Corea durante una semana.",
+            "nota": "일주일 significa una semana.",
             "formalidad": "informal"
           }
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
+          "orden": 5,
           "formality": "informal",
           "payload": {
             "coreano": "제가 없는 동안 전화가 왔어요.",
@@ -232,83 +314,88 @@
           }
         },
         {
-          "tipo": "escuchar-elegir",
-          "orden": 4,
-          "payload": {
-            "coreano": "두 시간 동안 공부했어요.",
-            "opciones": [
-              "Estudié durante dos horas.",
-              "Viajé durante las vacaciones.",
-              "Llamaron mientras no estaba."
-            ],
-            "indiceCorrecto": 0,
-            "explicacion": "동안 marca duración."
-          }
-        },
-        {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 6,
+          "formality": "formal",
           "payload": {
-            "coreano": "방학 동안 여행했어요.",
+            "coreano": "일주일 동안 한국에 있었어요.",
             "opciones": [
-              "Viajé durante las vacaciones.",
-              "Estudié dos horas.",
-              "Llamaron mientras no estaba."
+              "Estuve en Corea durante una semana.",
+              "Fui a Corea hace una semana.",
+              "Estaré en Corea una semana."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "방학 동안 es durante las vacaciones."
+            "explicacion": "동안 indica cuánto tiempo duró."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 7,
+          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "두 시간 동안 공부했어요.",
-                "romanizacion": "du sigan dongan gongbuhaesseoyo.",
-                "espanol": "Estudié durante dos horas."
+                "coreano": "두 시간 동안",
+                "romanizacion": "du sigan dongan",
+                "espanol": "durante dos horas"
               },
               {
                 "id": "p2",
-                "coreano": "방학 동안 여행했어요.",
-                "romanizacion": "banghak dongan yeohaenghaesseoyo.",
-                "espanol": "Viajé durante las vacaciones."
+                "coreano": "방학 동안",
+                "romanizacion": "banghak dongan",
+                "espanol": "durante las vacaciones"
               },
               {
                 "id": "p3",
-                "coreano": "제가 없는 동안 전화가 왔어요.",
-                "romanizacion": "jega eomneun dongan jeonhwaga wasseoyo.",
-                "espanol": "Llamaron mientras yo no estaba."
+                "coreano": "일주일 동안",
+                "romanizacion": "iljuil dongan",
+                "espanol": "durante una semana"
               }
-            ]
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Durante: 동안."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 7,
+          "orden": 8,
+          "formality": "formal",
           "payload": {
             "espanol": "Estudié durante dos horas.",
             "coreano": "두 시간 동안 공부했어요.",
             "romanizacion": "du sigan dongan gongbuhaesseoyo.",
-            "pista": "El periodo va antes de 동안.",
-            "explicacion": "동안 significa durante."
+            "pista": "두 시간 + 동안.",
+            "explicacion": "동안 expresa duración."
           }
         },
         {
           "tipo": "completar-hueco",
-          "orden": 8,
+          "orden": 9,
+          "formality": "formal",
           "payload": {
-            "oracionConHueco": "두 시간 ___ 공부했어요.",
-            "traduccion": "Estudié durante dos horas.",
+            "oracionConHueco": "방학 ___ 여행했어요.",
+            "traduccion": "Viajé durante las vacaciones.",
             "respuesta": "동안",
-            "explicacion": "동안 marca la duración."
+            "explicacion": "동안 va después del periodo."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Durante: 동안",
+            "reglaFormula": "periodo + 동안 (durante) / -(으)ㄴ 동안 (mientras)",
+            "contexto": "Decir que estuviste en Corea durante una semana",
+            "palabras": ["일주일", "동안", "한국에", "있었어요"],
+            "oracionCorrecta": "일주일 동안 한국에 있었어요.",
+            "explicacion": "El periodo va antes de 동안."
           }
         },
         {
           "tipo": "pronunciar",
-          "orden": 9,
+          "orden": 11,
+          "formality": "formal",
           "payload": {
             "coreano": "두 시간 동안 공부했어요.",
             "romanizacion": "du sigan dongan gongbuhaesseoyo.",
@@ -316,60 +403,109 @@
           }
         },
         {
-          "tipo": "conversacion",
-          "orden": 10,
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
           "payload": {
-            "tema": "Duración de actividades",
-            "situacion": "Cuentas cuánto tiempo dedicas a algo.",
-            "apertura": {
-              "coreano": "한국어를 얼마나 공부해요?",
-              "romanizacion": "hangugeoreul eolmana gongbuhaeyo?",
-              "traduccion": "¿Cuánto estudias coreano?"
-            },
-            "minimoIntercambios": 2
+            "coreano": "방학 동안 여행했어요.",
+            "romanizacion": "banghak dongan yeohaenghaesseoyo.",
+            "traduccion": "Viajé durante las vacaciones."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una semana de vacaciones",
+            "texto": "방학 동안 저는 부산에 갔어요. 일주일 동안 바다를 보고 맛있는 음식을 먹었어요. 매일 아침에 산책했어요.",
+            "traduccion": "Durante las vacaciones fui a Busan. Durante una semana vi el mar y comí comida rica. Cada mañana paseé.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Adónde fue?",
+                "opciones": ["A Busan", "A Seúl", "A Corea del Norte"],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 부산에 갔어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hizo cada mañana?",
+                "opciones": ["Pasear", "Estudiar", "Trabajar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 매일 아침에 산책했어요."
+              }
+            ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 11,
+          "orden": 14,
+          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa durante con 동안.",
+            "instrucciones": "Repasa Durante: 동안 y recicla lo aprendido en la unidad.",
             "preguntas": [
               {
                 "id": "p1",
-                "enunciado": "¿Cómo dices \"Estudié durante dos horas\"?",
+                "enunciado": "¿Dónde va 동안?",
                 "tipo": "elegir",
-                "opciones": [
-                  "두 시간 동안 공부했어요.",
-                  "두 시간 공부했어요.",
-                  "두 시에 공부했어요."
-                ],
-                "respuesta": "두 시간 동안 공부했어요.",
-                "explicacion": "동안 marca duración."
+                "opciones": ["Después del periodo", "Antes del verbo", "Al inicio de la frase"],
+                "respuesta": "Después del periodo",
+                "explicacion": "동안 va después de 두 시간, 방학, 일주일."
               },
               {
                 "id": "p2",
-                "enunciado": "¿Qué significa 방학 동안 여행했어요?",
+                "enunciado": "¿Qué significa 일주일 동안 한국에 있었어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Viajé durante las vacaciones.",
-                  "Viajaré en vacaciones.",
-                  "Estudio en vacaciones."
+                  "Estuve en Corea durante una semana.",
+                  "Fui a Corea hace una semana.",
+                  "Estaré en Corea una semana."
                 ],
-                "respuesta": "Viajé durante las vacaciones.",
-                "explicacion": "동안 es durante."
+                "respuesta": "Estuve en Corea durante una semana.",
+                "explicacion": "동안 indica la duración."
               },
               {
                 "id": "p3",
-                "enunciado": "Escribe \"Llamaron mientras yo no estaba\" en coreano",
+                "enunciado": "Escribe \"Estudié durante dos horas\" en coreano",
                 "tipo": "escribir",
-                "respuesta": "제가 없는 동안 전화가 왔어요."
+                "respuesta": "두 시간 동안 공부했어요."
               },
               {
                 "id": "p4",
-                "enunciado": "Completa la frase: 두 시간 ___ 공부했어요.",
+                "enunciado": "Completa la frase: 방학 ___ 여행했어요.",
                 "tipo": "escribir",
                 "respuesta": "동안"
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Qué significa 제가 없는 동안 전화가 왔어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Llamaron mientras yo no estaba.",
+                  "Llamé mientras no estaba.",
+                  "No llamaron mientras estaba."
+                ],
+                "respuesta": "Llamaron mientras yo no estaba.",
+                "explicacion": "-(으)ㄴ 동안 significa mientras."
+              },
+              {
+                "id": "p6",
+                "enunciado": "Escribe \"Viajé durante las vacaciones\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "방학 동안 여행했어요."
+              },
+              {
+                "id": "p7",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 시간이 있을 때 청소해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cuando tengo tiempo, limpio.",
+                  "Limpio todo el tiempo.",
+                  "No tengo tiempo para limpiar."
+                ],
+                "respuesta": "Cuando tengo tiempo, limpio.",
+                "explicacion": "-(으)ㄹ 때 significa cuando."
               }
             ]
           }

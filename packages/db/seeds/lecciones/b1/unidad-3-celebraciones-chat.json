@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Celebraciones",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "Preparar una fiesta de cumpleaños",
+            "situacion": "Organizas una fiesta sorpresa y hablas con un amigo sobre la comida, el regalo y la hora.",
             "apertura": {
-              "coreano": "생일 축하해요!",
-              "romanizacion": "saengil chukhahaeyo",
-              "traduccion": "¡Feliz cumpleaños!"
+              "coreano": "이번 주말에 생일 파티가 있는데 같이 준비할래요?",
+              "romanizacion": "ibeon jumare saengil patiga inneunde gachi junbihallaeyo?",
+              "traduccion": "Este fin de semana hay una fiesta de cumpleaños, ¿quieres prepararla conmigo?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

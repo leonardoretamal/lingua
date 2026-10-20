@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Casa y sueños",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "La casa de tus sueños",
+            "situacion": "Cuentas cómo te gustaría vivir en el futuro y qué tiene que tener tu casa ideal.",
             "apertura": {
-              "coreano": "바다가 보이는 집에 살았으면 좋겠어요.",
-              "romanizacion": "badaga boineun jibe sarasseumyeon jokesseoyo",
-              "traduccion": "Me gustaría vivir en una casa con vista al mar."
+              "coreano": "어떤 집에서 살고 싶어요?",
+              "romanizacion": "eotteon jibeseo salgo sipeoyo?",
+              "traduccion": "¿En qué tipo de casa quieres vivir?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

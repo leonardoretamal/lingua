@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Viajes y visitas",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "Recomendaciones para visitar la ciudad",
+            "situacion": "Un amigo que vive en la ciudad te recomienda lugares y te explica qué se puede hacer en cada uno.",
             "apertura": {
-              "coreano": "한국어를 할 수 있어요.",
-              "romanizacion": "hangugeoreul hal su isseoyo",
-              "traduccion": "Puedo hablar coreano."
+              "coreano": "이 도시에서 꼭 가 봐야 할 곳이 어디예요?",
+              "romanizacion": "i dosieseo kkok ga bwaya hal gosi eodiyeyo?",
+              "traduccion": "¿Qué lugar de esta ciudad hay que visitar sin falta?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "b2-cultura-1-a-diferencia",
-      "titulo": "En cuanto a",
+      "titulo": "En cuanto a las costumbres",
       "dificultad": 4,
       "orden": 1,
       "tipo": "estandar",
@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "고기는 안 먹지만 생선은 먹어요.",
-            "romanizacion": "gogineun an meokjiman saengseoneun meogeoyo",
-            "traduccion": "No como carne, pero pescado sí.",
-            "nota": "은/는 contrasta.",
+            "coreano": "한국에서는 어른과 함께 식사할 때 먼저 수저를 들지 않아요.",
+            "romanizacion": "hangugeseoneun eoreungwa hamkke siksahal ttae meonjeo sujeoreul deulji anayo",
+            "traduccion": "En Corea, cuando se come con adultos, no se toman los cubiertos primero.",
+            "nota": "은/는 marca el tema y el contraste con otra situación.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "한국에서는 인사할 때 고개를 숙여요.",
-            "romanizacion": "hangugeseoneun insahal ttae gogaereul sugyeoyo",
-            "traduccion": "En Corea, al saludar, se inclina la cabeza.",
-            "nota": "에서는 marca el tema del lugar.",
+            "coreano": "한국어는 나이에 따라 존댓말과 반말이 달라요.",
+            "romanizacion": "hangugeoneun naie ttara jondaenmalgwa banmari dallayo",
+            "traduccion": "En coreano, el lenguaje formal e informal cambia según la edad.",
+            "nota": "존댓말 y 반말 son los registros formal e informal.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "서울은 인구가 많지만 시골은 조용해요.",
-            "romanizacion": "seoureun inguga manchiman sigoreun joyonghaeyo",
-            "traduccion": "Seúl tiene mucha población, pero el campo es tranquilo.",
-            "nota": "Contraste entre dos lugares.",
+            "coreano": "문화마다 예절이 다르기 때문에 차이를 이해하는 것이 중요해요.",
+            "romanizacion": "munhwamada yejeori dareugi ttaemune chaireul ihaehaneun geosi jungyohaeyo",
+            "traduccion": "Como la etiqueta es distinta en cada cultura, es importante entender las diferencias.",
+            "nota": "예절 es la etiqueta; 차이, la diferencia.",
             "formalidad": "formal"
           }
         },
@@ -51,14 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "한국 음식은 매워요.",
+            "coreano": "한국에서는 집에 들어갈 때 신발을 벗어요.",
             "opciones": [
-              "En cuanto a la comida coreana, es picante.",
-              "La comida coreana no pica.",
-              "No me gusta la comida coreana."
+              "En Corea uno se quita los zapatos al entrar a una casa.",
+              "En Corea uno entra con zapatos.",
+              "En Corea no se puede entrar a una casa."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "은 marca el tema."
+            "explicacion": "에서는 sitúa la costumbre en Corea."
           }
         },
         {
@@ -66,10 +66,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 커피는 마셔요.",
-            "opciones": ["En cuanto al café, sí lo tomo.", "No tomo café.", "Nunca tomo nada."],
+            "coreano": "일본에서는 식사 전에 인사를 해요.",
+            "opciones": [
+              "En Japón se saluda antes de comer.",
+              "En Japón no se saluda antes de comer.",
+              "En Japón se come de pie."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "는 contrasta con lo esperado."
+            "explicacion": "에서는 contrasta la costumbre japonesa."
           }
         },
         {
@@ -80,30 +84,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "생선은",
-                "romanizacion": "saengseoneun",
-                "espanol": "en cuanto al pescado"
+                "coreano": "예절",
+                "romanizacion": "yejeol",
+                "espanol": "etiqueta"
               },
               {
                 "id": "p2",
-                "coreano": "서울은",
-                "romanizacion": "seoureun",
-                "espanol": "en cuanto a Seúl"
+                "coreano": "식사",
+                "romanizacion": "siksa",
+                "espanol": "comida"
               },
               {
                 "id": "p3",
-                "coreano": "한국에서는",
-                "romanizacion": "hangugeseoneun",
-                "espanol": "en Corea"
+                "coreano": "존댓말",
+                "romanizacion": "jondaenmal",
+                "espanol": "lenguaje formal"
               },
               {
                 "id": "p4",
-                "coreano": "저는",
-                "romanizacion": "jeoneun",
-                "espanol": "en cuanto a mí"
+                "coreano": "차이",
+                "romanizacion": "chai",
+                "espanol": "diferencia"
               }
             ],
-            "explicacion": "은/는 marca el tema o el contraste."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Contraste con 은/는."
           }
         },
         {
@@ -111,94 +115,176 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "고기___ 안 먹지만 생선은 먹어요.",
-            "traduccion": "No como carne, pero pescado sí.",
+            "oracionConHueco": "한국어___ 나이에 따라 존댓말이 달라요.",
+            "traduccion": "En coreano, el lenguaje formal cambia según la edad.",
             "respuesta": "는",
             "alternativas": ["는"],
-            "explicacion": "고기 termina en vocal: 는."
+            "explicacion": "El tema se marca con 는 para contrastar con otras lenguas."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "En Corea se saluda primero a los adultos.",
+            "palabras": ["한국에서는", "어른에게", "먼저", "인사해요"],
+            "oracionCorrecta": "한국에서는 어른에게 먼저 인사해요.",
+            "explicacion": "에서는 abre el contraste cultural."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Contraste con 은/는",
+            "reglaFormula": "sustantivo + 은/는 = en cuanto a, a diferencia de",
+            "contexto": "Contrastar que en Corea uno se quita los zapatos, pero en tu país no",
+            "palabras": ["한국에서는", "신발을", "벗지만", "제 나라에서는", "안 벗어요"],
+            "oracionCorrecta": "한국에서는 신발을 벗지만 제 나라에서는 안 벗어요.",
+            "explicacion": "은/는 refuerza el contraste entre los dos lugares."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "한국어는 나이에 따라 존댓말과 반말을 달라요.",
+            "traduccion": "En coreano, el lenguaje formal e informal cambia según la edad.",
+            "reglaNombre": "Contraste con 은/는",
+            "reglaFormula": "sustantivo + 은/는 = en cuanto a, a diferencia de",
+            "correccion": "한국어는 나이에 따라 존댓말과 반말이 달라요.",
+            "explicacion": "달라지다 y 다르다 son intransitivos; no llevan 을/를."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "En cuanto al café, sí lo tomo.",
-            "coreano": "저는 커피는 마셔요.",
-            "romanizacion": "jeoneun keopineun masyeoyo",
-            "pista": "커피 + 는."
+            "espanol": "En Corea se saluda primero a los adultos.",
+            "coreano": "한국에서는 어른에게 먼저 인사해요.",
+            "romanizacion": "hangugeseoneun eoreunege meonjeo insahaeyo",
+            "pista": "에서는 para situar la costumbre; 에게 para el destinatario."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "문화마다 예절이 다르기 때문에 차이를 이해하는 것이 중요해요.",
+            "romanizacion": "munhwamada yejeori dareugi ttaemune chaireul ihaehaneun geosi jungyohaeyo",
+            "traduccion": "Como la etiqueta es distinta en cada cultura, es importante entender las diferencias."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Costumbres",
-            "texto": "한국에서는 어른에게 두 손으로 물건을 드려요.\n저는 고기는 안 먹지만 채소는 많이 먹어요.\n서울은 바쁘지만 시골은 조용해요.",
-            "traduccion": "En Corea se da un objeto a un adulto con las dos manos.\nYo no como carne, pero verdura como mucha.\nSeúl es ajetreada, pero el campo es tranquilo.",
+            "titulo": "Dos culturas en la mesa",
+            "texto": "한국에서는 식사 예절이 중요해요. 어른이 수저를 들기 전에는 먼저 먹지 않아요. 술을 마실 때도 어른에게 잔을 받으면 두 손으로 받아요. 제 나라에서는 나이와 상관없이 편하게 이야기해요. 그래서 처음에는 한국 친구들이 너무 조용하게 느껴졌어요. 나중에 알고 보니 그것은 예절이었어요. 지금은 존댓말과 반말의 차이를 이해하게 됐어요. 문화가 다르더라도 서로 설명하면 오해가 줄어들어요. 처음에는 제 방식이 더 편하다고 생각했어요. 하지만 한국 친구들의 집에서 식사할 때마다 새로운 것을 배웠어요. 어른을 먼저 생각하는 마음이 예절의 중심이라는 것을 알게 됐어요. 지금은 두 문화의 차이를 자연스럽게 받아들여요.",
+            "traduccion": "En Corea la etiqueta en la mesa es importante. No se empieza a comer antes de que un adulto tome los cubiertos. Al beber alcohol, si un adulto te ofrece una copa, se recibe con las dos manos. En mi país se habla con comodidad sin importar la edad. Por eso al principio los amigos coreanos me parecían demasiado silenciosos. Después, al entenderlo, me di cuenta de que era etiqueta. Ahora comprendo la diferencia entre el lenguaje formal y el informal. Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen. Al principio pensaba que mi forma era más cómoda. Pero cada vez que comía en casa de mis amigos coreanos aprendía algo nuevo. Descubrí que la consideración hacia los mayores es el centro de la etiqueta. Ahora acepto con naturalidad las diferencias entre las dos culturas.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cómo se da un objeto a un adulto en Corea?",
-                "opciones": ["Con las dos manos", "Con una mano", "No se da"],
+                "enunciado": "¿Qué no se hace antes de que un adulto tome los cubiertos?",
+                "opciones": ["Empezar a comer", "Hablar", "Servir agua"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 두 손으로 물건을 드려요."
+                "explicacion": "Dice 어른이 수저를 들기 전에는 먼저 먹지 않아요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué come el hablante?",
-                "opciones": ["Verdura", "Carne", "Nada"],
+                "enunciado": "¿Cómo se recibe una copa de un adulto?",
+                "opciones": ["Con las dos manos", "Con una sola mano", "No se recibe"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 채소는 많이 먹어요."
+                "explicacion": "Dice 두 손으로 받아요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué comprendió la persona al final?",
+                "opciones": [
+                  "La diferencia entre el lenguaje formal y el informal",
+                  "Que no hay diferencias culturales",
+                  "Que debe hablar más fuerte"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 존댓말과 반말의 차이를 이해하게 됐어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa el contraste con 은/는.",
+            "instrucciones": "Repasa Contraste con 은/는 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 고기는 안 먹지만 생선은 먹어요?",
+                "enunciado": "¿Qué significa 한국에서는 어른과 함께 식사할 때 먼저 수저를 들지 않아요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "No como carne, pero pescado sí.",
-                  "Como carne y pescado.",
-                  "No como nada."
+                  "En Corea, cuando se come con adultos, no se toman los cubiertos primero.",
+                  "En Corea siempre se come primero.",
+                  "En Corea no se come con adultos."
                 ],
-                "respuesta": "No como carne, pero pescado sí.",
-                "explicacion": "은/는 contrasta."
+                "respuesta": "En Corea, cuando se come con adultos, no se toman los cubiertos primero.",
+                "explicacion": "에서는 sitúa la costumbre coreana."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 고기___ 안 먹어요",
+                "enunciado": "Completa: 한국어___ 나이에 따라 존댓말이 달라요",
                 "tipo": "escribir",
                 "respuesta": "는",
-                "explicacion": "고기 termina en vocal: 는."
+                "explicacion": "El tema se marca con 는."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe En Corea, al saludar, se inclina la cabeza en coreano",
-                "tipo": "escribir",
-                "respuesta": "한국에서는 인사할 때 고개를 숙여요.",
-                "explicacion": "한국에서는 marca el lugar."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "서울은 인구가 많아요.",
-                  "서울가 인구가 많아요.",
-                  "서울를 인구가 많아요."
+                  "한국어는 나이에 따라 존댓말과 반말이 달라요.",
+                  "한국어는 나이에 따라 존댓말과 반말을 달라요.",
+                  "한국어를 나이에 따라 존댓말과 반말이 달라요."
                 ],
-                "respuesta": "서울은 인구가 많아요.",
-                "explicacion": "서울 termina en vocal: 는."
+                "respuesta": "한국어는 나이에 따라 존댓말과 반말이 달라요.",
+                "explicacion": "달라요 es intransitivo y el tema lleva 는."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: En Corea se saluda primero a los adultos.",
+                "tipo": "escribir",
+                "respuesta": "한국에서는 어른에게 먼저 인사해요.",
+                "explicacion": "에서는 para el lugar y 에게 para el destinatario."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 문화마다 예절이 다르기 때문에 차이를 이해하는 것이 중요해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como la etiqueta es distinta en cada cultura, es importante entender las diferencias.",
+                  "Todas las culturas tienen la misma etiqueta.",
+                  "No hace falta entender las diferencias."
+                ],
+                "respuesta": "Como la etiqueta es distinta en cada cultura, es importante entender las diferencias.",
+                "explicacion": "다르기 때문에 indica la causa."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 문화가 다르더라도 서로 설명하면 오해가 줄어들어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen. Al principio pensaba que mi forma era más cómoda. Pero cada vez que comía en casa de mis amigos coreanos aprendía algo nuevo. Descubrí que la consideración hacia los mayores es el centro de la etiqueta. Ahora acepto con naturalidad las diferencias entre las dos culturas.",
+                  "Como las culturas son distintas, no vale la pena explicar.",
+                  "Los malentendidos aumentan siempre."
+                ],
+                "respuesta": "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen. Al principio pensaba que mi forma era más cómoda. Pero cada vez que comía en casa de mis amigos coreanos aprendía algo nuevo. Descubrí que la consideración hacia los mayores es el centro de la etiqueta. Ahora acepto con naturalidad las diferencias entre las dos culturas.",
+                "explicacion": "Repaso de -더라도: concesión fuerte."
               }
             ]
           }
@@ -207,7 +293,7 @@
     },
     {
       "slug": "b2-cultura-2-pero-contexto",
-      "titulo": "Pero y contexto",
+      "titulo": "El contexto antes del pero",
       "dificultad": 4,
       "orden": 2,
       "tipo": "estandar",
@@ -218,10 +304,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "한국 음식은 매운데 맛있어요.",
-            "romanizacion": "hanguk eumsigeun maeunde matisseoyo",
-            "traduccion": "La comida coreana es picante pero rica.",
-            "nota": "맵다 (ㅂ irregular) → 매운데.",
+            "coreano": "한국 식당은 시끄러운데 저는 그 분위기가 좋아요.",
+            "romanizacion": "hanguk sikdangeun sikkeureounde jeoneun geu bunwigiga joayo",
+            "traduccion": "Los restaurantes coreanos son ruidosos, pero me gusta ese ambiente.",
+            "nota": "-는데 presenta una situación y luego añade un contraste.",
             "formalidad": "formal"
           }
         },
@@ -230,10 +316,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "지금 밖에 비가 오는데 나가요?",
-            "romanizacion": "jigeum bakke biga oneunde nagayo",
-            "traduccion": "Está lloviendo afuera, ¿vas a salir?",
-            "nota": "오는데 da el contexto.",
+            "coreano": "어제 실수를 했는데 친구가 이해해 줬어요.",
+            "romanizacion": "eoje silsureul haenneunde chinguga ihaehae jwosseoyo",
+            "traduccion": "Ayer cometí un error, pero mi amigo me entendió.",
+            "nota": "실수 es un error; 이해하다, entender.",
             "formalidad": "formal"
           }
         },
@@ -242,10 +328,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "이 옷은 예쁜데 조금 비싸요.",
-            "romanizacion": "i oseun yeppeunde jogeum bissayo",
-            "traduccion": "Esta ropa es linda pero algo cara.",
-            "nota": "예쁘다 → 예쁜데.",
+            "coreano": "설명을 들었는데도 아직 잘 모르겠어요.",
+            "romanizacion": "seolmyeongeul deureonneundedo ajik jal moreugesseoyo",
+            "traduccion": "Aunque escuché la explicación, todavía no entiendo bien.",
+            "nota": "-는데도 añade concesión sobre el contexto anterior.",
             "formalidad": "formal"
           }
         },
@@ -254,14 +340,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "어제는 비가 왔는데 오늘은 맑아요.",
+            "coreano": "길이 막히는데 택시를 탈까요?",
             "opciones": [
-              "Ayer llovió, pero hoy está despejado.",
-              "Ayer y hoy llueve.",
-              "Hoy llueve más."
+              "Como hay tráfico, ¿tomamos un taxi?",
+              "No hay tráfico, así que caminemos.",
+              "Ya llegamos al destino."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-는데 contrasta ayer y hoy."
+            "explicacion": "-는데 presenta el contexto antes de proponer algo."
           }
         },
         {
@@ -269,14 +355,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "이 식당은 유명한데 사람이 별로 없어요.",
+            "coreano": "한국어는 어려운데 재미있어요.",
             "opciones": [
-              "Este restaurante es famoso, pero no hay mucha gente.",
-              "El restaurante está lleno.",
-              "No conozco el restaurante."
+              "El coreano es difícil, pero es divertido.",
+              "El coreano es fácil y aburrido.",
+              "No estudio coreano."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-ㄴ데 da contraste."
+            "explicacion": "El adjetivo toma -(으)ㄴ데: 어려운데."
           }
         },
         {
@@ -287,30 +373,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "매운데",
-                "romanizacion": "maeunde",
-                "espanol": "es picante pero"
+                "coreano": "분위기",
+                "romanizacion": "bunwigi",
+                "espanol": "ambiente"
               },
               {
                 "id": "p2",
-                "coreano": "오는데",
-                "romanizacion": "oneunde",
-                "espanol": "está lloviendo y"
+                "coreano": "시끄럽다",
+                "romanizacion": "sikkeureopda",
+                "espanol": "ser ruidoso"
               },
               {
                 "id": "p3",
-                "coreano": "예쁜데",
-                "romanizacion": "yeppeunde",
-                "espanol": "es lindo pero"
+                "coreano": "실수",
+                "romanizacion": "silsu",
+                "espanol": "error"
               },
               {
                 "id": "p4",
-                "coreano": "유명한데",
-                "romanizacion": "yumyeonghande",
-                "espanol": "es famoso pero"
+                "coreano": "오해",
+                "romanizacion": "ohae",
+                "espanol": "malentendido"
               }
             ],
-            "explicacion": "Verbo + -는데, adjetivo + -(으)ㄴ데."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Fondo y contraste: -는데."
           }
         },
         {
@@ -318,94 +404,180 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "한국 음식은 매___ 맛있어요.",
-            "traduccion": "La comida coreana es picante pero rica.",
+            "oracionConHueco": "한국 식당은 시끄러___ 분위기가 좋아요.",
+            "traduccion": "Los restaurantes coreanos son ruidosos, pero me gusta el ambiente.",
             "respuesta": "운데",
             "alternativas": ["운데"],
-            "explicacion": "맵다 (ㅂ irregular) + -ㄴ데 = 매운데."
+            "explicacion": "시끄럽다 + -(으)ㄴ데: 시끄러운데."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Ayer cometí un error, pero mi amigo me entendió.",
+            "palabras": ["어제", "실수를 했는데", "친구가", "이해해 줬어요"],
+            "oracionCorrecta": "어제 실수를 했는데 친구가 이해해 줬어요.",
+            "explicacion": "El contexto va antes del contraste."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Fondo y contraste: -는데",
+            "reglaFormula": "verbo + -는데 · adjetivo + -(으)ㄴ데 = ...y / pero / como fondo",
+            "contexto": "Decir que el coreano es difícil, pero divertido",
+            "palabras": ["한국어는", "어려운데", "재미있어요"],
+            "oracionCorrecta": "한국어는 어려운데 재미있어요.",
+            "explicacion": "어렵다 + -(으)ㄴ데: 어려운데."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "한국 식당은 시끄럽은데 분위기가 좋아요.",
+            "traduccion": "Los restaurantes coreanos son ruidosos, pero el ambiente es bueno.",
+            "reglaNombre": "Fondo y contraste: -는데",
+            "reglaFormula": "verbo + -는데 · adjetivo + -(으)ㄴ데 = ...y / pero / como fondo",
+            "correccion": "한국 식당은 시끄러운데 분위기가 좋아요.",
+            "explicacion": "시끄럽다 tiene forma ㄴ irregular: 시끄러운데."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Esta ropa es linda pero algo cara.",
-            "coreano": "이 옷은 예쁜데 조금 비싸요.",
-            "romanizacion": "i oseun yeppeunde jogeum bissayo",
-            "pista": "예쁘다 + -ㄴ데."
+            "espanol": "Ayer cometí un error, pero mi amigo me entendió.",
+            "coreano": "어제 실수를 했는데 친구가 이해해 줬어요.",
+            "romanizacion": "eoje silsureul haenneunde chinguga ihaehae jwosseoyo",
+            "pista": "하다 en pasado + -는데: 했는데."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "설명을 들었는데도 아직 잘 모르겠어요.",
+            "romanizacion": "seolmyeongeul deureonneundedo ajik jal moreugesseoyo",
+            "traduccion": "Aunque escuché la explicación, todavía no entiendo bien."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Diferencias",
-            "texto": "한국 음식은 매운데 정말 맛있어요.\n한국 사람들은 빨리 걷는데 저는 천천히 걸어요.\n비가 오는데 우산이 없어요.",
-            "traduccion": "La comida coreana es picante pero muy rica.\nLos coreanos caminan rápido, pero yo camino despacio.\nEstá lloviendo y no tengo paraguas.",
+            "titulo": "Un malentendido en la oficina",
+            "texto": "어제 회사에서 작은 실수를 했어요. 회의 시간을 착각해서 늦게 들어갔어요. 팀장님은 아무 말도 하지 않았는데 표정이 좋지 않았어요. 저는 혼날까 봐 걱정했어요. 그런데 회의가 끝난 뒤에 팀장님이 조용히 설명해 주셨어요. 사실은 제 실수가 아니라 안내 메일의 시간이 잘못되었어요. 오해가 풀려서 다행이었어요. 앞으로는 메일을 두 번 확인해야겠어요. 팀장님은 제가 걱정하는 모습을 보고 먼저 다가와 주셨어요. 저는 그 자리에서 제가 착각한 부분을 솔직하게 말했어요. 팀장님은 웃으면서 괜찮다고 하셨어요. 그 뒤로 우리는 회의 시간을 더 분명하게 공유하기로 했어요. 다음 회의에서는 시간을 미리 확인하고 여유 있게 출발하려고 해요.",
+            "traduccion": "Ayer cometí un pequeño error en la oficina. Confundí la hora de la reunión y entré tarde. El jefe no dijo nada, pero su expresión no era buena. Me preocupaba que me regañara. Sin embargo, al terminar la reunión el jefe me explicó en voz baja. En realidad no era mi error, sino que la hora del correo de aviso estaba mal. Fue un alivio que se aclarara el malentendido. De ahora en adelante tendré que revisar el correo dos veces. El jefe vio que yo estaba preocupado y se acercó primero. En ese momento le dije con sinceridad en qué me había confundido. Él sonrió y me dijo que no pasaba nada. Desde entonces decidimos compartir la hora de las reuniones con más claridad. En la próxima reunión confirmaré la hora con antelación y saldré con tiempo.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cómo es la comida coreana?",
-                "opciones": ["Picante pero rica", "Dulce", "Sosa"],
+                "enunciado": "¿Qué error cometió?",
+                "opciones": [
+                  "Confundió la hora de la reunión y llegó tarde",
+                  "Envió un correo equivocado",
+                  "No asistió al trabajo"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 매운데 맛있어요."
+                "explicacion": "Dice 회의 시간을 착각해서 늦게 들어갔어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿A quién compara sobre caminar?",
-                "opciones": ["A los coreanos y a sí mismo", "A dos amigos", "A su familia"],
+                "enunciado": "¿Quién tenía la culpa del problema?",
+                "opciones": ["La hora equivocada en el correo de aviso", "El jefe", "Nadie"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 한국 사람들은 빨리 걷는데 저는 천천히 걸어요."
+                "explicacion": "Dice 안내 메일의 시간이 잘못되었어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hará de ahora en adelante?",
+                "opciones": [
+                  "Revisar el correo dos veces",
+                  "No asistir a reuniones",
+                  "Escribir otro correo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 메일을 두 번 확인해야겠어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -는데/(으)ㄴ데.",
+            "instrucciones": "Repasa Fondo y contraste: -는데 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 한국 음식은 매운데 맛있어요?",
+                "enunciado": "¿Qué significa 한국 식당은 시끄러운데 저는 그 분위기가 좋아요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "La comida coreana es picante pero rica.",
-                  "La comida coreana no pica.",
-                  "No me gusta la comida coreana."
+                  "Los restaurantes coreanos son ruidosos, pero me gusta ese ambiente.",
+                  "Los restaurantes coreanos son silenciosos, pero no me gustan.",
+                  "No conozco los restaurantes coreanos."
                 ],
-                "respuesta": "La comida coreana es picante pero rica.",
-                "explicacion": "-ㄴ데 da contraste."
+                "respuesta": "Los restaurantes coreanos son ruidosos, pero me gusta ese ambiente.",
+                "explicacion": "-는데 presenta el contexto y el contraste."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 이 옷은 예쁘___ 비싸요",
+                "enunciado": "Completa: 한국 식당은 시끄러___ 분위기가 좋아요",
                 "tipo": "escribir",
-                "respuesta": "ㄴ데",
-                "explicacion": "예쁘다 + -ㄴ데."
+                "respuesta": "운데",
+                "explicacion": "시끄럽다 + -(으)ㄴ데."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Está lloviendo y no tengo paraguas en coreano",
-                "tipo": "escribir",
-                "respuesta": "비가 오는데 우산이 없어요.",
-                "explicacion": "오다 + -는데."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "지금 밖에 비가 오는데 나가요?",
-                  "지금 밖에 비가 온데 나가요?",
-                  "지금 밖에 비가 왔는데 나가요?"
+                  "한국 식당은 시끄러운데 분위기가 좋아요.",
+                  "한국 식당은 시끄럽은데 분위기가 좋아요.",
+                  "한국 식당은 시끄러운데가 분위기가 좋아요."
                 ],
-                "respuesta": "지금 밖에 비가 오는데 나가요?",
-                "explicacion": "오다 + -는데."
+                "respuesta": "한국 식당은 시끄러운데 분위기가 좋아요.",
+                "explicacion": "시끄럽다 toma la forma 시끄러운데."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Ayer cometí un error, pero mi amigo me entendió.",
+                "tipo": "escribir",
+                "respuesta": "어제 실수를 했는데 친구가 이해해 줬어요.",
+                "explicacion": "하다 en pasado + -는데."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 설명을 들었는데도 아직 잘 모르겠어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque escuché la explicación, todavía no entiendo bien.",
+                  "Entendí todo con la explicación.",
+                  "No escuché la explicación."
+                ],
+                "respuesta": "Aunque escuché la explicación, todavía no entiendo bien.",
+                "explicacion": "-는데도 añade concesión."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 고기는 안 먹지만 생선은 먹어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No como carne, pero pescado sí.",
+                  "Como carne y pescado.",
+                  "No como nada."
+                ],
+                "respuesta": "No como carne, pero pescado sí.",
+                "explicacion": "Repaso de 은/는: contraste entre dos temas."
               }
             ]
           }

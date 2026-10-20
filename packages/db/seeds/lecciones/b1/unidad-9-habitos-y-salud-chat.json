@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Hábitos y salud",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "situacion": "Hablas con una amiga sobre sus hábitos, la frecuencia con que hace ejercicio y lo que quiere cambiar.",
             "apertura": {
-              "coreano": "날마다 한국어를 공부해요.",
-              "romanizacion": "nalmada hangugeoreul gongbuhaeyo",
-              "traduccion": "Estudio coreano todos los días."
+              "coreano": "요즘 매일 운동해요?",
+              "romanizacion": "yojeum maeil undonghaeyo?",
+              "traduccion": "¿Haces ejercicio todos los días últimamente?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

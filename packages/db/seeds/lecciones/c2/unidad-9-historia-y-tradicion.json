@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c2-historia-1-clasico",
-      "titulo": "El tono clásico",
+      "titulo": "Ecos del pasado en la prosa de hoy",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -12,191 +12,284 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "내가 이 일을 하노라.",
-            "romanizacion": "naega i ireul hanora",
-            "traduccion": "Yo haré este trabajo (declaración solemne).",
-            "nota": "-노라: declaración en primera persona."
-          }
+            "coreano": "이 글은 오래된 사연을 전하노라.",
+            "romanizacion": "i geureun oraedoen sayeoneul jeonhanora.",
+            "traduccion": "Este texto transmite una historia antigua.",
+            "nota": "-노라 da un tono solemne de declaración personal.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "사람은 죽어서 이름을 남기니라.",
-            "romanizacion": "sarameun jugeoseo ireumeul namginira",
-            "traduccion": "Al morir, el ser humano deja su nombre.",
-            "nota": "-니라: verdad general."
-          }
+            "coreano": "사람은 저마다의 길을 가니라.",
+            "romanizacion": "sarameun jeomadaeui gireul ganira.",
+            "traduccion": "Cada persona sigue su propio camino.",
+            "nota": "-니라 enuncia una verdad general con tono sentencioso.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "아, 아름답도다!",
-            "romanizacion": "a, areumdapdoda",
-            "traduccion": "¡Ah, qué hermoso!",
-            "nota": "-도다: exclamación clásica."
-          }
+            "coreano": "참으로 아름답도다, 이 고요한 아침이여.",
+            "romanizacion": "chameuro areumdapdoda, i goyohan achim-iyeo.",
+            "traduccion": "Qué hermoso, este amanecer silencioso.",
+            "nota": "-도다 expresa exclamación y asombro.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 이름을 잊지 않으리로다.",
+            "romanizacion": "i ireumeul itji aneumiroroda.",
+            "traduccion": "No olvidaré este nombre.",
+            "nota": "-리로다 acumula futuro y énfasis emocional.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "배우고 때때로 익히면 또한 기쁘지 아니한가.",
+            "coreano": "사람은 저마다의 길을 가니라.",
             "opciones": [
-              "Aprender y practicar a menudo, ¿no es un gozo?",
-              "Estudiar es aburrido.",
-              "No hay que estudiar."
+              "Cada persona sigue su propio camino.",
+              "Todos van por el mismo camino.",
+              "Nadie camina."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Estilo clásico."
-          }
+            "explicacion": "-니라 presenta una verdad general.",
+            "romanizacion": "sarameun jeomadaeui gireul ganira."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "그는 조국을 위하노라 맹세했다.",
-            "opciones": ["Juró que lo haría por la patria.", "Olvidó la patria.", "No juró nada."],
+            "coreano": "참으로 아름답도다.",
+            "opciones": ["Qué hermoso.", "Qué aburrido.", "No es hermoso."],
             "indiceCorrecto": 0,
-            "explicacion": "-노라 en juramento."
-          }
+            "explicacion": "-도다 marca exclamación solemne.",
+            "romanizacion": "chameuro areumdapdoda."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "하노라",
-                "romanizacion": "hanora",
-                "espanol": "yo haré (solemne)"
+                "coreano": "-노라",
+                "romanizacion": "-nora",
+                "espanol": "declaración solemne"
               },
               {
                 "id": "p2",
-                "coreano": "남기니라",
-                "romanizacion": "namginira",
-                "espanol": "deja (verdad general)"
+                "coreano": "-니라",
+                "romanizacion": "-nira",
+                "espanol": "verdad general"
               },
               {
                 "id": "p3",
-                "coreano": "아름답도다",
-                "romanizacion": "areumdapdoda",
-                "espanol": "qué hermoso"
+                "coreano": "-도다",
+                "romanizacion": "-doda",
+                "espanol": "exclamación"
               },
               {
                 "id": "p4",
-                "coreano": "아니한가",
-                "romanizacion": "anihanga",
-                "espanol": "¿no es acaso?"
+                "coreano": "-로다",
+                "romanizacion": "-roda",
+                "espanol": "énfasis emocional"
+              },
+              {
+                "id": "p5",
+                "coreano": "옛글",
+                "romanizacion": "otgeul",
+                "espanol": "texto antiguo"
               }
             ],
-            "explicacion": "Terminaciones clásicas."
-          }
+            "explicacion": "Terminaciones clásicas y su función."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "사람은 죽어서 이름을 ___.",
-            "traduccion": "Al morir, el ser humano deja su nombre.",
-            "respuesta": "남기니라",
-            "alternativas": ["남기니라"],
-            "explicacion": "-니라: verdad general."
-          }
+            "oracionConHueco": "사람은 저마다의 길을 ___.",
+            "traduccion": "Cada persona sigue su propio camino.",
+            "respuesta": "가니라",
+            "explicacion": "가다 + -니라.",
+            "alternativas": ["가니라"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Tono clásico",
+            "reglaFormula": "-노라, -니라, -도다, -로다",
+            "contexto": "Escribe con tono solemne: no olvidaré este nombre.",
+            "palabras": ["이", "이름을", "잊지", "않으리로다"],
+            "oracionCorrecta": "이 이름을 잊지 않으리로다.",
+            "explicacion": "El futuro enfático cierra la declaración."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "사람은 저마다의 길을 갑니다.",
+            "traduccion": "Cada persona sigue su propio camino.",
+            "reglaNombre": "Tono clásico",
+            "reglaFormula": "-니라 para la verdad general",
+            "correccion": "사람은 저마다의 길을 가니라.",
+            "explicacion": "El registro moderno rompe el tono sentencioso del texto clásico."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "¡Ah, qué hermoso!",
-            "coreano": "아, 아름답도다!",
-            "romanizacion": "a, areumdapdoda",
-            "pista": "-도다: exclamación."
-          }
+            "espanol": "El texto antiguo nos transmite una historia que aún hoy conmueve.",
+            "coreano": "옛글은 오늘날에도 마음을 울리는 사연을 전한다.",
+            "romanizacion": "otgeureun oneullae-do maeumeul ullineun sayeoneul jeonhanda.",
+            "pista": "옛글 + 사연 + 전하다.",
+            "explicacion": "El presente acerca el texto antiguo al lector de hoy."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "참으로 아름답도다, 이 고요한 아침이여.",
+            "romanizacion": "chameuro areumdapdoda, i goyohan achim-iyeo.",
+            "traduccion": "Qué hermoso, este amanecer silencioso."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "오래된 사연일수록 천천히 읽어야 한다.",
+            "romanizacion": "oraedoen sayeonilsurok cheoncheonhi ilgeoya handa.",
+            "traduccion": "Cuanto más antigua es la historia, más despacio hay que leerla."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "Un texto antiguo",
-            "texto": "옛 글에는 오늘날 쓰지 않는 표현이 많습니다.\n예를 들어 -노라, -니라, -도다 같은 어미가 그것입니다.\n이런 표현은 시와 연설에서 지금도 인용됩니다.",
-            "traduccion": "En los textos antiguos hay muchas expresiones que hoy no se usan.\nPor ejemplo, terminaciones como -노라, -니라, -도다.\nEstas expresiones todavía se citan en poemas y discursos.",
+            "titulo": "La editorial y el texto antiguo",
+            "texto": "한 출판사에서 옛글을 현대어로 옮기는 작업을 맡았다. 편집자는 첫 문장부터 막혔다. \"세월이 흐르노라, 강물은 흐르니라.\" 두 문장이 비슷해 보이지만 느낌은 달랐다. 하나는 탄식이고, 다른 하나는 깨달음이었다.\n\n편집자는 주석을 달기로 했다. 독자들이 옛말을 어렵게 느끼지 않도록, 짧은 설명을 곁들였다. 그러나 설명이 너무 많으면 문학의 여운이 사라진다. 설명과 침묵 사이의 균형이 필요했다.\n\n젊은 독자들은 처음에 낯설어했다. 그러나 소리 내어 읽어 보자 반응이 달라졌다. 리듬이 살아나면서 뜻이 저절로 다가왔기 때문이다. 옛글은 눈으로만 읽으면 어렵지만, 입으로 읽으면 달라진다.\n\n편집자는 결국 주석을 절반으로 줄였다. 대신 책 끝에 짧은 해설을 붙였다. 독자가 먼저 느끼고, 나중에 이해하도록 한 것이다. 그 선택은 옳았다는 평가를 받았다.\n\n한 서평가는 이렇게 썼다. \"이 책은 번역이 아니라 초대다.\" 독자를 과거로 데려가는 대신, 과거가 독자에게 다가오게 했다는 뜻이다. 표현은 과했지만, 의도는 분명했다.\n\n요즘 젊은 작가들도 옛말의 리듬을 빌려 온다. 물론 그대로 쓰지는 않는다. 현대의 장면에 옛 결을 얹는 방식이다. 그 실험이 성공하면 문장은 낯설면서도 익숙해진다. 실패하면 어색한 흉내가 된다.\n\n옛말은 사라지지 않는다. 오늘의 문장 속에 조용히 남아 있다. 우리가 그 흔적을 알아볼 때, 언어의 시간은 조금 더 가까워진다.",
+            "traduccion": "Una editorial asumió el trabajo de trasladar textos antiguos al coreano moderno. El editor se bloqueó desde la primera frase: \"El tiempo pasa, el río fluye\". Las dos frases parecían similares, pero la sensación era distinta. Una era un lamento; la otra, una comprensión.\n\nEl editor decidió añadir notas. Para que los lectores no sintieran los textos antiguos como algo difícil, incluyó explicaciones breves. Sin embargo, demasiadas explicaciones hacen desaparecer la resonancia literaria. Hacía falta un equilibrio entre explicar y callar.\n\nLos lectores jóvenes se sintieron extraños al principio. Pero cuando leyeron en voz alta, la reacción cambió. El ritmo despertó y el sentido se acercó por sí solo. Un texto antiguo es difícil solo con los ojos; leído con la boca, cambia.\n\nFinalmente el editor redujo las notas a la mitad. En su lugar puso un comentario breve al final del libro. Quiso que el lector sintiera primero y entendiera después. La decisión fue bien valorada.\n\nUn crítico escribió: \"Este libro no es una traducción, es una invitación\". Quiso decir que, en lugar de llevar al lector al pasado, dejó que el pasado se acercara al lector. La expresión era excesiva, pero la intención era clara.\n\nTambién los escritores jóvenes de hoy toman prestado el ritmo de las palabras antiguas. Claro que no las usan tal cual. Las superponen a escenas modernas. Cuando el experimento funciona, la frase resulta extraña y familiar a la vez. Cuando falla, se vuelve una imitación torpe.\n\nLas palabras antiguas no desaparecen. Permanecen en silencio dentro de las frases de hoy. Cuando reconocemos sus huellas, el tiempo del lenguaje se vuelve un poco más cercano.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué hay en los textos antiguos?",
-                "opciones": ["Expresiones que hoy no se usan", "Solo números", "Nada especial"],
+                "enunciado": "¿Qué diferencia hay entre -노라 y -니라 según el texto?",
+                "opciones": [
+                  "Una es lamento y la otra una verdad general",
+                  "Son iguales",
+                  "Ninguna tiene sentido"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 오늘날 쓰지 않는 표현이 많습니다."
+                "explicacion": "Dice 하나는 탄식이고, 다른 하나는 깨달음이었다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Dónde se siguen citando?",
-                "opciones": ["En poemas y discursos", "En menús", "En chats"],
+                "enunciado": "¿Qué pasó cuando los jóvenes leyeron en voz alta?",
+                "opciones": [
+                  "El ritmo hizo que el sentido se acercara",
+                  "No entendieron nada",
+                  "Se aburrieron"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 시와 연설에서 인용됩니다."
+                "explicacion": "Dice 리듬이 살아나면서 뜻이 저절로 다가왔다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hizo el editor con las notas?",
+                "opciones": [
+                  "Las redujo a la mitad y añadió un comentario final",
+                  "Duplicó las notas",
+                  "Las eliminó todas"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 주석을 절반으로 줄였다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa las terminaciones clásicas.",
+            "instrucciones": "Repasa las terminaciones clásicas y su efecto.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué expresa -니라?",
+                "enunciado": "¿Qué expresa -도다?",
                 "tipo": "elegir",
-                "opciones": ["Una verdad general", "Una pregunta", "Una orden"],
-                "respuesta": "Una verdad general",
-                "explicacion": "Estilo clásico."
+                "opciones": ["Exclamación solemne", "Pregunta", "Orden"],
+                "respuesta": "Exclamación solemne",
+                "explicacion": "Aparece en textos literarios y solemnes."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 사람은 죽어서 이름을 ___",
+                "enunciado": "Completa: 사람은 저마다의 길을 ___.",
                 "tipo": "escribir",
-                "respuesta": "남기니라",
-                "explicacion": "-니라."
+                "respuesta": "가니라",
+                "explicacion": "가다 + -니라."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe ¡Ah, qué hermoso! en coreano clásico",
-                "tipo": "escribir",
-                "respuesta": "아, 아름답도다!",
-                "explicacion": "-도다."
+                "enunciado": "¿Qué valor tiene -노라?",
+                "tipo": "elegir",
+                "opciones": ["Declaración personal solemne", "Diálogo cotidiano", "Pago"],
+                "respuesta": "Declaración personal solemne",
+                "explicacion": "Se usa en prosa elevada."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la terminación de declaración solemne",
+                "enunciado": "Escribe: No olvidaré este nombre.",
+                "tipo": "escribir",
+                "respuesta": "이 이름을 잊지 않으리로다.",
+                "explicacion": "Futuro enfático -으리로다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 옛글?",
                 "tipo": "elegir",
-                "opciones": ["-노라", "-냐", "-자"],
-                "respuesta": "-노라",
-                "explicacion": "Primera persona solemne."
+                "opciones": ["Texto antiguo", "Texto nuevo", "Periódico"],
+                "respuesta": "Texto antiguo",
+                "explicacion": "옛 + 글."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: El texto transmite una historia antigua.",
+                "tipo": "escribir",
+                "respuesta": "이 글은 오래된 사연을 전한다.",
+                "explicacion": "전하다 en 한다체."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     },
     {
       "slug": "c2-historia-2-hanmun",
-      "titulo": "La herencia del 한문",
+      "titulo": "Caracteres que aún hablan",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -204,189 +297,277 @@
       "ejercicios": [
         {
           "tipo": "presentacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "서울 등 여러 도시가 발전했다.",
-            "romanizacion": "seoul deung yeoreo dosiga baljeonhaetda",
-            "traduccion": "Varias ciudades como Seúl se desarrollaron.",
-            "nota": "등 = etcétera, entre otros."
-          }
+            "coreano": "한문의 等은 오늘날의 등, 즉 기타 등등으로 이어진다.",
+            "romanizacion": "hanmunui deungeun oneullarui deung, jeuk gita deungdeung-euro ieojinda.",
+            "traduccion": "El carácter 等 del chino clásico llega al 등 actual, es decir, etcétera.",
+            "nota": "Reconocer el carácter ayuda a entender palabras modernas.",
+            "formalidad": "formal"
+          },
+          "orden": 1
         },
         {
           "tipo": "presentacion",
-          "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "결과는 다음과 같다.",
-            "romanizacion": "gyeolgwaneun daeumgwa gatda",
-            "traduccion": "El resultado es como sigue.",
-            "nota": "다음과 같다 = como sigue."
-          }
+            "coreano": "之는 현대 한국어의 지로 남아 관계를 표시한다.",
+            "romanizacion": "jineun hyeondae hangugeoui jiro nama gwangyereul pyosihanda.",
+            "traduccion": "El carácter 之 permanece como 지 y marca relación.",
+            "nota": "La lectura sino-coreana conserva la función gramatical.",
+            "formalidad": "formal"
+          },
+          "orden": 2
         },
         {
           "tipo": "presentacion",
-          "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "백문이 불여일견이라 하였다.",
-            "romanizacion": "baekmuni buryeoilgyeonira hayeotda",
-            "traduccion": "Se dijo que ver una vez es mejor que oír cien veces.",
-            "nota": "Cita clásica."
-          }
+            "coreano": "也는 문장을 맺는 역할을 하며, 고전의 리듬을 만든다.",
+            "romanizacion": "yaneun munjangeul maetneun yeokareul hamyeo, gojeonui rideumeul mandeunda.",
+            "traduccion": "El carácter 也 cierra la frase y crea el ritmo clásico.",
+            "nota": "No siempre se traduce; a veces solo marca el final.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "矣는 완료를 나타내어 번역에서 시제로 살아난다.",
+            "romanizacion": "uineun wallyoreul natanae-eo beonyeogeseo sijero sarananda.",
+            "traduccion": "El carácter 矣 indica terminación y en la traducción reaparece como tiempo verbal.",
+            "nota": "El traductor decide cómo actualizar su valor.",
+            "formalidad": "formal"
+          },
+          "orden": 4
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
-          "formality": "formal",
           "payload": {
-            "coreano": "이는 필연적이라 할 수 있다.",
-            "opciones": [
-              "Esto puede llamarse inevitable.",
-              "Esto es imposible.",
-              "Esto no importa."
-            ],
+            "coreano": "등은 오늘날 기타 등등으로 이어진다.",
+            "opciones": ["등 equivale a etcétera.", "등 significa solo.", "등 ya no se usa."],
             "indiceCorrecto": 0,
-            "explicacion": "Registro académico."
-          }
+            "explicacion": "등(等) se usa para cerrar una enumeración.",
+            "romanizacion": "deungeun oneullarui gita deungdeung-euro ieojinda."
+          },
+          "orden": 5
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
-          "formality": "formal",
           "payload": {
-            "coreano": "한국, 중국 등이 참가했다.",
-            "opciones": [
-              "Participaron Corea, China, entre otros.",
-              "Participó solo Corea.",
-              "No participó nadie."
-            ],
+            "coreano": "之는 관계를 표시한다.",
+            "opciones": ["之 marca relación.", "之 es un número.", "之 es una negación."],
             "indiceCorrecto": 0,
-            "explicacion": "등 = entre otros."
-          }
+            "explicacion": "지(之) aparece en compuestos formales.",
+            "romanizacion": "jineun gwangyereul pyosihanda."
+          },
+          "orden": 6
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
-          "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "등",
+                "coreano": "等 (등)",
                 "romanizacion": "deung",
                 "espanol": "etcétera, entre otros"
               },
               {
                 "id": "p2",
-                "coreano": "다음과 같다",
-                "romanizacion": "daeumgwa gatda",
-                "espanol": "es como sigue"
+                "coreano": "之 (지)",
+                "romanizacion": "ji",
+                "espanol": "relación, posesión"
               },
               {
                 "id": "p3",
-                "coreano": "필연적",
-                "romanizacion": "piryeonjeok",
-                "espanol": "inevitable"
+                "coreano": "也 (야)",
+                "romanizacion": "ya",
+                "espanol": "cierre de frase"
               },
               {
                 "id": "p4",
-                "coreano": "이라 하였다",
-                "romanizacion": "ira hayeotda",
-                "espanol": "se dijo que"
+                "coreano": "矣 (의)",
+                "romanizacion": "ui",
+                "espanol": "terminación, completitud"
+              },
+              {
+                "id": "p5",
+                "coreano": "주석",
+                "romanizacion": "juseok",
+                "espanol": "comentario, nota"
               }
             ],
-            "explicacion": "Giros de origen 한문."
-          }
+            "explicacion": "Caracteres y su función en la lectura de clásicos."
+          },
+          "orden": 7
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
           "payload": {
-            "oracionConHueco": "결과는 다음과 ___.",
-            "traduccion": "El resultado es como sigue.",
-            "respuesta": "같다",
-            "alternativas": ["같다"],
-            "explicacion": "다음과 같다."
-          }
+            "oracionConHueco": "한문의 等은 오늘날 ___로 이어진다.",
+            "traduccion": "El carácter 等 llega al 등 actual.",
+            "respuesta": "등",
+            "explicacion": "La lectura sino-coreana es 등.",
+            "alternativas": ["등"]
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Herencia del 한문",
+            "reglaFormula": "reconocer 等, 之, 也, 矣 y su función",
+            "contexto": "Escribe: para traducir un clásico hay que leer el contexto, no solo los caracteres.",
+            "palabras": ["고전을", "번역하려면", "글자만이", "아니라", "문맥을", "읽어야", "한다"],
+            "oracionCorrecta": "고전을 번역하려면 글자만이 아니라 문맥을 읽어야 한다.",
+            "explicacion": "El contexto decide el valor de cada carácter."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "고전을 번역하려면 글자만 아니라 문맥을 읽어야 한다.",
+            "traduccion": "Para traducir un clásico hay que leer el contexto, no solo los caracteres.",
+            "reglaNombre": "Herencia del 한문",
+            "reglaFormula": "글자만이 아니라, con 이 enfático",
+            "correccion": "고전을 번역하려면 글자만이 아니라 문맥을 읽어야 한다.",
+            "explicacion": "La partícula 이 refuerza el contraste con 아니라."
+          },
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
-          "formality": "formal",
           "payload": {
-            "espanol": "Varias ciudades como Seúl se desarrollaron.",
-            "coreano": "서울 등 여러 도시가 발전했다.",
-            "romanizacion": "seoul deung yeoreo dosiga baljeonhaetda",
-            "pista": "등 = entre otros."
-          }
+            "espanol": "El comentario aclara el sentido de los caracteres que el tiempo oscureció.",
+            "coreano": "주석은 세월에 흐려진 글자의 뜻을 밝혀 준다.",
+            "romanizacion": "juseogeun sewore heuryeojin geuljaui tteuseul balkhyeo junda.",
+            "pista": "주석 + 밝혀 주다.",
+            "explicacion": "La nota no sustituye la lectura, la acompaña."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "고전을 번역하려면 글자만이 아니라 문맥을 읽어야 한다.",
+            "romanizacion": "gojeoneul beonyeokharyeomyeon geuljaman-i anira munmaegeul ilgeoya handa.",
+            "traduccion": "Para traducir un clásico hay que leer el contexto, no solo los caracteres."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "한문은 사라지지 않고 오늘의 언어 속에 남아 있다.",
+            "romanizacion": "hanmuneun sarajiji anko oneurui eoneo soge nama itda.",
+            "traduccion": "El chino clásico no desapareció: permanece en la lengua de hoy."
+          },
+          "orden": 13
         },
         {
           "tipo": "lectura",
-          "orden": 9,
-          "formality": "formal",
           "payload": {
-            "titulo": "El legado cultural",
-            "texto": "한국어에는 한문의 흔적이 남아 있습니다.\n예를 들어 등, 지, 야 같은 표현은 옛 문헌에서 왔습니다.\n이런 표현은 학술과 법률 문서에 쓰입니다.",
-            "traduccion": "En el coreano quedan huellas del 한문.\nPor ejemplo, expresiones como 등, 지, 야 vienen de textos antiguos.\nEstas expresiones se usan en documentos académicos y legales.",
+            "titulo": "El carácter que sobrevive",
+            "texto": "한문은 더 이상 일상의 문자는 아니다. 그러나 한국어 곳곳에 그 흔적이 남아 있다. \"등(等)\"은 오늘날 \"등\"으로 읽히며 \"etcétera\"를 뜻한다. \"지(之)\"는 관계를 표시하는 말로 남았고, \"야(也)\"는 문장을 맺는 리듬을 만든다.\n\n고전을 읽는다는 것은 글자를 아는 일만이 아니다. 문맥을 읽는 일이다. 같은 글자도 문장에 따라 다른 뜻을 가진다. 그래서 번역에는 주석이 따라붙는다. 주석은 독자의 눈을 돕는 작은 등불이다.\n\n한 연구자는 \"한문을 모르면 한국어의 절반을 모르는 것과 같다\"라고 말했다. 물론 과장이다. 그러나 어원을 알면 단어가 더 잘 보이는 것은 사실이다. \"사회\", \"문화\", \"경제\" 같은 말도 한자어의 뿌리를 가지고 있다.\n\n최근에는 한문을 가르치는 온라인 강의가 늘었다. 젊은 사람들도 관심을 보인다. 이유는 다양하다. 역사에 관심이 있어서, 한자를 외우고 싶어서, 또는 그냥 호기심 때문에.\n\n한 학생은 \"처음에는 암호 같았는데, 몇 글자를 알게 되자 갑자기 문이 열렸다\"고 말했다. 그 감각은 오래간다. 글자는 외우는 것이 아니라 알아보는 것에 가깝다.\n\n한문은 사라진 언어가 아니라, 오늘의 언어 속에 숨어 있는 기억이다. 그 기억을 읽을 줄 아는 사람은 문장을 조금 더 깊이 이해한다. 그래서 옛 글자는 여전히 말을 건다.",
+            "traduccion": "El chino clásico ya no es la escritura de la vida diaria. Sin embargo, sus huellas quedan por todas partes en el coreano. \"等\" se lee hoy como 등 y significa etcétera. \"之\" permanece como 지, que marca relación, y \"也\" crea el ritmo que cierra la frase.\n\nLeer un clásico no es solo conocer los caracteres. Es leer el contexto. Un mismo carácter puede tener sentidos distintos según la frase. Por eso la traducción lleva notas. La nota es una pequeña lámpara que ayuda a los ojos del lector.\n\nUn investigador dijo: \"Quien no conoce el chino clásico no conoce la mitad del coreano\". Claro que es una exageración. Pero es cierto que conocer la etimología hace visible la palabra. Términos como \"sociedad\", \"cultura\" y \"economía\" tienen raíz en caracteres chinos.\n\nÚltimamente aumentan los cursos en línea de chino clásico. La gente joven también muestra interés. Las razones son variadas: por interés en la historia, por querer memorizar caracteres o simplemente por curiosidad.\n\nUn estudiante dijo: \"Al principio parecía un código secreto, pero cuando aprendí unos cuantos caracteres, de repente se abrió una puerta\". Esa sensación dura. Los caracteres se parecen más a reconocer que a memorizar.\n\nEl chino clásico no es una lengua desaparecida, sino una memoria escondida en la lengua de hoy. Quien sabe leer esa memoria entiende las frases un poco más profundo. Por eso los caracteres antiguos todavía nos hablan.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué queda en el coreano?",
-                "opciones": ["Huellas del 한문", "Palabras inglesas", "Nada"],
+                "enunciado": "¿Qué significa 等?",
+                "opciones": ["Etcétera", "Solo", "Nunca"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 한문의 흔적이 남아 있습니다."
+                "explicacion": "El texto lo equipara a etcétera."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Dónde se usan esas expresiones?",
-                "opciones": ["En documentos académicos y legales", "En canciones", "En deportes"],
+                "enunciado": "¿Qué se necesita además de conocer los caracteres?",
+                "opciones": [
+                  "Leer el contexto",
+                  "Memorizar el diccionario",
+                  "Olvidar la gramática"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 학술과 법률 문서에 쓰입니다."
+                "explicacion": "Dice 문맥을 읽는 일이다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué dice el texto sobre el 한문?",
+                "opciones": [
+                  "Que sigue presente en la lengua actual",
+                  "Que desapareció por completo",
+                  "Que solo sirve para historia"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 오늘의 언어 속에 숨어 있는 기억이다."
               }
             ]
-          }
+          },
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
-          "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa la influencia del 한문.",
+            "instrucciones": "Repasa los caracteres y la lectura de clásicos.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 등?",
+                "enunciado": "¿Qué función tiene 之?",
                 "tipo": "elegir",
-                "opciones": ["Etcétera, entre otros", "Solo", "Nunca"],
-                "respuesta": "Etcétera, entre otros",
-                "explicacion": "등 = entre otros."
+                "opciones": ["Marcar relación", "Indicar número", "Negar"],
+                "respuesta": "Marcar relación",
+                "explicacion": "Se conserva en compuestos formales."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 결과는 다음과 ___",
+                "enunciado": "Completa: 한문의 等은 오늘날 ___로 이어진다.",
                 "tipo": "escribir",
-                "respuesta": "같다",
-                "explicacion": "다음과 같다."
+                "respuesta": "등",
+                "explicacion": "La lectura sino-coreana."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Varias ciudades como Seúl se desarrollaron en coreano",
-                "tipo": "escribir",
-                "respuesta": "서울 등 여러 도시가 발전했다.",
-                "explicacion": "등 = entre otros."
+                "enunciado": "¿Qué aporta 也?",
+                "tipo": "elegir",
+                "opciones": ["Cierre y ritmo", "Pregunta", "Futuro"],
+                "respuesta": "Cierre y ritmo",
+                "explicacion": "Marca el final de la frase."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la expresión de origen clásico",
+                "enunciado": "Escribe: Para traducir un clásico hay que leer el contexto.",
+                "tipo": "escribir",
+                "respuesta": "고전을 번역하려면 문맥을 읽어야 한다.",
+                "explicacion": "문맥을 읽다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 주석?",
                 "tipo": "elegir",
-                "opciones": ["이라 하였다", "그래서", "그런데"],
-                "respuesta": "이라 하였다",
-                "explicacion": "Giro 한문."
+                "opciones": ["Comentario o nota", "Título", "Índice"],
+                "respuesta": "Comentario o nota",
+                "explicacion": "Acompaña la traducción."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: El chino clásico permanece en la lengua de hoy.",
+                "tipo": "escribir",
+                "respuesta": "한문은 오늘의 언어 속에 남아 있다.",
+                "explicacion": "남아 있다."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Escribe: El texto antiguo conmueve.",
+                "tipo": "escribir",
+                "respuesta": "옛글은 마음을 울린다.",
+                "explicacion": "Recicla 옛글 de la lección anterior."
               }
             ]
-          }
+          },
+          "orden": 15
         }
       ]
     }

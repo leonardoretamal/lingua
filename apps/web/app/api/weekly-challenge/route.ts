@@ -9,6 +9,9 @@ import { withErrorHandler } from '@/lib/with-error-handler'
 
 const LIMITE_POR_MINUTO = 10
 
+export const maxDuration = 30
+export const dynamic = 'force-dynamic'
+
 export const GET = withErrorHandler(async () => {
   const sesion = await obtenerSesion()
 

@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "de-viaje-chat",
-      "titulo": "Chat: De viaje",
-      "dificultad": 2,
+      "titulo": "Chat: Planear un viaje",
+      "dificultad": 3,
       "orden": 3,
       "tipo": "chat",
       "ejercicios": [
         {
           "tipo": "conversacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "De viaje",
-            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "tema": "Planear un viaje",
+            "situacion": "Hablas con un amigo sobre un viaje que van a hacer juntos.",
             "apertura": {
-              "coreano": "내일 여행할 거예요.",
-              "romanizacion": "naeil yeohaenghal geoyeyo.",
-              "traduccion": "Mañana voy a viajar."
+              "coreano": "주말에 어디에 갈 거예요?",
+              "romanizacion": "jumare eodie gal geoyeyo?",
+              "traduccion": "¿Adónde van a ir el fin de semana?"
             },
-            "minimoIntercambios": 4
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 1
         }
       ]
     }

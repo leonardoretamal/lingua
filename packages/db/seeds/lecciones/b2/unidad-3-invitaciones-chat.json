@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Invitaciones",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Organizas una cena en tu casa. Propón el plan a tus amigos, reparte las tareas y confirma la hora y el lugar.",
             "apertura": {
-              "coreano": "이번 주말에 영화를 볼까 해요.",
-              "romanizacion": "ibeon jumare yeonghwareul bolkka haeyo",
-              "traduccion": "Estoy pensando ver una película este fin de semana."
+              "coreano": "이번 주말에 우리 집에서 저녁 먹을까요?",
+              "romanizacion": "ibeon jumare uri jibeseo jeonyeok meogeulkkayo",
+              "traduccion": "¿Comemos en mi casa este fin de semana?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

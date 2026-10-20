@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "como-moverse-llamada",
-      "titulo": "Llamada: Cómo moverse",
-      "dificultad": 2,
+      "titulo": "Llamada: Pedir un taxi",
+      "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
         {
           "tipo": "llamada",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cómo moverse",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Pedir un taxi",
+            "situacion": "Llamas a un taxi y dices adónde vas.",
             "apertura": {
-              "coreano": "버스로 가요.",
-              "romanizacion": "beoseuro gayo.",
-              "traduccion": "Voy en bus."
+              "coreano": "여보세요? 어디로 가세요?",
+              "romanizacion": "yeoboseyo? eodiro gaseyo?",
+              "traduccion": "¿Diga? ¿Adónde va?"
             },
             "minimoIntercambios": 5
-          }
+          },
+          "orden": 1
         }
       ]
     }

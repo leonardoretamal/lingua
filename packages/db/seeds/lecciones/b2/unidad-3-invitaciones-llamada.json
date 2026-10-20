@@ -15,11 +15,11 @@
           "formality": "formal",
           "payload": {
             "tema": "Invitaciones",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "situacion": "Llamas a una amiga para invitarla a una reunión. Explícale quiénes van, qué deben llevar y cómo se organizarán.",
             "apertura": {
-              "coreano": "이번 주말에 영화를 볼까 해요.",
-              "romanizacion": "ibeon jumare yeonghwareul bolkka haeyo",
-              "traduccion": "Estoy pensando ver una película este fin de semana."
+              "coreano": "여보세요, 토요일에 시간 있어요?",
+              "romanizacion": "yeoboseyo, toyoire sigani isseoyo",
+              "traduccion": "¿Hola, tienes tiempo el sábado?"
             },
             "minimoIntercambios": 5
           }

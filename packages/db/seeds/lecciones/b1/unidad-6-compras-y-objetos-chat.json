@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Compras y objetos",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "Cambiar un artículo",
+            "situacion": "Estás en una tienda y pides otro color, otra talla y explicas por qué quieres cambiarlo.",
             "apertura": {
-              "coreano": "커피 말고 차를 주세요.",
-              "romanizacion": "keopi malgo chareul juseyo",
-              "traduccion": "Deme té, no café."
+              "coreano": "이 옷을 다른 색으로 바꿀 수 있을까요?",
+              "romanizacion": "i oseul dareun saegeuro bakkul su isseulkkayo?",
+              "traduccion": "¿Puedo cambiar esta ropa por otro color?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Trabajo y rutina",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "Tu oficio y tu jornada",
+            "situacion": "Una compañera nueva te pregunta a qué te dedicas y cómo es un día normal en tu trabajo.",
             "apertura": {
-              "coreano": "회사원",
-              "romanizacion": "hoesawon",
-              "traduccion": "empleado de empresa"
+              "coreano": "안녕하세요, 어떤 일을 하세요?",
+              "romanizacion": "annyeonghaseyo, eotteon ireul haseyo?",
+              "traduccion": "Hola, ¿a qué te dedicas?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

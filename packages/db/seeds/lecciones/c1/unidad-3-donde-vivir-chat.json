@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "donde-vivir-chat",
-      "titulo": "Chat: Dónde vivir",
+      "titulo": "Chat: Vivir donde se puede descansar",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Dónde vivir",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Ruido, transporte y calidad de vida en la ciudad",
+            "situacion": "Dos compañeros de trabajo comparan sus barrios. Uno vive junto a una avenida y el otro en un callejón tranquilo.",
             "apertura": {
-              "coreano": "기다리다 못해 먼저 갔어요.",
-              "romanizacion": "gidarida motae meonjeo gasseoyo",
-              "traduccion": "De tanto esperar, me fui primero."
+              "coreano": "저는 소음 때문에 참다 못해 이사를 했어요. 그쪽 동네는 조용한가요?",
+              "romanizacion": "jeoneun soeum ttaemune chamda motae isareul haesseoyo. geujjok dongneneun joyonghangayo?",
+              "traduccion": "Por el ruido, de tanto aguantar, me mudé. ¿Tu barrio es tranquilo?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

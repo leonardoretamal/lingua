@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Diferencias culturales",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Estás en una comida con personas de varios países. Comparan costumbres sobre la mesa, la edad y el saludo. Explica las diferencias y da contexto.",
             "apertura": {
-              "coreano": "고기는 안 먹지만 생선은 먹어요.",
-              "romanizacion": "gogineun an meokjiman saengseoneun meogeoyo",
-              "traduccion": "No como carne, pero pescado sí."
+              "coreano": "여러분 나라에서는 식사할 때 어떤 예절이 있어요?",
+              "romanizacion": "yeoreobun naraseoneun siksahal ttae eotteon yejeori isseoyo",
+              "traduccion": "¿Qué etiqueta hay en sus países al comer?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

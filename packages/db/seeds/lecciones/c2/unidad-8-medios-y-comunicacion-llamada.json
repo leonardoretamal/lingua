@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "medios-y-comunicacion-llamada",
-      "titulo": "Llamada: Medios y comunicación",
+      "titulo": "Llamada: El titular ambiguo",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Medios y comunicación",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "El titular ambiguo",
+            "situacion": "Llama a un editor para revisar un titular que puede leerse de dos maneras.",
             "apertura": {
-              "coreano": "참 대단하시네요. (비꼬는 말투)",
-              "romanizacion": "cham daedanhasineyo",
-              "traduccion": "Qué admirable. (dicho con ironía)"
+              "coreano": "이 제목이 반대로 읽힐 수도 있지 않을까요?",
+              "romanizacion": "i jemogi bandaero ilkil su-do itji aneulkkayo?",
+              "traduccion": "¿No podría leerse este titular al revés?"
             },
             "minimoIntercambios": 5
           }

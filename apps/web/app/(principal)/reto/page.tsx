@@ -18,6 +18,22 @@ export const metadata: Metadata = {
   title: 'Reto semanal',
 }
 
+function nombreRespuestas(formato: 'palabras' | 'frases' | 'oraciones' | undefined): string {
+  if (formato === 'palabras') {
+    return 'palabras'
+  }
+
+  if (formato === 'frases') {
+    return 'frases cortas'
+  }
+
+  if (formato === 'oraciones') {
+    return 'oraciones'
+  }
+
+  return 'respuestas'
+}
+
 export default async function PaginaReto() {
   const sesion = await obtenerSesion()
 
@@ -31,6 +47,7 @@ export default async function PaginaReto() {
 
   const reto = await obtenerOCrearReto(sesion.user.id)
   const esDomingo = Temporal.Now.instant().toZonedDateTimeISO('UTC').dayOfWeek === 7
+  const respuestas = nombreRespuestas(reto?.formato)
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
@@ -44,7 +61,7 @@ export default async function PaginaReto() {
           </div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Reto semanal</h1>
           <p className="text-sm text-muted-foreground">
-            Cada semana practicas una regla nueva con 5 oraciones. La IA evalúa si la aplicaste
+            Cada semana practicas una regla nueva con 5 {respuestas}. La IA evalúa si la aplicaste
             bien.
           </p>
         </div>

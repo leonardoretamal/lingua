@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "el-ensayo-coreano-chat",
-      "titulo": "Chat: El ensayo coreano",
+      "titulo": "Chat: Defender una idea por escrito",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "El ensayo coreano",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Cómo se construye un ensayo y cómo se responde a la crítica",
+            "situacion": "En un taller de escritura, dos participantes comentan un ensayo. Uno cree que la crítica destruye; el otro sostiene que ayuda a mejorar.",
             "apertura": {
-              "coreano": "노력했음에도 불구하고 실패했어요.",
-              "romanizacion": "noryeokhaesseumedo bulguhago silpaehaesseoyo",
-              "traduccion": "A pesar de que me esforcé, fracasé."
+              "coreano": "비판이 많았음에도 불구하고 글을 계속 쓰는 것이 쉽지 않다고 생각해요.",
+              "romanizacion": "bipani manhasseumeudobulguhago geureul gyesok sseuneun geosi swipji anta go saenggakhaeyo",
+              "traduccion": "Creo que no es fácil seguir escribiendo a pesar de las muchas críticas."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

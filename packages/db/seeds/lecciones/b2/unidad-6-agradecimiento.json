@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "일찍 갔더라면 만났을 거예요.",
-            "romanizacion": "iljjik gatdeoramyeon mannasseul geoyeyo",
-            "traduccion": "Si hubiera ido temprano, lo habría visto.",
-            "nota": "-았/었더라면 = si hubiera.",
+            "coreano": "그때 미리 사과했더라면 오해가 커지지 않았을 거예요.",
+            "romanizacion": "geuttae miri sagwahaetdeoramyeon ohaega keojiji anasseul geoyeyo",
+            "traduccion": "Si hubiera pedido disculpas antes, el malentendido no habría crecido.",
+            "nota": "-았/었더라면 expresa arrepentimiento por algo que no ocurrió.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "공부했더라면 합격했을 텐데요.",
-            "romanizacion": "gongbuhaetdeoramyeon hapgyeokhaesseul tendeyo",
-            "traduccion": "Si hubiera estudiado, habría aprobado.",
-            "nota": "Se combina con -(으)ㄹ 텐데.",
+            "coreano": "솔직하게 이야기했더라면 친구가 화내지 않았을 텐데.",
+            "romanizacion": "soljikhage iyagihaetdeoramyeon chinguga hwanaeji anasseul tende",
+            "traduccion": "Si hubiera hablado con sinceridad, mi amigo no se habría enojado.",
+            "nota": "화내다 es enojarse; -았을 텐데 añade el lamento.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "그때 말했더라면 달라졌을 거예요.",
-            "romanizacion": "geuttae malhaetdeoramyeon dallajyeosseul geoyeyo",
-            "traduccion": "Si lo hubiera dicho entonces, habría cambiado.",
-            "nota": "Matiz de arrepentimiento.",
+            "coreano": "연락을 조금만 일찍 했더라면 기다리게 하지 않았어요.",
+            "romanizacion": "yeonrageul jogeumman iljjik haetdeoramyeon gidarige haji anasseoyo",
+            "traduccion": "Si hubiera contactado un poco antes, no lo habría hecho esperar.",
+            "nota": "일찍 es temprano; 기다리게 하다, hacer esperar.",
             "formalidad": "formal"
           }
         },
@@ -51,14 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "더 일찍 시작했더라면 좋았을 거예요.",
+            "coreano": "그날 참았더라면 싸우지 않았을 거예요.",
             "opciones": [
-              "Si hubiéramos empezado antes, habría sido mejor.",
-              "Empezamos antes y salió bien.",
-              "Empezaremos antes."
+              "Si hubiera aguantado ese día, no habríamos peleado.",
+              "Aguanté ese día y no peleamos.",
+              "No pasó nada ese día."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Pasado hipotético irreal."
+            "explicacion": "-았/었더라면 plantea una situación pasada irreal."
           }
         },
         {
@@ -66,14 +66,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "택시를 탔더라면 안 늦었을 거예요.",
+            "coreano": "제가 먼저 용서했더라면 관계가 달라졌을 거예요.",
             "opciones": [
-              "Si hubiera tomado un taxi, no habría llegado tarde.",
-              "Tomé un taxi y llegué tarde.",
-              "Tomaré un taxi."
+              "Si yo hubiera perdonado primero, la relación habría cambiado.",
+              "Perdoné primero y la relación no cambió.",
+              "No había ninguna relación."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "탔더라면 = si hubiera tomado."
+            "explicacion": "용서하다 es perdonar; 달라졌을 거예요, habría cambiado."
           }
         },
         {
@@ -84,30 +84,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "갔더라면",
-                "romanizacion": "gatdeoramyeon",
-                "espanol": "si hubiera ido"
+                "coreano": "사과",
+                "romanizacion": "sagwa",
+                "espanol": "disculpa"
               },
               {
                 "id": "p2",
-                "coreano": "공부했더라면",
-                "romanizacion": "gongbuhaetdeoramyeon",
-                "espanol": "si hubiera estudiado"
+                "coreano": "솔직하다",
+                "romanizacion": "soljikhada",
+                "espanol": "ser sincero"
               },
               {
                 "id": "p3",
-                "coreano": "말했더라면",
-                "romanizacion": "malhaetdeoramyeon",
-                "espanol": "si hubiera dicho"
+                "coreano": "용서",
+                "romanizacion": "yongseo",
+                "espanol": "perdón"
               },
               {
                 "id": "p4",
-                "coreano": "탔더라면",
-                "romanizacion": "tatdeoramyeon",
-                "espanol": "si hubiera tomado"
+                "coreano": "화내다",
+                "romanizacion": "hwanaeda",
+                "espanol": "enojarse"
               }
             ],
-            "explicacion": "Verbo en pasado + -더라면."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Arrepentimiento: -았/었더라면."
           }
         },
         {
@@ -115,94 +115,176 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "일찍 갔___ 만났을 거예요.",
-            "traduccion": "Si hubiera ido temprano, lo habría visto.",
+            "oracionConHueco": "그때 미리 사과했___ 오해가 커지지 않았을 거예요.",
+            "traduccion": "Si hubiera pedido disculpas antes, el malentendido no habría crecido.",
             "respuesta": "더라면",
             "alternativas": ["더라면"],
-            "explicacion": "갔다 + -더라면."
+            "explicacion": "사과하다 en pasado + -더라면: 사과했더라면."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Si hubiera hablado con sinceridad, mi amigo no se habría enojado.",
+            "palabras": ["솔직하게", "이야기했더라면", "친구가", "화내지", "않았을 텐데"],
+            "oracionCorrecta": "솔직하게 이야기했더라면 친구가 화내지 않았을 텐데.",
+            "explicacion": "La condición irreal va primero."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Arrepentimiento: -았/었더라면",
+            "reglaFormula": "verbo + -았/었더라면 = si hubiera (hecho)",
+            "contexto": "Decir que si hubieras llamado antes, no habrías llegado tarde",
+            "palabras": ["미리", "연락했더라면", "늦지", "않았을 거예요"],
+            "oracionCorrecta": "미리 연락했더라면 늦지 않았을 거예요.",
+            "explicacion": "연락하다 en pasado + -더라면."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "미리 사과하더라면 오해가 없었을 거예요.",
+            "traduccion": "Si hubiera pedido disculpas antes, no habría habido malentendido.",
+            "reglaNombre": "Arrepentimiento: -았/었더라면",
+            "reglaFormula": "verbo + -았/었더라면 = si hubiera (hecho)",
+            "correccion": "미리 사과했더라면 오해가 없었을 거예요.",
+            "explicacion": "Para el arrepentimiento pasado se usa -았/었더라면."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Si hubiera estudiado, habría aprobado.",
-            "coreano": "공부했더라면 합격했을 텐데요.",
-            "romanizacion": "gongbuhaetdeoramyeon hapgyeokhaesseul tendeyo",
-            "pista": "공부했다 + -더라면."
+            "espanol": "Si hubiera hablado con sinceridad, mi amigo no se habría enojado.",
+            "coreano": "솔직하게 이야기했더라면 친구가 화내지 않았을 거예요.",
+            "romanizacion": "soljikhage iyagihaetdeoramyeon chinguga hwanaeji anasseul geoyeyo",
+            "pista": "이야기하다 en pasado + -더라면."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그때 미리 사과했더라면 오해가 커지지 않았을 거예요.",
+            "romanizacion": "geuttae miri sagwahaetdeoramyeon ohaega keojiji anasseul geoyeyo",
+            "traduccion": "Si hubiera pedido disculpas antes, el malentendido no habría crecido."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Un arrepentimiento",
-            "texto": "어제 약속에 늦었어요.\n택시를 탔더라면 안 늦었을 거예요.\n더 일찍 나왔더라면 좋았을 텐데요.",
-            "traduccion": "Ayer llegué tarde a la cita.\nSi hubiera tomado un taxi, no habría llegado tarde.\nSi hubiera salido antes, habría sido mejor.",
+            "titulo": "Una disculpa pendiente",
+            "texto": "작년에 친한 친구와 크게 다퉜어요. 저는 화가 나서 연락을 모두 끊었어요. 시간이 지나고 생각해 보니 제가 먼저 오해한 부분도 있었어요. 그때 솔직하게 이야기했더라면 싸우지 않았을 거예요. 처음에는 화가 났는데 지금은 후회해요. 친구에게 먼저 사과했더라면 관계가 이렇게 멀어지지 않았을 텐데요. 오랜 고민 끝에 용서를 구하는 문자를 보냈어요. 친구는 바로 답장을 주었어요. 늦었지만 사과하길 잘했어요. 친구는 저보다 먼저 연락을 기다리고 있었다고 했어요. 우리는 그날 밤 오랫동안 이야기를 나눴어요. 서로 오해했던 부분을 하나씩 풀어 갔어요. 다시 만나기로 약속했고, 이제는 예전처럼 편하게 지내요. 그날의 대화 덕분에 우리는 서로를 더 잘 알게 됐어요.",
+            "traduccion": "El año pasado discutí gravemente con una amiga cercana. Yo estaba tan enojado que corté todo contacto. Con el tiempo, al pensarlo, me di cuenta de que yo también había malinterpretado primero. Si en ese momento hubiera hablado con sinceridad, no habríamos peleado. Al principio estaba enojado, pero ahora me arrepiento. Si le hubiera pedido disculpas primero, la relación no se habría alejado tanto. Después de mucho pensarlo, le envié un mensaje pidiendo perdón. Ella respondió de inmediato. Llegué tarde, pero hice bien en disculparme. Mi amiga me dijo que había estado esperando mi contacto. Esa noche hablamos durante mucho tiempo. Fuimos aclarando uno por uno los malentendidos. Quedamos en volver a encontrarnos y ahora nos tratamos con la misma comodidad de antes. Gracias a la conversación de ese día nos conocimos mejor.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué pasó ayer?",
-                "opciones": ["Llegó tarde a la cita", "Llegó temprano", "Canceló la cita"],
+                "enunciado": "¿Qué hizo después de la discusión?",
+                "opciones": ["Cortó todo contacto", "Llamó a su amiga", "Se disculpó de inmediato"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 약속에 늦었어요."
+                "explicacion": "Dice 연락을 모두 끊었어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué habría evitado el problema?",
-                "opciones": ["Tomar un taxi", "Caminar", "Esperar"],
+                "enunciado": "¿Qué reconoce ahora?",
+                "opciones": [
+                  "Que él también había malinterpretado primero",
+                  "Que la amiga tuvo toda la culpa",
+                  "Que no hubo discusión"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 택시를 탔더라면 안 늦었을 거예요."
+                "explicacion": "Dice 제가 먼저 오해한 부분도 있었어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cómo reaccionó la amiga al mensaje?",
+                "opciones": ["Respondió de inmediato", "No respondió", "Se enojó más"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 친구는 바로 답장을 주었어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -았/었더라면.",
+            "instrucciones": "Repasa Arrepentimiento: -았/었더라면 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 일찍 갔더라면 만났을 거예요?",
+                "enunciado": "¿Qué significa 그때 미리 사과했더라면 오해가 커지지 않았을 거예요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Si hubiera ido temprano, lo habría visto.",
-                  "Fui temprano y lo vi.",
-                  "Iré temprano."
+                  "Si hubiera pedido disculpas antes, el malentendido no habría crecido.",
+                  "Me disculpé antes y el malentendido creció.",
+                  "No hubo ningún malentendido."
                 ],
-                "respuesta": "Si hubiera ido temprano, lo habría visto.",
-                "explicacion": "Hipotético irreal."
+                "respuesta": "Si hubiera pedido disculpas antes, el malentendido no habría crecido.",
+                "explicacion": "-았/었더라면 plantea un pasado irreal."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 공부했___ 합격했을 텐데요",
+                "enunciado": "Completa: 그때 미리 사과했___ 오해가 커지지 않았을 거예요",
                 "tipo": "escribir",
                 "respuesta": "더라면",
-                "explicacion": "공부했다 + -더라면."
+                "explicacion": "사과하다 en pasado + -더라면."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Si lo hubiera dicho entonces, habría cambiado en coreano",
-                "tipo": "escribir",
-                "respuesta": "그때 말했더라면 달라졌을 거예요.",
-                "explicacion": "말했다 + -더라면."
-              },
-              {
-                "id": "q4",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "택시를 탔더라면 안 늦었을 거예요.",
-                  "택시를 타더라면 안 늦었을 거예요.",
-                  "택시를 탈더라면 안 늦었을 거예요."
+                  "미리 사과했더라면 오해가 없었을 거예요.",
+                  "미리 사과하더라면 오해가 없었을 거예요.",
+                  "미리 사과했더라면가 오해가 없었을 거예요."
                 ],
-                "respuesta": "택시를 탔더라면 안 늦었을 거예요.",
-                "explicacion": "Pasado + -더라면."
+                "respuesta": "미리 사과했더라면 오해가 없었을 거예요.",
+                "explicacion": "El arrepentimiento pasado usa -았/었더라면."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Si hubiera hablado con sinceridad, mi amigo no se habría enojado.",
+                "tipo": "escribir",
+                "respuesta": "솔직하게 이야기했더라면 친구가 화내지 않았을 거예요.",
+                "explicacion": "이야기하다 en pasado + -더라면."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 연락을 조금만 일찍 했더라면 기다리게 하지 않았어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si hubiera contactado un poco antes, no lo habría hecho esperar.",
+                  "Contacté antes y lo hice esperar.",
+                  "No lo hice esperar porque no contacté."
+                ],
+                "respuesta": "Si hubiera contactado un poco antes, no lo habría hecho esperar.",
+                "explicacion": "La condición irreal cambia el resultado pasado."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 어제 실수를 했는데 친구가 이해해 줬어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ayer cometí un error, pero mi amigo me entendió.",
+                  "Ayer mi amigo cometió un error.",
+                  "Ayer no hubo ningún error."
+                ],
+                "respuesta": "Ayer cometí un error, pero mi amigo me entendió.",
+                "explicacion": "Repaso de -는데: contexto y contraste."
               }
             ]
           }
@@ -222,10 +304,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "넘어질 뻔했어요.",
-            "romanizacion": "neomeojil ppeonhaesseoyo",
-            "traduccion": "Casi me caigo.",
-            "nota": "-ㄹ 뻔하다 = por poco.",
+            "coreano": "계단에서 넘어질 뻔했어요.",
+            "romanizacion": "gyedaneseo neomeojil ppeonhaesseoyo",
+            "traduccion": "Casi me caigo en la escalera.",
+            "nota": "-(으)ㄹ 뻔하다 indica que algo estuvo a punto de ocurrir.",
             "formalidad": "formal"
           }
         },
@@ -234,10 +316,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "버스를 놓칠 뻔했어요.",
-            "romanizacion": "beoseureul nochil ppeonhaesseoyo",
-            "traduccion": "Por poco pierdo el bus.",
-            "nota": "놓치다 = perder (el bus).",
+            "coreano": "버스를 놓칠 뻔했는데 다행히 탔어요.",
+            "romanizacion": "beoseureul nochil ppeonhaenneunde dahaenghi tasseoyo",
+            "traduccion": "Por poco pierdo el autobús, pero por suerte lo tomé.",
+            "nota": "놓치다 es perder; 다행히, por suerte.",
             "formalidad": "formal"
           }
         },
@@ -246,10 +328,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "지각할 뻔했어요.",
-            "romanizacion": "jigakhal ppeonhaesseoyo",
-            "traduccion": "Por poco llego tarde.",
-            "nota": "지각하다 = llegar tarde.",
+            "coreano": "지각할 뻔했지만 조금 일찍 도착했어요.",
+            "romanizacion": "jigakhal ppeonhaetjiman jogeum iljjik dochakhaesseoyo",
+            "traduccion": "Casi llego tarde, pero llegué un poco temprano.",
+            "nota": "지각하다 es llegar tarde; -지만 contrasta.",
             "formalidad": "formal"
           }
         },
@@ -258,10 +340,10 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "약속을 잊을 뻔했어요.",
-            "opciones": ["Casi olvidé la cita.", "Olvidé la cita.", "Recordé la cita."],
+            "coreano": "휴대폰을 잃어버릴 뻔했어요.",
+            "opciones": ["Casi pierdo el teléfono.", "Perdí el teléfono.", "Encontré el teléfono."],
             "indiceCorrecto": 0,
-            "explicacion": "-을 뻔했어요 = casi."
+            "explicacion": "잃어버리다 + -(으)ㄹ 뻔하다: casi lo pierdo."
           }
         },
         {
@@ -269,10 +351,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "돈을 잃을 뻔했어요.",
-            "opciones": ["Casi pierdo el dinero.", "Perdí el dinero.", "Encontré dinero."],
+            "coreano": "사고가 날 뻔했는데 조심해서 괜찮았어요.",
+            "opciones": [
+              "Casi hubo un accidente, pero tuve cuidado y no pasó nada.",
+              "Hubo un accidente grave.",
+              "No había ningún peligro."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "잃다 = perder."
+            "explicacion": "날 뻔했는데 indica que el accidente casi ocurre."
           }
         },
         {
@@ -283,30 +369,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "넘어질 뻔했어요",
-                "romanizacion": "neomeojil ppeonhaesseoyo",
-                "espanol": "casi me caigo"
+                "coreano": "넘어지다",
+                "romanizacion": "neomeojida",
+                "espanol": "caerse"
               },
               {
                 "id": "p2",
-                "coreano": "놓칠 뻔했어요",
-                "romanizacion": "nochil ppeonhaesseoyo",
-                "espanol": "casi lo pierdo"
+                "coreano": "놓치다",
+                "romanizacion": "nochida",
+                "espanol": "perder"
               },
               {
                 "id": "p3",
-                "coreano": "지각할 뻔했어요",
-                "romanizacion": "jigakhal ppeonhaesseoyo",
-                "espanol": "casi llego tarde"
+                "coreano": "조심하다",
+                "romanizacion": "josimhada",
+                "espanol": "tener cuidado"
               },
               {
                 "id": "p4",
-                "coreano": "잊을 뻔했어요",
-                "romanizacion": "ijeul ppeonhaesseoyo",
-                "espanol": "casi lo olvido"
+                "coreano": "사고",
+                "romanizacion": "sago",
+                "espanol": "accidente"
               }
             ],
-            "explicacion": "-(으)ㄹ 뻔하다 con resultado negativo evitado."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Casi ocurre: -(으)ㄹ 뻔하다."
           }
         },
         {
@@ -314,86 +400,180 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "버스를 놓칠 ___ 했어요.",
-            "traduccion": "Por poco pierdo el bus.",
-            "respuesta": "뻔",
-            "alternativas": ["뻔"],
-            "explicacion": "놓치다 + -(으)ㄹ 뻔하다."
+            "oracionConHueco": "계단에서 넘어___ 뻔했어요.",
+            "traduccion": "Casi me caigo en la escalera.",
+            "respuesta": "질",
+            "alternativas": ["질"],
+            "explicacion": "넘어지다 + -(으)ㄹ 뻔하다: 넘어질 뻔했어요."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Por poco pierdo el autobús, pero por suerte lo tomé.",
+            "palabras": ["버스를", "놓칠 뻔했는데", "다행히", "탔어요"],
+            "oracionCorrecta": "버스를 놓칠 뻔했는데 다행히 탔어요.",
+            "explicacion": "El incidente va antes del resultado afortunado."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Casi ocurre: -(으)ㄹ 뻔하다",
+            "reglaFormula": "verbo + -(으)ㄹ 뻔하다 = casi (pasa algo), por poco",
+            "contexto": "Decir que casi llegas tarde, pero llegaste a tiempo",
+            "palabras": ["지각할", "뻔했지만", "제시간에", "도착했어요"],
+            "oracionCorrecta": "지각할 뻔했지만 제시간에 도착했어요.",
+            "explicacion": "지각하다 + -(으)ㄹ 뻔하다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "지각하 뻔했어요.",
+            "traduccion": "Casi llego tarde.",
+            "reglaNombre": "Casi ocurre: -(으)ㄹ 뻔하다",
+            "reglaFormula": "verbo + -(으)ㄹ 뻔하다 = casi (pasa algo), por poco",
+            "correccion": "지각할 뻔했어요.",
+            "explicacion": "지각하다 termina en vocal y toma -ㄹ 뻔하다."
           }
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Por poco llego tarde.",
-            "coreano": "지각할 뻔했어요.",
-            "romanizacion": "jigakhal ppeonhaesseoyo",
-            "pista": "지각하다 + -ㄹ 뻔했어요."
+            "espanol": "Casi me caigo en la escalera.",
+            "coreano": "계단에서 넘어질 뻔했어요.",
+            "romanizacion": "gyedaneseo neomeojil ppeonhaesseoyo",
+            "pista": "넘어지다 + -(으)ㄹ 뻔하다."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "버스를 놓칠 뻔했는데 다행히 탔어요.",
+            "romanizacion": "beoseureul nochil ppeonhaenneunde dahaenghi tasseoyo",
+            "traduccion": "Por poco pierdo el autobús, pero por suerte lo tomé."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 13,
           "formality": "formal",
           "payload": {
-            "titulo": "Un día accidentado",
-            "texto": "오늘 아침에 넘어질 뻔했어요.\n그리고 버스를 놓칠 뻔했어요.\n약속을 잊을 뻔했지만 괜찮았어요.",
-            "traduccion": "Esta mañana casi me caigo.\nY por poco pierdo el bus.\nCasi olvidé la cita, pero estuvo bien.",
+            "titulo": "Un susto en la calle",
+            "texto": "어제 집에서 나오다가 계단에서 넘어질 뻔했어요. 손에 가방이 많아서 앞이 잘 보이지 않았어요. 옆에 있던 사람이 제 팔을 잡아 줘서 다행이었어요. 그 뒤로 버스를 타려고 뛰었는데 문이 닫히기 직전에 겨우 탔어요. 조금만 늦었더라면 버스를 놓칠 뻔했어요. 회사에 도착하고 나서야 가방 안에 지갑이 없는 것을 알았어요. 깜짝 놀라서 다시 버스 정류장으로 갔는데 지갑은 그대로 있었어요. 오늘은 정말 조심해야겠어요. 지갑을 찾은 뒤에는 그 사람에게 고맙다고 인사를 했어요. 집에 돌아와서 가방을 정리했어요. 앞으로는 외출할 때 가방을 꼭 확인하려고 해요. 작은 실수가 큰일로 이어질 수 있다는 것을 느꼈어요.",
+            "traduccion": "Ayer, al salir de casa, casi me caigo en la escalera. Tenía muchas bolsas en las manos y no veía bien delante. Fue una suerte que la persona de al lado me sujetara el brazo. Después corrí para tomar el autobús y lo abordé justo antes de que se cerrara la puerta. Si hubiera llegado un poco más tarde, casi lo pierdo. Solo al llegar a la oficina me di cuenta de que no tenía la cartera en la bolsa. Me asusté y volví a la parada, pero la cartera seguía allí. Hoy tengo que tener mucho cuidado. Después de encontrar la cartera, di las gracias a esa persona. Al volver a casa ordené la bolsa. En adelante revisaré siempre la bolsa antes de salir. Sentí que un pequeño descuido puede convertirse en un problema grande.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué casi le pasa en la mañana?",
-                "opciones": ["Se cae", "Pierde dinero", "Se enferma"],
+                "enunciado": "¿Qué casi le pasó en la escalera?",
+                "opciones": ["Casi se cayó", "Casi se olvidó la bolsa", "Casi perdió el autobús"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 넘어질 뻔했어요."
+                "explicacion": "Dice 계단에서 넘어질 뻔했어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué casi olvida?",
-                "opciones": ["La cita", "El bus", "Las llaves"],
+                "enunciado": "¿Quién lo ayudó?",
+                "opciones": [
+                  "La persona que estaba al lado",
+                  "El conductor del autobús",
+                  "Un compañero de trabajo"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 약속을 잊을 뻔했어요."
+                "explicacion": "Dice 옆에 있던 사람이 제 팔을 잡아 줬어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué encontró al volver a la parada?",
+                "opciones": [
+                  "La cartera seguía allí",
+                  "El autobús ya no estaba",
+                  "La cartera había desaparecido"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 지갑은 그대로 있었어요."
               }
             ]
           }
         },
         {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㄹ 뻔하다.",
+            "instrucciones": "Repasa Casi ocurre: -(으)ㄹ 뻔하다 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 넘어질 뻔했어요?",
+                "enunciado": "¿Qué significa 계단에서 넘어질 뻔했어요?",
                 "tipo": "elegir",
-                "opciones": ["Casi me caigo.", "Me caí.", "No me caí nunca."],
-                "respuesta": "Casi me caigo.",
-                "explicacion": "Por poco, pero no pasó."
+                "opciones": [
+                  "Casi me caigo en la escalera.",
+                  "Me caí en la escalera.",
+                  "Subí la escalera sin problema."
+                ],
+                "respuesta": "Casi me caigo en la escalera.",
+                "explicacion": "-(으)ㄹ 뻔하다 indica que casi ocurre."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 버스를 놓칠 ___ 했어요",
+                "enunciado": "Completa: 계단에서 넘어___ 뻔했어요",
                 "tipo": "escribir",
-                "respuesta": "뻔",
-                "explicacion": "-(으)ㄹ 뻔하다."
+                "respuesta": "질",
+                "explicacion": "넘어지다 + -(으)ㄹ 뻔하다."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Casi olvidé la cita en coreano",
-                "tipo": "escribir",
-                "respuesta": "약속을 잊을 뻔했어요.",
-                "explicacion": "잊다 + -을 뻔했어요."
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "버스를 놓칠 뻔했는데 다행히 탔어요.",
+                  "버스를 놓치 뻔했는데 다행히 탔어요.",
+                  "버스를 놓칠 뻔했는데가 다행히 탔어요."
+                ],
+                "respuesta": "버스를 놓칠 뻔했는데 다행히 탔어요.",
+                "explicacion": "놓치다 toma -ㄹ 뻔하다."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Escribe: Casi me caigo en la escalera.",
+                "tipo": "escribir",
+                "respuesta": "계단에서 넘어질 뻔했어요.",
+                "explicacion": "넘어지다 + -(으)ㄹ 뻔하다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 지각할 뻔했지만 조금 일찍 도착했어요?",
                 "tipo": "elegir",
-                "opciones": ["지각할 뻔했어요.", "지각해 뻔했어요.", "지각하을 뻔했어요."],
-                "respuesta": "지각할 뻔했어요.",
-                "explicacion": "지각하다 termina en vocal: -ㄹ 뻔하다."
+                "opciones": [
+                  "Casi llego tarde, pero llegué un poco temprano.",
+                  "Llegué tarde y no pude entrar.",
+                  "Llegué muy temprano y esperé."
+                ],
+                "respuesta": "Casi llego tarde, pero llegué un poco temprano.",
+                "explicacion": "El resultado final contradice el casi."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 조금만 늦었더라면 버스를 놓쳤을 거예요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si hubiera llegado un poco más tarde, habría perdido el autobús.",
+                  "Llegué tarde y perdí el autobús.",
+                  "No perdí el autobús porque llegué tarde."
+                ],
+                "respuesta": "Si hubiera llegado un poco más tarde, habría perdido el autobús.",
+                "explicacion": "Repaso de -았/었더라면: condición pasada irreal."
               }
             ]
           }

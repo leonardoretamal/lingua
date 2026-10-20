@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c1-ritos-1-ni-mucho-menos",
-      "titulo": "Ni mucho menos",
+      "titulo": "Una boda sin los planes previstos",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "여행은커녕 시간도 없어요.",
-            "romanizacion": "yeohaengeunkeonyeong sigando eopseoyo",
-            "traduccion": "Ni hablar de viajar, no tengo ni tiempo.",
-            "nota": "-기는커녕 niega con énfasis.",
+            "coreano": "비가 오기는커녕 하늘은 맑기만 합니다.",
+            "romanizacion": "biga ogineunkeonyeong haneureun malgiman hamnida",
+            "traduccion": "Lejos de llover, el cielo está despejado.",
+            "nota": "Registro formal. La expectativa se niega y se presenta lo contrario.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "고맙기는커녕 화를 냈어요.",
-            "romanizacion": "gomapgineunkeonyeong hwareul naesseoyo",
-            "traduccion": "Lejos de agradecer, se enojó.",
-            "nota": "Con verbos/adjetivos: -기는커녕.",
+            "coreano": "도와주기는커녕 오히려 비난했어요.",
+            "romanizacion": "dowajugineunkeonyeong ohiryeo binanhaesseoyo",
+            "traduccion": "Lejos de ayudarme, más bien me criticó.",
+            "nota": "En conversación cortés se usa -기는커녕 + 오히려 para reforzar.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "결혼식은커녕 연락도 없었어요.",
-            "romanizacion": "gyeolhonsigeunkeonyeong yeonlakdo eopseosseoyo",
-            "traduccion": "Ni hablar de la boda, no hubo ni contacto.",
-            "nota": "Con sustantivos: 은/는커녕.",
+            "coreano": "예식장이 화려하기는커녕 아주 소박했습니다.",
+            "romanizacion": "yesikjangi hwaryeohagineunkeonyeong aju sobakhaetseumnida",
+            "traduccion": "Lejos de ser lujoso, el salón de bodas era muy sencillo.",
+            "nota": "También se une a adjetivos. No se usa en imperativo.",
             "formalidad": "formal"
           }
         },
@@ -51,10 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "공부하기는커녕 놀기만 해요.",
-            "opciones": ["Ni estudia, solo juega.", "Estudia mucho.", "Juega poco."],
+            "coreano": "축하해 주기는커녕 아무 말도 하지 않았어요.",
+            "opciones": [
+              "Lejos de felicitarme, no dijo nada.",
+              "Me felicitó con mucho entusiasmo.",
+              "Me pidió disculpas."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "Niega el primer término y empeora."
+            "explicacion": "La expectativa de felicitar se niega con -기는커녕."
           }
         },
         {
@@ -62,14 +66,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "칭찬은커녕 비난만 들었어요.",
+            "coreano": "준비를 도와주기는커녕 늦게 도착했어요.",
+            "romanizacion": "junbireul dowajugineunkeonyeong neutge dochakaesseoyo",
             "opciones": [
-              "Lejos de recibir elogios, solo escuché críticas.",
-              "Recibí elogios.",
-              "Nadie habló."
+              "Lejos de ayudar con los preparativos, llegó tarde.",
+              "Ayudó mucho con los preparativos.",
+              "Llegó antes que todos."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "칭찬 = elogio, 비난 = crítica."
+            "explicacion": "Contraste entre lo esperado y lo ocurrido."
           }
         },
         {
@@ -80,30 +85,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "여행은커녕",
-                "romanizacion": "yeohaengeunkeonyeong",
-                "espanol": "ni hablar de viajar"
+                "coreano": "예식장",
+                "romanizacion": "yesikjang",
+                "espanol": "salón de bodas"
               },
               {
                 "id": "p2",
-                "coreano": "고맙기는커녕",
-                "romanizacion": "gomapgineunkeonyeong",
-                "espanol": "lejos de agradecer"
+                "coreano": "축하",
+                "romanizacion": "chukha",
+                "espanol": "felicitación"
               },
               {
                 "id": "p3",
-                "coreano": "공부하기는커녕",
-                "romanizacion": "gongbuhagineunkeonyeong",
-                "espanol": "ni estudia"
+                "coreano": "비난하다",
+                "romanizacion": "binanhada",
+                "espanol": "criticar"
               },
               {
                 "id": "p4",
-                "coreano": "칭찬은커녕",
-                "romanizacion": "chingchaneunkeonyeong",
-                "espanol": "ni elogios"
+                "coreano": "오히려",
+                "romanizacion": "ohiryeo",
+                "espanol": "más bien, al contrario"
               }
             ],
-            "explicacion": "은/는커녕 con sustantivos y -기는커녕 con verbos."
+            "explicacion": "Vocabulario para hablar de ceremonias y reacciones inesperadas."
           }
         },
         {
@@ -111,11 +116,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "여행___ 시간도 없어요.",
-            "traduccion": "Ni hablar de viajar, no tengo ni tiempo.",
-            "respuesta": "은커녕",
-            "alternativas": ["은커녕"],
-            "explicacion": "여행 termina en consonante: 은커녕."
+            "oracionConHueco": "비가 오___ 하늘은 맑기만 합니다.",
+            "traduccion": "Lejos de llover, el cielo está despejado.",
+            "respuesta": "기는커녕",
+            "alternativas": ["기는커녕"],
+            "explicacion": "오다 + -기는커녕."
           }
         },
         {
@@ -123,82 +128,159 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Lejos de agradecer, se enojó.",
-            "coreano": "고맙기는커녕 화를 냈어요.",
-            "romanizacion": "gomapgineunkeonyeong hwareul naesseoyo",
-            "pista": "고맙다 + -기는커녕."
+            "espanol": "Lejos de ayudarme, más bien me criticó.",
+            "coreano": "도와주기는커녕 오히려 비난했어요.",
+            "romanizacion": "dowajugineunkeonyeong ohiryeo binanhaesseoyo",
+            "pista": "돕다 en forma de favor + -기는커녕.",
+            "explicacion": "도와주다 + -기는커녕 refuerza la expectativa incumplida."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Ni mucho menos: -기는커녕",
+            "reglaFormula": "verbo o sustantivo + -기는커녕 = ni mucho menos, lejos de",
+            "contexto": "Cuentas que un invitado no felicitó a la novia, sino que se quejó.",
+            "palabras": ["축하해", "주기는커녕", "불평만", "했어요."],
+            "oracionCorrecta": "축하해 주기는커녕 불평만 했어요.",
+            "explicacion": "La forma -기는커녕 precede a la conducta contraria."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "도와주기커녕 오히려 비난했어요.",
+            "traduccion": "Lejos de ayudarme, más bien me criticó.",
+            "reglaNombre": "Ni mucho menos: -기는커녕",
+            "reglaFormula": "verbo o sustantivo + -기는커녕 = ni mucho menos, lejos de",
+            "correccion": "도와주기는커녕 오히려 비난했어요.",
+            "explicacion": "La forma correcta es -기는커녕, con 는."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "La ceremonia",
-            "texto": "요즘은 통과 의례가 간단해졌습니다.\n옛날에는 큰 잔치를 열었지만 지금은 그렇지 않습니다.\n바쁜 사람들은 잔치는커녕 가족과 시간도 못 보냅니다.",
-            "traduccion": "Hoy los ritos de paso se volvieron simples.\nAntes se hacía una gran fiesta, pero ahora no.\nLas personas ocupadas, ni hablar de la fiesta, no pueden pasar ni tiempo con la familia.",
+            "titulo": "La boda sencilla",
+            "texto": "지수는 작은 결혼식을 준비했습니다. 예식장을 예약하기는커녕 집 근처 공원에서 가족만 모이기로 했습니다. 처음에는 걱정이 많았습니다. 사람들이 축하해 주기는커녕 이상하게 생각할지도 모른다고 여겼습니다. 그러나 당일 날씨는 아주 좋았습니다. 비가 오기는커녕 하늘은 맑고 바람은 시원했습니다. 친구들은 화려한 선물 대신 손편지를 가져왔습니다. 부모님은 비싼 예식장이 부럽기는커녕 이런 방식이 더 좋다고 말씀하셨습니다. 식사는 동네 식당에서 준비했고, 남은 음식은 이웃과 나누었습니다. 지수는 말했습니다. 결혼식의 크기는 중요하지 않다고요. 누구와 함께하는지가 더 중요하다고요. 결혼식이 끝난 뒤 신랑과 신부는 작은 식당으로 가족을 초대했습니다. 메뉴는 많지 않았지만 음식은 정성스러웠습니다. 손님들은 선물 대신 사진을 찍고 이야기를 나누었습니다. 지수는 그날 밤 오래 웃었습니다. 화려한 예식장이 아니어도 충분히 행복할 수 있다는 것을 알았기 때문입니다. 부모님도 내년에 동생 결혼식도 이렇게 하자고 말씀하셨습니다. 비용보다 마음이 중요하다는 뜻이었습니다. 사람들은 오랫동안 그 작은 결혼식을 기억했습니다. 규모가 작다고 해서 기억도 작아지는 것은 아닙니다.",
+            "traduccion": "Jisu preparó una boda pequeña. Lejos de reservar un salón, decidió reunir solo a la familia en un parque cerca de casa. Al principio tuvo muchas preocupaciones. Pensó que, lejos de felicitarla, la gente podría considerarlo extraño. Sin embargo, el día del evento el clima fue muy bueno. Lejos de llover, el cielo estaba despejado y el viento fresco. Sus amigos trajeron cartas escritas a mano en lugar de regalos lujosos. Sus padres dijeron que, lejos de envidiar un salón caro, preferían ese estilo. La comida se preparó en un restaurante del barrio y lo que sobró se compartió con los vecinos. Jisu dijo que el tamaño de la boda no importa; importa más con quién se comparte. Cuando terminó la ceremonia, los novios invitaron a la familia a un pequeño restaurante. El menú no era amplio, pero la comida estaba hecha con cariño. Los invitados, en lugar de regalos, tomaron fotos y conversaron. Jisu rio mucho esa noche, porque entendió que se puede ser feliz sin un salón lujoso. Sus padres dijeron que el año próximo, en la boda de su hermano menor, también lo harían así: importaba más el corazón que el costo. La gente recordó durante mucho tiempo esa boda pequeña. Que sea de escala pequeña no significa que su recuerdo también lo sea.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cómo son hoy los ritos de paso?",
-                "opciones": ["Simples", "Más grandes", "No existen"],
+                "enunciado": "¿Dónde decidió celebrar Jisu?",
+                "opciones": ["En un parque cerca de casa", "En un salón lujoso", "En otro país"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 통과 의례가 간단해졌습니다."
+                "explicacion": "Dice 집 근처 공원에서 가족만 모이기로 했습니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué no pueden hacer las personas ocupadas?",
-                "opciones": ["Pasar tiempo con la familia", "Trabajar", "Dormir"],
+                "enunciado": "¿Cómo fue el clima ese día?",
+                "opciones": ["Despejado y fresco", "Lluvioso", "Nevado"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 가족과 시간도 못 보냅니다."
+                "explicacion": "Menciona 비가 오기는커녕 하늘은 맑고 바람은 시원했습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué dijo Jisu al final?",
+                "opciones": [
+                  "Que importa más con quién se comparte",
+                  "Que el salón era demasiado pequeño",
+                  "Que se arrepentía de la boda"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 누구와 함께하는지가 더 중요하다고요."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -기는커녕.",
+            "coreano": "결혼식의 크기보다 누구와 함께하는지가 더 중요합니다.",
+            "romanizacion": "gyeolhonsigui keugiboda nuguwa hamkkehalneunijiga deo jungyohamnida",
+            "traduccion": "Más que el tamaño de la boda, importa con quién se comparte."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "도와주기는커녕 오히려 비난했어요.",
+            "romanizacion": "dowajugineunkeonyeong ohiryeo binanhaesseoyo",
+            "traduccion": "Lejos de ayudarme, más bien me criticó."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Lejos de llover, el cielo está despejado.",
+            "palabras": ["비가", "오기는커녕", "하늘은", "맑기만", "합니다."],
+            "oracionCorrecta": "비가 오기는커녕 하늘은 맑기만 합니다.",
+            "explicacion": "La expectativa negada abre y el hecho contrario cierra."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Practica -기는커녕 y recicla la causa formal de la unidad anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 고맙기는커녕 화를 냈어요?",
+                "enunciado": "¿Qué significa 재개발로 인해 오래된 시장이 사라졌습니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Lejos de agradecer, se enojó.",
-                  "Agradeció y se enojó.",
-                  "No pasó nada."
+                  "Debido a la reurbanización, el mercado antiguo desapareció.",
+                  "Lejos de desaparecer, el mercado creció.",
+                  "El mercado desapareció sin causa."
                 ],
-                "respuesta": "Lejos de agradecer, se enojó.",
-                "explicacion": "Niega y empeora."
+                "respuesta": "Debido a la reurbanización, el mercado antiguo desapareció.",
+                "explicacion": "Reciclaje: (으)로 인해."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 여행___ 시간도 없어요",
+                "enunciado": "Completa: 축하해 주___ 아무 말도 하지 않았어요.",
                 "tipo": "escribir",
-                "respuesta": "은커녕",
-                "explicacion": "여행 termina en consonante."
+                "respuesta": "기는커녕",
+                "explicacion": "La forma fija es -기는커녕."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Ni estudia, solo juega en coreano",
+                "enunciado": "Escribe Lejos de ayudarme, más bien me criticó en coreano.",
                 "tipo": "escribir",
-                "respuesta": "공부하기는커녕 놀기만 해요.",
-                "explicacion": "공부하다 + -기는커녕."
+                "respuesta": "도와주기는커녕 오히려 비난했어요.",
+                "explicacion": "도와주다 + -기는커녕 + 오히려."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "칭찬은커녕 비난만 들었어요.",
-                  "칭찬이커녕 비난만 들었어요.",
-                  "칭찬을커녕 비난만 들었어요."
+                  "예식장이 화려하기는커녕 아주 소박했습니다.",
+                  "예식장이 화려하커녕 아주 소박했습니다.",
+                  "예식장이 화려하기는커녕 아주 소박하습니다."
                 ],
-                "respuesta": "칭찬은커녕 비난만 들었어요.",
-                "explicacion": "칭찬 termina en consonante: 은커녕."
+                "respuesta": "예식장이 화려하기는커녕 아주 소박했습니다.",
+                "explicacion": "La forma correcta lleva 는: -기는커녕."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa salón de bodas?",
+                "tipo": "elegir",
+                "opciones": ["예식장", "축하", "비난"],
+                "respuesta": "예식장",
+                "explicacion": "예식장 es salón de bodas; 축하 es felicitación."
               }
             ]
           }
@@ -207,7 +289,7 @@
     },
     {
       "slug": "c1-ritos-2-hasta-el-grado",
-      "titulo": "Hasta el grado de",
+      "titulo": "Una graduación que emocionó",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -218,10 +300,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "눈물이 날 정도로 웃었어요.",
-            "romanizacion": "nunmuri nal jeongdoro useosseoyo",
-            "traduccion": "Me reí hasta el punto de llorar.",
-            "nota": "-(으)ㄹ 정도로 = hasta el punto de.",
+            "coreano": "눈물이 날 정도로 감동했습니다.",
+            "romanizacion": "nunmuri nal jeongdoro gamdonghaetseumnida",
+            "traduccion": "Me emocioné hasta el punto de llorar.",
+            "nota": "Registro formal. El grado se presenta como evidencia del sentimiento.",
             "formalidad": "formal"
           }
         },
@@ -230,10 +312,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "잊을 수 없을 정도로 아름다웠어요.",
-            "romanizacion": "ijeul su eopseul jeongdoro areumdawosseoyo",
-            "traduccion": "Era tan hermosa que no se puede olvidar.",
-            "nota": "Expresa un límite notable.",
+            "coreano": "목이 쉴 정도로 노래했습니다.",
+            "romanizacion": "mogi swil jeongdoro noraehaetseumnida",
+            "traduccion": "Canté hasta quedarme afónico.",
+            "nota": "Con verbo se usa -(으)ㄹ 정도로; en conversación se oye 정도로.",
             "formalidad": "formal"
           }
         },
@@ -242,10 +324,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "말할 수 없을 정도로 기뻤어요.",
-            "romanizacion": "malhal su eopseul jeongdoro gippeosseoyo",
-            "traduccion": "Estaba tan feliz que no puedo explicarlo.",
-            "nota": "기쁘다 = alegrarse.",
+            "coreano": "모두가 놀랄 정도로 조용한 졸업식이었습니다.",
+            "romanizacion": "moduga nollal jeongdoro joyonghan joreopsigieotseumnida",
+            "traduccion": "Fue una graduación tan silenciosa que todos se sorprendieron.",
+            "nota": "También modifica adjetivos y sustantivos: 놀랄 정도로 조용한.",
             "formalidad": "formal"
           }
         },
@@ -254,14 +336,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "잠을 못 잘 정도로 바빴어요.",
+            "coreano": "모두가 울 정도로 감동적인 영상이었어요.",
             "opciones": [
-              "Estaba tan ocupado que no podía dormir.",
-              "Dormí mucho.",
-              "No estaba ocupado."
+              "Fue un video tan conmovedor que todos lloraron.",
+              "El video era aburrido.",
+              "Nadie vio el video."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "바쁘다 + -(으)ㄹ 정도로."
+            "explicacion": "울 정도로 expresa el grado de la emoción."
           }
         },
         {
@@ -269,14 +351,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "사람들이 놀랄 정도로 실력이 늘었어요.",
+            "coreano": "다리가 아플 정도로 오래 서 있었습니다.",
+            "romanizacion": "dariga apeul jeongdoro orae seo isseotseumnida",
             "opciones": [
-              "Mejoró hasta el punto de sorprender a la gente.",
-              "No mejoró nada.",
-              "La gente no se sorprendió."
+              "Estuve de pie tanto tiempo que me dolían las piernas.",
+              "Me senté porque me dolían las piernas.",
+              "Estuve de pie solo un minuto."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "놀라다 + -ㄹ 정도로."
+            "explicacion": "아프다 + -(으)ㄹ 정도로 indica el límite alcanzado."
           }
         },
         {
@@ -287,30 +370,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "날 정도로",
-                "romanizacion": "nal jeongdoro",
-                "espanol": "hasta el punto de llorar"
+                "coreano": "졸업식",
+                "romanizacion": "joreopsik",
+                "espanol": "graduación"
               },
               {
                 "id": "p2",
-                "coreano": "잊을 수 없을 정도로",
-                "romanizacion": "ijeul su eopseul jeongdoro",
-                "espanol": "hasta no poder olvidar"
+                "coreano": "감동",
+                "romanizacion": "gamdong",
+                "espanol": "emoción"
               },
               {
                 "id": "p3",
-                "coreano": "바쁠 정도로",
-                "romanizacion": "bappeul jeongdoro",
-                "espanol": "hasta estar ocupado"
+                "coreano": "목이 쉬다",
+                "romanizacion": "mogi swida",
+                "espanol": "quedarse afónico"
               },
               {
                 "id": "p4",
-                "coreano": "놀랄 정도로",
-                "romanizacion": "nollal jeongdoro",
-                "espanol": "hasta sorprenderse"
+                "coreano": "조용하다",
+                "romanizacion": "joyonghada",
+                "espanol": "estar en silencio"
               }
             ],
-            "explicacion": "-(으)ㄹ 정도로 con verbos y adjetivos."
+            "explicacion": "Palabras para describir intensidad y emociones en una ceremonia."
           }
         },
         {
@@ -318,11 +401,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "눈물이 날 ___ 웃었어요.",
-            "traduccion": "Me reí hasta el punto de llorar.",
-            "respuesta": "정도로",
-            "alternativas": ["정도로"],
-            "explicacion": "날 정도로."
+            "oracionConHueco": "눈물이 ___ 정도로 감동했습니다.",
+            "traduccion": "Me emocioné hasta el punto de llorar.",
+            "respuesta": "날",
+            "alternativas": ["날"],
+            "explicacion": "나다 + -(으)ㄹ 정도로."
           }
         },
         {
@@ -330,78 +413,163 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Era tan hermosa que no se puede olvidar.",
-            "coreano": "잊을 수 없을 정도로 아름다웠어요.",
-            "romanizacion": "ijeul su eopseul jeongdoro areumdawosseoyo",
-            "pista": "잊을 수 없다 + -(으)ㄹ 정도로."
+            "espanol": "Canté hasta quedarme afónico.",
+            "coreano": "목이 쉴 정도로 노래했습니다.",
+            "romanizacion": "mogi swil jeongdoro noraehaetseumnida",
+            "pista": "목이 쉬다 + -(으)ㄹ 정도로.",
+            "explicacion": "El grado se marca con 정도로 antes de la acción principal."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Hasta el grado de: -(으)ㄹ 정도로",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ 정도로 = hasta el punto de, tanto que",
+            "contexto": "Describes una graduación en una carta al director del colegio.",
+            "palabras": ["모두가", "놀랄", "정도로", "조용한", "졸업식이었습니다."],
+            "oracionCorrecta": "모두가 놀랄 정도로 조용한 졸업식이었습니다.",
+            "explicacion": "정도로 modifica al adjetivo 조용한."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "눈물이 나를 정도로 감동했습니다.",
+            "traduccion": "Me emocioné hasta el punto de llorar.",
+            "reglaNombre": "Hasta el grado de: -(으)ㄹ 정도로",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ 정도로 = hasta el punto de, tanto que",
+            "correccion": "눈물이 날 정도로 감동했습니다.",
+            "explicacion": "Se usa la forma atributiva -(으)ㄹ, no 나를."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "Una celebración inolvidable",
-            "texto": "제 결혼식은 정말 감동적이었습니다.\n눈물이 날 정도로 기뻤어요.\n가족들이 모두 모일 정도로 큰 행사였습니다.",
-            "traduccion": "Mi boda fue realmente conmovedora.\nMe alegré hasta el punto de llorar.\nFue un evento tan grande que se reunió toda la familia.",
+            "titulo": "La graduación de mi hermana",
+            "texto": "지난주에 여동생의 졸업식이 있었습니다. 학교 운동장에는 가족과 친구들이 가득했습니다. 여동생은 긴장한 얼굴로 단상에 올라갔습니다. 대표로 연설을 하기로 했기 때문입니다. 처음에는 목소리가 작았습니다. 그러나 곧 자신감을 찾았습니다. 친구들에게 고맙다고 말할 때는 눈물이 날 정도로 감동적이었습니다. 부모님은 손수건을 꺼내셨습니다. 저도 모르게 박수를 오래 쳤습니다. 식이 끝난 뒤에는 모두가 목이 쉴 정도로 노래했습니다. 집에 돌아오는 길에 여동생은 말했습니다. 오늘만큼은 실수할까 봐 걱정했다고요. 그래도 끝까지 해내서 기쁘다고 했습니다. 연설의 내용은 짧았습니다. 여동생은 선생님과 친구들에게 고맙다고 말했습니다. 힘들 때 함께해 준 사람들을 잊지 않겠다고도 했습니다. 그 말을 들은 친구들은 조용히 울었습니다. 식이 끝난 뒤에는 사진을 찍느라 모두가 오래 운동장에 남아 있었습니다. 부모님은 여동생을 꼭 안아 주셨습니다. 집에 돌아와서도 가족은 그날 이야기를 계속했습니다. 한 사람의 성장을 함께 축하하는 일은 생각보다 큰 힘을 줍니다. 졸업식은 끝이 아니라 새로운 시작입니다.",
+            "traduccion": "La semana pasada fue la graduación de mi hermana menor. El patio de la escuela estaba lleno de familiares y amigos. Mi hermana subió al estrado con el rostro nervioso, porque iba a dar el discurso de representante. Al principio su voz era baja, pero pronto encontró confianza. Cuando agradeció a sus amigos, fue tan conmovedor que daba ganas de llorar. Mis padres sacaron sus pañuelos. Yo también aplaudí largo tiempo sin darme cuenta. Al terminar la ceremonia, todos cantamos hasta quedarnos afónicos. De camino a casa, mi hermana dijo que solo hoy había temido equivocarse. Aun así, se alegraba de haber llegado hasta el final. El discurso fue breve. Mi hermana agradeció a sus maestros y amigos. También dijo que no olvidaría a quienes la acompañaron en los momentos difíciles. Al oírlo, sus amigos lloraron en silencio. Cuando terminó la ceremonia, todos se quedaron mucho tiempo en el patio para tomar fotos. Mis padres abrazaron fuerte a mi hermana. Ya en casa, la familia siguió hablando de ese día. Celebrar juntos el crecimiento de una persona da más fuerza de lo que se cree. La graduación no es un final, sino un nuevo comienzo.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cómo fue la boda?",
-                "opciones": ["Conmovedora", "Aburrida", "Pequeña"],
+                "enunciado": "¿Por qué subió la hermana al estrado?",
+                "opciones": [
+                  "Para dar el discurso de representante",
+                  "Para cantar una canción",
+                  "Para recoger un premio deportivo"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 감동적이었습니다."
+                "explicacion": "Dice 대표로 연설을 하기로 했기 때문입니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Hasta qué punto se alegró?",
-                "opciones": ["Hasta llorar", "Hasta reír", "Hasta gritar"],
+                "enunciado": "¿Cómo fue el momento del agradecimiento?",
+                "opciones": [
+                  "Tan conmovedor que daba ganas de llorar",
+                  "Aburrido y corto",
+                  "Confuso y sin público"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 눈물이 날 정도로 기뻤어요."
+                "explicacion": "Menciona 눈물이 날 정도로 감동적이었습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué temía la hermana?",
+                "opciones": ["Equivocarse", "No encontrar el edificio", "Perder el autobús"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 실수할까 봐 걱정했다고요."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㄹ 정도로.",
+            "coreano": "여동생은 끝까지 해내서 기쁘다고 말했습니다.",
+            "romanizacion": "yeodongsaengeun kkeutkkaji haenaeseo gippeudago malhaetseumnida",
+            "traduccion": "Mi hermana dijo que se alegraba de haber llegado hasta el final."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "모두가 놀랄 정도로 조용한 졸업식이었습니다.",
+            "romanizacion": "moduga nollal jeongdoro joyonghan joreopsigieotseumnida",
+            "traduccion": "Fue una graduación tan silenciosa que todos se sorprendieron."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Canté hasta quedarme afónico.",
+            "palabras": ["목이", "쉴", "정도로", "노래했습니다."],
+            "oracionCorrecta": "목이 쉴 정도로 노래했습니다.",
+            "explicacion": "El grado se expresa con -(으)ㄹ 정도로."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 정도로 y recicla -기는커녕.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 눈물이 날 정도로 웃었어요?",
+                "enunciado": "¿Qué significa 도와주기는커녕 오히려 비난했어요?",
                 "tipo": "elegir",
-                "opciones": ["Me reí hasta el punto de llorar.", "Lloré sin reír.", "No me reí."],
-                "respuesta": "Me reí hasta el punto de llorar.",
-                "explicacion": "Límite notable."
+                "opciones": [
+                  "Lejos de ayudarme, más bien me criticó.",
+                  "Me ayudó y luego me criticó.",
+                  "No me ayudó porque no podía."
+                ],
+                "respuesta": "Lejos de ayudarme, más bien me criticó.",
+                "explicacion": "Reciclaje: -기는커녕."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 말할 수 없을 ___ 기뻤어요",
+                "enunciado": "Completa: 다리가 아플 ___ 오래 서 있었습니다.",
                 "tipo": "escribir",
                 "respuesta": "정도로",
-                "explicacion": "-(으)ㄹ 정도로."
+                "explicacion": "Verbo o adjetivo + -(으)ㄹ 정도로."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Estaba tan ocupado que no podía dormir en coreano",
+                "enunciado": "Escribe Me emocioné hasta el punto de llorar en coreano.",
                 "tipo": "escribir",
-                "respuesta": "잠을 못 잘 정도로 바빴어요.",
-                "explicacion": "자다 + -(으)ㄹ 정도로."
+                "respuesta": "눈물이 날 정도로 감동했습니다.",
+                "explicacion": "나다 + -(으)ㄹ 정도로."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "사람들이 놀랄 정도로 실력이 늘었어요.",
-                  "사람들이 놀라을 정도로 실력이 늘었어요.",
-                  "사람들이 놀라기 정도로 실력이 늘었어요."
+                  "모두가 놀랄 정도로 조용한 졸업식이었습니다.",
+                  "모두가 놀라를 정도로 조용한 졸업식이었습니다.",
+                  "모두가 놀랄 정도로서 조용한 졸업식이었습니다."
                 ],
-                "respuesta": "사람들이 놀랄 정도로 실력이 늘었어요.",
-                "explicacion": "놀라다 + -ㄹ 정도로."
+                "respuesta": "모두가 놀랄 정도로 조용한 졸업식이었습니다.",
+                "explicacion": "La forma completa es -(으)ㄹ 정도로."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa quedarse afónico?",
+                "tipo": "elegir",
+                "opciones": ["목이 쉬다", "감동하다", "졸업하다"],
+                "respuesta": "목이 쉬다",
+                "explicacion": "목이 쉬다 es quedarse afónico."
               }
             ]
           }

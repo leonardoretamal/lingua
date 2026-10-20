@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "de-compras-llamada",
-      "titulo": "Llamada: De compras",
-      "dificultad": 2,
+      "titulo": "Llamada: Comprar por teléfono",
+      "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
         {
           "tipo": "llamada",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "De compras",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Comprar por teléfono",
+            "situacion": "Llamas a una tienda para preguntar por un producto y su precio.",
             "apertura": {
-              "coreano": "사과 두 개 주세요.",
-              "romanizacion": "sagwa du gae juseyo.",
-              "traduccion": "Deme dos manzanas."
+              "coreano": "여보세요? 이 옷 있어요?",
+              "romanizacion": "yeoboseyo? i ot isseoyo?",
+              "traduccion": "¿Diga? ¿Tiene esta ropa?"
             },
             "minimoIntercambios": 5
-          }
+          },
+          "orden": 1
         }
       ]
     }

@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Tareas de casa",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "tema": "La casa está desordenada",
+            "situacion": "Tu hermana te llama porque la casa está desordenada y necesita ayuda antes de una visita.",
             "apertura": {
-              "coreano": "지금 청소하고 있어요.",
-              "romanizacion": "jigeum cheongsohago isseoyo",
-              "traduccion": "Ahora estoy limpiando."
+              "coreano": "여보세요? 지금 집이 너무 어지러운데 좀 도와줄 수 있어요?",
+              "romanizacion": "yeoboseyo? jigeum jibi neomu eojireounde jom dowajul su isseoyo?",
+              "traduccion": "¿Hola? Ahora la casa está muy desordenada, ¿puedes ayudarme un poco?"
             },
             "minimoIntercambios": 5
           }

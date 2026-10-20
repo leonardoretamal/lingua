@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Agradecimiento y disculpas",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Le cuentas a una amiga una discusión que tuviste. Explica qué pasó, qué habrías hecho distinto y qué casi ocurrió después.",
             "apertura": {
-              "coreano": "일찍 갔더라면 만났을 거예요.",
-              "romanizacion": "iljjik gatdeoramyeon mannasseul geoyeyo",
-              "traduccion": "Si hubiera ido temprano, lo habría visto."
+              "coreano": "어제 친구와 싸웠어요.",
+              "romanizacion": "eoje chingugwa ssawosseoyo",
+              "traduccion": "Ayer peleé con un amigo."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

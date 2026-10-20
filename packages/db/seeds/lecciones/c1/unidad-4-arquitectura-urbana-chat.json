@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "arquitectura-urbana-chat",
-      "titulo": "Chat: Arquitectura urbana",
+      "titulo": "Chat: Torres, sombras y vecinos",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Arquitectura urbana",
-            "situacion": "Argumenta en coreano sobre el tema de la unidad.",
+            "tema": "Ventajas y desventajas de la arquitectura vertical en la ciudad",
+            "situacion": "En una mesa redonda sobre urbanismo, dos vecinos discuten si conviene construir más torres en el barrio.",
             "apertura": {
-              "coreano": "이 건물은 오래된 반면에 잘 관리되어 있어요.",
-              "romanizacion": "i geonmureun oraedoen banmyeone jal gwallidoeeo isseoyo",
-              "traduccion": "Este edificio es antiguo, mientras que está bien cuidado."
+              "coreano": "새 빌딩은 공간을 효율적으로 쓰는 반면에 주변 집에 햇빛을 가립니다. 어떻게 생각하세요?",
+              "romanizacion": "sae bildingeun gongganeul hyoyuljeogeuro sseuneun banmyeone jubyeon jibe haetbicheul garimnida. eotteoke saenggakaseyo?",
+              "traduccion": "El edificio nuevo usa el espacio de forma eficiente, mientras que les quita la luz solar a las casas vecinas. ¿Qué opina?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

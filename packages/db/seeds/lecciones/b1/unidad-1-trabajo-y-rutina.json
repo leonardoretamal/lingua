@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "b1-trabajo-1-mi-trabajo",
-      "titulo": "Mi trabajo",
+      "titulo": "Oficio y jornada",
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
@@ -30,7 +30,7 @@
             "coreano": "간호사",
             "romanizacion": "ganhosa",
             "traduccion": "enfermero, enfermera",
-            "nota": "사 al final suele marcar una profesión.",
+            "nota": "간호사 cuida pacientes en un hospital o en una clínica.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "요리사",
-            "romanizacion": "yorisa",
-            "traduccion": "cocinero, cocinera",
-            "nota": "요리 es cocina y 요리사 es quien cocina por profesión.",
+            "coreano": "출근하다",
+            "romanizacion": "chulgeunhada",
+            "traduccion": "ir al trabajo",
+            "nota": "Se usa para la acción de llegar al trabajo por la mañana.",
             "formalidad": "formal"
           }
         },
@@ -51,50 +51,46 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 회사원이에요.",
-            "romanizacion": "jeoneun hoesawonieyo",
-            "traduccion": "Soy empleado de empresa.",
-            "nota": "Recuerda: después de consonante se usa 이에요.",
-            "formalidad": "formal"
-          }
-        },
-        {
-          "tipo": "presentacion",
-          "orden": 5,
-          "formality": "formal",
-          "payload": {
-            "coreano": "저는 프로그램 만드는 일을 해요.",
-            "romanizacion": "jeoneun peurogeuraem mandeuneun ireul haeyo",
-            "traduccion": "Programo (mi trabajo es crear programas).",
-            "nota": "만드는 일 es el trabajo de crear: verbo + -는 + 일.",
+            "coreano": "저는 프로그램을 만드는 일을 해요.",
+            "romanizacion": "jeoneun peurogeuraemeul mandeuneun ireul haeyo",
+            "traduccion": "Mi trabajo es crear programas.",
+            "nota": "Recuerda la regla: verbo + -는 일 = el trabajo de hacer algo.",
             "formalidad": "formal"
           }
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 6,
+          "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 회사원이에요.",
-            "opciones": ["Soy empleado de empresa.", "Soy enfermera.", "Soy cocinero."],
+            "coreano": "저는 병원에서 일하는 간호사예요.",
+            "opciones": [
+              "Soy enfermera y trabajo en un hospital.",
+              "Soy médica y trabajo en una escuela.",
+              "Soy cocinera y trabajo en un restaurante."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "회사원 es empleado de empresa."
+            "explicacion": "간호사 es enfermera y 병원 es hospital."
           }
         },
         {
           "tipo": "leer-elegir",
-          "orden": 7,
+          "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 요리사예요.",
-            "opciones": ["Soy cocinero.", "Soy profesora.", "Soy médica."],
+            "coreano": "제 일은 손님을 돕는 일이에요.",
+            "opciones": [
+              "Mi trabajo es ayudar a los clientes.",
+              "Mi trabajo es cocinar para los clientes.",
+              "Mi trabajo es limpiar la oficina."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "요리사 es cocinero."
+            "explicacion": "돕는 일 es el trabajo de ayudar."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 8,
+          "orden": 7,
           "formality": "formal",
           "payload": {
             "pares": [
@@ -110,15 +106,43 @@
                 "romanizacion": "ganhosa",
                 "espanol": "enfermera"
               },
-              { "id": "p3", "coreano": "요리사", "romanizacion": "yorisa", "espanol": "cocinero" },
+              {
+                "id": "p3",
+                "coreano": "요리사",
+                "romanizacion": "yorisa",
+                "espanol": "cocinero"
+              },
               {
                 "id": "p4",
-                "coreano": "선생님",
-                "romanizacion": "seonsaengnim",
-                "espanol": "profesor"
+                "coreano": "출근하다",
+                "romanizacion": "chulgeunhada",
+                "espanol": "ir al trabajo"
+              },
+              {
+                "id": "p5",
+                "coreano": "퇴근하다",
+                "romanizacion": "toegeunhada",
+                "espanol": "salir del trabajo"
+              },
+              {
+                "id": "p6",
+                "coreano": "야근하다",
+                "romanizacion": "yageunhada",
+                "espanol": "trabajar horas extra"
               }
             ],
-            "explicacion": "Cada profesión tiene su palabra propia en coreano."
+            "explicacion": "Cada profesión tiene su palabra propia y 출근하다, 퇴근하다 y 야근하다 describen la jornada."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "제 일은 사람을 ___ 일이에요.",
+            "traduccion": "Mi trabajo es ayudar a las personas.",
+            "respuesta": "돕는",
+            "explicacion": "돕다 + -는 일: 돕는 일."
           }
         },
         {
@@ -126,33 +150,37 @@
           "orden": 9,
           "formality": "formal",
           "payload": {
-            "espanol": "Soy enfermera.",
-            "coreano": "저는 간호사예요.",
-            "romanizacion": "jeoneun ganhosayeyo",
-            "pista": "간호사 termina en vocal, así que se usa 예요."
+            "espanol": "Mi trabajo es cocinar.",
+            "coreano": "저는 요리하는 일을 해요.",
+            "romanizacion": "jeoneun yorihaneun ireul haeyo",
+            "pista": "요리하다 + -는 일.",
+            "explicacion": "요리하는 일 es el trabajo de cocinar."
           }
         },
         {
-          "tipo": "completar-hueco",
+          "tipo": "construir-oracion",
           "orden": 10,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "저는 프로그램 ___ 일을 해요.",
-            "traduccion": "Programo (hago el trabajo de crear programas).",
-            "respuesta": "만드는",
-            "alternativas": ["만드는"],
-            "explicacion": "El verbo 만들다 toma -는 antes de 일: 만드는 일."
+            "reglaNombre": "Lo que hago: -는 일",
+            "reglaFormula": "verbo + -는 + 일 = el trabajo o la actividad de hacer algo",
+            "contexto": "Explica a qué te dedicas.",
+            "palabras": ["저는", "프로그램을", "만드는", "일을", "해요"],
+            "oracionCorrecta": "저는 프로그램을 만드는 일을 해요",
+            "explicacion": "El verbo 만들다 toma -는 antes de 일."
           }
         },
         {
-          "tipo": "ordenar-palabras",
+          "tipo": "detectar-error",
           "orden": 11,
           "formality": "formal",
           "payload": {
-            "traduccion": "Soy empleado de empresa.",
-            "palabras": ["저는", "회사원이에요"],
-            "oracionCorrecta": "저는 회사원이에요",
-            "explicacion": "Primero el sujeto con 는 y después la profesión."
+            "oracionConError": "비가 오어서 우산을 가져갔어요.",
+            "traduccion": "Como llovía, llevé paraguas.",
+            "reglaNombre": "Causa y secuencia: -아서/어서",
+            "reglaFormula": "verbo + -아서/어서 = porque, y entonces",
+            "correccion": "비가 와서 우산을 가져갔어요.",
+            "explicacion": "오다 se conjuga 와서. La forma 오어서 no existe."
           }
         },
         {
@@ -160,33 +188,58 @@
           "orden": 12,
           "formality": "formal",
           "payload": {
-            "titulo": "El trabajo de Minsu",
-            "texto": "안녕하세요? 저는 민수예요.\n저는 회사원이에요. 프로그램 만드는 일을 해요.\n일이 재미있어요.",
-            "traduccion": "¿Hola? Soy Minsu.\nSoy empleado de empresa. Hago el trabajo de crear programas.\nEl trabajo es divertido.",
+            "titulo": "La jornada de Jinsu",
+            "texto": "김진수 씨는 서울에 있는 회사원이에요. 그의 일은 컴퓨터 프로그램을 만드는 일이에요. 아침 여덟 시에 집에서 나와서 지하철로 회사에 가요. 회사에서 손님과 이야기하고 프로그램을 고쳐요. 일이 많으면 저녁 늦게까지 야근해요. 그래도 주말에는 꼭 쉬어요. 토요일에는 친구와 축구를 하고 일요일에는 부모님을 만나러 가요. 진수 씨는 자기가 하는 일을 아주 좋아해요. 그는 일할 때 음악을 듣지 않아요. 손님이 오면 먼저 인사를 하고 이야기를 들어요.",
+            "traduccion": "Kim Jinsu es empleado de una empresa en Seúl. Su trabajo es crear programas de computadora. Sale de casa a las ocho de la mañana y va a la empresa en metro. En la empresa habla con los clientes y corrige programas. Cuando hay mucho trabajo, hace horas extra hasta tarde. Aun así, descansa siempre los fines de semana. El sábado juega al fútbol con un amigo y el domingo va a visitar a sus padres. Jinsu quiere mucho el trabajo que hace. No escucha música cuando trabaja. Cuando llega un cliente, primero lo saluda y escucha su historia.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cuál es el trabajo de Minsu?",
-                "opciones": ["Empleado de empresa", "Enfermero", "Cocinero"],
+                "enunciado": "¿Dónde trabaja Jinsu?",
+                "opciones": ["En una empresa de Seúl", "En un hospital", "En un restaurante"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 저는 회사원이에요."
+                "explicacion": "Dice 서울에 있는 회사원이에요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué hace en el trabajo?",
-                "opciones": ["Crear programas", "Cocinar", "Enseñar"],
+                "enunciado": "¿Qué hace cuando hay mucho trabajo?",
+                "opciones": [
+                  "Hace horas extra hasta tarde",
+                  "Se va a casa temprano",
+                  "Pide vacaciones"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 프로그램 만드는 일을 해요."
+                "explicacion": "Dice 저녁 늦게까지 야근해요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hace los fines de semana?",
+                "opciones": [
+                  "Juega al fútbol y visita a sus padres",
+                  "Trabaja en la oficina",
+                  "Viaja al extranjero"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 토요일에는 친구와 축구를 하고 일요일에는 부모님을 만나러 가요."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "pronunciar",
           "orden": 13,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa las profesiones y el trabajo.",
+            "coreano": "저는 프로그램을 만드는 일을 해요",
+            "romanizacion": "jeoneun peurogeuraemeul mandeuneun ireul haeyo",
+            "traduccion": "Mi trabajo es crear programas."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa el oficio, la jornada y la regla -는 일.",
             "preguntas": [
               {
                 "id": "q1",
@@ -194,33 +247,48 @@
                 "tipo": "elegir",
                 "opciones": ["Empleado de empresa", "Enfermera", "Cocinero"],
                 "respuesta": "Empleado de empresa",
-                "explicacion": "회사원 es empleado de empresa."
+                "explicacion": "회사원 es la persona que trabaja en una empresa."
               },
               {
                 "id": "q2",
-                "enunciado": "Escribe la palabra enfermera",
+                "enunciado": "Escribe en coreano: Mi trabajo es ayudar a las personas.",
                 "tipo": "escribir",
-                "respuesta": "간호사",
-                "explicacion": "간호사 es enfermera."
+                "respuesta": "저는 사람을 돕는 일을 해요.",
+                "explicacion": "돕다 + -는 일."
               },
               {
                 "id": "q3",
-                "enunciado": "Elige la frase que significa Programo",
+                "enunciado": "Elige la frase correcta con -는 일.",
                 "tipo": "elegir",
                 "opciones": [
-                  "저는 프로그램 만드는 일을 해요.",
-                  "저는 회사원이에요.",
-                  "저는 요리사예요."
+                  "저는 사람을 돕는 일을 해요.",
+                  "저는 사람을 돕은 일을 해요.",
+                  "저는 사람을 돕을 일을 해요."
                 ],
-                "respuesta": "저는 프로그램 만드는 일을 해요.",
-                "explicacion": "만드는 일 es el trabajo de crear."
+                "respuesta": "저는 사람을 돕는 일을 해요.",
+                "explicacion": "El presente del modificador es -는."
               },
               {
                 "id": "q4",
-                "enunciado": "Escribe Soy cocinero en coreano",
+                "enunciado": "Escribe en coreano el verbo ir al trabajo.",
                 "tipo": "escribir",
-                "respuesta": "저는 요리사예요.",
-                "explicacion": "요리사 termina en vocal, se usa 예요."
+                "respuesta": "출근하다",
+                "explicacion": "출근하다 es ir al trabajo."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 야근해요?",
+                "tipo": "elegir",
+                "opciones": ["Trabaja hasta tarde", "Llega temprano", "Pide un día libre"],
+                "respuesta": "Trabaja hasta tarde",
+                "explicacion": "야근 es el trabajo nocturno o las horas extra."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe en coreano: Soy enfermera.",
+                "tipo": "escribir",
+                "respuesta": "저는 간호사예요.",
+                "explicacion": "간호사 termina en vocal: 예요."
               }
             ]
           }
@@ -229,7 +297,7 @@
     },
     {
       "slug": "b1-trabajo-2-lo-que-no-soy",
-      "titulo": "Lo que no soy",
+      "titulo": "No es mi oficio",
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
@@ -243,7 +311,7 @@
             "coreano": "의사",
             "romanizacion": "uisa",
             "traduccion": "médico, médica",
-            "nota": "Ojo: se escribe con el diptongo 의.",
+            "nota": "Se escribe con el diptongo 의 y no se confunde con 이사.",
             "formalidad": "formal"
           }
         },
@@ -255,7 +323,7 @@
             "coreano": "저는 의사가 아니에요.",
             "romanizacion": "jeoneun uisaga anieyo",
             "traduccion": "No soy médico.",
-            "nota": "의사 termina en vocal, así que la partícula es 가.",
+            "nota": "의사 termina en vocal, por eso se usa 가 아니에요.",
             "formalidad": "formal"
           }
         },
@@ -264,38 +332,58 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "이건 제 가방이 아니에요.",
-            "romanizacion": "igeon je gabangi anieyo",
-            "traduccion": "Este no es mi bolso.",
-            "nota": "가방 termina en consonante, así que la partícula es 이.",
+            "coreano": "이 가방은 제 것이 아니에요.",
+            "romanizacion": "i gabangeun je geosi anieyo",
+            "traduccion": "Este bolso no es mío.",
+            "nota": "것 significa cosa: 제 것이 아니에요 = no es mío.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "제 전공은 의학이 아니에요.",
+            "romanizacion": "je jeongongeun uihagi anieyo",
+            "traduccion": "Mi especialidad no es medicina.",
+            "nota": "의학 termina en consonante: 이 아니에요. Recuerda: 저는 사람을 돕는 일을 해요.",
             "formalidad": "formal"
           }
         },
         {
           "tipo": "escuchar-elegir",
-          "orden": 4,
+          "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 의사가 아니에요.",
-            "opciones": ["No soy médico.", "Soy médico.", "No soy enfermera."],
+            "coreano": "저는 변호사가 아니에요. 학생이에요.",
+            "opciones": [
+              "No soy abogado. Soy estudiante.",
+              "Soy abogado y estudiante.",
+              "No soy estudiante. Soy abogado."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "아니다 es el negativo de 이다."
+            "explicacion": "변호사 es abogado y 학생 es estudiante."
           }
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "학생이 아니에요.",
-            "opciones": ["No soy estudiante.", "Soy estudiante.", "No soy profesor."],
+            "coreano": "이건 제 책임이 아니에요.",
+            "opciones": [
+              "Esto no es mi responsabilidad.",
+              "Esto es mi responsabilidad.",
+              "Esta es mi oficina."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "학생 termina en consonante: 학생이 아니에요."
+            "explicacion": "책임 es responsabilidad."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 7,
           "formality": "formal",
           "payload": {
             "pares": [
@@ -303,39 +391,28 @@
                 "id": "p1",
                 "coreano": "의사가 아니에요",
                 "romanizacion": "uisaga anieyo",
-                "espanol": "No soy médico."
+                "espanol": "No soy médico"
               },
               {
                 "id": "p2",
                 "coreano": "학생이 아니에요",
                 "romanizacion": "haksaengi anieyo",
-                "espanol": "No soy estudiante."
+                "espanol": "No soy estudiante"
               },
               {
                 "id": "p3",
                 "coreano": "제 가방이 아니에요",
                 "romanizacion": "je gabangi anieyo",
-                "espanol": "No es mi bolso."
+                "espanol": "No es mi bolso"
               },
               {
                 "id": "p4",
                 "coreano": "문제가 아니에요",
                 "romanizacion": "munjega anieyo",
-                "espanol": "No es un problema."
+                "espanol": "No es un problema"
               }
             ],
             "explicacion": "이 después de consonante y 가 después de vocal."
-          }
-        },
-        {
-          "tipo": "escribir-coreano",
-          "orden": 7,
-          "formality": "formal",
-          "payload": {
-            "espanol": "No soy profesor.",
-            "coreano": "저는 선생님이 아니에요.",
-            "romanizacion": "jeoneun seonsaengnimi anieyo",
-            "pista": "선생님 termina en consonante: 이 아니에요."
           }
         },
         {
@@ -343,53 +420,90 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "저는 학생___ 아니에요.",
-            "traduccion": "No soy estudiante.",
-            "respuesta": "이",
-            "alternativas": ["이"],
-            "explicacion": "학생 termina en consonante, así que se usa 이."
+            "oracionConHueco": "저는 의사___ 아니에요.",
+            "traduccion": "No soy médico.",
+            "respuesta": "가",
+            "explicacion": "의사 termina en vocal, así que se usa 가."
           }
         },
         {
-          "tipo": "ordenar-palabras",
+          "tipo": "escribir-coreano",
           "orden": 9,
           "formality": "formal",
           "payload": {
-            "traduccion": "No soy médico.",
-            "palabras": ["저는", "의사가", "아니에요"],
-            "oracionCorrecta": "저는 의사가 아니에요",
-            "explicacion": "El orden es sujeto, sustantivo con partícula y 아니다."
+            "espanol": "No soy estudiante.",
+            "coreano": "저는 학생이 아니에요.",
+            "romanizacion": "jeoneun haksaengi anieyo",
+            "pista": "학생 termina en consonante: 이 아니에요.",
+            "explicacion": "La negación de 이다 es 아니에요."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "No ser: N이/가 아니다",
+            "reglaFormula": "sustantivo + 이/가 + 아니다 = no soy / no es / no son",
+            "contexto": "Di que el bolso no es tuyo.",
+            "palabras": ["이건", "제", "가방이", "아니에요"],
+            "oracionCorrecta": "이건 제 가방이 아니에요",
+            "explicacion": "가방 termina en consonante: 이 아니에요."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "제 일은 사람을 돕은 일이에요.",
+            "traduccion": "Mi trabajo es ayudar a las personas.",
+            "reglaNombre": "Lo que hago: -는 일",
+            "reglaFormula": "verbo + -는 + 일 = el trabajo o la actividad de hacer algo",
+            "correccion": "제 일은 사람을 돕는 일이에요.",
+            "explicacion": "El modificador presente es -는, no -은."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 10,
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "titulo": "No es lo que parece",
-            "texto": "저는 의사가 아니에요. 저는 간호사예요.\n이 가방은 제 것이 아니에요. 친구의 가방이에요.",
-            "traduccion": "No soy médico. Soy enfermera.\nEste bolso no es mío. Es el bolso de una amiga.",
+            "titulo": "La profesora que no es médica",
+            "texto": "저는 박하늘이에요. 저는 회사원이 아니에요. 초등학교에서 아이들을 가르치는 선생님이에요. 제 전공은 의학이 아니라 교육학이에요. 아침에는 학교에 일찍 가고 오후에는 아이들과 함께 공부해요. 제 일은 아이들이 새로운 것을 배우도록 돕는 일이에요. 가끔 힘들지만 아주 보람 있어요. 제 가방은 회사 가방이 아니고 책이 많이 들어 있는 큰 가방이에요. 제 친구는 저를 의사라고 자주 착각해요. 그래서 저는 웃으면서 의사가 아니라고 말해요. 우리는 함께 웃으면서 이야기를 나눠요.",
+            "traduccion": "Soy Park Haneul. No soy empleada de empresa. Soy maestra y enseño a niños en una escuela primaria. Mi especialidad no es medicina, sino pedagogía. Por la mañana voy temprano a la escuela y por la tarde estudio con los niños. Mi trabajo es ayudar a los niños a aprender cosas nuevas. A veces es duro, pero es muy gratificante. Mi bolso no es un bolso de oficina, sino un bolso grande con muchos libros. Mis amigos a menudo me confunden con una médica. Por eso les digo sonriendo que no soy médica. Conversamos y nos reímos juntos.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cuál es la profesión de la persona?",
-                "opciones": ["Enfermera", "Médica", "Profesora"],
+                "enunciado": "¿Cuál es la profesión de Haneul?",
+                "opciones": ["Maestra de escuela primaria", "Médica", "Empleada de empresa"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 저는 간호사예요."
+                "explicacion": "Dice 초등학교에서 아이들을 가르치는 선생님이에요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿De quién es el bolso?",
-                "opciones": ["De una amiga", "De la persona", "De un profesor"],
+                "enunciado": "¿Cuál es su especialidad?",
+                "opciones": ["Pedagogía", "Medicina", "Derecho"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 친구의 가방이에요."
+                "explicacion": "Dice 제 전공은 의학이 아니라 교육학이에요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hace cuando la confunden con una médica?",
+                "opciones": [
+                  "Les dice sonriendo que no es médica",
+                  "Se enoja",
+                  "Cambia de trabajo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 웃으면서 의사가 아니라고 말해요."
               }
             ]
           }
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
+          "orden": 13,
           "formality": "formal",
           "payload": {
             "coreano": "저는 의사가 아니에요",
@@ -399,36 +513,36 @@
         },
         {
           "tipo": "test-mixto",
-          "orden": 12,
+          "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa la negación de 이다.",
+            "instrucciones": "Repasa la negación de 이다 y el reciclaje de -는 일.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significan 저는 의사가 아니에요?",
+                "enunciado": "¿Qué significa 저는 의사가 아니에요?",
                 "tipo": "elegir",
-                "opciones": ["No soy médico.", "Soy médico.", "No soy profesora."],
+                "opciones": ["No soy médico.", "Soy médico.", "No soy enfermera."],
                 "respuesta": "No soy médico.",
-                "explicacion": "아니다 niega: no ser."
+                "explicacion": "아니다 niega la identidad."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 학생___ 아니에요",
+                "enunciado": "Completa en coreano: 학생___ 아니에요",
                 "tipo": "escribir",
                 "respuesta": "이",
                 "explicacion": "학생 termina en consonante."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe No soy estudiante en coreano",
+                "enunciado": "Escribe en coreano: No soy estudiante.",
                 "tipo": "escribir",
                 "respuesta": "저는 학생이 아니에요.",
                 "explicacion": "학생 + 이 + 아니에요."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
                   "이건 제 가방이 아니에요.",
@@ -437,6 +551,25 @@
                 ],
                 "respuesta": "이건 제 가방이 아니에요.",
                 "explicacion": "가방 termina en consonante: 이 아니에요."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 이건 제 책임이 아니에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esto no es mi responsabilidad.",
+                  "Esto es mi responsabilidad.",
+                  "Este es mi trabajo."
+                ],
+                "respuesta": "Esto no es mi responsabilidad.",
+                "explicacion": "책임 es responsabilidad."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe en coreano: No es un problema.",
+                "tipo": "escribir",
+                "respuesta": "문제가 아니에요.",
+                "explicacion": "문제 termina en vocal: 가 아니에요."
               }
             ]
           }

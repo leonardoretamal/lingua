@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "palabras-que-cambian-llamada",
-      "titulo": "Llamada: Palabras que nacen y mueren",
+      "titulo": "Llamada: La palabra que ya nadie usa",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Palabras que nacen y mueren",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "Una palabra antigua que desaparece del habla cotidiana",
+            "situacion": "Tu abuela te llama porque su nieto no entendió una palabra que ella usó. Quiere saber si debe seguir usándola.",
             "apertura": {
-              "coreano": "뉴스에 따르면 내일 비가 온다고 합니다.",
-              "romanizacion": "nyuseue ttareumyeon naeil biga ondago hamnida",
-              "traduccion": "Según las noticias, mañana lloverá."
+              "coreano": "요즘 아이들은 내가 쓰는 말을 못 알아들어. 세대에 따라 말이 이렇게 달라져도 괜찮은 걸까?",
+              "romanizacion": "yojeum aideureun naega sseuneun mareul mot aradeureo. sedaee ttara mari ireoke dallajyeodo gwaenchaneun geolkka?",
+              "traduccion": "Los niños de hoy no entienden las palabras que uso. ¿Está bien que el lenguaje cambie tanto según la generación?"
             },
             "minimoIntercambios": 5
           }

@@ -15,11 +15,11 @@
           "formality": "formal",
           "payload": {
             "tema": "Agradecimiento y disculpas",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "situacion": "Llamas a un amigo para disculparte por una cita que casi arruinaste. Cuenta qué pasó, qué habrías hecho diferente y agradece su paciencia.",
             "apertura": {
-              "coreano": "일찍 갔더라면 만났을 거예요.",
-              "romanizacion": "iljjik gatdeoramyeon mannasseul geoyeyo",
-              "traduccion": "Si hubiera ido temprano, lo habría visto."
+              "coreano": "여보세요, 어제 정말 미안해요.",
+              "romanizacion": "yeoboseyo, eoje jeongmal mianhaeyo",
+              "traduccion": "Hola, de verdad lo siento por ayer."
             },
             "minimoIntercambios": 5
           }

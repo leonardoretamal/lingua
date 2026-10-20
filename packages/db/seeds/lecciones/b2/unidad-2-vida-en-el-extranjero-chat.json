@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Vida en el extranjero",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Estás en una reunión de personas extranjeras en Seúl. Cuenta cuánto tiempo llevas en Corea, cómo te adaptaste y qué cambio hizo que te quedaras.",
             "apertura": {
-              "coreano": "한국어를 배운 지 일 년 됐어요.",
-              "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo",
-              "traduccion": "Hace un año que aprendo coreano."
+              "coreano": "한국에 온 지 얼마나 됐어요?",
+              "romanizacion": "hanguge on ji eolmana dwaesseoyo",
+              "traduccion": "¿Cuánto tiempo llevas en Corea?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

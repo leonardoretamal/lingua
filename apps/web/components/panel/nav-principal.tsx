@@ -25,6 +25,7 @@ interface EnlaceNav {
   etiqueta: string
   icono: LucideIcon
   disponible: boolean
+  visible?: boolean
 }
 
 const ENLACES: EnlaceNav[] = [
@@ -36,12 +37,13 @@ const ENLACES: EnlaceNav[] = [
   { href: '/gramatica', etiqueta: 'Gramática', icono: BookOpenIcon, disponible: true },
   { href: '/reto', etiqueta: 'Reto', icono: TrophyIcon, disponible: true },
   { href: '/estadisticas', etiqueta: 'Estadísticas', icono: BarChart3Icon, disponible: true },
-  { href: '/diario', etiqueta: 'Diario', icono: NotebookPenIcon, disponible: true },
+  { href: '/diario', etiqueta: 'Diario', icono: NotebookPenIcon, disponible: true, visible: false },
   { href: '/ajustes', etiqueta: 'Ajustes', icono: SettingsIcon, disponible: true },
 ]
 
 export function NavPrincipal() {
   const ruta = usePathname()
+  const enlacesVisibles = ENLACES.filter((enlace) => enlace.visible !== false)
 
   return (
     <>
@@ -51,7 +53,7 @@ export function NavPrincipal() {
             aria-label="Navegación principal"
             className="flex flex-1 flex-col gap-1 overflow-y-auto"
           >
-            {ENLACES.map((enlace) => {
+            {enlacesVisibles.map((enlace) => {
               const activo = ruta.startsWith(enlace.href)
 
               if (!enlace.disponible) {

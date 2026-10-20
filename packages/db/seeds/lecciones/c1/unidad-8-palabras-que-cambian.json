@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c1-palabras-1-segun",
-      "titulo": "Según",
+      "titulo": "Según el diccionario, una palabra nueva",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "뉴스에 따르면 내일 비가 온다고 합니다.",
-            "romanizacion": "nyuseue ttareumyeon naeil biga ondago hamnida",
-            "traduccion": "Según las noticias, mañana lloverá.",
-            "nota": "-에 따르면 cita una fuente.",
+            "coreano": "국립국어원에 따르면 이 단어는 1990년대에 생겼습니다.",
+            "romanizacion": "gungnipgugeowone ttareumyeon i daneoneun 1990nyeondae saenggyeotseumnida",
+            "traduccion": "Según el Instituto Nacional de la Lengua Coreana, esta palabra nació en los años noventa.",
+            "nota": "Registro formal, típico de noticias e informes. La fuente va antes de 따르면.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "조사에 따르면 신조어가 빠르게 늘고 있습니다.",
-            "romanizacion": "josae ttareumyeon sinjoeoga ppareuge neulgo itseumnida",
-            "traduccion": "Según la investigación, los neologismos aumentan rápido.",
-            "nota": "신조어 = neologismo.",
+            "coreano": "사전에 따르면 그 표현은 이제 거의 쓰이지 않습니다.",
+            "romanizacion": "sajeone ttareumyeon geu pyohyeoneun ije geoui sseuiji anseumnida",
+            "traduccion": "Según el diccionario, esa expresión ya casi no se usa.",
+            "nota": "No implica que el hablante esté de acuerdo; solo cita la fuente.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "전문가에 따르면 언어는 계속 변합니다.",
-            "romanizacion": "jeonmungae ttareumyeon eoneoneun gyesok byeonnida",
-            "traduccion": "Según los expertos, la lengua cambia continuamente.",
-            "nota": "전문가 = experto.",
+            "coreano": "전문가에 따르면 젊은 세대의 어휘가 빠르게 변하고 있습니다.",
+            "romanizacion": "jeonmungae ttareumyeon jeolmeun sedaeui eohwiga ppareuge byeonhago itseumnida",
+            "traduccion": "Según los expertos, el vocabulario de la generación joven cambia rápido.",
+            "nota": "En conversación se usa -다고 하더라 또는 -래요; 따르면 pertenece al registro escrito.",
             "formalidad": "formal"
           }
         },
@@ -51,14 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "보고서에 따르면 신조어 사용이 늘었습니다.",
+            "coreano": "신문에 따르면 그 말은 이제 사전에 실렸습니다.",
             "opciones": [
-              "Según el informe, aumentó el uso de neologismos.",
-              "El informe dice que disminuyó.",
-              "No hay informe."
+              "Según el periódico, esa palabra ya aparece en el diccionario.",
+              "El periódico dice que la palabra desapareció.",
+              "La palabra nunca existió."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "보고서 = informe."
+            "explicacion": "신문에 따르면 introduce la fuente de la información."
           }
         },
         {
@@ -66,14 +66,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "통계에 따르면 젊은 층이 신조어를 많이 씁니다.",
+            "coreano": "조사에 따르면 젊은 사람들이 줄임말을 더 자주 씁니다.",
+            "romanizacion": "josare ttareumyeon jeolmeun saramdeuri julimmareul deo jaju sseumnida",
             "opciones": [
-              "Según las estadísticas, los jóvenes usan muchos neologismos.",
-              "Los jóvenes no usan neologismos.",
-              "Las estadísticas no existen."
+              "Según el estudio, los jóvenes usan más las abreviaturas.",
+              "Según el estudio, los jóvenes no usan abreviaturas.",
+              "El estudio no habla de los jóvenes."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "통계 = estadística."
+            "explicacion": "조사에 따르면 + hallazgo."
           }
         },
         {
@@ -84,30 +85,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "뉴스에 따르면",
-                "romanizacion": "nyuseue ttareumyeon",
-                "espanol": "según las noticias"
+                "coreano": "국립국어원",
+                "romanizacion": "gungnipgugeowon",
+                "espanol": "Instituto Nacional de la Lengua Coreana"
               },
               {
                 "id": "p2",
-                "coreano": "조사에 따르면",
-                "romanizacion": "josae ttareumyeon",
-                "espanol": "según la investigación"
+                "coreano": "신조어",
+                "romanizacion": "sinjoeo",
+                "espanol": "neologismo"
               },
               {
                 "id": "p3",
-                "coreano": "전문가에 따르면",
-                "romanizacion": "jeonmungae ttareumyeon",
-                "espanol": "según los expertos"
+                "coreano": "사전",
+                "romanizacion": "sajeon",
+                "espanol": "diccionario"
               },
               {
                 "id": "p4",
-                "coreano": "통계에 따르면",
-                "romanizacion": "tonggyee ttareumyeon",
-                "espanol": "según las estadísticas"
+                "coreano": "어휘",
+                "romanizacion": "eohwi",
+                "espanol": "vocabulario"
               }
             ],
-            "explicacion": "Sustantivo + 에 따르면."
+            "explicacion": "Fuentes y conceptos para hablar del cambio léxico."
           }
         },
         {
@@ -115,11 +116,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "뉴스에 ___ 내일 비가 온다고 합니다.",
-            "traduccion": "Según las noticias, mañana lloverá.",
+            "oracionConHueco": "국립국어원에 ___ 이 단어는 1990년대에 생겼습니다.",
+            "traduccion": "Según el Instituto Nacional de la Lengua Coreana, esta palabra nació en los años noventa.",
             "respuesta": "따르면",
             "alternativas": ["따르면"],
-            "explicacion": "-에 따르면."
+            "explicacion": "Fuente + 에 따르면."
           }
         },
         {
@@ -127,82 +128,185 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Según los expertos, la lengua cambia continuamente.",
-            "coreano": "전문가에 따르면 언어는 계속 변합니다.",
-            "romanizacion": "jeonmungae ttareumyeon eoneoneun gyesok byeonnida",
-            "pista": "전문가 + 에 따르면."
+            "espanol": "Según el diccionario, esa expresión ya casi no se usa.",
+            "coreano": "사전에 따르면 그 표현은 이제 거의 쓰이지 않습니다.",
+            "romanizacion": "sajeone ttareumyeon geu pyohyeoneun ije geoui sseuiji anseumnida",
+            "pista": "사전 + 에 따르면.",
+            "explicacion": "La fuente se marca con 에 따르면."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Según: -에 따르면",
+            "reglaFormula": "sustantivo + 에 따르면 = según (lo dicho por)",
+            "contexto": "Empiezas un artículo sobre el habla juvenil con una fuente confiable.",
+            "palabras": [
+              "전문가에",
+              "따르면",
+              "젊은",
+              "세대의",
+              "어휘가",
+              "빠르게",
+              "변하고",
+              "있습니다."
+            ],
+            "oracionCorrecta": "전문가에 따르면 젊은 세대의 어휘가 빠르게 변하고 있습니다.",
+            "explicacion": "La fuente abre la oración y el hallazgo la completa."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "국립국어원을 따르면 이 단어는 1990년대에 생겼습니다.",
+            "traduccion": "Según el Instituto Nacional de la Lengua Coreana, esta palabra nació en los años noventa.",
+            "reglaNombre": "Según: -에 따르면",
+            "reglaFormula": "sustantivo + 에 따르면 = según (lo dicho por)",
+            "correccion": "국립국어원에 따르면 이 단어는 1990년대에 생겼습니다.",
+            "explicacion": "La fuente lleva 에, no 을/를, con 따르면."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "Palabras nuevas",
-            "texto": "언어는 살아 있는 유기체와 같습니다.\n통계에 따르면 매년 수많은 신조어가 생겨납니다.\n반대로 쓰이지 않게 되어 사라지는 말도 많습니다.",
-            "traduccion": "La lengua es como un organismo vivo.\nSegún las estadísticas, cada año nacen muchísimos neologismos.\nAl contrario, también hay muchas palabras que dejan de usarse y desaparecen.",
+            "titulo": "La palabra que llegó del chat",
+            "texto": "새로운 단어는 갑자기 생기지 않습니다. 사람들이 자주 쓰는 표현이 쌓이고 쌓여 어느 순간 사전에 오릅니다. 국립국어원에 따르면 최근 십 년 동안 인터넷에서 생긴 신조어 가운데 사전에 실린 것은 그리 많지 않습니다. 그러나 젊은 세대가 쓰는 줄임말은 빠르게 퍼집니다. 전문가에 따르면 이런 말은 감정을 짧게 전달하는 데 효과적입니다. 물론 모든 신조어가 오래 살아남지는 않습니다. 몇 년 뒤에는 아무도 쓰지 않는 말도 많습니다. 그래도 언어는 계속 변합니다. 사전에 따르면 오늘의 신조어가 내일의 표준어가 될 수도 있습니다. 그래서 언어를 관찰할 때는 지금의 유행만 보지 말고 시간의 흐름을 함께 봐야 합니다. 사전은 언어의 규칙을 정하는 곳이 아닙니다. 사람들이 실제로 쓰는 말을 기록하는 곳입니다. 그래서 사전에 없는 말도 오래 쓰이면 언젠가 등재될 수 있습니다. 반대로 사전에 있던 말도 쓰이지 않으면 사라집니다. 언어는 살아 있는 생물과 비슷합니다. 우리가 매일 쓰는 말이 언어의 미래를 만듭니다. 신조어를 무조건 틀렸다고 말하기보다, 왜 생겼는지 살펴보는 태도가 필요합니다.",
+            "traduccion": "Las palabras nuevas no nacen de repente. Las expresiones que la gente usa con frecuencia se acumulan y, en algún momento, entran en el diccionario. Según el Instituto Nacional de la Lengua Coreana, en los últimos diez años no son tantos los neologismos nacidos en internet que se incorporaron al diccionario. Sin embargo, las abreviaturas que usa la generación joven se extienden rápido. Según los expertos, esas palabras son eficaces para transmitir emociones brevemente. Claro que no todos los neologismos sobreviven mucho tiempo. Dentro de unos años habrá muchas palabras que nadie use. Aun así, la lengua sigue cambiando. Según el diccionario, el neologismo de hoy puede ser la palabra estándar de mañana. Por eso, al observar la lengua, no hay que mirar solo la moda actual, sino también el paso del tiempo. El diccionario no es un lugar que fija las reglas de la lengua. Es un lugar que registra las palabras que la gente usa de verdad. Por eso, una palabra que no está en el diccionario puede entrar algún día si se usa mucho tiempo. En cambio, una palabra que estaba en el diccionario desaparece si deja de usarse. La lengua se parece a un ser vivo. Las palabras que usamos cada día crean el futuro de la lengua. Más que decir que un neologismo está mal sin más, hace falta la actitud de observar por qué nació.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿A qué se compara la lengua?",
-                "opciones": ["A un organismo vivo", "A una máquina", "A un edificio"],
+                "enunciado": "¿Cómo nacen las palabras nuevas según el texto?",
+                "opciones": [
+                  "Se acumulan las expresiones de uso frecuente",
+                  "Aparecen de repente sin uso",
+                  "Las crea solo el diccionario"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 살아 있는 유기체와 같습니다."
+                "explicacion": "Dice 사람들이 자주 쓰는 표현이 쌓이고 쌓여."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué pasa cada año?",
-                "opciones": ["Nacen neologismos", "No cambia nada", "Desaparecen todas"],
+                "enunciado": "¿Qué dice el Instituto sobre los neologismos de internet?",
+                "opciones": [
+                  "No son tantos los que entraron al diccionario",
+                  "Todos entraron al diccionario",
+                  "Ninguno existe"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 신조어가 생겨납니다."
+                "explicacion": "Menciona 사전에 실린 것은 그리 많지 않습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué recomienda el texto al observar la lengua?",
+                "opciones": [
+                  "Mirar también el paso del tiempo",
+                  "Ignorar los cambios",
+                  "Usar solo palabras antiguas"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 시간의 흐름을 함께 봐야 합니다."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -에 따르면.",
+            "coreano": "언어를 관찰할 때는 시간의 흐름을 함께 봐야 합니다.",
+            "romanizacion": "eoneoreul gwanchalhal ttaeneun siganui heureumeul hamkke bwaya hamnida",
+            "traduccion": "Al observar la lengua hay que mirar también el paso del tiempo."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사전에 따르면 그 표현은 이제 거의 쓰이지 않습니다.",
+            "romanizacion": "sajeone ttareumyeon geu pyohyeoneun ije geoui sseuiji anseumnida",
+            "traduccion": "Según el diccionario, esa expresión ya casi no se usa."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Según los expertos, el vocabulario de la generación joven cambia rápido.",
+            "palabras": [
+              "전문가에",
+              "따르면",
+              "젊은",
+              "세대의",
+              "어휘가",
+              "빠르게",
+              "변하고",
+              "있습니다."
+            ],
+            "oracionCorrecta": "전문가에 따르면 젊은 세대의 어휘가 빠르게 변하고 있습니다.",
+            "explicacion": "La fuente con 에 따르면 abre la información."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Practica -에 따르면 y recicla la nominalización de la unidad anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 뉴스에 따르면 내일 비가 온다고 합니다?",
+                "enunciado": "¿Qué significa 새로운 말이 생겨남은 자연스러운 일입니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Según las noticias, mañana lloverá.",
-                  "Las noticias no hablan del clima.",
-                  "Mañana no lloverá."
+                  "Que nazcan palabras nuevas es natural.",
+                  "Las palabras nuevas son artificiales.",
+                  "Nadie crea palabras nuevas."
                 ],
-                "respuesta": "Según las noticias, mañana lloverá.",
-                "explicacion": "Cita la fuente."
+                "respuesta": "Que nazcan palabras nuevas es natural.",
+                "explicacion": "Reciclaje: nominalización -(으)ㅁ."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 조사에 ___ 신조어가 늘고 있습니다",
+                "enunciado": "Completa: 조사에 ___ 젊은 사람들이 줄임말을 더 자주 씁니다.",
                 "tipo": "escribir",
                 "respuesta": "따르면",
-                "explicacion": "-에 따르면."
+                "explicacion": "Fuente + 에 따르면."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Según los expertos, la lengua cambia en coreano",
+                "enunciado": "Escribe Según el diccionario, esa expresión ya casi no se usa en coreano.",
                 "tipo": "escribir",
-                "respuesta": "전문가에 따르면 언어는 변합니다.",
-                "explicacion": "전문가 + 에 따르면."
+                "respuesta": "사전에 따르면 그 표현은 이제 거의 쓰이지 않습니다.",
+                "explicacion": "사전에 따르면 + hallazgo."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "통계에 따르면 젊은 층이 신조어를 씁니다.",
-                  "통계를 따르면 젊은 층이 신조어를 씁니다.",
-                  "통계가 따르면 젊은 층이 신조어를 씁니다."
+                  "신문에 따르면 그 말은 이제 사전에 실렸습니다.",
+                  "신문을 따르면 그 말은 이제 사전에 실렸습니다.",
+                  "신문에 따름 그 말은 이제 사전에 실렸습니다."
                 ],
-                "respuesta": "통계에 따르면 젊은 층이 신조어를 씁니다.",
-                "explicacion": "Sustantivo + 에 따르면."
+                "respuesta": "신문에 따르면 그 말은 이제 사전에 실렸습니다.",
+                "explicacion": "La forma fija es 에 따르면."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa neologismo?",
+                "tipo": "elegir",
+                "opciones": ["신조어", "사전", "어휘"],
+                "respuesta": "신조어",
+                "explicacion": "신조어 es neologismo; 사전 es diccionario."
               }
             ]
           }
@@ -211,7 +315,7 @@
     },
     {
       "slug": "c1-palabras-2-conforme",
-      "titulo": "Conforme, a medida que",
+      "titulo": "La lengua cambia con la generación",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -222,10 +326,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "날씨에 따라 기분이 달라져요.",
-            "romanizacion": "nalssie ttara gibuni dallajyeoyo",
-            "traduccion": "Según el clima, cambia el ánimo.",
-            "nota": "-에 따라 = según, a medida que.",
+            "coreano": "세대에 따라 같은 말도 다르게 들립니다.",
+            "romanizacion": "sedaee ttara gateun maldo dareuge deullimnida",
+            "traduccion": "Según la generación, la misma palabra suena distinta.",
+            "nota": "Registro formal. 에 따라 puede indicar criterio o cambio progresivo.",
             "formalidad": "formal"
           }
         },
@@ -234,10 +338,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "시간이 지남에 따라 생각이 변했어요.",
-            "romanizacion": "sigani jiname ttara saenggagi byeonhaesseoyo",
-            "traduccion": "A medida que pasó el tiempo, cambió mi opinión.",
-            "nota": "지나다 + -ㅁ에 따라.",
+            "coreano": "시간이 지남에 따라 표현이 자연스럽게 바뀝니다.",
+            "romanizacion": "sigani jiname ttara pyohyeoni jayeonseureopge bakkwimnida",
+            "traduccion": "A medida que pasa el tiempo, las expresiones cambian de forma natural.",
+            "nota": "Con -ㅁ에 따라 se expresa progresión temporal.",
             "formalidad": "formal"
           }
         },
@@ -246,10 +350,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "규칙에 따라 행동하세요.",
-            "romanizacion": "gyuchige ttara haengdonghaseyo",
-            "traduccion": "Actúe conforme a las reglas.",
-            "nota": "Aquí significa conforme a.",
+            "coreano": "지역에 따라 발음이 조금씩 다릅니다.",
+            "romanizacion": "jiyeoge ttara bareumi jogeumssik dareumnida",
+            "traduccion": "Según la región, la pronunciación varía un poco.",
+            "nota": "No se confunde con -에 따르면, que cita una fuente.",
             "formalidad": "formal"
           }
         },
@@ -258,14 +362,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "사람에 따라 생각이 다릅니다.",
+            "coreano": "사람에 따라 좋아하는 말투가 다릅니다.",
             "opciones": [
-              "Según la persona, la opinión cambia.",
-              "Todos piensan igual.",
-              "Nadie tiene opinión."
+              "Según la persona, el tono que le gusta es distinto.",
+              "A todas las personas les gusta el mismo tono.",
+              "Nadie tiene un tono preferido."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Correspondencia con cada caso."
+            "explicacion": "사람에 따라 indica variación según el criterio."
           }
         },
         {
@@ -273,14 +377,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "시대에 따라 언어 사용이 달라집니다.",
+            "coreano": "시대에 따라 예의를 표현하는 방식도 변합니다.",
+            "romanizacion": "sidaee ttara yeuireul pyohyeonhaneun bangsikdo byeonnimnida",
             "opciones": [
-              "Según la época, cambia el uso de la lengua.",
-              "La lengua no cambia.",
-              "El uso es siempre igual."
+              "Según la época, también cambia la forma de expresar cortesía.",
+              "La cortesía nunca cambia.",
+              "La cortesía no tiene relación con la época."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "시대 = época."
+            "explicacion": "시대에 따라 expresa variación histórica."
           }
         },
         {
@@ -291,30 +396,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "날씨에 따라",
-                "romanizacion": "nalssie ttara",
-                "espanol": "según el clima"
+                "coreano": "세대",
+                "romanizacion": "sedae",
+                "espanol": "generación"
               },
               {
                 "id": "p2",
-                "coreano": "시간이 지남에 따라",
-                "romanizacion": "sigani jiname ttara",
-                "espanol": "a medida que pasa el tiempo"
+                "coreano": "표현",
+                "romanizacion": "pyohyeon",
+                "espanol": "expresión"
               },
               {
                 "id": "p3",
-                "coreano": "규칙에 따라",
-                "romanizacion": "gyuchige ttara",
-                "espanol": "conforme a las reglas"
+                "coreano": "발음",
+                "romanizacion": "bareum",
+                "espanol": "pronunciación"
               },
               {
                 "id": "p4",
-                "coreano": "시대에 따라",
-                "romanizacion": "sidaee ttara",
-                "espanol": "según la época"
+                "coreano": "변화하다",
+                "romanizacion": "byeonhwahada",
+                "espanol": "cambiar"
               }
             ],
-            "explicacion": "-에 따라 marca correspondencia o cambio."
+            "explicacion": "Conceptos para describir variación lingüística."
           }
         },
         {
@@ -322,11 +427,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "시간이 지남에 ___ 생각이 변했어요.",
-            "traduccion": "A medida que pasó el tiempo, cambió mi opinión.",
+            "oracionConHueco": "시간이 지남에 ___ 표현이 자연스럽게 바뀝니다.",
+            "traduccion": "A medida que pasa el tiempo, las expresiones cambian de forma natural.",
             "respuesta": "따라",
             "alternativas": ["따라"],
-            "explicacion": "-ㅁ에 따라."
+            "explicacion": "지나다 + -ㅁ에 따라."
           }
         },
         {
@@ -334,82 +439,159 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Según el clima, cambia el ánimo.",
-            "coreano": "날씨에 따라 기분이 달라져요.",
-            "romanizacion": "nalssie ttara gibuni dallajyeoyo",
-            "pista": "날씨 + 에 따라."
+            "espanol": "Según la generación, la misma palabra suena distinta.",
+            "coreano": "세대에 따라 같은 말도 다르게 들립니다.",
+            "romanizacion": "sedaee ttara gateun maldo dareuge deullimnida",
+            "pista": "세대 + 에 따라.",
+            "explicacion": "에 따라 marca el criterio de variación."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Conforme a, a medida que: -에 따라",
+            "reglaFormula": "sustantivo + 에 따라 = según, conforme a, a medida que",
+            "contexto": "Explicas en un informe por qué cambian las expresiones con el tiempo.",
+            "palabras": ["시간이", "지남에", "따라", "표현이", "자연스럽게", "바뀝니다."],
+            "oracionCorrecta": "시간이 지남에 따라 표현이 자연스럽게 바뀝니다.",
+            "explicacion": "La progresión temporal se marca con -ㅁ에 따라."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "시간이 지남을 따라 표현이 자연스럽게 바뀝니다.",
+            "traduccion": "A medida que pasa el tiempo, las expresiones cambian de forma natural.",
+            "reglaNombre": "Conforme a, a medida que: -에 따라",
+            "reglaFormula": "sustantivo + 에 따라 = según, conforme a, a medida que",
+            "correccion": "시간이 지남에 따라 표현이 자연스럽게 바뀝니다.",
+            "explicacion": "La forma correcta es -ㅁ에 따라, no -음을 따라."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "La lengua cambia",
-            "texto": "시대에 따라 언어 사용이 달라집니다.\n세대에 따라 같은 말도 다르게 들립니다.\n그래서 규칙에 따라 판단하기 어려울 때도 있습니다.",
-            "traduccion": "Según la época cambia el uso de la lengua.\nSegún la generación, la misma palabra se oye distinto.\nPor eso a veces es difícil juzgar conforme a las reglas.",
+            "titulo": "La misma palabra, dos generaciones",
+            "texto": "같은 말을 들어도 세대에 따라 느낌이 다릅니다. 어른들은 어떤 표현을 정중하다고 생각하지만, 젊은 사람들은 그 말이 너무 딱딱하다고 느낄 수 있습니다. 반대로 젊은 세대가 쓰는 줄임말을 어른들은 이해하기 어려워합니다. 이런 차이는 자연스러운 현상입니다. 언어는 시간이 지남에 따라 조금씩 변하기 때문입니다. 지역에 따라 발음이 다른 것도 같은 원리입니다. 중요한 것은 서로의 표현을 틀렸다고 단정하지 않는 태도입니다. 세대에 따라 말투가 달라도, 존중하는 마음은 같은 방식으로 전할 수 있습니다. 언어의 변화를 받아들이면서도 예의를 잃지 않는 것이 성숙한 의사소통입니다. 학교에서도 이런 변화가 보입니다. 선생님은 학생들이 쓰는 말을 모두 이해하지 못할 수 있습니다. 그래도 무조건 고치라고 하기보다 뜻을 물어봅니다. 학생들도 어른들이 쓰는 표현을 배우면서 예의를 익힙니다. 서로의 말을 존중하면 세대 차이는 대화의 주제가 됩니다. 갈등의 원인이 되지 않습니다. 언어는 서로를 이해하는 도구입니다. 도구를 함께 배우면 더 멀리 갈 수 있습니다.",
+            "traduccion": "Aunque se escuche la misma palabra, la sensación cambia según la generación. Los mayores pueden pensar que cierta expresión es respetuosa, mientras que los jóvenes pueden sentirla demasiado rígida. En cambio, a los mayores les cuesta entender las abreviaturas que usa la generación joven. Esa diferencia es natural, porque la lengua cambia poco a poco a medida que pasa el tiempo. Que la pronunciación varíe según la región responde al mismo principio. Lo importante es no declarar que la expresión del otro está equivocada. Aunque el tono cambie según la generación, el respeto puede transmitirse de la misma manera. Aceptar el cambio de la lengua sin perder la cortesía es una comunicación madura. En la escuela también se ve ese cambio. Puede que el maestro no entienda todas las palabras que usan los estudiantes. Aun así, en lugar de corregirlas sin más, pregunta qué significan. Los estudiantes también aprenden expresiones de los adultos y, con ellas, la cortesía. Si se respeta el habla del otro, la diferencia generacional se convierte en tema de conversación, no en causa de conflicto. La lengua es una herramienta para entenderse. Si aprendemos la herramienta juntos, podemos llegar más lejos.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué cambia según la época?",
-                "opciones": ["El uso de la lengua", "El clima", "La escritura"],
+                "enunciado": "¿Qué piensan los jóvenes de ciertas expresiones de los mayores?",
+                "opciones": ["Que son demasiado rígidas", "Que son modernas", "Que no existen"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 언어 사용이 달라집니다."
+                "explicacion": "Dice 젊은 사람들은 그 말이 너무 딱딱하다고 느낄 수 있습니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué se oye distinto según la generación?",
-                "opciones": ["La misma palabra", "Solo los números", "El alfabeto"],
+                "enunciado": "¿Por qué cambia la lengua?",
+                "opciones": ["Porque pasa el tiempo", "Porque se prohíbe", "Porque nadie la usa"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 같은 말도 다르게 들립니다."
+                "explicacion": "Menciona 시간이 지남에 따라 조금씩 변하기 때문입니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué actitud recomienda el texto?",
+                "opciones": [
+                  "Aceptar el cambio sin perder el respeto",
+                  "Corregir a todas las generaciones",
+                  "Usar solo el lenguaje antiguo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 언어의 변화를 받아들이면서도 예의를 잃지 않는 것."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -에 따라.",
+            "coreano": "언어의 변화를 받아들이면서도 예의를 잃지 않아야 합니다.",
+            "romanizacion": "eoneoui byeonyeoreul badadeurimyeonseodo yeuireul ilchi anaya hamnida",
+            "traduccion": "Hay que aceptar el cambio de la lengua sin perder la cortesía."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "세대에 따라 같은 말도 다르게 들립니다.",
+            "romanizacion": "sedaee ttara gateun maldo dareuge deullimnida",
+            "traduccion": "Según la generación, la misma palabra suena distinta."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Según la región, la pronunciación varía un poco.",
+            "palabras": ["지역에", "따라", "발음이", "조금씩", "다릅니다."],
+            "oracionCorrecta": "지역에 따라 발음이 조금씩 다릅니다.",
+            "explicacion": "에 따라 introduce el criterio de variación."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Distingue -에 따라 de -에 따르면 y recicla la fuente de la lección anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 날씨에 따라 기분이 달라져요?",
+                "enunciado": "¿Qué significa 국립국어원에 따르면 이 단어는 1990년대에 생겼습니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Según el clima, cambia el ánimo.",
-                  "El ánimo no cambia.",
-                  "El clima es siempre igual."
+                  "Según el Instituto, esta palabra nació en los años noventa.",
+                  "El Instituto cambió la palabra en los años noventa.",
+                  "La palabra no tiene fecha de origen."
                 ],
-                "respuesta": "Según el clima, cambia el ánimo.",
-                "explicacion": "Correspondencia."
+                "respuesta": "Según el Instituto, esta palabra nació en los años noventa.",
+                "explicacion": "Reciclaje: -에 따르면 cita una fuente."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 시간이 지남에 ___ 생각이 변했어요",
+                "enunciado": "Completa: 사람에 ___ 좋아하는 말투가 다릅니다.",
                 "tipo": "escribir",
                 "respuesta": "따라",
-                "explicacion": "-ㅁ에 따라."
+                "explicacion": "Criterio + 에 따라."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Actúe conforme a las reglas en coreano",
+                "enunciado": "Escribe A medida que pasa el tiempo, las expresiones cambian de forma natural en coreano.",
                 "tipo": "escribir",
-                "respuesta": "규칙에 따라 행동하세요.",
-                "explicacion": "규칙 + 에 따라."
+                "respuesta": "시간이 지남에 따라 표현이 자연스럽게 바뀝니다.",
+                "explicacion": "-ㅁ에 따라 expresa progresión."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "사람에 따라 생각이 다릅니다.",
-                  "사람을 따라 생각이 다릅니다.",
-                  "사람이 따라 생각이 다릅니다."
+                  "세대에 따라 같은 말도 다르게 들립니다.",
+                  "세대에 따름 같은 말도 다르게 들립니다.",
+                  "세대를 따라 같은 말도 다르게 들립니다."
                 ],
-                "respuesta": "사람에 따라 생각이 다릅니다.",
-                "explicacion": "-에 따라."
+                "respuesta": "세대에 따라 같은 말도 다르게 들립니다.",
+                "explicacion": "Para criterio se usa 에 따라; 따르면 cita una fuente."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa generación?",
+                "tipo": "elegir",
+                "opciones": ["세대", "표현", "발음"],
+                "respuesta": "세대",
+                "explicacion": "세대 es generación; 표현 es expresión."
               }
             ]
           }

@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Experiencias",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Cuentas a una amiga un viaje reciente. Recomienda lo que vale la pena, cuenta lo que decían y compara con la realidad.",
             "apertura": {
-              "coreano": "이 영화는 볼 만해요.",
-              "romanizacion": "i yeonghwaneun bol manhaeyo",
-              "traduccion": "Esta película vale la pena verla."
+              "coreano": "지난주에 여행 다녀왔어요.",
+              "romanizacion": "jinanjue yeohaeng danyeowasseoyo",
+              "traduccion": "La semana pasada fui de viaje."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "cambios-y-reparaciones-chat",
-      "titulo": "Chat: Cambios y reparaciones",
+      "titulo": "Chat: Reparar la bicicleta",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cambios y reparaciones",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Pedir y ofrecer ayuda",
+            "situacion": "Una persona necesita ayuda con una bicicleta y la otra ofrece ayuda.",
             "apertura": {
-              "coreano": "문을 열어 주세요.",
-              "romanizacion": "muneul yeoreo juseyo.",
-              "traduccion": "Ábrame la puerta, por favor."
+              "coreano": "자전거를 고치는 것을 도와 드릴까요?",
+              "romanizacion": "jajeongeoreul gochineun geoseul dowa deurilkkayo?",
+              "traduccion": "¿Le ayudo a reparar la bicicleta?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

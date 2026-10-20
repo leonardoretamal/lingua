@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "de-viaje-llamada",
-      "titulo": "Llamada: De viaje",
+      "titulo": "Llamada: Reservar un hotel",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
         {
           "tipo": "llamada",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "De viaje",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Reservar un hotel",
+            "situacion": "Llamas a un hotel para preguntar por una habitación.",
             "apertura": {
-              "coreano": "내일 여행할 거예요.",
-              "romanizacion": "naeil yeohaenghal geoyeyo.",
-              "traduccion": "Mañana voy a viajar."
+              "coreano": "여보세요? 무엇을 도와드릴까요?",
+              "romanizacion": "yeoboseyo? mueoseul dowadeurilkkayo?",
+              "traduccion": "¿Diga? ¿En qué puedo ayudarle?"
             },
             "minimoIntercambios": 5
-          }
+          },
+          "orden": 1
         }
       ]
     }

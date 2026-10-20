@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "registro-formal-honorificos-chat",
-      "titulo": "Chat: Registro formal y honoríficos",
+      "titulo": "Chat: La carta al maestro",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Registro formal y honoríficos",
-            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "tema": "La carta al maestro",
+            "situacion": "Pide consejo a una colega sobre cómo escribir una carta respetuosa sin sonar exagerado.",
             "apertura": {
-              "coreano": "하옵소서.",
-              "romanizacion": "haopsoseo",
-              "traduccion": "Hágase, por favor (ruego humilde y solemne)."
+              "coreano": "이 편지에서 존칭이 너무 많은 것 같지 않나요?",
+              "romanizacion": "i pyeonji-eseo jonchingi neomu maneun geot gatji annayo?",
+              "traduccion": "¿No le parece que hay demasiados honoríficos en esta carta?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

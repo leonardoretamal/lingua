@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "vida-saludable-chat",
-      "titulo": "Chat: Vida saludable",
+      "titulo": "Chat: Buenos hábitos",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Vida saludable",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Hablar de hábitos saludables",
+            "situacion": "Dos amigos comparan lo que hacen para cuidarse y lo que les cuesta.",
             "apertura": {
-              "coreano": "음악을 들으면서 운동해요.",
-              "romanizacion": "eumageul deureumyeonseo undonghaeyo.",
-              "traduccion": "Hago ejercicio mientras escucho música."
+              "coreano": "요즘 건강을 위해 뭐 해요?",
+              "romanizacion": "yojeum geongangeul wihae mwo haeyo?",
+              "traduccion": "¿Qué haces últimamente por tu salud?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

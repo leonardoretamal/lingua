@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "viaje-agradable-llamada",
-      "titulo": "Llamada: Viaje agradable",
+      "titulo": "Llamada: Reservar un viaje",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Viaje agradable",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Reservar un viaje",
+            "situacion": "Llamas a una agencia para acordar fechas y contar experiencias previas.",
             "apertura": {
-              "coreano": "내일 만나기로 했어요.",
-              "romanizacion": "naeil mannagiro haesseoyo.",
-              "traduccion": "Quedamos en vernos mañana."
+              "coreano": "여보세요. 여행 예약을 하고 싶은데요.",
+              "romanizacion": "yeoboseyo. yeohaeng yeyageul hago sipeundeyo.",
+              "traduccion": "¿Aló? Quiero reservar un viaje."
             },
             "minimoIntercambios": 5
           }

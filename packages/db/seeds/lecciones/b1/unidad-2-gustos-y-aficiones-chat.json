@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Gustos y aficiones",
-            "situacion": "Conversa con soltura sobre el tema de la unidad.",
+            "tema": "Planes y gustos del fin de semana",
+            "situacion": "Dos amigos comparan lo que les gusta hacer y eligen un plan para el sábado.",
             "apertura": {
-              "coreano": "아침에 빵이나 밥을 먹어요.",
-              "romanizacion": "achime ppangina babeul meogeoyo",
-              "traduccion": "En la mañana como pan o arroz."
+              "coreano": "주말에 뭐 하고 싶어요?",
+              "romanizacion": "jumare mwo hago sipeoyo?",
+              "traduccion": "¿Qué quieres hacer el fin de semana?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

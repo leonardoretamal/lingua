@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Compras y objetos",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "tema": "El pedido está listo",
+            "situacion": "Llamas a una tienda para preguntar si el pedido ya está listo y a qué hora puedes recogerlo.",
             "apertura": {
-              "coreano": "커피 말고 차를 주세요.",
-              "romanizacion": "keopi malgo chareul juseyo",
-              "traduccion": "Deme té, no café."
+              "coreano": "여보세요? 주문한 물건이 벌써 준비됐어요?",
+              "romanizacion": "yeoboseyo? jumunhan mulgeoni beolsseo junbidwaesseoyo?",
+              "traduccion": "¿Hola? ¿Ya está listo el pedido?"
             },
             "minimoIntercambios": 5
           }

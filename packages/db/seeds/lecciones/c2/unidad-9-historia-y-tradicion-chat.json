@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "historia-y-tradicion-chat",
-      "titulo": "Chat: Historia y tradición",
+      "titulo": "Chat: El archivo histórico",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Historia y tradición",
-            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "tema": "El archivo histórico",
+            "situacion": "Conversa con una archivista sobre un documento antiguo y su transcripción.",
             "apertura": {
-              "coreano": "내가 이 일을 하노라.",
-              "romanizacion": "naega i ireul hanora",
-              "traduccion": "Yo haré este trabajo (declaración solemne)."
+              "coreano": "이 문서의 표현이 현대어와 많이 달라서 어렵네요.",
+              "romanizacion": "i munseoui pyohyeoni hyeondaeeowa mani dallaseo eoryeopneyo.",
+              "traduccion": "Las expresiones de este documento son muy distintas del coreano moderno, así que resulta difícil."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

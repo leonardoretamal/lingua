@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "ocio-agradable-chat",
-      "titulo": "Chat: Ocio agradable",
+      "titulo": "Chat: Planes de ocio",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Ocio agradable",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Proponer un plan de ocio",
+            "situacion": "Dos amigos buscan algo divertido para el sábado y confirman los detalles.",
             "apertura": {
-              "coreano": "내일 만나는 게 어때요?",
-              "romanizacion": "naeil mannaneun ge eottaeyo?",
-              "traduccion": "¿Qué tal si nos vemos mañana?"
+              "coreano": "토요일에 뭐 하는 게 어때요?",
+              "romanizacion": "toyoire mwo haneun ge eottaeyo?",
+              "traduccion": "¿Qué tal si hacemos algo el sábado?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

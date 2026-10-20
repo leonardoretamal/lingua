@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "ironia-y-matices-chat",
-      "titulo": "Chat: Ironía y matices",
+      "titulo": "Chat: El comentario con doble filo",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Ironía y matices",
-            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "tema": "El comentario con doble filo",
+            "situacion": "Comenta con una compañera un elogio que sonó más a crítica que a halago.",
             "apertura": {
-              "coreano": "이것이야말로 진정한 우정이다.",
-              "romanizacion": "igeosiyamallo jinjeonghan ujeongida",
-              "traduccion": "Esto es precisamente la verdadera amistad."
+              "coreano": "그 칭찬, 듣고 나서 기분이 좋았어요, 나빴어요?",
+              "romanizacion": "geu chingchan, deutgo naseo gibuni joasseoyo, nappasseoyo?",
+              "traduccion": "Ese elogio, después de oírlo, ¿le sentó bien o mal?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

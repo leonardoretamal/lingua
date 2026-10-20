@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "nuevos-encuentros-chat",
-      "titulo": "Chat: Nuevos encuentros",
+      "titulo": "Chat: Una primera conversación",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Nuevos encuentros",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Conocer a una persona nueva",
+            "situacion": "En una reunión de amigos conoces a alguien y hablan de nombres, profesiones y gustos.",
             "apertura": {
-              "coreano": "제 이름은 민수라고 해요.",
-              "romanizacion": "je ireumeun minsurago haeyo.",
-              "traduccion": "Me llamo Minsu."
+              "coreano": "안녕하세요. 저는 수진이라고 해요. 이름이 뭐예요?",
+              "romanizacion": "annyeonghaseyo. jeoneun sujinirago haeyo. ireumi mwoyeyo?",
+              "traduccion": "Hola. Me llamo Sujin. ¿Cómo te llamas?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

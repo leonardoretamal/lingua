@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "cambios-y-reparaciones-llamada",
-      "titulo": "Llamada: Cambios y reparaciones",
+      "titulo": "Llamada: Coordinar una reparación",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cambios y reparaciones",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Coordinar una reparación",
+            "situacion": "Llamas a un técnico para pedir un favor y ofrecer ayuda.",
             "apertura": {
-              "coreano": "문을 열어 주세요.",
-              "romanizacion": "muneul yeoreo juseyo.",
-              "traduccion": "Ábrame la puerta, por favor."
+              "coreano": "여보세요. 세탁기가 고장 났는데요. 수리해 주실 수 있어요?",
+              "romanizacion": "yeoboseyo. setakgiga gojang nanneundeyo. surihae jusil su isseoyo?",
+              "traduccion": "¿Aló? La lavadora se averió. ¿Puede repararla?"
             },
             "minimoIntercambios": 5
           }

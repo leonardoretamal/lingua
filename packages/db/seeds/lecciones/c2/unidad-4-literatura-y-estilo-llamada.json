@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "literatura-y-estilo-llamada",
-      "titulo": "Llamada: Literatura y estilo",
+      "titulo": "Llamada: La corrección del editor",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Literatura y estilo",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "La corrección del editor",
+            "situacion": "Habla con tu editor sobre una inversión que no termina de convencer.",
             "apertura": {
-              "coreano": "반드시 성공하리라 믿습니다.",
-              "romanizacion": "bandeusi seonggongharira mitseumnida",
-              "traduccion": "Creo que ciertamente tendré éxito."
+              "coreano": "첫 문장의 도치가 너무 과한 것 같지 않으세요?",
+              "romanizacion": "cheot munjangui dochiga neomu gwahan geot gatji aneuseyo?",
+              "traduccion": "¿No le parece excesiva la inversión de la primera frase?"
             },
             "minimoIntercambios": 5
           }

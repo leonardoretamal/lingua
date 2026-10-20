@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "c1-ocio-1-no-puede-ser",
-      "titulo": "No puede ser",
+      "titulo": "El pasatiempo que no puede faltar",
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
@@ -15,10 +15,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "그 사람이 거짓말을 할 리가 없어요.",
-            "romanizacion": "geu sarami geojinmareul hal riga eopseoyo",
-            "traduccion": "No puede ser que esa persona mienta.",
-            "nota": "-(으)ㄹ 리가 없다 rechaza una posibilidad.",
+            "coreano": "사람들이 책을 전혀 읽지 않을 리가 없습니다.",
+            "romanizacion": "saramdeuri chaegeul jeonhyeo ilji aneul riga eopseumnida",
+            "traduccion": "No puede ser que la gente no lea nada en absoluto.",
+            "nota": "Registro formal escrito. La regla rechaza una posibilidad que el hablante considera absurda.",
             "formalidad": "formal"
           }
         },
@@ -27,10 +27,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "이렇게 쉬운 문제를 틀릴 리가 없어요.",
-            "romanizacion": "ireoke swiun munjereul teullil riga eopseoyo",
-            "traduccion": "No puede ser que falle un problema tan fácil.",
-            "nota": "틀리다 = equivocarse, fallar.",
+            "coreano": "종이책이 이렇게 빨리 사라질 리가 없어요.",
+            "romanizacion": "jongichaegi ireoke ppalli sarajil riga eopseoyo",
+            "traduccion": "No puede ser que el libro de papel desaparezca tan rápido.",
+            "nota": "En conversación cortés se usa 없어요; en informe o noticia, 없습니다.",
             "formalidad": "formal"
           }
         },
@@ -39,10 +39,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "여가 시간이 늘어날 리가 없어요.",
-            "romanizacion": "yeoga sigani neureonal riga eopseoyo",
-            "traduccion": "No puede ser que aumente el tiempo libre.",
-            "nota": "여가 = tiempo libre.",
+            "coreano": "젊은 세대가 독서를 완전히 포기했을 리가 없습니다.",
+            "romanizacion": "jeolmeun sedaega dokseoreul wanjeonhi pogihaesseul riga eopseumnida",
+            "traduccion": "No puede ser que la generación joven haya abandonado del todo la lectura.",
+            "nota": "Con pasado se usa -(으)ㄹ 리가 없다 sobre el hecho ya ocurrido. No admite imperativo ni propositivo.",
             "formalidad": "formal"
           }
         },
@@ -51,14 +51,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "그가 벌써 도착했을 리가 없어요.",
+            "coreano": "사람들이 취미를 잃어버렸을 리가 없어요.",
             "opciones": [
-              "Es imposible que ya haya llegado.",
-              "Seguro ya llegó.",
-              "Llegará pronto."
+              "No puede ser que la gente haya perdido sus aficiones.",
+              "La gente perdió sus aficiones.",
+              "La gente busca nuevas aficiones."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "Pasado + -(으)ㄹ 리가 없다."
+            "explicacion": "잃어버렸다 + -(으)ㄹ 리가 없다 rechaza el hecho como imposible."
           }
         },
         {
@@ -66,14 +66,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "이 영화가 재미없을 리가 없어요.",
+            "coreano": "독서실에 자리가 없을 리가 없어요.",
+            "romanizacion": "dokseosire jariga eopseul riga eopseoyo",
             "opciones": [
-              "No puede ser que esta película sea aburrida.",
-              "Esta película es aburrida.",
-              "No vi la película."
+              "No puede ser que no haya sitio en la sala de lectura.",
+              "La sala de lectura está cerrada.",
+              "Siempre hay sitio en la sala de lectura."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "재미없다 + -(으)ㄹ 리가 없다."
+            "explicacion": "Doble negación aparente: 없다 + -(으)ㄹ 리가 없다 refuerza la seguridad del hablante."
           }
         },
         {
@@ -84,30 +85,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "할 리가 없어요",
-                "romanizacion": "hal riga eopseoyo",
-                "espanol": "no puede hacerlo"
+                "coreano": "여가",
+                "romanizacion": "yeoga",
+                "espanol": "tiempo libre"
               },
               {
                 "id": "p2",
-                "coreano": "틀릴 리가 없어요",
-                "romanizacion": "teullil riga eopseoyo",
-                "espanol": "no puede fallar"
+                "coreano": "독서",
+                "romanizacion": "dokseo",
+                "espanol": "lectura"
               },
               {
                 "id": "p3",
-                "coreano": "올 리가 없어요",
-                "romanizacion": "ol riga eopseoyo",
-                "espanol": "no puede venir"
+                "coreano": "습관",
+                "romanizacion": "seupgwan",
+                "espanol": "hábito"
               },
               {
                 "id": "p4",
-                "coreano": "모를 리가 없어요",
-                "romanizacion": "moreul riga eopseoyo",
-                "espanol": "no puede no saberlo"
+                "coreano": "꾸준히",
+                "romanizacion": "kkujunhi",
+                "espanol": "de forma constante"
               }
             ],
-            "explicacion": "-(으)ㄹ 리가 없다 con cualquier verbo o adjetivo."
+            "explicacion": "La regla no cambia con el tipo de palabra: se añade a la raíz y expresa imposibilidad subjetiva."
           }
         },
         {
@@ -115,11 +116,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "그 사람이 거짓말을 할 ___ 없어요.",
-            "traduccion": "No puede ser que esa persona mienta.",
-            "respuesta": "리가",
-            "alternativas": ["리가"],
-            "explicacion": "할 리가 없다."
+            "oracionConHueco": "사람들이 책을 전혀 ___ 리가 없습니다.",
+            "traduccion": "No puede ser que la gente no lea nada en absoluto.",
+            "respuesta": "읽지 않을",
+            "alternativas": ["읽지 않을"],
+            "explicacion": "Verbo 읽다 en negación + -(으)ㄹ 리가 없다."
           }
         },
         {
@@ -127,86 +128,167 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "No puede ser que falle un problema tan fácil.",
-            "coreano": "이렇게 쉬운 문제를 틀릴 리가 없어요.",
-            "romanizacion": "ireoke swiun munjereul teullil riga eopseoyo",
-            "pista": "틀리다 + -(으)ㄹ 리가 없다."
+            "espanol": "No puede ser que el tiempo libre desaparezca por completo.",
+            "coreano": "여가가 완전히 사라질 리가 없습니다.",
+            "romanizacion": "yeogaga wanjeonhi sarajil riga eopseumnida",
+            "pista": "사라지다 + -(으)ㄹ 리가 없다.",
+            "explicacion": "사라질 = raíz 사라지 + ㄹ, porque la raíz termina en vocal."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "No puede ser que: -(으)ㄹ 리가 없다",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ 리가 없다 = no puede ser que, es imposible que",
+            "contexto": "Una amiga sostiene que nadie lee. Responde con seguridad en registro formal.",
+            "palabras": ["사람들이", "책을", "전혀", "읽지", "않을", "리가", "없습니다."],
+            "oracionCorrecta": "사람들이 책을 전혀 읽지 않을 리가 없습니다.",
+            "explicacion": "El orden natural es sujeto, objeto, negación y 리가 없다 al final."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "사람들이 책을 읽지 않을 리가 있습니다.",
+            "traduccion": "No puede ser que la gente no lea.",
+            "reglaNombre": "No puede ser que: -(으)ㄹ 리가 없다",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ 리가 없다 = no puede ser que, es imposible que",
+            "correccion": "사람들이 책을 읽지 않을 리가 없습니다.",
+            "explicacion": "La construcción fija es 리가 없다; 리가 있다 no expresa esta imposibilidad."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "El tiempo libre",
-            "texto": "사람들이 여가 시간을 즐기는 방식이 바뀌고 있습니다.\n그런데 여가 시간이 무한히 늘어날 리가 없습니다.\n그래서 우리는 시간을 잘 써야 합니다.",
-            "traduccion": "La forma en que la gente disfruta su tiempo libre está cambiando.\nSin embargo, no puede ser que el tiempo libre aumente sin límite.\nPor eso debemos usar bien el tiempo.",
+            "titulo": "El ocio no desaparece",
+            "texto": "요즘 사람들은 예전보다 여가 시간이 많아졌다고 말합니다. 그러나 그 시간을 어떻게 쓰는지는 세대마다 다릅니다. 어떤 사람은 하루 종일 영상을 보고, 어떤 사람은 책을 읽거나 산책을 합니다. 그래서 요즘 젊은 사람들이 독서를 완전히 포기했을 리가 없다고 생각합니다. 서점에 가 보면 조용히 책을 고르는 사람이 여전히 많습니다. 물론 종이책을 사는 사람은 줄었을지도 모릅니다. 그래도 읽는 습관 자체가 사라질 리가 없습니다. 오히려 짧은 글을 꾸준히 읽는 사람이 늘었습니다. 도서관에서도 주말이면 자리를 찾기 어렵습니다. 사람들은 조용한 공간에서 책을 읽으며 하루를 정리합니다. 여가의 모습은 바뀌어도 무언가를 읽고 싶어 하는 마음은 남아 있습니다. 짧은 글을 읽는 사람 중에는 휴대폰으로 기사를 보는 사람도 많습니다. 종이책을 읽지 않는다고 해서 읽지 않는 것은 아닙니다. 오히려 이동 시간에 글을 읽는 습관이 생겼습니다. 중요한 것은 어떤 매체를 선택하는지가 아니라, 읽는 행위를 멈추지 않는 일입니다. 우리는 여가의 형태가 변해도 독서의 가치를 잃지 말아야 합니다.",
+            "traduccion": "Hoy la gente dice que tiene más tiempo libre que antes. Sin embargo, cómo lo usa cambia según la generación. Algunas personas ven videos todo el día; otras leen o caminan. Por eso creo que no puede ser que la juventud haya abandonado del todo la lectura. Si uno va a una librería, todavía hay mucha gente eligiendo libros en silencio. Claro que quizá disminuyó quien compra libros de papel. Aun así, no puede ser que el hábito de leer desaparezca. Más bien aumentó quien lee textos cortos con constancia. También en la biblioteca es difícil encontrar sitio los fines de semana. La gente lee en un espacio tranquilo y ordena su día. Aunque cambie la forma del ocio, queda el deseo de leer algo. Entre quienes leen textos cortos, muchos leen noticias en el móvil. Que no lean libros de papel no significa que no lean. Más bien nació el hábito de leer en los tiempos de traslado. Lo importante no es qué medio se elige, sino no dejar de leer. Aunque cambie la forma del ocio, no debemos perder el valor de la lectura.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué está cambiando?",
-                "opciones": ["La forma de disfrutar el tiempo libre", "El clima", "El trabajo"],
+                "enunciado": "¿Qué se dice sobre el tiempo libre actual?",
+                "opciones": [
+                  "Que aumentó respecto del pasado",
+                  "Que desapareció",
+                  "Que solo existe en verano"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 여가 시간을 즐기는 방식이 바뀌고 있습니다."
+                "explicacion": "El texto abre con 여가 시간이 많아졌다고 말합니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué es imposible según el texto?",
+                "enunciado": "¿Qué le resulta imposible a la autora?",
                 "opciones": [
-                  "Que el tiempo libre aumente sin límite",
-                  "Que cambie el ocio",
-                  "Que la gente trabaje"
+                  "Que el hábito de leer se pierda",
+                  "Que la gente vea videos",
+                  "Que las librerías vendan libros"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 무한히 늘어날 리가 없습니다."
+                "explicacion": "Afirma que 읽는 습관 자체가 사라질 리가 없습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué se observa en las librerías?",
+                "opciones": [
+                  "Gente eligiendo libros con calma",
+                  "Las librerías están vacías",
+                  "Solo se venden revistas"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 조용히 책을 고르는 사람이 여전히 많습니다."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -(으)ㄹ 리가 없다.",
+            "coreano": "젊은 세대가 독서를 완전히 포기했을 리가 없습니다.",
+            "romanizacion": "jeolmeun sedaega dokseoreul wanjeonhi pogihaesseul riga eopseumnida",
+            "traduccion": "No puede ser que la generación joven haya abandonado del todo la lectura."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "읽는 습관 자체가 사라질 리가 없습니다.",
+            "romanizacion": "ingneun seupgwan jachega sarajil riga eopseumnida",
+            "traduccion": "No puede ser que el hábito de leer desaparezca en sí mismo."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "No puede ser que el libro de papel desaparezca tan rápido.",
+            "palabras": ["종이책이", "이렇게", "빨리", "사라질", "리가", "없어요."],
+            "oracionCorrecta": "종이책이 이렇게 빨리 사라질 리가 없어요.",
+            "explicacion": "El adverbio de modo va antes del verbo y la construcción cierra la oración."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba el uso de -(으)ㄹ 리가 없다 y el vocabulario del ocio.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 그 사람이 거짓말을 할 리가 없어요?",
+                "enunciado": "¿Qué significa 사람들이 취미를 잃어버렸을 리가 없어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "No puede ser que esa persona mienta.",
-                  "Esa persona miente siempre.",
-                  "Esa persona dice la verdad."
+                  "No puede ser que la gente haya perdido sus aficiones.",
+                  "La gente perdió sus aficiones.",
+                  "La gente quiere perder sus aficiones."
                 ],
-                "respuesta": "No puede ser que esa persona mienta.",
-                "explicacion": "Rechaza la posibilidad."
+                "respuesta": "No puede ser que la gente haya perdido sus aficiones.",
+                "explicacion": "La regla expresa que el hablante rechaza esa posibilidad."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 이렇게 쉬운 문제를 틀릴 ___ 없어요",
+                "enunciado": "Completa: 여가가 완전히 사라질 ___ 없습니다.",
                 "tipo": "escribir",
                 "respuesta": "리가",
-                "explicacion": "-(으)ㄹ 리가 없다."
+                "explicacion": "La fórmula es -(으)ㄹ 리가 없다."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe No puede ser que esta película sea aburrida en coreano",
+                "enunciado": "Escribe No puede ser que la gente no lea nada en absoluto en coreano.",
                 "tipo": "escribir",
-                "respuesta": "이 영화가 재미없을 리가 없어요.",
-                "explicacion": "재미없다 + -(으)ㄹ 리가 없다."
+                "respuesta": "사람들이 책을 전혀 읽지 않을 리가 없습니다.",
+                "explicacion": "Negación + -(으)ㄹ 리가 없다."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "그가 벌써 도착했을 리가 없어요.",
-                  "그가 벌써 도착할 리가 없었어요.",
-                  "그가 벌써 도착하리가 없어요."
+                  "독서실에 자리가 없을 리가 없어요.",
+                  "독서실에 자리가 없을 리가 있어요.",
+                  "독서실에 자리가 없으리가 없어요."
                 ],
-                "respuesta": "그가 벌써 도착했을 리가 없어요.",
-                "explicacion": "Pasado + -(으)ㄹ 리가 없다."
+                "respuesta": "독서실에 자리가 없을 리가 없어요.",
+                "explicacion": "리가 없다 es la forma fija; con 리가 있다 cambia el significado."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa hábito?",
+                "tipo": "elegir",
+                "opciones": ["습관", "여가", "독서"],
+                "respuesta": "습관",
+                "explicacion": "습관 es hábito; 여가 es tiempo libre y 독서 es lectura."
               }
             ]
           }
@@ -215,7 +297,7 @@
     },
     {
       "slug": "c1-ocio-2-por-lo-visto",
-      "titulo": "Por lo visto",
+      "titulo": "Señales de un domingo ocupado",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
@@ -226,10 +308,10 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "비가 오나 봐요.",
-            "romanizacion": "biga ona bwayo",
-            "traduccion": "Parece que está lloviendo.",
-            "nota": "-나 보다 deduce de lo que se ve u oye.",
+            "coreano": "주말마다 공원에 사람이 많은가 봐요.",
+            "romanizacion": "jumalmmada gongwone sarami manheunga bwayo",
+            "traduccion": "Por lo visto hay mucha gente en el parque cada fin de semana.",
+            "nota": "Con adjetivo se usa -(으)ㄴ가 보다: 많은가 봐요. La forma -나 보다 es para verbos.",
             "formalidad": "formal"
           }
         },
@@ -238,10 +320,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "그 사람은 바쁜가 봐요.",
-            "romanizacion": "geu sarameun bappeunga bwayo",
-            "traduccion": "Por lo visto está ocupado.",
-            "nota": "Adjetivo + -(으)ㄴ가 보다.",
+            "coreano": "요즘 사람들은 집에서 쉬는 것을 더 좋아하나 봐요.",
+            "romanizacion": "yojeum saramdeureun jibeseo swineun geoseul deo joahana bwayo",
+            "traduccion": "Parece que hoy la gente prefiere descansar en casa.",
+            "nota": "Deducción a partir de lo observado, no una afirmación segura.",
             "formalidad": "formal"
           }
         },
@@ -250,10 +332,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "요즘 사람들은 바쁜가 봐요.",
-            "romanizacion": "yojeum saramdeureun bappeunga bwayo",
-            "traduccion": "Por lo visto, hoy en día la gente está ocupada.",
-            "nota": "Deducción a partir de indicios.",
+            "coreano": "새로 생긴 취미 교실은 인기가 많은가 봐요.",
+            "romanizacion": "saero saenggin chwimi gyosireun ingiga manheunga bwayo",
+            "traduccion": "Por lo visto la nueva clase de aficiones es muy popular.",
+            "nota": "Registro cortés oral. En escrito formal se prefiere -나 봅니다 / -(으)ㄴ가 봅니다.",
             "formalidad": "formal"
           }
         },
@@ -262,14 +344,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "학생이 많이 왔나 봐요.",
+            "coreano": "사람들이 취미 교실에 줄을 서 있나 봐요.",
             "opciones": [
-              "Parece que vinieron muchos estudiantes.",
-              "No vino ningún estudiante.",
-              "Los estudiantes se fueron."
+              "Parece que la gente hace fila en la clase de aficiones.",
+              "La clase de aficiones está cerrada.",
+              "La gente ya terminó la clase."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "왔나 봐요 = parece que vinieron."
+            "explicacion": "서 있다 es verbo, por eso se usa -나 보다."
           }
         },
         {
@@ -277,14 +359,15 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "이 식당은 인기가 많은가 봐요.",
+            "coreano": "이 동네는 주말이면 조용한가 봐요.",
+            "romanizacion": "i dongneneun jumalimyeon joyonghanga bwayo",
             "opciones": [
-              "Por lo visto este restaurante es popular.",
-              "Este restaurante está vacío.",
-              "El restaurante cerró."
+              "Por lo visto este barrio es tranquilo los fines de semana.",
+              "Este barrio es ruidoso los fines de semana.",
+              "Este barrio no tiene fines de semana."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "많은가 봐요 = por lo visto es mucho."
+            "explicacion": "조용하다 es adjetivo, así que se usa -(으)ㄴ가 보다."
           }
         },
         {
@@ -295,30 +378,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "오나 봐요",
-                "romanizacion": "ona bwayo",
-                "espanol": "parece que viene/llueve"
+                "coreano": "공원",
+                "romanizacion": "gongwon",
+                "espanol": "parque"
               },
               {
                 "id": "p2",
-                "coreano": "바쁜가 봐요",
-                "romanizacion": "bappeunga bwayo",
-                "espanol": "por lo visto está ocupado"
+                "coreano": "취미",
+                "romanizacion": "chwimi",
+                "espanol": "afición"
               },
               {
                 "id": "p3",
-                "coreano": "왔나 봐요",
-                "romanizacion": "wana bwayo",
-                "espanol": "parece que vino"
+                "coreano": "붐비다",
+                "romanizacion": "bumbida",
+                "espanol": "estar lleno de gente"
               },
               {
                 "id": "p4",
-                "coreano": "많은가 봐요",
-                "romanizacion": "manheunga bwayo",
-                "espanol": "por lo visto es mucho"
+                "coreano": "줄을 서다",
+                "romanizacion": "jureul seoda",
+                "espanol": "hacer fila"
               }
             ],
-            "explicacion": "-나 보다 con verbos, -(으)ㄴ가 보다 con adjetivos."
+            "explicacion": "Con verbos se usa -나 보다; con adjetivos, -(으)ㄴ가 보다."
           }
         },
         {
@@ -326,11 +409,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "비가 오___ 봐요.",
-            "traduccion": "Parece que está lloviendo.",
-            "respuesta": "나",
-            "alternativas": ["나"],
-            "explicacion": "오다 + -나 보다."
+            "oracionConHueco": "주말마다 공원에 사람이 ___ 봐요.",
+            "traduccion": "Por lo visto hay mucha gente en el parque cada fin de semana.",
+            "respuesta": "많은가",
+            "alternativas": ["많은가"],
+            "explicacion": "많다 es adjetivo y exige -(으)ㄴ가 보다."
           }
         },
         {
@@ -338,78 +421,159 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Por lo visto está ocupado.",
-            "coreano": "그 사람은 바쁜가 봐요.",
-            "romanizacion": "geu sarameun bappeunga bwayo",
-            "pista": "바쁘다 + -(으)ㄴ가 보다."
+            "espanol": "Parece que el parque está lleno de gente.",
+            "coreano": "공원이 붐비나 봐요.",
+            "romanizacion": "gongwoni bumbina bwayo",
+            "pista": "붐비다 + -나 보다.",
+            "explicacion": "붐비다 es verbo: 붐비 + -나 보다."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Deducción a partir de indicios: -나 보다",
+            "reglaFormula": "verbo + -나 보다 · adjetivo + -(으)ㄴ가 보다 = parece que, por lo visto",
+            "contexto": "Ves mucha gente en el parque un domingo. Comenta lo que deduces.",
+            "palabras": ["주말이라서", "공원에", "사람이", "많은가", "봐요."],
+            "oracionCorrecta": "주말이라서 공원에 사람이 많은가 봐요.",
+            "explicacion": "많다 es adjetivo en esta oración, por eso 많은가 보다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "공원에 사람이 많나 봐요.",
+            "traduccion": "Parece que hay mucha gente en el parque.",
+            "reglaNombre": "Deducción a partir de indicios: -나 보다",
+            "reglaFormula": "verbo + -나 보다 · adjetivo + -(으)ㄴ가 보다 = parece que, por lo visto",
+            "correccion": "공원에 사람이 많은가 봐요.",
+            "explicacion": "많다 es adjetivo y exige -(으)ㄴ가 보다, no -나 보다."
           }
         },
         {
           "tipo": "lectura",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
-            "titulo": "Observando",
-            "texto": "요즘 사람들은 여가를 즐기는 방법이 다양한가 봐요.\n공원에 사람이 많나 봐요. 날씨도 좋은가 봐요.\n저도 산책을 나가야겠어요.",
-            "traduccion": "Por lo visto, hoy la gente tiene diversas formas de disfrutar el tiempo libre.\nParece que hay mucha gente en el parque. Por lo visto el clima también está bueno.\nYo también debería salir a caminar.",
+            "titulo": "Un domingo en el parque",
+            "texto": "일요일 오후에 공원에 갔습니다. 입구부터 사람이 많았습니다. 가족과 함께 온 사람, 자전거를 탄 사람, 돗자리를 편 사람이 모두 즐거워 보였습니다. 운동 기구 앞에는 줄을 선 사람도 많은가 봅니다. 요즘 사람들은 집에서만 쉬는 것이 아니라 밖에서 취미를 즐기는가 봅니다. 공원 한쪽에서는 작은 음악회가 열리고 있었습니다. 노래를 듣는 사람들의 표정이 아주 편안했습니다. 저도 잠시 앉아서 음악을 들었습니다. 그러자 일주일 동안 쌓인 피로가 조금 풀리는 듯했습니다. 집에 돌아오는 길에 생각했습니다. 사람들은 결국 다른 사람과 어울리며 쉬고 싶어 하나 봅니다. 다음 주말에도 공원에 와야겠습니다. 음악회가 끝난 뒤에도 사람들은 쉽게 떠나지 않았습니다. 아이들은 잔디 위에서 뛰었고, 어른들은 서로 이야기를 나누었습니다. 공원은 단순히 쉬는 장소가 아니라 사람들이 만나는 공간인가 봅니다. 저는 다음 주에도 같은 시간에 와 보려고 합니다. 그때는 돗자리와 책도 함께 가져갈 생각입니다. 그날은 정말 좋은 시간이었습니다.",
+            "traduccion": "El domingo por la tarde fui al parque. Desde la entrada había mucha gente. Familias, ciclistas y personas con mantas parecían felices. Por lo visto también hay mucha gente haciendo fila frente a las máquinas de ejercicio. Parece que hoy la gente no solo descansa en casa, sino que disfruta sus aficiones al aire libre. En un lado del parque había un pequeño concierto. El rostro de quienes escuchaban era muy tranquilo. Yo también me senté un rato a escuchar. Sentí que se aliviaba un poco el cansancio de la semana. De camino a casa pensé que, al final, la gente quiere descansar junto a otros. El próximo fin de semana debería volver al parque. Aun después de terminar el concierto, la gente no se marchó con facilidad. Los niños corrieron sobre el césped y los adultos conversaron. Parece que el parque no es solo un lugar para descansar, sino un espacio donde la gente se encuentra. Yo también pienso venir la próxima semana a la misma hora. Esta vez llevaré una manta y un libro. Aquel día fue un tiempo realmente bueno.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué parece sobre el ocio?",
-                "opciones": ["Que hay formas diversas", "Que es aburrido", "Que desapareció"],
+                "enunciado": "¿Cómo estaba el parque el domingo?",
+                "opciones": ["Con mucha gente", "Vacío", "Cerrado por lluvia"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 다양한가 봐요."
+                "explicacion": "El texto dice 입구부터 사람이 많았습니다."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué parece sobre el parque?",
-                "opciones": ["Que hay mucha gente", "Que está vacío", "Que está cerrado"],
+                "enunciado": "¿Qué había frente a las máquinas de ejercicio?",
+                "opciones": ["Gente haciendo fila", "Una tienda", "Nadie"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 공원에 사람이 많나 봐요."
+                "explicacion": "Menciona 줄을 선 사람도 많은가 봅니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué conclusión saca el narrador?",
+                "opciones": [
+                  "Que la gente quiere descansar junto a otros",
+                  "Que el parque es peligroso",
+                  "Que la música molesta"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 다른 사람과 어울리며 쉬고 싶어 하나 봅니다."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 10,
+          "tipo": "pronunciar",
+          "orden": 12,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -나 보다.",
+            "coreano": "사람들은 다른 사람과 어울리며 쉬고 싶어 하나 봅니다.",
+            "romanizacion": "saramdeureun dareun saramgwa eoullimyeo swigo sipeo hana bopnida",
+            "traduccion": "Parece que la gente quiere descansar junto a otras personas."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "주말마다 공원에 사람이 많은가 봐요.",
+            "romanizacion": "jumalmmada gongwone sarami manheunga bwayo",
+            "traduccion": "Por lo visto hay mucha gente en el parque cada fin de semana."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Por lo visto la nueva clase de aficiones es popular.",
+            "palabras": ["새로", "생긴", "취미", "교실은", "인기가", "많은가", "봐요."],
+            "oracionCorrecta": "새로 생긴 취미 교실은 인기가 많은가 봐요.",
+            "explicacion": "La deducción con adjetivo cierra con 많은가 봐요."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Distingue -나 보다 de -(으)ㄴ가 보다 y recuerda la regla anterior.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 비가 오나 봐요?",
+                "enunciado": "¿Qué significa 사람들이 책을 전혀 읽지 않을 리가 없습니다?",
                 "tipo": "elegir",
-                "opciones": ["Parece que está lloviendo.", "Seguro llueve.", "No llueve."],
-                "respuesta": "Parece que está lloviendo.",
-                "explicacion": "Deducción por indicios."
+                "opciones": [
+                  "No puede ser que la gente no lea nada.",
+                  "Por lo visto la gente no lee.",
+                  "La gente dejó de leer."
+                ],
+                "respuesta": "No puede ser que la gente no lea nada.",
+                "explicacion": "Reciclaje de la lección anterior: -(으)ㄹ 리가 없다."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 그 사람은 바쁜___ 봐요",
+                "enunciado": "Completa: 이 동네는 주말이면 조용한___ 봐요.",
                 "tipo": "escribir",
                 "respuesta": "가",
                 "explicacion": "Adjetivo + -(으)ㄴ가 보다."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Parece que vinieron muchos estudiantes en coreano",
+                "enunciado": "Escribe Parece que la gente hace fila en la clase de aficiones en coreano.",
                 "tipo": "escribir",
-                "respuesta": "학생이 많이 왔나 봐요.",
-                "explicacion": "왔다 + -나 보다."
+                "respuesta": "사람들이 취미 교실에 줄을 서 있나 봐요.",
+                "explicacion": "Verbo + -나 보다."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la frase correcta",
+                "enunciado": "Elige la oración correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "이 식당은 인기가 많은가 봐요.",
-                  "이 식당은 인기가 많나 봐요.",
-                  "이 식당은 인기가 많아 보나 봐요."
+                  "새로 생긴 취미 교실은 인기가 많은가 봐요.",
+                  "새로 생긴 취미 교실은 인기가 많나 봐요.",
+                  "새로 생긴 취미 교실은 인기가 많아 보나 봐요."
                 ],
-                "respuesta": "이 식당은 인기가 많은가 봐요.",
-                "explicacion": "Adjetivo + -(으)ㄴ가 보다."
+                "respuesta": "새로 생긴 취미 교실은 인기가 많은가 봐요.",
+                "explicacion": "많다 es adjetivo: 많은가 보다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa hacer fila?",
+                "tipo": "elegir",
+                "opciones": ["줄을 서다", "붐비다", "쉬다"],
+                "respuesta": "줄을 서다",
+                "explicacion": "줄을 서다 es hacer fila; 붐비다 es estar lleno."
               }
             ]
           }

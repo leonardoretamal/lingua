@@ -133,6 +133,12 @@ Formato de cada ronda:
 
 - [x] Gramática de B1 a C2 completa y desbloqueo por nivel: las 113 reglas de B1 a C2 ya traían fórmula, ejemplos, excepciones, comparación con el español, comparación con inglés y etimología; se les agregó la comparación con el chino (110 reglas) y se llevaron los ejemplos avanzados a tres por regla (antes una o dos), con lo que los campos que muestra el modo profundo quedan completos en los cuatro niveles. El candado de /gramatica dejó de depender del interruptor de modo profundo: ahora las reglas se desbloquean según el nivel alcanzado en el curso, la cabecera muestra ese nivel y avisa que hace falta avanzar para ver los siguientes, y cada tarjeta bloqueada explica qué nivel la desbloquea. El modo profundo sigue controlando solo los ejemplos avanzados, las comparaciones con inglés y chino y la etimología, y su descripción en Ajustes se actualizó porque ya no desbloquea reglas.
 
+### 20/10/2026 - Quinta ronda (implementada)
+
+- [x] Reto semanal acorde al nivel CEFR real: en A0 pide palabras, en A1 frases cortas y en A2 o superior oraciones. Se corrigió el fallo de los proveedores (NVIDIA 404, Groq con otro formato, Gemini con timeout de 8 s) con un parser tolerante, orden de proveedores por endpoint y 15 s de margen. La prueba de la captura con 5 palabras devolvió 100.
+- [x] Diario oculto del navbar: se conservan la ruta, la API, los componentes y la bandera, pero no aparece en la navegación.
+- [x] Reescritura de las 320 lecciones con la estructura de Busuu investigada con REA y Playwright: A0 solo palabras, A1 chunks y frases cortas, A2 oraciones y B1 a C2 textos y producción. Se eliminaron títulos y ejercicios repetidos. El detalle está en `docs/busuu-benchmark.md` y `docs/especificacion-contenido.md`.
+
 ## Reglas del agente
 
 Estas reglas son transversales y siempre aplican.
@@ -670,9 +676,9 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /panel: dashboard dentro del grupo (principal), con el layout de la aplicación.
 - /estadisticas: resumen, racha congelada, gráfica de XP de 30 días, logros y botón Compartir mi progreso.
 - /gramatica: índice buscable con filtro por nivel CEFR y paginación; las reglas se desbloquean según el nivel alcanzado en el curso (no por el interruptor de gramática profunda) y cada tarjeta y la cabecera explican por qué una regla sigue bloqueada; el modo profundo sigue controlando el badge, los ejemplos avanzados, las comparaciones con inglés y chino y la etimología.
-- /diario: diario en coreano con una frase al día corregida por IA, chat de aclaración persistente por entrada e historial paginado.
+- /diario: diario en coreano con una frase al día corregida por IA, chat de aclaración persistente por entrada e historial paginado. Queda oculto del navbar por pedido de la usuaria, pero sigue accesible por URL.
 - /audio: modo solo escuchar de las frases de una lección, con bucle, pausa configurable y Media Session API.
-- /reto: reto semanal de gramática con 5 oraciones evaluadas por IA, disponible toda la semana.
+- /reto: reto semanal de gramática con 5 respuestas evaluadas por IA, adaptado al nivel CEFR (palabras en A0, frases cortas en A1, oraciones en A2 o superior), disponible toda la semana.
 - /llamada: llamada libre con IA por voz (STT y voz del navegador) sobre la unidad y lección actual de la persona más lo ya pasado; práctica libre sin XP, con contexto real del progreso (nivel, unidad y lección en curso y temas pasados, nunca contenido futuro).
 - /repasos: sesión de repaso a pantalla completa con las tarjetas SM-2 vencidas (fuera del layout principal).
 - /ajustes: preferencias de estudio (meta diaria, gramática profunda y recordatorio diario) y estado de los proveedores de IA y de voz, con Probar conexión por proveedor.
@@ -696,7 +702,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /api/refutar (POST): re-evaluación con IA del reclamo de la persona sobre una corrección (ejercicios de respuesta por IA y de voz).
 - /api/repaso/diagnostico (POST): en el repaso, la IA explica el error concreto de un ejercicio fallado y da una pista (`promptDiagnosticoRepaso`); se cachea y respeta el rate limit.
 - /api/og/progreso: imagen PNG del progreso con el ImageResponse de next/og (requiere sesión).
-- /api/weekly-challenge (GET y POST): reto semanal de gramática, crea el reto de la semana y evalúa las 5 oraciones.
+- /api/weekly-challenge (GET y POST): reto semanal de gramática, crea el reto de la semana y evalúa las 5 respuestas con el formato del nivel CEFR actual (palabras, frases cortas u oraciones).
 - /api/push/suscribir, /api/push/desuscribir y /api/push/preferencias: alta, baja y hora del recordatorio push (sesión, Zod y rate limit).
 - /api/cron/recordatorios: envío diario de recordatorios; requiere `Authorization: Bearer $CRON_SECRET` y lo dispara un programador externo cada hora.
 - Middleware: protege /panel, /lecciones, /repasos, /diario, /audio, /reto y /llamada (redirige a /iniciar-sesion con destino) según la presencia de la cookie de sesión.
@@ -735,7 +741,7 @@ Notas del esquema implementado:
 
 - Versionados en JSON dentro de packages/db/seeds/.
 - El script seed.ts lee los JSON, valida con Zod e inserta con Drizzle. Las banderas usan `onConflictDoUpdate` (el JSON es la fuente de verdad); los logros siguen con `onConflictDoNothing`.
-- Comando: pnpm db:seed.
+- Comando: pnpm db:seed. Antes de sembrar, `pnpm --filter @lingua/db validar:contenido`. El seed agrupa las actualizaciones de ejercicios en lotes de 200 y el contenido completo tarda alrededor de 10 segundos.
 - Contenido actual: banderas.json (feature flags) y logros.json (7 logros con requisitos tipados en packages/db/src/validacion/logros.ts).
 - Prohibido SQL a mano.
 
@@ -745,6 +751,7 @@ Notas del esquema implementado:
 
 - Durante el desarrollo y las pruebas usar `pnpm dev`: arranca en segundos y recarga al guardar. No encadenar `pnpm build` en cada prueba intermedia.
 - No correr `pnpm build` a mano al terminar: el hook pre-push ya ejecuta typecheck, lint, build y test antes de subir. Si algo falla, el propio pre-push lo reporta y se corrige ahí. Si por algún motivo se corre el build, borrar la carpeta que crea (`.next` y `.turbo`) porque queda cacheada y estorba.
+- Antes de sembrar contenido, ejecutar `pnpm --filter @lingua/db validar:contenido`. El seed agrupa las actualizaciones de ejercicios en lotes de 200 y el contenido completo tarda alrededor de 10 segundos.
 
 ### Comandos obligatorios antes de declarar una fase terminada
 

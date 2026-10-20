@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "como-moverse-chat",
-      "titulo": "Chat: Cómo moverse",
-      "dificultad": 2,
+      "titulo": "Chat: Preguntar cómo llegar",
+      "dificultad": 3,
       "orden": 3,
       "tipo": "chat",
       "ejercicios": [
         {
           "tipo": "conversacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Cómo moverse",
-            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "tema": "Preguntar cómo llegar a un lugar",
+            "situacion": "Estás en la calle y preguntas cómo llegar a la estación.",
             "apertura": {
-              "coreano": "버스로 가요.",
-              "romanizacion": "beoseuro gayo.",
-              "traduccion": "Voy en bus."
+              "coreano": "지하철로 가세요?",
+              "romanizacion": "jihacheollo gaseyo?",
+              "traduccion": "¿Va en metro?"
             },
-            "minimoIntercambios": 4
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 1
         }
       ]
     }

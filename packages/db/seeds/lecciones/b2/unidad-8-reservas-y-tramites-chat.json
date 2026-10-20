@@ -15,13 +15,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Reservas y trámites",
-            "situacion": "Debate en coreano sobre el tema de la unidad.",
+            "situacion": "Llamas a un restaurante para reservar una mesa para un cumpleaños. Confirma la hora, el número de personas y las condiciones de la reserva.",
             "apertura": {
-              "coreano": "알다시피 예약은 필요해요.",
-              "romanizacion": "aldasipi yeyageun piryohaeyo",
-              "traduccion": "Como sabe, hace falta reservar."
+              "coreano": "안녕하세요, 예약하고 싶어요.",
+              "romanizacion": "annyeonghaseyo, yeyakhago sipeoyo",
+              "traduccion": "Hola, quiero hacer una reserva."
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

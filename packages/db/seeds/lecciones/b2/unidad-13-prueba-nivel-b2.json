@@ -11,86 +11,155 @@
       "reglaSlug": "b2-escrito-muneoche",
       "ejercicios": [
         {
-          "tipo": "test-mixto",
+          "tipo": "lectura",
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Prueba de nivel B2: demuestra que dominas todo el curso. Responde lo que aprendiste en las doce unidades.",
+            "titulo": "Una sociedad que cambia",
+            "texto": "한국 사회는 빠르게 변하고 있다. 과거에는 가족과 함께 사는 것이 당연했으나, 최근에는 혼자 사는 사람이 늘어났다. 이러한 변화는 주거 방식뿐만 아니라 식생활과 인간관계에도 영향을 주었다. 전문가들은 혼자 사는 사람들이 건강한 습관을 유지하도록 사회적 지원이 필요하다고 말한다. 또한 이웃과의 교류를 늘리는 프로그램도 중요하다고 강조한다. 한 조사에 따르면 혼자 사는 사람의 절반 이상이 요리를 직접 하며, 그중 많은 사람이 정기적으로 이웃과 음식을 나눈다. 변화하는 사회에서 중요한 것은 서로의 생활 방식을 이해하고 존중하는 태도이다. 이러한 변화 속에서 세대 간 대화도 중요해지고 있다. 서로 다른 생활 방식을 이해하려는 노력이 갈등을 줄이는 첫걸음이다.",
+            "traduccion": "La sociedad coreana está cambiando con rapidez. En el pasado era natural vivir con la familia, pero en los últimos años ha aumentado el número de personas que viven solas. Este cambio influyó no solo en la forma de vivir, sino también en la alimentación y en las relaciones humanas. Los expertos dicen que hace falta apoyo social para que quienes viven solos mantengan hábitos saludables. También destacan la importancia de programas que aumenten el intercambio con los vecinos. Según una encuesta, más de la mitad de quienes viven solos cocina por su cuenta, y muchos de ellos comparten comida con sus vecinos con regularidad. En una sociedad cambiante lo importante es la actitud de comprender y respetar el estilo de vida de los demás. En medio de estos cambios, el diálogo entre generaciones también se vuelve importante. El esfuerzo por comprender estilos de vida distintos es el primer paso para reducir los conflictos.",
             "preguntas": [
               {
-                "id": "u1a",
+                "id": "r1",
+                "enunciado": "¿Qué aumento se menciona en el texto?",
+                "opciones": [
+                  "El número de personas que viven solas",
+                  "El número de familias numerosas",
+                  "El número de restaurantes"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 혼자 사는 사람이 늘어났다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿En qué aspectos influyó el cambio?",
+                "opciones": [
+                  "En la vivienda, la alimentación y las relaciones",
+                  "Solo en la vivienda",
+                  "Solo en el transporte"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 주거 방식뿐만 아니라 식생활과 인간관계에도 영향을 주었다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué piden los expertos?",
+                "opciones": [
+                  "Apoyo social para mantener hábitos saludables",
+                  "Que todos vivan con su familia",
+                  "Que se cierren los restaurantes"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 사회적 지원이 필요하다고 말한다."
+              },
+              {
+                "id": "r4",
+                "enunciado": "¿Qué hace más de la mitad de quienes viven solos?",
+                "opciones": [
+                  "Cocina por su cuenta",
+                  "Come siempre fuera",
+                  "No comparte comida con nadie"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 절반 이상이 요리를 직접 하며."
+              },
+              {
+                "id": "r5",
+                "enunciado": "¿Qué es importante en una sociedad cambiante?",
+                "opciones": [
+                  "Comprender y respetar los estilos de vida",
+                  "Imponer una sola forma de vivir",
+                  "Evitar a los vecinos"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 서로의 생활 방식을 이해하고 존중하는 태도이다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Primer bloque: simultaneidad, modo, tiempo, cambios, intención y propósito.",
+            "preguntas": [
+              {
+                "id": "b1q1",
                 "enunciado": "¿Qué significa 음악을 들으면서 운동해요?",
                 "tipo": "elegir",
                 "opciones": [
                   "Hago ejercicio mientras escucho música.",
-                  "Primero escucho y luego hago ejercicio.",
+                  "Escucho música y después hago ejercicio.",
                   "No hago ejercicio."
                 ],
                 "respuesta": "Hago ejercicio mientras escucho música.",
-                "explicacion": "-면서 marca simultaneidad."
+                "explicacion": "-(으)면서 marca simultaneidad."
               },
               {
-                "id": "u1b",
+                "id": "b1q2",
                 "enunciado": "Completa: 글씨를 크___ 써 주세요",
                 "tipo": "escribir",
                 "respuesta": "게",
-                "explicacion": "크다 + -게."
+                "explicacion": "El adjetivo se convierte en adverbio con -게."
               },
               {
-                "id": "u2a",
-                "enunciado": "¿Qué significa 한국어를 배운 지 일 년 됐어요?",
+                "id": "b1q3",
+                "enunciado": "¿Qué significa 한국에 이사한 지 일 년이 됐어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Hace un año que aprendo coreano.",
-                  "Aprendí coreano en un año.",
-                  "Aprenderé coreano."
+                  "Ya hace un año que me mudé a Corea.",
+                  "Me mudaré a Corea en un año.",
+                  "Vivo en Corea desde hace un mes."
                 ],
-                "respuesta": "Hace un año que aprendo coreano.",
-                "explicacion": "-(으)ㄴ 지."
+                "respuesta": "Ya hace un año que me mudé a Corea.",
+                "explicacion": "-(으)ㄴ 지 indica el tiempo transcurrido."
               },
               {
-                "id": "u2b",
-                "enunciado": "Escribe Llegué a aprender coreano en coreano",
+                "id": "b1q4",
+                "enunciado": "Completa: 한국 회사에 지원___ 됐어요",
                 "tipo": "escribir",
-                "respuesta": "한국어를 배우게 됐어요.",
-                "explicacion": "-게 되다."
+                "respuesta": "하게",
+                "explicacion": "지원하다 + -게 되다."
               },
               {
-                "id": "u3a",
-                "enunciado": "¿Qué significa 영화를 볼까 해요?",
+                "id": "b1q5",
+                "enunciado": "¿Qué significa 이번 주말에 친구들을 초대할까 해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Estoy pensando ver una película.",
-                  "Ya vi la película.",
-                  "No veré nada."
+                  "Estoy pensando invitar a mis amigos este fin de semana.",
+                  "Ya invité a mis amigos el fin de semana pasado.",
+                  "No quiero invitar a nadie."
                 ],
-                "respuesta": "Estoy pensando ver una película.",
-                "explicacion": "-ㄹ까 하다."
+                "respuesta": "Estoy pensando invitar a mis amigos este fin de semana.",
+                "explicacion": "-(으)ㄹ까 하다 expresa un plan flexible."
               },
               {
-                "id": "u3b",
-                "enunciado": "Completa: 제가 준비할 ___ 걱정하지 마세요",
+                "id": "b1q6",
+                "enunciado": "Completa: 제가 재료를 준비할 테___ 걱정하지 마세요",
                 "tipo": "escribir",
-                "respuesta": "테니까",
-                "explicacion": "-ㄹ 테니까."
+                "respuesta": "니까",
+                "explicacion": "La forma fija es -ㄹ 테니까."
               },
               {
-                "id": "u4a",
-                "enunciado": "Escribe Estudio para aprender coreano en coreano",
+                "id": "b1q7",
+                "enunciado": "Escribe: Estudio para aprobar el examen de coreano.",
                 "tipo": "escribir",
-                "respuesta": "한국어를 배우기 위해서 공부해요.",
-                "explicacion": "-기 위해서."
-              },
+                "respuesta": "한국어 시험에 합격하기 위해서 공부해요.",
+                "explicacion": "합격하다 + -기 위해서."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Segundo bloque: contraste, contexto, arrepentimiento, casi, instrucciones y causa.",
+            "preguntas": [
               {
-                "id": "u4b",
-                "enunciado": "¿Qué significa 비가 오더라도 갈 거예요?",
-                "tipo": "elegir",
-                "opciones": ["Aunque llueva, iré.", "Si llueve, no voy.", "No lloverá."],
-                "respuesta": "Aunque llueva, iré.",
-                "explicacion": "-더라도."
-              },
-              {
-                "id": "u5a",
+                "id": "b2q1",
                 "enunciado": "¿Qué significa 고기는 안 먹지만 생선은 먹어요?",
                 "tipo": "elegir",
                 "opciones": [
@@ -99,143 +168,218 @@
                   "No como nada."
                 ],
                 "respuesta": "No como carne, pero pescado sí.",
-                "explicacion": "은/는 contrasta."
+                "explicacion": "은/는 refuerza el contraste."
               },
               {
-                "id": "u5b",
-                "enunciado": "Completa: 한국 음식은 매___ 맛있어요",
+                "id": "b2q2",
+                "enunciado": "Completa: 한국 식당은 시끄러___ 분위기가 좋아요",
                 "tipo": "escribir",
                 "respuesta": "운데",
-                "explicacion": "맵다 → 매운데."
+                "explicacion": "시끄럽다 + -(으)ㄴ데."
               },
               {
-                "id": "u6a",
-                "enunciado": "¿Qué significa 일찍 갔더라면 만났을 거예요?",
+                "id": "b2q3",
+                "enunciado": "¿Qué significa 미리 사과했더라면 오해가 없었을 거예요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Si hubiera ido temprano, lo habría visto.",
-                  "Fui temprano y lo vi.",
-                  "Iré temprano."
+                  "Si hubiera pedido disculpas antes, no habría habido malentendido.",
+                  "Me disculpé antes y hubo un malentendido.",
+                  "No hubo ningún malentendido."
                 ],
-                "respuesta": "Si hubiera ido temprano, lo habría visto.",
-                "explicacion": "-았/었더라면."
+                "respuesta": "Si hubiera pedido disculpas antes, no habría habido malentendido.",
+                "explicacion": "-았/었더라면 plantea un pasado irreal."
               },
               {
-                "id": "u6b",
-                "enunciado": "Escribe Casi olvidé la cita en coreano",
+                "id": "b2q4",
+                "enunciado": "Completa: 계단에서 넘어___ 뻔했어요",
                 "tipo": "escribir",
-                "respuesta": "약속을 잊을 뻔했어요.",
-                "explicacion": "-을 뻔하다."
+                "respuesta": "질",
+                "explicacion": "넘어지다 + -(으)ㄹ 뻔하다."
               },
               {
-                "id": "u7a",
-                "enunciado": "¿Qué significa 안내문에 쓰인 대로 하세요?",
+                "id": "b2q5",
+                "enunciado": "¿Qué significa 안내에 쓰인 대로 서류를 준비했어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Haga tal como está escrito en el aviso.",
-                  "Ignore el aviso.",
-                  "Lea el aviso."
+                  "Preparé los documentos tal como indicaba el aviso.",
+                  "Preparé los documentos al azar.",
+                  "No preparé ningún documento."
                 ],
-                "respuesta": "Haga tal como está escrito en el aviso.",
-                "explicacion": "-는 대로."
+                "respuesta": "Preparé los documentos tal como indicaba el aviso.",
+                "explicacion": "-는 대로 indica conformidad."
               },
               {
-                "id": "u7b",
-                "enunciado": "Completa: 길이 막히는 ___ 늦었어요",
-                "tipo": "escribir",
-                "respuesta": "통에",
-                "explicacion": "-는 통에."
-              },
-              {
-                "id": "u8a",
-                "enunciado": "¿Qué significa 알다시피 예약은 필요해요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Como sabe, hace falta reservar.",
-                  "No hace falta reservar.",
-                  "Ya reservé."
-                ],
-                "respuesta": "Como sabe, hace falta reservar.",
-                "explicacion": "-다시피."
-              },
-              {
-                "id": "u8b",
-                "enunciado": "Escribe Como estudiante, debo estudiar con esfuerzo en coreano",
-                "tipo": "escribir",
-                "respuesta": "학생으로서 열심히 공부해야 해요.",
-                "explicacion": "(으)로서."
-              },
-              {
-                "id": "u9a",
-                "enunciado": "¿Qué significa 이 영화는 볼 만해요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Esta película vale la pena verla.",
-                  "Esta película es mala.",
-                  "No hay película."
-                ],
-                "respuesta": "Esta película vale la pena verla.",
-                "explicacion": "-ㄹ 만하다."
-              },
-              {
-                "id": "u9b",
-                "enunciado": "Completa: 맛있___ 정말 맛있어요",
-                "tipo": "escribir",
-                "respuesta": "다더니",
-                "explicacion": "-다더니."
-              },
-              {
-                "id": "u10a",
-                "enunciado": "¿Qué significa 먹고 보니 정말 매웠어요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Al comerlo, me di cuenta de que era muy picante.",
-                  "Sabía que era picante.",
-                  "No lo probé."
-                ],
-                "respuesta": "Al comerlo, me di cuenta de que era muy picante.",
-                "explicacion": "-고 보니."
-              },
-              {
-                "id": "u10b",
-                "enunciado": "Escribe Si sigues estudiando, con el tiempo lo harás bien en coreano",
-                "tipo": "escribir",
-                "respuesta": "계속 공부하다 보면 잘하게 돼요.",
-                "explicacion": "-다 보면."
-              },
-              {
-                "id": "u11a",
-                "enunciado": "¿Qué significa 알면서도 모르는 척했어요?",
-                "tipo": "elegir",
-                "opciones": ["Aunque lo sabía, fingí no saberlo.", "No lo sabía.", "Lo aprendí."],
-                "respuesta": "Aunque lo sabía, fingí no saberlo.",
-                "explicacion": "-면서도."
-              },
-              {
-                "id": "u11b",
-                "enunciado": "Completa: 한국어를 배우___ 데에 시간이 걸려요",
+                "id": "b2q6",
+                "enunciado": "Completa: 지하철이 고장 나___ 통에 회의에 늦었어요",
                 "tipo": "escribir",
                 "respuesta": "는",
-                "explicacion": "-는 데에."
+                "explicacion": "고장 나다 + -는 통에."
               },
               {
-                "id": "u12a",
-                "enunciado": "¿Qué significa 날씨가 좋기에 산책했어요?",
+                "id": "b2q7",
+                "enunciado": "¿Qué significa 아시다시피 주말에는 예약이 꼭 필요해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como el clima estaba bueno, caminé.",
-                  "Aunque el clima era malo, caminé.",
-                  "No caminé."
+                  "Como usted sabe, los fines de semana la reserva es imprescindible.",
+                  "No hace falta reservar los fines de semana.",
+                  "Usted no sabe si hace falta reservar."
                 ],
-                "respuesta": "Como el clima estaba bueno, caminé.",
-                "explicacion": "-기에."
+                "respuesta": "Como usted sabe, los fines de semana la reserva es imprescindible.",
+                "explicacion": "-다시피 remite a un conocimiento compartido."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Tercer bloque: rol, merecimiento, expectativa, descubrimiento y proceso.",
+            "preguntas": [
+              {
+                "id": "b3q1",
+                "enunciado": "¿Qué significa 고객으로서 환불을 요구할 권리가 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como cliente, tengo derecho a exigir un reembolso.",
+                  "Como cliente, no puedo pedir un reembolso.",
+                  "El cliente ya recibió el reembolso."
+                ],
+                "respuesta": "Como cliente, tengo derecho a exigir un reembolso.",
+                "explicacion": "(으)로서 marca el rol."
               },
               {
-                "id": "u12b",
-                "enunciado": "Escribe No solo habla bien coreano, sino también inglés en coreano",
+                "id": "b3q2",
+                "enunciado": "Completa: 이 전시는 꼭 볼 ___ 해요",
                 "tipo": "escribir",
-                "respuesta": "한국어를 잘할 뿐만 아니라 영어도 잘해요.",
-                "explicacion": "-(으)ㄹ 뿐만 아니라."
+                "respuesta": "만",
+                "explicacion": "보다 + -(으)ㄹ 만하다."
+              },
+              {
+                "id": "b3q3",
+                "enunciado": "¿Qué significa 맛있다더니 정말 줄이 길었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decían que era delicioso, y de verdad la fila era larga.",
+                  "Decían que era delicioso, pero no había fila.",
+                  "No me gustó y no había fila."
+                ],
+                "respuesta": "Decían que era delicioso, y de verdad la fila era larga.",
+                "explicacion": "-다더니 retoma lo que se decía."
+              },
+              {
+                "id": "b3q4",
+                "enunciado": "Completa: 먹___ 보니 간이 조금 싱거웠어요",
+                "tipo": "escribir",
+                "respuesta": "고",
+                "explicacion": "먹다 + -고 보니."
+              },
+              {
+                "id": "b3q5",
+                "enunciado": "¿Qué significa 요리를 계속 하다 보면 솜씨가 늘어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                  "Si cocinas una vez, ya eres experto.",
+                  "Aunque cocines mucho, no mejorarás."
+                ],
+                "respuesta": "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                "explicacion": "-다 보면 indica un resultado gradual."
+              },
+              {
+                "id": "b3q6",
+                "enunciado": "Completa: 의상을 고르는 데에 많은 비용이 ___",
+                "tipo": "escribir",
+                "respuesta": "들어요",
+                "explicacion": "비용이 들다 es costar."
+              },
+              {
+                "id": "b3q7",
+                "enunciado": "¿Qué significa 그 배우는 인기가 많으면서도 겸손해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ese actor es popular y aun así humilde.",
+                  "Ese actor es popular porque es humilde.",
+                  "Ese actor no es popular ni humilde."
+                ],
+                "respuesta": "Ese actor es popular y aun así humilde.",
+                "explicacion": "-(으)면서도 expresa concesión."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Cuarto bloque: juicio, argumentos, comparación, concesión, cita y registro escrito.",
+            "preguntas": [
+              {
+                "id": "b4q1",
+                "enunciado": "¿Qué significa 행동을 보기에 성격이 침착한 것 같아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A juzgar por su conducta, parece tener una personalidad calmada.",
+                  "Su conducta es nerviosa y poco fiable.",
+                  "No sé nada de su personalidad."
+                ],
+                "respuesta": "A juzgar por su conducta, parece tener una personalidad calmada.",
+                "explicacion": "-기에 presenta la base del juicio."
+              },
+              {
+                "id": "b4q2",
+                "enunciado": "Completa: 그는 성실할 ___ 아니라 창의적이에요",
+                "tipo": "escribir",
+                "respuesta": "뿐만",
+                "explicacion": "La forma fija es 뿐만 아니라."
+              },
+              {
+                "id": "b4q3",
+                "enunciado": "¿Qué significa 한국 문화는 서양 문화와 달리 나이를 중요하게 생각해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A diferencia de la cultura occidental, la cultura coreana valora la edad.",
+                  "La cultura coreana y la occidental valoran igual la edad.",
+                  "La cultura coreana no valora la edad."
+                ],
+                "respuesta": "A diferencia de la cultura occidental, la cultura coreana valora la edad.",
+                "explicacion": "와/과 달리 expresa comparación contrastiva."
+              },
+              {
+                "id": "b4q4",
+                "enunciado": "Completa: 시간이 오래 걸리___ 끝까지 해 볼 거예요",
+                "tipo": "escribir",
+                "respuesta": "더라도",
+                "explicacion": "걸리다 + -더라도."
+              },
+              {
+                "id": "b4q5",
+                "enunciado": "¿Qué significa 그는 내일 온다고 했어요?",
+                "tipo": "elegir",
+                "opciones": ["Dijo que vendrá mañana.", "Vino ayer.", "No vendrá mañana."],
+                "respuesta": "Dijo que vendrá mañana.",
+                "explicacion": "-다고 하다 introduce una cita indirecta."
+              },
+              {
+                "id": "b4q6",
+                "enunciado": "¿Qué registro usa el texto de lectura de esta prueba?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Un registro escrito y formal con terminaciones como -다 y -한다.",
+                  "Un registro informal con 반말.",
+                  "Un diálogo cotidiano entre amigos."
+                ],
+                "respuesta": "Un registro escrito y formal con terminaciones como -다 y -한다.",
+                "explicacion": "El texto usa 문어체, el registro escrito formal."
+              },
+              {
+                "id": "b4q7",
+                "enunciado": "Escribe: No solo es diligente, sino también creativo.",
+                "tipo": "escribir",
+                "respuesta": "그는 성실할 뿐만 아니라 창의적이에요.",
+                "explicacion": "성실하다 + -(으)ㄹ 뿐만 아니라."
               }
             ]
           }

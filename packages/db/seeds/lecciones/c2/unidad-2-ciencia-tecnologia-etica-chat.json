@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "ciencia-tecnologia-etica-chat",
-      "titulo": "Chat: Ciencia, tecnología y ética",
+      "titulo": "Chat: El comité de ética",
       "dificultad": 4,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Ciencia, tecnología y ética",
-            "situacion": "Conversa con registro culto sobre el tema de la unidad.",
+            "tema": "El comité de ética tecnológica",
+            "situacion": "Debate con una colega sobre los límites de un algoritmo de contratación.",
             "apertura": {
-              "coreano": "처음에는 실수하기 마련이다.",
-              "romanizacion": "cheoeumeneun silsuhagi maryeonida",
-              "traduccion": "Al principio es natural equivocarse."
+              "coreano": "이 알고리즘이 정말 공정하다고 볼 수 있을까요?",
+              "romanizacion": "i algoreijeumi jeongmal gongjeonghada-go bol su isseulkkayo?",
+              "traduccion": "¿De verdad podemos considerar justo este algoritmo?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]

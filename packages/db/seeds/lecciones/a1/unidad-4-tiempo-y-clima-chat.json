@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "tiempo-y-clima-chat",
-      "titulo": "Chat: Hora y clima",
+      "titulo": "Chat: Quedar a una hora",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
       "ejercicios": [
         {
           "tipo": "conversacion",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Hora y clima",
-            "situacion": "Practica lo aprendido en la unidad conversando en coreano sencillo.",
+            "tema": "Quedar a una hora",
+            "situacion": "Hablas con un amigo para decidir a qué hora se ven.",
             "apertura": {
-              "coreano": "지금 몇 시예요?",
-              "romanizacion": "jigeum myeot siyeyo?",
-              "traduccion": "¿Qué hora es ahora?"
+              "coreano": "우리 몇 시에 만날까요?",
+              "romanizacion": "uri myeot sie mannalkkayo?",
+              "traduccion": "¿A qué hora nos vemos?"
             },
-            "minimoIntercambios": 4
-          }
+            "minimoIntercambios": 6
+          },
+          "orden": 1
         }
       ]
     }

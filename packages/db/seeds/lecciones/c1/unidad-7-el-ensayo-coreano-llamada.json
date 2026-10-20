@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "el-ensayo-coreano-llamada",
-      "titulo": "Llamada: El ensayo coreano",
+      "titulo": "Llamada: El título del ensayo",
       "dificultad": 5,
       "orden": 4,
       "tipo": "llamada",
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "El ensayo coreano",
-            "situacion": "Una llamada para conversar con matices sobre el tema de la unidad.",
+            "tema": "Elegir un título claro para un texto de opinión",
+            "situacion": "Un editor te llama porque el título de tu ensayo no refleja la idea central. Quiere proponer cambios antes de publicar.",
             "apertura": {
-              "coreano": "노력했음에도 불구하고 실패했어요.",
-              "romanizacion": "noryeokhaesseumedo bulguhago silpaehaesseoyo",
-              "traduccion": "A pesar de que me esforcé, fracasé."
+              "coreano": "제목이 글의 주장을 충분히 보여 주지 못하는 것 같아요. 어떻게 고치면 좋을까요?",
+              "romanizacion": "jemogi geurui jujangeul chungbunhi boyeo ju ji mothaneun geot gatayo. eotteoke gochimyeon joeulkkayo?",
+              "traduccion": "Creo que el título no muestra bien la idea del texto. ¿Cómo sería mejor cambiarlo?"
             },
             "minimoIntercambios": 5
           }

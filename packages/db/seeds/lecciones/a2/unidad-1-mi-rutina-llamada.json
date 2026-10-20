@@ -4,8 +4,8 @@
   "lecciones": [
     {
       "slug": "mi-rutina-llamada",
-      "titulo": "Llamada: Mi rutina",
-      "dificultad": 2,
+      "titulo": "Llamada: ¿A qué hora te levantas?",
+      "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
       "ejercicios": [
@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Mi rutina",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Coordinar la mañana",
+            "situacion": "Llamas a un amigo para saber a qué hora se levanta y qué hace antes del trabajo.",
             "apertura": {
-              "coreano": "아침에 일어나고 세수를 해요.",
-              "romanizacion": "achime ireonago sesureul haeyo.",
-              "traduccion": "En la mañana me levanto y me lavo la cara."
+              "coreano": "여보세요. 내일 아침에 몇 시에 일어나요?",
+              "romanizacion": "yeoboseyo. naeil achime myeot sie ireonayo?",
+              "traduccion": "¿Aló? ¿A qué hora te levantas mañana?"
             },
             "minimoIntercambios": 5
           }

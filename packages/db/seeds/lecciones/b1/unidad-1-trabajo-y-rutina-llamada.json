@@ -14,12 +14,12 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Trabajo y rutina",
-            "situacion": "Una llamada para conversar con naturalidad sobre el tema de la unidad.",
+            "tema": "Un cambio de trabajo",
+            "situacion": "Tu amigo te llama para contarte que cambió de empresa y de horario.",
             "apertura": {
-              "coreano": "회사원",
-              "romanizacion": "hoesawon",
-              "traduccion": "empleado de empresa"
+              "coreano": "여보세요? 요즘 회사는 어때요?",
+              "romanizacion": "yeoboseyo? yojeum hoesaneun eottaeyo?",
+              "traduccion": "¿Hola? ¿Cómo está la empresa estos días?"
             },
             "minimoIntercambios": 5
           }

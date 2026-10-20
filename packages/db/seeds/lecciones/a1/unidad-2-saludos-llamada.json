@@ -4,25 +4,25 @@
   "lecciones": [
     {
       "slug": "saludos-llamada",
-      "titulo": "Llamada: Saludos",
+      "titulo": "Llamada: Presentarte por teléfono",
       "dificultad": 2,
       "orden": 7,
       "tipo": "llamada",
       "ejercicios": [
         {
           "tipo": "llamada",
-          "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Saludos",
-            "situacion": "Una llamada cotidiana para usar en voz alta lo aprendido en la unidad.",
+            "tema": "Presentarte por teléfono",
+            "situacion": "Llamas a un compañero de clase para presentarte.",
             "apertura": {
-              "coreano": "안녕하세요!",
-              "romanizacion": "annyeonghaseyo!",
-              "traduccion": "¡Hola!"
+              "coreano": "여보세요? 누구세요?",
+              "romanizacion": "yeoboseyo? nuguseyo?",
+              "traduccion": "¿Diga? ¿Quién es?"
             },
             "minimoIntercambios": 5
-          }
+          },
+          "orden": 1
         }
       ]
     }

@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "mi-rutina-chat",
-      "titulo": "Chat: Mi rutina",
+      "titulo": "Chat: Un día muy ocupado",
       "dificultad": 2,
       "orden": 3,
       "tipo": "chat",
@@ -14,14 +14,14 @@
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "tema": "Mi rutina",
-            "situacion": "Conversa en coreano sobre lo aprendido en la unidad.",
+            "tema": "Contar un día normal",
+            "situacion": "Le cuentas a un amigo cómo empieza tu día y qué haces cada mañana.",
             "apertura": {
-              "coreano": "아침에 일어나고 세수를 해요.",
-              "romanizacion": "achime ireonago sesureul haeyo.",
-              "traduccion": "En la mañana me levanto y me lavo la cara."
+              "coreano": "아침에 보통 뭐 해요?",
+              "romanizacion": "achime botong mwo haeyo?",
+              "traduccion": "¿Qué haces normalmente en la mañana?"
             },
-            "minimoIntercambios": 4
+            "minimoIntercambios": 6
           }
         }
       ]
