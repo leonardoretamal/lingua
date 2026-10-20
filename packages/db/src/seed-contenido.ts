@@ -304,6 +304,8 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
     difficulty: number
     orden: number
     tipo: string
+    intencion: string
+    duracionMinutos: number
     titulo: string
     slug: string
   }[] = []
@@ -357,6 +359,8 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
         difficulty: leccion.dificultad,
         orden: leccion.orden,
         tipo: leccion.tipo,
+        intencion: leccion.intencion,
+        duracionMinutos: leccion.duracionMinutos,
         titulo: leccion.titulo,
         slug: leccion.slug,
       })
@@ -405,6 +409,8 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
                 difficulty: sql`excluded.difficulty`,
                 orden: sql`excluded.orden`,
                 tipo: sql`excluded.tipo`,
+                intencion: sql`excluded.intencion`,
+                duracionMinutos: sql`excluded.duracion_minutos`,
                 titulo: sql`excluded.titulo`,
                 deletedAt: null,
               },

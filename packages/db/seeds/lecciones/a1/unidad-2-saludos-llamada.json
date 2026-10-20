@@ -8,6 +8,8 @@
       "dificultad": 2,
       "orden": 7,
       "tipo": "llamada",
+      "intencion": "fluidez",
+      "duracionMinutos": 5,
       "ejercicios": [
         {
           "tipo": "llamada",

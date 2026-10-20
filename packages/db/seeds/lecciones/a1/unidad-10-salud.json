@@ -8,6 +8,8 @@
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "dolor-apeuda",
       "ejercicios": [
         {
@@ -217,6 +219,8 @@
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "deber-aya-eoya-doeda",
       "ejercicios": [
         {

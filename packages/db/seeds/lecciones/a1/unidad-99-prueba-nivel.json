@@ -8,6 +8,8 @@
       "dificultad": 4,
       "orden": 1,
       "tipo": "prueba-nivel",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
       "reglaSlug": "terminacion-cortes-yo",
       "ejercicios": [
         {

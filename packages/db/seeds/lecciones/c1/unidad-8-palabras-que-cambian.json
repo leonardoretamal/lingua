@@ -8,6 +8,8 @@
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
       "reglaSlug": "c1-segun-ddamyeon",
       "ejercicios": [
         {
@@ -319,6 +321,8 @@
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
       "reglaSlug": "c1-segun-ttara",
       "ejercicios": [
         {

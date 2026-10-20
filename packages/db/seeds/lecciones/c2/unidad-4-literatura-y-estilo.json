@@ -8,6 +8,8 @@
       "dificultad": 5,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
       "reglaSlug": "c2-literario-rira",
       "ejercicios": [
         {
@@ -281,6 +283,8 @@
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
       "reglaSlug": "c2-inversion-estilistica",
       "ejercicios": [
         {

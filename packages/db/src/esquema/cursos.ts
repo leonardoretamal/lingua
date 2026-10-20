@@ -63,6 +63,8 @@ export const lessons = pgTable(
     difficulty: integer('difficulty').notNull().default(1),
     orden: integer('orden').notNull(),
     tipo: text('tipo').notNull().default('estandar'),
+    intencion: text('intencion').notNull().default('vocabulario'),
+    duracionMinutos: integer('duracion_minutos').notNull().default(5),
     titulo: text('titulo').notNull(),
     slug: text('slug').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

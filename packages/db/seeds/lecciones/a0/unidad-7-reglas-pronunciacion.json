@@ -8,6 +8,8 @@
       "dificultad": 4,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "vocabulario",
+      "duracionMinutos": 5,
       "reglaSlug": "reglas-pronunciacion",
       "ejercicios": [
         {
@@ -167,6 +169,8 @@
       "dificultad": 4,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "vocabulario",
+      "duracionMinutos": 5,
       "reglaSlug": "reglas-pronunciacion",
       "ejercicios": [
         {
@@ -334,6 +338,8 @@
       "dificultad": 4,
       "orden": 3,
       "tipo": "estandar",
+      "intencion": "vocabulario",
+      "duracionMinutos": 5,
       "reglaSlug": "reglas-pronunciacion",
       "ejercicios": [
         {

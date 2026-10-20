@@ -21,10 +21,10 @@ La app es personal, para el usuario y su novia. El objetivo no es vender ni comp
 
 ## P0. Arreglos y consistencia
 
-- [ ] **Unificar el umbral de aprobación.** Hoy el reproductor usa 80 y dice "Necesitas 80 para aprobar" (`apps/web/components/lecciones/reproductor-leccion.tsx:296` y `:326`), pero el servidor aprueba lecciones regulares con 60 (`apps/web/lib/progreso-integridad.ts`). Una lección con 70 se guarda como completada aunque la UI diga que faltaban 80.
+- [x] **Unificar el umbral de aprobación.** (20/10/2026) Hoy el reproductor usa 80 y dice "Necesitas 80 para aprobar" (`apps/web/components/lecciones/reproductor-leccion.tsx:296` y `:326`), pero el servidor aprueba lecciones regulares con 60 (`apps/web/lib/progreso-integridad.ts`). Una lección con 70 se guarda como completada aunque la UI diga que faltaban 80.
   - Criterio: UI, API y pruebas usan el mismo número; el texto de cierre explica el umbral real; no hay mensajes contradictorios.
   - Archivos: `apps/web/lib/progreso-integridad.ts`, `reproductor-leccion.tsx`, `apps/web/lib/progreso-esquemas.ts`.
-- [ ] **Validador de contenido en CI y con las reglas nuevas.** El validador existe, pero no corre en CI y todavía no comprueba todas las reglas de la especificación.
+- [x] **Validador de contenido en CI y con las reglas nuevas.** (20/10/2026) El validador existe, pero no corre en CI y todavía no comprueba todas las reglas de la especificación.
   - Criterio: CI ejecuta `pnpm --filter @lingua/db validar:contenido`; falla si una lección no tiene una intención, si A1 usa oraciones largas, si el test usa contenido no enseñado, si falta el presupuesto de duración o si una palabra no se recicla en la unidad.
   - Archivos: `packages/db/src/validar-contenido.ts`, `.github/workflows/ci.yml`, `docs/especificacion-contenido.md`.
 - [ ] **Hints homogéneos en todos los tipos.** `HintEjercicio` ya existe, pero la pista no está disponible de la misma forma en todos los ejercicios.

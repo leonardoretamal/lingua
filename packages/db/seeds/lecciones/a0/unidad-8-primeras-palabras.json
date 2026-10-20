@@ -8,6 +8,8 @@
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "vocabulario",
+      "duracionMinutos": 5,
       "reglaSlug": "primeras-palabras",
       "ejercicios": [
         {
@@ -175,6 +177,8 @@
       "dificultad": 4,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "vocabulario",
+      "duracionMinutos": 5,
       "reglaSlug": "primeras-palabras",
       "ejercicios": [
         {
@@ -343,6 +347,8 @@
       "dificultad": 4,
       "orden": 3,
       "tipo": "estandar",
+      "intencion": "vocabulario",
+      "duracionMinutos": 5,
       "reglaSlug": "primeras-palabras",
       "ejercicios": [
         {
@@ -511,6 +517,8 @@
       "dificultad": 2,
       "orden": 4,
       "tipo": "gramatica",
+      "intencion": "gramatica",
+      "duracionMinutos": 3,
       "reglaSlug": "primeras-palabras",
       "ejercicios": [
         {

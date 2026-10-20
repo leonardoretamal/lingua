@@ -8,6 +8,8 @@
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "vocabulario",
+      "duracionMinutos": 7,
       "reglaSlug": "a2-pero-jiman",
       "ejercicios": [
         {
@@ -244,6 +246,8 @@
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
       "reglaSlug": "a2-suposicion-gess",
       "ejercicios": [
         {

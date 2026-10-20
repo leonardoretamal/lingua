@@ -8,6 +8,8 @@
       "dificultad": 2,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "medio-trayecto-euro-kkaji",
       "ejercicios": [
         {
@@ -217,6 +219,8 @@
       "dificultad": 2,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "ir-a-hacer-reo-gada",
       "ejercicios": [
         {

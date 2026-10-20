@@ -8,6 +8,8 @@
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "razon-eunikka",
       "ejercicios": [
         {
@@ -225,6 +227,8 @@
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "a-alguien-ege-hante",
       "ejercicios": [
         {

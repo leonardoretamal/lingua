@@ -8,6 +8,8 @@
       "dificultad": 4,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
       "reglaSlug": "b2-merece-manhada",
       "ejercicios": [
         {
@@ -305,6 +307,8 @@
       "dificultad": 4,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
       "reglaSlug": "b2-rumor-dadeoni",
       "ejercicios": [
         {

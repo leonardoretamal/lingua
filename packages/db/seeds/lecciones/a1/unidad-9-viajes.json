@@ -8,6 +8,8 @@
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "plan-futuro-eul-geoyeyo",
       "ejercicios": [
         {
@@ -196,9 +198,10 @@
                 "id": "p5",
                 "enunciado": "¿Qué significa 여행?",
                 "tipo": "elegir",
-                "opciones": ["Viaje.", "Casa.", "Comida."],
+                "opciones": ["Viajar.", "Casa.", "Comida."],
                 "indiceCorrecto": 0,
-                "respuesta": "Viaje."
+                "respuesta": "Viajar.",
+                "explicacion": "여행하다 es viajar."
               },
               {
                 "id": "p6",
@@ -221,6 +224,8 @@
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "antes-despues-jeone-hue",
       "ejercicios": [
         {

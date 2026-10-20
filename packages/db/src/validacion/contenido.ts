@@ -1,4 +1,4 @@
-import { TIPOS_LECCION } from '@lingua/types'
+import { INTENCIONES_LECCION, TIPOS_LECCION } from '@lingua/types'
 import { z } from 'zod'
 
 import {
@@ -63,6 +63,11 @@ export const esquemaLeccionContenido = z.object({
   dificultad: z.number().int().min(1).max(5),
   orden: z.number().int().min(0),
   tipo: z.enum(TIPOS_LECCION).default('estandar'),
+  // Cada leccion declara una sola intencion pedagogica. Es obligatoria: el
+  // validador de contenido falla si falta.
+  intencion: z.enum(INTENCIONES_LECCION),
+  // Duracion estimada en minutos, usada por la tarjeta y el plan diario.
+  duracionMinutos: z.number().int().min(1).max(30),
   // Las lecciones de chat y de llamada no ensenan gramatica, asi que no enlazan regla.
   reglaSlug: z.string().min(1).max(100).optional(),
   ejercicios: z.array(esquemaEjercicioContenido).min(1).max(30),

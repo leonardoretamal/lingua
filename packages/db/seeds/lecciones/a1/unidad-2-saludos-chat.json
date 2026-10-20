@@ -8,6 +8,8 @@
       "dificultad": 2,
       "orden": 6,
       "tipo": "chat",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "ejercicios": [
         {
           "tipo": "conversacion",

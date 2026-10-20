@@ -47,5 +47,8 @@ jobs:
       - name: Formato
         run: pnpm format:check
 
+      - name: Contenido
+        run: pnpm --filter @lingua/db validar:contenido
+
       - name: Build
         run: pnpm build

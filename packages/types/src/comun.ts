@@ -26,8 +26,35 @@ export type TipoEjercicio =
   | 'gramatica'
   | 'llamada'
 
-export const TIPOS_LECCION = ['estandar', 'prueba-nivel', 'gramatica', 'chat', 'llamada'] as const
+export const TIPOS_LECCION = [
+  'estandar',
+  'prueba-nivel',
+  'prueba-unidad',
+  'gramatica',
+  'chat',
+  'llamada',
+] as const
 
 export type TipoLeccion = (typeof TIPOS_LECCION)[number]
+
+// Cada leccion declara una sola intencion pedagogica, como en Busuu: no
+// mezcla vocabulario, gramatica y produccion en la misma pantalla.
+export const INTENCIONES_LECCION = [
+  'vocabulario',
+  'gramatica',
+  'produccion',
+  'fluidez',
+  'prueba',
+] as const
+
+export type IntencionLeccion = (typeof INTENCIONES_LECCION)[number]
+
+export const ETIQUETAS_INTENCION: Record<IntencionLeccion, string> = {
+  vocabulario: 'Vocabulario',
+  gramatica: 'Gramática',
+  produccion: 'Producción',
+  fluidez: 'Fluidez',
+  prueba: 'Prueba',
+}
 
 export type TagFormalidad = 'formal' | 'informal' | 'a-un-mayor' | 'a-un-amigo'

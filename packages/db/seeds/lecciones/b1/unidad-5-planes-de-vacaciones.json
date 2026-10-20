@@ -8,6 +8,8 @@
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
       "reglaSlug": "b1-duracion-dongan",
       "ejercicios": [
         {
@@ -297,6 +299,8 @@
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
       "reglaSlug": "b1-decision-giro-hada",
       "ejercicios": [
         {

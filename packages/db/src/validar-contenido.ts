@@ -34,6 +34,105 @@ function normalizarTexto(valor: string): string {
   return valor.trim().replace(/\s+/g, ' ').toLowerCase()
 }
 
+const PALABRAS_VACIAS = new Set([
+  'el',
+  'la',
+  'los',
+  'las',
+  'un',
+  'una',
+  'de',
+  'del',
+  'que',
+  'y',
+  'o',
+  'a',
+  'en',
+  'es',
+  'son',
+  'por',
+  'para',
+  'con',
+  'se',
+  'lo',
+  'al',
+  'mi',
+  'tu',
+  'su',
+  'no',
+  'si',
+  'muy',
+  'the',
+  'and',
+  'you',
+  'are',
+])
+
+function tokensSignificativos(texto: string): string[] {
+  const encontrados = texto.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
+
+  return encontrados.filter((token) => token.length > 1 && !PALABRAS_VACIAS.has(token))
+}
+
+function contieneHangul(texto: string): boolean {
+  return /\p{Script=Hangul}/u.test(texto)
+}
+
+// Presupuesto de duracion por nivel, en minutos. Es un rango amplio para no
+// castigar lecciones legitimamente mas largas, pero detecta un presupuesto
+// absurdo o desincronizado con la cantidad de ejercicios.
+const DURACION_POR_NIVEL: Record<Nivel, [number, number]> = {
+  A0: [2, 6],
+  A1: [3, 8],
+  A2: [4, 9],
+  B1: [4, 10],
+  B2: [4, 10],
+  C1: [4, 12],
+  C2: [4, 12],
+}
+
+// En A1 la especificacion pide chunks de 2 a 4 palabras y frases cortas; una
+// oracion de mas de 6 palabras ya es contenido de A2.
+const MAX_PALABRAS_A1 = 6
+
+function textosDeEjercicio(tipo: string, payload: unknown): string[] {
+  if (tipo === 'lectura') {
+    return []
+  }
+
+  const encontrados: string[] = []
+
+  const recorrer = (valor: unknown, clave: string | null): void => {
+    if (typeof valor === 'string') {
+      if (
+        clave !== null &&
+        ['coreano', 'texto', 'oracionCorrecta', 'oracionConHueco', 'respuesta'].includes(clave) &&
+        contieneHangul(valor)
+      ) {
+        encontrados.push(valor)
+      }
+      return
+    }
+
+    if (Array.isArray(valor)) {
+      valor.forEach((elemento) => recorrer(elemento, clave))
+      return
+    }
+
+    if (!esRegistro(valor)) {
+      return
+    }
+
+    for (const [subclave, subvalor] of Object.entries(valor)) {
+      recorrer(subvalor, subclave)
+    }
+  }
+
+  recorrer(payload, null)
+
+  return encontrados
+}
+
 function esNivel(valor: string): valor is Nivel {
   return (NIVELES_VALIDOS as readonly string[]).includes(valor)
 }
@@ -342,12 +441,75 @@ function validarEjercicio(
   }
 }
 
+function validarIntencion(leccion: LeccionContenido, anotar: (mensaje: string) => void): void {
+  const esperada =
+    leccion.tipo === 'prueba-nivel' || leccion.tipo === 'prueba-unidad'
+      ? 'prueba'
+      : leccion.tipo === 'chat' || leccion.tipo === 'llamada'
+        ? 'fluidez'
+        : leccion.tipo === 'gramatica'
+          ? 'gramatica'
+          : null
+
+  if (esperada !== null && leccion.intencion !== esperada) {
+    anotar(
+      `la intención "${leccion.intencion}" no corresponde a una lección de tipo "${leccion.tipo}" (se espera "${esperada}")`,
+    )
+  }
+}
+
+function validarDuracion(
+  nivel: Nivel,
+  leccion: LeccionContenido,
+  anotar: (mensaje: string) => void,
+): void {
+  const [minimo, maximo] = DURACION_POR_NIVEL[nivel]
+
+  // Chat, llamada, prueba y gramatica no se miden por la cantidad de
+  // ejercicios (una llamada es un solo ejercicio y dura varios minutos).
+  const esEstandar = leccion.tipo === 'estandar'
+
+  if (esEstandar && (leccion.duracionMinutos < minimo || leccion.duracionMinutos > maximo)) {
+    anotar(
+      `la duración de ${leccion.duracionMinutos} min queda fuera del presupuesto de ${nivel} (${minimo} a ${maximo} min)`,
+    )
+  }
+
+  const esperada = Math.round(leccion.ejercicios.length * 0.5)
+
+  if (esEstandar && Math.abs(leccion.duracionMinutos - esperada) > 3) {
+    anotar(
+      `la duración de ${leccion.duracionMinutos} min no cuadra con ${leccion.ejercicios.length} ejercicios (se esperaban unos ${esperada} min)`,
+    )
+  }
+}
+
 function validarLeccion(
   nivel: Nivel,
   leccion: LeccionContenido,
   cruda: unknown,
   anotar: (mensaje: string) => void,
 ): void {
+  validarIntencion(leccion, anotar)
+  validarDuracion(nivel, leccion, anotar)
+
+  if (nivel === 'A1') {
+    for (const ejercicio of leccion.ejercicios) {
+      for (const texto of textosDeEjercicio(ejercicio.tipo, ejercicio.payload)) {
+        const palabras = texto
+          .trim()
+          .split(/\s+/)
+          .filter((palabra) => palabra.length > 0)
+
+        if (palabras.length > MAX_PALABRAS_A1) {
+          anotar(
+            `ejercicio ${ejercicio.orden} (${ejercicio.tipo}): "${texto}" tiene ${palabras.length} palabras y en A1 el máximo es ${MAX_PALABRAS_A1}`,
+          )
+        }
+      }
+    }
+  }
+
   if (nivel === 'A0') {
     if (leccion.tipo === 'chat' || leccion.tipo === 'llamada') {
       anotar(`en A0 no se permite una lección de tipo ${leccion.tipo}`)
@@ -410,6 +572,178 @@ function validarLeccion(
   })
 }
 
+interface LeccionValidada {
+  nivel: Nivel
+  unidadSlug: string
+  archivo: string
+  leccion: LeccionContenido
+}
+
+const RUTA_CURSOS = fileURLToPath(new URL('../seeds/cursos', import.meta.url))
+
+function ordenesDeUnidades(nivel: Nivel): Map<string, number> {
+  const ruta = join(RUTA_CURSOS, `coreano-${nivel.toLowerCase()}.json`)
+
+  if (!existsSync(ruta)) {
+    return new Map()
+  }
+
+  const contenido: unknown = JSON.parse(readFileSync(ruta, 'utf8'))
+
+  if (!esRegistro(contenido) || !Array.isArray(contenido.unidades)) {
+    return new Map()
+  }
+
+  const ordenes = new Map<string, number>()
+
+  for (const unidad of contenido.unidades) {
+    if (esRegistro(unidad) && typeof unidad.slug === 'string' && typeof unidad.orden === 'number') {
+      ordenes.set(unidad.slug, unidad.orden)
+    }
+  }
+
+  return ordenes
+}
+
+// Texto que ensena una leccion, sin su test final: presentaciones, ejemplos,
+// opciones y respuestas de los demas ejercicios.
+function textoEnsenado(leccion: LeccionContenido): string {
+  return leccion.ejercicios
+    .filter((ejercicio) => ejercicio.tipo !== 'test-mixto')
+    .map((ejercicio) => JSON.stringify(ejercicio.payload))
+    .join(' ')
+    .toLowerCase()
+}
+
+function validarTestContenidoPrevio(
+  leccion: LeccionContenido,
+  acumulado: string,
+  anotar: (mensaje: string) => void,
+): void {
+  for (const ejercicio of leccion.ejercicios) {
+    if (ejercicio.tipo !== 'test-mixto') {
+      continue
+    }
+
+    for (const pregunta of ejercicio.payload.preguntas) {
+      // En las preguntas de escribir la respuesta puede componer piezas ya
+      // enseñadas (conjugaciones, partículas), así que la comprobación
+      // textual solo aplica a las de reconocer.
+      if (pregunta.tipo !== 'elegir') {
+        continue
+      }
+
+      const respuesta = normalizarTexto(pregunta.respuesta ?? '')
+
+      if (respuesta.length === 0) {
+        continue
+      }
+
+      if (acumulado.includes(respuesta)) {
+        continue
+      }
+
+      const tokens = tokensSignificativos(pregunta.respuesta ?? '')
+      const aparece = tokens.some((token) => acumulado.includes(token))
+
+      if (!aparece) {
+        anotar(
+          `ejercicio ${ejercicio.orden} (test-mixto), pregunta "${pregunta.id}": la respuesta "${pregunta.respuesta ?? ''}" no aparece en el contenido previo`,
+        )
+      }
+    }
+  }
+}
+
+// Cada palabra nueva (presentacion de una sola palabra) debe reciclarse al
+// menos una vez mas dentro de la unidad.
+function validarReciclajePorUnidad(
+  cohorte: LeccionValidada[],
+  registrar: (archivo: string, mensaje: string) => void,
+): void {
+  const unidades = new Map<string, LeccionValidada[]>()
+
+  for (const item of cohorte) {
+    const clave = `${item.nivel}|${item.unidadSlug}`
+    const lista = unidades.get(clave) ?? []
+    lista.push(item)
+    unidades.set(clave, lista)
+  }
+
+  for (const items of unidades.values()) {
+    const texto = items
+      .map((item) => JSON.stringify(item.leccion.ejercicios).toLowerCase())
+      .join(' ')
+
+    for (const item of items) {
+      for (const ejercicio of item.leccion.ejercicios) {
+        if (ejercicio.tipo !== 'presentacion') {
+          continue
+        }
+
+        const palabra = ejercicio.payload.coreano.trim()
+
+        if (palabra.length === 0 || palabra.includes(' ') || /[.!?]/.test(palabra)) {
+          continue
+        }
+
+        const apariciones = texto.split(palabra.toLowerCase()).length - 1
+
+        if (apariciones < 2) {
+          registrar(
+            item.archivo,
+            `lección "${item.leccion.slug}": la palabra "${palabra}" no se recicla dentro de la unidad`,
+          )
+        }
+      }
+    }
+  }
+}
+
+function validarCohortes(
+  cohorte: LeccionValidada[],
+  registrar: (archivo: string, mensaje: string) => void,
+): void {
+  const porNivel = new Map<Nivel, LeccionValidada[]>()
+
+  for (const item of cohorte) {
+    const lista = porNivel.get(item.nivel) ?? []
+    lista.push(item)
+    porNivel.set(item.nivel, lista)
+  }
+
+  for (const [nivel, items] of porNivel) {
+    const ordenes = ordenesDeUnidades(nivel)
+    const ordenadas = [...items].sort((primera, segunda) => {
+      const ordenPrimera = ordenes.get(primera.unidadSlug) ?? 0
+      const ordenSegunda = ordenes.get(segunda.unidadSlug) ?? 0
+
+      if (ordenPrimera !== ordenSegunda) {
+        return ordenPrimera - ordenSegunda
+      }
+
+      return primera.leccion.orden - segunda.leccion.orden
+    })
+
+    let acumulado = ''
+
+    for (const item of ordenadas) {
+      const ensenado = textoEnsenado(item.leccion)
+      const esPrueba = item.leccion.tipo === 'prueba-nivel' || item.leccion.tipo === 'prueba-unidad'
+
+      if (!esPrueba) {
+        validarTestContenidoPrevio(item.leccion, `${acumulado} ${ensenado}`, (mensaje) => {
+          registrar(item.archivo, `lección "${item.leccion.slug}": ${mensaje}`)
+        })
+      }
+
+      acumulado = `${acumulado} ${ensenado}`
+    }
+  }
+
+  validarReciclajePorUnidad(cohorte, registrar)
+}
+
 function principal(): void {
   const filtro = nivelesDelFiltro()
   const niveles = filtro
@@ -439,6 +773,7 @@ function principal(): void {
 
   const titulos = new Map<string, string>()
   const slugs = new Map<string, string>()
+  const cohorte: LeccionValidada[] = []
   let leccionesValidadas = 0
   let ejerciciosValidados = 0
 
@@ -507,8 +842,11 @@ function principal(): void {
       }
 
       validarLeccion(nivel, leccion, cruda, anotar)
+      cohorte.push({ nivel, unidadSlug: datos.unidadSlug, archivo: visible, leccion })
     })
   }
+
+  validarCohortes(cohorte, registrar)
 
   let archivoActual = ''
 

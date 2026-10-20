@@ -8,6 +8,8 @@
       "dificultad": 1,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "terminacion-cortes-yo",
       "ejercicios": [
         {
@@ -210,6 +212,8 @@
       "dificultad": 1,
       "orden": 2,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "presente-progresivo-go-isseoyo",
       "ejercicios": [
         {
@@ -418,6 +422,8 @@
       "dificultad": 2,
       "orden": 3,
       "tipo": "estandar",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
       "reglaSlug": "verbos-formales-hamnida",
       "ejercicios": [
         {
