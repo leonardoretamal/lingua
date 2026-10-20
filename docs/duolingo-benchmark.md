@@ -22,6 +22,10 @@ Alcance y exclusiones:
 - Este documento es un insumo de investigación. Las mejoras de la sección 7 son
   candidatas mientras no exista el lado Duolingo que las respalde.
 
+> Actualización 20/10/2026: el contenido de Lingua se reescribió a 320 lecciones y
+> 2.429 ejercicios. Varias mejoras de la sección 7 ya están implementadas. El estado
+> real y lo que sigue faltando está en la sección 8.
+
 ## Cómo se obtuvo cada dato
 
 Fuente de Duolingo: MCP de REA (`rea-agents`, versión fijada 6.5.0, declarada en
@@ -62,8 +66,8 @@ Fuente de Lingua: lectura directa del repo. Archivos y datos usados como referen
 - `packages/types/src/comun.ts` y `packages/types/src/ejercicios.ts`: catálogo de
   tipos y payloads.
 - `packages/db/seeds/{cursos,lecciones,gramatica}`: contenido real sembrado.
-  Medido sobre 228 archivos de lección: 320 lecciones, 2022 ejercicios en total,
-  promedio de 6,3 ejercicios por lección, y 173 reglas gramaticales.
+  Medido sobre 228 archivos de lección: 320 lecciones, 2.429 ejercicios en total,
+  promedio de 7,6 ejercicios por lección, y 173 reglas gramaticales.
 
 ---
 
@@ -133,8 +137,8 @@ Fuente de Lingua: lectura directa del repo. Archivos y datos usados como referen
   `pronunciacion`, `practica` y `test`. La convención de contenido de `AGENTS.md`
   exige seis fases por lección, con el test final de 5 a 8 preguntas y aprobación
   desde 80.
-- Longitud medida del contenido real: 6,3 ejercicios por lección en promedio
-  (2022 ejercicios en 320 lecciones). El rango va de 1 ejercicio en lecciones de
+- Longitud medida del contenido real: 7,6 ejercicios por lección en promedio
+  (2.429 ejercicios en 320 lecciones). El rango va de 1 ejercicio en lecciones de
   chat, llamada y prueba de nivel, hasta 16 en lecciones densas de A0.
 - Cinco tipos de lección en `TIPOS_LECCION`: `estandar` (170), `chat` (71),
   `llamada` (71), `prueba-nivel` (7) y `gramatica` (1).
@@ -207,16 +211,14 @@ SpacedRepetition]` (REA: app-4d4b32e8.js:1@164814 a @164940, uso en @188850).
   `detectar-error`, `test-mixto` y `conversacion`, vía `/api/correct` con la cascada
   de proveedores.
 - Integridad del puntaje: el servidor recalcula el puntaje de los ejercicios
-  locales y desconfía del número recibido (`/api/progreso`). Los ejercicios de IA y
-  de voz todavía aceptan el puntaje del cliente, y el umbral de 80 de la prueba de
-  nivel no se valida en el servidor.
-- Reintento dentro de la lección: el reproductor ofrece "Reintentar", que reinicia
-  el ejercicio actual, pero no lo reencola ni lo reprograma.
-- Reencolado real: solo en modo repaso. Al fallar un ejercicio, el reproductor pide
-  el diagnóstico concreto a la IA (`/api/repaso/diagnostico`), reencola el ejercicio
-  al final de la cola y lo reintenta hasta 3 veces (`MAX_INTENTOS_REPASO = 3` en
-  `reproductor-leccion.tsx:68`, reencolado en la línea 556). Al terminar hay
-  resumen de lo practicado.
+  locales y de voz, valida el conjunto exacto de ejercicios, el umbral (60 en
+  lecciones regulares y 80 en prueba de nivel) y el candado intra-nivel
+  (`/api/progreso`). Los ejercicios de IA conservan el puntaje del cliente porque no
+  son recomputables.
+- Reintento y reencolado dentro de la lección: si un ejercicio falla, el reproductor
+  pide el diagnóstico concreto a la IA, reencola el ejercicio al final de la cola y lo
+  repite hasta 3 veces (`MAX_INTENTOS_REPASO = 3`), también en lecciones normales. El
+  botón "Reintentar" sigue disponible para reiniciar el ejercicio actual.
 - Voz: al repetir la grabación se conserva la mejor transcripción de todos los
   intentos (`elegirMejorTranscripcion`).
 - Apelación: botón "No estoy de acuerdo" (`/api/refutar`) que reevalúa la corrección
@@ -272,8 +274,8 @@ SpacedRepetition]` (REA: app-4d4b32e8.js:1@164814 a @164940, uso en @188850).
   sonidos que se confunden (aspiradas y tensas, vocales fusionadas, neutralización
   del batchim) y calcula un puntaje de similitud. Umbral de aprobación: 70
   (`UMBRAL_APROBACION`, línea 170).
-- Cobertura en el contenido: 59 ejercicios de `pronunciar` y 37 de `dictado`, de un
-  total de 2022 ejercicios sembrados.
+- Cobertura en el contenido: 119 ejercicios de `pronunciar` y 99 de `dictado`, de un
+  total de 2.429 ejercicios sembrados.
 - Transcripción: `/api/stt` con Cohere Transcribe, límite de 20 solicitudes por
   minuto, 25 MB máximo y extensiones permitidas (wav, ogg, webm, mp3, mpga, flac).
   Respaldo en el cliente con Web Speech API.
@@ -465,9 +467,9 @@ Implicaciones de arquitectura que salen de esos endpoints y del código que los 
 
 | Dimensión                 | Duolingo                                                                                                                                                                                                                                                                                                                                                                                              | Lingua hoy                                                                                                                                                                                                                              | Veredicto               | Justificación                                                                                                                                                                  |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Estructura de sesión      | Sesión compuesta por algoritmo desde un pool de candidatos con el modelo Birdbrain; unas 55 tipos de reto y 11 tipos de sesión; práctica global configurada de 10 a 16 retos; fin por dominio, no por conteo (REA: app-4d4b32e8.js:1@1050354, @1053319, @676257; fuente pública: blog.duolingo.com, research.duolingo.com)                                                                            | Lección con 8 fases derivadas por `FASE_POR_TIPO`, 6,3 ejercicios en promedio, test final de 5 a 8 preguntas con aprobación desde 80, más sesiones de repaso y reto semanal                                                             | Gap a favor de Duolingo | Lingua arma la sesión como lista fija por lección, sin generador que mezcle ni adapte la dificultad dentro de la sesión.                                                       |
+| Estructura de sesión      | Sesión compuesta por algoritmo desde un pool de candidatos con el modelo Birdbrain; unas 55 tipos de reto y 11 tipos de sesión; práctica global configurada de 10 a 16 retos; fin por dominio, no por conteo (REA: app-4d4b32e8.js:1@1050354, @1053319, @676257; fuente pública: blog.duolingo.com, research.duolingo.com)                                                                            | Lección con 8 fases derivadas por `FASE_POR_TIPO`, 7,6 ejercicios en promedio, test final de 5 a 8 preguntas con aprobación desde 80, más sesiones de repaso y reto semanal                                                             | Gap a favor de Duolingo | Lingua arma la sesión como lista fija por lección, sin generador que mezcle ni adapte la dificultad dentro de la sesión.                                                       |
 | Proporción nuevo y repaso | Mezcla dentro de la sesión: las Review Exercises intercalan un ejercicio tomado de una parte anterior del curso, en posición aleatoria que nunca es la primera ni la última; el modelo HLR ordena las palabras por decaimiento del recuerdo (fuente pública: files.eric.ed.gov ED615620, research.duolingo.com/papers/settles.acl16.pdf)                                                              | Sin mezcla dentro de la lección: el repaso espaciado es una sesión aparte con tarjetas SM-2 vencidas; la reexposición de vocabulario es regla de autoría del contenido, no del motor                                                    | Gap a favor de Duolingo | En Lingua la proporción nuevo contra repaso depende de que la persona entre a `/repasos` por su cuenta.                                                                        |
-| Reencolado tras fallo     | El fallo reencola una variante más fácil una posición después, con indicador `PAST_MISTAKE` y comparación leniente de umbral 0.6, solo en ciertos tipos de sesión; el error además alimenta la bandeja `/v2/mistakes` con estados (REA: app-4d4b32e8.js:1@190470 a @190600, @164814 a @164940, @451693)                                                                                               | Reencolado con diagnóstico por IA solo en modo repaso, hasta 3 intentos; dentro de la lección solo hay "Reintentar" sin reencolar ni reprogramar                                                                                        | Gap a favor de Duolingo | El diagnóstico con IA de Lingua es más rico que la variante de Duolingo, pero existe únicamente en la sesión de repaso.                                                        |
+| Reencolado tras fallo     | El fallo reencola una variante más fácil una posición después, con indicador `PAST_MISTAKE` y comparación leniente de umbral 0.6, solo en ciertos tipos de sesión; el error además alimenta la bandeja `/v2/mistakes` con estados (REA: app-4d4b32e8.js:1@190470 a @190600, @164814 a @164940, @451693)                                                                                               | Reencolado con diagnóstico por IA en cualquier lección, hasta 3 intentos; el error alimenta `user_mistakes` y la sesión de errores de `/repasos`                                                                                        | Paridad                 | Lingua reencola con diagnóstico rico; Duolingo reencola una variante más fácil con indicador de error pasado. Cada uno tiene una ventaja distinta.                             |
 | Evaluación de voz         | Hablar se ofrece por allowlist de 13 idiomas europeos que no incluye coreano, depende de `webkitSpeechRecognition` en Chrome o Edge y no sube audio: no hay STT ni endpoint de assessment en el bundle (REA: app-4d4b32e8.js:1@39921 a @39989, @999630; 7459-fb2812f0.js:1@14666)                                                                                                                     | Comparación fonética propia con descomposición en jamo y agrupación de sonidos confundibles, umbral 70, mejor transcripción entre intentos; STT con Cohere y respaldo Web Speech                                                        | Ventaja Lingua          | Lingua puntúa la pronunciación del coreano con comparación fonética propia y STT con respaldo, justo en el idioma que Duolingo web ni siquiera ofrece.                         |
 | Chat                      | Sin cliente de chat con LLM en el bundle; el único flujo por pasos es un tutor de voz con `previousTranscript`; "Explain My Answer" y "Roleplay" son nombres de feature de Max sin motor visible (REA: grep de `systemPrompt` sin coincidencias; app-4d4b32e8.js:2@450641; 9819-d18600ab.js:1@171137)                                                                                                 | Chat escrito con IA, 3 acciones, 6 a 7 intercambios, veredicto desde 70, contexto derivado de la lección y la regla gramatical                                                                                                          | Ventaja Lingua          | Lingua tiene conversación libre con contexto real de la lección y veredicto; Duolingo web no exponía chat conversacional en la portada.                                        |
 | Videollamada              | Producto público: Video Call con Lily solo en móvil, turnos iniciados por Lily sobre un tema recién estudiado, 1 a 3 minutos, sin corrección en vivo, transcripción y feedback al cierre, y variante guiada con Falstaff (fuente pública: blog.duolingo.com/video-call/, heise.de); sin rastro técnico en el bundle web (REA: semilla `videoCall` sin match)                                          | No existe. El equivalente es la llamada de voz con IA, 5 a 10 intercambios, veredicto desde 70, cierre automático al llegar al máximo                                                                                                   | Gap a favor de Duolingo | Duolingo tiene videollamada con IA en móvil; Lingua cubre la voz con veredicto equivalente, pero no el video.                                                                  |
@@ -479,10 +481,13 @@ Implicaciones de arquitectura que salen de esos endpoints y del código que los 
 ## 7. Mejoras priorizadas para Lingua
 
 Todas son propuestas de trabajo derivadas del análisis de las secciones 1 a 5.
-Ninguna está implementada ni aprobada. El orden es por relación entre impacto
-pedagógico y costo. Quedan fuera de alcance, por decisión del benchmark, las mejoras
-de economía de juego: vidas o corazones, gemas, ligas, tienda, tablas de
-clasificación y rachas de competencia.
+Varias ya se implementaron después de la captura inicial; el estado real está en la
+sección 8. Esta lista se conserva como registro de la investigación. El orden es por
+relación entre impacto pedagógico y costo. Quedan fuera de alcance, por decisión del
+benchmark y del usuario, las mejoras de economía de juego (vidas o corazones, gemas,
+ligas, tienda, tablas de clasificación y rachas de competencia), la videollamada, los
+certificados, la corrección social y el reporte de contenido. El detalle está en la
+sección 8.3.
 
 ### P1: impacto alto, costo acotado
 
@@ -634,9 +639,10 @@ clasificación y rachas de competencia.
      `apps/web/app/api/llamada/route.ts`, pantalla de cierre de la llamada en
      `apps/web/components/lecciones/`.
 
-10. **Videollamada, con variante guiada para principiantes.**
+10. **Videollamada (descartada por decisión del usuario el 20/10/2026).**
     - Qué: una lección o modo de llamada con video, con turnos, tema, cierre y
-      veredicto equivalentes a la llamada actual.
+      veredicto equivalentes a la llamada actual. No se implementa: la llamada de voz
+      ya cubre el objetivo para dos personas.
     - Por qué: es la dimensión donde Lingua no tiene nada comparable. Duolingo tiene
       Video Call con Lily solo en móvil, con turnos iniciados por la IA sobre un tema
       recién estudiado, 1 a 3 minutos, transcripción y feedback al cierre, y una
@@ -658,6 +664,101 @@ clasificación y rachas de competencia.
     - Esfuerzo estimado: chico.
     - Archivos afectados aprox: `apps/web/lib/ia/prompts.ts`,
       `apps/web/lib/llamada-leccion.ts`.
+
+## 8. Lo que falta de Duolingo (actualizado 20/10/2026)
+
+La columna de Lingua de este documento se midió antes de la reescritura del
+20/10/2026. Desde entonces, varias propuestas de la sección 7 ya están en el código y
+el contenido pasó a 320 lecciones y 2.429 ejercicios. Esta sección separa lo hecho de
+lo que sigue pendiente.
+
+### 8.1 Ya implementado desde este benchmark
+
+| Mejora                                                       | Estado  | Dónde                                                                                                                       |
+| ------------------------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Reencolado con diagnóstico dentro de la lección normal       | Hecho   | `reproductor-leccion.tsx` reencola cualquier fallo y pide `/api/repaso/diagnostico`, no solo en repaso.                     |
+| Bandeja de errores con estados y sesión de errores           | Hecho   | Tabla `user_mistakes`, `apps/web/lib/progreso.ts` y la sesión combinada de `/repasos`.                                      |
+| Feedback fonético por sonido                                 | Hecho   | `apps/web/components/lecciones/ejercicio-voz.tsx` muestra el `detalle` de cada sonido que calcula `lib/voz/comparacion.ts`. |
+| Hints de primera clase                                       | Parcial | `HintEjercicio` cubre pista, regla, siguiente pista y diagnóstico; falta un botón homogéneo en todos los tipos.             |
+| Validación del servidor de voz, umbral y candado intra-nivel | Hecho   | `apps/web/lib/progreso-integridad.ts` recalcula voz, valida 60/80 y el orden intra-nivel.                                   |
+| Transcripción revisable al cerrar la llamada                 | Hecho   | `apps/web/components/lecciones/modo-llamada.tsx` con `PanelTranscripcion` y copia al portapapeles.                          |
+
+### 8.2 Lo que sigue faltando
+
+**P0, antes que cualquier contenido nuevo:**
+
+1. **Unificar el umbral de aprobación.** El reproductor usa 80 y dice "Necesitas 80
+   para aprobar" (`reproductor-leccion.tsx:296` y `:326`), pero el servidor aprueba
+   lecciones regulares con 60 (`UMBRAL_APROBACION_LECCION`). Una lección con 70 se
+   guarda como completada aunque la UI diga que faltaban 80. Es un bug, no una
+   feature.
+2. **Hints homogéneos.** Hoy hay pista en los ejercicios de IA, en la regla aplicada y
+   en el diagnóstico, pero no en todos los tipos. Duolingo trata la pista como parte
+   de la sesión y la ofrece también en las lecciones de gramática. Falta un botón
+   común, con pistas definidas en el contenido y no solo en algunos payloads.
+
+**P1, impacto alto y costo acotado:**
+
+3. **Mezclar repaso SM-2 dentro de la lección.** Lingua solo repasa en `/repasos`.
+   Duolingo intercala ejercicios de repaso en la sesión, en una posición que no sea la
+   primera ni la última, y ordena por decaimiento del recuerdo. Para dos personas que
+   quieren retener vocabulario, esto vale más que agregar más lecciones.
+4. **Fuerza de vocabulario por palabra.** Lingua tiene SM-2 por ejercicio, no por
+   palabra. Duolingo usa half-life regression por palabra y práctica de palabras
+   débiles. Sin esto no se puede decir "repasemos solo lo que se me olvida".
+5. **Tip de gramática persistente durante la lección.** Existe la pestaña "Ver
+   gramática", pero no un acceso fijo dentro de la sesión ni una explicación que se
+   dispare tras un error reconocido. Duolingo tiene guía por unidad y Grammar Lessons
+   con tip consultable.
+6. **Feedback sonoro de acierto y error.** Ni Lingua ni la parte de Busuu que se
+   revisó tienen sonido corto para acierto, error y cierre. Es barato con Web Audio
+   API y ayuda mucho en móvil.
+7. **Cola offline idempotente.** La PWA cachea la app, pero `/api/**` es
+   `NetworkOnly`; ninguna escritura sobrevive a la falta de red. Duolingo es
+   offline-first con IndexedDB y una cola de envío. Es grande, pero útil si se estudia
+   en el transporte.
+
+**P2, impacto alto o medio, costo mayor:**
+
+8. **Generador de sesión adaptativo.** Duolingo arma la sesión desde un pool de
+   candidatos con un modelo de estudiante (Birdbrain) y termina por dominio, no por
+   conteo. Lingua usa una lista fija por lección. No hace falta copiar Birdbrain: para
+   dos personas alcanza con un selector por reglas que mezcle ítems nuevos, vencidos y
+   fallados, y ajuste la cantidad de ejercicios según el acierto reciente.
+9. **"Explain My Answer" como chat.** Lingua ya da feedback, explicación, pista,
+   regla y "No estoy de acuerdo", pero no una conversación de aclaración por ejercicio.
+   Duolingo lo ofrece como chat con Duo, limitado a respuestas predefinidas.
+10. **Catálogo de roleplay con personajes y escenarios.** Lingua tiene chat y llamada,
+    pero el escenario se deriva de la lección. Duolingo tiene Roleplay con personajes
+    y escenarios escritos por humanos. Para dos personas, un catálogo chico por unidad
+    alcanza.
+
+### 8.3 Descartado por decisión del usuario (20/10/2026)
+
+Estos puntos quedan fuera de alcance para Lingua. Se conservan aquí como registro de
+la investigación, pero no se implementan ni se vuelven a proponer sin una decisión
+explícita nueva.
+
+- **Videollamada:** Duolingo la tiene solo en móvil y requiere Max. Lingua ya cubre la
+  conversación por voz con veredicto; agregar video no mejora el aprendizaje de
+  coreano para dos personas.
+- **Economía de juego:** vidas, gemas, ligas, tienda, leaderboards, rachas de
+  competencia y avatares.
+- **Certificados.**
+- **Corrección social:** correcciones entre personas, votos y mejor corrección.
+- **Reporte de contenido:** botón de reporte de ejercicios o traducciones.
+
+### 8.4 Orden recomendado
+
+1. Unificar el umbral de aprobación.
+2. Hints homogéneos.
+3. Mezclar repaso dentro de la lección.
+4. Selector de sesión por reglas, sin Birdbrain.
+5. Fuerza de palabra y repaso de débiles.
+6. Cola offline.
+7. Catálogo chico de roleplay.
+
+Lo demás queda como opcional o descartado para una app personal.
 
 ## Notas de verificación y limitaciones
 
@@ -712,7 +813,7 @@ Este benchmark no edita `AGENTS.md`. Las diferencias encontradas quedan anotadas
 quien sí pueda hacerlo:
 
 - `AGENTS.md` habla de "86 archivos de lecciones"; el repo tiene 228 archivos con
-  320 objetos de lección y 2022 ejercicios.
+  320 objetos de lección y 2.429 ejercicios tras la reescritura del 20/10/2026.
 - `AGENTS.md` describe "las 6 fases" de la lección; el código define 8 fases en
   `FASES_LECCION` de `packages/config/src/fases.ts`.
 - `AGENTS.md` documenta la llamada con "entre 4 y 5 intercambios" en el prompt de
@@ -727,8 +828,8 @@ quien sí pueda hacerlo:
 - Lectura estática del repositorio. No se ejecutó build, ni tests, ni navegador, y no
   se modificó ningún archivo del proyecto salvo este documento.
 - Las métricas de contenido se midieron sobre los JSON sembrados en
-  `packages/db/seeds/lecciones/` (228 archivos, 320 lecciones, 2022 ejercicios,
-  promedio de 6,3 por lección) y `packages/db/seeds/gramatica/` (173 reglas en 7
+  `packages/db/seeds/lecciones/` (228 archivos, 320 lecciones, 2.429 ejercicios,
+  promedio de 7,6 por lección) y `packages/db/seeds/gramatica/` (173 reglas en 7
   niveles). Reflejan el contenido versionado, no una consulta a la base de datos.
 - Confirmado contra el inventario de partida: `FASE_POR_TIPO` en
   `packages/config/src/fases.ts:25`; chat con 6 a 7 intercambios y umbral 70; llamada

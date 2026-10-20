@@ -12,6 +12,8 @@ arquitectura pedagógica y en la experiencia de quien aprende. Exclusiones:
   progreso, ejercicios, feedback y repaso.
 - Queda fuera la economía de juego: vidas, gemas, ligas, tienda, rachas de
   competencia, tablas de clasificación, avatares, suscripciones y upsells.
+- Por decisión del usuario (20/10/2026) también quedan fuera la videollamada, los
+  certificados, la corrección social.
 - No se copia ni se adapta contenido: textos, audios, imágenes, enunciados ni
   secuencias propietarias. Las etiquetas de interfaz se citan como evidencia.
 - No se usan datos personales. La captura se hizo sobre una sesión ya abierta y este
@@ -396,3 +398,14 @@ Amplían `docs/especificacion-contenido.md`. Varias ya viven en
 - **Marcas.** "Busuu" se usa de forma descriptiva y comparativa; no se sugiere afiliación ni se usa como marca de Lingua.
 - **Datos personales.** No se incluyen correos, nombres, tokens, cookies ni capturas de cuenta; las capturas locales deben borrarse al cerrar la investigación.
 - **Contenido propio.** La reescritura de las 320 lecciones debe ser autoría de Lingua, con revisión pedagógica y validación automática; Busuu sirve para decidir estructura y experiencia, no para redactar lecciones.
+
+## 13. Descartado por decisión del usuario (20/10/2026)
+
+Estos puntos quedan fuera de alcance para Lingua. No se implementan ni se vuelven a proponer sin una decisión explícita nueva:
+
+- Videollamada.
+- Vidas, gemas, ligas, tienda, leaderboards, rachas de competencia y avatares.
+- Certificados.
+- Corrección social entre personas.
+
+La app es personal, para el usuario y su novia. El foco es aprender coreano con lecciones claras y práctica útil, no replicar la economía de juego ni las funciones sociales de Busuu.
