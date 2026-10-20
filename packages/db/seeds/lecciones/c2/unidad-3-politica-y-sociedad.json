@@ -599,6 +599,78 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "politica-y-sociedad-prueba",
+      "titulo": "Prueba de la unidad: Política y sociedad",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 여겨진다?",
+                "tipo": "elegir",
+                "opciones": ["Se considera", "Se prohíbe", "Se olvida"],
+                "respuesta": "Se considera",
+                "explicacion": "여기다 + -어지다."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué efecto tiene la pasiva impersonal en una noticia?",
+                "tipo": "elegir",
+                "opciones": ["Oculta quién evalúa", "Muestra la primera persona", "Da una orden"],
+                "respuesta": "Oculta quién evalúa",
+                "explicacion": "El foco queda en el hecho, no en la fuente."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 간주되다?",
+                "tipo": "elegir",
+                "opciones": ["Ser tenido por", "Ser rechazado", "Ser premiado"],
+                "respuesta": "Ser tenido por",
+                "explicacion": "Implica una clasificación institucional."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 위험한 데가 있다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Tiene algo de riesgoso",
+                  "Es totalmente seguro",
+                  "No tiene riesgo alguno"
+                ],
+                "respuesta": "Tiene algo de riesgoso",
+                "explicacion": "-는 데가 있다 limita el juicio a un aspecto."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué efecto tiene 완곡하게 말하자면?",
+                "tipo": "elegir",
+                "opciones": ["Suaviza una crítica", "Aumenta la acusación", "Cambia de tema"],
+                "respuesta": "Suaviza una crítica",
+                "explicacion": "Prepara una objeción sin confrontar."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 접점?",
+                "tipo": "elegir",
+                "opciones": ["Punto de encuentro", "Ruptura total", "Silencio"],
+                "respuesta": "Punto de encuentro",
+                "explicacion": "Es el punto donde las posturas pueden coincidir."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

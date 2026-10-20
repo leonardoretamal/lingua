@@ -591,6 +591,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "arquitectura-urbana-prueba",
+      "titulo": "Prueba de la unidad: Arquitectura urbana",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이 동네는 시간이 멈춘 듯합니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "En este barrio parece que el tiempo se detuvo.",
+                  "Este barrio cambió muy rápido.",
+                  "Este barrio no tiene tiempo."
+                ],
+                "respuesta": "En este barrio parece que el tiempo se detuvo.",
+                "explicacion": "Reciclaje: -는 듯하다 expresa impresión."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "새 아파트는 편리한 반면에 이웃과의 관계가 멀어졌습니다.",
+                  "새 아파트는 편리하는 반면에 이웃과의 관계가 멀어졌습니다.",
+                  "새 아파트는 편리함 반면에 이웃과의 관계가 멀어졌습니다."
+                ],
+                "respuesta": "새 아파트는 편리한 반면에 이웃과의 관계가 멀어졌습니다.",
+                "explicacion": "Adjetivo + -(으)ㄴ 반면에."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa eficiente?",
+                "tipo": "elegir",
+                "opciones": ["효율적", "이웃", "햇빛"],
+                "respuesta": "효율적",
+                "explicacion": "효율적 es eficiente; 햇빛 es luz solar."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 고층 빌딩은 공간을 효율적으로 쓰는 반면에 햇빛을 가립니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Los rascacielos usan bien el espacio, mientras que bloquean la luz solar.",
+                  "Los rascacielos no usan bien el espacio y tampoco dan sombra.",
+                  "Los rascacielos solo dan luz solar."
+                ],
+                "respuesta": "Los rascacielos usan bien el espacio, mientras que bloquean la luz solar.",
+                "explicacion": "Reciclaje: -는 반면에."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa zona comercial?",
+                "tipo": "elegir",
+                "opciones": ["상권", "공사", "재개발"],
+                "respuesta": "상권",
+                "explicacion": "상권 es zona comercial; 공사 es obras."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -605,6 +605,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "cultura-y-patrimonio-prueba",
+      "titulo": "Prueba de la unidad: Cultura y patrimonio",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 누구든지 안전하게 일할 권리가 있습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cualquiera tiene derecho a trabajar con seguridad.",
+                  "Solo algunos tienen ese derecho.",
+                  "Nadie tiene ese derecho."
+                ],
+                "respuesta": "Cualquiera tiene derecho a trabajar con seguridad.",
+                "explicacion": "Reciclaje: -든지."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다.",
+                  "이 유산은 후손에게 전해지고며 지역의 정체성을 보여 줍니다.",
+                  "이 유산은 후손에게 전해지며서 지역의 정체성을 보여 줍니다."
+                ],
+                "respuesta": "이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다.",
+                "explicacion": "Para unir dos predicados se usa -(으)며; -(으)므로 sería causa."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa descendientes?",
+                "tipo": "elegir",
+                "opciones": ["후손", "유산", "정체성"],
+                "respuesta": "후손",
+                "explicacion": "후손 son los descendientes; 유산 es patrimonio."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El patrimonio se transmite a los descendientes y muestra la identidad regional.",
+                  "El patrimonio se perdió y ya no muestra nada.",
+                  "Los descendientes construyeron el patrimonio ayer."
+                ],
+                "respuesta": "El patrimonio se transmite a los descendientes y muestra la identidad regional.",
+                "explicacion": "Reciclaje: registro formal con -(으)며."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa conservarse?",
+                "tipo": "elegir",
+                "opciones": ["보존되다", "전해지다", "세워지다"],
+                "respuesta": "보존되다",
+                "explicacion": "보존되다 es conservarse; 전해지다 es transmitirse."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -443,6 +443,96 @@
           "orden": 12
         }
       ]
+    },
+    {
+      "slug": "reuniones-y-regalos-prueba",
+      "titulo": "Prueba de la unidad: Reuniones y regalos",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 비가 오니까 우산을 가져가세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como llueve, lleve un paraguas.",
+                  "Como estoy ocupado, nos vemos después.",
+                  "Como es tarde, tomo un taxi."
+                ],
+                "respuesta": "Como llueve, lleve un paraguas."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la forma correcta.",
+                "tipo": "elegir",
+                "opciones": ["바쁘니까", "바쁘으니까", "바쁘니가"],
+                "respuesta": "바쁘니까"
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 우산?",
+                "tipo": "elegir",
+                "opciones": ["Paraguas.", "Taxi.", "Tranquilo."],
+                "respuesta": "Paraguas."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Para decir que tienes que tomar la medicina dices:",
+                "tipo": "elegir",
+                "opciones": ["약을 먹어야 돼요.", "지금 가야 돼요.", "숙제를 해야 돼요."],
+                "respuesta": "약을 먹어야 돼요.",
+                "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 친구에게 선물을 줬어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Le di un regalo a un amigo.",
+                  "Le pregunté al profesor.",
+                  "Llamé a mi hermano menor."
+                ],
+                "respuesta": "Le di un regalo a un amigo."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Elige la forma respetuosa para \"al profesor\".",
+                "tipo": "elegir",
+                "opciones": ["선생님께", "선생님에게", "선생님한테"],
+                "respuesta": "선생님께"
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 선물?",
+                "tipo": "elegir",
+                "opciones": ["Regalo.", "Amigo.", "Profesor."],
+                "respuesta": "Regalo."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Para decir que como llueve llevas paraguas dices:",
+                "tipo": "elegir",
+                "opciones": [
+                  "비가 오니까 우산을 가져가세요.",
+                  "바쁘니까 나중에 만나요.",
+                  "늦었으니까 택시를 타요."
+                ],
+                "respuesta": "비가 오니까 우산을 가져가세요.",
+                "explicacion": "Recicla la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

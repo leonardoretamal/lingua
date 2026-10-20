@@ -601,6 +601,102 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "registro-periodistico-prueba",
+      "titulo": "Prueba de la unidad: Registro periodístico",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué registro domina la narración de la noticia?",
+                "tipo": "elegir",
+                "opciones": [
+                  "한다체, el escrito neutro",
+                  "해요체, el hablado cortés",
+                  "반말, el informal"
+                ],
+                "respuesta": "한다체, el escrito neutro",
+                "explicacion": "La noticia narra en 한다체 y cita en otros registros."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 논란을 일축했다?",
+                "tipo": "elegir",
+                "opciones": ["Descartó la polémica", "Abrió el debate", "Pidió disculpas"],
+                "respuesta": "Descartó la polémica",
+                "explicacion": "일축하다 no deja espacio a la discusión."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Por qué el texto alterna registro?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Para distinguir narración y citas",
+                  "Por descuido del autor",
+                  "Para confundir al lector"
+                ],
+                "respuesta": "Para distinguir narración y citas",
+                "explicacion": "El cambio deliberado marca voces y perspectivas."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 사실무근이라고 한다더니?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decían que no tenía fundamento, y resultó que no",
+                  "Decían que era cierto, y resultó que sí",
+                  "Nadie decía nada"
+                ],
+                "respuesta": "Decían que no tenía fundamento, y resultó que no",
+                "explicacion": "La segunda parte confirma la fuente, no la contradice."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué aporta -다고들 하다?",
+                "tipo": "elegir",
+                "opciones": ["Generaliza una voz ajena", "Habla en primera persona", "Ordena algo"],
+                "respuesta": "Generaliza una voz ajena",
+                "explicacion": "El plural -들 marca que la afirmación circula."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Cuál frase es un consejo de registro culto?",
+                "tipo": "elegir",
+                "opciones": [
+                  "확인되지 않은 이야기는 걸러 들어야 한다.",
+                  "걸러 들어.",
+                  "그 이야기 들어."
+                ],
+                "respuesta": "확인되지 않은 이야기는 걸러 들어야 한다.",
+                "explicacion": "El consejo mantiene distancia y cortesía."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 여론은 아직 냉담하다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La opinión pública sigue fría",
+                  "La opinión pública cambió",
+                  "No hay opinión pública"
+                ],
+                "respuesta": "La opinión pública sigue fría",
+                "explicacion": "Recicla 여론 de la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

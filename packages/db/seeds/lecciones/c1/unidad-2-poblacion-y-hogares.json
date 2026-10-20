@@ -587,6 +587,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "poblacion-y-hogares-prueba",
+      "titulo": "Prueba de la unidad: Población y hogares",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 공원에 사람이 많은가 봐요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Por lo visto hay mucha gente en el parque.",
+                  "Puede que haya gente en el parque.",
+                  "No hay gente en el parque."
+                ],
+                "respuesta": "Por lo visto hay mucha gente en el parque.",
+                "explicacion": "Reciclaje: -나 보다 expresa deducción por indicios."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "청년들이 다시 고향으로 돌아올지도 몰라요.",
+                  "청년들이 다시 고향으로 돌아오를지도 몰라요.",
+                  "청년들이 다시 고향으로 돌아올지도 몰라요 않아요."
+                ],
+                "respuesta": "청년들이 다시 고향으로 돌아올지도 몰라요.",
+                "explicacion": "La forma correcta es -(으)ㄹ지도 모르다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa tasa de natalidad?",
+                "tipo": "elegir",
+                "opciones": ["출산율", "인구", "고향"],
+                "respuesta": "출산율",
+                "explicacion": "출산율 es tasa de natalidad; 인구 es población."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 이 정책이 출산율을 높일지도 모릅니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Puede que esta política aumente la tasa de natalidad.",
+                  "Esta política aumentó la tasa de natalidad.",
+                  "Esta política no tiene relación con la natalidad."
+                ],
+                "respuesta": "Puede que esta política aumente la tasa de natalidad.",
+                "explicacion": "Reciclaje: -(으)ㄹ지도 모르다 expresa posibilidad."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa transporte público?",
+                "tipo": "elegir",
+                "opciones": ["대중교통", "집값", "살림"],
+                "respuesta": "대중교통",
+                "explicacion": "대중교통 es transporte público; 집값 es precio de la vivienda."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

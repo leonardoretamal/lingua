@@ -583,6 +583,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "donde-vivir-prueba",
+      "titulo": "Prueba de la unidad: Dónde vivir",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 일자리가 없어서 다른 도시로 갈 수밖에 없어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como no hay trabajo, no queda más remedio que ir a otra ciudad.",
+                  "Puede que haya trabajo en otra ciudad.",
+                  "No quiero ir a otra ciudad."
+                ],
+                "respuesta": "Como no hay trabajo, no queda más remedio que ir a otra ciudad.",
+                "explicacion": "Reciclaje: -(으)ㄹ 수밖에 없다."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "기다리다 못해 먼저 출발했어요.",
+                  "기다려 못해 먼저 출발했어요.",
+                  "기다리다 못해서 먼저 출발했어요."
+                ],
+                "respuesta": "기다리다 못해 먼저 출발했어요.",
+                "explicacion": "La forma fija es -다 못해."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa soportar?",
+                "tipo": "elegir",
+                "opciones": ["견디다", "참다", "막히다"],
+                "respuesta": "견디다",
+                "explicacion": "견디다 es soportar; 참다 es aguantar; 막히다 es estar obstruido."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 소음이 심해서 참다 못해 이사했습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El ruido era tan fuerte que, de tanto aguantar, me mudé.",
+                  "Me mudé porque el ruido era agradable.",
+                  "Puede que me mude por el ruido."
+                ],
+                "respuesta": "El ruido era tan fuerte que, de tanto aguantar, me mudé.",
+                "explicacion": "Reciclaje: -다 못해."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa callejón?",
+                "tipo": "elegir",
+                "opciones": ["골목", "시장", "바다"],
+                "respuesta": "골목",
+                "explicacion": "골목 es callejón; 시장 es mercado."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

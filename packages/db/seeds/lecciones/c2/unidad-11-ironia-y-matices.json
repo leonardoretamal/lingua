@@ -613,6 +613,78 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "ironia-y-matices-prueba",
+      "titulo": "Prueba de la unidad: Ironía y matices",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué aporta (이)야말로?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Señala el elemento exacto",
+                  "Introduce una duda",
+                  "Niega lo anterior"
+                ],
+                "respuesta": "Señala el elemento exacto",
+                "explicacion": "Fija el foco sin alternativa."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 정작?",
+                "tipo": "elegir",
+                "opciones": ["Lo verdaderamente importante", "Lo primero", "Lo último"],
+                "respuesta": "Lo verdaderamente importante",
+                "explicacion": "Contrasta apariencia y fondo."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué efecto tiene 하물며?",
+                "tipo": "elegir",
+                "opciones": ["Refuerza con un caso más fuerte", "Suaviza", "Cambia de tema"],
+                "respuesta": "Refuerza con un caso más fuerte",
+                "explicacion": "Introduce una gradación."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 모른 척하다?",
+                "tipo": "elegir",
+                "opciones": ["Fingir que no se sabe", "Admitir que se sabe", "Preguntar"],
+                "respuesta": "Fingir que no se sabe",
+                "explicacion": "척하다 marca la pose."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué es el 능청?",
+                "tipo": "elegir",
+                "opciones": ["Descaro simpático", "Timidez", "Enojo"],
+                "respuesta": "Descaro simpático",
+                "explicacion": "Se asocia a la soltura para fingir."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 시치미를 떼다?",
+                "tipo": "elegir",
+                "opciones": ["Fingir ignorancia con descaro", "Confesar", "Preguntar"],
+                "respuesta": "Fingir ignorancia con descaro",
+                "explicacion": "Es una pose de no saber."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

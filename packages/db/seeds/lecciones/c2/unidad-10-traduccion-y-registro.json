@@ -590,6 +590,78 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "traduccion-y-registro-prueba",
+      "titulo": "Prueba de la unidad: Traducción y registro",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 양보?",
+                "tipo": "elegir",
+                "opciones": ["Concesión", "Amenaza", "Silencio"],
+                "respuesta": "Concesión",
+                "explicacion": "Es ceder parte de la postura."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué efecto tiene 유보하다?",
+                "tipo": "elegir",
+                "opciones": ["Aplazar sin rechazar", "Cerrar el debate", "Aceptar todo"],
+                "respuesta": "Aplazar sin rechazar",
+                "explicacion": "Deja la puerta abierta."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 난색을 표하다?",
+                "tipo": "elegir",
+                "opciones": ["Mostrar reservas o incomodidad", "Sonreír", "Firmar"],
+                "respuesta": "Mostrar reservas o incomodidad",
+                "explicacion": "Indica que la concesión cuesta."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 셈이다?",
+                "tipo": "elegir",
+                "opciones": ["Equivale a", "Es imposible", "Es obligatorio"],
+                "respuesta": "Equivale a",
+                "explicacion": "Convierte una acción en otra lectura."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué aporta 사실상?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Refuerza la equivalencia práctica",
+                  "Introduce una duda",
+                  "Niega la frase"
+                ],
+                "respuesta": "Refuerza la equivalencia práctica",
+                "explicacion": "Significa en la práctica."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 따지다?",
+                "tipo": "elegir",
+                "opciones": ["Calcular o analizar", "Olvidar", "Correr"],
+                "respuesta": "Calcular o analizar",
+                "explicacion": "Se usa para examinar un asunto."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

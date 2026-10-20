@@ -411,6 +411,84 @@
           "orden": 12
         }
       ]
+    },
+    {
+      "slug": "cosas-y-acciones-prueba",
+      "titulo": "Prueba de la unidad: Cosas y acciones",
+      "dificultad": 2,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이거?",
+                "tipo": "elegir",
+                "opciones": ["Esto.", "Eso.", "Aquello."],
+                "respuesta": "Esto."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la palabra para algo lejos de los dos.",
+                "tipo": "elegir",
+                "opciones": ["저거", "이거", "그거"],
+                "respuesta": "저거"
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué dices para pedir algo que está cerca de la otra persona?",
+                "tipo": "elegir",
+                "opciones": ["그거 주세요.", "이거 주세요.", "저거 주세요."],
+                "respuesta": "그거 주세요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Para preguntar el nombre con respeto dices:",
+                "tipo": "elegir",
+                "opciones": ["성함이 어떻게 되세요?", "이름이 뭐예요?", "이거 뭐예요?"],
+                "respuesta": "성함이 어떻게 되세요?",
+                "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 시간이 있어요?",
+                "tipo": "elegir",
+                "opciones": ["Tengo tiempo.", "No tengo tiempo.", "Hay agua."],
+                "respuesta": "Tengo tiempo."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Elige la negación correcta de 있어요.",
+                "tipo": "elegir",
+                "opciones": ["없어요", "안 있어요", "아니에요"],
+                "respuesta": "없어요"
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 물?",
+                "tipo": "elegir",
+                "opciones": ["Agua.", "Tiempo.", "Amigo."],
+                "respuesta": "Agua."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Cómo preguntas \"qué es esto\"?",
+                "tipo": "elegir",
+                "opciones": ["이거 뭐예요?", "시간이 있어요?", "물이 있어요?"],
+                "respuesta": "이거 뭐예요?",
+                "explicacion": "Recicla la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

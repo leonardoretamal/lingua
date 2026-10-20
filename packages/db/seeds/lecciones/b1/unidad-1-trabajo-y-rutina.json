@@ -579,6 +579,86 @@
           }
         }
       ]
+    },
+    {
+      "slug": "trabajo-y-rutina-prueba",
+      "titulo": "Prueba de la unidad: Trabajo y rutina",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 회사원?",
+                "tipo": "elegir",
+                "opciones": ["Empleado de empresa", "Enfermera", "Cocinero"],
+                "respuesta": "Empleado de empresa",
+                "explicacion": "회사원 es la persona que trabaja en una empresa."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta con -는 일.",
+                "tipo": "elegir",
+                "opciones": [
+                  "저는 사람을 돕는 일을 해요.",
+                  "저는 사람을 돕은 일을 해요.",
+                  "저는 사람을 돕을 일을 해요."
+                ],
+                "respuesta": "저는 사람을 돕는 일을 해요.",
+                "explicacion": "El presente del modificador es -는."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 야근해요?",
+                "tipo": "elegir",
+                "opciones": ["Trabaja hasta tarde", "Llega temprano", "Pide un día libre"],
+                "respuesta": "Trabaja hasta tarde",
+                "explicacion": "야근 es el trabajo nocturno o las horas extra."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 저는 의사가 아니에요?",
+                "tipo": "elegir",
+                "opciones": ["No soy médico.", "Soy médico.", "No soy enfermera."],
+                "respuesta": "No soy médico.",
+                "explicacion": "아니다 niega la identidad."
+              },
+              {
+                "id": "q5",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "이건 제 가방이 아니에요.",
+                  "이건 제 가방가 아니에요.",
+                  "이건 제 가방은 아니에요."
+                ],
+                "respuesta": "이건 제 가방이 아니에요.",
+                "explicacion": "가방 termina en consonante: 이 아니에요."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 이건 제 책임이 아니에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esto no es mi responsabilidad.",
+                  "Esto es mi responsabilidad.",
+                  "Este es mi trabajo."
+                ],
+                "respuesta": "Esto no es mi responsabilidad.",
+                "explicacion": "책임 es responsabilidad."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

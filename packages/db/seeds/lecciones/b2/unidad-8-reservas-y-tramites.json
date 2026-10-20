@@ -599,6 +599,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "reservas-y-tramites-prueba",
+      "titulo": "Prueba de la unidad: Reservas y trámites",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 아시다시피 주말에는 예약이 꼭 필요해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como usted sabe, los fines de semana la reserva es imprescindible.",
+                  "No hace falta reservar los fines de semana.",
+                  "Usted no sabe si hace falta reservar."
+                ],
+                "respuesta": "Como usted sabe, los fines de semana la reserva es imprescindible.",
+                "explicacion": "-다시피 remite a un conocimiento compartido."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "보시다시피 지금은 빈자리가 없어요.",
+                  "보시다시피가 지금은 빈자리가 없어요.",
+                  "보는 다시피 지금은 빈자리가 없어요."
+                ],
+                "respuesta": "보시다시피 지금은 빈자리가 없어요.",
+                "explicacion": "La forma correcta es 보시다시피."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 아시다시피 변경에는 절차가 필요해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como sabe, el cambio requiere un procedimiento.",
+                  "El cambio no requiere ningún procedimiento.",
+                  "Usted no sabe cómo cambiar nada."
+                ],
+                "respuesta": "Como sabe, el cambio requiere un procedimiento.",
+                "explicacion": "절차 es el procedimiento."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 비가 쏟아지는 통에 행사가 취소됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Por culpa de que cayó un aguacero, se canceló el evento.",
+                  "El evento se canceló porque hacía buen tiempo.",
+                  "El evento siguió a pesar de la lluvia."
+                ],
+                "respuesta": "Por culpa de que cayó un aguacero, se canceló el evento.",
+                "explicacion": "Repaso de -는 통에: causa negativa."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 고객으로서 환불을 요구할 권리가 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como cliente, tengo derecho a exigir un reembolso.",
+                  "Como cliente, no puedo pedir un reembolso.",
+                  "El cliente ya recibió el reembolso."
+                ],
+                "respuesta": "Como cliente, tengo derecho a exigir un reembolso.",
+                "explicacion": "으로서 marca el rol desde el que se actúa."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 대표로서 이 문제를 책임지고 해결하겠습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como representante, asumiré la responsabilidad y resolveré este problema.",
+                  "Como representante, no me haré responsable.",
+                  "Otra persona resolverá el problema."
+                ],
+                "respuesta": "Como representante, asumiré la responsabilidad y resolveré este problema.",
+                "explicacion": "대표로서 indica la calidad de representante."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 아시다시피 주말에는 예약이 꼭 필요해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como usted sabe, los fines de semana la reserva es imprescindible.",
+                  "No hace falta reservar los fines de semana.",
+                  "Usted no sabe si hace falta reservar."
+                ],
+                "respuesta": "Como usted sabe, los fines de semana la reserva es imprescindible.",
+                "explicacion": "Repaso de -다시피: conocimiento compartido."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

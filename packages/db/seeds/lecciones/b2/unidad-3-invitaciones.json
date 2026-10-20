@@ -579,6 +579,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "invitaciones-prueba",
+      "titulo": "Prueba de la unidad: Invitaciones",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이번 주말에 친구들을 집으로 초대할까 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estoy pensando invitar a mis amigos a casa este fin de semana.",
+                  "Ya invité a mis amigos el fin de semana pasado.",
+                  "No quiero invitar a nadie."
+                ],
+                "respuesta": "Estoy pensando invitar a mis amigos a casa este fin de semana.",
+                "explicacion": "-(으)ㄹ까 하다 expresa un plan flexible."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "친구들을 초대할까 해요.",
+                  "친구들을 초대하을까 해요.",
+                  "친구들을 초대할까 해요가."
+                ],
+                "respuesta": "친구들을 초대할까 해요.",
+                "explicacion": "La terminación correcta es -ㄹ까 해요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 모임 날짜를 다음 주로 바꿀까 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estoy pensando cambiar la fecha de la reunión a la próxima semana.",
+                  "Ya cambié la fecha de la reunión.",
+                  "La reunión se canceló."
+                ],
+                "respuesta": "Estoy pensando cambiar la fecha de la reunión a la próxima semana.",
+                "explicacion": "바꿀까 해요 presenta una posibilidad."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 한국 친구를 사귀게 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Llegué a hacer amigos coreanos.",
+                  "Evité a los amigos coreanos.",
+                  "Perdí a mis amigos coreanos."
+                ],
+                "respuesta": "Llegué a hacer amigos coreanos.",
+                "explicacion": "Repaso de -게 되다: cambio que llega a ocurrir."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 제가 재료를 미리 살 테니까 걱정하지 마세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Yo compraré los ingredientes con antelación, así que no se preocupe.",
+                  "Usted compre los ingredientes, yo no puedo.",
+                  "No hay ingredientes para la cena."
+                ],
+                "respuesta": "Yo compraré los ingredientes con antelación, así que no se preocupe.",
+                "explicacion": "-(으)ㄹ 테니까 presenta la base de una tranquilización."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 지수 씨는 요리를 잘할 테니까 메인 요리를 맡아 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como Jisu cocina bien, encárgale el plato principal.",
+                  "Jisu no sabe cocinar, así que no le pidas nada.",
+                  "Jisu ya preparó el plato principal."
+                ],
+                "respuesta": "Como Jisu cocina bien, encárgale el plato principal.",
+                "explicacion": "-(으)ㄹ 테니까 expresa una suposición que justifica la petición."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 메뉴를 미리 정할까 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estoy pensando decidir el menú con antelación.",
+                  "Ya decidí el menú.",
+                  "No hay menú."
+                ],
+                "respuesta": "Estoy pensando decidir el menú con antelación.",
+                "explicacion": "Repaso de -(으)ㄹ까 하다: plan flexible."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

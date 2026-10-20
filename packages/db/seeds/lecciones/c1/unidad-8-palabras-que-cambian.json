@@ -601,6 +601,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "palabras-que-cambian-prueba",
+      "titulo": "Prueba de la unidad: Palabras que nacen y mueren",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 새로운 말이 생겨남은 자연스러운 일입니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Que nazcan palabras nuevas es natural.",
+                  "Las palabras nuevas son artificiales.",
+                  "Nadie crea palabras nuevas."
+                ],
+                "respuesta": "Que nazcan palabras nuevas es natural.",
+                "explicacion": "Reciclaje: nominalización -(으)ㅁ."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "신문에 따르면 그 말은 이제 사전에 실렸습니다.",
+                  "신문을 따르면 그 말은 이제 사전에 실렸습니다.",
+                  "신문에 따름 그 말은 이제 사전에 실렸습니다."
+                ],
+                "respuesta": "신문에 따르면 그 말은 이제 사전에 실렸습니다.",
+                "explicacion": "La forma fija es 에 따르면."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa neologismo?",
+                "tipo": "elegir",
+                "opciones": ["신조어", "사전", "어휘"],
+                "respuesta": "신조어",
+                "explicacion": "신조어 es neologismo; 사전 es diccionario."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 국립국어원에 따르면 이 단어는 1990년대에 생겼습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Según el Instituto, esta palabra nació en los años noventa.",
+                  "El Instituto cambió la palabra en los años noventa.",
+                  "La palabra no tiene fecha de origen."
+                ],
+                "respuesta": "Según el Instituto, esta palabra nació en los años noventa.",
+                "explicacion": "Reciclaje: -에 따르면 cita una fuente."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa generación?",
+                "tipo": "elegir",
+                "opciones": ["세대", "표현", "발음"],
+                "respuesta": "세대",
+                "explicacion": "세대 es generación; 표현 es expresión."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

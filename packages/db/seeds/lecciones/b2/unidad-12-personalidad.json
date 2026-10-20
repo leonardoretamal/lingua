@@ -579,6 +579,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "personalidad-prueba",
+      "titulo": "Prueba de la unidad: Personalidad y opiniones",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 행동을 보기에 성격이 침착한 것 같아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A juzgar por su conducta, parece tener una personalidad calmada.",
+                  "Su conducta es nerviosa y poco fiable.",
+                  "No sé nada de su personalidad."
+                ],
+                "respuesta": "A juzgar por su conducta, parece tener una personalidad calmada.",
+                "explicacion": "-기에 presenta la base del juicio."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "약속을 잘 지키기에 그 사람을 신뢰해요.",
+                  "약속을 잘 지키기에도 그 사람을 신뢰해요.",
+                  "약속을 잘 지키기에는 그 사람을 신뢰해요."
+                ],
+                "respuesta": "약속을 잘 지키기에 그 사람을 신뢰해요.",
+                "explicacion": "-기에 expresa la base sin partículas extra."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 태도가 정중하기에 예의가 바른 사람이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como su actitud es cortés, es una persona educada.",
+                  "Su actitud es descortés y maleducada.",
+                  "No tiene ninguna actitud."
+                ],
+                "respuesta": "Como su actitud es cortés, es una persona educada.",
+                "explicacion": "정중하기에 indica la base del juicio."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 그 배우는 인기가 많으면서도 겸손해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ese actor es popular y aun así humilde.",
+                  "Ese actor es popular porque es humilde.",
+                  "Ese actor no es popular ni humilde."
+                ],
+                "respuesta": "Ese actor es popular y aun así humilde.",
+                "explicacion": "Repaso de -(으)면서도: concesión."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 그 사람은 한국어를 잘할 뿐만 아니라 영어도 유창해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No solo habla bien coreano, sino que también es fluido en inglés.",
+                  "Habla bien coreano, pero no inglés.",
+                  "No habla ni coreano ni inglés."
+                ],
+                "respuesta": "No solo habla bien coreano, sino que también es fluido en inglés.",
+                "explicacion": "-(으)ㄹ 뿐만 아니라 añade una segunda cualidad."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 이 식당은 맛있을 뿐만 아니라 가격도 합리적이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Este restaurante no solo es delicioso, sino que también es razonable.",
+                  "Este restaurante es delicioso, pero caro.",
+                  "Este restaurante no es delicioso ni barato."
+                ],
+                "respuesta": "Este restaurante no solo es delicioso, sino que también es razonable.",
+                "explicacion": "뿐만 아니라 suma la segunda ventaja."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 행동을 보기에 성격이 침착한 것 같아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A juzgar por su conducta, parece tener una personalidad calmada.",
+                  "Su conducta es nerviosa y poco fiable.",
+                  "No sé nada de su personalidad."
+                ],
+                "respuesta": "A juzgar por su conducta, parece tener una personalidad calmada.",
+                "explicacion": "Repaso de -기에: base del juicio."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

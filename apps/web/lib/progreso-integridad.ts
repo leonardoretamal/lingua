@@ -73,7 +73,7 @@ export function ejerciciosCalificables<T extends { tipo: string }>(ejercicios: T
 // promedio. Las lecciones de chat y de llamada usan su umbral de 70 en su
 // propio modo.
 export function pruebaNivelAprobada(tipoLeccion: string, promedio: number): boolean {
-  if (tipoLeccion === 'prueba-nivel') {
+  if (tipoLeccion === 'prueba-nivel' || tipoLeccion === 'prueba-unidad') {
     return promedio >= UMBRAL_APROBACION_PRUEBA_NIVEL
   }
 

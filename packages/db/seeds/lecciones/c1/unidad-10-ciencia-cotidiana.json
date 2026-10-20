@@ -587,6 +587,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "ciencia-cotidiana-prueba",
+      "titulo": "Prueba de la unidad: Ciencia cotidiana",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 해가 질 무렵 시장에 도착했습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Llegué al mercado alrededor del atardecer.",
+                  "Llegué al mercado antes del amanecer.",
+                  "No llegué al mercado."
+                ],
+                "respuesta": "Llegué al mercado alrededor del atardecer.",
+                "explicacion": "Reciclaje: -(으)ㄹ 무렵."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "관찰을 통해 계절의 변화를 알 수 있습니다.",
+                  "관찰에 통해 계절의 변화를 알 수 있습니다.",
+                  "관찰을 통하 계절의 변화를 알 수 있습니다."
+                ],
+                "respuesta": "관찰을 통해 계절의 변화를 알 수 있습니다.",
+                "explicacion": "La forma fija es 을/를 통해(서)."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa hipótesis?",
+                "tipo": "elegir",
+                "opciones": ["가설", "실험", "관찰"],
+                "respuesta": "가설",
+                "explicacion": "가설 es hipótesis; 실험 es experimento."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 관찰을 통해 계절의 변화를 알 수 있습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A través de la observación se puede conocer el cambio de estaciones.",
+                  "La observación impide conocer el cambio.",
+                  "No existe cambio de estaciones."
+                ],
+                "respuesta": "A través de la observación se puede conocer el cambio de estaciones.",
+                "explicacion": "Reciclaje: -을 통해."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa informe?",
+                "tipo": "elegir",
+                "opciones": ["보고서", "조사", "결론"],
+                "respuesta": "보고서",
+                "explicacion": "보고서 es informe; 조사 es encuesta."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

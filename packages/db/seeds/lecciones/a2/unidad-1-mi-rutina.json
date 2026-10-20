@@ -497,6 +497,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "mi-rutina-prueba",
+      "titulo": "Prueba de la unidad: Mi rutina",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué forma une dos acciones?",
+                "tipo": "elegir",
+                "opciones": ["-고", "-지만", "-(으)면서"],
+                "respuesta": "-고",
+                "explicacion": "-고 enumera acciones."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 주말에 친구를 만나고 영화를 봤어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El fin de semana me encontré con un amigo y vi una película.",
+                  "El fin de semana me encontré con un amigo y veré una película.",
+                  "El fin de semana solo vi una película."
+                ],
+                "respuesta": "El fin de semana me encontré con un amigo y vi una película.",
+                "explicacion": "El pasado está en 봤어요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 밥을 먹고 학교에 가요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como y voy a la escuela.",
+                  "Como en la escuela.",
+                  "Voy a la escuela y como."
+                ],
+                "respuesta": "Como y voy a la escuela.",
+                "explicacion": "먹고 va antes de 가요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"Tomo café o té\"?",
+                "tipo": "elegir",
+                "opciones": ["커피나 차를 마셔요.", "커피와 차를 마셔요.", "커피만 마셔요."],
+                "respuesta": "커피나 차를 마셔요.",
+                "explicacion": "(이)나 da opciones."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 마다?",
+                "tipo": "elegir",
+                "opciones": ["cada", "siempre", "nunca"],
+                "respuesta": "cada",
+                "explicacion": "마다 indica cada uno."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 사람마다 달라요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cada persona es diferente.",
+                  "Cada persona es igual.",
+                  "Todas las personas trabajan."
+                ],
+                "respuesta": "Cada persona es diferente.",
+                "explicacion": "달라요 significa ser diferente."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 아침마다 커피를 마셔요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cada mañana tomo café.",
+                  "Cada noche tomo café.",
+                  "Todos los días hago ejercicio."
+                ],
+                "respuesta": "Cada mañana tomo café.",
+                "explicacion": "아침마다 es cada mañana."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 아침에 일어나고 세수를 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me levanto y me lavo la cara.",
+                  "Como y voy a la escuela.",
+                  "Escucho música y estudio."
+                ],
+                "respuesta": "Me levanto y me lavo la cara.",
+                "explicacion": "-고 une acciones."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

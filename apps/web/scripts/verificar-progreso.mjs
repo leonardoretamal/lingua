@@ -297,6 +297,11 @@ comprobar(pruebaNivelAprobada('prueba-nivel', 0) === false, 'la prueba con 0 no 
 comprobar(pruebaNivelAprobada('estandar', 60) === true, 'la lección normal aprueba con 60')
 comprobar(pruebaNivelAprobada('estandar', 59) === false, 'la lección normal no aprueba con 59')
 comprobar(pruebaNivelAprobada('gramatica', 60) === true, 'la gramática aprueba con 60')
+comprobar(pruebaNivelAprobada('prueba-unidad', 80) === true, 'la prueba de unidad aprueba con 80')
+comprobar(
+  pruebaNivelAprobada('prueba-unidad', 79) === false,
+  'la prueba de unidad no aprueba con 79',
+)
 
 // El modo lección no cierra chat ni llamada, que usan su veredicto de 70.
 comprobar(puedeCerrarPorModoLeccion('estandar') === true, 'la estándar cierra por modo lección')

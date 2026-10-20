@@ -23,6 +23,7 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
   const completada = leccion.estado === 'completada'
   const actual = leccion.estado === 'actual'
   const esPrueba = leccion.esPruebaNivel
+  const esPruebaUnidad = leccion.esPruebaUnidad
   const esChat = leccion.esChat
   const esLlamada = leccion.esLlamada
 
@@ -52,7 +53,7 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
           <CheckIcon className="size-6" />
         ) : bloqueada ? (
           <LockIcon className="size-5" />
-        ) : esPrueba ? (
+        ) : esPrueba || esPruebaUnidad ? (
           <TrophyIcon className="size-6" />
         ) : esChat ? (
           <MessagesSquareIcon className="size-6" />
@@ -76,6 +77,11 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
             Prueba
           </Badge>
         ) : null}
+        {esPruebaUnidad ? (
+          <Badge variant="periwinkle" className="shrink-0">
+            Prueba de unidad
+          </Badge>
+        ) : null}
         {esChat && !esPrueba ? (
           <Badge variant="outline" className="shrink-0">
             Chat
@@ -86,7 +92,7 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
             Llamada
           </Badge>
         ) : null}
-        {!esPrueba && !esChat && !esLlamada ? (
+        {!esPrueba && !esPruebaUnidad && !esChat && !esLlamada ? (
           <Badge variant="outline" className="hidden shrink-0 sm:inline-flex">
             {ETIQUETAS_INTENCION[leccion.intencion as IntencionLeccion] ?? leccion.intencion}
           </Badge>
@@ -98,7 +104,9 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
           : actual
             ? esPrueba
               ? 'Demuestra lo aprendido en el nivel'
-              : 'Continuar aquí'
+              : esPruebaUnidad
+                ? 'Demuestra lo aprendido en la unidad'
+                : 'Continuar aquí'
             : 'Se desbloquea al avanzar'}
       </span>
     </span>
@@ -137,7 +145,7 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
             esPrueba ? 'bg-gold text-gold-foreground' : 'bg-primary text-primary-foreground',
           )}
         >
-          {esPrueba ? 'Empezar' : 'Continuar'}
+          {esPrueba || esPruebaUnidad ? 'Empezar' : 'Continuar'}
           <ChevronRightIcon className="size-3.5" aria-hidden="true" />
         </span>
       ) : null}

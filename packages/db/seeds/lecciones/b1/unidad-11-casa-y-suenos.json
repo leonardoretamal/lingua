@@ -575,6 +575,86 @@
           }
         }
       ]
+    },
+    {
+      "slug": "casa-y-suenos-prueba",
+      "titulo": "Prueba de la unidad: Casa y sueños",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 큰 집에 살았으면 좋겠어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me gustaría vivir en una casa grande.",
+                  "Vivo en una casa grande.",
+                  "No quiero vivir en una casa grande."
+                ],
+                "respuesta": "Me gustaría vivir en una casa grande.",
+                "explicacion": "-았으면 좋겠다 expresa deseo."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "마당이 있었으면 좋겠어요.",
+                  "마당이 있으면 좋겠어요.",
+                  "마당이 있을으면 좋겠어요."
+                ],
+                "respuesta": "마당이 있었으면 좋겠어요.",
+                "explicacion": "El deseo irreal usa -았으면 좋겠다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 햇빛이 잘 들어왔으면 좋겠어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me gustaría que entrara bien la luz del sol.",
+                  "La luz del sol no entra.",
+                  "La casa es oscura siempre."
+                ],
+                "respuesta": "Me gustaría que entrara bien la luz del sol.",
+                "explicacion": "들어왔으면 좋겠어요 = ojalá entrara."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 가족이 보고 싶기 때문에 자주 전화해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como extraño a mi familia, llamo a menudo.",
+                  "Como no extraño a mi familia, no llamo.",
+                  "Mi familia me llama siempre."
+                ],
+                "respuesta": "Como extraño a mi familia, llamo a menudo.",
+                "explicacion": "-기 때문에 expresa causa."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 교통이 편하기 때문에 여기에 살아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como el transporte es cómodo, vivo aquí.",
+                  "Como el transporte es incómodo, vivo aquí.",
+                  "Vivo aquí porque es barato."
+                ],
+                "respuesta": "Como el transporte es cómodo, vivo aquí.",
+                "explicacion": "편하기 때문에 = como es cómodo."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -559,6 +559,74 @@
           }
         }
       ]
+    },
+    {
+      "slug": "gustos-y-aficiones-prueba",
+      "titulo": "Prueba de la unidad: Gustos y aficiones",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 커피나 차를 마셔요?",
+                "tipo": "elegir",
+                "opciones": ["Bebo café o té.", "Bebo solo café.", "No bebo té."],
+                "respuesta": "Bebo café o té.",
+                "explicacion": "(이)나 une dos opciones."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": ["커피나 차를 마셔요.", "커피이나 차를 마셔요.", "커피가 차를 마셔요."],
+                "respuesta": "커피나 차를 마셔요.",
+                "explicacion": "커피 termina en vocal: 나."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 주말에는 영화나 음악을 즐겨요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Los fines de semana disfruto de películas o música.",
+                  "Los fines de semana trabajo.",
+                  "Solo veo películas."
+                ],
+                "respuesta": "Los fines de semana disfruto de películas o música.",
+                "explicacion": "영화나 음악 = películas o música."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 사진 찍는 것이에요?",
+                "tipo": "elegir",
+                "opciones": ["Es tomar fotos.", "Es una foto.", "Es una cámara."],
+                "respuesta": "Es tomar fotos.",
+                "explicacion": "-는 것 nominaliza la acción."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 혼자 있는 것도 좋아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "También me gusta estar solo.",
+                  "No me gusta estar solo.",
+                  "Estoy solo ahora."
+                ],
+                "respuesta": "También me gusta estar solo.",
+                "explicacion": "있는 것 = el hecho de estar."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

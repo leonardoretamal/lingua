@@ -583,6 +583,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "agradecimiento-prueba",
+      "titulo": "Prueba de la unidad: Agradecimiento y disculpas",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 그때 미리 사과했더라면 오해가 커지지 않았을 거예요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si hubiera pedido disculpas antes, el malentendido no habría crecido.",
+                  "Me disculpé antes y el malentendido creció.",
+                  "No hubo ningún malentendido."
+                ],
+                "respuesta": "Si hubiera pedido disculpas antes, el malentendido no habría crecido.",
+                "explicacion": "-았/었더라면 plantea un pasado irreal."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "미리 사과했더라면 오해가 없었을 거예요.",
+                  "미리 사과하더라면 오해가 없었을 거예요.",
+                  "미리 사과했더라면가 오해가 없었을 거예요."
+                ],
+                "respuesta": "미리 사과했더라면 오해가 없었을 거예요.",
+                "explicacion": "El arrepentimiento pasado usa -았/었더라면."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 연락을 조금만 일찍 했더라면 기다리게 하지 않았어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si hubiera contactado un poco antes, no lo habría hecho esperar.",
+                  "Contacté antes y lo hice esperar.",
+                  "No lo hice esperar porque no contacté."
+                ],
+                "respuesta": "Si hubiera contactado un poco antes, no lo habría hecho esperar.",
+                "explicacion": "La condición irreal cambia el resultado pasado."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 어제 실수를 했는데 친구가 이해해 줬어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ayer cometí un error, pero mi amigo me entendió.",
+                  "Ayer mi amigo cometió un error.",
+                  "Ayer no hubo ningún error."
+                ],
+                "respuesta": "Ayer cometí un error, pero mi amigo me entendió.",
+                "explicacion": "Repaso de -는데: contexto y contraste."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 계단에서 넘어질 뻔했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Casi me caigo en la escalera.",
+                  "Me caí en la escalera.",
+                  "Subí la escalera sin problema."
+                ],
+                "respuesta": "Casi me caigo en la escalera.",
+                "explicacion": "-(으)ㄹ 뻔하다 indica que casi ocurre."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 지각할 뻔했지만 조금 일찍 도착했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Casi llego tarde, pero llegué un poco temprano.",
+                  "Llegué tarde y no pude entrar.",
+                  "Llegué muy temprano y esperé."
+                ],
+                "respuesta": "Casi llego tarde, pero llegué un poco temprano.",
+                "explicacion": "El resultado final contradice el casi."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 조금만 늦었더라면 버스를 놓쳤을 거예요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si hubiera llegado un poco más tarde, habría perdido el autobús.",
+                  "Llegué tarde y perdí el autobús.",
+                  "No perdí el autobús porque llegué tarde."
+                ],
+                "respuesta": "Si hubiera llegado un poco más tarde, habría perdido el autobús.",
+                "explicacion": "Repaso de -았/었더라면: condición pasada irreal."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

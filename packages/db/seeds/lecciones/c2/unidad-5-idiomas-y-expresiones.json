@@ -606,6 +606,94 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "idiomas-y-expresiones-prueba",
+      "titulo": "Prueba de la unidad: Idiomas y expresiones",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 일석이조?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Dos beneficios con un solo esfuerzo",
+                  "Perder el tiempo",
+                  "Trabajar solo"
+                ],
+                "respuesta": "Dos beneficios con un solo esfuerzo",
+                "explicacion": "Una piedra, dos pájaros."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 청출어람?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El discípulo supera al maestro",
+                  "El maestro lo sabe todo",
+                  "Nadie aprende"
+                ],
+                "respuesta": "El discípulo supera al maestro",
+                "explicacion": "El azul sale del índigo y es más azul."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 새옹지마?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Lo que parece desgracia puede traer suerte",
+                  "La suerte nunca cambia",
+                  "El que ríe último ríe mejor"
+                ],
+                "respuesta": "Lo que parece desgracia puede traer suerte",
+                "explicacion": "Proviene del viejo de la frontera."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 빈 수레가 요란하다?",
+                "tipo": "elegir",
+                "opciones": ["Mucho ruido y pocas nueces", "Un carro lleno avanza", "Nadie habla"],
+                "respuesta": "Mucho ruido y pocas nueces",
+                "explicacion": "Se dice de quien presume sin sustento."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Cuándo se usa 소 잃고 외양간 고친다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cuando la prevención llega tarde",
+                  "Cuando se compra una vaca",
+                  "Cuando se cierra el establo a tiempo"
+                ],
+                "respuesta": "Cuando la prevención llega tarde",
+                "explicacion": "Critica la reacción tardía."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 티끌 모아 태산?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Los pequeños esfuerzos se acumulan",
+                  "La montaña es peligrosa",
+                  "El polvo no sirve"
+                ],
+                "respuesta": "Los pequeños esfuerzos se acumulan",
+                "explicacion": "Se usa para animar la constancia."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

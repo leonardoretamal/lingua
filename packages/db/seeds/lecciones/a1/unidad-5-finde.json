@@ -412,6 +412,85 @@
           "orden": 12
         }
       ]
+    },
+    {
+      "slug": "fin-de-semana-prueba",
+      "titulo": "Prueba de la unidad: El fin de semana",
+      "dificultad": 2,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 영화를 봤어요?",
+                "tipo": "elegir",
+                "opciones": ["Vi una película.", "Me encontré con un amigo.", "Estuve en casa."],
+                "respuesta": "Vi una película."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige el pasado de 만나다.",
+                "tipo": "elegir",
+                "opciones": ["만났어요", "만나요", "만날 거예요"],
+                "respuesta": "만났어요"
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 영화?",
+                "tipo": "elegir",
+                "opciones": ["Película.", "Casa.", "Viaje."],
+                "respuesta": "Película.",
+                "explicacion": "영화 es película."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Si llueve, ¿qué dices?",
+                "tipo": "elegir",
+                "opciones": ["비가 와요.", "눈이 와요.", "날씨가 더워요."],
+                "respuesta": "비가 와요.",
+                "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 자고 싶어요?",
+                "tipo": "elegir",
+                "opciones": ["Quiero dormir.", "Quiero comer.", "Quiero descansar."],
+                "respuesta": "Quiero dormir."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Elige la forma correcta.",
+                "tipo": "elegir",
+                "opciones": ["먹고 싶어요.", "먹어 싶어요.", "먹을 싶어요."],
+                "respuesta": "먹고 싶어요."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 싶어요?",
+                "tipo": "elegir",
+                "opciones": ["Quiero hacer algo.", "Puedo hacer algo.", "Debo hacer algo."],
+                "respuesta": "Quiero hacer algo."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Para decir que viste una película dices:",
+                "tipo": "elegir",
+                "opciones": ["영화를 봤어요.", "영화를 봐요.", "영화를 볼 거예요."],
+                "respuesta": "영화를 봤어요.",
+                "explicacion": "Recicla la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

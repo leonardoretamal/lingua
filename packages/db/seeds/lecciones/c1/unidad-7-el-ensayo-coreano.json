@@ -579,6 +579,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "el-ensayo-coreano-prueba",
+      "titulo": "Prueba de la unidad: El ensayo coreano",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 실수할까 봐 연습을 더 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Practiqué más por miedo a equivocarme.",
+                  "Practiqué porque quería equivocarme.",
+                  "No practiqué nada."
+                ],
+                "respuesta": "Practiqué más por miedo a equivocarme.",
+                "explicacion": "Reciclaje: -(으)ㄹ까 봐."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "날씨가 추웠음에도 불구하고 많은 사람이 모였어요.",
+                  "날씨가 추웠음에 불구하고 많은 사람이 모였어요.",
+                  "날씨가 추웠음에도 불구 많은 사람이 모였어요."
+                ],
+                "respuesta": "날씨가 추웠음에도 불구하고 많은 사람이 모였어요.",
+                "explicacion": "La forma fija incluye 도 y 하고."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa crítica?",
+                "tipo": "elegir",
+                "opciones": ["비판", "논리", "주장"],
+                "respuesta": "비판",
+                "explicacion": "비판 es crítica; 논리 es lógica."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 비판이 많았음에도 불구하고 그는 글을 계속 썼습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A pesar de las muchas críticas, siguió escribiendo.",
+                  "Dejó de escribir por las críticas.",
+                  "Escribió porque no había críticas."
+                ],
+                "respuesta": "A pesar de las muchas críticas, siguió escribiendo.",
+                "explicacion": "Reciclaje: -음에도 불구하고."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa fundamento?",
+                "tipo": "elegir",
+                "opciones": ["근거", "요약", "주장"],
+                "respuesta": "근거",
+                "explicacion": "근거 es fundamento; 요약 es resumen."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

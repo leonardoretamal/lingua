@@ -567,6 +567,86 @@
           }
         }
       ]
+    },
+    {
+      "slug": "viajes-y-visitas-prueba",
+      "titulo": "Prueba de la unidad: Viajes y visitas",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 여기에서 사진을 찍을 수 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aquí se pueden tomar fotos.",
+                  "Aquí no se pueden tomar fotos.",
+                  "Aquí se venden fotos."
+                ],
+                "respuesta": "Aquí se pueden tomar fotos.",
+                "explicacion": "찍을 수 있어요 = se puede tomar."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "여기에서 사진을 찍을 수 있어요.",
+                  "여기에서 사진을 찍으수 있어요.",
+                  "여기에서 사진을 찍을 수 없어요."
+                ],
+                "respuesta": "여기에서 사진을 찍을 수 있어요.",
+                "explicacion": "La forma correcta es 찍을 수 있다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 음식을 가져올 수 없어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No se puede traer comida.",
+                  "Se puede traer comida.",
+                  "La comida está lista."
+                ],
+                "respuesta": "No se puede traer comida.",
+                "explicacion": "가져올 수 없어요 = no se puede traer."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 어제 본 영화?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La película que vi ayer",
+                  "La película que veré mañana",
+                  "La película de ayer en la tienda"
+                ],
+                "respuesta": "La película que vi ayer",
+                "explicacion": "본 es el modificador pasado de 보다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 옛날에 지은 집이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Es una casa construida hace mucho tiempo.",
+                  "Es una casa que se construirá.",
+                  "Es una casa que se está construyendo."
+                ],
+                "respuesta": "Es una casa construida hace mucho tiempo.",
+                "explicacion": "지은 es el modificador pasado de 짓다."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

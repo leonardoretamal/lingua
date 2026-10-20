@@ -571,6 +571,82 @@
           }
         }
       ]
+    },
+    {
+      "slug": "compras-y-objetos-prueba",
+      "titulo": "Prueba de la unidad: Compras y objetos",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 커피 말고 차를 주세요?",
+                "tipo": "elegir",
+                "opciones": ["Deme té, no café.", "Deme café y té.", "No quiero nada."],
+                "respuesta": "Deme té, no café.",
+                "explicacion": "말고 excluye el café."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "검은색 말고 흰색으로 주세요.",
+                  "검은색를 말고 흰색으로 주세요.",
+                  "검은색 말고는 흰색으로 주세요."
+                ],
+                "respuesta": "검은색 말고 흰색으로 주세요.",
+                "explicacion": "말고 se une al sustantivo sin partícula."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 큰 사이즈 말고 작은 사이즈로 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Démelo en talla pequeña, no grande.",
+                  "Démelo en talla grande, no pequeña.",
+                  "No hay tallas."
+                ],
+                "respuesta": "Démelo en talla pequeña, no grande.",
+                "explicacion": "말고 excluye la talla grande."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 문이 열려 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La puerta está abierta.",
+                  "La puerta se abre ahora.",
+                  "La puerta está cerrada."
+                ],
+                "respuesta": "La puerta está abierta.",
+                "explicacion": "열려 있어요 describe el estado."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 학생들이 앉아 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Los estudiantes están sentados.",
+                  "Los estudiantes se sientan ahora.",
+                  "Los estudiantes se fueron."
+                ],
+                "respuesta": "Los estudiantes están sentados.",
+                "explicacion": "앉아 있어요 = están sentados."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

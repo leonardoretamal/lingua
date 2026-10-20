@@ -574,6 +574,74 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "historia-y-tradicion-prueba",
+      "titulo": "Prueba de la unidad: Historia y tradición",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué expresa -도다?",
+                "tipo": "elegir",
+                "opciones": ["Exclamación solemne", "Pregunta", "Orden"],
+                "respuesta": "Exclamación solemne",
+                "explicacion": "Aparece en textos literarios y solemnes."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué valor tiene -노라?",
+                "tipo": "elegir",
+                "opciones": ["Declaración personal solemne", "Diálogo cotidiano", "Pago"],
+                "respuesta": "Declaración personal solemne",
+                "explicacion": "Se usa en prosa elevada."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 옛글?",
+                "tipo": "elegir",
+                "opciones": ["Texto antiguo", "Texto nuevo", "Periódico"],
+                "respuesta": "Texto antiguo",
+                "explicacion": "옛 + 글."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué función tiene 之?",
+                "tipo": "elegir",
+                "opciones": ["Marcar relación", "Indicar número", "Negar"],
+                "respuesta": "Marcar relación",
+                "explicacion": "Se conserva en compuestos formales."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué aporta 也?",
+                "tipo": "elegir",
+                "opciones": ["Cierre y ritmo", "Pregunta", "Futuro"],
+                "respuesta": "Cierre y ritmo",
+                "explicacion": "Marca el final de la frase."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 주석?",
+                "tipo": "elegir",
+                "opciones": ["Comentario o nota", "Título", "Índice"],
+                "respuesta": "Comentario o nota",
+                "explicacion": "Acompaña la traducción."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -626,6 +626,83 @@
           "orden": 12
         }
       ]
+    },
+    {
+      "slug": "supervivencia-prueba",
+      "titulo": "Prueba de la unidad: Supervivencia",
+      "dificultad": 2,
+      "orden": 6,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se dice \"Disculpe\"?",
+                "tipo": "elegir",
+                "opciones": ["저기요.", "도와주세요.", "이해가 안 돼요."],
+                "respuesta": "저기요."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 도와주세요?",
+                "tipo": "elegir",
+                "opciones": ["Ayúdeme, por favor.", "No entiendo.", "¿Dónde está el baño?"],
+                "respuesta": "Ayúdeme, por favor."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué dices para llamar la atención de alguien?",
+                "tipo": "elegir",
+                "opciones": ["저기요.", "화장실이 어디예요?", "이해가 안 돼요."],
+                "respuesta": "저기요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 배우고 있어요?",
+                "tipo": "elegir",
+                "opciones": ["Estoy aprendiendo.", "Estoy comiendo.", "Estoy trabajando."],
+                "respuesta": "Estoy aprendiendo."
+              },
+              {
+                "id": "q5",
+                "enunciado": "Elige la forma correcta para \"estoy comiendo\".",
+                "tipo": "elegir",
+                "opciones": ["먹고 있어요.", "먹어요.", "먹었어요."],
+                "respuesta": "먹고 있어요."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué palabra significa \"ahora\"?",
+                "tipo": "elegir",
+                "opciones": ["지금", "친구", "밥"],
+                "respuesta": "지금"
+              },
+              {
+                "id": "q7",
+                "enunciado": "Si no entiendes, ¿qué dices?",
+                "tipo": "elegir",
+                "opciones": ["이해가 안 돼요.", "지금 일하고 있어요.", "밥을 먹고 있어요."],
+                "respuesta": "이해가 안 돼요.",
+                "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Cómo preguntas el precio?",
+                "tipo": "elegir",
+                "opciones": ["얼마예요?", "감사합니다.", "잠시만요."],
+                "respuesta": "얼마예요?"
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

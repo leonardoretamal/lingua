@@ -503,6 +503,90 @@
           }
         }
       ]
+    },
+    {
+      "slug": "formar-silabas-prueba",
+      "titulo": "Prueba de la unidad: Formar sílabas",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué sílaba se lee na?",
+                "tipo": "elegir",
+                "opciones": ["나", "다", "마"],
+                "respuesta": "나",
+                "explicacion": "ㄴ suena n."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cómo se lee 고?",
+                "tipo": "elegir",
+                "opciones": ["go", "ko", "no"],
+                "respuesta": "go",
+                "explicacion": "ㄱ suena g."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué sílaba se lee ma?",
+                "tipo": "elegir",
+                "opciones": ["마", "나", "다"],
+                "respuesta": "마",
+                "explicacion": "ㅁ suena m."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué sílaba se lee a?",
+                "tipo": "elegir",
+                "opciones": ["아", "오", "이"],
+                "respuesta": "아",
+                "explicacion": "아 es la vocal ㅏ sin consonante real."
+              },
+              {
+                "id": "q5",
+                "enunciado": "En una vocal vertical, ¿dónde va la consonante?",
+                "tipo": "elegir",
+                "opciones": ["A la izquierda", "Arriba", "Abajo"],
+                "respuesta": "A la izquierda",
+                "explicacion": "Vocales como ㅏ ㅓ ㅣ van al lado."
+              },
+              {
+                "id": "q6",
+                "enunciado": "En una vocal horizontal, ¿dónde va la consonante?",
+                "tipo": "elegir",
+                "opciones": ["Arriba", "A la derecha", "Al lado"],
+                "respuesta": "Arriba",
+                "explicacion": "Vocales como ㅗ ㅜ ㅡ van arriba."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué sílaba se lee neo?",
+                "tipo": "elegir",
+                "opciones": ["너", "나", "노"],
+                "respuesta": "너",
+                "explicacion": "ㄴ al lado de ㅓ."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Cómo se lee 므?",
+                "tipo": "elegir",
+                "opciones": ["meu", "mu", "mi"],
+                "respuesta": "meu",
+                "explicacion": "ㅁ más ㅡ se lee meu."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

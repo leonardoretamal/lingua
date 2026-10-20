@@ -36,7 +36,7 @@ La app es personal, para el usuario y su novia. El objetivo no es vender ni comp
 - [x] **Lecciones de una sola intención.** (20/10/2026) Es el gap más grande con Busuu. Hoy una lección estándar mezcla presentación, reconocimiento, escritura, voz y test.
   - Criterio: cada lección declara `intencion` (`vocabulario`, `gramatica`, `produccion`, `fluidez`, `prueba`); el panel y el reproductor la muestran; las lecciones densas se parten en dos.
   - Archivos: `packages/db/src/esquema/cursos.ts`, migración nueva, `packages/db/src/validacion/contenido.ts`, `apps/web/lib/panel.ts`, `apps/web/components/panel/`, `packages/config/src/fases.ts`, seeds.
-- [ ] **Prueba de control por unidad.** Busuu cierra cada capítulo con una prueba; Lingua solo tiene prueba de nivel.
+- [x] **Prueba de control por unidad.** (20/10/2026) Busuu cierra cada capítulo con una prueba; Lingua solo tiene prueba de nivel.
   - Criterio: al completar las lecciones normales de la unidad se desbloquea una prueba de unidad; se aprueba con 80; la prueba de nivel sigue siendo el cierre del nivel.
   - Archivos: `packages/types/src/comun.ts`, `packages/db/src/esquema/cursos.ts`, seeds, `apps/web/lib/panel.ts`, `apps/web/app/api/progreso/route.ts`.
 - [ ] **Mezclar repaso SM-2 dentro de la lección.** Duolingo intercala ejercicios de repaso en la sesión; Lingua solo repasa en `/repasos`.

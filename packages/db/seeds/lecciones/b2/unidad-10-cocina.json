@@ -583,6 +583,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "cocina-prueba",
+      "titulo": "Prueba de la unidad: Cocina",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 먹고 보니 간이 조금 싱거웠어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Al comerlo, me di cuenta de que estaba un poco soso.",
+                  "Antes de comerlo, ya sabía que estaba soso.",
+                  "No lo probé porque estaba soso."
+                ],
+                "respuesta": "Al comerlo, me di cuenta de que estaba un poco soso.",
+                "explicacion": "-고 보니 marca el descubrimiento posterior."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "먹고 보니 생각보다 매웠어요.",
+                  "먹어고 보니 생각보다 매웠어요.",
+                  "먹고 보니가 생각보다 매웠어요."
+                ],
+                "respuesta": "먹고 보니 생각보다 매웠어요.",
+                "explicacion": "-고 se une directamente a la raíz."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 양념을 넣고 보니 냄새가 훨씬 좋아졌어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Al echar el condimento, el olor mejoró mucho.",
+                  "El olor empeoró después de echar el condimento.",
+                  "No había condimento en la cocina."
+                ],
+                "respuesta": "Al echar el condimento, el olor mejoró mucho.",
+                "explicacion": "훨씬 refuerza la diferencia."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 인기 있다더니 생각보다 조용했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decían que era popular, pero estaba más tranquilo de lo que pensaba.",
+                  "Era popular y estaba lleno de gente.",
+                  "No era popular y estaba vacío."
+                ],
+                "respuesta": "Decían que era popular, pero estaba más tranquilo de lo que pensaba.",
+                "explicacion": "Repaso de -다더니: expectativa frente a realidad."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 요리를 계속 하다 보면 솜씨가 늘어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                  "Si cocinas una vez, ya eres experto.",
+                  "Aunque cocines mucho, no mejorarás."
+                ],
+                "respuesta": "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                "explicacion": "-다 보면 indica un resultado gradual."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 매일 연습하다 보면 차츰 자신감이 생겨요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si practicas todos los días, poco a poco nace la confianza.",
+                  "La confianza aparece de inmediato sin practicar.",
+                  "Practicar todos los días quita la confianza."
+                ],
+                "respuesta": "Si practicas todos los días, poco a poco nace la confianza.",
+                "explicacion": "차츰 marca la progresión."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 먹고 보니 간이 조금 싱거웠어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Al comerlo, me di cuenta de que estaba un poco soso.",
+                  "Antes de comerlo ya sabía que estaba soso.",
+                  "No lo probé porque estaba soso."
+                ],
+                "respuesta": "Al comerlo, me di cuenta de que estaba un poco soso.",
+                "explicacion": "Repaso de -고 보니: descubrimiento posterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -463,6 +463,90 @@
           }
         }
       ]
+    },
+    {
+      "slug": "nuevos-encuentros-prueba",
+      "titulo": "Prueba de la unidad: Nuevos encuentros",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué forma se usa después de una consonante?",
+                "tipo": "elegir",
+                "opciones": ["이라고", "라고", "으라고"],
+                "respuesta": "이라고",
+                "explicacion": "Tras consonante se usa 이라고."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 이거 뭐라고 해요?",
+                "tipo": "elegir",
+                "opciones": ["¿Cómo se llama esto?", "¿Cómo te llamas?", "¿Dónde está esto?"],
+                "respuesta": "¿Cómo se llama esto?",
+                "explicacion": "뭐라고 해요 pregunta el nombre de una cosa."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 여기를 서울이라고 해요?",
+                "tipo": "elegir",
+                "opciones": ["Aquí se llama Seúl.", "Vivo en Seúl.", "Voy a Seúl."],
+                "respuesta": "Aquí se llama Seúl.",
+                "explicacion": "이라고 nombra el lugar."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué partícula se usa con un sustantivo terminado en consonante?",
+                "tipo": "elegir",
+                "opciones": ["이나", "나", "거나"],
+                "respuesta": "이나",
+                "explicacion": "Tras consonante se usa 이나."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 주말에 영화를 보거나 친구를 만나요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El fin de semana veo una película o me encuentro con amigos.",
+                  "El fin de semana veo una película y me encuentro con amigos.",
+                  "El fin de semana solo veo películas."
+                ],
+                "respuesta": "El fin de semana veo una película o me encuentro con amigos.",
+                "explicacion": "-거나 da opciones."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 걷거나 버스를 타요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Camino o tomo el bus.",
+                  "Corro o tomo el bus.",
+                  "Camino y tomo el bus."
+                ],
+                "respuesta": "Camino o tomo el bus.",
+                "explicacion": "-거나 presenta dos opciones."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 저는 학생이라고 해요?",
+                "tipo": "elegir",
+                "opciones": ["Soy estudiante.", "Soy empleado.", "Me llamo Minsu."],
+                "respuesta": "Soy estudiante.",
+                "explicacion": "이라고 cita el nombre o la profesión."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

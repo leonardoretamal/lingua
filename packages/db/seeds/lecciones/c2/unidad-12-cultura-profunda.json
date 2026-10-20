@@ -616,6 +616,82 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "cultura-profunda-prueba",
+      "titulo": "Prueba de la unidad: Cultura profunda",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué efecto tiene 혹시 괜찮으시다면?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Deja la decisión al otro",
+                  "Exige una respuesta",
+                  "Cierra la conversación"
+                ],
+                "respuesta": "Deja la decisión al otro",
+                "explicacion": "Es una petición indirecta."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 양해?",
+                "tipo": "elegir",
+                "opciones": ["Comprensión o venia", "Pago", "Silencio"],
+                "respuesta": "Comprensión o venia",
+                "explicacion": "Se pide antes de una molestia."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué aporta 삼가?",
+                "tipo": "elegir",
+                "opciones": ["Distancia y solemnidad", "Familiaridad", "Humor"],
+                "respuesta": "Distancia y solemnidad",
+                "explicacion": "Se usa en contextos formales."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 뿐이다?",
+                "tipo": "elegir",
+                "opciones": ["No es más que", "Es exactamente todo", "Es imposible"],
+                "respuesta": "No es más que",
+                "explicacion": "Limita el alcance."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué aporta 불과?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Subraya que la cantidad es pequeña",
+                  "Aumenta la cantidad",
+                  "Niega la frase"
+                ],
+                "respuesta": "Subraya que la cantidad es pequeña",
+                "explicacion": "Se usa con números."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué matiz tiene 한낱?",
+                "tipo": "elegir",
+                "opciones": ["Mero, de poca importancia", "Enorme", "Sagrado"],
+                "respuesta": "Mero, de poca importancia",
+                "explicacion": "Añade desprecio o pequeñez."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

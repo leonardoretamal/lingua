@@ -571,6 +571,82 @@
           }
         }
       ]
+    },
+    {
+      "slug": "objetos-y-clima-prueba",
+      "titulo": "Prueba de la unidad: Objetos y clima",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 내일 비가 올 거예요?",
+                "tipo": "elegir",
+                "opciones": ["Mañana va a llover.", "Ayer llovió.", "Hoy no llueve."],
+                "respuesta": "Mañana va a llover.",
+                "explicacion": "-(으)ㄹ 거예요 marca el futuro."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "내일 비가 올 거예요.",
+                  "내일 비가 오을 거예요.",
+                  "내일 비가 와을 거예요."
+                ],
+                "respuesta": "내일 비가 올 거예요.",
+                "explicacion": "오다 termina en vocal: 올 거예요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 다음 주에 친구를 만날 거예요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La próxima semana me reuniré con un amigo.",
+                  "La semana pasada me reuní con un amigo.",
+                  "No me reuniré con nadie."
+                ],
+                "respuesta": "La próxima semana me reuniré con un amigo.",
+                "explicacion": "만날 거예요 = me reuniré."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 날씨가 따뜻해졌어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El clima se volvió cálido.",
+                  "El clima siempre es cálido.",
+                  "El clima fue cálido ayer."
+                ],
+                "respuesta": "El clima se volvió cálido.",
+                "explicacion": "-아/어지다 indica cambio."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 요즘 건강이 좋아졌어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Últimamente mi salud ha mejorado.",
+                  "Últimamente mi salud ha empeorado.",
+                  "Siempre he tenido buena salud."
+                ],
+                "respuesta": "Últimamente mi salud ha mejorado.",
+                "explicacion": "좋아졌어요 = se volvió mejor."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

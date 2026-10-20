@@ -493,6 +493,106 @@
           }
         }
       ]
+    },
+    {
+      "slug": "mis-favoritos-prueba",
+      "titulo": "Prueba de la unidad: Mis favoritos",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué partícula marca la base de la comparación?",
+                "tipo": "elegir",
+                "opciones": ["보다", "더", "제일"],
+                "respuesta": "보다",
+                "explicacion": "보다 se pega al elemento con el que se compara."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 오늘은 어제보다 더워요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hoy hace más calor que ayer.",
+                  "Ayer hizo más calor que hoy.",
+                  "Hoy y ayer hacen el mismo calor."
+                ],
+                "respuesta": "Hoy hace más calor que ayer.",
+                "explicacion": "어제보다 marca la base de la comparación."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 이게 저거보다 좋아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esto es mejor que aquello.",
+                  "Aquello es mejor que esto.",
+                  "Esto y aquello son iguales."
+                ],
+                "respuesta": "Esto es mejor que aquello.",
+                "explicacion": "저거보다 marca aquello como base."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"Parece que está rico\"?",
+                "tipo": "elegir",
+                "opciones": ["맛있는 것 같아요.", "맛있어요.", "맛없는 것 같아요."],
+                "respuesta": "맛있는 것 같아요.",
+                "explicacion": "것 같아요 expresa suposición."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué expresa -(으)려고 하다?",
+                "tipo": "elegir",
+                "opciones": ["Una intención o un plan", "Una acción pasada", "Una comparación"],
+                "respuesta": "Una intención o un plan",
+                "explicacion": "-(으)려고 하다 expresa lo que se piensa hacer."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 한국어를 더 공부하려고 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Pienso estudiar más coreano.",
+                  "Estudié más coreano.",
+                  "No quiero estudiar coreano."
+                ],
+                "respuesta": "Pienso estudiar más coreano.",
+                "explicacion": "공부하려고 해요 indica intención."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 뭐 하려고 해요?",
+                "tipo": "elegir",
+                "opciones": ["¿Qué piensas hacer?", "¿Qué hiciste?", "¿Qué estás haciendo?"],
+                "respuesta": "¿Qué piensas hacer?",
+                "explicacion": "하려고 해요 pregunta por la intención."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 커피보다 차를 더 좋아해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me gusta más el té que el café.",
+                  "Me gusta más el café que el té.",
+                  "Me gustan ambos por igual."
+                ],
+                "respuesta": "Me gusta más el té que el café.",
+                "explicacion": "보다 marca la base de la comparación."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

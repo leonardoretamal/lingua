@@ -618,6 +618,90 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "medios-y-comunicacion-prueba",
+      "titulo": "Prueba de la unidad: Medios y comunicación",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué es la 반어법?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decir lo contrario para criticar",
+                  "Repetir una palabra",
+                  "Hablar en pasado"
+                ],
+                "respuesta": "Decir lo contrario para criticar",
+                "explicacion": "El contexto invierte el sentido."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué hace el 완곡어법?",
+                "tipo": "elegir",
+                "opciones": ["Suaviza una mala noticia", "Aumenta la acusación", "Cambia el tema"],
+                "respuesta": "Suaviza una mala noticia",
+                "explicacion": "Envuelve el contenido incómodo."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué es el 눈치?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La lectura del ambiente social",
+                  "La vista cansada",
+                  "El tono de voz"
+                ],
+                "respuesta": "La lectura del ambiente social",
+                "explicacion": "Permite captar lo no dicho."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 보상?",
+                "tipo": "elegir",
+                "opciones": ["Compensación por un daño", "Garantía de calidad", "Aval bancario"],
+                "respuesta": "Compensación por un daño",
+                "explicacion": "Se usa cuando hay una pérdida."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 결재?",
+                "tipo": "elegir",
+                "opciones": ["Aprobación", "Pago", "Recibo"],
+                "respuesta": "Aprobación",
+                "explicacion": "Se opone a 결제."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 지향?",
+                "tipo": "elegir",
+                "opciones": ["Orientarse hacia", "Evitar", "Cancelar"],
+                "respuesta": "Orientarse hacia",
+                "explicacion": "Indica dirección."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 눈치가 빠르다?",
+                "tipo": "elegir",
+                "opciones": ["Capta rápido el ambiente", "Ve mal de lejos", "Habla despacio"],
+                "respuesta": "Capta rápido el ambiente",
+                "explicacion": "Recicla 눈치 de la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

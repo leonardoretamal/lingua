@@ -501,6 +501,90 @@
           }
         }
       ]
+    },
+    {
+      "slug": "reglas-pronunciacion-prueba",
+      "titulo": "Prueba de la unidad: Reglas de pronunciación",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국어?",
+                "tipo": "elegir",
+                "opciones": ["Idioma coreano", "Música", "Nombre"],
+                "respuesta": "Idioma coreano",
+                "explicacion": "한국어 es el idioma coreano."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 고기?",
+                "tipo": "elegir",
+                "opciones": ["Carne", "Nombre", "Trabajo"],
+                "respuesta": "Carne",
+                "explicacion": "고기 es carne."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 합니다?",
+                "tipo": "elegir",
+                "opciones": ["Hago (formal)", "Escuela", "Caldo"],
+                "respuesta": "Hago (formal)",
+                "explicacion": "합니다 es la forma formal de hago."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Cómo se pronuncia 국물?",
+                "tipo": "elegir",
+                "opciones": ["gungmul", "gukmul", "gunmul"],
+                "respuesta": "gungmul",
+                "explicacion": "El batchim ㄱ se nasaliza antes de ㅁ."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 백만?",
+                "tipo": "elegir",
+                "opciones": ["Un millón", "Ser bueno", "Caldo"],
+                "respuesta": "Un millón",
+                "explicacion": "백만 significa un millón."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 대학로?",
+                "tipo": "elegir",
+                "opciones": ["Calle Daehangno", "Idioma coreano", "Escuela"],
+                "respuesta": "Calle Daehangno",
+                "explicacion": "대학로 es el nombre de una calle de Seúl."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 학교?",
+                "tipo": "elegir",
+                "opciones": ["Escuela", "Música", "Caldo"],
+                "respuesta": "Escuela",
+                "explicacion": "학교 es escuela."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Qué significa 음악?",
+                "tipo": "elegir",
+                "opciones": ["Música", "Escuela", "Caldo"],
+                "respuesta": "Música",
+                "explicacion": "음악 es música."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

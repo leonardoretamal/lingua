@@ -423,6 +423,88 @@
           "orden": 12
         }
       ]
+    },
+    {
+      "slug": "como-moverse-prueba",
+      "titulo": "Prueba de la unidad: Cómo moverse",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 버스로 가요?",
+                "tipo": "elegir",
+                "opciones": ["Voy en bus.", "Voy en metro.", "Camino a casa."],
+                "respuesta": "Voy en bus."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la forma correcta con vocal.",
+                "tipo": "elegir",
+                "opciones": ["지하철로 가요.", "지하철으로 가요.", "지하철로 가아요."],
+                "respuesta": "지하철로 가요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 지하철?",
+                "tipo": "elegir",
+                "opciones": ["Metro.", "Bus.", "Escuela."],
+                "respuesta": "Metro."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Para invitar a probarse la ropa dices:",
+                "tipo": "elegir",
+                "opciones": ["이 옷을 입어 보세요.", "이거 먹어 보세요.", "한국에 가 봤어요?"],
+                "respuesta": "이 옷을 입어 보세요.",
+                "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 물을 사러 가요?",
+                "tipo": "elegir",
+                "opciones": ["Voy a comprar agua.", "Voy a comer.", "Vine a ver una película."],
+                "respuesta": "Voy a comprar agua."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Elige la forma correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "친구를 만나러 가요.",
+                  "친구를 만나으러 가요.",
+                  "친구를 만나러 가아요."
+                ],
+                "respuesta": "친구를 만나러 가요."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 물?",
+                "tipo": "elegir",
+                "opciones": ["Agua.", "Comida.", "Película."],
+                "respuesta": "Agua."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Para decir que vas en metro dices:",
+                "tipo": "elegir",
+                "opciones": ["지하철로 가요.", "버스로 가요.", "물을 사러 가요."],
+                "respuesta": "지하철로 가요.",
+                "explicacion": "Recicla la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

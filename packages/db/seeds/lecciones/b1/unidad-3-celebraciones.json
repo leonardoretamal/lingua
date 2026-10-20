@@ -579,6 +579,98 @@
           }
         }
       ]
+    },
+    {
+      "slug": "celebraciones-prueba",
+      "titulo": "Prueba de la unidad: Celebraciones",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 비가 오니까 우산을 가져가세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como llueve, lleve un paraguas.",
+                  "Como hace sol, lleve sombrero.",
+                  "No llueve, así que salga."
+                ],
+                "respuesta": "Como llueve, lleve un paraguas.",
+                "explicacion": "오니까 expresa la razón."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "비가 오니까 우산을 가져가세요.",
+                  "비가 오으니까 우산을 가져가세요.",
+                  "비가 오어니까 우산을 가져가세요."
+                ],
+                "respuesta": "비가 오니까 우산을 가져가세요.",
+                "explicacion": "오다 termina en vocal: 오니까."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 축하하니까 기분이 좋아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como me felicitan, me siento bien.",
+                  "Como no me felicitan, estoy triste.",
+                  "Quiero felicitarte."
+                ],
+                "respuesta": "Como me felicitan, me siento bien.",
+                "explicacion": "축하하다 + -니까."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 친구에게 선물을 줬어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Le di un regalo a un amigo.",
+                  "Recibí un regalo de un amigo.",
+                  "Compré un regalo para mí."
+                ],
+                "respuesta": "Le di un regalo a un amigo.",
+                "explicacion": "에게 marca el destinatario."
+              },
+              {
+                "id": "q5",
+                "enunciado": "Elige la forma respetuosa correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "부모님께 꽃을 드렸어요.",
+                  "부모님에게 꽃을 줬어요.",
+                  "부모님한테 꽃을 줬어요."
+                ],
+                "respuesta": "부모님께 꽃을 드렸어요.",
+                "explicacion": "Con los padres se usa 께 y 드리다."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 선생님한테 편지를 썼어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Le escribí una carta al profesor.",
+                  "El profesor me escribió una carta.",
+                  "Escribí una carta sobre el profesor."
+                ],
+                "respuesta": "Le escribí una carta al profesor.",
+                "explicacion": "한테 marca el destinatario."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

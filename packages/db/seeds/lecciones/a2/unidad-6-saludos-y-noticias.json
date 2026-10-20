@@ -495,6 +495,102 @@
           }
         }
       ]
+    },
+    {
+      "slug": "saludos-y-noticias-prueba",
+      "titulo": "Prueba de la unidad: Saludos y noticias",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué expresa -지만?",
+                "tipo": "elegir",
+                "opciones": ["Contraste", "Suma", "Opción"],
+                "respuesta": "Contraste",
+                "explicacion": "-지만 equivale a pero."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 이건 비싸지만 좋아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esto es caro pero bueno.",
+                  "Esto es barato pero malo.",
+                  "Esto es caro y malo."
+                ],
+                "respuesta": "Esto es caro pero bueno.",
+                "explicacion": "비싸지만 introduce el contraste."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 비가 오지만 나가요?",
+                "tipo": "elegir",
+                "opciones": ["Llueve pero salgo.", "Llueve y me quedo.", "No llueve y salgo."],
+                "respuesta": "Llueve pero salgo.",
+                "explicacion": "오지만 contrasta con 나가요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"He comido kimchi alguna vez\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "김치를 먹은 적이 있어요.",
+                  "김치를 먹고 싶어요.",
+                  "김치를 먹지 못해요."
+                ],
+                "respuesta": "김치를 먹은 적이 있어요.",
+                "explicacion": "적이 있어요 expresa experiencia."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué expresa -겠- en 비가 오겠어요?",
+                "tipo": "elegir",
+                "opciones": ["Probabilidad", "Pasado", "Orden"],
+                "respuesta": "Probabilidad",
+                "explicacion": "-겠- expresa una suposición."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 피곤하겠어요?",
+                "tipo": "elegir",
+                "opciones": ["Debe de estar cansado.", "Está cansado.", "No está cansado."],
+                "respuesta": "Debe de estar cansado.",
+                "explicacion": "-겠어요 suaviza la suposición."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 제가 하겠어요?",
+                "tipo": "elegir",
+                "opciones": ["Yo lo haré.", "Tú lo harás.", "Ya lo hice."],
+                "respuesta": "Yo lo haré.",
+                "explicacion": "Con la primera persona, -겠- expresa voluntad."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 한국어는 어렵지만 재미있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El coreano es difícil pero divertido.",
+                  "El coreano es fácil pero aburrido.",
+                  "El coreano es difícil y aburrido."
+                ],
+                "respuesta": "El coreano es difícil pero divertido.",
+                "explicacion": "-지만 marca el contraste."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

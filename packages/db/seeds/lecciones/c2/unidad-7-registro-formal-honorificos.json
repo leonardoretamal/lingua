@@ -583,6 +583,74 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "registro-formal-honorificos-prueba",
+      "titulo": "Prueba de la unidad: Registro formal y honoríficos",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué marca -옵-?",
+                "tipo": "elegir",
+                "opciones": ["Humildad ante un superior", "Familiaridad", "Enfado"],
+                "respuesta": "Humildad ante un superior",
+                "explicacion": "Es un infijo del registro clásico."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 뵙다?",
+                "tipo": "elegir",
+                "opciones": ["Ver a un superior", "Ver la televisión", "Mirar el suelo"],
+                "respuesta": "Ver a un superior",
+                "explicacion": "Es el verbo respetuoso de ver."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra es más respetuosa para la casa de un mayor?",
+                "tipo": "elegir",
+                "opciones": ["댁", "집", "방"],
+                "respuesta": "댁",
+                "explicacion": "댁 se usa para la casa de un superior."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué prioriza la 직역?",
+                "tipo": "elegir",
+                "opciones": ["La forma literal", "La naturalidad", "El resumen"],
+                "respuesta": "La forma literal",
+                "explicacion": "Puede perder el tono."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué es el 문어체?",
+                "tipo": "elegir",
+                "opciones": ["El registro escrito", "El registro oral", "El registro humorístico"],
+                "respuesta": "El registro escrito",
+                "explicacion": "Se opone al 구어체."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué expresa el nivel de habla?",
+                "tipo": "elegir",
+                "opciones": ["La relación entre hablantes", "El clima", "La hora"],
+                "respuesta": "La relación entre hablantes",
+                "explicacion": "Construye distancia y respeto."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

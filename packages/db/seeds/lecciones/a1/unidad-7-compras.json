@@ -419,6 +419,88 @@
           "orden": 12
         }
       ]
+    },
+    {
+      "slug": "de-compras-prueba",
+      "titulo": "Prueba de la unidad: De compras",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 사과 두 개 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Deme dos manzanas.",
+                  "Deme una taza de café.",
+                  "Hay tres estudiantes."
+                ],
+                "respuesta": "Deme dos manzanas."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige el contador para personas.",
+                "tipo": "elegir",
+                "opciones": ["명", "개", "잔"],
+                "respuesta": "명"
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 학생 세 명이 있어요?",
+                "tipo": "elegir",
+                "opciones": ["Hay tres estudiantes.", "Compré un libro.", "Deme dos manzanas."],
+                "respuesta": "Hay tres estudiantes."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Para decir que te gusta cocinar dices:",
+                "tipo": "elegir",
+                "opciones": ["요리하는 것을 좋아해요.", "커피를 좋아해요.", "운동을 싫어해요."],
+                "respuesta": "요리하는 것을 좋아해요.",
+                "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 이거 먹어 보세요?",
+                "tipo": "elegir",
+                "opciones": ["Pruebe esto.", "Pruébese esta ropa.", "¿Ha ido a Corea?"],
+                "respuesta": "Pruebe esto."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Elige la forma correcta.",
+                "tipo": "elegir",
+                "opciones": ["김치를 먹어 봤어요.", "김치를 먹 봤어요.", "김치를 먹어 보세요요."],
+                "respuesta": "김치를 먹어 봤어요."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 옷?",
+                "tipo": "elegir",
+                "opciones": ["Ropa.", "Comida.", "Libro."],
+                "respuesta": "Ropa."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Para pedir dos manzanas dices:",
+                "tipo": "elegir",
+                "opciones": ["사과 두 개 주세요.", "커피 한 잔 주세요.", "책 한 권을 샀어요."],
+                "respuesta": "사과 두 개 주세요.",
+                "explicacion": "Recicla la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

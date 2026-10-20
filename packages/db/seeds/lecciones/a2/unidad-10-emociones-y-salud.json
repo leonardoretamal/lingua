@@ -521,6 +521,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "emociones-y-salud-prueba",
+      "titulo": "Prueba de la unidad: Emociones y salud",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué expresa -아서/어서?",
+                "tipo": "elegir",
+                "opciones": ["Causa", "Futuro", "Comparación"],
+                "respuesta": "Causa",
+                "explicacion": "-아서/어서 indica la razón."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 피곤해서 일찍 잤어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como estaba cansado, me dormí temprano.",
+                  "Estaba cansado pero me dormí tarde.",
+                  "Me dormí temprano porque no estaba cansado."
+                ],
+                "respuesta": "Como estaba cansado, me dormí temprano.",
+                "explicacion": "피곤해서 presenta la causa."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 감기에 걸려서 학교에 못 갔어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como me resfrié, no pude ir a la escuela.",
+                  "Fui a la escuela con un resfriado.",
+                  "No me resfrié y fui a la escuela."
+                ],
+                "respuesta": "Como me resfrié, no pude ir a la escuela.",
+                "explicacion": "걸려서 indica la causa."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"¡Feliz cumpleaños!\"?",
+                "tipo": "elegir",
+                "opciones": ["생일 축하해요!", "합격을 축하해요!", "결혼을 축하드려요!"],
+                "respuesta": "생일 축하해요!",
+                "explicacion": "축하해요 felicita."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué expresa -아/어 보이다?",
+                "tipo": "elegir",
+                "opciones": ["Apariencia", "Pasado", "Orden"],
+                "respuesta": "Apariencia",
+                "explicacion": "-아/어 보이다 describe cómo se ve algo."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 이 옷이 예뻐 보여요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esta ropa se ve linda.",
+                  "Esta ropa es linda.",
+                  "Esta ropa se ve fea."
+                ],
+                "respuesta": "Esta ropa se ve linda.",
+                "explicacion": "예뻐 보여요 describe la apariencia."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 그 사람은 기뻐 보여요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esa persona se ve feliz.",
+                  "Esa persona se ve triste.",
+                  "Esa persona está feliz."
+                ],
+                "respuesta": "Esa persona se ve feliz.",
+                "explicacion": "기뻐 보여요 describe la apariencia."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 피곤해서 일찍 잤어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como estaba cansado, me dormí temprano.",
+                  "Estaba cansado pero me dormí tarde.",
+                  "Me dormí temprano porque no estaba cansado."
+                ],
+                "respuesta": "Como estaba cansado, me dormí temprano.",
+                "explicacion": "-아서/어서 indica la causa."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

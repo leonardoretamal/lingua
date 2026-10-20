@@ -499,6 +499,102 @@
           }
         }
       ]
+    },
+    {
+      "slug": "cambios-y-reparaciones-prueba",
+      "titulo": "Prueba de la unidad: Cambios y reparaciones",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué expresa -아/어 주세요?",
+                "tipo": "elegir",
+                "opciones": ["Una petición de favor", "Una comparación", "Una experiencia"],
+                "respuesta": "Una petición de favor",
+                "explicacion": "주세요 pide que alguien haga algo."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 천천히 말해 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hábleme despacio, por favor.",
+                  "Hable rápido, por favor.",
+                  "No me hable, por favor."
+                ],
+                "respuesta": "Hábleme despacio, por favor.",
+                "explicacion": "천천히 significa despacio."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 이거 도와 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ayúdeme con esto, por favor.",
+                  "Haga esto solo, por favor.",
+                  "No me ayude, por favor."
+                ],
+                "respuesta": "Ayúdeme con esto, por favor.",
+                "explicacion": "도와 주세요 pide ayuda."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 두 시간 동안 공부했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estudié durante dos horas.",
+                  "Estudié hace dos horas.",
+                  "Estudiaré durante dos horas."
+                ],
+                "respuesta": "Estudié durante dos horas.",
+                "explicacion": "동안 indica duración."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué expresa -아/어 드릴까요?",
+                "tipo": "elegir",
+                "opciones": ["Ofrecer ayuda", "Pedir ayuda", "Contar una experiencia"],
+                "respuesta": "Ofrecer ayuda",
+                "explicacion": "드릴까요 ofrece hacer algo por otra persona."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 물을 가져다 드릴까요?",
+                "tipo": "elegir",
+                "opciones": ["¿Le traigo agua?", "¿Me trae agua?", "¿Bebe agua?"],
+                "respuesta": "¿Le traigo agua?",
+                "explicacion": "가져다 드릴까요 ofrece traer algo."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 뭐 도와 드릴까요?",
+                "tipo": "elegir",
+                "opciones": ["¿En qué le ayudo?", "¿Qué me ayuda?", "¿Qué está haciendo?"],
+                "respuesta": "¿En qué le ayudo?",
+                "explicacion": "뭐 pregunta qué necesita la otra persona."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"Ábrame la puerta, por favor\"?",
+                "tipo": "elegir",
+                "opciones": ["문을 열어 주세요.", "문을 열어 드릴까요?", "문을 열었어요."],
+                "respuesta": "문을 열어 주세요.",
+                "explicacion": "-아/어 주세요 pide un favor."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

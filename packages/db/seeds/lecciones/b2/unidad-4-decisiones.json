@@ -595,6 +595,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "decisiones-prueba",
+      "titulo": "Prueba de la unidad: Decisiones",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국어 시험에 합격하기 위해서 매일 공부해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Para aprobar el examen de coreano, estudio todos los días.",
+                  "Aprobé el examen de coreano y dejé de estudiar.",
+                  "Estudio coreano solo los fines de semana."
+                ],
+                "respuesta": "Para aprobar el examen de coreano, estudio todos los días.",
+                "explicacion": "-기 위해서 expresa el propósito."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "건강을 위해서 아침마다 운동해요.",
+                  "건강을 위해 해서 아침마다 운동해요.",
+                  "건강을 위하서 아침마다 운동해요."
+                ],
+                "respuesta": "건강을 위해서 아침마다 운동해요.",
+                "explicacion": "La forma fija con sustantivo es 을/를 위해서."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 더 좋은 기회를 얻기 위해서 이사했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me mudé para conseguir una mejor oportunidad.",
+                  "Me mudé porque perdí una oportunidad.",
+                  "No me mudé porque no había oportunidades."
+                ],
+                "respuesta": "Me mudé para conseguir una mejor oportunidad.",
+                "explicacion": "얻기 위해서 indica el propósito."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 제가 먼저 갈 테니까 따라오세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como yo iré primero, sígame.",
+                  "Vaya usted primero, yo me quedo.",
+                  "No vaya, por favor."
+                ],
+                "respuesta": "Como yo iré primero, sígame.",
+                "explicacion": "Repaso de -(으)ㄹ 테니까: base de una petición."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 시간이 오래 걸리더라도 끝까지 해 볼 거예요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque tome mucho tiempo, voy a intentarlo hasta el final.",
+                  "Si tarda mucho, me rendiré.",
+                  "Ya terminé el trabajo."
+                ],
+                "respuesta": "Aunque tome mucho tiempo, voy a intentarlo hasta el final.",
+                "explicacion": "-더라도 presenta una concesión fuerte."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 부담이 되더라도 제가 책임지고 결정할게요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque sea una carga, yo tomaré la decisión y asumiré la responsabilidad.",
+                  "Como es una carga, no quiero decidir.",
+                  "Otra persona decidirá por mí."
+                ],
+                "respuesta": "Aunque sea una carga, yo tomaré la decisión y asumiré la responsabilidad.",
+                "explicacion": "-더라도 no cambia la decisión principal."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 건강을 위해서 아침마다 운동해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Para la salud, hago ejercicio todas las mañanas.",
+                  "Hago ejercicio porque estoy enfermo.",
+                  "No hago ejercicio por la mañana."
+                ],
+                "respuesta": "Para la salud, hago ejercicio todas las mañanas.",
+                "explicacion": "Repaso de -기 위해서: propósito."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

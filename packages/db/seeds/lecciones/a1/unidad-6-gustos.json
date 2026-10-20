@@ -435,6 +435,96 @@
           "orden": 12
         }
       ]
+    },
+    {
+      "slug": "lo-que-me-gusta-prueba",
+      "titulo": "Prueba de la unidad: Lo que me gusta",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 음악을 좋아해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me gusta la música.",
+                  "Me gusta el café.",
+                  "No me gusta el ejercicio."
+                ],
+                "respuesta": "Me gusta la música."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la forma correcta para \"no me gusta\".",
+                "tipo": "elegir",
+                "opciones": ["싫어해요", "안 좋아요", "싫어요"],
+                "respuesta": "싫어해요"
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 운동?",
+                "tipo": "elegir",
+                "opciones": ["Ejercicio.", "Música.", "Café."],
+                "respuesta": "Ejercicio."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Para decir que quieres descansar dices:",
+                "tipo": "elegir",
+                "opciones": ["쉬고 싶어요.", "커피를 좋아해요.", "운동을 싫어해요."],
+                "respuesta": "쉬고 싶어요.",
+                "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 음악 듣는 것을 좋아해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me gusta escuchar música.",
+                  "Me gusta cocinar.",
+                  "Me gusta ver películas."
+                ],
+                "respuesta": "Me gusta escuchar música."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Elige la forma correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "영화 보는 것을 좋아해요.",
+                  "영화 보을 것을 좋아해요.",
+                  "영화 봐 것을 좋아해요."
+                ],
+                "respuesta": "영화 보는 것을 좋아해요."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 것?",
+                "tipo": "elegir",
+                "opciones": ["Cosa o hecho.", "Persona.", "Lugar."],
+                "respuesta": "Cosa o hecho."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Para decir que te gusta el café dices:",
+                "tipo": "elegir",
+                "opciones": ["커피를 좋아해요.", "커피를 싫어해요.", "커피를 마셔요."],
+                "respuesta": "커피를 좋아해요.",
+                "explicacion": "Recicla la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

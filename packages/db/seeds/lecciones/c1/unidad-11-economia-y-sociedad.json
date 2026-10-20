@@ -583,6 +583,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "economia-y-sociedad-prueba",
+      "titulo": "Prueba de la unidad: Economía y sociedad",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 조사 결과를 토대로 보고서를 작성했습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Redacté el informe con base en los resultados de la encuesta.",
+                  "Redacté el informe sin datos.",
+                  "La encuesta se hizo después del informe."
+                ],
+                "respuesta": "Redacté el informe con base en los resultados de la encuesta.",
+                "explicacion": "Reciclaje: -을 토대로."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "그 말이 맞기는 해요. 다만 예외가 많습니다.",
+                  "그 말이 맞기 해요. 다만 예외가 많습니다.",
+                  "그 말이 맞기는 하요. 다만 예외가 많습니다."
+                ],
+                "respuesta": "그 말이 맞기는 해요. 다만 예외가 많습니다.",
+                "explicacion": "La forma es -기는 하다; 해요 es la conjugación de 하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa brecha?",
+                "tipo": "elegir",
+                "opciones": ["격차", "물가", "체감"],
+                "respuesta": "격차",
+                "explicacion": "격차 es brecha; 물가 son los precios."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 경제가 좋아지기는 했습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Sí, la economía mejoró (aunque con matices).",
+                  "La economía no mejoró nada.",
+                  "La economía empeoró."
+                ],
+                "respuesta": "Sí, la economía mejoró (aunque con matices).",
+                "explicacion": "Reciclaje: -기는 하다 concede parcialmente."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa garantizar?",
+                "tipo": "elegir",
+                "opciones": ["보장하다", "참가하다", "존중하다"],
+                "respuesta": "보장하다",
+                "explicacion": "보장하다 es garantizar; 참가하다 es participar."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

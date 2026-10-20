@@ -579,6 +579,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "cine-y-moda-prueba",
+      "titulo": "Prueba de la unidad: Cine, dramas y moda",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 장면 하나를 만드는 데에 시간이 오래 걸려요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hacer una sola escena lleva mucho tiempo.",
+                  "Hacer una escena es rapidísimo.",
+                  "No hay ninguna escena."
+                ],
+                "respuesta": "Hacer una sola escena lleva mucho tiempo.",
+                "explicacion": "-는 데에 indica el proceso."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "의상을 고르는 데에 많은 비용이 들어요.",
+                  "의상을 고르는 데에가 많은 비용이 들어요.",
+                  "의상을 고르는 데에를 많은 비용이 들어요."
+                ],
+                "respuesta": "의상을 고르는 데에 많은 비용이 들어요.",
+                "explicacion": "데에 no lleva partícula adicional."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 드라마를 연출하는 데에 가장 중요한 것은 디테일이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Lo más importante al dirigir un drama es el detalle.",
+                  "El detalle no importa al dirigir.",
+                  "Dirigir un drama es muy fácil."
+                ],
+                "respuesta": "Lo más importante al dirigir un drama es el detalle.",
+                "explicacion": "연출하는 데에 sitúa el ámbito de la dirección."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 요리를 계속 하다 보면 솜씨가 늘어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                  "Si cocinas una vez, ya eres experto.",
+                  "Aunque cocines mucho, no mejorarás."
+                ],
+                "respuesta": "Si sigues cocinando, con el tiempo tu habilidad mejora.",
+                "explicacion": "Repaso de -다 보면: resultado gradual."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 그 배우는 인기가 많으면서도 겸손해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ese actor es popular y aun así humilde.",
+                  "Ese actor es popular porque es humilde.",
+                  "Ese actor no es popular ni humilde."
+                ],
+                "respuesta": "Ese actor es popular y aun así humilde.",
+                "explicacion": "-면서도 expresa concesión."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 겉모습은 화려하면서도 실제 생활은 단순해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Su apariencia es llamativa, pero su vida real es sencilla.",
+                  "Su apariencia y su vida son igual de llamativas.",
+                  "No tiene vida social."
+                ],
+                "respuesta": "Su apariencia es llamativa, pero su vida real es sencilla.",
+                "explicacion": "-면서도 presenta dos lados contrastantes."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 의상을 고르는 데에 많은 비용이 들어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Elegir el vestuario cuesta mucho dinero.",
+                  "El vestuario no cuesta nada.",
+                  "No hay vestuario."
+                ],
+                "respuesta": "Elegir el vestuario cuesta mucho dinero.",
+                "explicacion": "Repaso de -는 데에: proceso o ámbito."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -579,6 +579,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "ritos-de-paso-prueba",
+      "titulo": "Prueba de la unidad: Ritos de paso",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 재개발로 인해 오래된 시장이 사라졌습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Debido a la reurbanización, el mercado antiguo desapareció.",
+                  "Lejos de desaparecer, el mercado creció.",
+                  "El mercado desapareció sin causa."
+                ],
+                "respuesta": "Debido a la reurbanización, el mercado antiguo desapareció.",
+                "explicacion": "Reciclaje: (으)로 인해."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "예식장이 화려하기는커녕 아주 소박했습니다.",
+                  "예식장이 화려하커녕 아주 소박했습니다.",
+                  "예식장이 화려하기는커녕 아주 소박하습니다."
+                ],
+                "respuesta": "예식장이 화려하기는커녕 아주 소박했습니다.",
+                "explicacion": "La forma correcta lleva 는: -기는커녕."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa salón de bodas?",
+                "tipo": "elegir",
+                "opciones": ["예식장", "축하", "비난"],
+                "respuesta": "예식장",
+                "explicacion": "예식장 es salón de bodas; 축하 es felicitación."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 도와주기는커녕 오히려 비난했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Lejos de ayudarme, más bien me criticó.",
+                  "Me ayudó y luego me criticó.",
+                  "No me ayudó porque no podía."
+                ],
+                "respuesta": "Lejos de ayudarme, más bien me criticó.",
+                "explicacion": "Reciclaje: -기는커녕."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa quedarse afónico?",
+                "tipo": "elegir",
+                "opciones": ["목이 쉬다", "감동하다", "졸업하다"],
+                "respuesta": "목이 쉬다",
+                "explicacion": "목이 쉬다 es quedarse afónico."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -587,6 +587,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "servicios-publicos-prueba",
+      "titulo": "Prueba de la unidad: Uso de servicios públicos",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 안내에 쓰인 대로 서류를 준비했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Preparé los documentos tal como indicaba el aviso.",
+                  "Preparé los documentos al azar.",
+                  "No preparé ningún documento."
+                ],
+                "respuesta": "Preparé los documentos tal como indicaba el aviso.",
+                "explicacion": "-는 대로 indica conformidad con una indicación."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "안내에 쓰인 대로 서류를 준비했어요.",
+                  "안내에 쓰인 대로로 서류를 준비했어요.",
+                  "안내에 쓰인 대로가 서류를 준비했어요."
+                ],
+                "respuesta": "안내에 쓰인 대로 서류를 준비했어요.",
+                "explicacion": "대로 no lleva otra partícula."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 도착하는 대로 연락드릴게요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Le avisaré en cuanto llegue.",
+                  "Le avisé antes de llegar.",
+                  "No le avisaré aunque llegue."
+                ],
+                "respuesta": "Le avisaré en cuanto llegue.",
+                "explicacion": "도착하는 대로 indica inmediatez."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 서류가 부족할 뻔했지만 미리 확인해서 괜찮았어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Casi faltaron documentos, pero los revisé antes y no hubo problema.",
+                  "Faltaron documentos y no pude hacer el trámite.",
+                  "No hacía falta ningún documento."
+                ],
+                "respuesta": "Casi faltaron documentos, pero los revisé antes y no hubo problema.",
+                "explicacion": "Repaso de -(으)ㄹ 뻔하다: algo que casi ocurre."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 지하철이 고장 나는 통에 회의에 늦었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Por culpa de que el metro se averió, llegué tarde a la reunión.",
+                  "Llegué temprano porque el metro funcionaba bien.",
+                  "No había ninguna reunión."
+                ],
+                "respuesta": "Por culpa de que el metro se averió, llegué tarde a la reunión.",
+                "explicacion": "-는 통에 introduce una causa negativa."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 갑자기 비가 쏟아지는 통에 행사가 취소됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Por culpa de que de repente cayó un aguacero, se canceló el evento.",
+                  "El evento se canceló porque hacía sol.",
+                  "El evento siguió aunque llovió."
+                ],
+                "respuesta": "Por culpa de que de repente cayó un aguacero, se canceló el evento.",
+                "explicacion": "-는 통에 conecta la causa con una consecuencia negativa."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 안내에 쓰인 대로 서류를 준비했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Preparé los documentos tal como indicaba el aviso.",
+                  "Preparé los documentos sin leer el aviso.",
+                  "No preparé los documentos."
+                ],
+                "respuesta": "Preparé los documentos tal como indicaba el aviso.",
+                "explicacion": "Repaso de -는 대로: conformidad con lo indicado."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

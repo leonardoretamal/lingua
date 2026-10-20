@@ -474,6 +474,82 @@
           }
         }
       ]
+    },
+    {
+      "slug": "vocales-derivadas-prueba",
+      "titulo": "Prueba de la unidad: Vocales derivadas y diptongos",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué vocal suena ya?",
+                "tipo": "elegir",
+                "opciones": ["ㅑ", "ㅏ", "ㅕ"],
+                "respuesta": "ㅑ",
+                "explicacion": "ㅑ es ㅏ con y delante."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué vocal suena yu?",
+                "tipo": "elegir",
+                "opciones": ["ㅜ", "ㅠ", "ㅛ"],
+                "respuesta": "ㅠ",
+                "explicacion": "ㅠ es ㅜ con y delante."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué vocal suena e?",
+                "tipo": "elegir",
+                "opciones": ["ㅔ", "ㅐ", "ㅕ"],
+                "respuesta": "ㅔ",
+                "explicacion": "ㅔ suena e."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué vocal suena ye?",
+                "tipo": "elegir",
+                "opciones": ["ㅔ", "ㅖ", "ㅒ"],
+                "respuesta": "ㅖ",
+                "explicacion": "ㅖ es ㅔ con y delante."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué diptongo suena wa?",
+                "tipo": "elegir",
+                "opciones": ["ㅘ", "ㅝ", "ㅟ"],
+                "respuesta": "ㅘ",
+                "explicacion": "ㅘ es ㅗ más ㅏ."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué diptongo suena wi?",
+                "tipo": "elegir",
+                "opciones": ["ㅢ", "ㅟ", "ㅘ"],
+                "respuesta": "ㅟ",
+                "explicacion": "ㅟ es ㅜ más ㅣ."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Cómo se lee 와?",
+                "tipo": "elegir",
+                "opciones": ["wa", "wo", "wi"],
+                "respuesta": "wa",
+                "explicacion": "ㅇ es muda y ㅘ suena wa."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

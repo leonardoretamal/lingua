@@ -1036,6 +1036,84 @@
           "orden": 12
         }
       ]
+    },
+    {
+      "slug": "saludos-prueba",
+      "titulo": "Prueba de la unidad: Saludos",
+      "dificultad": 2,
+      "orden": 8,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué dices al entrar a una tienda?",
+                "tipo": "elegir",
+                "opciones": ["안녕하세요.", "안녕히 계세요.", "내일 봐요."],
+                "respuesta": "안녕하세요."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué dices a alguien que se queda cuando tú te vas?",
+                "tipo": "elegir",
+                "opciones": ["안녕히 계세요.", "안녕히 가세요.", "안녕하세요."],
+                "respuesta": "안녕히 계세요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 또 봐요?",
+                "tipo": "elegir",
+                "opciones": ["Nos vemos otra vez.", "Hola.", "Adiós."],
+                "respuesta": "Nos vemos otra vez."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Después de recibir ayuda, ¿qué dices?",
+                "tipo": "elegir",
+                "opciones": ["감사합니다.", "안녕히 계세요.", "내일 봐요."],
+                "respuesta": "감사합니다.",
+                "explicacion": "Recicla la unidad anterior."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 학생이에요?",
+                "tipo": "elegir",
+                "opciones": ["Soy estudiante.", "Soy Leo.", "¿Cómo te llamas?"],
+                "respuesta": "Soy estudiante."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Elige la forma correcta: 저는 레오___.",
+                "tipo": "elegir",
+                "opciones": ["예요", "이에요", "뭐예요"],
+                "respuesta": "예요"
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Cómo preguntas el nombre?",
+                "tipo": "elegir",
+                "opciones": ["이름이 뭐예요?", "저는 학생이에요.", "안녕하세요."],
+                "respuesta": "이름이 뭐예요?"
+              },
+              {
+                "id": "q8",
+                "enunciado": "Al despedirte para mañana, ¿qué dices?",
+                "tipo": "elegir",
+                "opciones": ["내일 봐요.", "안녕하세요.", "이름이 뭐예요?"],
+                "respuesta": "내일 봐요.",
+                "explicacion": "Recicla la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

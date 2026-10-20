@@ -478,6 +478,90 @@
           }
         }
       ]
+    },
+    {
+      "slug": "consonantes-basicas-prueba",
+      "titulo": "Prueba de la unidad: Las consonantes básicas",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué consonante suena como la n?",
+                "tipo": "elegir",
+                "opciones": ["ㄴ", "ㄷ", "ㄹ"],
+                "respuesta": "ㄴ",
+                "explicacion": "ㄴ suena n."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué consonante suena entre r y l?",
+                "tipo": "elegir",
+                "opciones": ["ㄹ", "ㄱ", "ㄴ"],
+                "respuesta": "ㄹ",
+                "explicacion": "ㄹ es el sonido líquido del coreano."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué consonante suena como la m?",
+                "tipo": "elegir",
+                "opciones": ["ㅁ", "ㅂ", "ㅅ"],
+                "respuesta": "ㅁ",
+                "explicacion": "ㅁ cierra los labios y suena m."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué consonante suena como la s?",
+                "tipo": "elegir",
+                "opciones": ["ㅅ", "ㅁ", "ㅂ"],
+                "respuesta": "ㅅ",
+                "explicacion": "ㅅ suena s."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué sílaba se lee ba?",
+                "tipo": "elegir",
+                "opciones": ["바", "마", "사"],
+                "respuesta": "바",
+                "explicacion": "ㅂ más ㅏ forman 바."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué consonante suena como la j?",
+                "tipo": "elegir",
+                "opciones": ["ㅈ", "ㅅ", "ㄷ"],
+                "respuesta": "ㅈ",
+                "explicacion": "ㅈ suena j."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Cómo se lee 자?",
+                "tipo": "elegir",
+                "opciones": ["ja", "sa", "da"],
+                "respuesta": "ja",
+                "explicacion": "ㅈ más ㅏ se lee ja."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Cómo se lee 다?",
+                "tipo": "elegir",
+                "opciones": ["da", "na", "ra"],
+                "respuesta": "da",
+                "explicacion": "ㄷ más ㅏ se lee da."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

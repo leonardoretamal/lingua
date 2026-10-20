@@ -608,7 +608,7 @@ export async function registrarLeccionCompletada(
       usuarioId,
       calificables.map((ejercicio) => ({ id: ejercicio.id, lessonId: leccion.id })),
       puntajePorId,
-      leccion.tipo === 'prueba-nivel' ? 'prueba' : 'leccion',
+      leccion.tipo === 'prueba-nivel' || leccion.tipo === 'prueba-unidad' ? 'prueba' : 'leccion',
     )
     const logros = await evaluarLogros(tx, usuarioId)
 

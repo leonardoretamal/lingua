@@ -551,6 +551,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "tareas-de-casa-prueba",
+      "titulo": "Prueba de la unidad: Tareas de casa",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 지금 청소하고 있어요?",
+                "tipo": "elegir",
+                "opciones": ["Ahora estoy limpiando.", "Ya limpié.", "Voy a limpiar."],
+                "respuesta": "Ahora estoy limpiando.",
+                "explicacion": "-고 있다 indica acción en curso."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "지금 청소하고 있어요.",
+                  "지금 청소해 있어요.",
+                  "지금 청소하 하고 있어요."
+                ],
+                "respuesta": "지금 청소하고 있어요.",
+                "explicacion": "-고 있다 se une a la raíz limpia."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 동생은 빨래하고 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mi hermano está lavando la ropa.",
+                  "Mi hermano lavó la ropa.",
+                  "Mi hermano va a lavar la ropa."
+                ],
+                "respuesta": "Mi hermano está lavando la ropa.",
+                "explicacion": "빨래하고 있어요 = está lavando."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 청소하기가 힘들어요?",
+                "tipo": "elegir",
+                "opciones": ["Limpiar es duro.", "Limpiar es fácil.", "Estoy limpiando."],
+                "respuesta": "Limpiar es duro.",
+                "explicacion": "-기가 힘들다 = cuesta hacer algo."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 같이 하면 힘들지 않아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si lo hacemos juntos, no es duro.",
+                  "Si lo hacemos juntos, es más duro.",
+                  "No quiero hacerlo."
+                ],
+                "respuesta": "Si lo hacemos juntos, no es duro.",
+                "explicacion": "힘들지 않다 = no es duro."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

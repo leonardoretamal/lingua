@@ -62,6 +62,7 @@ export interface NodoLeccion {
   duracionMinutos: number
   estado: EstadoLeccion
   esPruebaNivel: boolean
+  esPruebaUnidad: boolean
   esGramatica: boolean
   esChat: boolean
   esLlamada: boolean
@@ -395,6 +396,7 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
           duracionMinutos: leccion.duracionMinutos,
           estado,
           esPruebaNivel: esPrueba,
+          esPruebaUnidad: leccion.tipo === 'prueba-unidad',
           esGramatica: leccion.tipo === 'gramatica',
           esChat: leccion.tipo === 'chat',
           esLlamada: leccion.tipo === 'llamada',

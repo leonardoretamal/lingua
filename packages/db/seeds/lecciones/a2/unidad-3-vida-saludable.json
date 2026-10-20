@@ -493,6 +493,114 @@
           }
         }
       ]
+    },
+    {
+      "slug": "vida-saludable-prueba",
+      "titulo": "Prueba de la unidad: Vida saludable",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué forma indica simultaneidad?",
+                "tipo": "elegir",
+                "opciones": ["-(으)면서", "-고", "-지만"],
+                "respuesta": "-(으)면서",
+                "explicacion": "-(으)면서 une dos acciones a la vez."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 텔레비전을 보면서 밥을 먹어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como mientras veo televisión.",
+                  "Veo televisión después de comer.",
+                  "Como y luego veo televisión."
+                ],
+                "respuesta": "Como mientras veo televisión.",
+                "explicacion": "Las dos acciones son simultáneas."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 걸으면서 전화해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hablo por teléfono mientras camino.",
+                  "Camino y luego hablo por teléfono.",
+                  "No hablo por teléfono mientras camino."
+                ],
+                "respuesta": "Hablo por teléfono mientras camino.",
+                "explicacion": "걸으면서 indica la acción simultánea."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"No puedo comer comida picante\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "매운 음식을 먹지 못해요.",
+                  "매운 음식을 먹지 않아요.",
+                  "매운 음식을 먹고 싶어요."
+                ],
+                "respuesta": "매운 음식을 먹지 못해요.",
+                "explicacion": "-지 못하다 expresa incapacidad."
+              },
+              {
+                "id": "q5",
+                "enunciado": "Con un adjetivo, ¿qué forma se usa antes de 것 같다?",
+                "tipo": "elegir",
+                "opciones": ["-(으)ㄴ 것 같다", "-는 것 같다", "인 것 같다"],
+                "respuesta": "-(으)ㄴ 것 같다",
+                "explicacion": "Con adjetivo se usa -(으)ㄴ 것 같다."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 그 사람은 학생인 것 같아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Parece que esa persona es estudiante.",
+                  "Esa persona es estudiante.",
+                  "Parece que esa persona es profesora."
+                ],
+                "respuesta": "Parece que esa persona es estudiante.",
+                "explicacion": "인 것 같아요 expresa suposición."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 오늘은 추운 것 같아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Parece que hoy hace frío.",
+                  "Hoy hace frío.",
+                  "Parece que hoy hace calor."
+                ],
+                "respuesta": "Parece que hoy hace frío.",
+                "explicacion": "추운 것 같아요 expresa una impresión."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 음악을 들으면서 운동해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hago ejercicio mientras escucho música.",
+                  "Escucho música después de hacer ejercicio.",
+                  "Hago ejercicio y luego escucho música."
+                ],
+                "respuesta": "Hago ejercicio mientras escucho música.",
+                "explicacion": "-(으)면서 indica simultaneidad."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

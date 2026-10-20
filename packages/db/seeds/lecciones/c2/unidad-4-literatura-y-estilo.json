@@ -574,6 +574,78 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "literatura-y-estilo-prueba",
+      "titulo": "Prueba de la unidad: Literatura y estilo",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué valor aporta -(으)리라?",
+                "tipo": "elegir",
+                "opciones": ["Un futuro solemne y literario", "Una orden cotidiana", "Una duda"],
+                "respuesta": "Un futuro solemne y literario",
+                "explicacion": "No se usa en una charla informal."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 여운?",
+                "tipo": "elegir",
+                "opciones": ["Resonancia que queda", "Ruido fuerte", "Final abrupto"],
+                "respuesta": "Resonancia que queda",
+                "explicacion": "Es lo que el texto deja después de leerse."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué es el 화자?",
+                "tipo": "elegir",
+                "opciones": ["La voz que narra", "El lector", "El autor real siempre"],
+                "respuesta": "La voz que narra",
+                "explicacion": "No siempre coincide con el autor."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué es la 도치?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Alterar el orden de la frase",
+                  "Repetir una palabra",
+                  "Omitir el verbo"
+                ],
+                "respuesta": "Alterar el orden de la frase",
+                "explicacion": "Busca énfasis, ritmo o suspenso."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué efecto crea la repetición?",
+                "tipo": "elegir",
+                "opciones": ["Refuerza el tono", "Elimina el sentido", "Acorta la frase"],
+                "respuesta": "Refuerza el tono",
+                "explicacion": "조용했다. 정말로 조용했다."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 생략?",
+                "tipo": "elegir",
+                "opciones": ["Elipsis", "Inversión", "Contraste"],
+                "respuesta": "Elipsis",
+                "explicacion": "Se omite un elemento que el contexto recupera."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -583,6 +583,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "cambios-en-el-ocio-prueba",
+      "titulo": "Prueba de la unidad: Cambios en el ocio",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 사람들이 취미를 잃어버렸을 리가 없어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No puede ser que la gente haya perdido sus aficiones.",
+                  "La gente perdió sus aficiones.",
+                  "La gente quiere perder sus aficiones."
+                ],
+                "respuesta": "No puede ser que la gente haya perdido sus aficiones.",
+                "explicacion": "La regla expresa que el hablante rechaza esa posibilidad."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "독서실에 자리가 없을 리가 없어요.",
+                  "독서실에 자리가 없을 리가 있어요.",
+                  "독서실에 자리가 없으리가 없어요."
+                ],
+                "respuesta": "독서실에 자리가 없을 리가 없어요.",
+                "explicacion": "리가 없다 es la forma fija; con 리가 있다 cambia el significado."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa hábito?",
+                "tipo": "elegir",
+                "opciones": ["습관", "여가", "독서"],
+                "respuesta": "습관",
+                "explicacion": "습관 es hábito; 여가 es tiempo libre y 독서 es lectura."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 사람들이 책을 전혀 읽지 않을 리가 없습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No puede ser que la gente no lea nada.",
+                  "Por lo visto la gente no lee.",
+                  "La gente dejó de leer."
+                ],
+                "respuesta": "No puede ser que la gente no lea nada.",
+                "explicacion": "Reciclaje de la lección anterior: -(으)ㄹ 리가 없다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa hacer fila?",
+                "tipo": "elegir",
+                "opciones": ["줄을 서다", "붐비다", "쉬다"],
+                "respuesta": "줄을 서다",
+                "explicacion": "줄을 서다 es hacer fila; 붐비다 es estar lleno."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

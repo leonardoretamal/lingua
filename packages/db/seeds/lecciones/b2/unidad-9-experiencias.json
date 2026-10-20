@@ -595,6 +595,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "experiencias-prueba",
+      "titulo": "Prueba de la unidad: Experiencias",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이 전시는 꼭 볼 만해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Vale la pena ver esta exposición.",
+                  "No vale la pena ver esta exposición.",
+                  "Ya vi esta exposición."
+                ],
+                "respuesta": "Vale la pena ver esta exposición.",
+                "explicacion": "-(으)ㄹ 만하다 expresa merecimiento."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "그 여행지는 풍경이 아름다워서 갈 만해요.",
+                  "그 여행지는 풍경이 아름다워서 가을 만해요.",
+                  "그 여행지는 풍경이 아름다워서 갈 만해요가."
+                ],
+                "respuesta": "그 여행지는 풍경이 아름다워서 갈 만해요.",
+                "explicacion": "가다 termina en vocal y toma -ㄹ 만하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 이 경험은 충분히 해 볼 만해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Vale la pena vivir esta experiencia.",
+                  "No vale la pena vivir esta experiencia.",
+                  "Ya viví esta experiencia."
+                ],
+                "respuesta": "Vale la pena vivir esta experiencia.",
+                "explicacion": "해 볼 만해요 indica que merece la pena intentarlo."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 고객으로서 환불을 요구할 권리가 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como cliente, tengo derecho a exigir un reembolso.",
+                  "Como cliente, no puedo pedir un reembolso.",
+                  "El cliente ya recibió el reembolso."
+                ],
+                "respuesta": "Como cliente, tengo derecho a exigir un reembolso.",
+                "explicacion": "Repaso de (으)로서: rol desde el que se actúa."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 맛있다더니 정말 줄이 길었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decían que era delicioso, y de verdad la fila era larga.",
+                  "Decían que era delicioso, pero no había fila.",
+                  "No me gustó y no había fila."
+                ],
+                "respuesta": "Decían que era delicioso, y de verdad la fila era larga.",
+                "explicacion": "-다더니 retoma lo que se decía."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 인기 있다더니 생각보다 조용했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decían que era popular, pero estaba más tranquilo de lo que pensaba.",
+                  "Era popular y estaba lleno de gente.",
+                  "No era popular y estaba vacío."
+                ],
+                "respuesta": "Decían que era popular, pero estaba más tranquilo de lo que pensaba.",
+                "explicacion": "생각보다 marca la diferencia con la expectativa."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 이 전시는 꼭 볼 만해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Vale la pena ver esta exposición.",
+                  "No vale la pena ver esta exposición.",
+                  "Ya vi esta exposición."
+                ],
+                "respuesta": "Vale la pena ver esta exposición.",
+                "explicacion": "Repaso de -(으)ㄹ 만하다: merecimiento."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

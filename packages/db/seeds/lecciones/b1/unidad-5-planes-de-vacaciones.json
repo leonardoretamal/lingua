@@ -571,6 +571,82 @@
           }
         }
       ]
+    },
+    {
+      "slug": "planes-de-vacaciones-prueba",
+      "titulo": "Prueba de la unidad: Planes de vacaciones",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 일주일 동안 여행했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Viajé durante una semana.",
+                  "Viajé hace una semana.",
+                  "Viajaré en una semana."
+                ],
+                "respuesta": "Viajé durante una semana.",
+                "explicacion": "동안 marca duración."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "일주일 동안 여행했어요.",
+                  "일주일를 동안 여행했어요.",
+                  "일주일이 동안 여행했어요."
+                ],
+                "respuesta": "일주일 동안 여행했어요.",
+                "explicacion": "동안 se une al periodo sin partícula."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 휴가 동안 집에서 쉬었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Durante las vacaciones descansé en casa.",
+                  "Antes de las vacaciones descansé en casa.",
+                  "Después de las vacaciones descansé en casa."
+                ],
+                "respuesta": "Durante las vacaciones descansé en casa.",
+                "explicacion": "동안 = durante."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 내일 떠나기로 했어요?",
+                "tipo": "elegir",
+                "opciones": ["Decidimos salir mañana.", "Salimos ayer.", "No queremos salir."],
+                "respuesta": "Decidimos salir mañana.",
+                "explicacion": "-기로 하다 marca la decisión."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 숙소를 미리 예약하기로 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decidimos reservar el alojamiento con antelación.",
+                  "Decidimos cancelar el alojamiento.",
+                  "El alojamiento es muy caro."
+                ],
+                "respuesta": "Decidimos reservar el alojamiento con antelación.",
+                "explicacion": "예약하기로 했어요 = decidimos reservar."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

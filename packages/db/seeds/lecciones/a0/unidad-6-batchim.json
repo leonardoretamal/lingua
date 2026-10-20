@@ -494,6 +494,90 @@
           }
         }
       ]
+    },
+    {
+      "slug": "batchim-prueba",
+      "titulo": "Prueba de la unidad: El batchim",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Cómo se lee 밥?",
+                "tipo": "elegir",
+                "opciones": ["bap", "bat", "ban"],
+                "respuesta": "bap",
+                "explicacion": "El batchim ㅂ cierra los labios."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Cómo se lee 강?",
+                "tipo": "elegir",
+                "opciones": ["gang", "gan", "gam"],
+                "respuesta": "gang",
+                "explicacion": "El batchim ㅇ suena ng."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa agua?",
+                "tipo": "elegir",
+                "opciones": ["물", "밥", "국"],
+                "respuesta": "물",
+                "explicacion": "물 es agua, con batchim ㄹ."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 옷?",
+                "tipo": "elegir",
+                "opciones": ["Ropa", "Flor", "Sopa"],
+                "respuesta": "Ropa",
+                "explicacion": "옷 es ropa."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 김치?",
+                "tipo": "elegir",
+                "opciones": ["Kimchi", "Sopa", "Arroz"],
+                "respuesta": "Kimchi",
+                "explicacion": "김치 es kimchi."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 닭?",
+                "tipo": "elegir",
+                "opciones": ["Gallina", "Precio", "Tierra"],
+                "respuesta": "Gallina",
+                "explicacion": "닭 es gallina."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 값?",
+                "tipo": "elegir",
+                "opciones": ["Precio", "Vida", "Flor"],
+                "respuesta": "Precio",
+                "explicacion": "값 es precio."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Qué significa 넓다?",
+                "tipo": "elegir",
+                "opciones": ["Ancha", "Gallina", "Precio"],
+                "respuesta": "Ancha",
+                "explicacion": "넓다 significa ancha."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

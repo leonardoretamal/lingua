@@ -567,6 +567,86 @@
           }
         }
       ]
+    },
+    {
+      "slug": "habitos-y-salud-prueba",
+      "titulo": "Prueba de la unidad: Hábitos y salud",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 주말마다 친구를 만나요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cada fin de semana me reúno con un amigo.",
+                  "Me reuní con un amigo una vez.",
+                  "No me reúno con amigos."
+                ],
+                "respuesta": "Cada fin de semana me reúno con un amigo.",
+                "explicacion": "마다 = cada."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "사람마다 좋아하는 음식이 달라요.",
+                  "사람에 마다 좋아하는 음식이 달라요.",
+                  "사람마다가 좋아하는 음식이 달라요."
+                ],
+                "respuesta": "사람마다 좋아하는 음식이 달라요.",
+                "explicacion": "마다 se une sin partícula."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 매달 새로운 운동을 배워요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cada mes aprendo un ejercicio nuevo.",
+                  "Una vez aprendí un ejercicio.",
+                  "No aprendo ejercicios."
+                ],
+                "respuesta": "Cada mes aprendo un ejercicio nuevo.",
+                "explicacion": "매달 = cada mes."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 자기 전에 책을 읽어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Antes de dormir, leo un libro.",
+                  "Después de dormir, leo un libro.",
+                  "No leo libros."
+                ],
+                "respuesta": "Antes de dormir, leo un libro.",
+                "explicacion": "-기 전에 = antes de."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 운동하기 전에 준비 운동을 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Antes de hacer ejercicio, caliento.",
+                  "Después de hacer ejercicio, caliento.",
+                  "No hago ejercicio."
+                ],
+                "respuesta": "Antes de hacer ejercicio, caliento.",
+                "explicacion": "운동하기 전에 = antes de hacer ejercicio."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -594,6 +594,86 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "discurso-academico-prueba",
+      "titulo": "Prueba de la unidad: Discurso académico",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué función cumple 따라서?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Introducir una consecuencia",
+                  "Introducir un contraste",
+                  "Resumir una cita"
+                ],
+                "respuesta": "Introducir una consecuencia",
+                "explicacion": "Equivale a por lo tanto."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué añade 나아가?",
+                "tipo": "elegir",
+                "opciones": ["Un paso de mayor alcance", "Una negación", "Una duda"],
+                "respuesta": "Un paso de mayor alcance",
+                "explicacion": "Amplía la argumentación."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué diferencia hay entre -면서 y -반면에?",
+                "tipo": "elegir",
+                "opciones": [
+                  "-면서 es simultaneidad y -반면에 es contraste",
+                  "Son idénticos",
+                  "-면서 es pasado"
+                ],
+                "respuesta": "-면서 es simultaneidad y -반면에 es contraste",
+                "explicacion": "No se usa 반면에 para acciones simultáneas."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué palabra sugiere mayor persistencia?",
+                "tipo": "elegir",
+                "opciones": ["여파", "영향", "생각"],
+                "respuesta": "여파",
+                "explicacion": "여파 añade onda y duración."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué implica 역설하다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Defender una tesis con insistencia",
+                  "Negar sin argumentos",
+                  "Repetir una frase"
+                ],
+                "respuesta": "Defender una tesis con insistencia",
+                "explicacion": "No es solo decir, sino sostener."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué verbo es más crítico?",
+                "tipo": "elegir",
+                "opciones": ["간과하다", "놓치다", "보하다"],
+                "respuesta": "간과하다",
+                "explicacion": "Implica omitir algo que debía atenderse."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

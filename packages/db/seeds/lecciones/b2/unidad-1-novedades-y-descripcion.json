@@ -571,6 +571,106 @@
           }
         }
       ]
+    },
+    {
+      "slug": "novedades-y-descripcion-prueba",
+      "titulo": "Prueba de la unidad: Novedades y descripción",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 요즘 어떻게 지내요?",
+                "tipo": "elegir",
+                "opciones": ["¿Cómo te va estos días?", "¿Dónde vives?", "¿Qué hora es?"],
+                "respuesta": "¿Cómo te va estos días?",
+                "explicacion": "지내다 se usa para preguntar cómo está alguien."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "음악을 들으면서 운동해요.",
+                  "음악을 듣으면서 운동해요.",
+                  "음악을 들면서 운동해요."
+                ],
+                "respuesta": "음악을 들으면서 운동해요.",
+                "explicacion": "듣다 cambia a 들으면서."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 서로 바쁘지만 연락을 자주 해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque ambos están ocupados, se mantienen en contacto con frecuencia.",
+                  "No se hablan porque están ocupados.",
+                  "Tienen mucho tiempo libre."
+                ],
+                "respuesta": "Aunque ambos están ocupados, se mantienen en contacto con frecuencia.",
+                "explicacion": "El contraste lo marca -지만."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 일이 많아서 바빠요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Tengo mucho trabajo, así que estoy ocupado.",
+                  "Tengo trabajo, pero no estoy ocupado.",
+                  "No tengo trabajo."
+                ],
+                "respuesta": "Tengo mucho trabajo, así que estoy ocupado.",
+                "explicacion": "Repaso de B1: -아/어서 indica causa."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 그 사람은 항상 밝게 웃어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esa persona siempre sonríe de forma alegre.",
+                  "Esa persona siempre está enojada.",
+                  "Esa persona nunca sonríe."
+                ],
+                "respuesta": "Esa persona siempre sonríe de forma alegre.",
+                "explicacion": "밝게 describe la manera de sonreír."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 목소리가 부드럽게 들려요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Su voz suena suave.",
+                  "Su voz suena muy fuerte.",
+                  "No se oye su voz."
+                ],
+                "respuesta": "Su voz suena suave.",
+                "explicacion": "부드럽게 describe cómo se percibe la voz."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 점심시간에 우리와 걸으면서 이야기를 나눠요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A la hora del almuerzo conversamos mientras caminamos con el equipo.",
+                  "A la hora del almuerzo caminamos en silencio.",
+                  "A la hora del almuerzo no hablamos."
+                ],
+                "respuesta": "A la hora del almuerzo conversamos mientras caminamos con el equipo.",
+                "explicacion": "Repaso de -(으)면서: dos acciones simultáneas."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

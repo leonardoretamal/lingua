@@ -495,6 +495,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "mi-espacio-prueba",
+      "titulo": "Prueba de la unidad: Mi espacio",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué forma se usa con un adjetivo para dar contexto?",
+                "tipo": "elegir",
+                "opciones": ["-(으)ㄴ데", "-는데", "-고"],
+                "respuesta": "-(으)ㄴ데",
+                "explicacion": "Con adjetivo se usa -(으)ㄴ데."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 지금 바쁜데 나중에 전화해 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ahora estoy ocupado, llámame más tarde.",
+                  "Ahora estoy libre, llámame.",
+                  "Ahora trabajo y luego llamo."
+                ],
+                "respuesta": "Ahora estoy ocupado, llámame más tarde.",
+                "explicacion": "바쁜데 da el contexto."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 한국 음식은 매운데 맛있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La comida coreana es picante pero rica.",
+                  "La comida coreana no es picante.",
+                  "La comida coreana es rica y barata."
+                ],
+                "respuesta": "La comida coreana es picante pero rica.",
+                "explicacion": "매운데 presenta el contraste."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 날마다 한국어를 공부해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estudio coreano todos los días.",
+                  "Estudio coreano cada fin de semana.",
+                  "No estudio coreano."
+                ],
+                "respuesta": "Estudio coreano todos los días.",
+                "explicacion": "날마다 significa todos los días."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué forma expresa no poder?",
+                "tipo": "elegir",
+                "opciones": ["-지 못하다", "-지 않다", "-고 싶다"],
+                "respuesta": "-지 못하다",
+                "explicacion": "못하다 indica incapacidad."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 어제 잠을 자지 못했어요?",
+                "tipo": "elegir",
+                "opciones": ["Ayer no pude dormir.", "Ayer no quise dormir.", "Ayer dormí mucho."],
+                "respuesta": "Ayer no pude dormir.",
+                "explicacion": "못했어요 indica que no pudo."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 주말에는 일하지 않아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El fin de semana no trabajo.",
+                  "El fin de semana no puedo trabajar.",
+                  "El fin de semana trabajo."
+                ],
+                "respuesta": "El fin de semana no trabajo.",
+                "explicacion": "않아요 es negación simple."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 이 집은 조용한데 좋아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esta casa es tranquila y me gusta.",
+                  "Esta casa es ruidosa y me gusta.",
+                  "Esta casa está cerca del parque."
+                ],
+                "respuesta": "Esta casa es tranquila y me gusta.",
+                "explicacion": "조용한데 da el contexto."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -504,6 +504,82 @@
           }
         }
       ]
+    },
+    {
+      "slug": "consonantes-aspiradas-tensas-prueba",
+      "titulo": "Prueba de la unidad: Consonantes aspiradas y tensas",
+      "dificultad": 4,
+      "orden": 4,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué consonante suelta aire y suena k?",
+                "tipo": "elegir",
+                "opciones": ["ㅋ", "ㄱ", "ㅌ"],
+                "respuesta": "ㅋ",
+                "explicacion": "ㅋ es una k aspirada."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué consonante suena ch con aire?",
+                "tipo": "elegir",
+                "opciones": ["ㅈ", "ㅊ", "ㅅ"],
+                "respuesta": "ㅊ",
+                "explicacion": "ㅊ es una ch aspirada."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué consonante es tensa?",
+                "tipo": "elegir",
+                "opciones": ["ㄸ", "ㄷ", "ㅌ"],
+                "respuesta": "ㄸ",
+                "explicacion": "ㄸ es la versión tensa de ㄷ."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué consonante suena como una s fuerte?",
+                "tipo": "elegir",
+                "opciones": ["ㅅ", "ㅆ", "ㅈ"],
+                "respuesta": "ㅆ",
+                "explicacion": "ㅆ es la s tensa."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Cuál de estas consonantes suelta aire?",
+                "tipo": "elegir",
+                "opciones": ["ㅋ", "ㄱ", "ㄲ"],
+                "respuesta": "ㅋ",
+                "explicacion": "ㅋ es la aspirada de su serie."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Cuál de estas consonantes es tensa?",
+                "tipo": "elegir",
+                "opciones": ["ㅃ", "ㅂ", "ㅍ"],
+                "respuesta": "ㅃ",
+                "explicacion": "ㅃ es la tensa de su serie."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué sílaba suena da?",
+                "tipo": "elegir",
+                "opciones": ["다", "타", "따"],
+                "respuesta": "다",
+                "explicacion": "ㄷ es la básica, sin aire."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -579,6 +579,118 @@
           }
         }
       ]
+    },
+    {
+      "slug": "vida-en-el-extranjero-prueba",
+      "titulo": "Prueba de la unidad: Vida en el extranjero",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국에 이사한 지 벌써 일 년이 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ya hace un año que me mudé a Corea.",
+                  "Me mudaré a Corea en un año.",
+                  "Vivo en Corea desde hace un mes."
+                ],
+                "respuesta": "Ya hace un año que me mudé a Corea.",
+                "explicacion": "-(으)ㄴ 지 marca el tiempo transcurrido."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국에 이사한 지 일 년이 됐어요.",
+                  "한국에 이사하는 지 일 년이 됐어요.",
+                  "한국에 이사하 지 일 년이 됐어요."
+                ],
+                "respuesta": "한국에 이사한 지 일 년이 됐어요.",
+                "explicacion": "La forma correcta es 이사한 지."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 가족이 그리울 때마다 친구들과 이야기해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Cada vez que extraño a mi familia, hablo con mis amigos.",
+                  "Nunca extraño a mi familia.",
+                  "Hablo con mi familia todos los días."
+                ],
+                "respuesta": "Cada vez que extraño a mi familia, hablo con mis amigos.",
+                "explicacion": "그립다 es echar de menos; 때마다 es cada vez que."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 조용하게 전화를 했어요?",
+                "tipo": "elegir",
+                "opciones": ["Llamé en voz baja.", "Llamé gritando.", "No llamé."],
+                "respuesta": "Llamé en voz baja.",
+                "explicacion": "Repaso de -게: el adverbio describe la manera."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 우연히 한국 회사에 지원하게 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Por casualidad llegué a postularme a una empresa coreana.",
+                  "Rechacé una oferta de una empresa coreana.",
+                  "Trabajo en Corea desde niño."
+                ],
+                "respuesta": "Por casualidad llegué a postularme a una empresa coreana.",
+                "explicacion": "-게 되다 describe un cambio que llega a ocurrir."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Elige la frase correcta para decir que llegaste a aprender coreano",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국어를 배우게 됐어요.",
+                  "한국어를 배우게 했어요.",
+                  "한국어를 배우게 해요."
+                ],
+                "respuesta": "한국어를 배우게 됐어요.",
+                "explicacion": "-게 됐어요 expresa el cambio propio."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 그 인연으로 지금의 친구들을 만나게 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Gracias a ese vínculo llegué a conocer a mis amigos actuales.",
+                  "Perdí el contacto con todos mis amigos.",
+                  "Conocí a mis amigos por internet."
+                ],
+                "respuesta": "Gracias a ese vínculo llegué a conocer a mis amigos actuales.",
+                "explicacion": "인연 es el vínculo que propicia un encuentro."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 여기서 일한 지 석 달 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hace tres meses que trabajo aquí.",
+                  "Trabajaré aquí tres meses.",
+                  "Dejé de trabajar aquí hace tres meses."
+                ],
+                "respuesta": "Hace tres meses que trabajo aquí.",
+                "explicacion": "Repaso de -(으)ㄴ 지: tiempo transcurrido."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

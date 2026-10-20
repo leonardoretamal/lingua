@@ -567,6 +567,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "favores-y-situaciones-prueba",
+      "titulo": "Prueba de la unidad: Favores y situaciones",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이거 좀 도와줄래요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Me ayudas con esto?",
+                  "¿Puedes hacerlo tú solo?",
+                  "No necesito ayuda."
+                ],
+                "respuesta": "¿Me ayudas con esto?",
+                "explicacion": "도와줄래요 pide un favor."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": ["창문을 열어 줄래요?", "창문을 열어 줄레요?", "창문을 열으 줄래요?"],
+                "respuesta": "창문을 열어 줄래요?",
+                "explicacion": "열다 + -어 줄래요 y 줄래요 con ㅐ."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 잠깐 기다려 줄래요?",
+                "tipo": "elegir",
+                "opciones": ["¿Me esperas un momento?", "¿Te vas ahora?", "¿Puedes venir mañana?"],
+                "respuesta": "¿Me esperas un momento?",
+                "explicacion": "기다려 줄래요 = ¿me esperas?"
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 지금 바쁜데 조금만 기다려 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estoy ocupado ahora, así que espere un momento.",
+                  "Estoy libre ahora, así que venga.",
+                  "No estoy ocupado."
+                ],
+                "respuesta": "Estoy ocupado ahora, así que espere un momento.",
+                "explicacion": "-는데 da contexto."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 어제는 아팠는데 오늘은 괜찮아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Ayer estaba enfermo, pero hoy estoy bien.",
+                  "Ayer y hoy estoy enfermo.",
+                  "Nunca estoy enfermo."
+                ],
+                "respuesta": "Ayer estaba enfermo, pero hoy estoy bien.",
+                "explicacion": "-는데 marca contraste."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

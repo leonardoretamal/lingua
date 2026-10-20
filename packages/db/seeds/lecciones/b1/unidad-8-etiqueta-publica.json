@@ -575,6 +575,86 @@
           }
         }
       ]
+    },
+    {
+      "slug": "etiqueta-publica-prueba",
+      "titulo": "Prueba de la unidad: Etiqueta pública",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 여기에서 담배를 피우면 안 돼요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No se puede fumar aquí.",
+                  "Se puede fumar aquí.",
+                  "Aquí se venden cigarrillos."
+                ],
+                "respuesta": "No se puede fumar aquí.",
+                "explicacion": "피우면 안 돼요 = no se puede fumar."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "음식을 먹으면 안 돼요.",
+                  "음식을 먹으면 안 되요.",
+                  "음식을 먹면 안 돼요."
+                ],
+                "respuesta": "음식을 먹으면 안 돼요.",
+                "explicacion": "먹다 termina en consonante: -으면 안 되다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 주차하면 안 돼요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No se puede estacionar.",
+                  "Se puede estacionar.",
+                  "Hay mucho estacionamiento."
+                ],
+                "respuesta": "No se puede estacionar.",
+                "explicacion": "주차하면 안 돼요 = no se puede estacionar."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 여기 앉아도 돼요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Puede sentarse aquí.",
+                  "No puede sentarse aquí.",
+                  "Aquí no hay asientos."
+                ],
+                "respuesta": "Puede sentarse aquí.",
+                "explicacion": "앉아도 돼요 = está permitido sentarse."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 질문해도 괜찮아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Está bien si pregunta.",
+                  "No puede preguntar.",
+                  "La pregunta es difícil."
+                ],
+                "respuesta": "Está bien si pregunta.",
+                "explicacion": "괜찮아요 también concede permiso."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -591,6 +591,86 @@
           "orden": 15
         }
       ]
+    },
+    {
+      "slug": "ciencia-tecnologia-etica-prueba",
+      "titulo": "Prueba de la unidad: Ciencia, tecnología y ética",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 실수하기 마련이다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Es natural equivocarse",
+                  "Está prohibido equivocarse",
+                  "Nadie se equivoca"
+                ],
+                "respuesta": "Es natural equivocarse",
+                "explicacion": "-기 마련이다 describe una tendencia esperable."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 편향?",
+                "tipo": "elegir",
+                "opciones": ["Sesgo", "Transparencia", "Regulación"],
+                "respuesta": "Sesgo",
+                "explicacion": "편향 es la inclinación previa que condiciona una decisión."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué añade la regla en un ensayo?",
+                "tipo": "elegir",
+                "opciones": ["Una tendencia esperable", "Una orden", "Una duda del autor"],
+                "respuesta": "Una tendencia esperable",
+                "explicacion": "No impone; describe lo que suele ocurrir."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 멍해질 지경이다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estar al borde de quedarse aturdido",
+                  "Estar muy descansado",
+                  "Tener sueño leve"
+                ],
+                "respuesta": "Estar al borde de quedarse aturdido",
+                "explicacion": "지경 marca un extremo."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 과부하?",
+                "tipo": "elegir",
+                "opciones": ["Sobrecarga", "Silencio", "Descanso"],
+                "respuesta": "Sobrecarga",
+                "explicacion": "Se usa para sistemas y también para personas."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué matiz aporta 웃을 지경도 아니었다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Que la situación era grave",
+                  "Que había mucha risa",
+                  "Que era una broma"
+                ],
+                "respuesta": "Que la situación era grave",
+                "explicacion": "La negación refuerza la gravedad."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

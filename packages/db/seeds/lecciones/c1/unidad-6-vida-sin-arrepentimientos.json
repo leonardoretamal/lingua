@@ -587,6 +587,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "vida-sin-arrepentimientos-prueba",
+      "titulo": "Prueba de la unidad: Una vida sin arrepentimientos",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 눈물이 날 정도로 감동했습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Me emocioné hasta el punto de llorar.",
+                  "Lloré porque estaba triste.",
+                  "No sentí nada."
+                ],
+                "respuesta": "Me emocioné hasta el punto de llorar.",
+                "explicacion": "Reciclaje: -(으)ㄹ 정도로."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "경험이 많을수록 실수를 두려워하지 않게 됩니다.",
+                  "경험이 많으면수록 실수를 두려워하지 않게 됩니다.",
+                  "경험이 많을수록 실수를 두려워하게 됩니다 않습니다."
+                ],
+                "respuesta": "경험이 많을수록 실수를 두려워하지 않게 됩니다.",
+                "explicacion": "La forma fija es -(으)ㄹ수록."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa arrepentimiento?",
+                "tipo": "elegir",
+                "opciones": ["후회", "선택", "감사"],
+                "respuesta": "후회",
+                "explicacion": "후회 es arrepentimiento; 선택 es elección."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 나이가 들수록 작은 일에 감사하게 됩니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A medida que uno envejece, agradece las cosas pequeñas.",
+                  "Cuando uno envejece, deja de agradecer.",
+                  "La edad no cambia la gratitud."
+                ],
+                "respuesta": "A medida que uno envejece, agradece las cosas pequeñas.",
+                "explicacion": "Reciclaje: -(으)ㄹ수록."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa prepararse para?",
+                "tipo": "elegir",
+                "opciones": ["대비하다", "걱정하다", "실수하다"],
+                "respuesta": "대비하다",
+                "explicacion": "대비하다 es prepararse para; 걱정하다 es preocuparse."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

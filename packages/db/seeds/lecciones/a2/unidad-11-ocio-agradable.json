@@ -515,6 +515,102 @@
           }
         }
       ]
+    },
+    {
+      "slug": "ocio-agradable-prueba",
+      "titulo": "Prueba de la unidad: Ocio agradable",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué expresa -는 게 어때요?",
+                "tipo": "elegir",
+                "opciones": ["Una sugerencia", "Un pasado", "Una negación"],
+                "respuesta": "Una sugerencia",
+                "explicacion": "-는 게 어때요? propone un plan."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 여기에서 쉬는 게 어때요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Qué tal si descansamos aquí?",
+                  "Descansamos aquí.",
+                  "¿Por qué descansamos aquí?"
+                ],
+                "respuesta": "¿Qué tal si descansamos aquí?",
+                "explicacion": "쉬는 게 어때요? sugiere descansar."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 내일 만나는 게 어때요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Qué tal si nos vemos mañana?",
+                  "¿Nos vimos mañana?",
+                  "¿No nos vemos mañana?"
+                ],
+                "respuesta": "¿Qué tal si nos vemos mañana?",
+                "explicacion": "만나는 게 어때요? sugiere verse."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"Te ves cansado\"?",
+                "tipo": "elegir",
+                "opciones": ["피곤해 보여요.", "피곤해요.", "피곤하지 않아요."],
+                "respuesta": "피곤해 보여요.",
+                "explicacion": "-아/어 보이다 describe la apariencia."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué busca -지요?",
+                "tipo": "elegir",
+                "opciones": ["Confirmación", "Pasado", "Orden"],
+                "respuesta": "Confirmación",
+                "explicacion": "-지요? pide confirmar algo que ya se sabe."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 한국 사람이지요?",
+                "tipo": "elegir",
+                "opciones": ["Es coreano, ¿verdad?", "No es coreano.", "¿Es coreano?"],
+                "respuesta": "Es coreano, ¿verdad?",
+                "explicacion": "-지요? busca confirmación."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 그렇지요?",
+                "tipo": "elegir",
+                "opciones": ["¿Verdad que sí?", "No es así.", "¿Qué es?"],
+                "respuesta": "¿Verdad que sí?",
+                "explicacion": "그렇지요? confirma lo dicho."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 내일 만나는 게 어때요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Qué tal si nos vemos mañana?",
+                  "¿Nos vimos mañana?",
+                  "¿No nos vemos mañana?"
+                ],
+                "respuesta": "¿Qué tal si nos vemos mañana?",
+                "explicacion": "-는 게 어때요? sugiere un plan."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

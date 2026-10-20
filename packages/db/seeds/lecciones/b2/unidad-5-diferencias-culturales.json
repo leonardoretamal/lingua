@@ -587,6 +587,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "diferencias-culturales-prueba",
+      "titulo": "Prueba de la unidad: Diferencias culturales",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국에서는 어른과 함께 식사할 때 먼저 수저를 들지 않아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "En Corea, cuando se come con adultos, no se toman los cubiertos primero.",
+                  "En Corea siempre se come primero.",
+                  "En Corea no se come con adultos."
+                ],
+                "respuesta": "En Corea, cuando se come con adultos, no se toman los cubiertos primero.",
+                "explicacion": "에서는 sitúa la costumbre coreana."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국어는 나이에 따라 존댓말과 반말이 달라요.",
+                  "한국어는 나이에 따라 존댓말과 반말을 달라요.",
+                  "한국어를 나이에 따라 존댓말과 반말이 달라요."
+                ],
+                "respuesta": "한국어는 나이에 따라 존댓말과 반말이 달라요.",
+                "explicacion": "달라요 es intransitivo y el tema lleva 는."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 문화마다 예절이 다르기 때문에 차이를 이해하는 것이 중요해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como la etiqueta es distinta en cada cultura, es importante entender las diferencias.",
+                  "Todas las culturas tienen la misma etiqueta.",
+                  "No hace falta entender las diferencias."
+                ],
+                "respuesta": "Como la etiqueta es distinta en cada cultura, es importante entender las diferencias.",
+                "explicacion": "다르기 때문에 indica la causa."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 문화가 다르더라도 서로 설명하면 오해가 줄어들어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen. Al principio pensaba que mi forma era más cómoda. Pero cada vez que comía en casa de mis amigos coreanos aprendía algo nuevo. Descubrí que la consideración hacia los mayores es el centro de la etiqueta. Ahora acepto con naturalidad las diferencias entre las dos culturas.",
+                  "Como las culturas son distintas, no vale la pena explicar.",
+                  "Los malentendidos aumentan siempre."
+                ],
+                "respuesta": "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen. Al principio pensaba que mi forma era más cómoda. Pero cada vez que comía en casa de mis amigos coreanos aprendía algo nuevo. Descubrí que la consideración hacia los mayores es el centro de la etiqueta. Ahora acepto con naturalidad las diferencias entre las dos culturas.",
+                "explicacion": "Repaso de -더라도: concesión fuerte."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 한국 식당은 시끄러운데 저는 그 분위기가 좋아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Los restaurantes coreanos son ruidosos, pero me gusta ese ambiente.",
+                  "Los restaurantes coreanos son silenciosos, pero no me gustan.",
+                  "No conozco los restaurantes coreanos."
+                ],
+                "respuesta": "Los restaurantes coreanos son ruidosos, pero me gusta ese ambiente.",
+                "explicacion": "-는데 presenta el contexto y el contraste."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 설명을 들었는데도 아직 잘 모르겠어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque escuché la explicación, todavía no entiendo bien.",
+                  "Entendí todo con la explicación.",
+                  "No escuché la explicación."
+                ],
+                "respuesta": "Aunque escuché la explicación, todavía no entiendo bien.",
+                "explicacion": "-는데도 añade concesión."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 고기는 안 먹지만 생선은 먹어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No como carne, pero pescado sí.",
+                  "Como carne y pescado.",
+                  "No como nada."
+                ],
+                "respuesta": "No como carne, pero pescado sí.",
+                "explicacion": "Repaso de 은/는: contraste entre dos temas."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

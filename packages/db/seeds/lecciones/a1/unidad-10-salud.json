@@ -431,6 +431,85 @@
           "orden": 12
         }
       ]
+    },
+    {
+      "slug": "salud-prueba",
+      "titulo": "Prueba de la unidad: Salud",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 배가 아파요?",
+                "tipo": "elegir",
+                "opciones": ["Me duele el estómago.", "Me duele la cabeza.", "No me siento bien."],
+                "respuesta": "Me duele el estómago."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la forma correcta.",
+                "tipo": "elegir",
+                "opciones": ["머리가 아파요.", "머리를 아파요.", "머리가 아프어요."],
+                "respuesta": "머리가 아파요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 머리?",
+                "tipo": "elegir",
+                "opciones": ["Cabeza.", "Estómago.", "Cuerpo."],
+                "respuesta": "Cabeza."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Para decir que lees antes de dormir dices:",
+                "tipo": "elegir",
+                "opciones": [
+                  "자기 전에 책을 읽어요.",
+                  "밥을 먹은 후에 커피를 마셔요.",
+                  "여행 가기 전에 짐을 싸요."
+                ],
+                "respuesta": "자기 전에 책을 읽어요.",
+                "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 약을 먹어야 돼요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Tengo que tomar la medicina.",
+                  "Tengo que hacer la tarea.",
+                  "Tengo que dormir temprano."
+                ],
+                "respuesta": "Tengo que tomar la medicina."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 숙제?",
+                "tipo": "elegir",
+                "opciones": ["Tarea.", "Medicina.", "Casa."],
+                "respuesta": "Tarea."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Para decir que te duele la cabeza dices:",
+                "tipo": "elegir",
+                "opciones": ["머리가 아파요.", "배가 아파요.", "몸이 안 좋아요."],
+                "respuesta": "머리가 아파요.",
+                "explicacion": "Recicla la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -513,6 +513,106 @@
           }
         }
       ]
+    },
+    {
+      "slug": "aniversarios-prueba",
+      "titulo": "Prueba de la unidad: Aniversarios",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué marca -(으)ㄴ지?",
+                "tipo": "elegir",
+                "opciones": ["El tiempo transcurrido", "El futuro", "La negación"],
+                "respuesta": "El tiempo transcurrido",
+                "explicacion": "-(으)ㄴ지 indica desde cuándo."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 여기에서 산 지 두 달 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hace dos meses que vivo aquí.",
+                  "Viví aquí hace dos meses.",
+                  "Viviré aquí dos meses."
+                ],
+                "respuesta": "Hace dos meses que vivo aquí.",
+                "explicacion": "지 marca el inicio del periodo."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 이 회사에 다닌 지 삼 년 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hace tres años que trabajo en esta empresa.",
+                  "Trabajé aquí hace tres años.",
+                  "Trabajaré aquí tres años."
+                ],
+                "respuesta": "Hace tres años que trabajo en esta empresa.",
+                "explicacion": "다닌 지 삼 년 indica la duración."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"¿Le ayudo?\"?",
+                "tipo": "elegir",
+                "opciones": ["도와 드릴까요?", "도와 주세요.", "도와줬어요."],
+                "respuesta": "도와 드릴까요?",
+                "explicacion": "드릴까요 ofrece ayuda."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 축하해요?",
+                "tipo": "elegir",
+                "opciones": ["Felicidades", "Lo siento", "Gracias"],
+                "respuesta": "Felicidades",
+                "explicacion": "축하해요 se usa para felicitar."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 결혼을 축하드려요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Felicidades por su boda.",
+                  "Felicidades por su cumpleaños.",
+                  "Felicidades por su examen."
+                ],
+                "respuesta": "Felicidades por su boda.",
+                "explicacion": "결혼 significa boda."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 정말 잘됐어요?",
+                "tipo": "elegir",
+                "opciones": ["¡Qué bien!", "¡Qué pena!", "¡Qué difícil!"],
+                "respuesta": "¡Qué bien!",
+                "explicacion": "잘됐어요 expresa alegría."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 한국어를 배운 지 일 년 됐어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hace un año que aprendo coreano.",
+                  "Aprendí coreano hace un año.",
+                  "Aprenderé coreano en un año."
+                ],
+                "respuesta": "Hace un año que aprendo coreano.",
+                "explicacion": "-(으)ㄴ지 marca el tiempo transcurrido."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

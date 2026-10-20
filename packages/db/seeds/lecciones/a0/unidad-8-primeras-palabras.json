@@ -578,6 +578,90 @@
           }
         }
       ]
+    },
+    {
+      "slug": "primeras-palabras-prueba",
+      "titulo": "Prueba de la unidad: Primeras palabras y lectura",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 나무?",
+                "tipo": "elegir",
+                "opciones": ["Árbol", "Persona", "Leche"],
+                "respuesta": "Árbol",
+                "explicacion": "나무 es árbol."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 사과?",
+                "tipo": "elegir",
+                "opciones": ["Manzana", "Mar", "Flor"],
+                "respuesta": "Manzana",
+                "explicacion": "사과 es manzana."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 우유?",
+                "tipo": "elegir",
+                "opciones": ["Leche", "Agua", "Fuego"],
+                "respuesta": "Leche",
+                "explicacion": "우유 es leche."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 하늘?",
+                "tipo": "elegir",
+                "opciones": ["Cielo", "Árbol", "Leche"],
+                "respuesta": "Cielo",
+                "explicacion": "하늘 es cielo."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 사람?",
+                "tipo": "elegir",
+                "opciones": ["Persona", "Cielo", "Agua"],
+                "respuesta": "Persona",
+                "explicacion": "사람 es persona."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 나라?",
+                "tipo": "elegir",
+                "opciones": ["País", "Amigo", "Bolso"],
+                "respuesta": "País",
+                "explicacion": "나라 es país."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 가방?",
+                "tipo": "elegir",
+                "opciones": ["Bolso", "Carne", "Mar"],
+                "respuesta": "Bolso",
+                "explicacion": "가방 es bolso."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Qué significa 머리?",
+                "tipo": "elegir",
+                "opciones": ["Cabeza", "Pierna", "Ojo"],
+                "respuesta": "Cabeza",
+                "explicacion": "머리 es cabeza."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

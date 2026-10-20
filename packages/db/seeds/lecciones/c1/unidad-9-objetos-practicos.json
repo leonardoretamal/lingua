@@ -579,6 +579,78 @@
           }
         }
       ]
+    },
+    {
+      "slug": "objetos-practicos-prueba",
+      "titulo": "Prueba de la unidad: Objetos prácticos",
+      "dificultad": 5,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 세대에 따라 같은 말도 다르게 들립니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Según la generación, la misma palabra suena distinta.",
+                  "Todas las generaciones hablan igual.",
+                  "La generación no cambia la lengua."
+                ],
+                "respuesta": "Según la generación, la misma palabra suena distinta.",
+                "explicacion": "Reciclaje: -에 따라."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "배달 앱이 나온 이래로 저녁 시간이 달라졌습니다.",
+                  "배달 앱이 나오는 이래로 저녁 시간이 달라졌습니다.",
+                  "배달 앱이 나올 이래로 저녁 시간이 달라졌습니다."
+                ],
+                "respuesta": "배달 앱이 나온 이래로 저녁 시간이 달라졌습니다.",
+                "explicacion": "El hecho completado toma -(으)ㄴ 이래로."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa plegable?",
+                "tipo": "elegir",
+                "opciones": ["접이식", "활기", "보급"],
+                "respuesta": "접이식",
+                "explicacion": "접이식 es plegable; 활기 es vitalidad."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué significa 접이식 카트가 나온 이래로 장보기가 편해졌습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Desde que salió el carrito plegable, comprar es más cómodo.",
+                  "El carrito dejó de usarse.",
+                  "Comprar siempre fue igual de incómodo."
+                ],
+                "respuesta": "Desde que salió el carrito plegable, comprar es más cómodo.",
+                "explicacion": "Reciclaje: -(으)ㄴ 이래로."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa temporada de lluvias?",
+                "tipo": "elegir",
+                "opciones": ["장마", "진로", "무렵"],
+                "respuesta": "장마",
+                "explicacion": "장마 es la temporada de lluvias; 진로 es rumbo profesional."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

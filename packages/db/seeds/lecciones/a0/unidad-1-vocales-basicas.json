@@ -453,6 +453,82 @@
           }
         }
       ]
+    },
+    {
+      "slug": "vocales-basicas-prueba",
+      "titulo": "Prueba de la unidad: Las vocales básicas",
+      "dificultad": 2,
+      "orden": 4,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué vocal suena como la a del español?",
+                "tipo": "elegir",
+                "opciones": ["ㅏ", "ㅓ", "ㅗ"],
+                "respuesta": "ㅏ",
+                "explicacion": "ㅏ abre la boca hacia adelante."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué vocal suena como la o?",
+                "tipo": "elegir",
+                "opciones": ["ㅜ", "ㅗ", "ㅏ"],
+                "respuesta": "ㅗ",
+                "explicacion": "ㅗ redondea los labios y apunta hacia arriba."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué vocal suena eu?",
+                "tipo": "elegir",
+                "opciones": ["ㅜ", "ㅡ", "ㅣ"],
+                "respuesta": "ㅡ",
+                "explicacion": "ㅡ es la línea horizontal con los labios estirados."
+              },
+              {
+                "id": "q4",
+                "enunciado": "¿Qué vocal es una línea vertical recta?",
+                "tipo": "elegir",
+                "opciones": ["ㅣ", "ㅡ", "ㅏ"],
+                "respuesta": "ㅣ",
+                "explicacion": "ㅣ es la vocal i."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué vocal lleva la sílaba 어?",
+                "tipo": "elegir",
+                "opciones": ["ㅓ", "ㅏ", "ㅗ"],
+                "respuesta": "ㅓ",
+                "explicacion": "어 es ㅇ más ㅓ."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Cómo se lee 오?",
+                "tipo": "elegir",
+                "opciones": ["o", "u", "eo"],
+                "respuesta": "o",
+                "explicacion": "ㅇ es muda y ㅗ suena o."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 아이?",
+                "tipo": "elegir",
+                "opciones": ["Niño", "Pepino", "Leche"],
+                "respuesta": "Niño",
+                "explicacion": "아이 se lee ai y significa niño."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

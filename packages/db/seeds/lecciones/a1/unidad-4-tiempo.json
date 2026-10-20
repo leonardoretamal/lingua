@@ -411,6 +411,84 @@
           "orden": 12
         }
       ]
+    },
+    {
+      "slug": "tiempo-y-clima-prueba",
+      "titulo": "Prueba de la unidad: Hora y clima",
+      "dificultad": 2,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 두 시예요?",
+                "tipo": "elegir",
+                "opciones": ["Son las dos.", "Son las tres.", "Son las nueve."],
+                "respuesta": "Son las dos."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Elige la hora correcta para las 9.",
+                "tipo": "elegir",
+                "opciones": ["아홉 시", "구 시", "구 시예요"],
+                "respuesta": "아홉 시"
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 반?",
+                "tipo": "elegir",
+                "opciones": ["Media.", "Hora.", "Minuto."],
+                "respuesta": "Media."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Para preguntar si tiene tiempo dices:",
+                "tipo": "elegir",
+                "opciones": ["시간이 있어요?", "몇 시예요?", "세 시 반이에요."],
+                "respuesta": "시간이 있어요?",
+                "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 더워요?",
+                "tipo": "elegir",
+                "opciones": ["Hace calor.", "Hace frío.", "Llueve."],
+                "respuesta": "Hace calor."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Elige la forma correcta de 춥다.",
+                "tipo": "elegir",
+                "opciones": ["추워요", "춥어요", "추버요"],
+                "respuesta": "추워요"
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 눈이 와요?",
+                "tipo": "elegir",
+                "opciones": ["Nieva.", "Llueve.", "Hace calor."],
+                "respuesta": "Nieva."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Para preguntar la hora dices:",
+                "tipo": "elegir",
+                "opciones": ["지금 몇 시예요?", "오늘 날씨가 어때요?", "비가 와요."],
+                "respuesta": "지금 몇 시예요?",
+                "explicacion": "Recicla la lección anterior."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

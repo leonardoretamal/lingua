@@ -491,6 +491,110 @@
           }
         }
       ]
+    },
+    {
+      "slug": "viaje-agradable-prueba",
+      "titulo": "Prueba de la unidad: Viaje agradable",
+      "dificultad": 3,
+      "orden": 5,
+      "tipo": "prueba-unidad",
+      "intencion": "prueba",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "test-mixto",
+          "orden": 1,
+          "payload": {
+            "instrucciones": "Demuestra lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué expresa -기로 하다?",
+                "tipo": "elegir",
+                "opciones": ["Un acuerdo o una decisión", "Una comparación", "Una negación"],
+                "respuesta": "Un acuerdo o una decisión",
+                "explicacion": "-기로 하다 marca lo que se decidió."
+              },
+              {
+                "id": "q2",
+                "enunciado": "¿Qué significa 우리 같이 가기로 해요?",
+                "tipo": "elegir",
+                "opciones": ["Quedemos en ir juntos.", "Fuimos juntos.", "No vamos juntos."],
+                "respuesta": "Quedemos en ir juntos.",
+                "explicacion": "가기로 해요 propone un acuerdo."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 영화관에서 만나기로 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Quedamos en encontrarnos en el cine.",
+                  "Quedamos en encontrarnos en el parque.",
+                  "Vimos una película en casa."
+                ],
+                "respuesta": "Quedamos en encontrarnos en el cine.",
+                "explicacion": "영화관에서 indica el lugar."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Recuerda la lección anterior: ¿cómo dices \"Pienso viajar el fin de semana\"?",
+                "tipo": "elegir",
+                "opciones": [
+                  "주말에 여행하려고 해요.",
+                  "주말에 여행했어요.",
+                  "주말에 여행하지 않아요."
+                ],
+                "respuesta": "주말에 여행하려고 해요.",
+                "explicacion": "-(으)려고 하다 expresa intención."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué expresa 적이 있다?",
+                "tipo": "elegir",
+                "opciones": ["Una experiencia", "Un plan futuro", "Una comparación"],
+                "respuesta": "Una experiencia",
+                "explicacion": "적이 있다 indica que algo se ha hecho alguna vez."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 그 영화를 본 적이 없어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Nunca he visto esa película.",
+                  "He visto esa película.",
+                  "Voy a ver esa película."
+                ],
+                "respuesta": "Nunca he visto esa película.",
+                "explicacion": "적이 없어요 indica que nunca ocurrió."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 한국어로 말한 적이 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Has hablado en coreano alguna vez?",
+                  "¿Hablas coreano ahora?",
+                  "¿Vas a hablar coreano?"
+                ],
+                "respuesta": "¿Has hablado en coreano alguna vez?",
+                "explicacion": "적이 있어요 pregunta por la experiencia."
+              },
+              {
+                "id": "q8",
+                "enunciado": "Recuerda la lección anterior: ¿qué significa 내일 만나기로 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Quedamos en vernos mañana.",
+                  "Nos vimos ayer.",
+                  "No nos veremos mañana."
+                ],
+                "respuesta": "Quedamos en vernos mañana.",
+                "explicacion": "-기로 했어요 marca un acuerdo."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }
