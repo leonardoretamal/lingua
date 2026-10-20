@@ -48,43 +48,43 @@ La app es personal, para el usuario y su novia. El objetivo no es vender ni comp
 - [x] **Fuerza de vocabulario por palabra.** (20/10/2026) Busuu y Duolingo clasifican cada palabra por fuerza; Lingua tiene SM-2 por ejercicio.
   - Criterio: cada palabra queda asociada a su ejercicio y lección; se clasifica como `WEAK`, `MEDIUM` o `STRONG`; el repaso puede filtrar solo débiles.
   - Archivos: tabla nueva en `packages/db/src/esquema/`, `apps/web/lib/repaso.ts`, `apps/web/app/repasos/page.tsx`, `apps/web/lib/progreso.ts`.
-- [ ] **Progreso por regla gramatical.** Busuu muestra actividad y progreso por regla; Lingua tiene el índice, pero no el avance.
+- [x] **Progreso por regla gramatical.** (20/10/2026) Busuu muestra actividad y progreso por regla; Lingua tiene el índice, pero no el avance.
   - Criterio: cada regla muestra lecciones completadas, ejercicios practicados y porcentaje de acierto; se puede repasar solo esa regla.
   - Archivos: `packages/db/src/esquema/gramatica.ts`, `apps/web/lib/panel.ts`, `apps/web/app/gramatica/page.tsx`, `apps/web/lib/repaso.ts`.
-- [ ] **Tip de gramática persistente durante la lección.** Duolingo tiene guía por unidad y tip consultable; Lingua tiene la pestaña "Ver gramática", pero no un acceso fijo.
+- [x] **Tip de gramática persistente durante la lección.** (20/10/2026) Duolingo tiene guía por unidad y tip consultable; Lingua tiene la pestaña "Ver gramática", pero no un acceso fijo.
   - Criterio: la regla de la lección se puede abrir en cualquier momento sin salir del ejercicio; si el error está reconocido, se ofrece la explicación concreta.
   - Archivos: `reproductor-leccion.tsx`, `apps/web/components/lecciones/panel-gramatica.tsx`, `apps/web/lib/ia/prompts.ts`.
-- [ ] **Feedback sonoro de acierto y error.** Ni Lingua ni Busuu lo tienen hoy en esta implementación.
+- [x] **Feedback sonoro de acierto y error.** (20/10/2026) Ni Lingua ni Busuu lo tienen hoy en esta implementación.
   - Criterio: sonido corto para acierto, error y cierre; se puede desactivar; no suena en presentación ni durante la grabación de voz; respeta `prefers-reduced-motion`.
   - Archivos: nuevo `apps/web/lib/sonidos-feedback.ts` con Web Audio API, `reproductor-leccion.tsx`, `ejercicio-*.tsx`.
 
 ## P2. Experiencia y práctica
 
-- [ ] **Tarjeta de lección con tipo y duración.** La tarjeta muestra título, estado y puntaje, pero no `VOCABULARIO`, `2 MIN` ni una acción de revisión.
+- [x] **Tarjeta de lección con tipo y duración.** (20/10/2026) La tarjeta muestra título, estado y puntaje, pero no `VOCABULARIO`, `2 MIN` ni una acción de revisión.
   - Criterio: la tarjeta muestra tipo, duración estimada y acción "Revisar" cuando la lección está completada.
   - Archivos: `apps/web/components/panel/nodo-leccion.tsx`, `apps/web/lib/panel.ts`, seeds y `packages/db/src/esquema/cursos.ts`.
-- [ ] **Catálogo de roleplay.** Chat y llamada existen, pero el escenario se deriva de la lección y no hay catálogo reutilizable.
+- [x] **Catálogo de roleplay.** (20/10/2026) Chat y llamada existen, pero el escenario se deriva de la lección y no hay catálogo reutilizable.
   - Criterio: cada escenario declara nivel, unidad, rol, objetivo, apertura y 3 a 7 turnos; la evaluación usa su rúbrica.
   - Archivos: `apps/web/lib/chat-leccion.ts`, `apps/web/lib/llamada-leccion.ts`, `apps/web/lib/ia/prompts.ts`, seeds `*-chat.json` y `*-llamada.json`.
-- [ ] **Plan por días y minutos.** Lingua solo tiene meta diaria de minutos.
+- [x] **Plan por días y minutos.** (20/10/2026) Lingua solo tiene meta diaria de minutos.
   - Criterio: se pueden elegir días de estudio y minutos por sesión; el panel sugiere la próxima sesión según ese plan.
   - Archivos: `apps/web/lib/panel.ts`, `apps/web/app/(principal)/ajustes/`, `packages/db/src/esquema/progreso.ts`.
-- [ ] **"Explain My Answer" como chat.** Lingua da feedback, explicación, pista y "No estoy de acuerdo", pero no una conversación de aclaración por ejercicio.
+- [x] **"Explain My Answer" como chat.** (20/10/2026) Lingua da feedback, explicación, pista y "No estoy de acuerdo", pero no una conversación de aclaración por ejercicio.
   - Criterio: bajo una corrección se puede abrir un hilo corto con la IA para preguntar por qué; el hilo se guarda solo si aporta.
   - Archivos: `reproductor-leccion.tsx`, `apps/web/lib/ia/prompts.ts`, `apps/web/app/api/refutar/route.ts` o ruta nueva.
-- [ ] **Cola offline idempotente.** La PWA cachea la app, pero `/api/**` es `NetworkOnly`; ninguna escritura sobrevive sin red.
+- [x] **Cola offline idempotente.** (20/10/2026) La PWA cachea la app, pero `/api/**` es `NetworkOnly`; ninguna escritura sobrevive sin red.
   - Criterio: una lección se puede completar offline y se envía después con clave de idempotencia; no duplica XP ni tarjetas.
   - Archivos: `apps/web/app/sw.ts`, `apps/web/lib/progreso.ts`, `apps/web/lib/progreso-esquemas.ts`, `apps/web/app/api/progreso/route.ts`.
-- [ ] **Selector de sesión por reglas.** Duolingo usa Birdbrain; para dos personas alcanza un selector simple.
+- [x] **Selector de sesión por reglas.** (20/10/2026) Duolingo usa Birdbrain; para dos personas alcanza un selector simple.
   - Criterio: la sesión mezcla ítems nuevos, vencidos y fallados, y ajusta la cantidad según el acierto reciente; no hace falta un modelo predictivo.
   - Archivos: `reproductor-leccion.tsx`, `apps/web/lib/repaso.ts`, `apps/web/lib/panel.ts`.
 
 ## P3. Opcional o deuda menor
 
-- [ ] **Tipos `highlighter` y `true-false`.** Busuu los tiene y Lingua no. Solo si aportan a una lección concreta.
-- [ ] **Duración estimada en el contenido.** Añadir `duracionMinutos` a la lección y usarlo en la tarjeta y en el plan diario.
-- [ ] **Más reglas de validación.** Intención única, presupuesto de duración, reciclaje por unidad, test solo con contenido previo y umbral único.
-- [ ] **Progreso por curso y capítulo en la cabecera.** El panel ya muestra porcentaje de curso y unidad; revisar que no se cuenten dos veces las pruebas.
+- [x] **Tipos `highlighter` y `true-false`.** (20/10/2026) Busuu los tiene y Lingua no. Solo si aportan a una lección concreta.
+- [x] **Duración estimada en el contenido.** (20/10/2026) Añadir `duracionMinutos` a la lección y usarlo en la tarjeta y en el plan diario.
+- [x] **Más reglas de validación.** (20/10/2026, implementado junto con P0.2) Intención única, presupuesto de duración, reciclaje por unidad, test solo con contenido previo y umbral único.
+- [x] **Progreso por curso y capítulo en la cabecera.** (20/10/2026) El panel ya muestra porcentaje de curso y unidad; revisar que no se cuenten dos veces las pruebas.
 
 ## Descartado por decisión del usuario
 

@@ -34,7 +34,7 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 
 ## Estado actual
 
-Última actualización: FASE 12 (Coreano excelente) con A0 a C2 completos al 24/09/2026, migraciones 0008 y 0009 aplicadas.
+Última actualización: cierre de `docs/falta-lingua.md` al 20/10/2026 (P0 a P3 implementados), migraciones 0008, 0009, 0010, 0013, 0014 y 0015 aplicadas.
 
 - FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a, FASE 3 en 2d38586, FASE 4 en fc9fc54, FASE 5 en 851faaf, FASE 6 en 21c9306, FASE 8 en 70dd67a, FASE 9 en 9ba7617 y FASE 10 en d27274e (FASE 7 con deploy hecho y verificación pendiente). El agente no ejecuta commit ni push de forma autónoma; al commitear cada fase, registrar el hash en esta sección. Los commits de FASE 8, 9 y 10 se hicieron con autorización explícita de la persona responsable, sin push, para acumular fases antes de gastar un deploy de Vercel.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas, más ai_cache en FASE 4), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
@@ -132,6 +132,11 @@ Formato de cada ronda:
 ### 25/09/2026 - Cuarta ronda (implementada)
 
 - [x] Gramática de B1 a C2 completa y desbloqueo por nivel: las 113 reglas de B1 a C2 ya traían fórmula, ejemplos, excepciones, comparación con el español, comparación con inglés y etimología; se les agregó la comparación con el chino (110 reglas) y se llevaron los ejemplos avanzados a tres por regla (antes una o dos), con lo que los campos que muestra el modo profundo quedan completos en los cuatro niveles. El candado de /gramatica dejó de depender del interruptor de modo profundo: ahora las reglas se desbloquean según el nivel alcanzado en el curso, la cabecera muestra ese nivel y avisa que hace falta avanzar para ver los siguientes, y cada tarjeta bloqueada explica qué nivel la desbloquea. El modo profundo sigue controlando solo los ejemplos avanzados, las comparaciones con inglés y chino y la etimología, y su descripción en Ajustes se actualizó porque ya no desbloquea reglas.
+
+### 20/10/2026 - Cierre de la lista de pendientes (implementado)
+
+- [x] Se implementaron las 19 unidades de `docs/falta-lingua.md`: umbral único (60 lecciones, 80 pruebas), validador de contenido en CI con intención, duración, A1 sin oraciones largas, test con contenido previo y reciclaje por unidad; pistas derivadas del contenido en todos los tipos; intención pedagógica por lección; prueba de control por unidad; repaso SM-2 intercalado; revisión de competencias; fuerza de vocabulario por palabra; progreso por regla gramatical; tip de gramática persistente; feedback sonoro; tarjeta con tipo y duración; catálogo de roleplay con rúbrica; plan por días y minutos; "Explain My Answer" como chat; cola offline idempotente; selector de sesión por reglas; tipos `highlighter` y `true-false`; y revisión del conteo de pruebas.
+- [x] Migraciones 0013 (intención y duración en lecciones), 0014 (fuerza de vocabulario) y 0015 (plan de estudio, idempotencia y enum de ejercicios nuevos) aplicadas en la base compartida; contenido sembrado (399 lecciones y 2.508 ejercicios).
 
 ### 20/10/2026 - Quinta ronda (implementada)
 
