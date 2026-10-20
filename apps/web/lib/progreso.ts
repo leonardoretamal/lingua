@@ -13,7 +13,7 @@ import {
   userXp,
   type BaseDeDatos,
 } from '@lingua/db'
-import { and, count, desc, eq, inArray, isNull, lte, ne, notInArray, sql } from 'drizzle-orm'
+import { and, asc, count, desc, eq, inArray, isNull, lte, ne, notInArray, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
@@ -1113,6 +1113,96 @@ export async function obtenerEjerciciosParaSesion(
   }
 
   return { ejercicios: ejerciciosSesion, nivelCefr }
+}
+
+export async function leccionCompletada(usuarioId: string, lessonId: string): Promise<boolean> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const [fila] = await baseDeDatos
+    .select({ lessonId: userProgress.lessonId })
+    .from(userProgress)
+    .where(
+      and(
+        eq(userProgress.userId, usuarioId),
+        eq(userProgress.lessonId, lessonId),
+        eq(userProgress.completed, true),
+      ),
+    )
+    .limit(1)
+
+  return fila !== undefined
+}
+
+// Ejercicios para "revisar mis competencias": primero lo fallado y, si falta,
+// lo mas debil por easeFactor. No borra progreso ni puntaje historico.
+export async function obtenerEjerciciosParaRevision(
+  usuarioId: string,
+  lessonId: string,
+  limite = 8,
+): Promise<EjercicioReproducible[]> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const errores = await baseDeDatos
+    .select({ id: userMistakes.exerciseId })
+    .from(userMistakes)
+    .innerJoin(exercises, eq(userMistakes.exerciseId, exercises.id))
+    .where(
+      and(
+        eq(userMistakes.userId, usuarioId),
+        eq(exercises.lessonId, lessonId),
+        isNull(userMistakes.deletedAt),
+        ne(userMistakes.estado, 'resuelto'),
+      ),
+    )
+    .orderBy(desc(userMistakes.intentos))
+    .limit(limite)
+
+  const ids: string[] = errores.map((fila) => fila.id)
+
+  if (ids.length < limite) {
+    const debiles = await baseDeDatos
+      .select({ id: reviewCards.exerciseId })
+      .from(reviewCards)
+      .innerJoin(exercises, eq(reviewCards.exerciseId, exercises.id))
+      .where(
+        and(
+          eq(reviewCards.userId, usuarioId),
+          eq(exercises.lessonId, lessonId),
+          ids.length > 0 ? notInArray(reviewCards.exerciseId, ids) : undefined,
+        ),
+      )
+      .orderBy(asc(reviewCards.easeFactor), desc(reviewCards.failureCount))
+      .limit(limite - ids.length)
+
+    ids.push(...debiles.map((fila) => fila.id))
+  }
+
+  if (ids.length === 0) {
+    return []
+  }
+
+  const filas = await baseDeDatos
+    .select({
+      id: exercises.id,
+      tipo: exercises.tipo,
+      orden: exercises.orden,
+      payload: exercises.payload,
+    })
+    .from(exercises)
+    .where(inArray(exercises.id, ids))
+
+  const porId = new Map(filas.map((fila) => [fila.id, fila]))
+
+  return ids.flatMap((id) => {
+    const fila = porId.get(id)
+
+    if (!fila) {
+      return []
+    }
+
+    const ejercicio = construirEjercicio(fila)
+    return ejercicio ? [ejercicio] : []
+  })
 }
 
 // Unas pocas tarjetas vencidas para intercalar dentro de una leccion. Se

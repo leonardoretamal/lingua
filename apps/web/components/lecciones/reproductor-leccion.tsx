@@ -101,7 +101,7 @@ const NOMBRES_EJERCICIO_REPASO: Record<string, string> = {
 
 interface PropsReproductorLeccion {
   leccion: LeccionCompleta
-  modo?: 'leccion' | 'repaso'
+  modo?: 'leccion' | 'repaso' | 'revision'
   modoProfundo?: boolean
   repasoIntercalado?: EjercicioReproducible[]
 }
@@ -251,7 +251,7 @@ export function ReproductorLeccion({
       }
 
       const guardado =
-        modo === 'repaso'
+        modo === 'repaso' || modo === 'revision'
           ? await guardarProgresoRepaso(enviados)
           : await guardarProgresoLeccion(leccion.slug, enviados)
 
@@ -396,7 +396,11 @@ export function ReproductorLeccion({
           </span>
           <div className="flex flex-col gap-1">
             <h1 className="font-display text-2xl leading-tight font-semibold tracking-tight">
-              {aprobado ? '¡Lección completada!' : 'Lección terminada'}
+              {modo === 'revision'
+                ? 'Revisión terminada'
+                : aprobado
+                  ? '¡Lección completada!'
+                  : 'Lección terminada'}
             </h1>
             <p className="text-sm text-balance text-muted-foreground">
               {aprobado
@@ -407,7 +411,7 @@ export function ReproductorLeccion({
           {resumen ? (
             <div className="flex flex-col items-center gap-2 text-sm">
               <div className="flex flex-wrap items-center justify-center gap-2">
-                {modo === 'repaso' ? (
+                {modo === 'repaso' || modo === 'revision' ? (
                   <Badge variant="periwinkle">
                     {resumen.tarjetasActualizadas} tarjetas repasadas
                   </Badge>

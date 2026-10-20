@@ -4,7 +4,11 @@ import { notFound, redirect } from 'next/navigation'
 import { ReproductorLeccion } from '@/components/lecciones/reproductor-leccion'
 import { obtenerLeccionPorSlug } from '@/lib/lecciones'
 import { nivelDesbloqueado, obtenerUsuarioXp } from '@/lib/panel'
-import { obtenerRepasoIntercalado } from '@/lib/progreso'
+import {
+  leccionCompletada,
+  obtenerEjerciciosParaRevision,
+  obtenerRepasoIntercalado,
+} from '@/lib/progreso'
 import { obtenerSesion } from '@/lib/sesion'
 
 export const metadata: Metadata = {
@@ -13,9 +17,10 @@ export const metadata: Metadata = {
 
 interface PropsPaginaLeccion {
   params: Promise<{ slug: string }>
+  searchParams: Promise<{ revisar?: string }>
 }
 
-export default async function PaginaLeccion({ params }: PropsPaginaLeccion) {
+export default async function PaginaLeccion({ params, searchParams }: PropsPaginaLeccion) {
   const sesion = await obtenerSesion()
 
   if (!sesion) {
@@ -23,6 +28,7 @@ export default async function PaginaLeccion({ params }: PropsPaginaLeccion) {
   }
 
   const { slug } = await params
+  const { revisar } = await searchParams
   const leccion = await obtenerLeccionPorSlug(slug)
 
   if (!leccion) {
@@ -40,10 +46,20 @@ export default async function PaginaLeccion({ params }: PropsPaginaLeccion) {
     redirect('/panel')
   }
 
+  const completada = await leccionCompletada(sesion.user.id, leccion.id)
+  const modoRevision = revisar === '1' && completada
+  const ejerciciosRevision = modoRevision
+    ? await obtenerEjerciciosParaRevision(sesion.user.id, leccion.id)
+    : []
+  const leccionParaReproducir =
+    modoRevision && ejerciciosRevision.length > 0
+      ? { ...leccion, ejercicios: ejerciciosRevision }
+      : leccion
+
   // En las lecciones de practica se intercalan un par de tarjetas vencidas
   // para no dejar el repaso solo en /repasos. El cierre y el XP no cambian.
   const repasoIntercalado =
-    leccion.tipo === 'estandar' || leccion.tipo === 'gramatica'
+    !modoRevision && (leccion.tipo === 'estandar' || leccion.tipo === 'gramatica')
       ? await obtenerRepasoIntercalado(
           sesion.user.id,
           leccion.ejercicios.map((ejercicio) => ejercicio.id),
@@ -54,8 +70,9 @@ export default async function PaginaLeccion({ params }: PropsPaginaLeccion) {
   return (
     <div className="min-h-dvh bg-background">
       <ReproductorLeccion
-        key={leccion.slug}
-        leccion={leccion}
+        key={`${leccion.slug}-${modoRevision ? 'revision' : 'leccion'}`}
+        leccion={leccionParaReproducir}
+        modo={modoRevision ? 'revision' : 'leccion'}
         modoProfundo={preferencias.modoGramaticaProfunda}
         repasoIntercalado={repasoIntercalado}
       />

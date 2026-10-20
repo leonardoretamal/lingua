@@ -10,6 +10,7 @@ import {
   MessagesSquareIcon,
   PhoneIcon,
   PlayIcon,
+  RotateCcwIcon,
   TrophyIcon,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -120,6 +121,27 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
       >
         {circulo}
         {etiqueta}
+      </div>
+    )
+  }
+
+  if (completada) {
+    return (
+      <div className="group flex items-center gap-2 rounded-3xl border border-border/60 bg-card pr-3 shadow-flotante transition-all duration-300 hover:shadow-elevada">
+        <Link
+          href={`/lecciones/${leccion.slug}`}
+          className="flex min-w-0 flex-1 items-center gap-3.5 p-3.5"
+        >
+          {circulo}
+          {etiqueta}
+        </Link>
+        <Link
+          href={`/lecciones/${leccion.slug}?revisar=1`}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        >
+          <RotateCcwIcon className="size-3.5" aria-hidden="true" />
+          Revisar
+        </Link>
       </div>
     )
   }

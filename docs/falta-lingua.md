@@ -42,7 +42,7 @@ La app es personal, para el usuario y su novia. El objetivo no es vender ni comp
 - [x] **Mezclar repaso SM-2 dentro de la lección.** (20/10/2026) Duolingo intercala ejercicios de repaso en la sesión; Lingua solo repasa en `/repasos`.
   - Criterio: una lección inyecta unas pocas tarjetas vencidas entre los ejercicios nuevos, en una posición que no sea la primera ni la última; no rompe el XP ni el cierre de la lección.
   - Archivos: `reproductor-leccion.tsx`, `apps/web/lib/repaso.ts`, `apps/web/lib/panel.ts`, `apps/web/lib/progreso.ts`.
-- [ ] **Revisar competencias sin reiniciar.** Busuu permite "Revisar mis competencias" o "Reiniciar"; Lingua hoy repite la lección desde cero.
+- [x] **Revisar competencias sin reiniciar.** (20/10/2026) Busuu permite "Revisar mis competencias" o "Reiniciar"; Lingua hoy repite la lección desde cero.
   - Criterio: al abrir una lección completada se puede revisar solo lo fallado y lo más débil, sin borrar progreso ni puntaje histórico; cierra con resumen.
   - Archivos: `reproductor-leccion.tsx`, `apps/web/lib/repaso.ts`, `apps/web/lib/progreso.ts`, `user_mistakes`.
 - [ ] **Fuerza de vocabulario por palabra.** Busuu y Duolingo clasifican cada palabra por fuerza; Lingua tiene SM-2 por ejercicio.
