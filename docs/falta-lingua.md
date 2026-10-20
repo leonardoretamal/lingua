@@ -33,7 +33,7 @@ La app es personal, para el usuario y su novia. El objetivo no es vender ni comp
 
 ## P1. Lo que más acerca a Busuu y Duolingo
 
-- [ ] **Lecciones de una sola intención.** Es el gap más grande con Busuu. Hoy una lección estándar mezcla presentación, reconocimiento, escritura, voz y test.
+- [x] **Lecciones de una sola intención.** (20/10/2026) Es el gap más grande con Busuu. Hoy una lección estándar mezcla presentación, reconocimiento, escritura, voz y test.
   - Criterio: cada lección declara `intencion` (`vocabulario`, `gramatica`, `produccion`, `fluidez`, `prueba`); el panel y el reproductor la muestran; las lecciones densas se parten en dos.
   - Archivos: `packages/db/src/esquema/cursos.ts`, migración nueva, `packages/db/src/validacion/contenido.ts`, `apps/web/lib/panel.ts`, `apps/web/components/panel/`, `packages/config/src/fases.ts`, seeds.
 - [ ] **Prueba de control por unidad.** Busuu cierra cada capítulo con una prueba; Lingua solo tiene prueba de nivel.

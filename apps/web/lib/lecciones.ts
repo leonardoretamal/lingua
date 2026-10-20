@@ -79,6 +79,8 @@ export interface LeccionCompleta {
   slug: string
   dificultad: number
   tipo: TipoLeccion
+  intencion: string
+  duracionMinutos: number
   nivelCefr: NivelCEFR
   topikLevel: number
   cursoTitulo: string
@@ -224,6 +226,8 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
       slug: lessons.slug,
       dificultad: lessons.difficulty,
       tipo: lessons.tipo,
+      intencion: lessons.intencion,
+      duracionMinutos: lessons.duracionMinutos,
       nivelCefr: lessons.cefrLevel,
       topikLevel: units.topikLevel,
       unidadTitulo: units.titulo,
@@ -305,6 +309,8 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
     slug: leccion.slug,
     dificultad: leccion.dificultad,
     tipo,
+    intencion: leccion.intencion,
+    duracionMinutos: leccion.duracionMinutos,
     nivelCefr: leccion.nivelCefr,
     topikLevel: leccion.topikLevel,
     cursoTitulo: leccion.cursoTitulo,

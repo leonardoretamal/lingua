@@ -1,4 +1,6 @@
 import type { NodoLeccion as NodoLeccionDatos } from '@/lib/panel'
+import { ETIQUETAS_INTENCION } from '@lingua/types'
+import type { IntencionLeccion } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
 import { cn } from '@lingua/ui/lib/utils'
 import {
@@ -82,6 +84,11 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
         {esLlamada && !esPrueba ? (
           <Badge variant="outline" className="shrink-0">
             Llamada
+          </Badge>
+        ) : null}
+        {!esPrueba && !esChat && !esLlamada ? (
+          <Badge variant="outline" className="hidden shrink-0 sm:inline-flex">
+            {ETIQUETAS_INTENCION[leccion.intencion as IntencionLeccion] ?? leccion.intencion}
           </Badge>
         ) : null}
       </span>

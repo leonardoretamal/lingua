@@ -58,6 +58,8 @@ export interface NodoLeccion {
   orden: number
   dificultad: number
   tipo: string
+  intencion: string
+  duracionMinutos: number
   estado: EstadoLeccion
   esPruebaNivel: boolean
   esGramatica: boolean
@@ -122,6 +124,8 @@ interface FilaLeccionMapa {
   orden: number
   dificultad: number
   tipo: string
+  intencion: string
+  duracionMinutos: number
 }
 
 interface FilaUnidadMapa {
@@ -181,6 +185,8 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
           orden: lessons.orden,
           dificultad: lessons.difficulty,
           tipo: lessons.tipo,
+          intencion: lessons.intencion,
+          duracionMinutos: lessons.duracionMinutos,
         })
         .from(lessons)
         .where(isNull(lessons.deletedAt))
@@ -385,6 +391,8 @@ export async function obtenerMapaNiveles(usuarioId: string): Promise<MapaNiveles
           orden: leccion.orden,
           dificultad: leccion.dificultad,
           tipo: leccion.tipo,
+          intencion: leccion.intencion,
+          duracionMinutos: leccion.duracionMinutos,
           estado,
           esPruebaNivel: esPrueba,
           esGramatica: leccion.tipo === 'gramatica',

@@ -6,7 +6,9 @@ import {
   UMBRAL_APROBACION_LECCION,
   UMBRAL_APROBACION_PRUEBA_NIVEL,
 } from '@lingua/config'
+import { ETIQUETAS_INTENCION } from '@lingua/types'
 import type {
+  IntencionLeccion,
   MetadataProveedorIa,
   ResultadoCorreccionIa,
   ResultadoDiagnosticoIa,
@@ -879,7 +881,11 @@ export function ReproductorLeccion({
               {leccion.titulo}
             </span>
             <span className="text-xs text-muted-foreground">
-              {esChat ? 'Chat' : esLlamada ? 'Llamada' : NOMBRES_FASE[fase]}
+              {esChat
+                ? 'Chat'
+                : esLlamada
+                  ? 'Llamada'
+                  : `${NOMBRES_FASE[fase]} · ${ETIQUETAS_INTENCION[leccion.intencion as IntencionLeccion] ?? leccion.intencion}`}
             </span>
           </div>
           {!esChat && !esLlamada ? (
