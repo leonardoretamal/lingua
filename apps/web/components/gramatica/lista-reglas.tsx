@@ -21,9 +21,11 @@ import {
 } from '@lingua/ui/components/dialog'
 import { Revelar } from '@lingua/ui/components/revelar'
 import { cn } from '@lingua/ui/lib/utils'
-import { BookOpenIcon, LockIcon } from 'lucide-react'
+import { BookOpenIcon, LockIcon, RepeatIcon } from 'lucide-react'
+import Link from 'next/link'
 
 import { PanelGramatica } from '@/components/lecciones/panel-gramatica'
+import type { ProgresoRegla } from '@/lib/progreso-gramatica'
 
 export interface ReglaListada {
   id: string
@@ -36,9 +38,15 @@ interface PropsListaReglas {
   reglas: ReglaListada[]
   modoProfundo: boolean
   nivelAlcanzado: NivelCEFR
+  progresoPorRegla: Record<string, ProgresoRegla>
 }
 
-export function ListaReglas({ reglas, modoProfundo, nivelAlcanzado }: PropsListaReglas) {
+export function ListaReglas({
+  reglas,
+  modoProfundo,
+  nivelAlcanzado,
+  progresoPorRegla,
+}: PropsListaReglas) {
   const indiceAlcanzado = NIVELES_CEFR.indexOf(nivelAlcanzado)
 
   return (
@@ -50,15 +58,20 @@ export function ListaReglas({ reglas, modoProfundo, nivelAlcanzado }: PropsLista
           indiceRegla === indiceAlcanzado + 1
             ? `Completa el nivel ${nivelAlcanzado} para desbloquear esta gramática.`
             : `Se desbloquea al alcanzar el nivel ${item.nivelCefr}.`
+        const progreso = progresoPorRegla[item.id]
+        const porcentajeLecciones =
+          progreso && progreso.leccionesTotales > 0
+            ? Math.round((progreso.leccionesCompletadas * 100) / progreso.leccionesTotales)
+            : 0
 
         return (
           <Revelar key={item.id} retraso={indice * 0.05} className="h-full">
             <Card
               className={cn(
-                'h-full rounded-3xl border bg-card/90 shadow-flotante ring-0 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevada',
+                'h-full rounded-xl border bg-card shadow-sm ring-0 transition-colors duration-200',
                 bloqueada
                   ? 'border-dashed border-border/70 bg-muted/40 opacity-80'
-                  : 'border-border/60',
+                  : 'border-border',
               )}
             >
               <CardHeader>
@@ -84,21 +97,78 @@ export function ListaReglas({ reglas, modoProfundo, nivelAlcanzado }: PropsLista
                     </p>
                   </div>
                 ) : (
-                  <Dialog>
-                    <DialogTrigger
-                      render={<Button variant="outline" size="sm" className="w-full rounded-xl" />}
-                    >
-                      <BookOpenIcon aria-hidden="true" />
-                      Ver regla
-                    </DialogTrigger>
-                    <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-lg">
-                      <DialogHeader>
-                        <DialogTitle>{item.regla.nombre}</DialogTitle>
-                        <DialogDescription>Nivel {item.nivelCefr}</DialogDescription>
-                      </DialogHeader>
-                      <PanelGramatica regla={item.regla} profundo={modoProfundo} />
-                    </DialogContent>
-                  </Dialog>
+                  <div className="flex flex-col gap-3">
+                    {progreso ? (
+                      <div className="flex flex-col gap-2.5 rounded-xl border border-border/60 bg-muted/30 p-3">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="text-muted-foreground">Lecciones completadas</span>
+                          <span className="font-medium tabular-nums">
+                            {progreso.leccionesCompletadas} de {progreso.leccionesTotales}
+                          </span>
+                        </div>
+                        <div
+                          className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+                          role="progressbar"
+                          aria-label="Lecciones completadas de esta regla"
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-valuenow={porcentajeLecciones}
+                        >
+                          <div
+                            className="h-full rounded-full bg-primary transition-all duration-300"
+                            style={{ width: `${porcentajeLecciones}%` }}
+                          />
+                        </div>
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="text-muted-foreground">Ejercicios practicados</span>
+                          <span className="font-medium tabular-nums">
+                            {progreso.ejerciciosPracticados} de {progreso.ejerciciosTotales}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="text-muted-foreground">Acierto</span>
+                          <span className="font-medium tabular-nums">
+                            {progreso.porcentajeAcierto === null
+                              ? 'Sin datos'
+                              : `${progreso.porcentajeAcierto}%`}
+                          </span>
+                        </div>
+                      </div>
+                    ) : null}
+                    <Dialog>
+                      <DialogTrigger
+                        render={
+                          <Button variant="outline" size="sm" className="w-full rounded-xl" />
+                        }
+                      >
+                        <BookOpenIcon aria-hidden="true" />
+                        Ver regla
+                      </DialogTrigger>
+                      <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-lg">
+                        <DialogHeader>
+                          <DialogTitle>{item.regla.nombre}</DialogTitle>
+                          <DialogDescription>Nivel {item.nivelCefr}</DialogDescription>
+                        </DialogHeader>
+                        <PanelGramatica regla={item.regla} profundo={modoProfundo} />
+                      </DialogContent>
+                    </Dialog>
+                    {progreso && progreso.ejerciciosTotales > 0 ? (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        className="w-full rounded-xl"
+                        nativeButton={false}
+                        render={<Link href={`/gramatica/${item.slug}/repaso`} />}
+                      >
+                        <RepeatIcon aria-hidden="true" />
+                        Repasar esta regla
+                      </Button>
+                    ) : (
+                      <p className="text-center text-xs text-muted-foreground">
+                        Todavía no hay ejercicios para repasar esta regla.
+                      </p>
+                    )}
+                  </div>
                 )}
               </CardContent>
             </Card>

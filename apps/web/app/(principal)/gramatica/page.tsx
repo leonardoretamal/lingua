@@ -17,6 +17,7 @@ import { PaginacionGramatica } from '@/components/gramatica/paginacion-gramatica
 import { esquemaReglaGramatical, grammarRules } from '@lingua/db'
 import { obtenerBaseDeDatos } from '@/lib/base-de-datos'
 import { obtenerNivelAlcanzado, obtenerUsuarioXp } from '@/lib/panel'
+import { obtenerProgresoReglas } from '@/lib/progreso-gramatica'
 import { obtenerSesion } from '@/lib/sesion'
 
 const REGLAS_POR_PAGINA = 9
@@ -121,6 +122,11 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
     }
   }
 
+  const progresoPorRegla = await obtenerProgresoReglas(
+    sesion.user.id,
+    reglas.map((item) => item.id),
+  )
+
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       <Revelar>
@@ -133,7 +139,7 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
             <p className="text-sm text-muted-foreground">
               {preferencias.modoGramaticaProfunda
                 ? 'Modo profundo: más ejemplos, comparaciones con inglés y chino, y el origen de cada regla.'
-                : 'Todas las reglas del curso, con ejemplos y comparaciones.'}
+                : 'Todas las reglas del curso, con ejemplos, comparaciones y tu progreso de práctica.'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -167,6 +173,7 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
             reglas={reglas}
             modoProfundo={preferencias.modoGramaticaProfunda}
             nivelAlcanzado={nivelAlcanzado}
+            progresoPorRegla={progresoPorRegla}
           />
           <Revelar retraso={0.1}>
             <PaginacionGramatica pagina={pagina} totalPaginas={totalPaginas} />
