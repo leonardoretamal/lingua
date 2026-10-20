@@ -14,6 +14,7 @@ import {
   ejerciciosCalificables,
   ordenarParaCandado,
   predecesorasPendientes,
+  UMBRAL_APROBACION_LECCION,
   pruebaNivelAprobada,
   puedeCerrarPorModoLeccion,
   validarConjuntoCompleto,
@@ -202,6 +203,10 @@ comprobar(
 )
 
 comprobar(UMBRAL_APROBACION_PRUEBA_NIVEL === 80, 'el umbral de la prueba de nivel es 80')
+comprobar(
+  UMBRAL_APROBACION_LECCION === 60,
+  'el umbral de la lección regular es 60 y la UI usa el mismo número',
+)
 
 // 1. La voz se recomputa en el servidor desde la transcripción: la clase es
 // "voz" (nunca "ia") y la comparación que usa el servidor puntúa la

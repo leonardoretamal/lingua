@@ -1,12 +1,9 @@
+import { UMBRAL_APROBACION_LECCION, UMBRAL_APROBACION_PRUEBA_NIVEL } from '@lingua/config'
 import type { TipoEjercicio } from '@lingua/types'
 
-// Puntaje minimo para aprobar la prueba de nivel y cerrar el nivel. Las
-// lecciones de chat y de llamada usan su propio umbral de 70.
-export const UMBRAL_APROBACION_PRUEBA_NIVEL = 80
-
-// Puntaje minimo para completar una leccion regular. La voz ya se recalcula
-// en el servidor; este umbral se aplica al promedio de todos los ejercicios.
-export const UMBRAL_APROBACION_LECCION = 60
+// El umbral vive en @lingua/config para que la UI, la API y las pruebas usen
+// exactamente el mismo numero. Se reexporta aqui por compatibilidad.
+export { UMBRAL_APROBACION_LECCION, UMBRAL_APROBACION_PRUEBA_NIVEL }
 
 // Como confia el servidor en cada tipo de ejercicio: los locales y los de voz
 // se recomputan desde el valor enviado con los mismos correctores que el

@@ -41,6 +41,14 @@ export function calcularXpEjercicio(dificultad: number, puntaje: number): number
   return Math.round(xpBase * factor)
 }
 
+// Puntaje minimo para aprobar la prueba de nivel y cerrar el nivel. Las
+// lecciones de chat y de llamada usan su propio umbral de 70.
+export const UMBRAL_APROBACION_PRUEBA_NIVEL = 80
+
+// Puntaje minimo para completar una leccion regular. Es el mismo numero que
+// usa el servidor al validar el progreso, y la UI lo muestra en el cierre.
+export const UMBRAL_APROBACION_LECCION = 60
+
 export const OPCIONES_META_DIARIA = [5, 10, 15] as const
 
 export const LIMITE_REPASOS_SESION = 20

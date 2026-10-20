@@ -1,6 +1,11 @@
 'use client'
 
-import { FASE_POR_TIPO, NOMBRES_FASE } from '@lingua/config'
+import {
+  FASE_POR_TIPO,
+  NOMBRES_FASE,
+  UMBRAL_APROBACION_LECCION,
+  UMBRAL_APROBACION_PRUEBA_NIVEL,
+} from '@lingua/config'
 import type {
   MetadataProveedorIa,
   ResultadoCorreccionIa,
@@ -293,7 +298,9 @@ export function ReproductorLeccion({
     const puntaje = Math.round(
       registrados.reduce((suma, item) => suma + item.puntaje, 0) / Math.max(registrados.length, 1),
     )
-    const aprobado = puntaje >= 80
+    const umbral =
+      leccion.tipo === 'prueba-nivel' ? UMBRAL_APROBACION_PRUEBA_NIVEL : UMBRAL_APROBACION_LECCION
+    const aprobado = puntaje >= umbral
     const titulosRepasados = Object.keys(intentos)
       .map((clave) => leccion.ejercicios[Number(clave)])
       .filter((item): item is EjercicioReproducible => item !== undefined)
@@ -323,8 +330,8 @@ export function ReproductorLeccion({
             </h1>
             <p className="text-sm text-balance text-muted-foreground">
               {aprobado
-                ? 'Superaste la meta de 80 puntos.'
-                : 'Necesitas 80 para aprobar. Puedes repetirla cuando quieras.'}
+                ? `Superaste la meta de ${umbral} puntos.`
+                : `Necesitas ${umbral} para aprobar. Puedes repetirla cuando quieras.`}
             </p>
           </div>
           {resumen ? (
