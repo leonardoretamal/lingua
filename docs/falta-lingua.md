@@ -27,7 +27,7 @@ La app es personal, para el usuario y su novia. El objetivo no es vender ni comp
 - [x] **Validador de contenido en CI y con las reglas nuevas.** (20/10/2026) El validador existe, pero no corre en CI y todavía no comprueba todas las reglas de la especificación.
   - Criterio: CI ejecuta `pnpm --filter @lingua/db validar:contenido`; falla si una lección no tiene una intención, si A1 usa oraciones largas, si el test usa contenido no enseñado, si falta el presupuesto de duración o si una palabra no se recicla en la unidad.
   - Archivos: `packages/db/src/validar-contenido.ts`, `.github/workflows/ci.yml`, `docs/especificacion-contenido.md`.
-- [ ] **Hints homogéneos en todos los tipos.** `HintEjercicio` ya existe, pero la pista no está disponible de la misma forma en todos los ejercicios.
+- [x] **Hints homogéneos en todos los tipos.** (20/10/2026) `HintEjercicio` ya existe, pero la pista no está disponible de la misma forma en todos los ejercicios.
   - Criterio: todos los tipos evaluables tienen un botón de pista; la pista sale del contenido, no de un campo opcional suelto; se puede consultar antes de responder.
   - Archivos: `packages/types/src/ejercicios.ts`, `packages/db/src/validacion/payloads.ts`, `reproductor-leccion.tsx`, seeds.
 

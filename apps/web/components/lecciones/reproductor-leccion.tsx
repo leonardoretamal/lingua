@@ -34,6 +34,7 @@ import {
   BookOpenIcon,
   CircleCheckIcon,
   CircleXIcon,
+  LightbulbIcon,
   MessageSquareWarningIcon,
   XIcon,
 } from 'lucide-react'
@@ -51,6 +52,7 @@ import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
 import { esLeccionLlamada } from '@/lib/llamada-leccion'
 import { guardarProgresoLeccion, guardarProgresoRepaso } from '@/lib/progreso-cliente'
 import type { ResultadoEjercicioProgreso, ResumenProgreso } from '@/lib/progreso-esquemas'
+import { pistaDeEjercicio } from '@/lib/pistas'
 import { construirSolicitudDiagnostico } from '@/lib/repaso-diagnostico'
 
 import { EjercicioConversacion } from './ejercicio-conversacion'
@@ -124,12 +126,19 @@ export function ReproductorLeccion({
   const [justificacion, setJustificacion] = useState('')
   const [enviandoRefutacion, setEnviandoRefutacion] = useState(false)
   const [refutacionAbierta, setRefutacionAbierta] = useState(false)
+  const [pistaVisible, setPistaVisible] = useState(false)
   const guardadoRef = useRef(false)
+
   const diagnosticoPedidoRef = useRef<number | null>(null)
 
   const indice = cola[cursor] ?? 0
   const total = cola.length
   const ejercicio = leccion.ejercicios[indice]
+  const pista = ejercicio ? pistaDeEjercicio(ejercicio) : null
+
+  useEffect(() => {
+    setPistaVisible(false)
+  }, [indice])
   // Las lecciones de chat y de llamada se resuelven conversando con la IA
   // y no pasan por el flujo de ejercicios: el reproductor muestra el modo
   // correspondiente directamente.
@@ -903,7 +912,23 @@ export function ReproductorLeccion({
         ) : esLlamada ? (
           <ModoLlamada leccion={leccion} />
         ) : (
-          renderizarEjercicio(ejercicio)
+          <>
+            {pista && !resultado ? (
+              <div className="flex flex-col gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="self-start rounded-full"
+                  onClick={() => setPistaVisible((visible) => !visible)}
+                >
+                  <LightbulbIcon />
+                  {pistaVisible ? 'Ocultar pista' : 'Ver pista'}
+                </Button>
+                {pistaVisible ? <HintEjercicio hint={pista} /> : null}
+              </div>
+            ) : null}
+            {renderizarEjercicio(ejercicio)}
+          </>
         )}
         {resultado ? (
           <div
