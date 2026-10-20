@@ -101,14 +101,14 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
       </span>
       <span className="truncate text-xs text-muted-foreground">
         {completada
-          ? `Completada${leccion.puntaje !== null ? ` · ${leccion.puntaje} de 100` : ''}`
+          ? `Completada${leccion.puntaje !== null ? ` · ${leccion.puntaje} de 100` : ''} · ${leccion.duracionMinutos} min`
           : actual
             ? esPrueba
-              ? 'Demuestra lo aprendido en el nivel'
+              ? `Demuestra lo aprendido en el nivel · ${leccion.duracionMinutos} min`
               : esPruebaUnidad
-                ? 'Demuestra lo aprendido en la unidad'
-                : 'Continuar aquí'
-            : 'Se desbloquea al avanzar'}
+                ? `Demuestra lo aprendido en la unidad · ${leccion.duracionMinutos} min`
+                : `Continuar aquí · ${leccion.duracionMinutos} min`
+            : `Se desbloquea al avanzar · ${leccion.duracionMinutos} min`}
       </span>
     </span>
   )

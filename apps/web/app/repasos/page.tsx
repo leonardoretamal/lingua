@@ -74,7 +74,7 @@ export default async function PaginaRepasos({
     contarPalabrasDebiles(sesion.user.id),
   ])
 
-  if (sesionElegida === 'repaso' || ejercicios.length > 0) {
+  if (ejercicios.length > 0) {
     const leccion: LeccionCompleta = {
       id: 'repaso',
       titulo: 'Repaso del día',
