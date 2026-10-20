@@ -119,3 +119,35 @@ export const userAchievements = pgTable(
   },
   (t) => [unique('user_achievements_user_achievement_unique').on(t.userId, t.achievementId)],
 )
+
+// Fuerza de cada palabra para la persona: se actualiza al responder ejercicios
+// que la contienen y permite filtrar el repaso a lo mas debil.
+export const vocabularyStrength = pgTable(
+  'vocabulary_strength',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    word: text('word').notNull(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    exerciseId: uuid('exercise_id')
+      .notNull()
+      .references(() => exercises.id, { onDelete: 'cascade' }),
+    strength: text('strength').notNull().default('WEAK'),
+    aciertos: integer('aciertos').notNull().default(0),
+    fallos: integer('fallos').notNull().default(0),
+    lastPracticedAt: timestamp('last_practiced_at', { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [
+    unique('vocabulary_strength_user_word_unique').on(t.userId, t.word),
+    index('vocabulary_strength_user_strength_idx').on(t.userId, t.strength),
+  ],
+)

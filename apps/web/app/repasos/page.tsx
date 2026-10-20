@@ -12,6 +12,7 @@ import { ReproductorLeccion } from '@/components/lecciones/reproductor-leccion'
 import type { LeccionCompleta } from '@/lib/lecciones'
 import {
   contarErroresPendientes,
+  contarPalabrasDebiles,
   obtenerEjerciciosParaErrores,
   obtenerEjerciciosParaSesion,
 } from '@/lib/progreso'
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 export default async function PaginaRepasos({
   searchParams,
 }: {
-  searchParams: Promise<{ sesion?: string }>
+  searchParams: Promise<{ sesion?: string; filtro?: string }>
 }) {
   const sesion = await obtenerSesion()
 
@@ -34,7 +35,8 @@ export default async function PaginaRepasos({
     redirect('/iniciar-sesion')
   }
 
-  const { sesion: sesionElegida } = await searchParams
+  const { sesion: sesionElegida, filtro } = await searchParams
+  const soloDebiles = filtro === 'debiles'
 
   if (sesionElegida === 'errores') {
     const { ejercicios, nivelCefr } = await obtenerEjerciciosParaErrores(
@@ -66,9 +68,10 @@ export default async function PaginaRepasos({
     return <ReproductorLeccion leccion={leccion} modo="repaso" />
   }
 
-  const [{ ejercicios, nivelCefr }, erroresPendientes] = await Promise.all([
-    obtenerEjerciciosParaSesion(sesion.user.id, LIMITE_REPASOS_SESION),
+  const [{ ejercicios, nivelCefr }, erroresPendientes, palabrasDebiles] = await Promise.all([
+    obtenerEjerciciosParaSesion(sesion.user.id, LIMITE_REPASOS_SESION, soloDebiles),
     contarErroresPendientes(sesion.user.id),
+    contarPalabrasDebiles(sesion.user.id),
   ])
 
   if (sesionElegida === 'repaso' || ejercicios.length > 0) {
@@ -102,10 +105,26 @@ export default async function PaginaRepasos({
                 Repasos
               </span>
               <EstadoVacio
-                titulo="No tienes repasos pendientes"
-                descripcion="Cuando toque repasar tus tarjetas, aparecerán aquí."
+                titulo={
+                  soloDebiles ? 'No tienes vocabulario débil' : 'No tienes repasos pendientes'
+                }
+                descripcion={
+                  soloDebiles
+                    ? 'Las palabras que falles aparecerán aquí para practicarlas aparte.'
+                    : 'Cuando toque repasar tus tarjetas, aparecerán aquí.'
+                }
                 icono={<RepeatIcon aria-hidden="true" />}
               />
+              {palabrasDebiles > 0 ? (
+                <Button
+                  variant="outline"
+                  className="w-full rounded-full active:scale-[0.98]"
+                  nativeButton={false}
+                  render={<Link href="/repasos?filtro=debiles&sesion=repaso" />}
+                >
+                  Practicar solo vocabulario débil ({palabrasDebiles})
+                </Button>
+              ) : null}
               <Button
                 className="w-full rounded-full active:scale-[0.98]"
                 nativeButton={false}

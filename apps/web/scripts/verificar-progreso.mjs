@@ -355,3 +355,27 @@ if (fallos > 0) {
 }
 
 console.log('Progreso: todas las comprobaciones pasaron')
+
+// Fuerza de vocabulario por palabra.
+const { fuerzaDesde, palabrasDeEjercicio } = await import('../lib/vocabulario.ts')
+
+comprobar(fuerzaDesde(0, 0) === 'WEAK', 'una palabra sin practica es WEAK')
+comprobar(fuerzaDesde(1, 1) === 'WEAK', 'una palabra con 50% y un acierto es WEAK')
+comprobar(fuerzaDesde(2, 1) === 'MEDIUM', 'una palabra con 2 aciertos y 1 fallo es MEDIUM')
+comprobar(fuerzaDesde(4, 1) === 'STRONG', 'una palabra con 4 aciertos y 1 fallo es STRONG')
+comprobar(fuerzaDesde(5, 0) === 'STRONG', 'una palabra con 5 aciertos es STRONG')
+
+const palabrasPresentacion = palabrasDeEjercicio({
+  id: 'x',
+  tipo: 'presentacion',
+  orden: 1,
+  payload: {
+    coreano: '화장실이 어디예요?',
+    romanizacion: 'hwajangsiri eodiyeyo?',
+    traduccion: '¿Dónde está el baño?',
+  },
+})
+comprobar(
+  palabrasPresentacion.includes('화장실이') && palabrasPresentacion.includes('어디예요'),
+  'las palabras se extraen del coreano y no del español',
+)

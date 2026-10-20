@@ -1,5 +1,5 @@
 import type { NivelCEFR } from '@lingua/types'
-import { calcularNivel, calcularXpEjercicio } from '@lingua/config'
+import { UMBRAL_APROBACION_LECCION, calcularNivel, calcularXpEjercicio } from '@lingua/config'
 import {
   achievements,
   esquemaRequisitoLogro,
@@ -11,6 +11,7 @@ import {
   userMistakes,
   userProgress,
   userXp,
+  vocabularyStrength,
   type BaseDeDatos,
 } from '@lingua/db'
 import { and, asc, count, desc, eq, inArray, isNull, lte, ne, notInArray, sql } from 'drizzle-orm'
@@ -36,6 +37,7 @@ import {
   validarConjuntoCompleto,
 } from './progreso-integridad'
 import { calidadDesdePuntaje, calcularSm2, type EstadoSm2 } from './repaso'
+import { fuerzaDesde, palabrasDeEjercicio } from './vocabulario'
 
 type Transaccion = Parameters<Parameters<BaseDeDatos['transaction']>[0]>[0]
 
@@ -92,6 +94,90 @@ function calcularPuntajesPorEjercicio(
   }
 
   return puntajePorId
+}
+
+async function actualizarFuerzaVocabulario(
+  tx: Transaccion,
+  usuarioId: string,
+  filas: (FilaEjercicio & { lessonId?: string })[],
+  puntajePorId: Map<string, number>,
+  lessonIdRespaldo: string,
+): Promise<void> {
+  const entradas = new Map<string, { lessonId: string; exerciseId: string; acierto: boolean }>()
+
+  for (const fila of filas) {
+    const puntaje = puntajePorId.get(fila.id)
+
+    if (puntaje === undefined) {
+      continue
+    }
+
+    const ejercicio = construirEjercicio(fila)
+
+    if (!ejercicio) {
+      continue
+    }
+
+    for (const palabra of palabrasDeEjercicio(ejercicio)) {
+      if (!entradas.has(palabra)) {
+        entradas.set(palabra, {
+          lessonId: fila.lessonId ?? lessonIdRespaldo,
+          exerciseId: fila.id,
+          acierto: puntaje >= UMBRAL_APROBACION_LECCION,
+        })
+      }
+    }
+  }
+
+  if (entradas.size === 0) {
+    return
+  }
+
+  const existentes = await tx
+    .select()
+    .from(vocabularyStrength)
+    .where(
+      and(
+        eq(vocabularyStrength.userId, usuarioId),
+        inArray(vocabularyStrength.word, [...entradas.keys()]),
+      ),
+    )
+
+  const porPalabra = new Map(existentes.map((fila) => [fila.word, fila]))
+  const ahora = new Date()
+
+  const valores = [...entradas.entries()].map(([word, entrada]) => {
+    const previo = porPalabra.get(word)
+    const aciertos = (previo?.aciertos ?? 0) + (entrada.acierto ? 1 : 0)
+    const fallos = (previo?.fallos ?? 0) + (entrada.acierto ? 0 : 1)
+
+    return {
+      userId: usuarioId,
+      word,
+      lessonId: entrada.lessonId,
+      exerciseId: entrada.exerciseId,
+      strength: fuerzaDesde(aciertos, fallos),
+      aciertos,
+      fallos,
+      lastPracticedAt: ahora,
+    }
+  })
+
+  await tx
+    .insert(vocabularyStrength)
+    .values(valores)
+    .onConflictDoUpdate({
+      target: [vocabularyStrength.userId, vocabularyStrength.word],
+      set: {
+        lessonId: sql`excluded.lesson_id`,
+        exerciseId: sql`excluded.exercise_id`,
+        strength: sql`excluded.strength`,
+        aciertos: sql`excluded.aciertos`,
+        fallos: sql`excluded.fallos`,
+        lastPracticedAt: sql`excluded.last_practiced_at`,
+        updatedAt: ahora,
+      },
+    })
 }
 
 // Candado intra-nivel: la leccion solo se puede registrar si todas sus
@@ -549,6 +635,8 @@ export async function registrarLeccionCompletada(
     }
 
     const puntajePorId = calcularPuntajesPorEjercicio(calificables, resultados)
+    await actualizarFuerzaVocabulario(tx, usuarioId, calificables, puntajePorId, leccion.id)
+
     const promedio =
       calificables.length > 0
         ? Math.round(
@@ -859,6 +947,13 @@ export async function registrarRepaso(
       )
 
     const puntajePorId = calcularPuntajesPorEjercicio(filasEjercicios, resultados)
+    await actualizarFuerzaVocabulario(
+      tx,
+      usuarioId,
+      filasEjercicios,
+      puntajePorId,
+      filasEjercicios[0]?.lessonId ?? '',
+    )
 
     const pendientes = await tx
       .select()
@@ -1035,6 +1130,7 @@ export async function obtenerEjerciciosParaErrores(
 export async function obtenerEjerciciosParaSesion(
   usuarioId: string,
   limite: number,
+  soloDebiles = false,
 ): Promise<RepasoPendiente> {
   const baseDeDatos = obtenerBaseDeDatos()
   const ahora = new Date()
@@ -1060,6 +1156,23 @@ export async function obtenerEjerciciosParaSesion(
       .limit(limite),
   ])
 
+  // Con el filtro de vocabulario debil solo se sirven ejercicios que contienen
+  // al menos una palabra clasificada como WEAK.
+  let permitidos: Set<string> | null = null
+
+  if (soloDebiles) {
+    const debiles = await baseDeDatos
+      .select({ exerciseId: vocabularyStrength.exerciseId })
+      .from(vocabularyStrength)
+      .where(and(eq(vocabularyStrength.userId, usuarioId), eq(vocabularyStrength.strength, 'WEAK')))
+
+    permitidos = new Set(debiles.map((fila) => fila.exerciseId))
+
+    if (permitidos.size === 0) {
+      return { ejercicios: [], nivelCefr: 'A1' }
+    }
+  }
+
   // Errores primero, luego repaso. Sin duplicados (si un ejercicio esta en
   // ambas listas, solo aparece una vez).
   const idsErrores = new Set(bandejaErrores.map((fila) => fila.exerciseId))
@@ -1067,11 +1180,19 @@ export async function obtenerEjerciciosParaSesion(
   const vistos = new Set<string>()
 
   for (const id of idsErrores) {
+    if (permitidos !== null && !permitidos.has(id)) {
+      continue
+    }
+
     idsUnicos.push(id)
     vistos.add(id)
   }
 
   for (const pendiente of pendientesRepaso) {
+    if (permitidos !== null && !permitidos.has(pendiente.exerciseId)) {
+      continue
+    }
+
     if (!vistos.has(pendiente.exerciseId)) {
       idsUnicos.push(pendiente.exerciseId)
       vistos.add(pendiente.exerciseId)
@@ -1287,6 +1408,17 @@ export async function registrarRespuestaRepaso(
 
     return true
   })
+}
+
+export async function contarPalabrasDebiles(usuarioId: string): Promise<number> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  const [fila] = await baseDeDatos
+    .select({ total: count() })
+    .from(vocabularyStrength)
+    .where(and(eq(vocabularyStrength.userId, usuarioId), eq(vocabularyStrength.strength, 'WEAK')))
+
+  return fila?.total ?? 0
 }
 
 // Conteo de la bandeja para la seccion de /repasos.
