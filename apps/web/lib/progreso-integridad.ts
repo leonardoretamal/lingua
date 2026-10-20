@@ -20,6 +20,8 @@ export function claseEjercicioServidor(tipo: TipoEjercicio): ClaseEjercicioServi
     case 'emparejar':
     case 'lectura':
     case 'gramatica':
+    case 'highlighter':
+    case 'true-false':
       return 'local'
     case 'pronunciar':
     case 'dictado':

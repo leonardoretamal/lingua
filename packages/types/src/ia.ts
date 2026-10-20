@@ -73,6 +73,10 @@ export interface ContextoLlamadaLeccion {
   tema: string
   situacion?: string
   frases?: string[]
+  rol?: string
+  objetivo?: string
+  rubrica?: string[]
+  turnos?: number
 }
 
 export interface ResultadoEvaluacionLlamadaIa {
@@ -95,6 +99,10 @@ export interface ContextoChat {
   reglaNombre?: string
   reglaFormula?: string
   frases?: string[]
+  rol?: string
+  objetivo?: string
+  rubrica?: string[]
+  turnos?: number
 }
 
 export interface ResultadoEvaluacionChatIa {
@@ -145,4 +153,18 @@ export interface ResultadoRetoIa {
   oraciones: ResultadoRetoIaOracion[]
   resumen: string
   puntaje: number
+}
+
+export interface SolicitudExplicacion {
+  tipo: string
+  consigna: string
+  respuesta: string
+  correccion: string
+  explicacion?: string
+  pregunta: string
+  nivel: NivelCEFR
+}
+
+export interface ResultadoExplicacionIa {
+  respuesta: string
 }

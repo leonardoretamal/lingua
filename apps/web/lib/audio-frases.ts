@@ -67,6 +67,12 @@ export async function obtenerFrasesDeLeccion(slug: string): Promise<AudioLeccion
           traduccion: ejercicio.payload.traduccion ?? 'Texto de lectura',
         })
         break
+      case 'highlighter':
+        agregar({
+          coreano: ejercicio.payload.texto,
+          traduccion: ejercicio.payload.traduccion,
+        })
+        break
       case 'gramatica':
         for (const ejemplo of ejercicio.payload.ensenanza.ejemplos) {
           agregar({

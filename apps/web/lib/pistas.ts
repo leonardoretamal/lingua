@@ -87,6 +87,16 @@ export function pistaDeEjercicio(ejercicio: EjercicioReproducible): HintEjercici
         tipo: 'regla',
         texto: `${ejercicio.payload.reglaNombre}: ${ejercicio.payload.reglaFormula}`,
       }
+    case 'highlighter':
+      return {
+        tipo: 'pista',
+        texto: `Hay ${ejercicio.payload.fragmentos.length} expresiones por resaltar. Una de ellas es "${ejercicio.payload.fragmentos[0] ?? ''}".`,
+      }
+    case 'true-false':
+      return {
+        tipo: 'pista',
+        texto: `Son ${ejercicio.payload.afirmaciones.length} afirmaciones. Revisa la presentación y el vocabulario de la lección antes de responder.`,
+      }
     case 'test-mixto':
       return {
         tipo: 'pista',

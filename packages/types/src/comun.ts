@@ -25,6 +25,8 @@ export type TipoEjercicio =
   | 'lectura'
   | 'gramatica'
   | 'llamada'
+  | 'highlighter'
+  | 'true-false'
 
 export const TIPOS_LECCION = [
   'estandar',

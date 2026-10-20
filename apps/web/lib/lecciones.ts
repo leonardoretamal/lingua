@@ -9,6 +9,7 @@ import {
   esquemaEmparejar,
   esquemaEscribirCoreano,
   esquemaGramatica,
+  esquemaHighlighter,
   esquemaLectura,
   esquemaLlamada,
   esquemaOpcionMultiple,
@@ -17,6 +18,7 @@ import {
   esquemaPronunciar,
   esquemaReglaGramatical,
   esquemaTestMixto,
+  esquemaVerdaderoFalso,
   courses,
   exercises,
   grammarRules,
@@ -34,6 +36,7 @@ import type {
   PayloadEmparejar,
   PayloadEscribirCoreano,
   PayloadGramatica,
+  PayloadHighlighter,
   PayloadLectura,
   PayloadLlamada,
   PayloadOpcionMultiple,
@@ -41,6 +44,7 @@ import type {
   PayloadPresentacion,
   PayloadPronunciar,
   PayloadTestMixto,
+  PayloadVerdaderoFalso,
   ReglaGramatical,
   TipoEjercicio,
   TipoLeccion,
@@ -67,6 +71,8 @@ export type EjercicioReproducible =
   | { id: string; tipo: 'lectura'; orden: number; payload: PayloadLectura }
   | { id: string; tipo: 'gramatica'; orden: number; payload: PayloadGramatica }
   | { id: string; tipo: 'llamada'; orden: number; payload: PayloadLlamada }
+  | { id: string; tipo: 'highlighter'; orden: number; payload: PayloadHighlighter }
+  | { id: string; tipo: 'true-false'; orden: number; payload: PayloadVerdaderoFalso }
 
 export interface LeccionSiguiente {
   slug: string
@@ -210,6 +216,20 @@ export function construirEjercicio(fila: FilaEjercicio): EjercicioReproducible |
         tipo: fila.tipo,
         orden: fila.orden,
         payload: esquemaLlamada.parse(fila.payload),
+      }
+    case 'highlighter':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaHighlighter.parse(fila.payload),
+      }
+    case 'true-false':
+      return {
+        id: fila.id,
+        tipo: fila.tipo,
+        orden: fila.orden,
+        payload: esquemaVerdaderoFalso.parse(fila.payload),
       }
     default:
       return null

@@ -15,6 +15,8 @@ export type EjercicioLocal = Extract<
       | 'emparejar'
       | 'lectura'
       | 'gramatica'
+      | 'highlighter'
+      | 'true-false'
   }
 >
 
@@ -93,6 +95,55 @@ export function corregirEjercicio(
         correcto: completado,
         puntaje,
         explicacion: ejercicio.payload.explicacion,
+      }
+    }
+    case 'highlighter': {
+      if (valor.tipo !== 'highlighter') {
+        return { correcto: false, puntaje: 0 }
+      }
+
+      const correctos = new Set(ejercicio.payload.fragmentos)
+      const elegidos = new Set(valor.seleccion)
+      const exacto =
+        elegidos.size === correctos.size &&
+        valor.seleccion.length === elegidos.size &&
+        valor.seleccion.every((fragmento) => correctos.has(fragmento))
+
+      return {
+        correcto: exacto,
+        puntaje: exacto ? 100 : 0,
+        explicacion: ejercicio.payload.explicacion,
+      }
+    }
+    case 'true-false': {
+      if (valor.tipo !== 'verdadero-falso') {
+        return { correcto: false, puntaje: 0 }
+      }
+
+      const respuestas = new Map(
+        valor.respuestas.map((respuesta) => [respuesta.id, respuesta.valor]),
+      )
+      const total = ejercicio.payload.afirmaciones.length
+      let aciertos = 0
+      const falladas: string[] = []
+
+      for (const afirmacion of ejercicio.payload.afirmaciones) {
+        if (respuestas.get(afirmacion.id) === afirmacion.verdadero) {
+          aciertos += 1
+        } else if (afirmacion.explicacion) {
+          falladas.push(afirmacion.explicacion)
+        }
+      }
+
+      const puntaje = total > 0 ? Math.round((aciertos / total) * 100) : 0
+
+      return {
+        correcto: puntaje >= 80,
+        puntaje,
+        explicacion:
+          falladas.length > 0
+            ? falladas.join(' ')
+            : `${aciertos} de ${total} afirmaciones correctas.`,
       }
     }
     case 'lectura':

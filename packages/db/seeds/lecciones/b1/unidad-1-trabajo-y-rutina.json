@@ -76,18 +76,14 @@
           }
         },
         {
-          "tipo": "leer-elegir",
+          "tipo": "highlighter",
           "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "제 일은 손님을 돕는 일이에요.",
-            "opciones": [
-              "Mi trabajo es ayudar a los clientes.",
-              "Mi trabajo es cocinar para los clientes.",
-              "Mi trabajo es limpiar la oficina."
-            ],
-            "indiceCorrecto": 0,
-            "explicacion": "돕는 일 es el trabajo de ayudar."
+            "texto": "김진수 씨는 서울에 있는 회사원이에요. 그의 일은 컴퓨터 프로그램을 만드는 일이에요. 아침 여덟 시에 집에서 나와서 지하철로 회사에 가요. 일이 많으면 저녁 늦게까지 야근해요. 그래도 주말에는 꼭 쉬어요.",
+            "traduccion": "Kim Jinsu es empleado de una empresa en Seúl. Su trabajo es crear programas de computadora. Sale de casa a las ocho de la mañana y va a la empresa en metro. Cuando hay mucho trabajo, hace horas extra hasta tarde. Aun así, descansa siempre los fines de semana.",
+            "fragmentos": ["회사원", "프로그램을 만드는 일", "지하철로", "야근해요"],
+            "explicacion": "회사원 indica el oficio, -는 일 nombra la actividad y 야근하다 describe trabajar horas extra."
           }
         },
         {

@@ -46,6 +46,8 @@ for (const tipo of [
   'emparejar',
   'lectura',
   'gramatica',
+  'highlighter',
+  'true-false',
 ]) {
   comprobar(esEjercicioLocal(local(tipo, {})) === true, `${tipo} se recalcula en el servidor`)
 }
@@ -161,6 +163,110 @@ comprobar(
   'la presentación siempre puntúa 100',
 )
 
+// Highlighter: solo el conjunto exacto de fragmentos puntúa 100.
+const highlighter = local('highlighter', {
+  texto: '김진수 씨는 회사원이에요.',
+  fragmentos: ['회사원', '김진수'],
+  explicacion: 'x',
+})
+
+comprobar(
+  corregirEjercicio(highlighter, { tipo: 'highlighter', seleccion: ['회사원', '김진수'] })
+    .puntaje === 100,
+  'highlighter con los fragmentos exactos puntúa 100',
+)
+comprobar(
+  corregirEjercicio(highlighter, { tipo: 'highlighter', seleccion: ['김진수', '회사원'] })
+    .puntaje === 100,
+  'highlighter acepta los fragmentos en otro orden',
+)
+comprobar(
+  corregirEjercicio(highlighter, { tipo: 'highlighter', seleccion: ['회사원'] }).puntaje === 0,
+  'highlighter con un fragmento de menos puntúa 0',
+)
+comprobar(
+  corregirEjercicio(highlighter, { tipo: 'highlighter', seleccion: ['회사원', '김진수', '서울'] })
+    .puntaje === 0,
+  'highlighter con un fragmento de más puntúa 0',
+)
+comprobar(
+  corregirEjercicio(highlighter, { tipo: 'opcion', indice: 0 }).puntaje === 0,
+  'highlighter con un valor de otro tipo puntúa 0',
+)
+
+// Verdadero o falso: cuenta aciertos y aprueba con 80 o más.
+const verdaderoFalso = local('true-false', {
+  afirmaciones: [
+    { id: 'a1', verdadero: true, explicacion: 'f1' },
+    { id: 'a2', verdadero: false, explicacion: 'f2' },
+    { id: 'a3', verdadero: true, explicacion: 'f3' },
+    { id: 'a4', verdadero: false, explicacion: 'f4' },
+    { id: 'a5', verdadero: true, explicacion: 'f5' },
+  ],
+})
+
+const todasCorrectas = {
+  tipo: 'verdadero-falso',
+  respuestas: [
+    { id: 'a1', valor: true },
+    { id: 'a2', valor: false },
+    { id: 'a3', valor: true },
+    { id: 'a4', valor: false },
+    { id: 'a5', valor: true },
+  ],
+}
+
+comprobar(
+  corregirEjercicio(verdaderoFalso, todasCorrectas).puntaje === 100 &&
+    corregirEjercicio(verdaderoFalso, todasCorrectas).correcto === true,
+  'true-false con todas correctas puntúa 100 y aprueba',
+)
+
+const cuatroCorrectas = {
+  tipo: 'verdadero-falso',
+  respuestas: [
+    { id: 'a1', valor: true },
+    { id: 'a2', valor: false },
+    { id: 'a3', valor: true },
+    { id: 'a4', valor: true },
+    { id: 'a5', valor: true },
+  ],
+}
+
+comprobar(
+  corregirEjercicio(verdaderoFalso, cuatroCorrectas).puntaje === 80 &&
+    corregirEjercicio(verdaderoFalso, cuatroCorrectas).correcto === true,
+  'true-false con 4 de 5 puntúa 80 y aprueba',
+)
+
+const tresCorrectas = {
+  tipo: 'verdadero-falso',
+  respuestas: [
+    { id: 'a1', valor: true },
+    { id: 'a2', valor: false },
+    { id: 'a3', valor: true },
+    { id: 'a4', valor: true },
+    { id: 'a5', valor: false },
+  ],
+}
+
+comprobar(
+  corregirEjercicio(verdaderoFalso, tresCorrectas).puntaje === 60 &&
+    corregirEjercicio(verdaderoFalso, tresCorrectas).correcto === false,
+  'true-false con 3 de 5 puntúa 60 y no aprueba',
+)
+comprobar(
+  corregirEjercicio(verdaderoFalso, {
+    tipo: 'verdadero-falso',
+    respuestas: [{ id: 'a1', valor: true }],
+  }).puntaje === 20,
+  'true-false cuenta las afirmaciones sin responder como falladas',
+)
+comprobar(
+  corregirEjercicio(verdaderoFalso, { tipo: 'highlighter', seleccion: [] }).puntaje === 0,
+  'true-false con un valor de otro tipo puntúa 0',
+)
+
 // Voz: la transcripción exacta aprueba y el vacío no.
 comprobar(
   corregirVoz(local('pronunciar', { coreano: '우유' }), {
@@ -223,6 +329,8 @@ for (const tipo of [
   'emparejar',
   'lectura',
   'gramatica',
+  'highlighter',
+  'true-false',
 ]) {
   comprobar(claseEjercicioServidor(tipo) === 'local', `${tipo} sigue como ejercicio local`)
 }

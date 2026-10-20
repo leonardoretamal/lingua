@@ -330,6 +330,8 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
         | 'lectura'
         | 'gramatica'
         | 'llamada'
+        | 'highlighter'
+        | 'true-false'
       formality: FormalidadEjercicio | null
       difficulty: number
       orden: number
@@ -452,6 +454,8 @@ export async function sembrarContenido(baseDeDatos: BaseDeDatos) {
       | 'lectura'
       | 'gramatica'
       | 'llamada'
+      | 'highlighter'
+      | 'true-false'
     formality: FormalidadEjercicio | null
     difficulty: number
     orden: number

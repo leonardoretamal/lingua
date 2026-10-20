@@ -11,7 +11,14 @@ import { fileURLToPath } from 'node:url'
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const SEMILLAS = join(RAIZ, 'packages', 'db', 'seeds')
 
-const TIPOS_LECCION = new Set(['estandar', 'prueba-nivel', 'gramatica', 'chat', 'llamada'])
+const TIPOS_LECCION = new Set([
+  'estandar',
+  'prueba-nivel',
+  'prueba-unidad',
+  'gramatica',
+  'chat',
+  'llamada',
+])
 const TIPOS_EJERCICIO = new Set([
   'presentacion',
   'escuchar-elegir',
@@ -29,6 +36,8 @@ const TIPOS_EJERCICIO = new Set([
   'lectura',
   'gramatica',
   'llamada',
+  'highlighter',
+  'true-false',
 ])
 
 let fallos = 0

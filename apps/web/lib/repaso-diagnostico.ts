@@ -245,5 +245,48 @@ export function construirSolicitudDiagnostico(
         nivel,
       }
     }
+    case 'highlighter': {
+      if (valor.tipo !== 'highlighter') {
+        return null
+      }
+
+      return {
+        tipo: 'highlighter',
+        consigna: 'Vuelve a leer el texto y resalta las expresiones clave',
+        objetivo: ejercicio.payload.fragmentos.join(' · '),
+        respuesta: valor.seleccion.join(' · '),
+        explicacion: ejercicio.payload.explicacion,
+        nivel,
+      }
+    }
+    case 'true-false': {
+      if (valor.tipo !== 'verdadero-falso') {
+        return null
+      }
+
+      const respuestas = new Map(
+        valor.respuestas.map((respuesta) => [respuesta.id, respuesta.valor]),
+      )
+      const objetivo = ejercicio.payload.afirmaciones
+        .map(
+          (afirmacion, indice) => `${indice + 1}. ${afirmacion.verdadero ? 'Verdadero' : 'Falso'}`,
+        )
+        .join(' · ')
+      const respuesta = ejercicio.payload.afirmaciones
+        .map((afirmacion, indice) => {
+          const elegida = respuestas.get(afirmacion.id)
+
+          return `${indice + 1}. ${elegida === undefined ? 'Sin responder' : elegida ? 'Verdadero' : 'Falso'}`
+        })
+        .join(' · ')
+
+      return {
+        tipo: 'true-false',
+        consigna: 'Revisa cada afirmación sobre la lección',
+        objetivo,
+        respuesta,
+        nivel,
+      }
+    }
   }
 }

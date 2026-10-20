@@ -415,6 +415,95 @@ function validarEjercicio(
       }
       break
     }
+    case 'highlighter': {
+      const { texto, fragmentos } = ejercicio.payload
+
+      if (fragmentos.length < 2 || fragmentos.length > 6) {
+        anotar(
+          `ejercicio ${ejercicio.orden} (highlighter): tiene ${fragmentos.length} fragmentos; debe tener entre 2 y 6`,
+        )
+      }
+
+      const vistos = new Set<string>()
+      const rangos: { inicio: number; fin: number; fragmento: string }[] = []
+
+      for (const fragmento of fragmentos) {
+        if (!esTextoNoVacio(fragmento)) {
+          anotar(`ejercicio ${ejercicio.orden} (highlighter): hay un fragmento vacío`)
+          continue
+        }
+
+        if (vistos.has(fragmento)) {
+          anotar(`ejercicio ${ejercicio.orden} (highlighter): fragmento duplicado "${fragmento}"`)
+        }
+        vistos.add(fragmento)
+
+        const inicio = texto.indexOf(fragmento)
+
+        if (inicio === -1) {
+          anotar(
+            `ejercicio ${ejercicio.orden} (highlighter): el fragmento "${fragmento}" no aparece en el texto`,
+          )
+          continue
+        }
+
+        if (texto.indexOf(fragmento, inicio + 1) !== -1) {
+          anotar(
+            `ejercicio ${ejercicio.orden} (highlighter): el fragmento "${fragmento}" aparece más de una vez`,
+          )
+          continue
+        }
+
+        rangos.push({ inicio, fin: inicio + fragmento.length, fragmento })
+      }
+
+      const ordenados = [...rangos].sort((primero, segundo) => primero.inicio - segundo.inicio)
+
+      for (let indice = 1; indice < ordenados.length; indice += 1) {
+        const anterior = ordenados[indice - 1]
+        const actual = ordenados[indice]
+
+        if (anterior && actual && actual.inicio < anterior.fin) {
+          anotar(
+            `ejercicio ${ejercicio.orden} (highlighter): los fragmentos "${anterior.fragmento}" y "${actual.fragmento}" se solapan`,
+          )
+        }
+      }
+      break
+    }
+    case 'true-false': {
+      const afirmaciones = ejercicio.payload.afirmaciones
+
+      if (afirmaciones.length < 4 || afirmaciones.length > 6) {
+        anotar(
+          `ejercicio ${ejercicio.orden} (true-false): tiene ${afirmaciones.length} afirmaciones; debe tener entre 4 y 6`,
+        )
+      }
+
+      const identificadores = new Set<string>()
+
+      for (const afirmacion of afirmaciones) {
+        if (identificadores.has(afirmacion.id)) {
+          anotar(
+            `ejercicio ${ejercicio.orden} (true-false): id de afirmación duplicado "${afirmacion.id}"`,
+          )
+        }
+        identificadores.add(afirmacion.id)
+
+        if (!esTextoNoVacio(afirmacion.enunciado)) {
+          anotar(
+            `ejercicio ${ejercicio.orden} (true-false), afirmación "${afirmacion.id}": falta el enunciado`,
+          )
+        }
+
+        if (typeof afirmacion.verdadero !== 'boolean') {
+          anotar(
+            `ejercicio ${ejercicio.orden} (true-false), afirmación "${afirmacion.id}": la respuesta debe ser verdadera o falsa`,
+          )
+        }
+      }
+      break
+    }
     case 'conversacion':
     case 'llamada': {
       const { tema, situacion, apertura } = ejercicio.payload

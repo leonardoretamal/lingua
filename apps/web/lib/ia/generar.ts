@@ -8,6 +8,7 @@ import {
   esquemaResultadoCorreccionIa,
   esquemaResultadoDiarioIa,
   esquemaResultadoDiagnosticoIa,
+  esquemaResultadoExplicacionIa,
   esquemaResultadoTestIa,
   esquemaEvaluacionLlamadaIa,
   esquemaRespuestaConversacionIa,
@@ -15,6 +16,7 @@ import {
   type SolicitudCorreccionRespuesta,
   type SolicitudCorreccionTest,
   type SolicitudDiagnostico,
+  type SolicitudExplicacion,
   type SolicitudRefutacion,
 } from './esquemas'
 import {
@@ -26,6 +28,7 @@ import {
   promptCorreccionRespuesta,
   promptCorreccionTest,
   promptDiagnosticoRepaso,
+  promptExplicacion,
   promptLlamada,
   promptLlamadaEvaluacion,
   promptLlamadaLeccion,
@@ -35,6 +38,7 @@ import {
   type EntradaChat,
   type EntradaDiagnosticoRepaso,
   type EntradaDiario,
+  type EntradaExplicacion,
   type EntradaLlamadaLeccion,
   type EntradaRefutacion,
   type EntradaReto,
@@ -84,6 +88,34 @@ export async function generarDiagnostico(
     system: sistema,
     prompt: usuario,
     temperature: 0.3,
+    abortSignal: signal,
+    providerOptions: OPCIONES_PROVEEDOR,
+  })
+
+  return object
+}
+
+export async function generarExplicacion(
+  modelo: LanguageModel,
+  solicitud: SolicitudExplicacion,
+  signal: AbortSignal,
+) {
+  const entrada: EntradaExplicacion = {
+    tipo: solicitud.tipo,
+    consigna: solicitud.consigna,
+    respuesta: solicitud.respuesta,
+    correccion: solicitud.correccion,
+    explicacion: solicitud.explicacion,
+    pregunta: solicitud.pregunta,
+    nivel: solicitud.nivel,
+  }
+  const { sistema, usuario } = promptExplicacion(entrada)
+  const { object } = await generateObject({
+    model: modelo,
+    schema: esquemaResultadoExplicacionIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.4,
     abortSignal: signal,
     providerOptions: OPCIONES_PROVEEDOR,
   })

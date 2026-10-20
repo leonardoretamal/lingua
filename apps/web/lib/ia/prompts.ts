@@ -37,6 +37,16 @@ export interface EntradaChat {
   historial: MensajeConversacion[]
 }
 
+export interface EntradaExplicacion {
+  tipo: string
+  consigna: string
+  respuesta: string
+  correccion: string
+  explicacion?: string
+  pregunta: string
+  nivel: NivelCEFR
+}
+
 export interface EntradaDiario {
   texto: string
   nivel: NivelCEFR
@@ -284,6 +294,12 @@ export function promptLlamadaLeccion(entrada: EntradaLlamadaLeccion): {
     restriccionNivel(contexto.nivel),
     `La llamada trata el tema "${contexto.tema}" de la lección "${contexto.tituloLeccion}" (unidad "${contexto.unidadTitulo}").`,
     contexto.situacion ? `Situación: ${contexto.situacion}.` : null,
+    contexto.rol ? `Tu papel: ${contexto.rol}.` : null,
+    contexto.objetivo ? `Objetivo de la práctica: ${contexto.objetivo}.` : null,
+    contexto.turnos ? `La práctica espera unos ${contexto.turnos} turnos de la persona.` : null,
+    contexto.rubrica && contexto.rubrica.length > 0
+      ? `Rúbrica: ${contexto.rubrica.join('; ')}.`
+      : null,
     'Habla solo de ese tema y de lo ya visto en el nivel, sin adelantar vocabulario ni gramática de lecciones futuras.',
     'Responde en coreano simple y natural, con romanización y traducción al español.',
     'Mantén tu papel de llamada: responde al último mensaje y cierra con una pregunta corta para continuar.',
@@ -314,6 +330,33 @@ export function promptLlamadaLeccion(entrada: EntradaLlamadaLeccion): {
   return { sistema, usuario }
 }
 
+export function promptExplicacion(entrada: EntradaExplicacion): {
+  sistema: string
+  usuario: string
+} {
+  const sistema = [
+    'Eres un profesor nativo de coreano explicando un error concreto a una persona hispanohablante.',
+    `Su nivel es ${entrada.nivel}.`,
+    'Responde en español neutro, breve (máximo 80 palabras), concreto y amable.',
+    'No repitas toda la corrección ni des una clase completa: contesta exactamente la duda.',
+    INSTRUCCION_JSON,
+  ].join(' ')
+
+  const usuario = [
+    `Tipo de ejercicio: ${entrada.tipo}`,
+    `Consigna: ${entrada.consigna}`,
+    `Respuesta de la persona: ${entrada.respuesta || '(vacía)'}`,
+    `Corrección: ${entrada.correccion}`,
+    entrada.explicacion ? `Explicación previa: ${entrada.explicacion}` : null,
+    `Pregunta de la persona: ${entrada.pregunta}`,
+    'Devuelve un objeto JSON con la clave respuesta.',
+  ]
+    .filter((linea): linea is string => linea !== null)
+    .join('\n')
+
+  return { sistema, usuario }
+}
+
 export function promptChat(entrada: EntradaChat): { sistema: string; usuario: string } {
   const { contexto } = entrada
   const sistema = [
@@ -321,6 +364,12 @@ export function promptChat(entrada: EntradaChat): { sistema: string; usuario: st
     `Su nivel es ${contexto.nivel}, así que usa vocabulario y estructuras acordes al nivel.`,
     restriccionNivel(contexto.nivel),
     `El escenario parte de la lección "${contexto.tituloLeccion}" de la unidad "${contexto.unidadTitulo}".`,
+    contexto.rol ? `Tu papel: ${contexto.rol}.` : null,
+    contexto.objetivo ? `Objetivo de la práctica: ${contexto.objetivo}.` : null,
+    contexto.turnos ? `La práctica espera unos ${contexto.turnos} turnos de la persona.` : null,
+    contexto.rubrica && contexto.rubrica.length > 0
+      ? `Rúbrica: ${contexto.rubrica.join('; ')}.`
+      : null,
     contexto.reglaNombre
       ? `Da ocasión de usar la regla "${contexto.reglaNombre}" (${contexto.reglaFormula ?? ''}).`
       : null,
@@ -361,6 +410,9 @@ export function promptLlamadaEvaluacion(entrada: EntradaLlamadaLeccion): {
     'Eres un profesor nativo de coreano evaluando una llamada de práctica de una persona hispanohablante.',
     `La persona debía mantener entre ${MIN_INTERCAMBIOS_LLAMADA} y ${MAX_INTERCAMBIOS_LLAMADA} intercambios en voz alta sobre el tema de la llamada.`,
     'Evalúa si mantuvo la llamada, si respondió con coherencia y si usó un coreano acorde a su nivel y al tema.',
+    contexto.rubrica && contexto.rubrica.length > 0
+      ? `Rúbrica: ${contexto.rubrica.join('; ')}.`
+      : null,
     'Devuelve un puntaje de 0 a 100 y un feedback breve en español neutro.',
     'Aprueba desde 70. Cuando el puntaje sea menor, explica con claridad qué mejorar.',
     INSTRUCCION_JSON,
@@ -385,6 +437,9 @@ export function promptChatEvaluacion(entrada: EntradaChat): { sistema: string; u
     'Eres un profesor nativo de coreano evaluando una conversación guiada de una persona hispanohablante.',
     'La persona debía mantener entre 6 y 7 intercambios en coreano sobre el escenario de la lección.',
     'Evalúa si mantuvo la conversación, si respondió con coherencia y si usó un coreano acorde a su nivel y a la lección.',
+    contexto.rubrica && contexto.rubrica.length > 0
+      ? `Rúbrica: ${contexto.rubrica.join('; ')}.`
+      : null,
     'Devuelve un puntaje de 0 a 100 y un feedback breve en español neutro.',
     'Aprueba desde 70. Cuando el puntaje sea menor, explica con claridad qué mejorar.',
     INSTRUCCION_JSON,

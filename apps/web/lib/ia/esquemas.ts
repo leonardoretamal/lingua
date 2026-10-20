@@ -10,6 +10,7 @@ import type {
   ResultadoCorreccionIa,
   ResultadoDiarioIa,
   ResultadoDiagnosticoIa,
+  ResultadoExplicacionIa,
   ResultadoEvaluacionChatIa,
   ResultadoEvaluacionLlamadaIa,
   ResultadoLlamadaIa,
@@ -188,6 +189,10 @@ export const esquemaContextoLlamadaLeccion: z.ZodType<ContextoLlamadaLeccion> = 
   tema: z.string().min(1).max(200),
   situacion: z.string().min(1).max(300).optional(),
   frases: z.array(z.string().min(1).max(200)).max(12).optional(),
+  rol: z.string().min(1).max(300).optional(),
+  objetivo: z.string().min(1).max(300).optional(),
+  rubrica: z.array(z.string().min(1).max(300)).max(6).optional(),
+  turnos: z.number().int().min(3).max(7).optional(),
 })
 
 export const esquemaMensajeLlamada = z.object({
@@ -265,6 +270,10 @@ export const esquemaContextoChat: z.ZodType<ContextoChat> = z.object({
   reglaNombre: z.string().min(1).max(200).optional(),
   reglaFormula: z.string().min(1).max(300).optional(),
   frases: z.array(z.string().min(1).max(200)).max(12).optional(),
+  rol: z.string().min(1).max(300).optional(),
+  objetivo: z.string().min(1).max(300).optional(),
+  rubrica: z.array(z.string().min(1).max(300)).max(6).optional(),
+  turnos: z.number().int().min(3).max(7).optional(),
 })
 
 export const esquemaMensajeChat: z.ZodType<MensajeConversacion> = z.object({
@@ -367,6 +376,27 @@ export const esquemaSolicitudDiagnostico = z.object({
 })
 
 export type SolicitudDiagnostico = z.infer<typeof esquemaSolicitudDiagnostico>
+
+export const esquemaSolicitudExplicacion = z.object({
+  tipo: z.string().min(1).max(50),
+  consigna: z.string().min(1).max(1000),
+  respuesta: z.string().max(1000),
+  correccion: z.string().min(1).max(1000),
+  explicacion: z.string().max(1000).optional(),
+  pregunta: z.string().min(1).max(500),
+  nivel: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+})
+
+export type SolicitudExplicacion = z.infer<typeof esquemaSolicitudExplicacion>
+
+export const esquemaResultadoExplicacionIa: z.ZodType<ResultadoExplicacionIa> = z.object({
+  respuesta: z.string().min(1).max(1200),
+})
+
+export const esquemaRespuestaExplicacion = z.object({
+  resultado: esquemaResultadoExplicacionIa,
+  metadata: esquemaMetadataProveedorIa,
+})
 
 export const esquemaRespuestaDiagnostico = z.object({
   resultado: esquemaResultadoDiagnosticoIa,

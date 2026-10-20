@@ -7,6 +7,7 @@ import type {
   ResultadoChatIa,
   ResultadoCorreccionIa,
   ResultadoDiagnosticoIa,
+  ResultadoExplicacionIa,
   ResultadoLlamadaIa,
   ResultadoTestIa,
   RespuestaConversacion,
@@ -19,6 +20,7 @@ import {
   esquemaRespuestaConversacion,
   esquemaRespuestaCorreccion,
   esquemaRespuestaDiagnostico,
+  esquemaRespuestaExplicacion,
   esquemaRespuestaLlamadaEvaluacion,
   esquemaRespuestaLlamadaMensaje,
   esquemaRespuestaProbar,
@@ -27,6 +29,7 @@ import {
   type SolicitudConversacion,
   type SolicitudCorreccion,
   type SolicitudDiagnostico,
+  type SolicitudExplicacion,
   type SolicitudRefutacion,
 } from './esquemas'
 
@@ -207,6 +210,19 @@ export async function probarProveedorIa(
   }
 
   return { latenciaMs: resultado.data.latenciaMs, respuesta: resultado.data.respuesta }
+}
+
+export async function solicitarExplicacion(
+  solicitud: SolicitudExplicacion,
+): Promise<{ resultado: ResultadoExplicacionIa; metadata: MetadataProveedorIa }> {
+  const datos = await peticionJson('/api/explicar', solicitud)
+  const resultado = esquemaRespuestaExplicacion.safeParse(datos)
+
+  if (!resultado.success) {
+    throw new Error('La explicación no tuvo el formato esperado')
+  }
+
+  return resultado.data
 }
 
 export async function solicitarDiagnostico(

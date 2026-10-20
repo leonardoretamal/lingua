@@ -2,6 +2,8 @@ import type {
   EjemploGramatica,
   EnsenanzaGramatica,
   PayloadCompletarHueco,
+  PayloadHighlighter,
+  PayloadVerdaderoFalso,
   PayloadConstruirOracion,
   PayloadConversacion,
   PayloadDetectarError,
@@ -184,6 +186,88 @@ export const esquemaLectura: z.ZodType<PayloadLectura> = z.object({
     )
     .min(1),
 })
+
+export const esquemaHighlighter: z.ZodType<PayloadHighlighter> = z
+  .object({
+    texto: z.string().min(1),
+    traduccion: z.string().min(1),
+    fragmentos: z.array(z.string().min(1)).min(2).max(6),
+    explicacion: z.string().optional(),
+    audioUrl: z.string().optional(),
+  })
+  .superRefine((datos, contexto) => {
+    const rangos: { inicio: number; fin: number; fragmento: string }[] = []
+
+    datos.fragmentos.forEach((fragmento, indice) => {
+      const inicio = datos.texto.indexOf(fragmento)
+
+      if (inicio === -1) {
+        contexto.addIssue({
+          code: 'custom',
+          message: `El fragmento "${fragmento}" no aparece en el texto`,
+          path: ['fragmentos', indice],
+        })
+        return
+      }
+
+      if (datos.texto.indexOf(fragmento, inicio + 1) !== -1) {
+        contexto.addIssue({
+          code: 'custom',
+          message: `El fragmento "${fragmento}" aparece más de una vez en el texto`,
+          path: ['fragmentos', indice],
+        })
+        return
+      }
+
+      rangos.push({ inicio, fin: inicio + fragmento.length, fragmento })
+    })
+
+    const ordenados = [...rangos].sort((primero, segundo) => primero.inicio - segundo.inicio)
+
+    for (let indice = 1; indice < ordenados.length; indice += 1) {
+      const anterior = ordenados[indice - 1]
+      const actual = ordenados[indice]
+
+      if (anterior && actual && actual.inicio < anterior.fin) {
+        contexto.addIssue({
+          code: 'custom',
+          message: `Los fragmentos "${anterior.fragmento}" y "${actual.fragmento}" se solapan`,
+          path: ['fragmentos'],
+        })
+      }
+    }
+  })
+
+export const esquemaVerdaderoFalso: z.ZodType<PayloadVerdaderoFalso> = z
+  .object({
+    instrucciones: z.string().optional(),
+    afirmaciones: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          enunciado: z.string().min(1),
+          verdadero: z.boolean(),
+          explicacion: z.string().optional(),
+        }),
+      )
+      .min(4)
+      .max(6),
+  })
+  .superRefine((datos, contexto) => {
+    const identificadores = new Set<string>()
+
+    datos.afirmaciones.forEach((afirmacion, indice) => {
+      if (identificadores.has(afirmacion.id)) {
+        contexto.addIssue({
+          code: 'custom',
+          message: `id de afirmación duplicado "${afirmacion.id}"`,
+          path: ['afirmaciones', indice, 'id'],
+        })
+      }
+
+      identificadores.add(afirmacion.id)
+    })
+  })
 
 export const esquemaEjemploGramatica: z.ZodType<EjemploGramatica> = z.object({
   coreano: z.string().min(1),

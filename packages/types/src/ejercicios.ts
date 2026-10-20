@@ -154,6 +154,30 @@ export interface PayloadLectura {
   preguntas: PreguntaLectura[]
 }
 
+export interface PayloadHighlighter {
+  texto: string
+  traduccion: string
+  /**
+   * Fragmentos correctos que la persona debe resaltar dentro del texto. Cada
+   * fragmento aparece una sola vez y no se solapa con otro.
+   */
+  fragmentos: string[]
+  explicacion?: string
+  audioUrl?: string
+}
+
+export interface AfirmacionVerdaderoFalso {
+  id: string
+  enunciado: string
+  verdadero: boolean
+  explicacion?: string
+}
+
+export interface PayloadVerdaderoFalso {
+  instrucciones?: string
+  afirmaciones: AfirmacionVerdaderoFalso[]
+}
+
 export interface PreguntaGramatica {
   id: string
   enunciado: string
@@ -211,8 +235,30 @@ export interface ValorTest {
   respuestas: RespuestaTestMixto[]
 }
 
+export interface ValorHighlighter {
+  tipo: 'highlighter'
+  seleccion: string[]
+}
+
+export interface RespuestaVerdaderoFalso {
+  id: string
+  valor: boolean
+}
+
+export interface ValorVerdaderoFalso {
+  tipo: 'verdadero-falso'
+  respuestas: RespuestaVerdaderoFalso[]
+}
+
 export type ValorEjercicio =
-  ValorOpcion | ValorOrden | ValorPares | ValorTexto | ValorVoz | ValorTest
+  | ValorOpcion
+  | ValorOrden
+  | ValorPares
+  | ValorTexto
+  | ValorVoz
+  | ValorTest
+  | ValorHighlighter
+  | ValorVerdaderoFalso
 
 export interface ResultadoEjercicio {
   correcto: boolean

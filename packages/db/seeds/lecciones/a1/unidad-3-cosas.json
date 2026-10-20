@@ -71,12 +71,41 @@
           "orden": 5
         },
         {
-          "tipo": "leer-elegir",
+          "tipo": "true-false",
           "payload": {
-            "coreano": "이거는 책이에요.",
-            "opciones": ["Esto es un libro.", "Eso es un libro.", "¿Qué es esto?"],
-            "indiceCorrecto": 0,
-            "explicacion": "책 es libro y 이거는, esto."
+            "instrucciones": "Marca si cada afirmación es verdadera o falsa.",
+            "afirmaciones": [
+              {
+                "id": "a1",
+                "enunciado": "이거 señala algo cerca de ti.",
+                "verdadero": true,
+                "explicacion": "이거 es el demostrativo para algo cercano a quien habla."
+              },
+              {
+                "id": "a2",
+                "enunciado": "그거 señala algo muy lejos de los dos.",
+                "verdadero": false,
+                "explicacion": "그거 señala algo cerca de la otra persona. Para algo lejos de los dos se usa 저거."
+              },
+              {
+                "id": "a3",
+                "enunciado": "저거는 뭐예요? significa ¿Qué es aquello?",
+                "verdadero": true,
+                "explicacion": "저거 es aquello y 뭐예요 pregunta qué es."
+              },
+              {
+                "id": "a4",
+                "enunciado": "이거는 책이에요. significa Esto es un libro.",
+                "verdadero": true,
+                "explicacion": "책 es libro."
+              },
+              {
+                "id": "a5",
+                "enunciado": "Para pedir algo cercano a la otra persona se dice 이거 주세요.",
+                "verdadero": false,
+                "explicacion": "Para eso se usa 그거 주세요."
+              }
+            ]
           },
           "orden": 6
         },

@@ -29,6 +29,8 @@ export const FASE_POR_TIPO: Record<TipoEjercicio, FaseLeccion> = {
   'leer-elegir': 'reconocimiento',
   emparejar: 'reconocimiento',
   lectura: 'lectura',
+  highlighter: 'lectura',
+  'true-false': 'reconocimiento',
   'escribir-coreano': 'escritura',
   'completar-hueco': 'escritura',
   'ordenar-palabras': 'escritura',

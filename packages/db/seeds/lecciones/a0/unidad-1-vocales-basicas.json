@@ -53,13 +53,35 @@
           }
         },
         {
-          "tipo": "leer-elegir",
+          "tipo": "true-false",
           "orden": 5,
           "payload": {
-            "coreano": "ㅏ",
-            "opciones": ["a", "eo", "o"],
-            "indiceCorrecto": 0,
-            "explicacion": "ㅏ tiene el trazo corto hacia afuera y suena a."
+            "instrucciones": "Marca si cada afirmación es verdadera o falsa.",
+            "afirmaciones": [
+              {
+                "id": "a1",
+                "enunciado": "ㅏ se pronuncia como la a española.",
+                "verdadero": true,
+                "explicacion": "La vocal ㅏ suena como una a abierta."
+              },
+              {
+                "id": "a2",
+                "enunciado": "ㅓ se pronuncia como la o española.",
+                "verdadero": false,
+                "explicacion": "ㅓ queda entre la a y la o; no es una o redonda."
+              },
+              {
+                "id": "a3",
+                "enunciado": "ㅣ se pronuncia como la i española.",
+                "verdadero": true
+              },
+              {
+                "id": "a4",
+                "enunciado": "ㅡ se pronuncia como la u española.",
+                "verdadero": false,
+                "explicacion": "ㅡ es una vocal cerrada con los labios estirados, sin redondear."
+              }
+            ]
           }
         },
         {
@@ -393,13 +415,13 @@
           }
         },
         {
-          "tipo": "leer-elegir",
+          "tipo": "highlighter",
           "orden": 8,
           "payload": {
-            "coreano": "아이",
-            "opciones": ["ai", "a", "eo"],
-            "indiceCorrecto": 0,
-            "explicacion": "아 más 이: 아이 se lee ai y significa niño."
+            "texto": "아이",
+            "traduccion": "Niño",
+            "fragmentos": ["아", "이"],
+            "explicacion": "Cada bloque es una sílaba: 아 se lee a y 이 se lee i."
           }
         },
         {

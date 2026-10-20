@@ -19,14 +19,6 @@ import type {
 import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@lingua/ui/components/dialog'
 import { EstadoCarga } from '@lingua/ui/components/estado-carga'
 import { EstadoError } from '@lingua/ui/components/estado-error'
 import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
@@ -38,6 +30,8 @@ import {
   CircleXIcon,
   LightbulbIcon,
   MessageSquareWarningIcon,
+  Volume2Icon,
+  VolumeXIcon,
   XIcon,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -47,7 +41,12 @@ import { HintEjercicio } from '@lingua/ui/components/hint-ejercicio'
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { esLeccionChat } from '@/lib/chat-leccion'
 import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from '@/lib/correctores'
-import { refutarCorreccion, solicitarCorreccion, solicitarDiagnostico } from '@/lib/ia/cliente'
+import {
+  refutarCorreccion,
+  solicitarCorreccion,
+  solicitarDiagnostico,
+  solicitarExplicacion,
+} from '@/lib/ia/cliente'
 import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
 import { construirSolicitudCorreccion, esEjercicioIa, puedeComprobarIa } from '@/lib/ia/solicitudes'
 import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
@@ -60,26 +59,45 @@ import {
 import type { ResultadoEjercicioProgreso, ResumenProgreso } from '@/lib/progreso-esquemas'
 import { pistaDeEjercicio } from '@/lib/pistas'
 import { construirSolicitudDiagnostico } from '@/lib/repaso-diagnostico'
+import {
+  alternarSilencioActivo,
+  estaSilencioActivo,
+  sonarAcierto,
+  sonarCierre,
+  sonarError,
+} from '@/lib/sonidos-feedback'
 
 import { EjercicioConversacion } from './ejercicio-conversacion'
 import { EjercicioEmparejar } from './ejercicio-emparejar'
 import { EjercicioGramatica } from './ejercicio-gramatica'
+import { EjercicioHighlighter } from './ejercicio-highlighter'
 import { EjercicioLectura } from './ejercicio-lectura'
 import { EjercicioLlamada } from './ejercicio-llamada'
 import { EjercicioOpcionMultiple } from './ejercicio-opcion-multiple'
 import { EjercicioOrdenarPalabras } from './ejercicio-ordenar-palabras'
 import { EjercicioTestMixto } from './ejercicio-test-mixto'
 import { EjercicioTextoIa } from './ejercicio-texto-ia'
+import { EjercicioTrueFalse } from './ejercicio-true-false'
 import { EjercicioVoz } from './ejercicio-voz'
 import { FasePresentacion } from './fase-presentacion'
 import { ModoChat } from './modo-chat'
 import { ModoLlamada } from './modo-llamada'
-import { PanelGramatica } from './panel-gramatica'
+import { TipGramatica } from './tip-gramatica'
 
 type DetalleCorreccion =
   { tipo: 'correccion'; datos: ResultadoCorreccionIa } | { tipo: 'test'; datos: ResultadoTestIa }
 
 const MAX_INTENTOS_REPASO = 3
+
+// La presentación no se evalúa y los ejercicios de voz o conversación pueden
+// tener una grabación en curso: en ambos casos el feedback sonoro se omite.
+const TIPOS_SIN_SONIDO: ReadonlySet<string> = new Set([
+  'presentacion',
+  'pronunciar',
+  'dictado',
+  'conversacion',
+  'llamada',
+])
 
 const NOMBRES_EJERCICIO_REPASO: Record<string, string> = {
   presentacion: 'una presentación',
@@ -165,7 +183,14 @@ export function ReproductorLeccion({
   const [enviandoRefutacion, setEnviandoRefutacion] = useState(false)
   const [refutacionAbierta, setRefutacionAbierta] = useState(false)
   const [pistaVisible, setPistaVisible] = useState(false)
+  const [hiloExplicacion, setHiloExplicacion] = useState<{ pregunta: string; respuesta: string }[]>(
+    [],
+  )
+  const [preguntaExplicacion, setPreguntaExplicacion] = useState('')
+  const [enviandoExplicacion, setEnviandoExplicacion] = useState(false)
+  const [silenciado, setSilenciado] = useState(false)
   const guardadoRef = useRef(false)
+  const cierreSonadoRef = useRef(false)
 
   const diagnosticoPedidoRef = useRef<number | null>(null)
 
@@ -177,6 +202,19 @@ export function ReproductorLeccion({
   useEffect(() => {
     setPistaVisible(false)
   }, [indice])
+
+  useEffect(() => {
+    setSilenciado(estaSilencioActivo())
+  }, [])
+
+  useEffect(() => {
+    if (!completado || cierreSonadoRef.current) {
+      return
+    }
+
+    cierreSonadoRef.current = true
+    sonarCierre()
+  }, [completado])
   // Las lecciones de chat y de llamada se resuelven conversando con la IA
   // y no pasan por el flujo de ejercicios: el reproductor muestra el modo
   // correspondiente directamente.
@@ -482,6 +520,7 @@ export function ReproductorLeccion({
                   setResumen(null)
                   setErrorProgreso(false)
                   guardadoRef.current = false
+                  cierreSonadoRef.current = false
                   setReinicio((actual) => actual + 1)
                   setCompletado(false)
                 }}
@@ -525,6 +564,14 @@ export function ReproductorLeccion({
       copia[indice] = nuevoResultado
       return copia
     })
+
+    if (ejercicio && !TIPOS_SIN_SONIDO.has(ejercicio.tipo)) {
+      if (nuevoResultado.correcto) {
+        sonarAcierto()
+      } else {
+        sonarError()
+      }
+    }
   }
 
   async function comprobar() {
@@ -595,7 +642,51 @@ export function ReproductorLeccion({
     setMetadata(null)
     setDiagnostico(null)
     setCargandoDiagnostico(false)
+    setHiloExplicacion([])
+    setPreguntaExplicacion('')
     diagnosticoPedidoRef.current = null
+  }
+
+  async function preguntarExplicacion() {
+    if (!ejercicio || !detalle) {
+      return
+    }
+
+    const pregunta = preguntaExplicacion.trim()
+
+    if (pregunta.length === 0) {
+      return
+    }
+
+    const esCorreccion = detalle.tipo === 'correccion'
+
+    setEnviandoExplicacion(true)
+
+    try {
+      const { resultado: explicacion } = await solicitarExplicacion({
+        tipo: ejercicio.tipo,
+        consigna: JSON.stringify(ejercicio.payload).slice(0, 900),
+        respuesta: JSON.stringify(valor ?? {}).slice(0, 900),
+        correccion: esCorreccion ? detalle.datos.correction : detalle.datos.resumen,
+        explicacion: esCorreccion ? detalle.datos.feedback : undefined,
+        pregunta,
+        nivel: leccion.nivelCefr,
+      })
+
+      if (explicacion.respuesta.trim().length > 0) {
+        setHiloExplicacion((actual) => [...actual, { pregunta, respuesta: explicacion.respuesta }])
+        setPreguntaExplicacion('')
+      }
+    } catch (excepcion) {
+      toast.add({
+        title: 'No se pudo abrir la explicación',
+        description:
+          excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo en un momento.',
+        type: 'error',
+      })
+    } finally {
+      setEnviandoExplicacion(false)
+    }
   }
 
   function comprobacionPermitida(): boolean {
@@ -608,6 +699,20 @@ export function ReproductorLeccion({
         valor.tipo === 'test' &&
         valor.respuestas.length === ejercicio.payload.preguntas.length &&
         valor.respuestas.every((respuesta) => respuesta.respuesta.trim().length > 0)
+      )
+    }
+
+    if (ejercicio.tipo === 'highlighter') {
+      return (
+        valor.tipo === 'highlighter' &&
+        valor.seleccion.length === ejercicio.payload.fragmentos.length
+      )
+    }
+
+    if (ejercicio.tipo === 'true-false') {
+      return (
+        valor.tipo === 'verdadero-falso' &&
+        valor.respuestas.length === ejercicio.payload.afirmaciones.length
       )
     }
 
@@ -916,6 +1021,26 @@ export function ReproductorLeccion({
             onCambio={registrarValor}
           />
         )
+      case 'highlighter':
+        return (
+          <EjercicioHighlighter
+            key={actual.id}
+            payload={actual.payload}
+            valor={valor?.tipo === 'highlighter' ? valor : null}
+            bloqueado={bloqueado}
+            onCambio={registrarValor}
+          />
+        )
+      case 'true-false':
+        return (
+          <EjercicioTrueFalse
+            key={actual.id}
+            payload={actual.payload}
+            valor={valor?.tipo === 'verdadero-falso' ? valor : null}
+            bloqueado={bloqueado}
+            onCambio={registrarValor}
+          />
+        )
     }
   }
 
@@ -956,22 +1081,25 @@ export function ReproductorLeccion({
               {cursor + 1} de {total}
             </Badge>
           ) : null}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-full"
+            onClick={() => setSilenciado(alternarSilencioActivo())}
+            aria-label={silenciado ? 'Activar los sonidos' : 'Silenciar los sonidos'}
+            aria-pressed={silenciado}
+            title={silenciado ? 'Activar los sonidos' : 'Silenciar los sonidos'}
+          >
+            {silenciado ? <VolumeXIcon /> : <Volume2Icon />}
+          </Button>
           {leccion.regla ? (
-            <Dialog>
-              <DialogTrigger
-                render={<Button variant="outline" size="sm" className="rounded-full" />}
-              >
-                <BookOpenIcon />
-                <span className="hidden sm:inline">Ver gramática</span>
-              </DialogTrigger>
-              <DialogContent className="max-h-[85dvh] overflow-y-auto rounded-xl sm:max-w-lg">
-                <DialogHeader>
-                  <DialogTitle>Gramática de la lección</DialogTitle>
-                  <DialogDescription>{leccion.regla.nombre}</DialogDescription>
-                </DialogHeader>
-                <PanelGramatica regla={leccion.regla} profundo={modoProfundo} />
-              </DialogContent>
-            </Dialog>
+            <TipGramatica
+              regla={leccion.regla}
+              profundo={modoProfundo}
+              notaError={
+                detalle?.tipo === 'correccion' ? detalle.datos.grammarRuleApplied : undefined
+              }
+            />
           ) : null}
         </div>
       </header>
@@ -1094,6 +1222,41 @@ export function ReproductorLeccion({
                 ) : null}
                 {!detalle && resultado.explicacion ? (
                   <p className="text-muted-foreground">{resultado.explicacion}</p>
+                ) : null}
+                {detalle ? (
+                  <div className="flex flex-col gap-2 rounded-2xl border border-border bg-background/50 p-3">
+                    <p className="text-xs font-medium text-muted-foreground">
+                      ¿Quieres entender mejor esta respuesta? Pregunta por qué.
+                    </p>
+                    {hiloExplicacion.length > 0 ? (
+                      <ul className="flex flex-col gap-2 text-xs">
+                        {hiloExplicacion.map((intercambio, posicion) => (
+                          <li key={posicion} className="flex flex-col gap-1">
+                            <p className="font-medium">{intercambio.pregunta}</p>
+                            <p className="text-muted-foreground">{intercambio.respuesta}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <textarea
+                      value={preguntaExplicacion}
+                      onChange={(evento) => setPreguntaExplicacion(evento.target.value)}
+                      maxLength={300}
+                      rows={2}
+                      placeholder="Por ejemplo: ¿por qué se usa esta partícula?"
+                      className="w-full resize-none rounded-xl border border-input bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                      disabled={enviandoExplicacion}
+                    />
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="self-start rounded-full"
+                      onClick={() => void preguntarExplicacion()}
+                      disabled={enviandoExplicacion || preguntaExplicacion.trim().length === 0}
+                    >
+                      {enviandoExplicacion ? 'Pensando...' : 'Preguntar'}
+                    </Button>
+                  </div>
                 ) : null}
                 {!resultado.correcto ? (
                   <div className="rounded-2xl border border-warning/40 bg-warning/10 p-3 text-xs">

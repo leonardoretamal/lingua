@@ -37,6 +37,21 @@ export const esquemaValorEjercicio: z.ZodType<ValorEjercicio> = z.discriminatedU
       )
       .max(100),
   }),
+  z.object({
+    tipo: z.literal('highlighter'),
+    seleccion: z.array(z.string().min(1).max(200)).max(20),
+  }),
+  z.object({
+    tipo: z.literal('verdadero-falso'),
+    respuestas: z
+      .array(
+        z.object({
+          id: z.string().min(1).max(100),
+          valor: z.boolean(),
+        }),
+      )
+      .max(20),
+  }),
 ])
 
 // Los ejercicios locales y los de voz envian `valor` y el servidor recalcula.

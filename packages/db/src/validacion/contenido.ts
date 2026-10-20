@@ -11,6 +11,7 @@ import {
   esquemaEmparejar,
   esquemaEscribirCoreano,
   esquemaGramatica,
+  esquemaHighlighter,
   esquemaLectura,
   esquemaLlamada,
   esquemaOpcionMultiple,
@@ -18,6 +19,7 @@ import {
   esquemaPresentacion,
   esquemaPronunciar,
   esquemaTestMixto,
+  esquemaVerdaderoFalso,
 } from './payloads'
 
 const CAMPOS_BASE = {
@@ -55,6 +57,12 @@ export const esquemaEjercicioContenido = z.discriminatedUnion('tipo', [
   z.object({ ...CAMPOS_BASE, tipo: z.literal('lectura'), payload: esquemaLectura }),
   z.object({ ...CAMPOS_BASE, tipo: z.literal('gramatica'), payload: esquemaGramatica }),
   z.object({ ...CAMPOS_BASE, tipo: z.literal('llamada'), payload: esquemaLlamada }),
+  z.object({ ...CAMPOS_BASE, tipo: z.literal('highlighter'), payload: esquemaHighlighter }),
+  z.object({
+    ...CAMPOS_BASE,
+    tipo: z.literal('true-false'),
+    payload: esquemaVerdaderoFalso,
+  }),
 ])
 
 export const esquemaLeccionContenido = z.object({
