@@ -1,6 +1,7 @@
 import type { ContextoLlamadaLeccion, MensajeConversacion } from '@lingua/types'
 
 import type { LeccionCompleta } from './lecciones'
+import { obtenerEscenarioRoleplay } from './roleplay'
 
 // La leccion de llamada pide entre 5 y 10 intercambios de la persona antes de
 // evaluar, igual que el chat. Estos limites se comparten con el servidor para
@@ -136,6 +137,15 @@ export function construirContextoLlamadaLeccion(leccion: LeccionCompleta): Conte
 
   if (frases.length > 0) {
     contexto.frases = frases
+  }
+
+  const escenario = obtenerEscenarioRoleplay(leccion.slug)
+
+  if (escenario) {
+    contexto.rol = escenario.rol
+    contexto.objetivo = escenario.objetivo
+    contexto.rubrica = escenario.rubrica
+    contexto.turnos = escenario.turnos
   }
 
   return contexto
