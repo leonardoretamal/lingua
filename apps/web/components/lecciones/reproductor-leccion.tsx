@@ -41,7 +41,7 @@ import {
   XIcon,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { HintEjercicio } from '@lingua/ui/components/hint-ejercicio'
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
@@ -52,7 +52,11 @@ import type { SolicitudRefutacion } from '@/lib/ia/esquemas'
 import { construirSolicitudCorreccion, esEjercicioIa, puedeComprobarIa } from '@/lib/ia/solicitudes'
 import type { EjercicioReproducible, LeccionCompleta } from '@/lib/lecciones'
 import { esLeccionLlamada } from '@/lib/llamada-leccion'
-import { guardarProgresoLeccion, guardarProgresoRepaso } from '@/lib/progreso-cliente'
+import {
+  guardarProgresoLeccion,
+  guardarProgresoRepaso,
+  guardarRespuestaRepaso,
+} from '@/lib/progreso-cliente'
 import type { ResultadoEjercicioProgreso, ResumenProgreso } from '@/lib/progreso-esquemas'
 import { pistaDeEjercicio } from '@/lib/pistas'
 import { construirSolicitudDiagnostico } from '@/lib/repaso-diagnostico'
@@ -99,16 +103,48 @@ interface PropsReproductorLeccion {
   leccion: LeccionCompleta
   modo?: 'leccion' | 'repaso'
   modoProfundo?: boolean
+  repasoIntercalado?: EjercicioReproducible[]
 }
 
 export function ReproductorLeccion({
   leccion,
   modo = 'leccion',
   modoProfundo = false,
+  repasoIntercalado = [],
 }: PropsReproductorLeccion) {
-  const [cola, setCola] = useState<number[]>(() =>
-    leccion.ejercicios.map((_, posicion) => posicion),
+  // Las tarjetas vencidas se intercalan entre los ejercicios nuevos, nunca en
+  // la primera ni en la ultima posicion, para que no rompan el cierre.
+  const idsRepaso = useMemo(
+    () => new Set(repasoIntercalado.map((ejercicio) => ejercicio.id)),
+    [repasoIntercalado],
   )
+
+  const ejercicios = useMemo(() => {
+    const base = leccion.ejercicios
+    const revisados = repasoIntercalado.slice(0, 2)
+
+    if (revisados.length === 0 || base.length < 4) {
+      return base
+    }
+
+    const combinados = [...base]
+    const posiciones = [
+      Math.max(1, Math.floor(base.length / 3)),
+      Math.max(2, Math.floor((base.length * 2) / 3)),
+    ]
+
+    revisados.forEach((revisado, indiceRevisado) => {
+      const posicion = Math.min(
+        posiciones[indiceRevisado] ?? combinados.length - 1,
+        combinados.length - 1,
+      )
+      combinados.splice(posicion, 0, revisado)
+    })
+
+    return combinados
+  }, [leccion.ejercicios, repasoIntercalado])
+
+  const [cola, setCola] = useState<number[]>(() => ejercicios.map((_, posicion) => posicion))
   const [cursor, setCursor] = useState(0)
   const [intentos, setIntentos] = useState<Record<number, number>>({})
   const [diagnostico, setDiagnostico] = useState<ResultadoDiagnosticoIa | null>(null)
@@ -135,7 +171,7 @@ export function ReproductorLeccion({
 
   const indice = cola[cursor] ?? 0
   const total = cola.length
-  const ejercicio = leccion.ejercicios[indice]
+  const ejercicio = ejercicios[indice]
   const pista = ejercicio ? pistaDeEjercicio(ejercicio) : null
 
   useEffect(() => {
@@ -166,29 +202,49 @@ export function ReproductorLeccion({
     setErrorProgreso(false)
 
     try {
-      const enviados = leccion.ejercicios.flatMap(
-        (item, posicion): ResultadoEjercicioProgreso[] => {
-          const resultadoItem = resultados[posicion]
+      const respuestasRepaso = ejercicios.flatMap((item, posicion) => {
+        if (!idsRepaso.has(item.id)) {
+          return []
+        }
 
-          if (!resultadoItem) {
-            return []
-          }
+        const resultadoItem = resultados[posicion]
 
-          const valorItem = valores[posicion]
+        return resultadoItem ? [{ ejercicioId: item.id, puntaje: resultadoItem.puntaje }] : []
+      })
 
-          if ((esEjercicioLocal(item) || esEjercicioVoz(item)) && valorItem) {
-            return [{ ejercicioId: item.id, valor: valorItem }]
-          }
+      if (respuestasRepaso.length > 0) {
+        await Promise.all(
+          respuestasRepaso.map((respuesta) =>
+            guardarRespuestaRepaso(respuesta.ejercicioId, respuesta.puntaje),
+          ),
+        )
+      }
 
-          return [
-            {
-              ejercicioId: item.id,
-              puntaje: resultadoItem.puntaje,
-              correcto: resultadoItem.correcto,
-            },
-          ]
-        },
-      )
+      const enviados = ejercicios.flatMap((item, posicion): ResultadoEjercicioProgreso[] => {
+        if (idsRepaso.has(item.id)) {
+          return []
+        }
+
+        const resultadoItem = resultados[posicion]
+
+        if (!resultadoItem) {
+          return []
+        }
+
+        const valorItem = valores[posicion]
+
+        if ((esEjercicioLocal(item) || esEjercicioVoz(item)) && valorItem) {
+          return [{ ejercicioId: item.id, valor: valorItem }]
+        }
+
+        return [
+          {
+            ejercicioId: item.id,
+            puntaje: resultadoItem.puntaje,
+            correcto: resultadoItem.correcto,
+          },
+        ]
+      })
 
       if (enviados.length === 0) {
         return
@@ -227,7 +283,7 @@ export function ReproductorLeccion({
     } finally {
       setGuardandoProgreso(false)
     }
-  }, [leccion, modo, resultados, valores])
+  }, [ejercicios, idsRepaso, leccion, modo, resultados, valores])
 
   useEffect(() => {
     if (!completado || guardadoRef.current) {
@@ -305,7 +361,10 @@ export function ReproductorLeccion({
   }
 
   if (completado || !ejercicio) {
-    const registrados = resultados.filter((item): item is ResultadoEjercicio => item !== undefined)
+    const registrados = resultados.filter(
+      (item, posicion): item is ResultadoEjercicio =>
+        item !== undefined && !idsRepaso.has(ejercicios[posicion]?.id ?? ''),
+    )
     const puntaje = Math.round(
       registrados.reduce((suma, item) => suma + item.puntaje, 0) / Math.max(registrados.length, 1),
     )
@@ -313,7 +372,7 @@ export function ReproductorLeccion({
       leccion.tipo === 'prueba-nivel' ? UMBRAL_APROBACION_PRUEBA_NIVEL : UMBRAL_APROBACION_LECCION
     const aprobado = puntaje >= umbral
     const titulosRepasados = Object.keys(intentos)
-      .map((clave) => leccion.ejercicios[Number(clave)])
+      .map((clave) => ejercicios[Number(clave)])
       .filter((item): item is EjercicioReproducible => item !== undefined)
       .map((item) => NOMBRES_EJERCICIO_REPASO[item.tipo] ?? item.tipo)
 
@@ -405,7 +464,7 @@ export function ReproductorLeccion({
                 variant="outline"
                 className="rounded-full"
                 onClick={() => {
-                  setCola(leccion.ejercicios.map((_, posicion) => posicion))
+                  setCola(ejercicios.map((_, posicion) => posicion))
                   setCursor(0)
                   setIntentos({})
                   setDiagnostico(null)

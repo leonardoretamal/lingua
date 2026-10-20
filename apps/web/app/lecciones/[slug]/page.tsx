@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation'
 import { ReproductorLeccion } from '@/components/lecciones/reproductor-leccion'
 import { obtenerLeccionPorSlug } from '@/lib/lecciones'
 import { nivelDesbloqueado, obtenerUsuarioXp } from '@/lib/panel'
+import { obtenerRepasoIntercalado } from '@/lib/progreso'
 import { obtenerSesion } from '@/lib/sesion'
 
 export const metadata: Metadata = {
@@ -39,12 +40,24 @@ export default async function PaginaLeccion({ params }: PropsPaginaLeccion) {
     redirect('/panel')
   }
 
+  // En las lecciones de practica se intercalan un par de tarjetas vencidas
+  // para no dejar el repaso solo en /repasos. El cierre y el XP no cambian.
+  const repasoIntercalado =
+    leccion.tipo === 'estandar' || leccion.tipo === 'gramatica'
+      ? await obtenerRepasoIntercalado(
+          sesion.user.id,
+          leccion.ejercicios.map((ejercicio) => ejercicio.id),
+          2,
+        )
+      : []
+
   return (
     <div className="min-h-dvh bg-background">
       <ReproductorLeccion
         key={leccion.slug}
         leccion={leccion}
         modoProfundo={preferencias.modoGramaticaProfunda}
+        repasoIntercalado={repasoIntercalado}
       />
     </div>
   )

@@ -74,3 +74,13 @@ export async function guardarPreferencias(
 
   return resultado.data
 }
+
+// Reprograma una tarjeta que se respondio como interludio dentro de una
+// leccion. No modifica el progreso ni el XP de la leccion.
+export async function guardarRespuestaRepaso(
+  ejercicioId: string,
+  puntaje: number,
+): Promise<boolean> {
+  const datos = await peticionJson('/api/repaso/responder', { ejercicioId, puntaje })
+  return Boolean(datos && typeof datos === 'object' && 'actualizada' in datos && datos.actualizada)
+}

@@ -13,7 +13,7 @@ import {
   userXp,
   type BaseDeDatos,
 } from '@lingua/db'
-import { and, count, desc, eq, inArray, isNull, lte, ne, sql } from 'drizzle-orm'
+import { and, count, desc, eq, inArray, isNull, lte, ne, notInArray, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
@@ -1113,6 +1113,90 @@ export async function obtenerEjerciciosParaSesion(
   }
 
   return { ejercicios: ejerciciosSesion, nivelCefr }
+}
+
+// Unas pocas tarjetas vencidas para intercalar dentro de una leccion. Se
+// excluyen los ejercicios de la propia leccion para no duplicar contenido.
+export async function obtenerRepasoIntercalado(
+  usuarioId: string,
+  excluir: string[],
+  limite = 2,
+): Promise<EjercicioReproducible[]> {
+  const baseDeDatos = obtenerBaseDeDatos()
+  const ahora = new Date()
+
+  const filas = await baseDeDatos
+    .select({
+      id: exercises.id,
+      tipo: exercises.tipo,
+      orden: exercises.orden,
+      payload: exercises.payload,
+    })
+    .from(reviewCards)
+    .innerJoin(exercises, eq(reviewCards.exerciseId, exercises.id))
+    .where(
+      and(
+        eq(reviewCards.userId, usuarioId),
+        lte(reviewCards.nextReview, ahora),
+        excluir.length > 0 ? notInArray(reviewCards.exerciseId, excluir) : undefined,
+      ),
+    )
+    .orderBy(desc(reviewCards.failureCount), reviewCards.nextReview)
+    .limit(limite)
+
+  return filas.flatMap((fila) => {
+    const ejercicio = construirEjercicio(fila)
+    return ejercicio ? [ejercicio] : []
+  })
+}
+
+// Reprograma una tarjeta respondida como interludio dentro de una leccion. No
+// toca XP ni el cierre de la leccion: solo el SM-2 de esa tarjeta.
+export async function registrarRespuestaRepaso(
+  usuarioId: string,
+  ejercicioId: string,
+  puntaje: number,
+): Promise<boolean> {
+  const baseDeDatos = obtenerBaseDeDatos()
+
+  return baseDeDatos.transaction(async (tx) => {
+    const [tarjeta] = await tx
+      .select()
+      .from(reviewCards)
+      .where(and(eq(reviewCards.userId, usuarioId), eq(reviewCards.exerciseId, ejercicioId)))
+      .limit(1)
+
+    if (!tarjeta) {
+      return false
+    }
+
+    const siguiente = calcularSm2(
+      {
+        easeFactor: tarjeta.easeFactor,
+        interval: tarjeta.interval,
+        repetitions: tarjeta.repetitions,
+        failureCount: tarjeta.failureCount,
+        nextReview: tarjeta.nextReview,
+      },
+      calidadDesdePuntaje(puntaje),
+      new Date(),
+    )
+
+    await tx
+      .update(reviewCards)
+      .set({
+        easeFactor: siguiente.easeFactor,
+        interval: siguiente.interval,
+        repetitions: siguiente.repetitions,
+        failureCount: siguiente.failureCount,
+        nextReview: siguiente.nextReview,
+        reviewCount: sql`${reviewCards.reviewCount} + 1`,
+        updatedAt: new Date(),
+      })
+      .where(eq(reviewCards.id, tarjeta.id))
+
+    return true
+  })
 }
 
 // Conteo de la bandeja para la seccion de /repasos.

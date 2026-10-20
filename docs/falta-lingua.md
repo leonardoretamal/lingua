@@ -39,7 +39,7 @@ La app es personal, para el usuario y su novia. El objetivo no es vender ni comp
 - [x] **Prueba de control por unidad.** (20/10/2026) Busuu cierra cada capítulo con una prueba; Lingua solo tiene prueba de nivel.
   - Criterio: al completar las lecciones normales de la unidad se desbloquea una prueba de unidad; se aprueba con 80; la prueba de nivel sigue siendo el cierre del nivel.
   - Archivos: `packages/types/src/comun.ts`, `packages/db/src/esquema/cursos.ts`, seeds, `apps/web/lib/panel.ts`, `apps/web/app/api/progreso/route.ts`.
-- [ ] **Mezclar repaso SM-2 dentro de la lección.** Duolingo intercala ejercicios de repaso en la sesión; Lingua solo repasa en `/repasos`.
+- [x] **Mezclar repaso SM-2 dentro de la lección.** (20/10/2026) Duolingo intercala ejercicios de repaso en la sesión; Lingua solo repasa en `/repasos`.
   - Criterio: una lección inyecta unas pocas tarjetas vencidas entre los ejercicios nuevos, en una posición que no sea la primera ni la última; no rompe el XP ni el cierre de la lección.
   - Archivos: `reproductor-leccion.tsx`, `apps/web/lib/repaso.ts`, `apps/web/lib/panel.ts`, `apps/web/lib/progreso.ts`.
 - [ ] **Revisar competencias sin reiniciar.** Busuu permite "Revisar mis competencias" o "Reiniciar"; Lingua hoy repite la lección desde cero.
