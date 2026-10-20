@@ -14,12 +14,26 @@ import {
   vocabularyStrength,
   type BaseDeDatos,
 } from '@lingua/db'
-import { and, asc, count, desc, eq, inArray, isNull, lte, ne, notInArray, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  gt,
+  inArray,
+  isNull,
+  lte,
+  ne,
+  notInArray,
+  sql,
+} from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
 import { UMBRAL_APROBACION_CHAT } from './chat-leccion'
 import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from './correctores'
+import { normalizarDiasEstudio, serializarDiasEstudio } from './dias-estudio'
 import { construirEjercicio, type EjercicioReproducible, type FilaEjercicio } from './lecciones'
 import { UMBRAL_APROBACION_LLAMADA } from './llamada-leccion'
 import { nivelDesbloqueado } from './panel'
@@ -955,12 +969,23 @@ export async function registrarRepaso(
       filasEjercicios[0]?.lessonId ?? '',
     )
 
-    const pendientes = await tx
+    // Se reprograman todas las tarjetas que la persona acaba de practicar,
+    // esten o no vencidas: la sesion puede incluir tarjetas nuevas y de
+    // revision anticipada, y su respuesta debe contar igual.
+    const tarjetas = await tx
       .select()
       .from(reviewCards)
-      .where(and(eq(reviewCards.userId, usuarioId), lte(reviewCards.nextReview, ahora)))
+      .where(
+        and(
+          eq(reviewCards.userId, usuarioId),
+          inArray(
+            reviewCards.exerciseId,
+            filasEjercicios.map((fila) => fila.id),
+          ),
+        ),
+      )
 
-    const aRepasar = pendientes.filter((tarjeta) => puntajePorId.has(tarjeta.exerciseId))
+    const aRepasar = tarjetas.filter((tarjeta) => puntajePorId.has(tarjeta.exerciseId))
 
     for (const tarjeta of aRepasar) {
       const puntaje = puntajePorId.get(tarjeta.exerciseId) ?? 0
@@ -1124,24 +1149,60 @@ export async function obtenerEjerciciosParaErrores(
   return { ejercicios: ejerciciosError, nivelCefr }
 }
 
-// Sesion combinada: repaso del dia (tarjetas SM-2 vencidas) mas practica de
-// errores (bandeja pendiente). Los errores van primero porque son mas urgentes,
-// seguidos de las tarjetas de repaso. Se guarda igual que el repaso.
+// Precision reciente: promedio de las ultimas cinco lecciones cerradas. Con
+// pocos datos se usa un valor neutro para no sesgar la mezcla.
+async function obtenerPrecisionReciente(usuarioId: string): Promise<number> {
+  const baseDeDatos = obtenerBaseDeDatos()
+  const filas = await baseDeDatos
+    .select({ score: userProgress.score })
+    .from(userProgress)
+    .where(and(eq(userProgress.userId, usuarioId), eq(userProgress.completed, true)))
+    .orderBy(desc(userProgress.updatedAt))
+    .limit(5)
+
+  if (filas.length === 0) {
+    return 80
+  }
+
+  return Math.round(filas.reduce((suma, fila) => suma + fila.score, 0) / filas.length)
+}
+
+// Mezcla estable: recorre los grupos en orden y toma un elemento de cada uno.
+// No aleatoriza, asi que dos sesiones con los mismos datos mantienen el orden.
+function intercalarEstable(grupos: string[][]): string[] {
+  const resultado: string[] = []
+  const maximo = Math.max(...grupos.map((grupo) => grupo.length), 0)
+
+  for (let indice = 0; indice < maximo; indice += 1) {
+    for (const grupo of grupos) {
+      const elemento = grupo[indice]
+
+      if (elemento) {
+        resultado.push(elemento)
+      }
+    }
+  }
+
+  return resultado
+}
+
+// Sesion combinada: errores pendientes, tarjetas vencidas y tarjetas nuevas
+// (todavia sin repasar). La mezcla se ajusta con la precision reciente: con
+// menos acierto pesan mas los errores y lo vencido; con mas acierto entra mas
+// material nuevo. Se guarda igual que el repaso.
 export async function obtenerEjerciciosParaSesion(
   usuarioId: string,
   limite: number,
   soloDebiles = false,
 ): Promise<RepasoPendiente> {
+  if (limite <= 0) {
+    return { ejercicios: [], nivelCefr: 'A1' }
+  }
+
   const baseDeDatos = obtenerBaseDeDatos()
   const ahora = new Date()
 
-  const [pendientesRepaso, bandejaErrores] = await Promise.all([
-    baseDeDatos
-      .select({ exerciseId: reviewCards.exerciseId })
-      .from(reviewCards)
-      .where(and(eq(reviewCards.userId, usuarioId), lte(reviewCards.nextReview, ahora)))
-      .orderBy(desc(reviewCards.failureCount), reviewCards.nextReview)
-      .limit(limite),
+  const [bandejaErrores, pendientesVencidos, pendientesNuevos, precision] = await Promise.all([
     baseDeDatos
       .select({ exerciseId: userMistakes.exerciseId })
       .from(userMistakes)
@@ -1154,6 +1215,31 @@ export async function obtenerEjerciciosParaSesion(
       )
       .orderBy(desc(userMistakes.intentos), userMistakes.createdAt)
       .limit(limite),
+    baseDeDatos
+      .select({ exerciseId: reviewCards.exerciseId })
+      .from(reviewCards)
+      .where(
+        and(
+          eq(reviewCards.userId, usuarioId),
+          lte(reviewCards.nextReview, ahora),
+          gt(reviewCards.reviewCount, 0),
+        ),
+      )
+      .orderBy(desc(reviewCards.failureCount), reviewCards.nextReview)
+      .limit(limite),
+    baseDeDatos
+      .select({ exerciseId: reviewCards.exerciseId })
+      .from(reviewCards)
+      .where(
+        and(
+          eq(reviewCards.userId, usuarioId),
+          lte(reviewCards.nextReview, ahora),
+          eq(reviewCards.reviewCount, 0),
+        ),
+      )
+      .orderBy(asc(reviewCards.nextReview))
+      .limit(limite),
+    obtenerPrecisionReciente(usuarioId),
   ])
 
   // Con el filtro de vocabulario debil solo se sirven ejercicios que contienen
@@ -1173,31 +1259,76 @@ export async function obtenerEjerciciosParaSesion(
     }
   }
 
-  // Errores primero, luego repaso. Sin duplicados (si un ejercicio esta en
-  // ambas listas, solo aparece una vez).
-  const idsErrores = new Set(bandejaErrores.map((fila) => fila.exerciseId))
-  const idsUnicos: string[] = []
   const vistos = new Set<string>()
+  const agregar = (filas: { exerciseId: string }[]): string[] => {
+    const ids: string[] = []
 
-  for (const id of idsErrores) {
-    if (permitidos !== null && !permitidos.has(id)) {
-      continue
+    for (const fila of filas) {
+      if (vistos.has(fila.exerciseId)) {
+        continue
+      }
+
+      if (permitidos !== null && !permitidos.has(fila.exerciseId)) {
+        continue
+      }
+
+      vistos.add(fila.exerciseId)
+      ids.push(fila.exerciseId)
     }
 
-    idsUnicos.push(id)
-    vistos.add(id)
+    return ids
   }
 
-  for (const pendiente of pendientesRepaso) {
-    if (permitidos !== null && !permitidos.has(pendiente.exerciseId)) {
-      continue
+  const fallados = agregar(bandejaErrores)
+  const vencidos = agregar(pendientesVencidos)
+  const nuevos = agregar(pendientesNuevos)
+
+  // Mas repaso cuando el acierto reciente es bajo y mas material nuevo cuando
+  // es alto. El total nunca supera el limite de la sesion.
+  const porcentajeNuevos = precision < 70 ? 0.2 : precision < 85 ? 0.35 : 0.5
+  const cupoNuevos = Math.min(nuevos.length, Math.max(1, Math.round(limite * porcentajeNuevos)))
+  const resto = limite - cupoNuevos
+  const porcentajeErrores = precision < 70 ? 0.7 : 0.55
+  const cupoFallados = Math.min(fallados.length, Math.ceil(resto * porcentajeErrores))
+  const cupoVencidos = Math.min(vencidos.length, resto - cupoFallados)
+  const tomadosFallados = fallados.slice(0, cupoFallados)
+  const tomadosVencidos = vencidos.slice(0, cupoVencidos)
+  const tomadosNuevos = nuevos.slice(0, cupoNuevos)
+  let restante = Math.max(
+    limite - tomadosFallados.length - tomadosVencidos.length - tomadosNuevos.length,
+    0,
+  )
+
+  // Si sobra espacio, se completa con lo vencido, luego lo nuevo y, al final,
+  // con los errores que quedaron fuera del cupo.
+  for (const id of vencidos.slice(cupoVencidos)) {
+    if (restante === 0) {
+      break
     }
 
-    if (!vistos.has(pendiente.exerciseId)) {
-      idsUnicos.push(pendiente.exerciseId)
-      vistos.add(pendiente.exerciseId)
-    }
+    tomadosVencidos.push(id)
+    restante -= 1
   }
+
+  for (const id of nuevos.slice(cupoNuevos)) {
+    if (restante === 0) {
+      break
+    }
+
+    tomadosNuevos.push(id)
+    restante -= 1
+  }
+
+  for (const id of fallados.slice(cupoFallados)) {
+    if (restante === 0) {
+      break
+    }
+
+    tomadosFallados.push(id)
+    restante -= 1
+  }
+
+  const idsUnicos = intercalarEstable([tomadosFallados, tomadosVencidos, tomadosNuevos])
 
   if (idsUnicos.length === 0) {
     return { ejercicios: [], nivelCefr: 'A1' }
@@ -1497,30 +1628,80 @@ export async function obtenerEstadisticas(usuarioId: string): Promise<Estadistic
   }
 }
 
+export interface PreferenciasActualizables {
+  metaDiariaMinutos?: number
+  modoGramaticaProfunda?: boolean
+  diasEstudio?: string
+  minutosSesion?: number
+}
+
+export interface PreferenciasUsuario {
+  metaDiariaMinutos: number
+  modoGramaticaProfunda: boolean
+  diasEstudio: string
+  minutosSesion: number
+}
+
+function normalizarMetaDiaria(minutos: number): number {
+  return minutos === 5 || minutos === 10 || minutos === 15 ? minutos : 5
+}
+
+function normalizarMinutosSesion(minutos: number): number {
+  return minutos === 5 || minutos === 10 || minutos === 15 || minutos === 20 ? minutos : 10
+}
+
 export async function actualizarPreferencias(
   usuarioId: string,
-  datos: { metaDiariaMinutos: number; modoGramaticaProfunda: boolean },
-): Promise<{ metaDiariaMinutos: number; modoGramaticaProfunda: boolean }> {
+  datos: PreferenciasActualizables,
+): Promise<PreferenciasUsuario> {
   const baseDeDatos = obtenerBaseDeDatos()
-  const fila = await baseDeDatos.query.userXp.findFirst({
-    where: (campos, operadores) => operadores.eq(campos.userId, usuarioId),
-  })
+  const cambios: {
+    dailyGoalMinutes?: number
+    deepGrammarMode?: boolean
+    diasEstudio?: string
+    minutosSesion?: number
+  } = {}
 
-  if (fila) {
-    await baseDeDatos
-      .update(userXp)
-      .set({
-        dailyGoalMinutes: datos.metaDiariaMinutos,
-        deepGrammarMode: datos.modoGramaticaProfunda,
-      })
-      .where(eq(userXp.id, fila.id))
-  } else {
-    await baseDeDatos.insert(userXp).values({
-      userId: usuarioId,
-      dailyGoalMinutes: datos.metaDiariaMinutos,
-      deepGrammarMode: datos.modoGramaticaProfunda,
-    })
+  // Solo se escriben los campos recibidos, para que dos tarjetas de ajustes que
+  // guardan a la vez no se pisen entre si.
+  if (datos.metaDiariaMinutos !== undefined) {
+    cambios.dailyGoalMinutes = normalizarMetaDiaria(datos.metaDiariaMinutos)
   }
 
-  return datos
+  if (datos.modoGramaticaProfunda !== undefined) {
+    cambios.deepGrammarMode = datos.modoGramaticaProfunda
+  }
+
+  if (datos.diasEstudio !== undefined) {
+    cambios.diasEstudio = serializarDiasEstudio(normalizarDiasEstudio(datos.diasEstudio))
+  }
+
+  if (datos.minutosSesion !== undefined) {
+    cambios.minutosSesion = normalizarMinutosSesion(datos.minutosSesion)
+  }
+
+  const columnas = {
+    dailyGoalMinutes: userXp.dailyGoalMinutes,
+    deepGrammarMode: userXp.deepGrammarMode,
+    diasEstudio: userXp.diasEstudio,
+    minutosSesion: userXp.minutosSesion,
+  }
+
+  // Upsert por persona: crea la fila si no existe y, si existe, solo toca los
+  // campos recibidos. La restriccion unica de user_xp resuelve la carrera.
+  const [fila] = await baseDeDatos
+    .insert(userXp)
+    .values({ userId: usuarioId, ...cambios })
+    .onConflictDoUpdate({
+      target: userXp.userId,
+      set: { ...cambios, updatedAt: new Date() },
+    })
+    .returning(columnas)
+
+  return {
+    metaDiariaMinutos: normalizarMetaDiaria(fila?.dailyGoalMinutes ?? 5),
+    modoGramaticaProfunda: fila?.deepGrammarMode ?? false,
+    diasEstudio: serializarDiasEstudio(normalizarDiasEstudio(fila?.diasEstudio)),
+    minutosSesion: normalizarMinutosSesion(fila?.minutosSesion ?? 10),
+  }
 }

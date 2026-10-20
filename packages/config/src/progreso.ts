@@ -51,6 +51,10 @@ export const UMBRAL_APROBACION_LECCION = 60
 
 export const OPCIONES_META_DIARIA = [5, 10, 15] as const
 
+// Duracion de una sesion de estudio del plan semanal. Es independiente de la
+// meta diaria: el plan decide en que dias se practica y cuanto dura la sesion.
+export const OPCIONES_MINUTOS_SESION = [5, 10, 15, 20] as const
+
 export const LIMITE_REPASOS_SESION = 20
 
 export const XP_POR_DIARIO = 20

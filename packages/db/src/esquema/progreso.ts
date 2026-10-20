@@ -51,11 +51,34 @@ export const userXp = pgTable('user_xp', {
   streakFreezeMonth: text('streak_freeze_month'),
   lastPracticeDate: date('last_practice_date'),
   dailyGoalMinutes: integer('daily_goal_minutes').notNull().default(5),
+  // Dias de estudio en ISO 8601 (1 = lunes, 7 = domingo), separados por coma.
+  // El valor por defecto mantiene el comportamiento previo: todos los dias.
+  diasEstudio: text('dias_estudio').notNull().default('1,2,3,4,5,6,7'),
+  minutosSesion: integer('minutos_sesion').notNull().default(10),
   deepGrammarMode: boolean('deep_grammar_mode').notNull().default(false),
   reminderEnabled: boolean('reminder_enabled').notNull().default(true),
   reminderHour: integer('reminder_hour').notNull().default(9),
   reminderTimezone: text('reminder_timezone').notNull().default('America/Lima'),
   lastReminderSentAt: timestamp('last_reminder_sent_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+// Registro de claves de idempotencia del envio de progreso. La clave es unica
+// en toda la tabla y pertenece a una persona: un reenvio devuelve el mismo
+// resultado sin volver a otorgar XP ni reprogramar tarjetas.
+export const progresoIdempotencia = pgTable('progreso_idempotencia', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  clave: text('clave').notNull().unique(),
+  respuesta: jsonb('respuesta')
+    .$type<{ estado: number | 'en-proceso'; cuerpo?: unknown }>()
+    .notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true })
     .notNull()

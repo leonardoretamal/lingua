@@ -2,13 +2,22 @@ import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 
 import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
+import { Button } from '@lingua/ui/components/button'
 import { Revelar } from '@lingua/ui/components/revelar'
 import { EncabezadoSeccion } from '@lingua/ui/components/encabezado-seccion'
 import { TarjetaDato } from '@lingua/ui/components/tarjeta-dato'
-import { BookCheckIcon, LayersIcon, RouteIcon } from 'lucide-react'
+import {
+  ArrowRightIcon,
+  BookCheckIcon,
+  CalendarDaysIcon,
+  ClockIcon,
+  LayersIcon,
+  RouteIcon,
+} from 'lucide-react'
+import Link from 'next/link'
 
 import { MapaRecorridoNiveles } from '@/components/panel/mapa-niveles'
-import { obtenerMapaNiveles } from '@/lib/panel'
+import { obtenerMapaNiveles, obtenerSugerenciaSesion } from '@/lib/panel'
 import { obtenerSesion } from '@/lib/sesion'
 
 export const metadata: Metadata = {
@@ -25,7 +34,10 @@ export default async function PaginaPanel() {
     redirect('/iniciar-sesion')
   }
 
-  const mapa = await obtenerMapaNiveles(sesion.user.id)
+  const [mapa, sugerencia] = await Promise.all([
+    obtenerMapaNiveles(sesion.user.id),
+    obtenerSugerenciaSesion(sesion.user.id),
+  ])
 
   const nivelesConContenido = mapa.niveles.filter((nivel) => !nivel.esFuturo)
   const leccionesTotales = nivelesConContenido.reduce(
@@ -95,6 +107,47 @@ export default async function PaginaPanel() {
             tono="periwinkle"
             className={TARJETA_ESTADISTICA}
           />
+        </div>
+      </Revelar>
+
+      <Revelar retraso={0.08}>
+        <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <CalendarDaysIcon className="size-5" aria-hidden="true" />
+            </span>
+            <div className="flex min-w-0 flex-col gap-1">
+              <h2 className="font-display text-lg leading-snug font-semibold tracking-tight">
+                {sugerencia.tocaHoy ? 'Tu sesión de hoy' : 'Próxima sesión'}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {sugerencia.tocaHoy
+                  ? sugerencia.leccion
+                    ? `${sugerencia.leccion.titulo} · ${sugerencia.leccion.unidadTitulo}`
+                    : 'Ya completaste todas las lecciones disponibles.'
+                  : `Hoy descansas. Te toca el ${sugerencia.etiquetaDia}${
+                      sugerencia.diasHasta === 1 ? '' : `, en ${sugerencia.diasHasta} días`
+                    }.`}
+              </p>
+              <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <ClockIcon className="size-3.5" aria-hidden="true" />
+                Sesiones de {sugerencia.minutosSesion} minutos,{' '}
+                {sugerencia.leccionesPorSesion === 1
+                  ? '1 lección por sesión'
+                  : `${sugerencia.leccionesPorSesion} lecciones por sesión`}
+              </span>
+            </div>
+          </div>
+          {sugerencia.tocaHoy && sugerencia.leccion ? (
+            <Button
+              className="shrink-0 rounded-full"
+              nativeButton={false}
+              render={<Link href={`/lecciones/${sugerencia.leccion.slug}`} />}
+            >
+              Empezar
+              <ArrowRightIcon className="size-4" aria-hidden="true" />
+            </Button>
+          ) : null}
         </div>
       </Revelar>
 

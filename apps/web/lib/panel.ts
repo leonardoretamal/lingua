@@ -14,12 +14,15 @@ import {
 import type { NivelCEFR } from '@lingua/types'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
+import { normalizarDiasEstudio } from './dias-estudio'
 import { esChatOLlamadaDeA0, nivelDesbloqueadoEnMapa } from './niveles-desbloqueo'
 
 export interface ResumenXp {
   totalXp: number
   racha: number
   metaDiariaMinutos: number
+  diasEstudio: number[]
+  minutosSesion: number
   modoGramaticaProfunda: boolean
   recordatorioHabilitado: boolean
   recordatorioHora: number
@@ -37,7 +40,18 @@ export interface ProximaLeccion {
   titulo: string
   slug: string
   dificultad: number
+  duracionMinutos: number
   unidadTitulo: string
+}
+
+export interface SugerenciaSesion {
+  tocaHoy: boolean
+  diaSemana: number
+  etiquetaDia: string
+  diasHasta: number
+  minutosSesion: number
+  leccionesPorSesion: number
+  leccion: ProximaLeccion | null
 }
 
 export type EstadoLeccion = 'completada' | 'actual' | 'bloqueada'
@@ -570,6 +584,10 @@ export async function obtenerUsuarioXp(usuarioId: string): Promise<ResumenXp> {
     totalXp: fila?.totalXp ?? 0,
     racha: fila?.streak ?? 0,
     metaDiariaMinutos: fila?.dailyGoalMinutes ?? 5,
+    diasEstudio: normalizarDiasEstudio(fila?.diasEstudio),
+    minutosSesion: [5, 10, 15, 20].includes(fila?.minutosSesion ?? 10)
+      ? (fila?.minutosSesion ?? 10)
+      : 10,
     modoGramaticaProfunda: fila?.deepGrammarMode ?? false,
     recordatorioHabilitado: fila?.reminderEnabled ?? true,
     recordatorioHora: fila?.reminderHour ?? 9,
@@ -644,6 +662,7 @@ export async function obtenerProximaLeccion(usuarioId: string): Promise<ProximaL
       titulo: lessons.titulo,
       slug: lessons.slug,
       dificultad: lessons.difficulty,
+      duracionMinutos: lessons.duracionMinutos,
       unidadTitulo: units.titulo,
     })
     .from(lessons)
@@ -662,6 +681,54 @@ export async function obtenerProximaLeccion(usuarioId: string): Promise<ProximaL
     .limit(1)
 
   return filas[0] ?? null
+}
+
+const NOMBRES_DIA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+
+// Sugiere la proxima sesion segun el plan semanal. Si hoy no es dia de
+// estudio, devuelve el proximo dia elegido. La meta diaria no se toca: solo
+// cambia la recomendacion de cuando y cuanto practicar.
+export async function obtenerSugerenciaSesion(usuarioId: string): Promise<SugerenciaSesion> {
+  const [resumen, leccion] = await Promise.all([
+    obtenerUsuarioXp(usuarioId),
+    obtenerProximaLeccion(usuarioId),
+  ])
+  const dias = resumen.diasEstudio
+  let diaDeHoy: number
+
+  try {
+    diaDeHoy = Temporal.Now.instant().toZonedDateTimeISO(resumen.recordatorioZona).dayOfWeek
+  } catch {
+    // Una zona guardada invalida no debe romper el panel.
+    diaDeHoy = Temporal.Now.instant().toZonedDateTimeISO('UTC').dayOfWeek
+  }
+
+  let diaSemana = diaDeHoy
+  let diasHasta = 0
+
+  if (!dias.includes(diaDeHoy)) {
+    for (let delta = 1; delta <= 7; delta += 1) {
+      const candidato = ((diaDeHoy - 1 + delta) % 7) + 1
+
+      if (dias.includes(candidato)) {
+        diaSemana = candidato
+        diasHasta = delta
+        break
+      }
+    }
+  }
+
+  const duracionLeccion = Math.max(leccion?.duracionMinutos ?? 5, 1)
+
+  return {
+    tocaHoy: diasHasta === 0,
+    diaSemana,
+    etiquetaDia: NOMBRES_DIA[diaSemana - 1] ?? 'lunes',
+    diasHasta,
+    minutosSesion: resumen.minutosSesion,
+    leccionesPorSesion: Math.max(1, Math.floor(resumen.minutosSesion / duracionLeccion)),
+    leccion,
+  }
 }
 
 export async function contarRepasosPendientes(usuarioId: string): Promise<number> {

@@ -1,5 +1,6 @@
 import { Revelar } from '@lingua/ui/components/revelar'
 
+import { DIAS_ESTUDIO_POR_DEFECTO } from '@/lib/dias-estudio'
 import { isFeatureEnabled } from '@/lib/feature-flags'
 import { variableIaDisponible } from '@/lib/entorno'
 import { obtenerUsuarioXp } from '@/lib/panel'
@@ -7,6 +8,7 @@ import { contarSuscripciones } from '@/lib/push'
 import { obtenerSesion } from '@/lib/sesion'
 
 import { PanelProveedores, type EstadoIntegraciones } from '@/components/ajustes/panel-proveedores'
+import { PlanEstudio } from '@/components/ajustes/plan-estudio'
 import { PreferenciasEstudio } from '@/components/ajustes/preferencias-estudio'
 import { PreferenciasRecordatorio } from '@/components/ajustes/preferencias-recordatorio'
 
@@ -16,6 +18,8 @@ export default async function PaginaAjustes() {
     ? await obtenerUsuarioXp(sesion.user.id)
     : {
         metaDiariaMinutos: 5,
+        diasEstudio: DIAS_ESTUDIO_POR_DEFECTO,
+        minutosSesion: 10,
         modoGramaticaProfunda: false,
         recordatorioHabilitado: true,
         recordatorioHora: 9,
@@ -52,6 +56,10 @@ export default async function PaginaAjustes() {
           modoGramaticaProfunda={preferencias.modoGramaticaProfunda}
         />
       </Revelar>
+      <PlanEstudio
+        diasEstudio={preferencias.diasEstudio}
+        minutosSesion={preferencias.minutosSesion}
+      />
       {notificacionesPushActivas ? (
         <Revelar retraso={0.12}>
           <PreferenciasRecordatorio

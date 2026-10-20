@@ -37,6 +37,8 @@ export const esquemaEvento = z.discriminatedUnion('nombre', [
     propiedades: z.object({
       metaDiariaMinutos: z.number().int().min(1),
       modoGramaticaProfunda: z.boolean(),
+      diasEstudio: z.string().optional(),
+      minutosSesion: z.number().int().min(1).optional(),
     }),
   }),
   z.object({

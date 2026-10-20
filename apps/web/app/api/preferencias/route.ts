@@ -2,7 +2,10 @@ import { NextResponse } from 'next/server'
 
 import { registrarEvento } from '@/lib/analytics'
 import { consumirLimite } from '@/lib/ia/limite'
-import { esquemaSolicitudPreferencias } from '@/lib/progreso-esquemas'
+import {
+  esquemaRespuestaPreferenciasAmpliada,
+  esquemaSolicitudPreferenciasAmpliada,
+} from '@/lib/preferencias-esquemas'
 import { actualizarPreferencias } from '@/lib/progreso'
 import { obtenerSesion } from '@/lib/sesion'
 import { withErrorHandler } from '@/lib/with-error-handler'
@@ -23,19 +26,32 @@ export const POST = withErrorHandler(async (peticion: Request) => {
     )
   }
 
-  const solicitud = esquemaSolicitudPreferencias.parse(await peticion.json())
-  const preferencias = await actualizarPreferencias(sesion.user.id, solicitud)
+  const solicitud = esquemaSolicitudPreferenciasAmpliada.parse(await peticion.json())
+  const preferencias = await actualizarPreferencias(sesion.user.id, {
+    metaDiariaMinutos: solicitud.metaDiariaMinutos,
+    modoGramaticaProfunda: solicitud.modoGramaticaProfunda,
+    diasEstudio: solicitud.diasEstudio?.join(','),
+    minutosSesion: solicitud.minutosSesion,
+  })
+  const respuesta = esquemaRespuestaPreferenciasAmpliada.parse({
+    metaDiariaMinutos: preferencias.metaDiariaMinutos,
+    modoGramaticaProfunda: preferencias.modoGramaticaProfunda,
+    diasEstudio: preferencias.diasEstudio.split(',').map((dia) => Number(dia)),
+    minutosSesion: preferencias.minutosSesion,
+  })
 
   await registrarEvento({
     userId: sesion.user.id,
     evento: {
       nombre: 'preferencias_cambiadas',
       propiedades: {
-        metaDiariaMinutos: preferencias.metaDiariaMinutos,
-        modoGramaticaProfunda: preferencias.modoGramaticaProfunda,
+        metaDiariaMinutos: respuesta.metaDiariaMinutos,
+        modoGramaticaProfunda: respuesta.modoGramaticaProfunda,
+        diasEstudio: respuesta.diasEstudio.join(','),
+        minutosSesion: respuesta.minutosSesion,
       },
     },
   })
 
-  return NextResponse.json(preferencias)
+  return NextResponse.json(respuesta)
 })

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { FondoApp } from '@/components/decoracion/fondo-app'
 import { EncabezadoPrincipal } from '@/components/panel/encabezado-principal'
 import { NavPrincipal } from '@/components/panel/nav-principal'
+import { SincronizarProgreso } from '@/components/sincronizar-progreso'
 import { obtenerSesion } from '@/lib/sesion'
 
 interface PropsLayoutPrincipal {
@@ -19,6 +20,7 @@ export default async function LayoutPrincipal({ children }: PropsLayoutPrincipal
 
   return (
     <div className="relative isolate flex min-h-dvh flex-col">
+      <SincronizarProgreso />
       <FondoApp />
       <EncabezadoPrincipal usuarioId={sesion.user.id} nombre={sesion.user.name} />
       <div className="flex flex-1">

@@ -1,6 +1,6 @@
 import { defaultCache } from '@serwist/next/worker'
 import type { PrecacheEntry, SerwistGlobalConfig } from 'serwist'
-import { CacheFirst, ExpirationPlugin, NetworkOnly, Serwist } from 'serwist'
+import { BackgroundSyncPlugin, CacheFirst, ExpirationPlugin, NetworkOnly, Serwist } from 'serwist'
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -16,6 +16,16 @@ const serwist = new Serwist({
   clientsClaim: true,
   navigationPreload: true,
   runtimeCaching: [
+    // El progreso lleva clave de idempotencia, asi que el service worker puede
+    // reintentar el mismo POST sin duplicar XP ni tarjetas de repaso. Se limita
+    // a esta ruta para no encolar auth ni llamadas de IA.
+    {
+      matcher: ({ sameOrigin, url, request }) =>
+        sameOrigin && url.pathname === '/api/progreso' && request.method === 'POST',
+      handler: new NetworkOnly({
+        plugins: [new BackgroundSyncPlugin('lingua-progreso', { maxRetentionTime: 24 * 60 })],
+      }),
+    },
     {
       matcher: ({ url }) => url.pathname.startsWith('/api/'),
       handler: new NetworkOnly(),
