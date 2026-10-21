@@ -17,6 +17,7 @@ export type EjercicioLocal = Extract<
       | 'gramatica'
       | 'highlighter'
       | 'true-false'
+      | 'test-mixto'
   }
 >
 
@@ -40,6 +41,20 @@ function normalizarOracion(oracion: string): string {
 
 function sinEspacios(texto: string): string {
   return texto.replace(/\s+/g, '')
+}
+
+function mismaFrase(propuesta: string, esperada: string): boolean {
+  const normalizadaPropuesta = normalizarOracion(propuesta)
+  const normalizadaEsperada = normalizarOracion(esperada)
+
+  if (normalizadaPropuesta.length === 0 || normalizadaEsperada.length === 0) {
+    return false
+  }
+
+  return (
+    normalizadaPropuesta === normalizadaEsperada ||
+    sinEspacios(normalizadaPropuesta) === sinEspacios(normalizadaEsperada)
+  )
 }
 
 export function corregirEjercicio(
@@ -144,6 +159,44 @@ export function corregirEjercicio(
           falladas.length > 0
             ? falladas.join(' ')
             : `${aciertos} de ${total} afirmaciones correctas.`,
+      }
+    }
+    case 'test-mixto': {
+      if (valor.tipo !== 'test') {
+        return { correcto: false, puntaje: 0 }
+      }
+
+      const respuestas = new Map(
+        valor.respuestas.map((respuesta) => [respuesta.preguntaId, respuesta.respuesta]),
+      )
+      const total = ejercicio.payload.preguntas.length
+      let aciertos = 0
+      const falladas: string[] = []
+
+      for (const pregunta of ejercicio.payload.preguntas) {
+        const dada = respuestas.get(pregunta.id) ?? ''
+        const esperada = pregunta.respuesta ?? ''
+        const correcta =
+          pregunta.tipo === 'elegir'
+            ? esperada.trim().length > 0 && dada.trim() === esperada.trim()
+            : mismaFrase(dada, esperada)
+
+        if (correcta) {
+          aciertos += 1
+        } else if (pregunta.explicacion) {
+          falladas.push(pregunta.explicacion)
+        }
+      }
+
+      const puntaje = total > 0 ? Math.round((aciertos / total) * 100) : 0
+
+      return {
+        correcto: puntaje >= 80,
+        puntaje,
+        explicacion:
+          falladas.length > 0
+            ? falladas.join(' ')
+            : `${aciertos} de ${total} respuestas correctas.`,
       }
     }
     case 'lectura':

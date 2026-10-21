@@ -694,7 +694,11 @@ export function ReproductorLeccion({
       return false
     }
 
-    if (ejercicio.tipo === 'lectura' || ejercicio.tipo === 'gramatica') {
+    if (
+      ejercicio.tipo === 'lectura' ||
+      ejercicio.tipo === 'gramatica' ||
+      ejercicio.tipo === 'test-mixto'
+    ) {
       return (
         valor.tipo === 'test' &&
         valor.respuestas.length === ejercicio.payload.preguntas.length &&

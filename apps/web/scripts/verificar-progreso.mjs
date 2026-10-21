@@ -48,13 +48,56 @@ for (const tipo of [
   'gramatica',
   'highlighter',
   'true-false',
+  'test-mixto',
 ]) {
   comprobar(esEjercicioLocal(local(tipo, {})) === true, `${tipo} se recalcula en el servidor`)
 }
 
-for (const tipo of ['pronunciar', 'dictado', 'conversacion', 'test-mixto']) {
+for (const tipo of ['pronunciar', 'dictado', 'conversacion', 'escribir-coreano']) {
   comprobar(esEjercicioLocal(local(tipo, {})) === false, `${tipo} no se recalcula en el servidor`)
 }
+
+// Test mixto: se corrige sin IA con las respuestas esperadas del contenido.
+const testMixto = local('test-mixto', {
+  preguntas: [
+    { id: 'q1', enunciado: '¿Qué vocal suena ya?', tipo: 'elegir', respuesta: 'ㅑ' },
+    { id: 'q2', enunciado: '¿Qué diptongo suena wa?', tipo: 'elegir', respuesta: 'ㅘ' },
+    { id: 'q3', enunciado: 'Escribe hola', tipo: 'escribir', respuesta: '안녕하세요' },
+    { id: 'q4', enunciado: 'Escribe gracias', tipo: 'escribir', respuesta: '감사합니다' },
+    { id: 'q5', enunciado: '¿Cómo se lee 와?', tipo: 'elegir', respuesta: 'wa' },
+  ],
+})
+
+function respuestasTest(valores) {
+  return {
+    tipo: 'test',
+    respuestas: testMixto.payload.preguntas.map((pregunta, indice) => ({
+      preguntaId: pregunta.id,
+      respuesta: valores[indice],
+    })),
+  }
+}
+
+comprobar(
+  corregirEjercicio(testMixto, respuestasTest(['ㅑ', 'ㅘ', '안녕하세요', '감사합니다', 'wa']))
+    .puntaje === 100,
+  'el test mixto con todo correcto puntúa 100',
+)
+comprobar(
+  corregirEjercicio(testMixto, respuestasTest(['ㅑ', 'ㅘ', '안녕하세요!', '감사 합니다', 'wa']))
+    .correcto === true,
+  'el test mixto acepta puntuación y espacios en las respuestas escritas',
+)
+comprobar(
+  corregirEjercicio(testMixto, respuestasTest(['ㅏ', 'ㅘ', '안녕하세요', '감사합니다', 'wa']))
+    .puntaje === 80,
+  'el test mixto con una respuesta mal puntúa 80 y aprueba',
+)
+comprobar(
+  corregirEjercicio(testMixto, respuestasTest(['ㅏ', 'ㅝ', '안녕하세요', '감사합니다', 'wa']))
+    .correcto === false,
+  'el test mixto con dos respuestas mal no aprueba',
+)
 
 // Opción múltiple: solo el índice correcto aprueba.
 const opcion = local('leer-elegir', { indiceCorrecto: 1, explicacion: 'x' })
@@ -339,7 +382,6 @@ for (const tipo of [
   'escribir-coreano',
   'completar-hueco',
   'conversacion',
-  'test-mixto',
   'construir-oracion',
   'detectar-error',
   'llamada',

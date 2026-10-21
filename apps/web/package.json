@@ -11,6 +11,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "pnpm test:pronunciacion && pnpm test:chat && pnpm test:llamada && pnpm test:diario && pnpm test:progreso && pnpm test:nivel && pnpm test:niveles && pnpm test:emparejar && pnpm test:seeds",
+    "test:cobertura": "c8 --reporter=text --reporter=text-summary --include='lib/**/*.ts' pnpm test",
     "test:pronunciacion": "node --experimental-strip-types --no-warnings --import ./scripts/registrar-resolucion.mjs scripts/verificar-pronunciacion.mjs",
     "test:chat": "node --experimental-strip-types --no-warnings --import ./scripts/registrar-resolucion.mjs scripts/verificar-chat.mjs",
     "test:llamada": "node --experimental-strip-types --no-warnings --import ./scripts/registrar-resolucion.mjs scripts/verificar-llamada.mjs",
@@ -65,6 +66,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/web-push": "^3.6.4",
+    "c8": "^12.0.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
   }
