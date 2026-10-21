@@ -22,6 +22,7 @@ export function claseEjercicioServidor(tipo: TipoEjercicio): ClaseEjercicioServi
     case 'gramatica':
     case 'highlighter':
     case 'true-false':
+    case 'test-mixto':
       return 'local'
     case 'pronunciar':
     case 'dictado':

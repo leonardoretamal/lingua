@@ -144,6 +144,12 @@ Formato de cada ronda:
 - [x] Diario oculto del navbar: se conservan la ruta, la API, los componentes y la bandera, pero no aparece en la navegación.
 - [x] Reescritura de las 320 lecciones con la estructura de Busuu investigada con REA y Playwright: A0 solo palabras, A1 chunks y frases cortas, A2 oraciones y B1 a C2 textos y producción. Se eliminaron títulos y ejercicios repetidos. El detalle está en `docs/busuu-benchmark.md` y `docs/especificacion-contenido.md`.
 
+### 21/10/2026 - Corrección de los test mixtos
+
+- [x] Los `test-mixto` se corrigen de forma local con las respuestas esperadas del contenido (antes dependían de la IA y la prueba fallaba con 503 cuando todos los proveedores caían). El servidor también los recalcula desde el valor enviado, así que ya no confía en el puntaje del cliente.
+- [x] `/api/correct` prueba Groq primero (responde en cerca de un segundo), deja Gemini de respaldo con 15 s y coloca NVIDIA al final, porque hoy devuelve 404 en ese endpoint.
+- [x] La cobertura de tests se mide con `pnpm --filter @lingua/web test:cobertura` (c8 como dependencia de desarrollo).
+
 ## Reglas del agente
 
 Estas reglas son transversales y siempre aplican.
@@ -758,6 +764,11 @@ Notas del esquema implementado:
 - Durante el desarrollo y las pruebas usar `pnpm dev`: arranca en segundos y recarga al guardar. No encadenar `pnpm build` en cada prueba intermedia.
 - No correr `pnpm build` a mano al terminar: el hook pre-push ya ejecuta typecheck, lint, build y test antes de subir. Si algo falla, el propio pre-push lo reporta y se corrige ahí. Si por algún motivo se corre el build, borrar la carpeta que crea (`.next` y `.turbo`) porque queda cacheada y estorba.
 - Antes de sembrar contenido, ejecutar `pnpm --filter @lingua/db validar:contenido`. El seed agrupa las actualizaciones de ejercicios en lotes de 200 y el contenido completo tarda alrededor de 10 segundos.
+
+### Cobertura de tests (regla del usuario, 21/10/2026)
+
+- Al terminar cualquier tarea, medir la cobertura de tests de lo tocado y dejarla anotada en el reporte y en el body del PR. Comando: `pnpm --filter @lingua/web test:cobertura` (c8 sobre la suite de verificacion; reporta `lib/**/*.ts`).
+- Si la tarea tocó componentes, rutas de API o páginas, decirlo: la cobertura de `lib` no incluye esas capas y su validación es la prueba en navegador o los E2E.
 
 ### Comandos obligatorios antes de declarar una fase terminada
 

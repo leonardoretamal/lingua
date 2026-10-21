@@ -40,6 +40,10 @@ export const POST = withErrorHandler(async (peticion: Request) => {
         caracteres: solicitud.respuesta.length,
       },
       validar: (valorBruto) => esquemaResultadoCorreccionIa.parse(valorBruto),
+      // Groq responde en cerca de un segundo y NVIDIA devuelve 404 en este
+      // endpoint; Gemini queda de respaldo con mas margen por su latencia.
+      proveedores: ['groq', 'gemini', 'nvidia', 'ling'],
+      timeoutMs: 15000,
       ejecutar: (modelo, signal) => generarCorreccion(modelo, solicitud, signal),
     })
 
@@ -55,6 +59,8 @@ export const POST = withErrorHandler(async (peticion: Request) => {
       preguntas: solicitud.preguntas.length,
     },
     validar: (valorBruto) => esquemaResultadoTestIa.parse(valorBruto),
+    proveedores: ['groq', 'gemini', 'nvidia', 'ling'],
+    timeoutMs: 15000,
     ejecutar: (modelo, signal) => generarCorreccionTest(modelo, solicitud, signal),
   })
 
