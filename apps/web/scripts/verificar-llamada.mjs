@@ -13,6 +13,15 @@ import {
   historialParaLlamada,
 } from '../lib/llamada-leccion.ts'
 import { describirFaseLlamada } from '../lib/llamada-fase.ts'
+import {
+  AVISO_VOZ_LLAMADA,
+  MAX_FALLOS_VOZ_LLAMADA,
+  RESPALDO_LOCUCION_LLAMADA_MS,
+  debeAbrirMicrofono,
+  elegirVozCoreana,
+  esVozCoreana,
+  registrarIntentoVoz,
+} from '../lib/llamada-sesion.ts'
 import { promptLlamada, promptLlamadaEvaluacion, promptLlamadaLeccion } from '../lib/ia/prompts.ts'
 
 let fallos = 0
@@ -212,6 +221,136 @@ const veredictoLlamadaA0 = promptLlamadaEvaluacion({
 comprobar(
   !veredictoLlamadaA0.includes('8 palabras'),
   'el veredicto de la llamada no limita a la IA: juzga a la persona',
+)
+
+comprobar(
+  sistemaLlamadaA0.includes('máximo dos frases') && sistemaLlamadaA0.includes('aclaración breve'),
+  'la llamada de lección pide respuestas cortas y aclarar cuando no entiende',
+)
+comprobar(
+  sistemaLlamadaLibreA0.includes('máximo dos frases') &&
+    sistemaLlamadaLibreA0.includes('aclaración breve'),
+  'la llamada libre pide respuestas cortas y aclarar cuando no entiende',
+)
+
+const sistemaLlamadaConHistorial = promptLlamada({
+  nivel: 'A2',
+  tema: 'Saludos',
+  historial: [{ rol: 'usuario', coreano: '안녕하세요', traduccion: 'hola' }],
+  contexto: {
+    cursoTitulo: 'Coreano',
+    nivelCefr: 'A2',
+    unidadTitulo: 'Saludos',
+    leccionTitulo: 'Presentarse',
+    temas: ['Saludos'],
+    temasPasados: [{ nivelCefr: 'A1', unidadTitulo: 'Supervivencia', temas: ['Pedir ayuda'] }],
+  },
+}).sistema
+
+comprobar(
+  sistemaLlamadaConHistorial.includes('A1 Supervivencia: Pedir ayuda'),
+  'la llamada libre incluye los temas ya pasados',
+)
+
+const usuarioLeccionConHistorial = promptLlamadaLeccion({
+  contexto: {
+    tituloLeccion: 'Llamada: Saludos',
+    unidadTitulo: 'Saludos',
+    nivel: 'A2',
+    tema: 'Saludos',
+  },
+  historial: [{ rol: 'usuario', coreano: '안녕하세요', traduccion: 'hola' }],
+}).usuario
+
+comprobar(
+  usuarioLeccionConHistorial.includes('Persona: 안녕하세요'),
+  'la llamada de lección incluye el historial previo',
+)
+
+comprobar(RESPALDO_LOCUCION_LLAMADA_MS === 8000, 'la locución tiene un respaldo de 8 segundos')
+comprobar(MAX_FALLOS_VOZ_LLAMADA === 2, 'se avisa tras dos intentos de voz fallidos')
+
+comprobar(esVozCoreana('ko-KR'), 'reconoce la voz coreana ko-KR')
+comprobar(esVozCoreana('KO_kr'), 'reconoce la voz coreana con guion bajo y mayúsculas')
+comprobar(!esVozCoreana('en-US'), 'descarta una voz en inglés')
+comprobar(!esVozCoreana('kok'), 'no confunde kok con coreano')
+comprobar(!esVozCoreana(''), 'una voz sin idioma no es coreana')
+
+const vocesMezcladas = [
+  { name: 'English', lang: 'en-US' },
+  { name: 'Coreano', lang: 'ko-KR' },
+  { name: 'Otra coreana', lang: 'ko_KR' },
+]
+comprobar(
+  elegirVozCoreana(vocesMezcladas)?.name === 'Coreano',
+  'elige la primera voz coreana de la lista',
+)
+comprobar(elegirVozCoreana([{ name: 'English', lang: 'en-US' }]) === null, 'sin coreano no hay voz')
+comprobar(elegirVozCoreana([]) === null, 'sin voces no hay voz')
+
+const micBase = {
+  iniciada: true,
+  bloqueada: false,
+  terminada: false,
+  cancelada: false,
+  silenciada: false,
+  errorMicrofono: false,
+  microfonoPausado: false,
+  hablando: false,
+  enviando: false,
+  grabando: false,
+  transcribiendo: false,
+}
+
+comprobar(debeAbrirMicrofono(micBase), 'abre el micrófono en reposo y con la llamada iniciada')
+comprobar(
+  !debeAbrirMicrofono({ ...micBase, iniciada: false }),
+  'no abre el micrófono antes de empezar la llamada',
+)
+comprobar(
+  !debeAbrirMicrofono({ ...micBase, hablando: true }),
+  'no abre el micrófono mientras habla la IA',
+)
+comprobar(
+  !debeAbrirMicrofono({ ...micBase, microfonoPausado: true }),
+  'no reabre el micrófono tras dos fallos de voz',
+)
+comprobar(
+  !debeAbrirMicrofono({ ...micBase, errorMicrofono: true }),
+  'no reabre el micrófono si falló el permiso',
+)
+comprobar(!debeAbrirMicrofono({ ...micBase, silenciada: true }), 'respeta el micrófono silenciado')
+comprobar(
+  !debeAbrirMicrofono({ ...micBase, enviando: true }),
+  'no abre el micrófono mientras espera la respuesta',
+)
+
+const vozCorrecta = registrarIntentoVoz(3, '안녕하세요')
+comprobar(
+  vozCorrecta.fallos === 0 && !vozCorrecta.destacarTexto && vozCorrecta.aviso === null,
+  'una transcripción válida reinicia los intentos de voz',
+)
+
+const primerFallo = registrarIntentoVoz(0, null)
+comprobar(
+  primerFallo.fallos === 1 &&
+    !primerFallo.destacarTexto &&
+    !primerFallo.pausarMicrofono &&
+    primerFallo.aviso === AVISO_VOZ_LLAMADA,
+  'el primer fallo de voz avisa sin destacar el texto',
+)
+
+const segundoFallo = registrarIntentoVoz(1, '   ')
+comprobar(
+  segundoFallo.fallos === 2 &&
+    segundoFallo.destacarTexto &&
+    segundoFallo.pausarMicrofono &&
+    segundoFallo.aviso === AVISO_VOZ_LLAMADA,
+  'el segundo fallo de voz destaca el texto y pausa el micrófono',
+)
+comprobar(
+  registrarIntentoVoz(2, null).fallos === 3,
+  'los fallos de voz siguen contando si la persona insiste',
 )
 
 if (fallos > 0) {

@@ -31,7 +31,7 @@ export function TarjetaDato({
     <div
       data-slot="tarjeta-dato"
       className={cn(
-        'flex items-center gap-3.5 rounded-2xl border border-border/60 bg-card p-4 shadow-flotante transition-shadow duration-300 hover:shadow-elevada',
+        'flex min-w-0 items-center gap-3.5 rounded-2xl border border-border/60 bg-card p-4 shadow-flotante transition-shadow duration-300 hover:shadow-elevada',
         className,
       )}
     >
@@ -49,7 +49,7 @@ export function TarjetaDato({
       <div className="flex min-w-0 flex-col gap-0.5">
         <span
           className={cn(
-            'font-display text-2xl leading-none font-semibold tracking-tight',
+            'font-display text-xl leading-none font-semibold tracking-tight break-words sm:text-2xl',
             tonoActual.valor,
           )}
         >

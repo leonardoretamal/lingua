@@ -20,6 +20,9 @@ export interface OpcionesCascada<T> {
   // Opcionales: sin ellos se conserva el comportamiento por defecto de la
   // cascada (todos los proveedores configurados y 8 segundos por intento).
   timeoutMs?: number
+  // Permite ajustar el margen por proveedor sin cambiar el global. Los
+  // proveedores ausentes usan timeoutMs o el valor por defecto.
+  timeoutPorProveedor?: Partial<Record<ProveedorIA, number>>
   proveedores?: ProveedorIA[]
 }
 
@@ -94,10 +97,9 @@ export async function ejecutarCascada<T>(
 
     try {
       const modelo = crearModeloIa(proveedor)
-      const bruto = await opciones.ejecutar(
-        modelo,
-        AbortSignal.timeout(opciones.timeoutMs ?? TIMEOUT_PROVEEDOR_MS),
-      )
+      const timeoutProveedor =
+        opciones.timeoutPorProveedor?.[proveedor] ?? opciones.timeoutMs ?? TIMEOUT_PROVEEDOR_MS
+      const bruto = await opciones.ejecutar(modelo, AbortSignal.timeout(timeoutProveedor))
       const valor = opciones.validar(bruto)
       const latencyMs = Date.now() - inicio
       const metadata: MetadataProveedorIa = {

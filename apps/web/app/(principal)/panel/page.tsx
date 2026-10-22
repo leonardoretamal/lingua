@@ -85,7 +85,7 @@ export default async function PaginaPanel() {
       </Revelar>
 
       <Revelar retraso={0.05}>
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
           <TarjetaDato
             icono={<RouteIcon aria-hidden="true" />}
             valor={codigoNivelActual}

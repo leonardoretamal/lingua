@@ -2,6 +2,7 @@ import type { UnidadMapa } from '@/lib/panel'
 import { Badge } from '@lingua/ui/components/badge'
 import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
+import { ChevronDownIcon } from 'lucide-react'
 
 import { NodoGramatica } from './nodo-gramatica'
 import { NodoGramaticaLeccion } from './nodo-gramatica-leccion'
@@ -15,32 +16,39 @@ export function UnidadRecorrido({ unidad }: PropsUnidadRecorrido) {
   const porcentaje = unidad.total > 0 ? unidad.completadas / unidad.total : 0
   const porcentajeEntero = Math.round(porcentaje * 100)
   const completa = unidad.total > 0 && unidad.completadas === unidad.total
+  const tieneLeccionActual = unidad.lecciones.some((leccion) => leccion.estado === 'actual')
 
   return (
-    <section className="flex flex-col gap-3">
-      <TarjetaSuperficie className="rounded-3xl p-4">
-        <div className="flex items-center gap-3.5">
-          <AnilloProgreso valor={porcentajeEntero} tamano={56} grosor={6}>
-            <span className="font-display text-sm leading-none font-semibold">
-              {porcentajeEntero}%
-            </span>
-          </AnilloProgreso>
-          <div className="min-w-0 flex-1">
-            <h3 className="font-display text-base leading-snug font-semibold tracking-tight">
-              {unidad.titulo}
-            </h3>
-            {unidad.descripcion ? (
-              <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
-                {unidad.descripcion}
-              </p>
-            ) : null}
+    <details open={tieneLeccionActual} className="group">
+      <summary className="list-none cursor-pointer [&::-webkit-details-marker]:hidden">
+        <TarjetaSuperficie className="rounded-3xl p-4">
+          <div className="flex items-center gap-3.5">
+            <AnilloProgreso valor={porcentajeEntero} tamano={56} grosor={6}>
+              <span className="font-display text-sm leading-none font-semibold">
+                {porcentajeEntero}%
+              </span>
+            </AnilloProgreso>
+            <div className="min-w-0 flex-1">
+              <h3 className="font-display text-base leading-snug font-semibold tracking-tight">
+                {unidad.titulo}
+              </h3>
+              {unidad.descripcion ? (
+                <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                  {unidad.descripcion}
+                </p>
+              ) : null}
+            </div>
+            <Badge variant={completa ? 'success' : 'secondary'} className="shrink-0">
+              {unidad.completadas} de {unidad.total}
+            </Badge>
+            <ChevronDownIcon
+              className="size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180"
+              aria-hidden="true"
+            />
           </div>
-          <Badge variant={completa ? 'success' : 'secondary'} className="shrink-0">
-            {unidad.completadas} de {unidad.total}
-          </Badge>
-        </div>
-      </TarjetaSuperficie>
-      <ol className="flex flex-col gap-2.5">
+        </TarjetaSuperficie>
+      </summary>
+      <ol className="mt-3 flex flex-col gap-2.5">
         {unidad.lecciones.map((leccion) =>
           leccion.esGramatica && leccion.regla ? (
             <li key={leccion.id} className="flex flex-col gap-2">
@@ -61,6 +69,6 @@ export function UnidadRecorrido({ unidad }: PropsUnidadRecorrido) {
           ),
         )}
       </ol>
-    </section>
+    </details>
   )
 }
