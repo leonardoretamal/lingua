@@ -40,7 +40,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { HintEjercicio } from '@lingua/ui/components/hint-ejercicio'
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { esLeccionChat } from '@/lib/chat-leccion'
-import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from '@/lib/correctores'
+import {
+  corregirEjercicio,
+  corregirTextoGuiado,
+  corregirVoz,
+  esEjercicioLocal,
+  esEjercicioTextoGuiado,
+  esEjercicioVoz,
+} from '@/lib/correctores'
 import {
   refutarCorreccion,
   solicitarCorreccion,
@@ -624,6 +631,20 @@ export function ReproductorLeccion({
         })
       }
     } catch (excepcion) {
+      if (esEjercicioTextoGuiado(ejercicio)) {
+        const respaldo = corregirTextoGuiado(ejercicio, valor)
+
+        registrarResultado(
+          respaldo.correcto
+            ? {
+                ...respaldo,
+                explicacion: 'Corrección local: coincide con la respuesta esperada.',
+              }
+            : respaldo,
+        )
+        return
+      }
+
       toast.add({
         title: 'No se pudo corregir el ejercicio',
         description:

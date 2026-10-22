@@ -23,12 +23,31 @@ export type EjercicioLocal = Extract<
 
 export type EjercicioVoz = Extract<EjercicioReproducible, { tipo: 'pronunciar' | 'dictado' }>
 
+export type EjercicioTextoGuiado = Extract<
+  EjercicioReproducible,
+  { tipo: 'escribir-coreano' | 'completar-hueco' | 'construir-oracion' | 'detectar-error' }
+>
+
 export function esEjercicioLocal(ejercicio: EjercicioReproducible): ejercicio is EjercicioLocal {
   return claseEjercicioServidor(ejercicio.tipo) === 'local'
 }
 
 export function esEjercicioVoz(ejercicio: EjercicioReproducible): ejercicio is EjercicioVoz {
   return claseEjercicioServidor(ejercicio.tipo) === 'voz'
+}
+
+export function esEjercicioTextoGuiado(
+  ejercicio: EjercicioReproducible,
+): ejercicio is EjercicioTextoGuiado {
+  switch (ejercicio.tipo) {
+    case 'escribir-coreano':
+    case 'completar-hueco':
+    case 'construir-oracion':
+    case 'detectar-error':
+      return true
+    default:
+      return false
+  }
 }
 
 function normalizarOracion(oracion: string): string {
@@ -236,6 +255,53 @@ export function corregirEjercicio(
             : `${aciertos} de ${total} respuestas correctas.`,
       }
     }
+  }
+}
+
+function respuestasEsperadasGuiadas(ejercicio: EjercicioTextoGuiado): {
+  principal: string
+  aceptadas: string[]
+} {
+  switch (ejercicio.tipo) {
+    case 'escribir-coreano':
+      return {
+        principal: ejercicio.payload.coreano,
+        aceptadas: [ejercicio.payload.coreano],
+      }
+    case 'completar-hueco':
+      return {
+        principal: ejercicio.payload.respuesta,
+        aceptadas: [ejercicio.payload.respuesta, ...(ejercicio.payload.alternativas ?? [])],
+      }
+    case 'construir-oracion':
+      return {
+        principal: ejercicio.payload.oracionCorrecta,
+        aceptadas: [ejercicio.payload.oracionCorrecta],
+      }
+    case 'detectar-error':
+      return {
+        principal: ejercicio.payload.correccion,
+        aceptadas: [ejercicio.payload.correccion],
+      }
+  }
+}
+
+export function corregirTextoGuiado(
+  ejercicio: EjercicioTextoGuiado,
+  valor: ValorEjercicio,
+): ResultadoEjercicio {
+  const { principal, aceptadas } = respuestasEsperadasGuiadas(ejercicio)
+  const correcto =
+    valor.tipo === 'texto' &&
+    aceptadas.some((candidata) =>
+      mismaFrase(valor.texto.normalize('NFC'), candidata.normalize('NFC')),
+    )
+  const esperada = /[.!?]$/.test(principal) ? principal : `${principal}.`
+
+  return {
+    correcto,
+    puntaje: correcto ? 100 : 0,
+    explicacion: correcto ? undefined : `La respuesta esperada es: ${esperada}`,
   }
 }
 
