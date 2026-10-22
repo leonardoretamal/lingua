@@ -65,6 +65,161 @@ export function AvatarLlamada({ estado }: { estado: EstadoAvatar }) {
   )
 }
 
+interface PropsBotonAltavoz {
+  altavoz: boolean
+  deshabilitado?: boolean
+  onCambiarAltavoz: (siguiente: boolean) => void
+}
+
+export function BotonAltavozLlamada({
+  altavoz,
+  deshabilitado,
+  onCambiarAltavoz,
+}: PropsBotonAltavoz) {
+  return (
+    <Button
+      type="button"
+      variant={altavoz ? 'outline' : 'default'}
+      disabled={deshabilitado}
+      aria-pressed={altavoz}
+      aria-label={altavoz ? 'Apagar altavoz' : 'Encender altavoz'}
+      onClick={() => onCambiarAltavoz(!altavoz)}
+      className="h-11 rounded-full px-5 text-sm active:scale-[0.98]"
+    >
+      {altavoz ? <Volume2Icon aria-hidden="true" /> : <VolumeXIcon aria-hidden="true" />}
+      {altavoz ? 'Altavoz encendido' : 'Altavoz apagado'}
+    </Button>
+  )
+}
+
+interface PropsIntroLlamada {
+  encabezado: string
+  tema: string
+  unidadTitulo?: string
+  leccionTitulo?: string
+  altavoz: boolean
+  deshabilitado: boolean
+  onCambiarAltavoz: (siguiente: boolean) => void
+  onEmpezar: () => void
+}
+
+export function PantallaIntroLlamada({
+  encabezado,
+  tema,
+  unidadTitulo,
+  leccionTitulo,
+  altavoz,
+  deshabilitado,
+  onCambiarAltavoz,
+  onEmpezar,
+}: PropsIntroLlamada) {
+  const ubicacion = [unidadTitulo, leccionTitulo].filter((texto) => Boolean(texto)).join(' · ')
+
+  return (
+    <div className="mx-auto flex w-full max-w-lg animate-entrada flex-col items-center gap-5 rounded-3xl border border-border bg-card px-6 py-8 text-center shadow-flotante">
+      <div className="relative grid size-32 place-items-center">
+        <span
+          className="absolute inset-0 animate-latido rounded-full border border-primary/25"
+          aria-hidden="true"
+        />
+        <span
+          className="absolute inset-4 animate-latido rounded-full border border-primary/40 [animation-delay:350ms]"
+          aria-hidden="true"
+        />
+        <span
+          className="relative grid size-20 place-items-center rounded-full bg-primary text-primary-foreground shadow-glow [&_svg]:size-8"
+          aria-hidden="true"
+        >
+          <PhoneIcon />
+        </span>
+      </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+          {encabezado}
+        </p>
+        <h2 className="font-display text-2xl leading-tight font-semibold tracking-tight">
+          La otra persona te está llamando
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Tema: {tema}. Escucha y responde en coreano; si prefieres, escribe tu respuesta.
+        </p>
+        {ubicacion ? <p className="text-xs text-muted-foreground">{ubicacion}</p> : null}
+      </div>
+      <BotonAltavozLlamada
+        altavoz={altavoz}
+        deshabilitado={deshabilitado}
+        onCambiarAltavoz={onCambiarAltavoz}
+      />
+      <Button
+        type="button"
+        onClick={onEmpezar}
+        disabled={deshabilitado}
+        className="h-14 w-full rounded-full text-base active:scale-[0.98]"
+      >
+        <PhoneIcon aria-hidden="true" />
+        Empezar llamada
+      </Button>
+      <p className="text-xs text-muted-foreground">
+        Al empezar se activa el micrófono y se escucha la apertura. Puedes escribir cuando quieras.
+      </p>
+    </div>
+  )
+}
+
+export function AvisoSinVozCoreana() {
+  return (
+    <div
+      role="alert"
+      className="flex items-start gap-3 rounded-xl border border-warning/40 bg-warning/10 p-4 text-left"
+    >
+      <VolumeXIcon className="mt-0.5 size-5 shrink-0 text-warning" aria-hidden="true" />
+      <div className="flex flex-col gap-1">
+        <p className="text-sm font-semibold">No hay una voz coreana disponible</p>
+        <p className="text-sm text-muted-foreground">
+          Instala una voz coreana en los ajustes de idioma y texto a voz del dispositivo para oír a
+          la otra persona. Mientras tanto, lee los subtítulos y escribe tus respuestas: la llamada
+          sigue funcionando.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+interface PropsAvisoEscucha {
+  mensaje: string
+  microfonoPausado: boolean
+  onVolverAEscuchar: () => void
+}
+
+export function AvisoEscuchaLlamada({
+  mensaje,
+  microfonoPausado,
+  onVolverAEscuchar,
+}: PropsAvisoEscucha) {
+  return (
+    <div
+      role="status"
+      className="flex flex-col gap-2 rounded-xl border border-border bg-muted/60 p-3 text-left"
+    >
+      <p className="text-sm">{mensaje}</p>
+      {microfonoPausado ? (
+        <div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="rounded-full"
+            onClick={onVolverAEscuchar}
+          >
+            <MicIcon aria-hidden="true" />
+            Volver a escuchar
+          </Button>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
 export interface SubtituloIa {
   coreano: string
   romanizacion?: string
@@ -122,7 +277,7 @@ export function SubtitulosLlamada({ mensajeIa, transcripcionPropia, fase }: Prop
           <p className="text-sm">{transcripcionPropia}</p>
         ) : (
           <p className="text-sm text-muted-foreground">
-            El micrófono se abre solo tras la respuesta.
+            Espera tu turno o escribe tu respuesta abajo.
           </p>
         )}
       </div>
@@ -210,7 +365,7 @@ export function ErrorMicrofonoLlamada({ onReintentar }: { onReintentar: () => vo
   return (
     <EstadoError
       titulo="No se pudo usar el micrófono"
-      descripcion="Revisa el permiso del navegador e inténtalo de nuevo. Alternativa sin micrófono: usa Escribir en su lugar, la lección se completa igual con texto."
+      descripcion="Revisa el permiso del navegador e inténtalo de nuevo. También puedes escribir tu respuesta en el campo de abajo: la llamada sigue y se completa igual."
       onReintentar={onReintentar}
     />
   )

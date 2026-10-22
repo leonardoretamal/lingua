@@ -235,6 +235,8 @@ export function promptLlamada(entrada: EntradaConversacion): {
       : null,
     'Responde en coreano simple y natural, con romanización y traducción al español.',
     'Cuando la persona cometa un error, corrígelo de forma natural y amable en el campo correccion, en español neutro.',
+    'Responde corto: máximo dos frases por turno, pensadas para escucharse en voz alta.',
+    'Si no entiendes lo que dijo la persona, pide una aclaración breve y amable en coreano simple antes de seguir; no inventes ni cambies de tema.',
     'Haz una pregunta corta al final para mantener la llamada.',
     INSTRUCCION_JSON,
   ]
@@ -303,6 +305,8 @@ export function promptLlamadaLeccion(entrada: EntradaLlamadaLeccion): {
     'Habla solo de ese tema y de lo ya visto en el nivel, sin adelantar vocabulario ni gramática de lecciones futuras.',
     'Responde en coreano simple y natural, con romanización y traducción al español.',
     'Mantén tu papel de llamada: responde al último mensaje y cierra con una pregunta corta para continuar.',
+    'Responde corto: máximo dos frases por turno, pensadas para escucharse en voz alta.',
+    'Si no entiendes lo que dijo la persona, pide una aclaración breve y amable en coreano simple antes de seguir; no inventes ni cambies de tema.',
     'Cuando la persona cometa un error, corrígelo con suavidad en el campo correccion, en español neutro.',
     entrada.historial.length === 0
       ? 'El historial está vacío: abre la llamada con el escenario en una o dos frases y haz la primera pregunta.'

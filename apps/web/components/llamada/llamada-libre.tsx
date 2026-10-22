@@ -6,7 +6,7 @@ import { Card } from '@lingua/ui/components/card'
 import { EstadoExito } from '@lingua/ui/components/estado-exito'
 import { PhoneIcon } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
 import { EjercicioLlamada } from '@/components/lecciones/ejercicio-llamada'
 
@@ -42,8 +42,8 @@ export function LlamadaLibre({ contexto }: PropsLlamadaLibre) {
   const eventoEnviado = useRef(false)
 
   // La llamada libre no es una leccion: no da XP ni racha, solo practica.
-  // Se registra el inicio para la analitica, igual que el modo audio.
-  useEffect(() => {
+  // El evento se registra al pulsar Empezar, no al montar la pantalla.
+  const iniciarLlamada = useCallback(() => {
     if (eventoEnviado.current) {
       return
     }
@@ -103,6 +103,7 @@ export function LlamadaLibre({ contexto }: PropsLlamadaLibre) {
       encabezado="Llamada libre"
       bloqueado={false}
       onResultado={setResultado}
+      onIniciar={iniciarLlamada}
     />
   )
 }
