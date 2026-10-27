@@ -19,11 +19,11 @@
             "tema": "Restaurar un edificio antiguo con presupuesto limitado",
             "situacion": "La encargada del centro cultural te llama porque el techo de una casa histórica se dañó. Quiere decidir qué restaurar primero.",
             "apertura": {
-              "coreano": "지붕이 무너져서 급해요. 이 건물은 백 년 전에 지어졌는데 예산이 부족합니다.",
-              "romanizacion": "jibungi muneojyeoseo geuphaeyo. i geonmureun baek nyeon jeone jieojyeonneunde yesani bujokhamnida",
+              "coreano": "지붕이 무너져서 급해요. 이 건물은 백 년 전에 지어졌는데 예산이 부족해요.",
+              "romanizacion": "jibungi muneojyeoseo geuphaeyo. i geonmureun baek nyeon jeone jieojyeonneunde yesani bujokhaeyo",
               "traduccion": "El techo se derrumbó y es urgente. Este edificio fue construido hace cien años, pero el presupuesto no basta."
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 4
           }
         }
       ]

@@ -19,11 +19,11 @@
             "tema": "La sala de redacción",
             "situacion": "Conversa con una editora sobre cómo citar fuentes sin mezclar registros.",
             "apertura": {
-              "coreano": "기자님, 이 기사에서 인용과 서술을 어떻게 구분하셨어요?",
-              "romanizacion": "gijanim, i gisa-eseo inyong-gwa seosureul eotteoke gubunhasyeosseoyo?",
-              "traduccion": "Periodista, ¿cómo distinguió la cita de la narración en este artículo?"
+              "coreano": "편집자님, 이 기사에서 인용과 서술을 어떻게 구분하셨어요?",
+              "romanizacion": "pyeonjipjanim, i gisa-eseo inyong-gwa seosureul eotteoke gubunhasyeosseoyo?",
+              "traduccion": "Editora, ¿cómo distinguió la cita de la narración en este artículo?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 5
           }
         }
       ]

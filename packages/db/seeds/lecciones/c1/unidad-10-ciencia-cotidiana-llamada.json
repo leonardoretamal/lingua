@@ -20,10 +20,10 @@
             "situacion": "Un compañero de laboratorio te llama porque su informe llegó a una conclusión demasiado rápida. Quiere que lo revises antes de entregarlo.",
             "apertura": {
               "coreano": "조사 결과를 토대로 결론을 썼는데, 자료가 충분하지 않다는 생각이 들어. 같이 봐 줄 수 있어?",
-              "romanizacion": "josa gyeolgwareul todaero gyeolloneul sseonneunde, jaryoga chungbunhaji anta neun saenggagi deureo. gachi bwa jul su isseo?",
-              "traduccion": "Escribí la conclusión con base en los resultados de la encuesta, pero siento que los datos no bastan. ¿Puedes revisarlo conmigo?"
+              "romanizacion": "josa gyeolgwareul todaero gyeolloneul sseonneunde, jaryoga chungbunhaji antaneun saenggagi deureo. gachi bwa jul su isseo?",
+              "traduccion": "Escribí la conclusión con base en los resultados del estudio, pero siento que los datos no bastan. ¿Puedes revisarlo conmigo?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 4
           }
         }
       ]
