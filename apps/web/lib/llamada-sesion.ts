@@ -1,6 +1,6 @@
 export const RESPALDO_LOCUCION_LLAMADA_MS = 8000
 export const MAX_FALLOS_VOZ_LLAMADA = 2
-export const AVISO_VOZ_LLAMADA = 'No te escuché bien. Intenta otra vez o escribe tu respuesta.'
+export const AVISO_VOZ_LLAMADA = 'No te escuché bien. Intenta otra vez.'
 
 export function esVozCoreana(lang: string): boolean {
   const base = lang.trim().toLowerCase().split(/[-_]/)[0]

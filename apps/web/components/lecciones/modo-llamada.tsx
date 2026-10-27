@@ -6,10 +6,9 @@ import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
 import { EstadoCarga } from '@lingua/ui/components/estado-carga'
 import { EstadoError } from '@lingua/ui/components/estado-error'
-import { Input } from '@lingua/ui/components/input'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
-import { CircleCheckIcon, CircleXIcon, SendIcon } from 'lucide-react'
+import { CircleCheckIcon, CircleXIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
@@ -54,7 +53,6 @@ interface PropsModoLlamada {
 export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const contexto = useMemo(() => construirContextoLlamadaLeccion(leccion), [leccion])
   const [mensajes, setMensajes] = useState<MensajeVista[]>([])
-  const [texto, setTexto] = useState('')
   const [transcripcionPropia, setTranscripcionPropia] = useState<string | null>(null)
   const [iniciando, setIniciando] = useState(true)
   const [errorInicio, setErrorInicio] = useState(false)
@@ -66,11 +64,12 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const [resumen, setResumen] = useState<ResumenProgreso | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [errorGuardado, setErrorGuardado] = useState(false)
-  const [silenciado, setSilenciado] = useState(false)
+  const [silenciado, setSilenciado] = useState(true)
   const [altavoz, setAltavoz] = useState(true)
   const [errorMicrofono, setErrorMicrofono] = useState(false)
   const [cancelada, setCancelada] = useState(false)
   const cierreAutomaticoRef = useRef(false)
+  const activandoMicrofonoRef = useRef(false)
   const { estado, iniciar, cancelar } = useTranscripcion({
     silencioMs: 1000,
     onAutoDetener: (texto) => {
@@ -101,7 +100,16 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     : enviando || transcribiendo
       ? 'pensando'
       : 'escuchando'
-  const textoDeshabilitado = enviando || evaluando || topeAlcanzado
+  const puedeEmpezarMicrofono =
+    enLlamada &&
+    !veredicto &&
+    !cancelada &&
+    !errorMicrofono &&
+    !hablando &&
+    !enviando &&
+    !grabando &&
+    !transcribiendo &&
+    !topeAlcanzado
 
   useEffect(() => {
     let cancelado = false
@@ -196,7 +204,8 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       enviando ||
       grabando ||
       transcribiendo ||
-      topeAlcanzado
+      topeAlcanzado ||
+      activandoMicrofonoRef.current
     ) {
       return
     }
@@ -233,8 +242,8 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     }
   }, [cancelar])
 
-  async function enviar(textoDirecto?: string) {
-    const limpio = (textoDirecto ?? texto).trim()
+  async function enviar(transcripcion: string) {
+    const limpio = transcripcion.trim()
 
     if (!limpio || enviando || veredicto || topeAlcanzado) {
       return
@@ -251,7 +260,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
 
     setMensajes(siguientes)
     setTranscripcionPropia(limpio)
-    setTexto('')
     setEnviando(true)
 
     try {
@@ -263,7 +271,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       ])
     } catch (excepcion) {
       setMensajes(mensajes)
-      setTexto(limpio)
       toast.add({
         title: 'Se cortó la llamada',
         description:
@@ -282,9 +289,25 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       cancelar()
       window.speechSynthesis?.cancel()
       setHablando(false)
-    } else {
-      setErrorMicrofono(false)
+      return
     }
+
+    setErrorMicrofono(false)
+
+    // El primer micrófono se abre dentro del gesto del toque. Si la IA está
+    // hablando o la llamada aún no está lista, el efecto lo abre al quedar libre.
+    if (!puedeEmpezarMicrofono) {
+      return
+    }
+
+    activandoMicrofonoRef.current = true
+    void iniciar().then((ok) => {
+      activandoMicrofonoRef.current = false
+
+      if (!ok) {
+        setErrorMicrofono(true)
+      }
+    })
   }
 
   function reintentarMicrofono() {
@@ -415,7 +438,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     window.speechSynthesis?.cancel()
     setHablando(false)
     setMensajes([])
-    setTexto('')
     setTranscripcionPropia(null)
     setVeredicto(null)
     setMetadata(null)
@@ -560,6 +582,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
         mensajeIa={ultimoIa}
         transcripcionPropia={transcripcionPropia}
         fase={fase}
+        silenciado={silenciado}
       />
       {!veredicto && pista ? <p className="text-sm text-muted-foreground">Pista: {pista}</p> : null}
       {errorMicrofono && !veredicto ? (
@@ -705,42 +728,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       {!veredicto ? (
         <>
           <PanelTranscripcion mensajes={mensajes} />
-          {errorMicrofono ? (
-            <details className="rounded-xl border border-border bg-card px-4 py-3">
-              <summary className="cursor-pointer text-sm font-medium">
-                Alternativa sin micrófono: escribir en su lugar
-              </summary>
-              <form
-                className="mt-3 flex items-center gap-2"
-                onSubmit={(evento) => {
-                  evento.preventDefault()
-                  void enviar()
-                }}
-              >
-                <Input
-                  value={texto}
-                  disabled={textoDeshabilitado}
-                  placeholder={
-                    topeAlcanzado
-                      ? `Ya tienes ${limites.max} mensajes. Pide tu veredicto.`
-                      : 'Escribe tu respuesta'
-                  }
-                  aria-label="Tu respuesta escrita"
-                  onChange={(evento) => setTexto(evento.target.value)}
-                  className="h-11 rounded-full border-border/60 px-4"
-                />
-                <Button
-                  type="submit"
-                  size="icon"
-                  disabled={textoDeshabilitado || texto.trim().length === 0}
-                  aria-label="Enviar respuesta escrita"
-                  className="rounded-full"
-                >
-                  <SendIcon />
-                </Button>
-              </form>
-            </details>
-          ) : null}
         </>
       ) : null}
     </div>

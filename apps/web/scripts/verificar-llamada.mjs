@@ -451,6 +451,14 @@ comprobar(
 )
 comprobar(!debeAbrirMicrofono({ ...micBase, silenciada: true }), 'respeta el micrófono silenciado')
 comprobar(
+  debeAbrirMicrofono({ ...micBase, silenciada: false }),
+  'con el micrófono activo y el resto en orden se abre',
+)
+comprobar(
+  !AVISO_VOZ_LLAMADA.toLowerCase().includes('escribe'),
+  'el aviso de voz no promete escribir la respuesta',
+)
+comprobar(
   !debeAbrirMicrofono({ ...micBase, enviando: true }),
   'no abre el micrófono mientras espera la respuesta',
 )

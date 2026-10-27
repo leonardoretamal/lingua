@@ -11,10 +11,7 @@ import type {
 import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
-import { Input } from '@lingua/ui/components/input'
 import { toast } from '@lingua/ui/components/toast'
-import { cn } from '@lingua/ui/lib/utils'
-import { SendIcon } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
@@ -74,26 +71,24 @@ export function EjercicioLlamada({
   const [mensajes, setMensajes] = useState<MensajeVista[]>([
     { id: 'apertura', rol: 'asistente', ...payload.apertura },
   ])
-  const [texto, setTexto] = useState('')
   const [transcripcionPropia, setTranscripcionPropia] = useState<string | null>(null)
   const [enviando, setEnviando] = useState(false)
   const [hablando, setHablando] = useState(false)
   const [terminada, setTerminada] = useState(false)
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
-  const [silenciado, setSilenciado] = useState(false)
+  const [silenciado, setSilenciado] = useState(true)
   const [altavoz, setAltavoz] = useState(true)
   const [errorMicrofono, setErrorMicrofono] = useState(false)
   const [iniciada, setIniciada] = useState(false)
   const [microfonoPausado, setMicrofonoPausado] = useState(false)
   const [avisoVoz, setAvisoVoz] = useState<string | null>(null)
-  const [destacarTexto, setDestacarTexto] = useState(false)
   const [sinVozCoreana, setSinVozCoreana] = useState(false)
   const [voces, setVoces] = useState<SpeechSynthesisVoice[]>([])
   const [cancelada, setCancelada] = useState(false)
   const cierreAutomaticoRef = useRef(false)
   const hablandoRef = useRef(false)
   const respaldoRef = useRef<number | null>(null)
-  const formularioRef = useRef<HTMLFormElement>(null)
+  const activandoMicrofonoRef = useRef(false)
   const fallosVozRef = useRef(0)
   const { estado, iniciar, cancelar } = useTranscripcion({
     silencioMs: 1000,
@@ -122,7 +117,6 @@ export function EjercicioLlamada({
       ? 'pensando'
       : 'escuchando'
   const controlesDeshabilitados = bloqueado || terminada || cancelada
-  const textoDeshabilitado = bloqueado || enviando || terminada || cancelada || topeAlcanzado
 
   const finalizarLocucion = useCallback(() => {
     if (respaldoRef.current !== null) {
@@ -134,19 +128,13 @@ export function EjercicioLlamada({
     setHablando(false)
   }, [])
 
-  const enfocarTexto = useCallback(() => {
-    formularioRef.current?.querySelector('input')?.focus()
-  }, [])
-
   function registrarResultadoVoz(textoReconocido: string | null) {
     const resultado = registrarIntentoVoz(fallosVozRef.current, textoReconocido)
     fallosVozRef.current = resultado.fallos
-    setDestacarTexto(resultado.destacarTexto)
     setAvisoVoz(resultado.aviso)
 
     if (resultado.pausarMicrofono) {
       setMicrofonoPausado(true)
-      enfocarTexto()
     }
   }
 
@@ -259,7 +247,7 @@ export function EjercicioLlamada({
       transcribiendo,
     })
 
-    if (!debeAbrir) {
+    if (!debeAbrir || activandoMicrofonoRef.current) {
       return
     }
 
@@ -268,7 +256,6 @@ export function EjercicioLlamada({
     void iniciar().then((ok) => {
       if (activo && !ok) {
         setErrorMicrofono(true)
-        enfocarTexto()
       }
     })
 
@@ -288,11 +275,10 @@ export function EjercicioLlamada({
     grabando,
     transcribiendo,
     iniciar,
-    enfocarTexto,
   ])
 
-  async function enviar(textoDirecto?: string) {
-    const limpio = (textoDirecto ?? texto).trim()
+  async function enviar(transcripcion: string) {
+    const limpio = transcripcion.trim()
 
     if (!limpio || enviando || bloqueado || terminada || cancelada || topeAlcanzado) {
       return
@@ -302,7 +288,6 @@ export function EjercicioLlamada({
     window.speechSynthesis?.cancel()
     finalizarLocucion()
     fallosVozRef.current = 0
-    setDestacarTexto(false)
     setAvisoVoz(null)
     setMicrofonoPausado(false)
 
@@ -320,7 +305,6 @@ export function EjercicioLlamada({
 
     setMensajes((actual) => [...actual, mensajeUsuario])
     setTranscripcionPropia(limpio)
-    setTexto('')
     setEnviando(true)
 
     try {
@@ -355,16 +339,42 @@ export function EjercicioLlamada({
       cancelar()
       window.speechSynthesis?.cancel()
       finalizarLocucion()
-    } else {
-      setErrorMicrofono(false)
+      return
     }
+
+    setErrorMicrofono(false)
+    const puedeAbrir = debeAbrirMicrofono({
+      iniciada,
+      bloqueada: bloqueado,
+      terminada,
+      cancelada,
+      silenciada: false,
+      errorMicrofono: false,
+      microfonoPausado,
+      hablando: hablando || hablandoRef.current,
+      enviando,
+      grabando,
+      transcribiendo,
+    })
+
+    if (!puedeAbrir) {
+      return
+    }
+
+    activandoMicrofonoRef.current = true
+    void iniciar().then((ok) => {
+      activandoMicrofonoRef.current = false
+
+      if (!ok) {
+        setErrorMicrofono(true)
+      }
+    })
   }
 
   function volverAEscuchar() {
     setErrorMicrofono(false)
     setMicrofonoPausado(false)
     fallosVozRef.current = 0
-    setDestacarTexto(false)
     setAvisoVoz(null)
   }
 
@@ -436,15 +446,14 @@ export function EjercicioLlamada({
     habladosRef.current.clear()
     fallosVozRef.current = 0
     setMensajes([{ id: 'apertura', rol: 'asistente', ...payload.apertura }])
-    setTexto('')
     setTranscripcionPropia(null)
     setTerminada(false)
     setCancelada(false)
     setErrorMicrofono(false)
     setMicrofonoPausado(false)
-    setDestacarTexto(false)
     setAvisoVoz(null)
     setSinVozCoreana(false)
+    setSilenciado(true)
     setIniciada(false)
   }
 
@@ -501,6 +510,7 @@ export function EjercicioLlamada({
         mensajeIa={ultimoIa}
         transcripcionPropia={transcripcionPropia}
         fase={fase}
+        silenciado={silenciado}
       />
       {sinVozCoreana && !terminada && !cancelada ? <AvisoSinVozCoreana /> : null}
       {errorMicrofono && !terminada && !cancelada ? (
@@ -584,50 +594,6 @@ export function EjercicioLlamada({
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          <form
-            ref={formularioRef}
-            className="flex flex-col gap-2"
-            onSubmit={(evento) => {
-              evento.preventDefault()
-              void enviar()
-            }}
-          >
-            <label
-              htmlFor="respuesta-llamada"
-              className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase"
-            >
-              Escribe tu respuesta
-            </label>
-            <div className="flex items-center gap-2">
-              <Input
-                id="respuesta-llamada"
-                value={texto}
-                disabled={textoDeshabilitado}
-                placeholder="Escribe tu respuesta"
-                aria-label="Tu respuesta escrita"
-                aria-describedby={avisoVoz ? 'aviso-voz-llamada' : undefined}
-                onChange={(evento) => setTexto(evento.target.value)}
-                className={cn(
-                  'h-11 rounded-full border-border/60 px-4',
-                  (destacarTexto || errorMicrofono) && 'ring-2 ring-ring',
-                )}
-              />
-              <Button
-                type="submit"
-                disabled={textoDeshabilitado || texto.trim().length === 0}
-                aria-label="Enviar respuesta escrita"
-                className="h-11 shrink-0 rounded-full px-4"
-              >
-                <SendIcon aria-hidden="true" />
-                Enviar
-              </Button>
-            </div>
-            {avisoVoz ? (
-              <span id="aviso-voz-llamada" className="sr-only">
-                {avisoVoz}
-              </span>
-            ) : null}
-          </form>
           <ControlesLlamada
             silenciado={silenciado}
             altavoz={altavoz}
