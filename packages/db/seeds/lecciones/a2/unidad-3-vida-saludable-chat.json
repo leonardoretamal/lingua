@@ -19,11 +19,11 @@
             "tema": "Hablar de hábitos saludables",
             "situacion": "Dos amigos comparan lo que hacen para cuidarse y lo que les cuesta.",
             "apertura": {
-              "coreano": "요즘 건강을 위해 뭐 해요?",
-              "romanizacion": "yojeum geongangeul wihae mwo haeyo?",
-              "traduccion": "¿Qué haces últimamente por tu salud?"
+              "coreano": "요즘 건강에 뭐가 좋아요?",
+              "romanizacion": "yojeum geongange mwoga joayo?",
+              "traduccion": "¿Qué es bueno para la salud últimamente?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 4
           }
         }
       ]

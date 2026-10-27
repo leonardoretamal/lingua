@@ -19,11 +19,11 @@
             "tema": "Confirmar una reserva de viaje",
             "situacion": "Una agencia de viajes te llama para confirmar las fechas y el alojamiento de tu reserva.",
             "apertura": {
-              "coreano": "안녕하세요, 예약하신 여행 날짜를 확인하려고 전화드렸어요.",
-              "romanizacion": "annyeonghaseyo, yeyakhasin yeohaeng naljjareul hwagin-haryeogo jeonhwa-deuryeosseoyo.",
-              "traduccion": "Hola, llamo para confirmar las fechas del viaje que reservó."
+              "coreano": "안녕하세요, 예약하신 여행 날짜를 확인하려고 전화드렸어요. 날짜가 언제였죠?",
+              "romanizacion": "annyeonghaseyo, yeyakhasin yeohaeng naljjareul hwagin-haryeogo jeonhwa-deuryeosseoyo. naljjaga eonjeyeotjyo?",
+              "traduccion": "Hola, llamo para confirmar las fechas del viaje que reservó. ¿Qué fecha era?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 4
           }
         }
       ]

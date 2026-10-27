@@ -20,9 +20,9 @@
             "apertura": {
               "coreano": "여보세요? 선물 잘 받았어요?",
               "romanizacion": "yeoboseyo? seonmul jal badasseoyo?",
-              "traduccion": "¿Diga? ¿Recibió bien el regalo?"
+              "traduccion": "¿Diga? ¿Recibiste bien el regalo?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 3
           },
           "orden": 1
         }

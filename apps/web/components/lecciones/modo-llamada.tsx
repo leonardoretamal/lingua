@@ -6,10 +6,9 @@ import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
 import { EstadoCarga } from '@lingua/ui/components/estado-carga'
 import { EstadoError } from '@lingua/ui/components/estado-error'
-import { Input } from '@lingua/ui/components/input'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
-import { CircleCheckIcon, CircleXIcon, SendIcon } from 'lucide-react'
+import { CircleCheckIcon, CircleXIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
@@ -26,23 +25,25 @@ import {
   useTemporizadorLlamada,
 } from '@/components/llamada/pantalla-llamada'
 import { useTranscripcion } from '@/hooks/use-transcripcion'
+import { debeMostrarPista } from '@/lib/conversacion-ayuda'
 import { evaluarLlamada, iniciarLlamada, responderLlamada } from '@/lib/ia/cliente'
 import type { LeccionCompleta } from '@/lib/lecciones'
 import {
-  MAX_INTERCAMBIOS_LLAMADA,
-  MIN_INTERCAMBIOS_LLAMADA,
   construirContextoLlamadaLeccion,
   contarIntercambiosLlamada,
   historialParaLlamada,
+  limitesLlamada,
   textoTranscripcionLlamada,
 } from '@/lib/llamada-leccion'
 import type { FaseLlamada } from '@/lib/llamada-fase'
 import { guardarProgresoLlamada } from '@/lib/progreso-cliente'
 import type { ResumenProgreso } from '@/lib/progreso-esquemas'
+import { reproducirTonoLlamada } from '@/lib/tono-llamada'
 
 interface MensajeVista extends MensajeConversacion {
   id: string
   correccion?: string
+  pista?: string
 }
 
 interface PropsModoLlamada {
@@ -52,7 +53,6 @@ interface PropsModoLlamada {
 export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const contexto = useMemo(() => construirContextoLlamadaLeccion(leccion), [leccion])
   const [mensajes, setMensajes] = useState<MensajeVista[]>([])
-  const [texto, setTexto] = useState('')
   const [transcripcionPropia, setTranscripcionPropia] = useState<string | null>(null)
   const [iniciando, setIniciando] = useState(true)
   const [errorInicio, setErrorInicio] = useState(false)
@@ -64,11 +64,12 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const [resumen, setResumen] = useState<ResumenProgreso | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [errorGuardado, setErrorGuardado] = useState(false)
-  const [silenciado, setSilenciado] = useState(false)
+  const [silenciado, setSilenciado] = useState(true)
   const [altavoz, setAltavoz] = useState(true)
   const [errorMicrofono, setErrorMicrofono] = useState(false)
   const [cancelada, setCancelada] = useState(false)
   const cierreAutomaticoRef = useRef(false)
+  const activandoMicrofonoRef = useRef(false)
   const { estado, iniciar, cancelar } = useTranscripcion({
     silencioMs: 1000,
     onAutoDetener: (texto) => {
@@ -79,20 +80,36 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   })
   const habladosRef = useRef<Set<string>>(new Set())
 
+  const limites = limitesLlamada(leccion.nivelCefr)
   const intercambios = contarIntercambiosLlamada(mensajes)
-  const puedeEvaluar = intercambios >= MIN_INTERCAMBIOS_LLAMADA && !veredicto
-  const topeAlcanzado = intercambios >= MAX_INTERCAMBIOS_LLAMADA
+  const puedeEvaluar = intercambios >= limites.min && !veredicto
+  const topeAlcanzado = intercambios >= limites.max
   const grabando = estado === 'grabando'
   const transcribiendo = estado === 'transcribiendo'
   const enLlamada = !iniciando && !errorInicio && !cancelada && mensajes.length > 0 && !veredicto
   const segundos = useTemporizadorLlamada(enLlamada)
   const ultimoIa = [...mensajes].reverse().find((mensaje) => mensaje.rol === 'asistente') ?? null
+  const correcciones = mensajes.filter(
+    (mensaje) => mensaje.rol === 'asistente' && (mensaje.correccion ?? '').trim().length > 0,
+  ).length
+  const pista = debeMostrarPista(correcciones) && ultimoIa?.pista ? ultimoIa.pista : null
+  const deQueHablar =
+    contexto.situacion?.trim() || contexto.tema.trim() || contexto.objetivo?.trim() || ''
   const fase: FaseLlamada = hablando
     ? 'hablando'
     : enviando || transcribiendo
       ? 'pensando'
       : 'escuchando'
-  const textoDeshabilitado = enviando || evaluando || topeAlcanzado
+  const puedeEmpezarMicrofono =
+    enLlamada &&
+    !veredicto &&
+    !cancelada &&
+    !errorMicrofono &&
+    !hablando &&
+    !enviando &&
+    !grabando &&
+    !transcribiendo &&
+    !topeAlcanzado
 
   useEffect(() => {
     let cancelado = false
@@ -137,6 +154,16 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     }
   }, [contexto])
 
+  // El tono de llamada suena mientras se prepara la conexion y se corta al
+  // recibir el primer mensaje, al apagar el altavoz o al desmontar.
+  useEffect(() => {
+    if (!iniciando || !altavoz) {
+      return
+    }
+
+    return reproducirTonoLlamada(true)
+  }, [iniciando, altavoz])
+
   // La IA habla sola con la voz del navegador: cada respuesta nueva se
   // reproduce al llegar y se cancela la anterior para que nunca suenen dos
   // voces a la vez. Mientras habla no se escucha, así no hay eco.
@@ -177,7 +204,8 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       enviando ||
       grabando ||
       transcribiendo ||
-      topeAlcanzado
+      topeAlcanzado ||
+      activandoMicrofonoRef.current
     ) {
       return
     }
@@ -214,8 +242,8 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     }
   }, [cancelar])
 
-  async function enviar(textoDirecto?: string) {
-    const limpio = (textoDirecto ?? texto).trim()
+  async function enviar(transcripcion: string) {
+    const limpio = transcripcion.trim()
 
     if (!limpio || enviando || veredicto || topeAlcanzado) {
       return
@@ -232,7 +260,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
 
     setMensajes(siguientes)
     setTranscripcionPropia(limpio)
-    setTexto('')
     setEnviando(true)
 
     try {
@@ -244,7 +271,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       ])
     } catch (excepcion) {
       setMensajes(mensajes)
-      setTexto(limpio)
       toast.add({
         title: 'Se cortó la llamada',
         description:
@@ -263,9 +289,25 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       cancelar()
       window.speechSynthesis?.cancel()
       setHablando(false)
-    } else {
-      setErrorMicrofono(false)
+      return
     }
+
+    setErrorMicrofono(false)
+
+    // El primer micrófono se abre dentro del gesto del toque. Si la IA está
+    // hablando o la llamada aún no está lista, el efecto lo abre al quedar libre.
+    if (!puedeEmpezarMicrofono) {
+      return
+    }
+
+    activandoMicrofonoRef.current = true
+    void iniciar().then((ok) => {
+      activandoMicrofonoRef.current = false
+
+      if (!ok) {
+        setErrorMicrofono(true)
+      }
+    })
   }
 
   function reintentarMicrofono() {
@@ -345,12 +387,21 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   // Al llegar al tope la llamada se cierra sola con el veredicto. El ref evita
   // pedirlo dos veces con el modo estricto.
   useEffect(() => {
-    if (topeAlcanzado && !veredicto && !cancelada && !cierreAutomaticoRef.current) {
+    const ultimo = mensajes[mensajes.length - 1]
+
+    if (
+      topeAlcanzado &&
+      !veredicto &&
+      !cancelada &&
+      !enviando &&
+      ultimo?.rol === 'asistente' &&
+      !cierreAutomaticoRef.current
+    ) {
       cierreAutomaticoRef.current = true
       void pedirVeredicto()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [topeAlcanzado, veredicto, cancelada])
+  }, [topeAlcanzado, veredicto, cancelada, enviando, mensajes])
 
   async function guardarCierre(puntaje: number) {
     setGuardando(true)
@@ -387,7 +438,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     window.speechSynthesis?.cancel()
     setHablando(false)
     setMensajes([])
-    setTexto('')
     setTranscripcionPropia(null)
     setVeredicto(null)
     setMetadata(null)
@@ -471,8 +521,8 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
             Llamada cancelada
           </p>
           <p className="text-sm text-muted-foreground">
-            Colgaste antes de los {MIN_INTERCAMBIOS_LLAMADA} intercambios mínimos: no hay veredicto,
-            ni XP, ni progreso guardado.
+            Colgaste antes de los {limites.min} intercambios mínimos: no hay veredicto, ni XP, ni
+            progreso guardado.
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-2">
@@ -510,9 +560,20 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
           {formatearDuracion(segundos)}
         </p>
       </div>
+      {deQueHablar || contexto.objetivo ? (
+        <div className="flex flex-col gap-1 rounded-xl border border-border bg-card px-4 py-3 text-left">
+          <p className="text-xs font-semibold text-muted-foreground">De qué hablar</p>
+          {deQueHablar ? <p className="text-sm break-words">{deQueHablar}</p> : null}
+          {contexto.objetivo ? (
+            <p className="text-xs text-muted-foreground break-words">
+              Objetivo: {contexto.objetivo}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       <div className="flex items-center justify-center gap-2">
         <Badge variant="periwinkle">
-          {Math.min(intercambios, MAX_INTERCAMBIOS_LLAMADA)} de {MAX_INTERCAMBIOS_LLAMADA} mensajes
+          {Math.min(intercambios, limites.max)} de {limites.max} mensajes
         </Badge>
         {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : null}
       </div>
@@ -521,7 +582,9 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
         mensajeIa={ultimoIa}
         transcripcionPropia={transcripcionPropia}
         fase={fase}
+        silenciado={silenciado}
       />
+      {!veredicto && pista ? <p className="text-sm text-muted-foreground">Pista: {pista}</p> : null}
       {errorMicrofono && !veredicto ? (
         <ErrorMicrofonoLlamada onReintentar={reintentarMicrofono} />
       ) : null}
@@ -657,7 +720,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
           {!puedeEvaluar ? (
             <p className="text-center text-xs text-muted-foreground">
               Si cuelgas ahora, la llamada se cancela sin veredicto ni XP. Conversa al menos{' '}
-              {MIN_INTERCAMBIOS_LLAMADA} veces para evaluarla.
+              {limites.min} veces para evaluarla.
             </p>
           ) : null}
         </div>
@@ -665,42 +728,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       {!veredicto ? (
         <>
           <PanelTranscripcion mensajes={mensajes} />
-          {errorMicrofono ? (
-            <details className="rounded-xl border border-border bg-card px-4 py-3">
-              <summary className="cursor-pointer text-sm font-medium">
-                Alternativa sin micrófono: escribir en su lugar
-              </summary>
-              <form
-                className="mt-3 flex items-center gap-2"
-                onSubmit={(evento) => {
-                  evento.preventDefault()
-                  void enviar()
-                }}
-              >
-                <Input
-                  value={texto}
-                  disabled={textoDeshabilitado}
-                  placeholder={
-                    topeAlcanzado
-                      ? 'Ya tienes 10 mensajes. Pide tu veredicto.'
-                      : 'Escribe tu respuesta'
-                  }
-                  aria-label="Tu respuesta escrita"
-                  onChange={(evento) => setTexto(evento.target.value)}
-                  className="h-11 rounded-full border-border/60 px-4"
-                />
-                <Button
-                  type="submit"
-                  size="icon"
-                  disabled={textoDeshabilitado || texto.trim().length === 0}
-                  aria-label="Enviar respuesta escrita"
-                  className="rounded-full"
-                >
-                  <SendIcon />
-                </Button>
-              </form>
-            </details>
-          ) : null}
         </>
       ) : null}
     </div>

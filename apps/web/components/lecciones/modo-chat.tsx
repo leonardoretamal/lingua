@@ -15,12 +15,12 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import {
-  MAX_INTERCAMBIOS_CHAT,
-  MIN_INTERCAMBIOS_CHAT,
   construirContextoChat,
   contarIntercambiosChat,
   historialParaChat,
+  limitesChat,
 } from '@/lib/chat-leccion'
+import { debeMostrarPista } from '@/lib/conversacion-ayuda'
 import { evaluarChat, iniciarChat, responderChat } from '@/lib/ia/cliente'
 import type { LeccionCompleta } from '@/lib/lecciones'
 import { guardarProgresoChat } from '@/lib/progreso-cliente'
@@ -29,6 +29,7 @@ import type { ResumenProgreso } from '@/lib/progreso-esquemas'
 interface MensajeVista extends MensajeConversacion {
   id: string
   correccion?: string
+  pista?: string
 }
 
 interface PropsModoChat {
@@ -51,9 +52,19 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
   const [errorGuardado, setErrorGuardado] = useState(false)
   const finRef = useRef<HTMLDivElement>(null)
 
+  const limites = limitesChat(leccion.nivelCefr)
   const intercambios = contarIntercambiosChat(mensajes)
-  const puedeEvaluar = intercambios >= MIN_INTERCAMBIOS_CHAT && !veredicto
-  const topeAlcanzado = intercambios >= MAX_INTERCAMBIOS_CHAT
+  const puedeEvaluar = intercambios >= limites.min && !veredicto
+  const topeAlcanzado = intercambios >= limites.max
+  const ultimoAsistente =
+    [...mensajes].reverse().find((mensaje) => mensaje.rol === 'asistente') ?? null
+  const correcciones = mensajes.filter(
+    (mensaje) => mensaje.rol === 'asistente' && (mensaje.correccion ?? '').trim().length > 0,
+  ).length
+  const pista =
+    debeMostrarPista(correcciones) && ultimoAsistente?.pista ? ultimoAsistente.pista : null
+  const deQueHablar =
+    contexto.situacion?.trim() || contexto.tema?.trim() || contexto.objetivo?.trim() || ''
 
   useEffect(() => {
     let cancelado = false
@@ -266,13 +277,24 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
           {leccion.titulo}
         </p>
         <p className="text-sm text-muted-foreground">
-          Responde en coreano {MIN_INTERCAMBIOS_CHAT} o {MAX_INTERCAMBIOS_CHAT} veces y la IA evalúa
-          si apruebas la lección.
+          Responde en coreano {limites.min} o {limites.max} veces y la IA evalúa si apruebas la
+          lección.
         </p>
       </div>
+      {deQueHablar || contexto.objetivo ? (
+        <div className="flex flex-col gap-1 rounded-xl border border-border bg-card px-4 py-3 text-left">
+          <p className="text-xs font-semibold text-muted-foreground">De qué hablar</p>
+          {deQueHablar ? <p className="text-sm break-words">{deQueHablar}</p> : null}
+          {contexto.objetivo ? (
+            <p className="text-xs text-muted-foreground break-words">
+              Objetivo: {contexto.objetivo}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       <div className="flex items-center justify-center gap-2">
         <Badge variant="periwinkle">
-          {Math.min(intercambios, MAX_INTERCAMBIOS_CHAT)} de {MAX_INTERCAMBIOS_CHAT} mensajes
+          {Math.min(intercambios, limites.max)} de {limites.max} mensajes
         </Badge>
         {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : null}
       </div>
@@ -316,6 +338,7 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
         ) : null}
         <div ref={finRef} />
       </div>
+      {!veredicto && pista ? <p className="text-sm text-muted-foreground">Pista: {pista}</p> : null}
       {veredicto ? (
         <div
           role="status"
@@ -417,7 +440,7 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
             disabled={enviando || evaluando || topeAlcanzado}
             placeholder={
               topeAlcanzado
-                ? `Ya tienes ${MAX_INTERCAMBIOS_CHAT} mensajes. Pide tu veredicto.`
+                ? `Ya tienes ${limites.max} mensajes. Pide tu veredicto.`
                 : 'Responde en coreano'
             }
             aria-label="Tu respuesta en coreano"
@@ -448,7 +471,7 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
           </Button>
           {!puedeEvaluar ? (
             <p className="text-center text-xs text-muted-foreground">
-              Responde al menos {MIN_INTERCAMBIOS_CHAT} veces para pedir el veredicto.
+              Responde al menos {limites.min} veces para pedir el veredicto.
             </p>
           ) : null}
           <p className="text-center text-xs text-muted-foreground">

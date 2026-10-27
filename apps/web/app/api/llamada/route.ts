@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { UMBRAL_APROBACION_LLAMADA } from '@/lib/llamada-leccion'
 import { ejecutarCascada } from '@/lib/ia/cascada'
+import { CASCADA_CONVERSACION } from '@/lib/ia/proveedores'
 import {
   esquemaEvaluacionLlamadaIa,
   esquemaRespuestaConversacionIa,
@@ -32,6 +33,7 @@ export const POST = withErrorHandler(async (peticion: Request) => {
 
   if (solicitud.accion === 'iniciar') {
     const { valor, metadata } = await ejecutarCascada({
+      ...CASCADA_CONVERSACION,
       endpoint: '/api/llamada',
       userId: sesion.user.id,
       entrada: solicitud,
@@ -46,6 +48,7 @@ export const POST = withErrorHandler(async (peticion: Request) => {
 
   if (solicitud.accion === 'responder') {
     const { valor, metadata } = await ejecutarCascada({
+      ...CASCADA_CONVERSACION,
       endpoint: '/api/llamada',
       userId: sesion.user.id,
       entrada: solicitud,
@@ -67,6 +70,7 @@ export const POST = withErrorHandler(async (peticion: Request) => {
   }
 
   const { valor, metadata } = await ejecutarCascada({
+    ...CASCADA_CONVERSACION,
     endpoint: '/api/llamada/evaluar',
     userId: sesion.user.id,
     entrada: solicitud,

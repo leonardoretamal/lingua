@@ -46,12 +46,22 @@ export default async function PaginaLlamada() {
         <>
           <Revelar retraso={0.06}>
             <Card className="rounded-xl border-border p-4 shadow-sm ring-0">
-              <div className="flex flex-col gap-1 text-sm">
-                <p className="font-medium">
-                  {contexto.cursoTitulo} · {contexto.nivelCefr}
+              <div className="flex flex-col gap-2 text-sm">
+                <div className="flex flex-col gap-1">
+                  <p className="font-medium">
+                    {contexto.cursoTitulo} · {contexto.nivelCefr}
+                  </p>
+                  <p className="text-muted-foreground">
+                    {contexto.unidadTitulo} · {contexto.leccionTitulo}
+                  </p>
+                </div>
+                <p className="break-words">
+                  <span className="font-medium">De qué hablar: </span>
+                  {contexto.temas.join(', ')}
                 </p>
-                <p className="text-muted-foreground">
-                  {contexto.unidadTitulo} · {contexto.leccionTitulo}
+                <p className="text-xs text-muted-foreground">
+                  La IA usará solo lo que ya viste en este nivel y en los anteriores, sin contenido
+                  futuro.
                 </p>
               </div>
             </Card>

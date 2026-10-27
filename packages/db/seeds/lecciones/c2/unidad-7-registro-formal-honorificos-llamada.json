@@ -17,13 +17,13 @@
           "formality": "formal",
           "payload": {
             "tema": "La audiencia formal",
-            "situacion": "Llama a la secretaría de un mayor para confirmar una visita y usar el registro adecuado.",
+            "situacion": "Llama a la secretaría de una persona mayor para confirmar una visita y usar el registro adecuado.",
             "apertura": {
               "coreano": "내일 오후에 어르신을 뵈어도 괜찮을까요?",
               "romanizacion": "naeil ohue areusineul boe-eodo gwaenchaneulkkayo?",
-              "traduccion": "¿Estaría bien ver al mayor mañana por la tarde?"
+              "traduccion": "¿Estaría bien ver a la persona mayor mañana por la tarde?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 4
           }
         }
       ]

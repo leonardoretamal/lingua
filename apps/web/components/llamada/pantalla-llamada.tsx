@@ -79,7 +79,7 @@ export function BotonAltavozLlamada({
   return (
     <Button
       type="button"
-      variant={altavoz ? 'outline' : 'default'}
+      variant={altavoz ? 'default' : 'outline'}
       disabled={deshabilitado}
       aria-pressed={altavoz}
       aria-label={altavoz ? 'Apagar altavoz' : 'Encender altavoz'}
@@ -141,7 +141,7 @@ export function PantallaIntroLlamada({
           La otra persona te está llamando
         </h2>
         <p className="text-sm text-muted-foreground">
-          Tema: {tema}. Escucha y responde en coreano; si prefieres, escribe tu respuesta.
+          Tema: {tema}. Escucha y responde en coreano por voz.
         </p>
         {ubicacion ? <p className="text-xs text-muted-foreground">{ubicacion}</p> : null}
       </div>
@@ -160,7 +160,8 @@ export function PantallaIntroLlamada({
         Empezar llamada
       </Button>
       <p className="text-xs text-muted-foreground">
-        Al empezar se activa el micrófono y se escucha la apertura. Puedes escribir cuando quieras.
+        Al empezar, activa el micrófono con el botón y escucha la apertura. La llamada es solo por
+        voz.
       </p>
     </div>
   )
@@ -177,8 +178,8 @@ export function AvisoSinVozCoreana() {
         <p className="text-sm font-semibold">No hay una voz coreana disponible</p>
         <p className="text-sm text-muted-foreground">
           Instala una voz coreana en los ajustes de idioma y texto a voz del dispositivo para oír a
-          la otra persona. Mientras tanto, lee los subtítulos y escribe tus respuestas: la llamada
-          sigue funcionando.
+          la otra persona. Mientras tanto, lee los subtítulos y responde por voz: la llamada sigue
+          funcionando.
         </p>
       </div>
     </div>
@@ -230,9 +231,15 @@ interface PropsSubtitulos {
   mensajeIa: SubtituloIa | null
   transcripcionPropia: string | null
   fase: FaseLlamada
+  silenciado: boolean
 }
 
-export function SubtitulosLlamada({ mensajeIa, transcripcionPropia, fase }: PropsSubtitulos) {
+export function SubtitulosLlamada({
+  mensajeIa,
+  transcripcionPropia,
+  fase,
+  silenciado,
+}: PropsSubtitulos) {
   return (
     <section
       aria-live="polite"
@@ -265,7 +272,9 @@ export function SubtitulosLlamada({ mensajeIa, transcripcionPropia, fase }: Prop
         <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
           Tú
         </p>
-        {fase === 'escuchando' ? (
+        {silenciado ? (
+          <p className="text-sm text-muted-foreground">Micrófono apagado. Actívalo para hablar.</p>
+        ) : fase === 'escuchando' ? (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <span
               className="size-2 animate-latido rounded-full bg-destructive"
@@ -276,9 +285,7 @@ export function SubtitulosLlamada({ mensajeIa, transcripcionPropia, fase }: Prop
         ) : transcripcionPropia ? (
           <p className="text-sm">{transcripcionPropia}</p>
         ) : (
-          <p className="text-sm text-muted-foreground">
-            Espera tu turno o escribe tu respuesta abajo.
-          </p>
+          <p className="text-sm text-muted-foreground">Espera tu turno o activa el micrófono.</p>
         )}
       </div>
     </section>
@@ -340,14 +347,14 @@ export function ControlesLlamada({
         aria-pressed={silenciado}
         aria-label={silenciado ? 'Activar micrófono' : 'Silenciar micrófono'}
         onClick={() => onCambiarSilenciado(!silenciado)}
-        className="h-11 flex-1 rounded-full text-sm active:scale-[0.98]"
+        className="h-11 flex-1 rounded-full px-3 text-xs active:scale-[0.98] sm:text-sm"
       >
         {silenciado ? <MicOffIcon aria-hidden="true" /> : <MicIcon aria-hidden="true" />}
-        {silenciado ? 'Silenciado' : 'Silenciar'}
+        {silenciado ? 'Activar micrófono' : 'Silenciar'}
       </Button>
       <Button
         type="button"
-        variant={altavoz ? 'outline' : 'default'}
+        variant={altavoz ? 'default' : 'outline'}
         disabled={deshabilitado}
         aria-pressed={altavoz}
         aria-label={altavoz ? 'Apagar altavoz' : 'Encender altavoz'}
@@ -365,7 +372,7 @@ export function ErrorMicrofonoLlamada({ onReintentar }: { onReintentar: () => vo
   return (
     <EstadoError
       titulo="No se pudo usar el micrófono"
-      descripcion="Revisa el permiso del navegador e inténtalo de nuevo. También puedes escribir tu respuesta en el campo de abajo: la llamada sigue y se completa igual."
+      descripcion="Permite el micrófono en el navegador y toca Reintentar para seguir con la llamada."
       onReintentar={onReintentar}
     />
   )

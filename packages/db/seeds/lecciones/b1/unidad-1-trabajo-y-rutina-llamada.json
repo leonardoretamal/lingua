@@ -17,13 +17,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Un cambio de trabajo",
-            "situacion": "Tu amigo te llama para contarte que cambió de empresa y de horario.",
+            "situacion": "Tu amigo te llama para contarte que cambió de empresa y de horario, y te habla de cómo le va en el nuevo trabajo.",
             "apertura": {
               "coreano": "여보세요? 요즘 회사는 어때요?",
               "romanizacion": "yeoboseyo? yojeum hoesaneun eottaeyo?",
               "traduccion": "¿Hola? ¿Cómo está la empresa estos días?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 4
           }
         }
       ]

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { ejecutarCascada } from '@/lib/ia/cascada'
+import { CASCADA_CONVERSACION } from '@/lib/ia/proveedores'
 import { esquemaRespuestaConversacionIa, esquemaSolicitudConversacion } from '@/lib/ia/esquemas'
 import { generarConversacion } from '@/lib/ia/generar'
 import { consumirLimite } from '@/lib/ia/limite'
@@ -26,6 +27,7 @@ export const POST = withErrorHandler(async (peticion: Request) => {
   const solicitud = esquemaSolicitudConversacion.parse(await peticion.json())
 
   const { valor, metadata } = await ejecutarCascada({
+    ...CASCADA_CONVERSACION,
     endpoint: '/api/converse',
     userId: sesion.user.id,
     entrada: solicitud,

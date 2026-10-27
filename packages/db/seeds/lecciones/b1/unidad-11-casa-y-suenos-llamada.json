@@ -19,11 +19,11 @@
             "tema": "El sueño de comprar una casa",
             "situacion": "Un amigo te llama para contarte que está ahorrando para comprar una casa y te pide consejo.",
             "apertura": {
-              "coreano": "여보세요? 요즘 집을 알아보고 있다면서요?",
-              "romanizacion": "yeoboseyo? yojeum jibeul arabogo itdamentyeoyo?",
-              "traduccion": "¿Hola? ¿Dicen que estás buscando casa estos días?"
+              "coreano": "여보세요? 요즘 집을 알아보고 있어요?",
+              "romanizacion": "yeoboseyo? yojeum jibeul arabogo isseoyo?",
+              "traduccion": "¿Hola? ¿Estás buscando casa estos días?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 4
           }
         }
       ]

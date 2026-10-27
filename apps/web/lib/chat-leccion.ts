@@ -1,12 +1,27 @@
-import type { ContextoChat, MensajeConversacion } from '@lingua/types'
+import type { ContextoChat, MensajeConversacion, NivelCEFR } from '@lingua/types'
 
 import type { LeccionCompleta } from './lecciones'
 import { obtenerEscenarioRoleplay } from './roleplay'
 
-// El modo chat pide entre 6 y 7 intercambios de la persona antes de evaluar,
-// como en Busuu. Estos limites se comparten con el servidor para no divergir.
+// Limites de los ejercicios de conversacion de las lecciones estandar. La
+// leccion dedicada de chat usa limitesChat, que baja la sesion por nivel.
 export const MIN_INTERCAMBIOS_CHAT = 6
 export const MAX_INTERCAMBIOS_CHAT = 7
+
+// Intercambios que pide el chat segun el nivel: menos turnos en los niveles
+// bajos para que la persona no se quede sin ideas. A0 no tiene lecciones de
+// chat, asi que usa el tramo de A1 como respaldo.
+export function limitesChat(nivel: NivelCEFR): { min: number; max: number } {
+  if (nivel === 'A1' || nivel === 'A0') {
+    return { min: 3, max: 4 }
+  }
+
+  if (nivel === 'A2' || nivel === 'B1' || nivel === 'B2') {
+    return { min: 4, max: 5 }
+  }
+
+  return { min: 5, max: 6 }
+}
 
 // Puntaje minimo del veredicto de la IA para aprobar el chat y pasar a la
 // siguiente leccion.
@@ -14,6 +29,8 @@ export const UMBRAL_APROBACION_CHAT = 70
 
 const MAX_FRASES = 8
 const MAX_LARGO_FRASE = 200
+const MAX_LARGO_TEMA = 200
+const MAX_LARGO_SITUACION = 300
 
 function textoValido(valor: unknown): string | null {
   return typeof valor === 'string' &&
@@ -70,8 +87,24 @@ export function historialParaChat(mensajes: MensajeConversacion[]): MensajeConve
 // frases de sus ejercicios.
 export function construirContextoChat(leccion: LeccionCompleta): ContextoChat {
   const frases: string[] = []
+  let tema: string | undefined
+  let situacion: string | undefined
 
   for (const ejercicio of leccion.ejercicios) {
+    if (ejercicio.tipo === 'conversacion') {
+      const temaDelPayload = ejercicio.payload.tema.trim()
+
+      if (!tema && temaDelPayload.length > 0 && temaDelPayload.length <= MAX_LARGO_TEMA) {
+        tema = temaDelPayload
+      }
+
+      const situacionDelPayload = ejercicio.payload.situacion?.trim()
+
+      if (!situacion && situacionDelPayload && situacionDelPayload.length <= MAX_LARGO_SITUACION) {
+        situacion = situacionDelPayload
+      }
+    }
+
     const frase = fraseDePayload(ejercicio.payload)
 
     if (frase && !frases.includes(frase)) {
@@ -89,6 +122,14 @@ export function construirContextoChat(leccion: LeccionCompleta): ContextoChat {
     nivel: leccion.nivelCefr,
   }
 
+  if (tema) {
+    contexto.tema = tema
+  }
+
+  if (situacion) {
+    contexto.situacion = situacion
+  }
+
   if (leccion.regla) {
     contexto.reglaNombre = leccion.regla.nombre
     contexto.reglaFormula = leccion.regla.formula
@@ -104,8 +145,11 @@ export function construirContextoChat(leccion: LeccionCompleta): ContextoChat {
     contexto.rol = escenario.rol
     contexto.objetivo = escenario.objetivo
     contexto.rubrica = escenario.rubrica
-    contexto.turnos = escenario.turnos
   }
+
+  // El catalogo de roleplay fija turnos fijos para todas las lecciones; el
+  // maximo del nivel manda para que el prompt no pida mas de la cuenta.
+  contexto.turnos = limitesChat(leccion.nivelCefr).max
 
   return contexto
 }

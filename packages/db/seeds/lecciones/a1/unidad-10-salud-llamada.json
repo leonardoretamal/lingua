@@ -18,11 +18,11 @@
             "tema": "Pedir una cita médica",
             "situacion": "Llamas a una clínica para pedir una cita.",
             "apertura": {
-              "coreano": "여보세요? 진료를 예약하시겠어요?",
-              "romanizacion": "yeoboseyo? jillyoreul yeyakhasigesseoyo?",
-              "traduccion": "¿Diga? ¿Quiere reservar una cita?"
+              "coreano": "여보세요? 예약이요?",
+              "romanizacion": "yeoboseyo? yeyagiyo?",
+              "traduccion": "¿Diga? ¿Una cita?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 3
           },
           "orden": 1
         }

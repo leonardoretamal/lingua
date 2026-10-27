@@ -17,13 +17,13 @@
           "formality": "formal",
           "payload": {
             "tema": "Repartir las tareas de casa",
-            "situacion": "Dos compañeros de piso hablan de quién hace cada tarea y de lo que les cuesta.",
+            "situacion": "Dos personas que comparten casa hablan de quién hace cada tarea y de lo que les cuesta.",
             "apertura": {
               "coreano": "오늘 집안일을 같이 나눠서 할까요?",
               "romanizacion": "oneul jib-anireul gachi nanwoseo halkkayo?",
               "traduccion": "¿Repartimos hoy las tareas de la casa?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 4
           }
         }
       ]

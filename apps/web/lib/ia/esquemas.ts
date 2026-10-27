@@ -178,7 +178,7 @@ export const esquemaContextoLlamada: z.ZodType<ContextoLlamada> = z.object({
         temas: z.array(z.string().min(1).max(200)).min(1).max(10),
       }),
     )
-    .max(12)
+    .max(60)
     .optional(),
 })
 
@@ -261,12 +261,15 @@ export const esquemaRespuestaConversacionIa: z.ZodType<RespuestaConversacion> = 
   romanizacion: z.string().min(1),
   traduccion: z.string().min(1),
   correccion: z.string().optional(),
+  pista: z.string().max(220).optional(),
 })
 
 export const esquemaContextoChat: z.ZodType<ContextoChat> = z.object({
   tituloLeccion: z.string().min(1).max(200),
   unidadTitulo: z.string().min(1).max(200),
   nivel: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+  tema: z.string().min(1).max(300).optional(),
+  situacion: z.string().min(1).max(300).optional(),
   reglaNombre: z.string().min(1).max(200).optional(),
   reglaFormula: z.string().min(1).max(300).optional(),
   frases: z.array(z.string().min(1).max(200)).max(12).optional(),

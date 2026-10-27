@@ -18,11 +18,11 @@
             "tema": "Pedir ayuda en la calle",
             "situacion": "Estás en Seúl, no encuentras el baño y necesitas ayuda.",
             "apertura": {
-              "coreano": "네, 도와드릴까요?",
-              "romanizacion": "ne, dowadeurilkkayo?",
-              "traduccion": "Sí, ¿puedo ayudarle?"
+              "coreano": "네, 무슨 일이세요?",
+              "romanizacion": "ne, museun iriseyo?",
+              "traduccion": "Sí, ¿qué necesita?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 1
         }
