@@ -24,6 +24,7 @@ import {
   registrarIntentoVoz,
 } from '../lib/llamada-sesion.ts'
 import { promptLlamada, promptLlamadaEvaluacion, promptLlamadaLeccion } from '../lib/ia/prompts.ts'
+import { patronTonoLlamada, reproducirTonoLlamada } from '../lib/tono-llamada.ts'
 
 let fallos = 0
 
@@ -475,6 +476,48 @@ comprobar(
 comprobar(
   registrarIntentoVoz(2, null).fallos === 3,
   'los fallos de voz siguen contando si la persona insiste',
+)
+
+const patron = patronTonoLlamada()
+
+comprobar(
+  Array.isArray(patron.frecuencias) && patron.frecuencias.length === 2,
+  'el tono de llamada tiene dos timbres',
+)
+comprobar(
+  patron.frecuencias.every(
+    (frecuencia) => Number.isFinite(frecuencia) && frecuencia >= 20 && frecuencia <= 20000,
+  ),
+  'las frecuencias del tono están en el rango audible',
+)
+comprobar(
+  patron.frecuencias[0] !== patron.frecuencias[1],
+  'los dos timbres usan frecuencias distintas',
+)
+comprobar(
+  patron.duracionMs > 0 && patron.duracionMs <= 2000,
+  'la duración de cada timbre es válida',
+)
+comprobar(patron.pausaMs >= 0 && patron.pausaMs <= 2000, 'la pausa entre timbres es válida')
+comprobar(patronTonoLlamada().frecuencias[0] === 440, 'el patrón no comparte estado entre llamadas')
+comprobar(typeof globalThis.window === 'undefined', 'el helper se importa sin window en Node')
+
+const detenerTono = reproducirTonoLlamada(false)
+comprobar(typeof detenerTono === 'function', 'reproducirTonoLlamada(false) devuelve una función')
+
+let lanzoAlDetener = false
+
+try {
+  detenerTono()
+  detenerTono()
+} catch {
+  lanzoAlDetener = true
+}
+
+comprobar(!lanzoAlDetener, 'detener el tono deshabilitado no lanza y es idempotente')
+comprobar(
+  typeof reproducirTonoLlamada(true) === 'function',
+  'sin navegador el tono habilitado devuelve una función sin lanzar',
 )
 
 if (fallos > 0) {

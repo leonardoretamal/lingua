@@ -43,6 +43,7 @@ import {
 import type { FaseLlamada } from '@/lib/llamada-fase'
 import { guardarProgresoLlamada } from '@/lib/progreso-cliente'
 import type { ResumenProgreso } from '@/lib/progreso-esquemas'
+import { reproducirTonoLlamada } from '@/lib/tono-llamada'
 
 interface MensajeVista extends MensajeConversacion {
   id: string
@@ -151,6 +152,16 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       window.speechSynthesis?.cancel()
     }
   }, [contexto])
+
+  // El tono de llamada suena mientras se prepara la conexion y se corta al
+  // recibir el primer mensaje, al apagar el altavoz o al desmontar.
+  useEffect(() => {
+    if (!iniciando || !altavoz) {
+      return
+    }
+
+    return reproducirTonoLlamada(true)
+  }, [iniciando, altavoz])
 
   // La IA habla sola con la voz del navegador: cada respuesta nueva se
   // reproduce al llegar y se cancela la anterior para que nunca suenen dos
