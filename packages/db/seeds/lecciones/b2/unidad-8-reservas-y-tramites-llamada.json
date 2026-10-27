@@ -19,11 +19,11 @@
             "tema": "Reservas y trámites",
             "situacion": "Te llaman de un hotel para informarte de un problema con tu reserva. Habla como cliente, pide una solución y aclara tus derechos.",
             "apertura": {
-              "coreano": "여보세요, 예약 확인차 전화드렸어요.",
-              "romanizacion": "yeoboseyo, yeyak hwagincha jeonhwahatseumnida",
-              "traduccion": "Hola, llamo para confirmar mi reserva."
+              "coreano": "여보세요, 예약에 문제가 있어서 전화드렸어요.",
+              "romanizacion": "yeoboseyo, yeyage munjega isseoseo jeonhwadeuryeosseoyo",
+              "traduccion": "Hola, llamo porque hay un problema con su reserva."
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 4
           }
         }
       ]
