@@ -38,11 +38,17 @@ export interface MensajeConversacion {
   traduccion?: string
 }
 
+export interface SugerenciaConversacion {
+  coreano: string
+  traduccion: string
+}
+
 export interface RespuestaConversacion {
   coreano: string
   romanizacion: string
   traduccion: string
   correccion?: string
+  sugerencias?: SugerenciaConversacion[]
 }
 
 // Contexto de progreso que la IA recibe en el modo llamada para saber de que
@@ -96,6 +102,8 @@ export interface ContextoChat {
   tituloLeccion: string
   unidadTitulo: string
   nivel: NivelCEFR
+  tema?: string
+  situacion?: string
   reglaNombre?: string
   reglaFormula?: string
   frases?: string[]

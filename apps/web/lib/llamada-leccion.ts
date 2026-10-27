@@ -1,13 +1,23 @@
-import type { ContextoLlamadaLeccion, MensajeConversacion } from '@lingua/types'
+import type { ContextoLlamadaLeccion, MensajeConversacion, NivelCEFR } from '@lingua/types'
 
 import type { LeccionCompleta } from './lecciones'
 import { obtenerEscenarioRoleplay } from './roleplay'
 
-// La leccion de llamada pide entre 5 y 10 intercambios de la persona antes de
-// evaluar, igual que el chat. Estos limites se comparten con el servidor para
-// no divergir. Al llegar a 10 la llamada se cierra sola con el veredicto.
+// Limites de los ejercicios de llamada de las lecciones estandar. La leccion
+// dedicada de llamada usa limitesLlamada, que baja la sesion por nivel.
 export const MIN_INTERCAMBIOS_LLAMADA = 5
 export const MAX_INTERCAMBIOS_LLAMADA = 10
+
+// Intercambios que pide la llamada segun el nivel. Al llegar al maximo la
+// llamada se cierra sola con el veredicto. A0 no tiene lecciones de llamada,
+// asi que usa el tramo de A1 como respaldo.
+export function limitesLlamada(nivel: NivelCEFR): { min: number; max: number } {
+  if (nivel === 'A1' || nivel === 'A0' || nivel === 'A2') {
+    return { min: 3, max: 4 }
+  }
+
+  return { min: 4, max: 5 }
+}
 
 // Puntaje minimo del veredicto de la IA para aprobar la llamada y pasar a la
 // siguiente leccion, igual que en el chat.
@@ -15,6 +25,8 @@ export const UMBRAL_APROBACION_LLAMADA = 70
 
 const MAX_FRASES = 8
 const MAX_LARGO_FRASE = 200
+const MAX_LARGO_TEMA = 200
+const MAX_LARGO_SITUACION = 300
 
 function textoValido(valor: unknown): string | null {
   return typeof valor === 'string' &&
@@ -104,12 +116,16 @@ export function construirContextoLlamadaLeccion(leccion: LeccionCompleta): Conte
 
   for (const ejercicio of leccion.ejercicios) {
     if (ejercicio.tipo === 'llamada') {
-      if (ejercicio.payload.tema.trim().length > 0) {
-        tema = ejercicio.payload.tema
+      const temaDelPayload = ejercicio.payload.tema.trim()
+
+      if (temaDelPayload.length > 0 && temaDelPayload.length <= MAX_LARGO_TEMA) {
+        tema = temaDelPayload
       }
 
-      if (ejercicio.payload.situacion) {
-        situacion = ejercicio.payload.situacion
+      const situacionDelPayload = ejercicio.payload.situacion?.trim()
+
+      if (situacionDelPayload && situacionDelPayload.length <= MAX_LARGO_SITUACION) {
+        situacion = situacionDelPayload
       }
     }
 
@@ -145,8 +161,11 @@ export function construirContextoLlamadaLeccion(leccion: LeccionCompleta): Conte
     contexto.rol = escenario.rol
     contexto.objetivo = escenario.objetivo
     contexto.rubrica = escenario.rubrica
-    contexto.turnos = escenario.turnos
   }
+
+  // El catalogo de roleplay fija turnos fijos para todas las lecciones; el
+  // maximo del nivel manda para que el prompt no pida mas de la cuenta.
+  contexto.turnos = limitesLlamada(leccion.nivelCefr).max
 
   return contexto
 }

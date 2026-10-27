@@ -1,6 +1,11 @@
 'use client'
 
-import type { MensajeConversacion, MetadataProveedorIa, ResultadoLlamadaIa } from '@lingua/types'
+import type {
+  MensajeConversacion,
+  MetadataProveedorIa,
+  ResultadoLlamadaIa,
+  SugerenciaConversacion,
+} from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
@@ -29,11 +34,10 @@ import { useTranscripcion } from '@/hooks/use-transcripcion'
 import { evaluarLlamada, iniciarLlamada, responderLlamada } from '@/lib/ia/cliente'
 import type { LeccionCompleta } from '@/lib/lecciones'
 import {
-  MAX_INTERCAMBIOS_LLAMADA,
-  MIN_INTERCAMBIOS_LLAMADA,
   construirContextoLlamadaLeccion,
   contarIntercambiosLlamada,
   historialParaLlamada,
+  limitesLlamada,
   textoTranscripcionLlamada,
 } from '@/lib/llamada-leccion'
 import type { FaseLlamada } from '@/lib/llamada-fase'
@@ -43,6 +47,7 @@ import type { ResumenProgreso } from '@/lib/progreso-esquemas'
 interface MensajeVista extends MensajeConversacion {
   id: string
   correccion?: string
+  sugerencias?: SugerenciaConversacion[]
 }
 
 interface PropsModoLlamada {
@@ -67,6 +72,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const [silenciado, setSilenciado] = useState(false)
   const [altavoz, setAltavoz] = useState(true)
   const [errorMicrofono, setErrorMicrofono] = useState(false)
+  const [mostrarTexto, setMostrarTexto] = useState(false)
   const [cancelada, setCancelada] = useState(false)
   const cierreAutomaticoRef = useRef(false)
   const { estado, iniciar, cancelar } = useTranscripcion({
@@ -79,14 +85,23 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   })
   const habladosRef = useRef<Set<string>>(new Set())
 
+  const limites = limitesLlamada(leccion.nivelCefr)
   const intercambios = contarIntercambiosLlamada(mensajes)
-  const puedeEvaluar = intercambios >= MIN_INTERCAMBIOS_LLAMADA && !veredicto
-  const topeAlcanzado = intercambios >= MAX_INTERCAMBIOS_LLAMADA
+  const puedeEvaluar = intercambios >= limites.min && !veredicto
+  const topeAlcanzado = intercambios >= limites.max
   const grabando = estado === 'grabando'
   const transcribiendo = estado === 'transcribiendo'
   const enLlamada = !iniciando && !errorInicio && !cancelada && mensajes.length > 0 && !veredicto
   const segundos = useTemporizadorLlamada(enLlamada)
   const ultimoIa = [...mensajes].reverse().find((mensaje) => mensaje.rol === 'asistente') ?? null
+  const sugerenciasUltimo = ultimoIa?.sugerencias ?? []
+  // Si el proveedor no devuelve sugerencias, las frases conocidas sirven de
+  // respaldo sin traduccion.
+  const sugerencias: SugerenciaConversacion[] =
+    sugerenciasUltimo.length > 0
+      ? sugerenciasUltimo.slice(0, 3)
+      : (contexto.frases ?? []).slice(0, 3).map((coreano) => ({ coreano, traduccion: '' }))
+  const mostrarSugerencias = !veredicto && !topeAlcanzado && !cancelada && sugerencias.length > 0
   const fase: FaseLlamada = hablando
     ? 'hablando'
     : enviando || transcribiendo
@@ -213,6 +228,14 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       window.speechSynthesis?.cancel()
     }
   }, [cancelar])
+
+  // Si el micrófono falla, la alternativa escrita queda a la vista sin que la
+  // persona tenga que abrir el panel.
+  useEffect(() => {
+    if (errorMicrofono) {
+      setMostrarTexto(true)
+    }
+  }, [errorMicrofono])
 
   async function enviar(textoDirecto?: string) {
     const limpio = (textoDirecto ?? texto).trim()
@@ -345,12 +368,21 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   // Al llegar al tope la llamada se cierra sola con el veredicto. El ref evita
   // pedirlo dos veces con el modo estricto.
   useEffect(() => {
-    if (topeAlcanzado && !veredicto && !cancelada && !cierreAutomaticoRef.current) {
+    const ultimo = mensajes[mensajes.length - 1]
+
+    if (
+      topeAlcanzado &&
+      !veredicto &&
+      !cancelada &&
+      !enviando &&
+      ultimo?.rol === 'asistente' &&
+      !cierreAutomaticoRef.current
+    ) {
       cierreAutomaticoRef.current = true
       void pedirVeredicto()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [topeAlcanzado, veredicto, cancelada])
+  }, [topeAlcanzado, veredicto, cancelada, enviando, mensajes])
 
   async function guardarCierre(puntaje: number) {
     setGuardando(true)
@@ -395,6 +427,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     setErrorGuardado(false)
     setErrorInicio(false)
     setErrorMicrofono(false)
+    setMostrarTexto(false)
     setCancelada(false)
     setIniciando(true)
 
@@ -471,8 +504,8 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
             Llamada cancelada
           </p>
           <p className="text-sm text-muted-foreground">
-            Colgaste antes de los {MIN_INTERCAMBIOS_LLAMADA} intercambios mínimos: no hay veredicto,
-            ni XP, ni progreso guardado.
+            Colgaste antes de los {limites.min} intercambios mínimos: no hay veredicto, ni XP, ni
+            progreso guardado.
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-2">
@@ -512,7 +545,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       </div>
       <div className="flex items-center justify-center gap-2">
         <Badge variant="periwinkle">
-          {Math.min(intercambios, MAX_INTERCAMBIOS_LLAMADA)} de {MAX_INTERCAMBIOS_LLAMADA} mensajes
+          {Math.min(intercambios, limites.max)} de {limites.max} mensajes
         </Badge>
         {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : null}
       </div>
@@ -522,6 +555,35 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
         transcripcionPropia={transcripcionPropia}
         fase={fase}
       />
+      {mostrarSugerencias ? (
+        <div className="flex flex-col gap-2">
+          <p className="text-xs text-muted-foreground">Ideas para responder</p>
+          <div className="flex flex-wrap gap-2">
+            {sugerencias.map((sugerencia, indice) => (
+              <Button
+                key={`${sugerencia.coreano}-${indice}`}
+                type="button"
+                variant="outline"
+                disabled={evaluando || enviando}
+                className="h-auto min-h-11 max-w-full justify-start rounded-xl px-3 py-2 text-left whitespace-normal"
+                onClick={() => {
+                  setTexto(sugerencia.coreano)
+                  setMostrarTexto(true)
+                }}
+              >
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="font-sans text-sm font-medium">{sugerencia.coreano}</span>
+                  {sugerencia.traduccion ? (
+                    <span className="text-xs font-normal text-muted-foreground">
+                      {sugerencia.traduccion}
+                    </span>
+                  ) : null}
+                </span>
+              </Button>
+            ))}
+          </div>
+        </div>
+      ) : null}
       {errorMicrofono && !veredicto ? (
         <ErrorMicrofonoLlamada onReintentar={reintentarMicrofono} />
       ) : null}
@@ -657,7 +719,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
           {!puedeEvaluar ? (
             <p className="text-center text-xs text-muted-foreground">
               Si cuelgas ahora, la llamada se cancela sin veredicto ni XP. Conversa al menos{' '}
-              {MIN_INTERCAMBIOS_LLAMADA} veces para evaluarla.
+              {limites.min} veces para evaluarla.
             </p>
           ) : null}
         </div>
@@ -665,9 +727,13 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       {!veredicto ? (
         <>
           <PanelTranscripcion mensajes={mensajes} />
-          {errorMicrofono ? (
-            <details className="rounded-xl border border-border bg-card px-4 py-3">
-              <summary className="cursor-pointer text-sm font-medium">
+          {errorMicrofono || mostrarTexto ? (
+            <details
+              open={mostrarTexto}
+              onToggle={(evento) => setMostrarTexto(evento.currentTarget.open)}
+              className="rounded-xl border border-border bg-card px-4 py-3"
+            >
+              <summary className="min-h-11 cursor-pointer text-sm font-medium">
                 Alternativa sin micrófono: escribir en su lugar
               </summary>
               <form
@@ -682,7 +748,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
                   disabled={textoDeshabilitado}
                   placeholder={
                     topeAlcanzado
-                      ? 'Ya tienes 10 mensajes. Pide tu veredicto.'
+                      ? `Ya tienes ${limites.max} mensajes. Pide tu veredicto.`
                       : 'Escribe tu respuesta'
                   }
                   aria-label="Tu respuesta escrita"

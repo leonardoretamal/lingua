@@ -1,6 +1,11 @@
 'use client'
 
-import type { MensajeConversacion, MetadataProveedorIa, ResultadoChatIa } from '@lingua/types'
+import type {
+  MensajeConversacion,
+  MetadataProveedorIa,
+  ResultadoChatIa,
+  SugerenciaConversacion,
+} from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
@@ -15,11 +20,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import {
-  MAX_INTERCAMBIOS_CHAT,
-  MIN_INTERCAMBIOS_CHAT,
   construirContextoChat,
   contarIntercambiosChat,
   historialParaChat,
+  limitesChat,
 } from '@/lib/chat-leccion'
 import { evaluarChat, iniciarChat, responderChat } from '@/lib/ia/cliente'
 import type { LeccionCompleta } from '@/lib/lecciones'
@@ -29,6 +33,7 @@ import type { ResumenProgreso } from '@/lib/progreso-esquemas'
 interface MensajeVista extends MensajeConversacion {
   id: string
   correccion?: string
+  sugerencias?: SugerenciaConversacion[]
 }
 
 interface PropsModoChat {
@@ -51,9 +56,19 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
   const [errorGuardado, setErrorGuardado] = useState(false)
   const finRef = useRef<HTMLDivElement>(null)
 
+  const limites = limitesChat(leccion.nivelCefr)
   const intercambios = contarIntercambiosChat(mensajes)
-  const puedeEvaluar = intercambios >= MIN_INTERCAMBIOS_CHAT && !veredicto
-  const topeAlcanzado = intercambios >= MAX_INTERCAMBIOS_CHAT
+  const puedeEvaluar = intercambios >= limites.min && !veredicto
+  const topeAlcanzado = intercambios >= limites.max
+  const ultimoAsistente =
+    [...mensajes].reverse().find((mensaje) => mensaje.rol === 'asistente') ?? null
+  // Si el proveedor no devuelve sugerencias, las frases conocidas sirven de
+  // respaldo sin traduccion.
+  const sugerencias: SugerenciaConversacion[] =
+    ultimoAsistente?.sugerencias && ultimoAsistente.sugerencias.length > 0
+      ? ultimoAsistente.sugerencias.slice(0, 3)
+      : (contexto.frases ?? []).slice(0, 3).map((coreano) => ({ coreano, traduccion: '' }))
+  const mostrarSugerencias = !veredicto && !topeAlcanzado && sugerencias.length > 0
 
   useEffect(() => {
     let cancelado = false
@@ -266,13 +281,13 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
           {leccion.titulo}
         </p>
         <p className="text-sm text-muted-foreground">
-          Responde en coreano {MIN_INTERCAMBIOS_CHAT} o {MAX_INTERCAMBIOS_CHAT} veces y la IA evalúa
-          si apruebas la lección.
+          Responde en coreano {limites.min} o {limites.max} veces y la IA evalúa si apruebas la
+          lección.
         </p>
       </div>
       <div className="flex items-center justify-center gap-2">
         <Badge variant="periwinkle">
-          {Math.min(intercambios, MAX_INTERCAMBIOS_CHAT)} de {MAX_INTERCAMBIOS_CHAT} mensajes
+          {Math.min(intercambios, limites.max)} de {limites.max} mensajes
         </Badge>
         {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : null}
       </div>
@@ -405,35 +420,63 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
           {guardando ? <EstadoCarga titulo="Guardando tu progreso" /> : null}
         </div>
       ) : (
-        <form
-          className="flex items-center gap-2"
-          onSubmit={(evento) => {
-            evento.preventDefault()
-            void enviar()
-          }}
-        >
-          <Input
-            value={texto}
-            disabled={enviando || evaluando || topeAlcanzado}
-            placeholder={
-              topeAlcanzado
-                ? `Ya tienes ${MAX_INTERCAMBIOS_CHAT} mensajes. Pide tu veredicto.`
-                : 'Responde en coreano'
-            }
-            aria-label="Tu respuesta en coreano"
-            onChange={(evento) => setTexto(evento.target.value)}
-            className="h-11 rounded-full border-border/60 px-4"
-          />
-          <Button
-            type="submit"
-            size="icon"
-            disabled={enviando || evaluando || topeAlcanzado || texto.trim().length === 0}
-            aria-label="Enviar respuesta"
-            className="rounded-full"
+        <div className="flex flex-col gap-2">
+          {mostrarSugerencias ? (
+            <div className="flex flex-col gap-2">
+              <p className="text-xs text-muted-foreground">Ideas para responder</p>
+              <div className="flex flex-wrap gap-2">
+                {sugerencias.map((sugerencia, indice) => (
+                  <Button
+                    key={`${sugerencia.coreano}-${indice}`}
+                    type="button"
+                    variant="outline"
+                    disabled={enviando || evaluando}
+                    className="h-auto min-h-11 max-w-full justify-start rounded-xl px-3 py-2 text-left whitespace-normal"
+                    onClick={() => setTexto(sugerencia.coreano)}
+                  >
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="font-sans text-sm font-medium">{sugerencia.coreano}</span>
+                      {sugerencia.traduccion ? (
+                        <span className="text-xs font-normal text-muted-foreground">
+                          {sugerencia.traduccion}
+                        </span>
+                      ) : null}
+                    </span>
+                  </Button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+          <form
+            className="flex items-center gap-2"
+            onSubmit={(evento) => {
+              evento.preventDefault()
+              void enviar()
+            }}
           >
-            <SendIcon />
-          </Button>
-        </form>
+            <Input
+              value={texto}
+              disabled={enviando || evaluando || topeAlcanzado}
+              placeholder={
+                topeAlcanzado
+                  ? `Ya tienes ${limites.max} mensajes. Pide tu veredicto.`
+                  : 'Responde en coreano'
+              }
+              aria-label="Tu respuesta en coreano"
+              onChange={(evento) => setTexto(evento.target.value)}
+              className="h-11 rounded-full border-border/60 px-4"
+            />
+            <Button
+              type="submit"
+              size="icon"
+              disabled={enviando || evaluando || topeAlcanzado || texto.trim().length === 0}
+              aria-label="Enviar respuesta"
+              className="rounded-full"
+            >
+              <SendIcon />
+            </Button>
+          </form>
+        </div>
       )}
       {!veredicto ? (
         <div className="flex flex-col items-center gap-2">
@@ -448,7 +491,7 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
           </Button>
           {!puedeEvaluar ? (
             <p className="text-center text-xs text-muted-foreground">
-              Responde al menos {MIN_INTERCAMBIOS_CHAT} veces para pedir el veredicto.
+              Responde al menos {limites.min} veces para pedir el veredicto.
             </p>
           ) : null}
           <p className="text-center text-xs text-muted-foreground">
