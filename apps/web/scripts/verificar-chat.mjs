@@ -14,7 +14,12 @@ import {
   limitesChat,
 } from '../lib/chat-leccion.ts'
 
+import { debeMostrarPista } from '../lib/conversacion-ayuda.ts'
 import { esquemaRespuestaConversacionIa } from '../lib/ia/esquemas.ts'
+import {
+  ORDEN_PROVEEDORES_CONVERSACION,
+  TIMEOUTS_PROVEEDORES_CONVERSACION,
+} from '../lib/ia/proveedores.ts'
 import { promptChat, promptChatEvaluacion, promptConversacion } from '../lib/ia/prompts.ts'
 
 let fallos = 0
@@ -265,8 +270,12 @@ comprobar(
   'el prompt del chat pide como máximo una pregunta por turno',
 )
 comprobar(
-  promptChatA1.sistema.includes('2 o 3'),
-  'el prompt del chat pide 2 o 3 sugerencias de respuesta',
+  promptChatA1.sistema.includes('pista'),
+  'el prompt del chat pide una pista breve en español',
+)
+comprobar(
+  promptChatA1.sistema.includes('no traigas temas de otras unidades'),
+  'el prompt del chat limita la conversación a la lección y su unidad',
 )
 comprobar(
   promptChatA1.sistema.includes('palabra o una frase muy corta'),
@@ -317,43 +326,58 @@ const respuestaVieja = esquemaRespuestaConversacionIa.safeParse({
   traduccion: 'Hola',
 })
 
-comprobar(respuestaVieja.success, 'el esquema acepta una respuesta vieja sin sugerencias')
+comprobar(respuestaVieja.success, 'el esquema acepta una respuesta sin pista')
 
-const respuestaConSugerencias = esquemaRespuestaConversacionIa.safeParse({
+const respuestaConPista = esquemaRespuestaConversacionIa.safeParse({
   coreano: '안녕하세요',
   romanizacion: 'annyeonghaseyo',
   traduccion: 'Hola',
-  sugerencias: [
-    { coreano: '네, 맞아요', traduccion: 'Sí, es correcto' },
-    { coreano: '몰라요', traduccion: 'No sé' },
-  ],
+  pista: 'Prueba a saludar y preguntar cómo está.',
 })
 
 comprobar(
-  respuestaConSugerencias.success && respuestaConSugerencias.data.sugerencias?.length === 2,
-  'el esquema acepta dos sugerencias',
+  respuestaConPista.success &&
+    respuestaConPista.data.pista === 'Prueba a saludar y preguntar cómo está.',
+  'el esquema acepta una pista breve',
 )
 
-const demasiadasSugerencias = esquemaRespuestaConversacionIa.safeParse({
+const pistaDemasiadoLarga = esquemaRespuestaConversacionIa.safeParse({
   coreano: '안녕하세요',
   romanizacion: 'annyeonghaseyo',
   traduccion: 'Hola',
-  sugerencias: [1, 2, 3, 4].map((indice) => ({
-    coreano: `안녕${indice}`,
-    traduccion: `Hola ${indice}`,
-  })),
+  pista: 'a'.repeat(221),
 })
 
-comprobar(!demasiadasSugerencias.success, 'el esquema rechaza más de tres sugerencias')
+comprobar(!pistaDemasiadoLarga.success, 'el esquema rechaza una pista de más de 220 caracteres')
 
-const sugerenciaLarga = esquemaRespuestaConversacionIa.safeParse({
+const pistaVacia = esquemaRespuestaConversacionIa.safeParse({
   coreano: '안녕하세요',
   romanizacion: 'annyeonghaseyo',
   traduccion: 'Hola',
-  sugerencias: [{ coreano: '하'.repeat(121), traduccion: 'Larga' }],
+  pista: '',
 })
 
-comprobar(!sugerenciaLarga.success, 'el esquema rechaza una sugerencia de coreano demasiado larga')
+comprobar(
+  pistaVacia.success,
+  'el esquema acepta una pista vacía y la interfaz la trata como ausente',
+)
+
+comprobar(!debeMostrarPista(0), 'sin correcciones no se muestra la pista')
+comprobar(!debeMostrarPista(1), 'con una corrección todavía no se muestra la pista')
+comprobar(debeMostrarPista(2), 'con dos correcciones se muestra la pista')
+comprobar(debeMostrarPista(3), 'con tres correcciones se mantiene la pista')
+
+comprobar(
+  ORDEN_PROVEEDORES_CONVERSACION.join(',') === 'groq,gemini,nvidia,ling',
+  'la conversación prueba Groq primero y deja Gemini como respaldo',
+)
+comprobar(
+  TIMEOUTS_PROVEEDORES_CONVERSACION.groq === 8000 &&
+    TIMEOUTS_PROVEEDORES_CONVERSACION.gemini === 12000 &&
+    TIMEOUTS_PROVEEDORES_CONVERSACION.nvidia === 6000 &&
+    TIMEOUTS_PROVEEDORES_CONVERSACION.ling === 10000,
+  'la conversación usa los márgenes por proveedor definidos',
+)
 
 const sistemaConversacionA0 = promptConversacion({
   nivel: 'A0',

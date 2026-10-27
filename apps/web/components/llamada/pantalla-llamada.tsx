@@ -79,7 +79,7 @@ export function BotonAltavozLlamada({
   return (
     <Button
       type="button"
-      variant={altavoz ? 'outline' : 'default'}
+      variant={altavoz ? 'default' : 'outline'}
       disabled={deshabilitado}
       aria-pressed={altavoz}
       aria-label={altavoz ? 'Apagar altavoz' : 'Encender altavoz'}
@@ -347,7 +347,7 @@ export function ControlesLlamada({
       </Button>
       <Button
         type="button"
-        variant={altavoz ? 'outline' : 'default'}
+        variant={altavoz ? 'default' : 'outline'}
         disabled={deshabilitado}
         aria-pressed={altavoz}
         aria-label={altavoz ? 'Apagar altavoz' : 'Encender altavoz'}

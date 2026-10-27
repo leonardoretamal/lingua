@@ -1,27 +1,35 @@
-// Tono de llamada sintetizado con Web Audio API: dos timbres cortos y suaves
-// mientras se establece la conexion. No usa audio pregrabado ni dependencias.
+// Tono de llamada sintetizado con Web Audio API. Imita un timbre telefonico:
+// dos frecuencias simultaneas con una modulacion de amplitud, seguidas de
+// silencio, repetido un par de veces. Sin audio pregrabado ni dependencias.
 
 export interface PatronTonoLlamada {
   frecuencias: readonly [number, number]
-  duracionMs: number
-  pausaMs: number
+  duracionTimbreMs: number
+  silencioMs: number
+  repeticiones: number
+  modulacionHz: number
 }
 
 const PATRON: PatronTonoLlamada = {
   frecuencias: [440, 480],
-  duracionMs: 350,
-  pausaMs: 200,
+  duracionTimbreMs: 1200,
+  silencioMs: 2000,
+  repeticiones: 2,
+  modulacionHz: 20,
 }
 
 const VOLUMEN = 0.04
+const PROFUNDIDAD_MODULACION = 0.01
 const RAMPA_S = 0.02
 const RETRASO_INICIAL_S = 0.05
 
 export function patronTonoLlamada(): PatronTonoLlamada {
   return {
     frecuencias: [PATRON.frecuencias[0], PATRON.frecuencias[1]],
-    duracionMs: PATRON.duracionMs,
-    pausaMs: PATRON.pausaMs,
+    duracionTimbreMs: PATRON.duracionTimbreMs,
+    silencioMs: PATRON.silencioMs,
+    repeticiones: PATRON.repeticiones,
+    modulacionHz: PATRON.modulacionHz,
   }
 }
 
@@ -65,28 +73,45 @@ export function reproducirTonoLlamada(habilitado: boolean): () => void {
   }
 
   function programar() {
+    const duracion = patron.duracionTimbreMs / 1000
+    const silencio = patron.silencioMs / 1000
     const inicio = contexto.currentTime + RETRASO_INICIAL_S
-    const duracion = patron.duracionMs / 1000
-    const pausa = patron.pausaMs / 1000
 
-    patron.frecuencias.forEach((frecuencia, indice) => {
-      const comienzo = inicio + indice * (duracion + pausa)
+    for (let repeticion = 0; repeticion < patron.repeticiones; repeticion += 1) {
+      const comienzo = inicio + repeticion * (duracion + silencio)
       const fin = comienzo + duracion
-      const oscilador = contexto.createOscillator()
       const ganancia = contexto.createGain()
 
-      oscilador.type = 'sine'
-      oscilador.frequency.setValueAtTime(frecuencia, comienzo)
       ganancia.gain.setValueAtTime(0, comienzo)
       ganancia.gain.linearRampToValueAtTime(VOLUMEN, comienzo + RAMPA_S)
       ganancia.gain.setValueAtTime(VOLUMEN, fin - RAMPA_S)
       ganancia.gain.linearRampToValueAtTime(0, fin)
-      oscilador.connect(ganancia)
       ganancia.connect(contexto.destination)
-      oscilador.start(comienzo)
-      oscilador.stop(fin)
-      osciladores.push(oscilador)
-    })
+
+      // La modulacion de amplitud da el caracter de timbre telefonico.
+      const modulador = contexto.createOscillator()
+      const profundidad = contexto.createGain()
+
+      modulador.type = 'sine'
+      modulador.frequency.setValueAtTime(patron.modulacionHz, comienzo)
+      profundidad.gain.setValueAtTime(PROFUNDIDAD_MODULACION, comienzo)
+      modulador.connect(profundidad)
+      profundidad.connect(ganancia.gain)
+      modulador.start(comienzo)
+      modulador.stop(fin)
+      osciladores.push(modulador)
+
+      for (const frecuencia of patron.frecuencias) {
+        const oscilador = contexto.createOscillator()
+
+        oscilador.type = 'sine'
+        oscilador.frequency.setValueAtTime(frecuencia, comienzo)
+        oscilador.connect(ganancia)
+        oscilador.start(comienzo)
+        oscilador.stop(fin)
+        osciladores.push(oscilador)
+      }
+    }
   }
 
   // Programar no depende de que el contexto este activo: si el navegador lo

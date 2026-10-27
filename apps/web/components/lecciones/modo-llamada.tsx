@@ -1,11 +1,6 @@
 'use client'
 
-import type {
-  MensajeConversacion,
-  MetadataProveedorIa,
-  ResultadoLlamadaIa,
-  SugerenciaConversacion,
-} from '@lingua/types'
+import type { MensajeConversacion, MetadataProveedorIa, ResultadoLlamadaIa } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
@@ -31,6 +26,7 @@ import {
   useTemporizadorLlamada,
 } from '@/components/llamada/pantalla-llamada'
 import { useTranscripcion } from '@/hooks/use-transcripcion'
+import { debeMostrarPista } from '@/lib/conversacion-ayuda'
 import { evaluarLlamada, iniciarLlamada, responderLlamada } from '@/lib/ia/cliente'
 import type { LeccionCompleta } from '@/lib/lecciones'
 import {
@@ -48,7 +44,7 @@ import { reproducirTonoLlamada } from '@/lib/tono-llamada'
 interface MensajeVista extends MensajeConversacion {
   id: string
   correccion?: string
-  sugerencias?: SugerenciaConversacion[]
+  pista?: string
 }
 
 interface PropsModoLlamada {
@@ -73,7 +69,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const [silenciado, setSilenciado] = useState(false)
   const [altavoz, setAltavoz] = useState(true)
   const [errorMicrofono, setErrorMicrofono] = useState(false)
-  const [mostrarTexto, setMostrarTexto] = useState(false)
   const [cancelada, setCancelada] = useState(false)
   const cierreAutomaticoRef = useRef(false)
   const { estado, iniciar, cancelar } = useTranscripcion({
@@ -95,14 +90,12 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const enLlamada = !iniciando && !errorInicio && !cancelada && mensajes.length > 0 && !veredicto
   const segundos = useTemporizadorLlamada(enLlamada)
   const ultimoIa = [...mensajes].reverse().find((mensaje) => mensaje.rol === 'asistente') ?? null
-  const sugerenciasUltimo = ultimoIa?.sugerencias ?? []
-  // Si el proveedor no devuelve sugerencias, las frases conocidas sirven de
-  // respaldo sin traduccion.
-  const sugerencias: SugerenciaConversacion[] =
-    sugerenciasUltimo.length > 0
-      ? sugerenciasUltimo.slice(0, 3)
-      : (contexto.frases ?? []).slice(0, 3).map((coreano) => ({ coreano, traduccion: '' }))
-  const mostrarSugerencias = !veredicto && !topeAlcanzado && !cancelada && sugerencias.length > 0
+  const correcciones = mensajes.filter(
+    (mensaje) => mensaje.rol === 'asistente' && (mensaje.correccion ?? '').trim().length > 0,
+  ).length
+  const pista = debeMostrarPista(correcciones) && ultimoIa?.pista ? ultimoIa.pista : null
+  const deQueHablar =
+    contexto.situacion?.trim() || contexto.tema.trim() || contexto.objetivo?.trim() || ''
   const fase: FaseLlamada = hablando
     ? 'hablando'
     : enviando || transcribiendo
@@ -239,14 +232,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       window.speechSynthesis?.cancel()
     }
   }, [cancelar])
-
-  // Si el micrófono falla, la alternativa escrita queda a la vista sin que la
-  // persona tenga que abrir el panel.
-  useEffect(() => {
-    if (errorMicrofono) {
-      setMostrarTexto(true)
-    }
-  }, [errorMicrofono])
 
   async function enviar(textoDirecto?: string) {
     const limpio = (textoDirecto ?? texto).trim()
@@ -438,7 +423,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     setErrorGuardado(false)
     setErrorInicio(false)
     setErrorMicrofono(false)
-    setMostrarTexto(false)
     setCancelada(false)
     setIniciando(true)
 
@@ -554,6 +538,17 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
           {formatearDuracion(segundos)}
         </p>
       </div>
+      {deQueHablar || contexto.objetivo ? (
+        <div className="flex flex-col gap-1 rounded-xl border border-border bg-card px-4 py-3 text-left">
+          <p className="text-xs font-semibold text-muted-foreground">De qué hablar</p>
+          {deQueHablar ? <p className="text-sm break-words">{deQueHablar}</p> : null}
+          {contexto.objetivo ? (
+            <p className="text-xs text-muted-foreground break-words">
+              Objetivo: {contexto.objetivo}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       <div className="flex items-center justify-center gap-2">
         <Badge variant="periwinkle">
           {Math.min(intercambios, limites.max)} de {limites.max} mensajes
@@ -566,35 +561,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
         transcripcionPropia={transcripcionPropia}
         fase={fase}
       />
-      {mostrarSugerencias ? (
-        <div className="flex flex-col gap-2">
-          <p className="text-xs text-muted-foreground">Ideas para responder</p>
-          <div className="flex flex-wrap gap-2">
-            {sugerencias.map((sugerencia, indice) => (
-              <Button
-                key={`${sugerencia.coreano}-${indice}`}
-                type="button"
-                variant="outline"
-                disabled={evaluando || enviando}
-                className="h-auto min-h-11 max-w-full justify-start rounded-xl px-3 py-2 text-left whitespace-normal"
-                onClick={() => {
-                  setTexto(sugerencia.coreano)
-                  setMostrarTexto(true)
-                }}
-              >
-                <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className="font-sans text-sm font-medium">{sugerencia.coreano}</span>
-                  {sugerencia.traduccion ? (
-                    <span className="text-xs font-normal text-muted-foreground">
-                      {sugerencia.traduccion}
-                    </span>
-                  ) : null}
-                </span>
-              </Button>
-            ))}
-          </div>
-        </div>
-      ) : null}
+      {!veredicto && pista ? <p className="text-sm text-muted-foreground">Pista: {pista}</p> : null}
       {errorMicrofono && !veredicto ? (
         <ErrorMicrofonoLlamada onReintentar={reintentarMicrofono} />
       ) : null}
@@ -738,13 +705,9 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       {!veredicto ? (
         <>
           <PanelTranscripcion mensajes={mensajes} />
-          {errorMicrofono || mostrarTexto ? (
-            <details
-              open={mostrarTexto}
-              onToggle={(evento) => setMostrarTexto(evento.currentTarget.open)}
-              className="rounded-xl border border-border bg-card px-4 py-3"
-            >
-              <summary className="min-h-11 cursor-pointer text-sm font-medium">
+          {errorMicrofono ? (
+            <details className="rounded-xl border border-border bg-card px-4 py-3">
+              <summary className="cursor-pointer text-sm font-medium">
                 Alternativa sin micrófono: escribir en su lugar
               </summary>
               <form

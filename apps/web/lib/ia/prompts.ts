@@ -327,8 +327,8 @@ export function promptLlamadaLeccion(entrada: EntradaLlamadaLeccion): {
     'Si no entiendes lo que dijo la persona, pide una aclaración breve y amable en coreano simple antes de seguir; no inventes ni cambies de tema.',
     'Cuando la persona cometa un error, corrígelo con suavidad en el campo correccion, en español neutro.',
     'No repitas la corrección dentro de coreano; la corrección va solo en el campo correccion.',
-    'Incluye en sugerencias 2 o 3 ideas cortas y naturales, del nivel y del tema, que la persona podría decir en su siguiente turno.',
-    'Las sugerencias van como un arreglo de 2 o 3 objetos con las claves coreano y traduccion.',
+    'La conversación gira solo alrededor de esta lección y su unidad; no traigas temas de otras unidades ni de otros niveles.',
+    'Cuando la persona se trabe, incluye en pista una sola frase breve en español con una idea de qué puede decir; no des la frase en coreano ni la respuesta hecha. Si no hace falta, omite pista.',
     entrada.historial.length === 0
       ? 'El historial está vacío: abre la llamada con el escenario en una o dos frases y haz la primera pregunta.'
       : 'Ya hay historial: continúa la llamada.',
@@ -410,8 +410,8 @@ export function promptChat(entrada: EntradaChat): { sistema: string; usuario: st
     'No repitas la corrección dentro de coreano; la corrección va solo en el campo correccion.',
     'Si la persona responde con una palabra o una frase muy corta, acéptala, amplía en una frase y ofrece dos opciones concretas para continuar.',
     'No des discursos: el turno se lee en voz alta.',
-    'Incluye en sugerencias 2 o 3 ideas cortas y naturales, del nivel y del tema, que la persona podría decir en su siguiente turno.',
-    'Las sugerencias van como un arreglo de 2 o 3 objetos con las claves coreano y traduccion.',
+    'La conversación gira solo alrededor de esta lección y su unidad; no traigas temas de otras unidades ni de otros niveles.',
+    'Cuando la persona se trabe, incluye en pista una sola frase breve en español con una idea de qué puede decir; no des la frase en coreano ni la respuesta hecha. Si no hace falta, omite pista.',
     entrada.historial.length === 0
       ? 'El historial está vacío: presenta el escenario en una o dos frases y haz la primera pregunta.'
       : 'Ya hay historial: continúa la conversación.',

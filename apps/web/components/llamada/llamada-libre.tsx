@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { useCallback, useRef, useState } from 'react'
 
 import { EjercicioLlamada } from '@/components/lecciones/ejercicio-llamada'
+import { limitesLlamada } from '@/lib/llamada-leccion'
 
 interface PropsLlamadaLibre {
   contexto: ContextoLlamada
@@ -31,7 +32,7 @@ function construirPayload(contexto: ContextoLlamada): PayloadLlamada {
           romanizacion: 'Annyeonghaseyo! Oneul mwo haesseoyo?',
           traduccion: '¡Hola! ¿Qué hiciste hoy?',
         },
-    minimoIntercambios: 5,
+    minimoIntercambios: limitesLlamada(contexto.nivelCefr).min,
   }
 }
 

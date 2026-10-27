@@ -23,6 +23,7 @@ import {
   esVozCoreana,
   registrarIntentoVoz,
 } from '../lib/llamada-sesion.ts'
+import { esquemaSolicitudConversacion } from '../lib/ia/esquemas.ts'
 import { promptLlamada, promptLlamadaEvaluacion, promptLlamadaLeccion } from '../lib/ia/prompts.ts'
 import { patronTonoLlamada, reproducirTonoLlamada } from '../lib/tono-llamada.ts'
 
@@ -351,8 +352,12 @@ comprobar(
   'el prompt de la llamada pide como máximo una pregunta por turno',
 )
 comprobar(
-  promptLlamadaA1.sistema.includes('2 o 3'),
-  'el prompt de la llamada pide 2 o 3 sugerencias de respuesta',
+  promptLlamadaA1.sistema.includes('pista'),
+  'el prompt de la llamada pide una pista breve en español',
+)
+comprobar(
+  promptLlamadaA1.sistema.includes('no traigas temas de otras unidades'),
+  'el prompt de la llamada limita la conversación a la lección y su unidad',
 )
 comprobar(
   promptLlamadaA1.sistema.includes('palabra o una frase muy corta'),
@@ -482,7 +487,7 @@ const patron = patronTonoLlamada()
 
 comprobar(
   Array.isArray(patron.frecuencias) && patron.frecuencias.length === 2,
-  'el tono de llamada tiene dos timbres',
+  'el tono de llamada tiene dos frecuencias simultáneas',
 )
 comprobar(
   patron.frecuencias.every(
@@ -491,14 +496,25 @@ comprobar(
   'las frecuencias del tono están en el rango audible',
 )
 comprobar(
-  patron.frecuencias[0] !== patron.frecuencias[1],
-  'los dos timbres usan frecuencias distintas',
+  patron.frecuencias[0] === 440 && patron.frecuencias[1] === 480,
+  'el timbre usa las frecuencias telefónicas 440 y 480',
 )
 comprobar(
-  patron.duracionMs > 0 && patron.duracionMs <= 2000,
-  'la duración de cada timbre es válida',
+  patron.duracionTimbreMs >= 1000 && patron.duracionTimbreMs <= 1500,
+  'cada timbre dura alrededor de 1,2 segundos',
 )
-comprobar(patron.pausaMs >= 0 && patron.pausaMs <= 2000, 'la pausa entre timbres es válida')
+comprobar(
+  patron.silencioMs >= 1500 && patron.silencioMs <= 2500,
+  'el silencio entre timbres dura alrededor de 2 segundos',
+)
+comprobar(
+  patron.repeticiones >= 2 && patron.repeticiones <= 3,
+  'el ciclo se repite dos o tres veces',
+)
+comprobar(
+  patron.modulacionHz >= 15 && patron.modulacionHz <= 25,
+  'el timbre lleva una modulación de amplitud de unos 20 Hz',
+)
 comprobar(patronTonoLlamada().frecuencias[0] === 440, 'el patrón no comparte estado entre llamadas')
 comprobar(typeof globalThis.window === 'undefined', 'el helper se importa sin window en Node')
 
@@ -518,6 +534,52 @@ comprobar(!lanzoAlDetener, 'detener el tono deshabilitado no lanza y es idempote
 comprobar(
   typeof reproducirTonoLlamada(true) === 'function',
   'sin navegador el tono habilitado devuelve una función sin lanzar',
+)
+
+function gruposPasados(cantidad) {
+  return Array.from({ length: cantidad }, (_, indice) => ({
+    nivelCefr: 'A1',
+    unidadTitulo: `Unidad ${indice + 1}`,
+    temas: ['Tema visto'],
+  }))
+}
+
+const solicitudConTreceGrupos = esquemaSolicitudConversacion.safeParse({
+  historial: [{ rol: 'usuario', coreano: '안녕하세요' }],
+  nivel: 'A2',
+  tema: 'Saludos',
+  contexto: {
+    cursoTitulo: 'Coreano',
+    nivelCefr: 'A2',
+    unidadTitulo: 'Mi rutina',
+    leccionTitulo: 'Mi día',
+    temas: ['Mi rutina'],
+    temasPasados: gruposPasados(13),
+  },
+})
+
+comprobar(
+  solicitudConTreceGrupos.success,
+  'el contexto de la llamada libre acepta trece grupos de temas pasados',
+)
+
+const solicitudConSesentaYUnGrupos = esquemaSolicitudConversacion.safeParse({
+  historial: [{ rol: 'usuario', coreano: '안녕하세요' }],
+  nivel: 'A2',
+  tema: 'Saludos',
+  contexto: {
+    cursoTitulo: 'Coreano',
+    nivelCefr: 'A2',
+    unidadTitulo: 'Mi rutina',
+    leccionTitulo: 'Mi día',
+    temas: ['Mi rutina'],
+    temasPasados: gruposPasados(61),
+  },
+})
+
+comprobar(
+  !solicitudConSesentaYUnGrupos.success,
+  'el contexto de la llamada libre rechaza más de sesenta grupos pasados',
 )
 
 if (fallos > 0) {

@@ -19,6 +19,22 @@ export const MODELOS_IA: Record<ProveedorIA, string> = {
 
 export const ORDEN_PROVEEDORES_IA: ProveedorIA[] = ['nvidia', 'gemini', 'groq', 'ling']
 
+// Conversacion (chat, llamada y converse): Groq primero por latencia, Gemini
+// con margen acotado y NVIDIA al final para no quedarse esperando.
+export const ORDEN_PROVEEDORES_CONVERSACION: ProveedorIA[] = ['groq', 'gemini', 'nvidia', 'ling']
+
+export const TIMEOUTS_PROVEEDORES_CONVERSACION: Partial<Record<ProveedorIA, number>> = {
+  groq: 8000,
+  gemini: 12000,
+  nvidia: 6000,
+  ling: 10000,
+}
+
+export const CASCADA_CONVERSACION = {
+  proveedores: ORDEN_PROVEEDORES_CONVERSACION,
+  timeoutPorProveedor: TIMEOUTS_PROVEEDORES_CONVERSACION,
+}
+
 const VARIABLE_POR_PROVEEDOR: Record<ProveedorIA, VariableIa> = {
   nvidia: 'NVIDIA_API_KEY',
   gemini: 'GOOGLE_AI_API_KEY',

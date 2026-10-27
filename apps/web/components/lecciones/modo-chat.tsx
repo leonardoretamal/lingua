@@ -1,11 +1,6 @@
 'use client'
 
-import type {
-  MensajeConversacion,
-  MetadataProveedorIa,
-  ResultadoChatIa,
-  SugerenciaConversacion,
-} from '@lingua/types'
+import type { MensajeConversacion, MetadataProveedorIa, ResultadoChatIa } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
@@ -25,6 +20,7 @@ import {
   historialParaChat,
   limitesChat,
 } from '@/lib/chat-leccion'
+import { debeMostrarPista } from '@/lib/conversacion-ayuda'
 import { evaluarChat, iniciarChat, responderChat } from '@/lib/ia/cliente'
 import type { LeccionCompleta } from '@/lib/lecciones'
 import { guardarProgresoChat } from '@/lib/progreso-cliente'
@@ -33,7 +29,7 @@ import type { ResumenProgreso } from '@/lib/progreso-esquemas'
 interface MensajeVista extends MensajeConversacion {
   id: string
   correccion?: string
-  sugerencias?: SugerenciaConversacion[]
+  pista?: string
 }
 
 interface PropsModoChat {
@@ -62,13 +58,13 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
   const topeAlcanzado = intercambios >= limites.max
   const ultimoAsistente =
     [...mensajes].reverse().find((mensaje) => mensaje.rol === 'asistente') ?? null
-  // Si el proveedor no devuelve sugerencias, las frases conocidas sirven de
-  // respaldo sin traduccion.
-  const sugerencias: SugerenciaConversacion[] =
-    ultimoAsistente?.sugerencias && ultimoAsistente.sugerencias.length > 0
-      ? ultimoAsistente.sugerencias.slice(0, 3)
-      : (contexto.frases ?? []).slice(0, 3).map((coreano) => ({ coreano, traduccion: '' }))
-  const mostrarSugerencias = !veredicto && !topeAlcanzado && sugerencias.length > 0
+  const correcciones = mensajes.filter(
+    (mensaje) => mensaje.rol === 'asistente' && (mensaje.correccion ?? '').trim().length > 0,
+  ).length
+  const pista =
+    debeMostrarPista(correcciones) && ultimoAsistente?.pista ? ultimoAsistente.pista : null
+  const deQueHablar =
+    contexto.situacion?.trim() || contexto.tema?.trim() || contexto.objetivo?.trim() || ''
 
   useEffect(() => {
     let cancelado = false
@@ -285,6 +281,17 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
           lección.
         </p>
       </div>
+      {deQueHablar || contexto.objetivo ? (
+        <div className="flex flex-col gap-1 rounded-xl border border-border bg-card px-4 py-3 text-left">
+          <p className="text-xs font-semibold text-muted-foreground">De qué hablar</p>
+          {deQueHablar ? <p className="text-sm break-words">{deQueHablar}</p> : null}
+          {contexto.objetivo ? (
+            <p className="text-xs text-muted-foreground break-words">
+              Objetivo: {contexto.objetivo}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       <div className="flex items-center justify-center gap-2">
         <Badge variant="periwinkle">
           {Math.min(intercambios, limites.max)} de {limites.max} mensajes
@@ -331,6 +338,7 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
         ) : null}
         <div ref={finRef} />
       </div>
+      {!veredicto && pista ? <p className="text-sm text-muted-foreground">Pista: {pista}</p> : null}
       {veredicto ? (
         <div
           role="status"
@@ -420,63 +428,35 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
           {guardando ? <EstadoCarga titulo="Guardando tu progreso" /> : null}
         </div>
       ) : (
-        <div className="flex flex-col gap-2">
-          {mostrarSugerencias ? (
-            <div className="flex flex-col gap-2">
-              <p className="text-xs text-muted-foreground">Ideas para responder</p>
-              <div className="flex flex-wrap gap-2">
-                {sugerencias.map((sugerencia, indice) => (
-                  <Button
-                    key={`${sugerencia.coreano}-${indice}`}
-                    type="button"
-                    variant="outline"
-                    disabled={enviando || evaluando}
-                    className="h-auto min-h-11 max-w-full justify-start rounded-xl px-3 py-2 text-left whitespace-normal"
-                    onClick={() => setTexto(sugerencia.coreano)}
-                  >
-                    <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="font-sans text-sm font-medium">{sugerencia.coreano}</span>
-                      {sugerencia.traduccion ? (
-                        <span className="text-xs font-normal text-muted-foreground">
-                          {sugerencia.traduccion}
-                        </span>
-                      ) : null}
-                    </span>
-                  </Button>
-                ))}
-              </div>
-            </div>
-          ) : null}
-          <form
-            className="flex items-center gap-2"
-            onSubmit={(evento) => {
-              evento.preventDefault()
-              void enviar()
-            }}
+        <form
+          className="flex items-center gap-2"
+          onSubmit={(evento) => {
+            evento.preventDefault()
+            void enviar()
+          }}
+        >
+          <Input
+            value={texto}
+            disabled={enviando || evaluando || topeAlcanzado}
+            placeholder={
+              topeAlcanzado
+                ? `Ya tienes ${limites.max} mensajes. Pide tu veredicto.`
+                : 'Responde en coreano'
+            }
+            aria-label="Tu respuesta en coreano"
+            onChange={(evento) => setTexto(evento.target.value)}
+            className="h-11 rounded-full border-border/60 px-4"
+          />
+          <Button
+            type="submit"
+            size="icon"
+            disabled={enviando || evaluando || topeAlcanzado || texto.trim().length === 0}
+            aria-label="Enviar respuesta"
+            className="rounded-full"
           >
-            <Input
-              value={texto}
-              disabled={enviando || evaluando || topeAlcanzado}
-              placeholder={
-                topeAlcanzado
-                  ? `Ya tienes ${limites.max} mensajes. Pide tu veredicto.`
-                  : 'Responde en coreano'
-              }
-              aria-label="Tu respuesta en coreano"
-              onChange={(evento) => setTexto(evento.target.value)}
-              className="h-11 rounded-full border-border/60 px-4"
-            />
-            <Button
-              type="submit"
-              size="icon"
-              disabled={enviando || evaluando || topeAlcanzado || texto.trim().length === 0}
-              aria-label="Enviar respuesta"
-              className="rounded-full"
-            >
-              <SendIcon />
-            </Button>
-          </form>
-        </div>
+            <SendIcon />
+          </Button>
+        </form>
       )}
       {!veredicto ? (
         <div className="flex flex-col items-center gap-2">

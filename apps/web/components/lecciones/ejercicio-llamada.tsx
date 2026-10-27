@@ -35,11 +35,7 @@ import {
 import { useTranscripcion } from '@/hooks/use-transcripcion'
 import { solicitarConversacion } from '@/lib/ia/cliente'
 import type { FaseLlamada } from '@/lib/llamada-fase'
-import {
-  MAX_INTERCAMBIOS_LLAMADA,
-  MIN_INTERCAMBIOS_LLAMADA,
-  textoTranscripcionLlamada,
-} from '@/lib/llamada-leccion'
+import { limitesLlamada, textoTranscripcionLlamada } from '@/lib/llamada-leccion'
 import {
   RESPALDO_LOCUCION_LLAMADA_MS,
   debeAbrirMicrofono,
@@ -112,9 +108,10 @@ export function EjercicioLlamada({
   const habladosRef = useRef<Set<string>>(new Set())
 
   const intercambios = mensajes.filter((mensaje) => mensaje.rol === 'usuario').length
-  const minimo = Math.max(payload.minimoIntercambios ?? MIN_INTERCAMBIOS_LLAMADA, 1)
+  const limites = limitesLlamada(nivel)
+  const minimo = Math.max(payload.minimoIntercambios ?? limites.min, 1)
   const puedeTerminar = intercambios >= minimo
-  const topeAlcanzado = intercambios >= MAX_INTERCAMBIOS_LLAMADA
+  const topeAlcanzado = intercambios >= limites.max
   const grabando = estado === 'grabando'
   const transcribiendo = estado === 'transcribiendo'
   const segundos = useTemporizadorLlamada(iniciada && !terminada && !cancelada)

@@ -2,8 +2,8 @@ import type { ContextoLlamada, NivelCEFR, TemaPasadoLlamada } from '@lingua/type
 
 import { obtenerMapaNiveles, type NivelMapa } from './panel'
 
-const MAX_GRUPOS_PASADOS = 12
-const MAX_TEMAS_POR_GRUPO = 5
+const MAX_GRUPOS_PASADOS = 60
+const MAX_TEMAS_POR_GRUPO = 6
 
 // Construye el contexto que la IA del modo llamada necesita: en que curso,
 // unidad y leccion va la persona, con los temas vistos en esa unidad y lo ya
@@ -50,8 +50,8 @@ export async function obtenerContextoLlamada(usuarioId: string): Promise<Context
   const vistas = unidad.lecciones.filter(
     (leccion) => leccion.estado === 'completada' || leccion.estado === 'actual',
   )
-  const base = vistas.length > 0 ? vistas : unidad.lecciones.slice(0, 5)
-  const temas = base.slice(-5).map((leccion) => leccion.titulo)
+  const base = vistas.length > 0 ? vistas : unidad.lecciones.slice(0, 8)
+  const temas = base.slice(-8).map((leccion) => leccion.titulo)
 
   const temasPasados = recolectarPasado(niveles, nivel.nivelCefr, unidad.orden)
 
