@@ -19,11 +19,11 @@
             "tema": "Un cambio de planes por el clima",
             "situacion": "Un amigo te llama porque el clima cambió y quiere cambiar el plan del fin de semana.",
             "apertura": {
-              "coreano": "여보세요? 내일 비가 온대요. 계획을 바꿀까요?",
-              "romanizacion": "yeoboseyo? naeil biga ondaeyo. gyehoekeul bakkulkka yo?",
-              "traduccion": "¿Hola? Dicen que mañana llueve. ¿Cambiamos el plan?"
+              "coreano": "여보세요? 내일 비가 오겠어요. 계획을 바꿀까요?",
+              "romanizacion": "yeoboseyo? naeil biga ogesseoyo. gyehoekeul bakkulkkayo?",
+              "traduccion": "¿Hola? Mañana probablemente llueva. ¿Cambiamos el plan?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 4
           }
         }
       ]

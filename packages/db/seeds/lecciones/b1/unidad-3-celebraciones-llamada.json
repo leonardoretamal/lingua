@@ -19,11 +19,11 @@
             "tema": "El aniversario de los abuelos",
             "situacion": "Tu madre te llama para recordarte el aniversario de tus abuelos y organizar una visita.",
             "apertura": {
-              "coreano": "여보세요? 다음 주 할머니 기념일 기억해요?",
-              "romanizacion": "yeoboseyo? daeum ju halmeoni ginyeomil gieokhaeyo?",
-              "traduccion": "¿Hola? ¿Recuerdas el aniversario de la abuela la próxima semana?"
+              "coreano": "여보세요? 다음 주 할머니와 할아버지 기념일 기억해요?",
+              "romanizacion": "yeoboseyo? daeum ju halmeoniwa harabeoji ginyeomil gieokhaeyo?",
+              "traduccion": "¿Hola? ¿Recuerdas el aniversario de los abuelos la próxima semana?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 4
           }
         }
       ]

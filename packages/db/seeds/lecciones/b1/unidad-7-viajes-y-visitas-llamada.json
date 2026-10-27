@@ -19,11 +19,11 @@
             "tema": "Confirmar la visita al museo",
             "situacion": "Un guía turístico te llama para confirmar el horario y las reglas de la visita al museo.",
             "apertura": {
-              "coreano": "안녕하세요, 내일 박물관 방문 일정을 확인하려고 전화드렸어요.",
-              "romanizacion": "annyeonghaseyo, naeil bangmulgwan bangmun iljeongeul hwagin-haryeogo jeonhwa-deuryeosseoyo.",
-              "traduccion": "Hola, llamo para confirmar el itinerario de la visita al museo de mañana."
+              "coreano": "안녕하세요, 내일 박물관 방문 일정을 확인하려고 전화드렸어요. 몇 시에 만나기로 했죠?",
+              "romanizacion": "annyeonghaseyo, naeil bangmulgwan bangmun iljeongeul hwagin-haryeogo jeonhwa-deuryeosseoyo. myeot sie mannagiro haetjyo?",
+              "traduccion": "Hola, llamo para confirmar el itinerario de la visita al museo de mañana. ¿A qué hora habíamos quedado?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 4
           }
         }
       ]

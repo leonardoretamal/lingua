@@ -19,11 +19,11 @@
             "tema": "Planear un viaje juntos",
             "situacion": "Dos amigas hablan de la duración, el lugar y el presupuesto de sus próximas vacaciones.",
             "apertura": {
-              "coreano": "이번 휴가에 어디로 갈지 같이 정해요.",
-              "romanizacion": "ibeon hyugae eodiro galji gachi jeonghaeyo.",
-              "traduccion": "Decidamos juntos adónde ir en estas vacaciones."
+              "coreano": "이번 휴가에 어디로 갈지 같이 정할까요?",
+              "romanizacion": "ibeon hyugae eodiro galji gachi jeonghalkkayo?",
+              "traduccion": "¿Decidimos juntos adónde ir en estas vacaciones?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 4
           }
         }
       ]
