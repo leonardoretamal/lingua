@@ -4,7 +4,7 @@
   "lecciones": [
     {
       "slug": "casa-y-tareas-llamada",
-      "titulo": "Llamada: Ayuda con la mudanza",
+      "titulo": "Llamada: Ayuda con la limpieza",
       "dificultad": 3,
       "orden": 4,
       "tipo": "llamada",
@@ -23,7 +23,7 @@
               "romanizacion": "yeoboseyo. oneul jip cheongso reul dowajul su isseoyo?",
               "traduccion": "¿Aló? ¿Puedes ayudarme a limpiar la casa hoy?"
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 3
           }
         }
       ]

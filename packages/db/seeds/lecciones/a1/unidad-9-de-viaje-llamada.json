@@ -18,11 +18,11 @@
             "tema": "Reservar un hotel",
             "situacion": "Llamas a un hotel para preguntar por una habitación.",
             "apertura": {
-              "coreano": "여보세요? 무엇을 도와드릴까요?",
-              "romanizacion": "yeoboseyo? mueoseul dowadeurilkkayo?",
-              "traduccion": "¿Diga? ¿En qué puedo ayudarle?"
+              "coreano": "여보세요. 호텔입니다.",
+              "romanizacion": "yeoboseyo. hotelimnida.",
+              "traduccion": "¿Diga? Es el hotel."
             },
-            "minimoIntercambios": 5
+            "minimoIntercambios": 3
           },
           "orden": 1
         }
