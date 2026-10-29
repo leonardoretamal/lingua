@@ -7,7 +7,9 @@ import {
   convertirAWav,
   iniciarGrabacion,
   iniciarReconocimientoNavegador,
+  normalizarTranscripcion,
   type GrabacionEnCurso,
+  type OpcionesGrabacion,
   type ReconocimientoEnCurso,
 } from '@/lib/ia/audio'
 import { transcribirAudio } from '@/lib/ia/cliente'
@@ -16,6 +18,7 @@ export type EstadoTranscripcion = 'inactivo' | 'grabando' | 'transcribiendo'
 
 export interface OpcionesTranscripcion {
   onAutoDetener?: (texto: string | null) => void
+  onSinHabla?: () => void
   silencioMs?: number
 }
 
@@ -23,9 +26,12 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
   const [estado, setEstado] = useState<EstadoTranscripcion>('inactivo')
   const grabacionRef = useRef<GrabacionEnCurso | null>(null)
   const reconocimientoRef = useRef<ReconocimientoEnCurso | null>(null)
+  const iniciandoRef = useRef(false)
   const montadoRef = useRef(true)
   const autoDetenerRef = useRef(opciones.onAutoDetener)
   autoDetenerRef.current = opciones.onAutoDetener
+  const sinHablaRef = useRef(opciones.onSinHabla)
+  sinHablaRef.current = opciones.onSinHabla
   const silencioRef = useRef(opciones.silencioMs)
   silencioRef.current = opciones.silencioMs
   const detenerRef = useRef<() => Promise<string | null>>(async () => null)
@@ -36,46 +42,29 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
     return () => {
       montadoRef.current = false
       grabacionRef.current?.cancelar()
+      grabacionRef.current = null
       reconocimientoRef.current?.detener()
+      reconocimientoRef.current = null
     }
   }, [])
 
-  const iniciar = useCallback(async (): Promise<boolean> => {
-    if (grabacionRef.current) {
-      return true
+  const manejarSinHabla = useCallback(() => {
+    grabacionRef.current = null
+
+    if (montadoRef.current) {
+      setEstado('inactivo')
     }
 
-    try {
-      const conSilencio =
-        silencioRef.current === undefined ? {} : { silencioMs: silencioRef.current }
-      grabacionRef.current = await iniciarGrabacion(
-        autoDetenerRef.current
-          ? {
-              ...conSilencio,
-              onSilencio: () => {
-                void detenerRef.current().then((texto) => autoDetenerRef.current?.(texto))
-              },
-            }
-          : conSilencio,
-      )
-      setEstado('grabando')
-      return true
-    } catch (excepcion) {
-      toast.add({
-        title: 'No se pudo usar el micrófono',
-        description:
-          excepcion instanceof Error ? excepcion.message : 'Revisa los permisos del navegador.',
-        type: 'error',
-      })
-      return false
-    }
+    sinHablaRef.current?.()
+    autoDetenerRef.current?.(null)
   }, [])
 
   const transcribirConNavegador = useCallback(async (): Promise<string | null> => {
     try {
       const reconocimiento = iniciarReconocimientoNavegador()
       reconocimientoRef.current = reconocimiento
-      return await reconocimiento.promesa
+      const texto = normalizarTranscripcion(await reconocimiento.promesa)
+      return texto.length > 0 ? texto : null
     } catch (excepcion) {
       if (montadoRef.current) {
         toast.add({
@@ -90,6 +79,52 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
     }
   }, [])
 
+  const iniciar = useCallback(async (): Promise<boolean> => {
+    if (grabacionRef.current || iniciandoRef.current) {
+      return true
+    }
+
+    iniciandoRef.current = true
+
+    try {
+      const opcionesGrabacion: OpcionesGrabacion = {}
+
+      if (silencioRef.current !== undefined) {
+        opcionesGrabacion.silencioMs = silencioRef.current
+      }
+
+      if (autoDetenerRef.current) {
+        opcionesGrabacion.onSilencio = () => {
+          void detenerRef.current().then((texto) => autoDetenerRef.current?.(texto))
+        }
+      }
+
+      if (sinHablaRef.current || autoDetenerRef.current) {
+        opcionesGrabacion.onSinHabla = manejarSinHabla
+      }
+
+      grabacionRef.current = await iniciarGrabacion(opcionesGrabacion)
+
+      if (montadoRef.current) {
+        setEstado('grabando')
+      }
+
+      return true
+    } catch (excepcion) {
+      if (montadoRef.current) {
+        toast.add({
+          title: 'No se pudo usar el micrófono',
+          description:
+            excepcion instanceof Error ? excepcion.message : 'Revisa los permisos del navegador.',
+          type: 'error',
+        })
+      }
+      return false
+    } finally {
+      iniciandoRef.current = false
+    }
+  }, [manejarSinHabla])
+
   const detener = useCallback(async (): Promise<string | null> => {
     const grabacion = grabacionRef.current
 
@@ -103,16 +138,20 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
     try {
       blob = await grabacion.detener()
     } catch (excepcion) {
-      setEstado('inactivo')
-      toast.add({
-        title: 'No se pudo grabar el audio',
-        description: excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo.',
-        type: 'error',
-      })
+      if (montadoRef.current) {
+        setEstado('inactivo')
+        toast.add({
+          title: 'No se pudo grabar el audio',
+          description: excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo.',
+          type: 'error',
+        })
+      }
       return null
     }
 
-    setEstado('transcribiendo')
+    if (montadoRef.current) {
+      setEstado('transcribiendo')
+    }
 
     try {
       let archivo = blob
@@ -123,13 +162,13 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
         archivo = blob
       }
 
-      const texto = await transcribirAudio(archivo)
+      const texto = normalizarTranscripcion(await transcribirAudio(archivo))
 
       if (montadoRef.current) {
         setEstado('inactivo')
       }
 
-      return texto
+      return texto.length > 0 ? texto : null
     } catch {
       if (montadoRef.current) {
         toast.add({
@@ -139,13 +178,13 @@ export function useTranscripcion(opciones: OpcionesTranscripcion = {}) {
         })
       }
 
-      const texto = await transcribirConNavegador()
+      const texto = normalizarTranscripcion(await transcribirConNavegador())
 
       if (montadoRef.current) {
         setEstado('inactivo')
       }
 
-      return texto
+      return texto.length > 0 ? texto : null
     }
   }, [transcribirConNavegador])
 

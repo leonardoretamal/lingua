@@ -40,8 +40,8 @@ export interface MensajeConversacion {
 
 export interface RespuestaConversacion {
   coreano: string
-  romanizacion: string
-  traduccion: string
+  romanizacion?: string
+  traduccion?: string
   correccion?: string
   pista?: string
 }

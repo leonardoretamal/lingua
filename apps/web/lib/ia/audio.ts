@@ -4,9 +4,20 @@ const TIPOS_GRABACION = ['audio/ogg;codecs=opus', 'audio/webm;codecs=opus', 'aud
 const DURACION_MAXIMA_GRABACION_MS = 15000
 const DURACION_RECONOCIMIENTO_MS = 8000
 export const SILENCIO_AUTODETENCION_MS = 2500
+export const MAX_ESPERA_SIN_HABLA_MS = 7000
 const HABLA_MINIMA_MS = 400
+const CALIBRACION_RUIDO_MS = 400
 const UMBRAL_RUIDO = 0.02
+const FACTOR_UMBRAL_RUIDO = 2.5
 const INTERVALO_SONDEO_MS = 150
+const TASA_MUESTREO_WAV = 16000
+
+const RESTRICCIONES_AUDIO: MediaTrackConstraints = {
+  echoCancellation: true,
+  noiseSuppression: true,
+  autoGainControl: true,
+  channelCount: 1,
+}
 
 export interface GrabacionEnCurso {
   detener: () => Promise<Blob>
@@ -15,7 +26,35 @@ export interface GrabacionEnCurso {
 
 export interface OpcionesGrabacion {
   onSilencio?: () => void
+  onSinHabla?: () => void
   silencioMs?: number
+}
+
+function valorNoNegativo(valor: number): number {
+  return Number.isFinite(valor) && valor > 0 ? valor : 0
+}
+
+// El piso de ruido evita que el umbral fijo quede sordo en ambientes ruidosos
+// o demasiado sensible en una habitación silenciosa.
+export function calcularUmbralAdaptativo(piso: number, rmsBase: number): number {
+  const referencia = Math.max(valorNoNegativo(piso), valorNoNegativo(rmsBase))
+  return Math.max(UMBRAL_RUIDO, referencia * FACTOR_UMBRAL_RUIDO)
+}
+
+export function normalizarTranscripcion(texto: string | null | undefined): string {
+  if (typeof texto !== 'string') {
+    return ''
+  }
+
+  return texto.replace(/\s+/g, ' ').trim()
+}
+
+export function debeCortarPorSinHabla(
+  transcurridoMs: number,
+  hablo: boolean,
+  maxMs: number,
+): boolean {
+  return !hablo && transcurridoMs >= maxMs
 }
 
 export async function iniciarGrabacion(
@@ -25,7 +64,18 @@ export async function iniciarGrabacion(
     throw new Error('Tu navegador no permite grabar audio')
   }
 
-  const flujo = await navigator.mediaDevices.getUserMedia({ audio: true })
+  let flujo: MediaStream
+
+  try {
+    flujo = await navigator.mediaDevices.getUserMedia({ audio: RESTRICCIONES_AUDIO })
+  } catch (excepcion) {
+    if (!(excepcion instanceof Error) || excepcion.name !== 'OverconstrainedError') {
+      throw excepcion
+    }
+
+    flujo = await navigator.mediaDevices.getUserMedia({ audio: true })
+  }
+
   const tipo = TIPOS_GRABACION.find((candidato) => MediaRecorder.isTypeSupported(candidato))
   const grabadora = new MediaRecorder(flujo, tipo ? { mimeType: tipo } : undefined)
   const fragmentos: BlobPart[] = []
@@ -38,6 +88,31 @@ export async function iniciarGrabacion(
     rechazarDetencion = rechazar
   })
 
+  let temporizadorMaximo: ReturnType<typeof setTimeout> | null = null
+  let temporizadorSinHabla: ReturnType<typeof setTimeout> | null = null
+
+  const necesitaMonitor = Boolean(opciones.onSilencio || opciones.onSinHabla)
+  const monitor = necesitaMonitor
+    ? monitorearSilencio(flujo, {
+        onSilencio: opciones.onSilencio,
+        silencioMs: opciones.silencioMs,
+      })
+    : null
+
+  function limpiar() {
+    if (temporizadorMaximo !== null) {
+      clearTimeout(temporizadorMaximo)
+      temporizadorMaximo = null
+    }
+
+    if (temporizadorSinHabla !== null) {
+      clearTimeout(temporizadorSinHabla)
+      temporizadorSinHabla = null
+    }
+
+    monitor?.detener()
+  }
+
   grabadora.ondataavailable = (evento) => {
     if (evento.data.size > 0) {
       fragmentos.push(evento.data)
@@ -49,6 +124,8 @@ export async function iniciarGrabacion(
   }
 
   grabadora.onstop = () => {
+    limpiar()
+
     for (const pista of flujo.getTracks()) {
       pista.stop()
     }
@@ -56,25 +133,43 @@ export async function iniciarGrabacion(
     resolverDetencion?.(new Blob(fragmentos, tipo ? { type: tipo.split(';')[0] } : undefined))
   }
 
-  const silencio = opciones.onSilencio
-    ? monitorearSilencio(flujo, opciones.onSilencio, opciones.silencioMs)
-    : null
+  try {
+    grabadora.start(250)
+  } catch {
+    limpiar()
 
-  function limpiar() {
-    silencio?.detener()
+    for (const pista of flujo.getTracks()) {
+      pista.stop()
+    }
+
+    throw new Error('No se pudo iniciar la grabación')
   }
 
-  grabadora.start()
-
-  const temporizador = setTimeout(() => {
+  temporizadorMaximo = setTimeout(() => {
     if (grabadora.state !== 'inactive') {
       grabadora.stop()
     }
   }, DURACION_MAXIMA_GRABACION_MS)
 
+  if (monitor && opciones.onSinHabla) {
+    const inicio = Date.now()
+    const alVencer = opciones.onSinHabla
+
+    temporizadorSinHabla = setTimeout(() => {
+      if (!debeCortarPorSinHabla(Date.now() - inicio, monitor.hablo(), MAX_ESPERA_SIN_HABLA_MS)) {
+        return
+      }
+
+      if (grabadora.state !== 'inactive') {
+        grabadora.stop()
+      }
+
+      alVencer()
+    }, MAX_ESPERA_SIN_HABLA_MS)
+  }
+
   return {
     detener: async () => {
-      clearTimeout(temporizador)
       limpiar()
 
       if (grabadora.state !== 'inactive') {
@@ -84,7 +179,6 @@ export async function iniciarGrabacion(
       return promesaDetencion
     },
     cancelar: () => {
-      clearTimeout(temporizador)
       limpiar()
       grabadora.onstop = null
 
@@ -99,14 +193,19 @@ export async function iniciarGrabacion(
   }
 }
 
+interface OpcionesMonitorSilencio {
+  onSilencio?: () => void
+  silencioMs?: number
+}
+
 interface MonitorSilencio {
   detener: () => void
+  hablo: () => boolean
 }
 
 function monitorearSilencio(
   flujo: MediaStream,
-  onSilencio: () => void,
-  silencioMs: number = SILENCIO_AUTODETENCION_MS,
+  opciones: OpcionesMonitorSilencio,
 ): MonitorSilencio {
   const contexto = new AudioContext()
   const analizador = contexto.createAnalyser()
@@ -114,11 +213,31 @@ function monitorearSilencio(
   const fuente = contexto.createMediaStreamSource(flujo)
   fuente.connect(analizador)
   const datos = new Float32Array(analizador.fftSize)
+  const silencioMs = opciones.silencioMs ?? SILENCIO_AUTODETENCION_MS
 
+  const inicio = Date.now()
+  let piso = 0
+  let pisoBase = 0
+  let sumaCalibracion = 0
+  let muestrasCalibracion = 0
+  let calibrando = true
   let inicioHabla: number | null = null
   let ultimoSonido = Date.now()
   let disparado = false
   let detenido = false
+
+  const reanudar = () => {
+    void contexto.resume().catch(() => undefined)
+  }
+
+  reanudar()
+
+  if (contexto.state === 'suspended') {
+    // En móvil el AudioContext puede arrancar suspendido y devolver ceros
+    // hasta que hay un gesto del usuario.
+    window.addEventListener('pointerdown', reanudar)
+    window.addEventListener('touchstart', reanudar)
+  }
 
   const identificador = window.setInterval(() => {
     if (detenido || disparado) {
@@ -136,26 +255,49 @@ function monitorearSilencio(
     const rms = Math.sqrt(suma / datos.length)
     const ahora = Date.now()
 
-    if (rms > UMBRAL_RUIDO) {
+    if (calibrando) {
+      sumaCalibracion += rms
+      muestrasCalibracion += 1
+      piso = sumaCalibracion / muestrasCalibracion
+      pisoBase = piso
+
+      if (ahora - inicio < CALIBRACION_RUIDO_MS) {
+        return
+      }
+
+      calibrando = false
+      ultimoSonido = ahora
+    }
+
+    if (rms > calcularUmbralAdaptativo(piso, pisoBase)) {
       inicioHabla = inicioHabla ?? ahora
       ultimoSonido = ahora
       return
     }
 
+    piso = piso * 0.95 + rms * 0.05
+
     const hablo = inicioHabla !== null && ahora - inicioHabla >= HABLA_MINIMA_MS
 
-    if (hablo && ahora - ultimoSonido >= silencioMs) {
+    if (opciones.onSilencio && hablo && ahora - ultimoSonido >= silencioMs) {
       disparado = true
-      onSilencio()
+      opciones.onSilencio()
     }
   }, INTERVALO_SONDEO_MS)
 
   return {
+    hablo: () => inicioHabla !== null,
     detener: () => {
+      if (detenido) {
+        return
+      }
+
       detenido = true
       window.clearInterval(identificador)
+      window.removeEventListener('pointerdown', reanudar)
+      window.removeEventListener('touchstart', reanudar)
       fuente.disconnect()
-      void contexto.close()
+      void contexto.close().catch(() => undefined)
     },
   }
 }
@@ -211,14 +353,35 @@ function codificarWav(audio: AudioBuffer): ArrayBuffer {
 
 export async function convertirAWav(archivo: Blob): Promise<Blob> {
   const contexto = new AudioContext()
+  let audio: AudioBuffer | null = null
 
   try {
     const datos = await archivo.arrayBuffer()
-    const audio = await contexto.decodeAudioData(datos)
-    return new Blob([codificarWav(audio)], { type: 'audio/wav' })
+    audio = await contexto.decodeAudioData(datos)
+  } catch {
+    return archivo
   } finally {
-    await contexto.close()
+    await contexto.close().catch(() => undefined)
   }
+
+  if (!audio || audio.length === 0 || audio.duration <= 0) {
+    throw new Error('El audio grabado está vacío')
+  }
+
+  const muestras = Math.max(1, Math.ceil(audio.duration * TASA_MUESTREO_WAV))
+  const offline = new OfflineAudioContext(1, muestras, TASA_MUESTREO_WAV)
+  const fuente = offline.createBufferSource()
+  fuente.buffer = audio
+  fuente.connect(offline.destination)
+  fuente.start()
+
+  const renderizado = await offline.startRendering()
+
+  if (renderizado.length === 0) {
+    throw new Error('El audio grabado está vacío')
+  }
+
+  return new Blob([codificarWav(renderizado)], { type: 'audio/wav' })
 }
 
 export interface AlternativaVoz {
@@ -226,13 +389,13 @@ export interface AlternativaVoz {
 }
 
 interface ResultadoVoz {
-  0: AlternativaVoz
   length: number
+  [indice: number]: AlternativaVoz
 }
 
 interface ListaResultadosVoz {
-  0: ResultadoVoz
   length: number
+  [indice: number]: ResultadoVoz
 }
 
 interface EventoResultadoVoz {
@@ -246,6 +409,7 @@ interface ReconocimientoVoz {
   continuous: boolean
   onresult: ((evento: EventoResultadoVoz) => void) | null
   onerror: (() => void) | null
+  onnomatch: (() => void) | null
   onend: (() => void) | null
   start: () => void
   stop: () => void
@@ -263,6 +427,22 @@ declare global {
 export interface ReconocimientoEnCurso {
   promesa: Promise<string>
   detener: () => void
+}
+
+function primeraTranscripcion(resultado: ResultadoVoz | undefined): string {
+  if (!resultado) {
+    return ''
+  }
+
+  for (let indice = 0; indice < resultado.length; indice += 1) {
+    const texto = normalizarTranscripcion(resultado[indice]?.transcript)
+
+    if (texto.length > 0) {
+      return texto
+    }
+  }
+
+  return ''
 }
 
 export function iniciarReconocimientoNavegador(): ReconocimientoEnCurso {
@@ -291,19 +471,25 @@ export function iniciarReconocimientoNavegador(): ReconocimientoEnCurso {
 
     actual.lang = 'ko-KR'
     actual.interimResults = false
-    actual.maxAlternatives = 1
+    actual.maxAlternatives = 3
     actual.continuous = false
 
     actual.onresult = (evento) => {
       finalizado = true
       clearTimeout(temporizador)
-      const alternativa = evento.results[0]?.[0]
+      const texto = primeraTranscripcion(evento.results[0])
 
-      if (alternativa?.transcript) {
-        resolver(alternativa.transcript)
+      if (texto.length > 0) {
+        resolver(texto)
         return
       }
 
+      rechazar(new Error('No se escuchó ninguna frase'))
+    }
+
+    actual.onnomatch = () => {
+      finalizado = true
+      clearTimeout(temporizador)
       rechazar(new Error('No se escuchó ninguna frase'))
     }
 

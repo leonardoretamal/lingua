@@ -1,5 +1,5 @@
 import type { MetadataProveedorIa, ProveedorIA } from '@lingua/types'
-import type { LanguageModel } from 'ai'
+import { NoObjectGeneratedError, type LanguageModel } from 'ai'
 
 import { obtenerBaseDeDatos } from '../base-de-datos'
 import { registrar } from '../registro'
@@ -17,6 +17,8 @@ export interface OpcionesCascada<T> {
   resumen: Record<string, unknown>
   validar: (valor: unknown) => T
   ejecutar: (modelo: LanguageModel, signal: AbortSignal) => Promise<unknown>
+  // Se aplica al valor crudo antes de validar. Sin ella, la cascada no cambia.
+  normalizar?: (valor: unknown) => unknown
   // Opcionales: sin ellos se conserva el comportamiento por defecto de la
   // cascada (todos los proveedores configurados y 8 segundos por intento).
   timeoutMs?: number
@@ -45,6 +47,66 @@ function describirFallo(proveedor: string, excepcion: unknown): string {
   return `${proveedor}: ${primeraLinea}`
 }
 
+function normalizarBruto(
+  normalizar: ((valor: unknown) => unknown) | undefined,
+  bruto: unknown,
+): unknown {
+  return normalizar ? normalizar(bruto) : bruto
+}
+
+function textoCrudoDeObjetoNoGenerado(excepcion: unknown): string | null {
+  if (
+    NoObjectGeneratedError.isInstance(excepcion) &&
+    typeof excepcion.text === 'string' &&
+    excepcion.text.trim() !== ''
+  ) {
+    return excepcion.text
+  }
+
+  return null
+}
+
+type IntentoProveedor<T> = { ok: true; valor: T } | { ok: false; excepcion: unknown }
+
+function recuperarDeTextoCrudo<T>(opciones: OpcionesCascada<T>, excepcion: unknown): T | undefined {
+  if (!opciones.normalizar) {
+    return undefined
+  }
+
+  const textoCrudo = textoCrudoDeObjetoNoGenerado(excepcion)
+
+  if (textoCrudo === null) {
+    return undefined
+  }
+
+  try {
+    return opciones.validar(opciones.normalizar(textoCrudo))
+  } catch {
+    return undefined
+  }
+}
+
+async function intentarProveedor<T>(
+  opciones: OpcionesCascada<T>,
+  proveedor: ProveedorIA,
+): Promise<IntentoProveedor<T>> {
+  try {
+    const modelo = crearModeloIa(proveedor)
+    const timeoutProveedor =
+      opciones.timeoutPorProveedor?.[proveedor] ?? opciones.timeoutMs ?? TIMEOUT_PROVEEDOR_MS
+    const bruto = await opciones.ejecutar(modelo, AbortSignal.timeout(timeoutProveedor))
+    return { ok: true, valor: opciones.validar(normalizarBruto(opciones.normalizar, bruto)) }
+  } catch (excepcion) {
+    const recuperado = recuperarDeTextoCrudo(opciones, excepcion)
+
+    if (recuperado !== undefined) {
+      return { ok: true, valor: recuperado }
+    }
+
+    return { ok: false, excepcion }
+  }
+}
+
 export async function ejecutarCascada<T>(
   opciones: OpcionesCascada<T>,
 ): Promise<ResultadoCascada<T>> {
@@ -55,7 +117,7 @@ export async function ejecutarCascada<T>(
 
   if (enCache) {
     try {
-      const valor = opciones.validar(enCache.response)
+      const valor = opciones.validar(normalizarBruto(opciones.normalizar, enCache.response))
       const metadata: MetadataProveedorIa = {
         provider: enCache.provider,
         isFallback: enCache.isFallback,
@@ -94,42 +156,10 @@ export async function ejecutarCascada<T>(
   for (const proveedor of disponibles) {
     const esFallback = fallos.length > 0
     const inicio = Date.now()
+    const intento = await intentarProveedor(opciones, proveedor)
 
-    try {
-      const modelo = crearModeloIa(proveedor)
-      const timeoutProveedor =
-        opciones.timeoutPorProveedor?.[proveedor] ?? opciones.timeoutMs ?? TIMEOUT_PROVEEDOR_MS
-      const bruto = await opciones.ejecutar(modelo, AbortSignal.timeout(timeoutProveedor))
-      const valor = opciones.validar(bruto)
-      const latencyMs = Date.now() - inicio
-      const metadata: MetadataProveedorIa = {
-        provider: proveedor,
-        isFallback: esFallback,
-        fallbackReason: fallos.length > 0 ? fallos.join('; ') : undefined,
-        latencyMs,
-      }
-
-      await guardarCacheIa(baseDeDatos, {
-        clave,
-        endpoint: opciones.endpoint,
-        provider: proveedor,
-        isFallback: esFallback,
-        fallbackReason: metadata.fallbackReason,
-        response: valor,
-      })
-
-      await registrarLogIa({
-        userId: opciones.userId,
-        endpoint: opciones.endpoint,
-        metadata,
-        traceId,
-        request: opciones.resumen,
-        response: valor,
-      })
-
-      return { valor, metadata, traceId }
-    } catch (excepcion) {
-      const motivo = describirFallo(proveedor, excepcion)
+    if (!intento.ok) {
+      const motivo = describirFallo(proveedor, intento.excepcion)
       fallos.push(motivo)
 
       registrar('info', {
@@ -137,7 +167,36 @@ export async function ejecutarCascada<T>(
         traceId,
         datos: { endpoint: opciones.endpoint, proveedor, motivo },
       })
+      continue
     }
+
+    const latencyMs = Date.now() - inicio
+    const metadata: MetadataProveedorIa = {
+      provider: proveedor,
+      isFallback: esFallback,
+      fallbackReason: fallos.length > 0 ? fallos.join('; ') : undefined,
+      latencyMs,
+    }
+
+    await guardarCacheIa(baseDeDatos, {
+      clave,
+      endpoint: opciones.endpoint,
+      provider: proveedor,
+      isFallback: esFallback,
+      fallbackReason: metadata.fallbackReason,
+      response: intento.valor,
+    })
+
+    await registrarLogIa({
+      userId: opciones.userId,
+      endpoint: opciones.endpoint,
+      metadata,
+      traceId,
+      request: opciones.resumen,
+      response: intento.valor,
+    })
+
+    return { valor: intento.valor, metadata, traceId }
   }
 
   const metadata: MetadataProveedorIa = {

@@ -372,8 +372,8 @@ comprobar(
   'la conversación prueba Groq primero y deja Gemini como respaldo',
 )
 comprobar(
-  TIMEOUTS_PROVEEDORES_CONVERSACION.groq === 8000 &&
-    TIMEOUTS_PROVEEDORES_CONVERSACION.gemini === 12000 &&
+  TIMEOUTS_PROVEEDORES_CONVERSACION.groq === 10000 &&
+    TIMEOUTS_PROVEEDORES_CONVERSACION.gemini === 15000 &&
     TIMEOUTS_PROVEEDORES_CONVERSACION.nvidia === 6000 &&
     TIMEOUTS_PROVEEDORES_CONVERSACION.ling === 10000,
   'la conversación usa los márgenes por proveedor definidos',

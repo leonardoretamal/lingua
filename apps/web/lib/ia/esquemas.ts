@@ -258,8 +258,8 @@ export type SolicitudConversacion = z.infer<typeof esquemaSolicitudConversacion>
 
 export const esquemaRespuestaConversacionIa: z.ZodType<RespuestaConversacion> = z.object({
   coreano: z.string().min(1),
-  romanizacion: z.string().min(1),
-  traduccion: z.string().min(1),
+  romanizacion: z.string().max(1000).optional(),
+  traduccion: z.string().max(1000).optional(),
   correccion: z.string().optional(),
   pista: z.string().max(220).optional(),
 })
@@ -355,6 +355,8 @@ export const esquemaRespuestaConversacion = z.object({
 
 export const esquemaRespuestaTranscripcion = z.object({
   texto: z.string(),
+  latenciaMs: z.number().int().min(0).optional(),
+  proveedor: z.enum(['groq', 'cohere']).optional(),
 })
 
 export const esquemaRespuestaProbar = z.object({

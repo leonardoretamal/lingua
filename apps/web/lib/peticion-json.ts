@@ -2,6 +2,16 @@ import { z } from 'zod'
 
 const esquemaMensajeError = z.object({ error: z.string() })
 
+const TIEMPO_MAXIMO_MS = 45000
+
+function esCancelacion(excepcion: unknown): boolean {
+  if (typeof excepcion !== 'object' || excepcion === null || !('name' in excepcion)) {
+    return false
+  }
+
+  return excepcion.name === 'AbortError' || excepcion.name === 'TimeoutError'
+}
+
 export async function leerCuerpo(respuesta: Response): Promise<unknown> {
   try {
     return await respuesta.json()
@@ -16,11 +26,23 @@ export function mensajeDeError(datos: unknown): string | undefined {
 }
 
 export async function peticionJson(url: string, cuerpo: unknown): Promise<unknown> {
-  const respuesta = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(cuerpo),
-  })
+  let respuesta: Response
+
+  try {
+    respuesta = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cuerpo),
+      signal: AbortSignal.timeout(TIEMPO_MAXIMO_MS),
+    })
+  } catch (excepcion) {
+    if (esCancelacion(excepcion)) {
+      throw new Error('La solicitud tardó demasiado. Intenta de nuevo.')
+    }
+
+    throw excepcion
+  }
+
   const datos = await leerCuerpo(respuesta)
 
   if (!respuesta.ok) {

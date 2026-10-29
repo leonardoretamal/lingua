@@ -10,10 +10,13 @@ import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
 import { CircleCheckIcon, CircleXIcon } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import {
+  AvisoErrorTurno,
+  AvisoEscuchaLlamada,
+  AvisoSinVozCoreana,
   AvatarLlamada,
   BotonColgar,
   ControlesLlamada,
@@ -36,6 +39,12 @@ import {
   textoTranscripcionLlamada,
 } from '@/lib/llamada-leccion'
 import type { FaseLlamada } from '@/lib/llamada-fase'
+import {
+  RESPALDO_LOCUCION_LLAMADA_MS,
+  debeAbrirMicrofono,
+  elegirVozCoreanaDe,
+  registrarIntentoVoz,
+} from '@/lib/llamada-sesion'
 import { guardarProgresoLlamada } from '@/lib/progreso-cliente'
 import type { ResumenProgreso } from '@/lib/progreso-esquemas'
 import { reproducirTonoLlamada } from '@/lib/tono-llamada'
@@ -68,12 +77,26 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const [altavoz, setAltavoz] = useState(true)
   const [errorMicrofono, setErrorMicrofono] = useState(false)
   const [cancelada, setCancelada] = useState(false)
+  const [microfonoPausado, setMicrofonoPausado] = useState(false)
+  const [avisoVoz, setAvisoVoz] = useState<string | null>(null)
+  const [sinVozCoreana, setSinVozCoreana] = useState(false)
+  const [voces, setVoces] = useState<SpeechSynthesisVoice[]>([])
+  const [errorTurno, setErrorTurno] = useState<{
+    historial: MensajeConversacion[]
+    texto: string
+  } | null>(null)
+  const [errorEvaluacion, setErrorEvaluacion] = useState(false)
   const cierreAutomaticoRef = useRef(false)
   const activandoMicrofonoRef = useRef(false)
+  const hablandoRef = useRef(false)
+  const respaldoRef = useRef<number | null>(null)
+  const fallosVozRef = useRef(0)
   const { estado, iniciar, cancelar } = useTranscripcion({
     silencioMs: 1000,
     onAutoDetener: (texto) => {
-      if (texto) {
+      registrarResultadoVoz(texto)
+
+      if (texto && texto.trim().length > 0) {
         void enviar(texto)
       }
     },
@@ -95,21 +118,34 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const pista = debeMostrarPista(correcciones) && ultimoIa?.pista ? ultimoIa.pista : null
   const deQueHablar =
     contexto.situacion?.trim() || contexto.tema.trim() || contexto.objetivo?.trim() || ''
-  const fase: FaseLlamada = hablando
-    ? 'hablando'
-    : enviando || transcribiendo
-      ? 'pensando'
-      : 'escuchando'
-  const puedeEmpezarMicrofono =
-    enLlamada &&
-    !veredicto &&
-    !cancelada &&
-    !errorMicrofono &&
-    !hablando &&
-    !enviando &&
-    !grabando &&
-    !transcribiendo &&
-    !topeAlcanzado
+  const fase: FaseLlamada =
+    errorTurno || errorEvaluacion
+      ? 'error'
+      : hablando
+        ? 'hablando'
+        : enviando || transcribiendo
+          ? 'pensando'
+          : 'escuchando'
+
+  const finalizarLocucion = useCallback(() => {
+    if (respaldoRef.current !== null) {
+      window.clearTimeout(respaldoRef.current)
+      respaldoRef.current = null
+    }
+
+    hablandoRef.current = false
+    setHablando(false)
+  }, [])
+
+  function registrarResultadoVoz(textoReconocido: string | null) {
+    const resultado = registrarIntentoVoz(fallosVozRef.current, textoReconocido)
+    fallosVozRef.current = resultado.fallos
+    setAvisoVoz(resultado.aviso)
+
+    if (resultado.pausarMicrofono) {
+      setMicrofonoPausado(true)
+    }
+  }
 
   useEffect(() => {
     let cancelado = false
@@ -164,9 +200,35 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     return reproducirTonoLlamada(true)
   }, [iniciando, altavoz])
 
+  // Las voces del navegador pueden cargarse después del montaje. Se guardan
+  // para elegir una voz coreana real y avisar si no existe.
+  useEffect(() => {
+    function cargarVoces() {
+      setVoces(window.speechSynthesis?.getVoices() ?? [])
+    }
+
+    cargarVoces()
+    window.speechSynthesis?.addEventListener('voiceschanged', cargarVoces)
+
+    return () => {
+      window.speechSynthesis?.removeEventListener('voiceschanged', cargarVoces)
+    }
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (respaldoRef.current !== null) {
+        window.clearTimeout(respaldoRef.current)
+      }
+
+      window.speechSynthesis?.cancel()
+    }
+  }, [])
+
   // La IA habla sola con la voz del navegador: cada respuesta nueva se
   // reproduce al llegar y se cancela la anterior para que nunca suenen dos
-  // voces a la vez. Mientras habla no se escucha, así no hay eco.
+  // voces a la vez. Mientras habla no se escucha, así no hay eco. Si no hay
+  // una voz coreana instalada se avisa en vez de hablar con otra voz.
   useEffect(() => {
     const ultimo = mensajes[mensajes.length - 1]
 
@@ -174,39 +236,75 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       return
     }
 
-    habladosRef.current.add(ultimo.id)
-
-    if (!altavoz || !('speechSynthesis' in window)) {
+    if (!altavoz) {
       return
     }
 
-    window.speechSynthesis.cancel()
+    if (!('speechSynthesis' in window)) {
+      setSinVozCoreana(true)
+      finalizarLocucion()
+      return
+    }
+
+    const sintesis = window.speechSynthesis
+    const vozCoreana = elegirVozCoreanaDe(sintesis.getVoices(), voces)
+
+    if (!vozCoreana) {
+      setSinVozCoreana(true)
+      finalizarLocucion()
+      return
+    }
+
+    setSinVozCoreana(false)
+    habladosRef.current.add(ultimo.id)
+    cancelar()
+    sintesis.cancel()
     const locucion = new SpeechSynthesisUtterance(ultimo.coreano)
-    locucion.lang = 'ko-KR'
-    locucion.onend = () => setHablando(false)
-    locucion.onerror = () => setHablando(false)
+    locucion.voice = vozCoreana
+    locucion.lang = vozCoreana.lang
+    locucion.onend = finalizarLocucion
+    locucion.onerror = finalizarLocucion
+    hablandoRef.current = true
     setHablando(true)
-    window.speechSynthesis.speak(locucion)
-  }, [mensajes, altavoz])
+    respaldoRef.current = window.setTimeout(() => {
+      sintesis.cancel()
+      finalizarLocucion()
+    }, RESPALDO_LOCUCION_LLAMADA_MS)
+    sintesis.speak(locucion)
+  }, [mensajes, altavoz, voces, cancelar, finalizarLocucion])
+
+  useEffect(() => {
+    if (!altavoz) {
+      window.speechSynthesis?.cancel()
+      finalizarLocucion()
+    }
+  }, [altavoz, finalizarLocucion])
 
   // Micrófono abierto: cuando la llamada está activa y nadie habla ni piensa,
   // se escucha solo. La auto-detención por silencio (1 s tras detectar habla,
   // con tope de 15 s) corta y envía sin tocar nada. El resto de la app sigue
   // con el valor por defecto de 2,5 s.
   useEffect(() => {
-    if (
-      !enLlamada ||
-      veredicto ||
-      cancelada ||
-      silenciado ||
-      errorMicrofono ||
-      hablando ||
-      enviando ||
-      grabando ||
-      transcribiendo ||
-      topeAlcanzado ||
-      activandoMicrofonoRef.current
-    ) {
+    if (hablandoRef.current) {
+      return
+    }
+
+    const debeAbrir = debeAbrirMicrofono({
+      iniciada: enLlamada,
+      bloqueada: Boolean(veredicto) || cancelada || Boolean(errorTurno) || topeAlcanzado,
+      terminada: Boolean(veredicto),
+      cancelada,
+      silenciada: silenciado,
+      errorMicrofono,
+      microfonoPausado,
+      hablando,
+      enviando,
+      grabando,
+      transcribiendo,
+      evaluando,
+    })
+
+    if (!debeAbrir || activandoMicrofonoRef.current) {
       return
     }
 
@@ -226,13 +324,16 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     enLlamada,
     veredicto,
     cancelada,
+    errorTurno,
+    topeAlcanzado,
     silenciado,
     errorMicrofono,
+    microfonoPausado,
     hablando,
     enviando,
     grabando,
     transcribiendo,
-    topeAlcanzado,
+    evaluando,
   ])
 
   useEffect(() => {
@@ -249,30 +350,40 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       return
     }
 
+    cancelar()
     window.speechSynthesis?.cancel()
-    setHablando(false)
+    finalizarLocucion()
+    setErrorTurno(null)
+    setErrorEvaluacion(false)
+
     const mensajeUsuario: MensajeVista = {
       id: crypto.randomUUID(),
       rol: 'usuario',
       coreano: limpio,
     }
     const siguientes = [...mensajes, mensajeUsuario]
+    const historial = historialParaLlamada(siguientes)
 
     setMensajes(siguientes)
     setTranscripcionPropia(limpio)
     setEnviando(true)
 
     try {
-      const respuesta = await responderLlamada(contexto, historialParaLlamada(siguientes))
+      const respuesta = await responderLlamada(contexto, historial)
       setMetadata(respuesta.metadata)
       setMensajes((actual) => [
         ...actual,
         { id: crypto.randomUUID(), rol: 'asistente', ...respuesta.mensaje },
       ])
+      fallosVozRef.current = 0
+      setAvisoVoz(null)
+      setMicrofonoPausado(false)
     } catch (excepcion) {
-      setMensajes(mensajes)
+      // El mensaje de la persona se conserva: el turno se puede reintentar sin
+      // volver a hablar y la llamada no se cierra.
+      setErrorTurno({ historial, texto: limpio })
       toast.add({
-        title: 'Se cortó la llamada',
+        title: 'No se pudo responder',
         description:
           excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo en un momento.',
         type: 'error',
@@ -282,13 +393,53 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     }
   }
 
+  async function reintentarTurno() {
+    if (!errorTurno || enviando || veredicto) {
+      return
+    }
+
+    const { historial, texto } = errorTurno
+    setErrorTurno(null)
+    setEnviando(true)
+
+    try {
+      const respuesta = await responderLlamada(contexto, historial)
+      setMetadata(respuesta.metadata)
+      setMensajes((actual) => [
+        ...actual,
+        { id: crypto.randomUUID(), rol: 'asistente', ...respuesta.mensaje },
+      ])
+      setTranscripcionPropia(texto)
+      fallosVozRef.current = 0
+      setAvisoVoz(null)
+      setMicrofonoPausado(false)
+    } catch (excepcion) {
+      setErrorTurno({ historial, texto })
+      toast.add({
+        title: 'No se pudo responder',
+        description:
+          excepcion instanceof Error ? excepcion.message : 'Intenta de nuevo en un momento.',
+        type: 'error',
+      })
+    } finally {
+      setEnviando(false)
+    }
+  }
+
+  function volverAEscuchar() {
+    setErrorMicrofono(false)
+    setMicrofonoPausado(false)
+    fallosVozRef.current = 0
+    setAvisoVoz(null)
+  }
+
   function cambiarSilenciado(siguiente: boolean) {
     setSilenciado(siguiente)
 
     if (siguiente) {
       cancelar()
       window.speechSynthesis?.cancel()
-      setHablando(false)
+      finalizarLocucion()
       return
     }
 
@@ -296,7 +447,22 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
 
     // El primer micrófono se abre dentro del gesto del toque. Si la IA está
     // hablando o la llamada aún no está lista, el efecto lo abre al quedar libre.
-    if (!puedeEmpezarMicrofono) {
+    const puedeAbrir = debeAbrirMicrofono({
+      iniciada: enLlamada,
+      bloqueada: Boolean(veredicto) || cancelada || Boolean(errorTurno) || topeAlcanzado,
+      terminada: Boolean(veredicto),
+      cancelada,
+      silenciada: false,
+      errorMicrofono: false,
+      microfonoPausado,
+      hablando: hablando || hablandoRef.current,
+      enviando,
+      grabando,
+      transcribiendo,
+      evaluando,
+    })
+
+    if (!puedeAbrir) {
       return
     }
 
@@ -310,10 +476,6 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     })
   }
 
-  function reintentarMicrofono() {
-    setErrorMicrofono(false)
-  }
-
   async function pedirVeredicto() {
     if (!puedeEvaluar || evaluando || cancelada) {
       return
@@ -321,7 +483,8 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
 
     cancelar()
     window.speechSynthesis?.cancel()
-    setHablando(false)
+    finalizarLocucion()
+    setErrorEvaluacion(false)
     setEvaluando(true)
 
     try {
@@ -333,6 +496,8 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
         await guardarCierre(respuesta.resultado.puntaje)
       }
     } catch (excepcion) {
+      // La llamada no se cierra: se puede reintentar la evaluacion.
+      setErrorEvaluacion(true)
       toast.add({
         title: 'No se pudo evaluar la llamada',
         description:
@@ -354,7 +519,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     if (!puedeEvaluar) {
       cancelar()
       window.speechSynthesis?.cancel()
-      setHablando(false)
+      finalizarLocucion()
       setCancelada(true)
       return
     }
@@ -434,9 +599,10 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   function repetir() {
     habladosRef.current = new Set()
     cierreAutomaticoRef.current = false
+    fallosVozRef.current = 0
     cancelar()
     window.speechSynthesis?.cancel()
-    setHablando(false)
+    finalizarLocucion()
     setMensajes([])
     setTranscripcionPropia(null)
     setVeredicto(null)
@@ -445,6 +611,12 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     setErrorGuardado(false)
     setErrorInicio(false)
     setErrorMicrofono(false)
+    setErrorTurno(null)
+    setErrorEvaluacion(false)
+    setMicrofonoPausado(false)
+    setAvisoVoz(null)
+    setSinVozCoreana(false)
+    setSilenciado(true)
     setCancelada(false)
     setIniciando(true)
 
@@ -583,10 +755,32 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
         transcripcionPropia={transcripcionPropia}
         fase={fase}
         silenciado={silenciado}
+        grabando={grabando}
+        transcribiendo={transcribiendo}
       />
       {!veredicto && pista ? <p className="text-sm text-muted-foreground">Pista: {pista}</p> : null}
+      {sinVozCoreana && !veredicto ? <AvisoSinVozCoreana /> : null}
+      {avisoVoz && !veredicto ? (
+        <AvisoEscuchaLlamada
+          mensaje={avisoVoz}
+          microfonoPausado={microfonoPausado}
+          onVolverAEscuchar={volverAEscuchar}
+        />
+      ) : null}
+      {errorTurno && !veredicto ? (
+        <AvisoErrorTurno
+          mensaje="No se pudo responder. Revisa tu conexión y reintenta el turno."
+          onReintentar={() => void reintentarTurno()}
+        />
+      ) : null}
+      {errorEvaluacion && !veredicto ? (
+        <AvisoErrorTurno
+          mensaje="No se pudo evaluar la llamada. Reintenta para cerrarla."
+          onReintentar={() => void pedirVeredicto()}
+        />
+      ) : null}
       {errorMicrofono && !veredicto ? (
-        <ErrorMicrofonoLlamada onReintentar={reintentarMicrofono} />
+        <ErrorMicrofonoLlamada onReintentar={volverAEscuchar} />
       ) : null}
       {veredicto ? (
         <div

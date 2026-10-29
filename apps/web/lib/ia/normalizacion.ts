@@ -1,10 +1,11 @@
-// Normaliza la salida de cualquier proveedor al contrato de corrección.
+// Normaliza la salida de cualquier proveedor a los contratos de corrección y
+// conversación.
 //
 // Groq en modo JSON puede devolver el puntaje como texto ("85"), los booleanos
 // como "true"/"false", claves en español o el objeto envuelto en bloques de
-// código. Gemini a veces entrega texto con el JSON dentro. Esta función es pura
-// y tolerante: si el valor no se puede interpretar, lo devuelve sin cambios
-// para que el esquema estricto decida.
+// código. Gemini a veces entrega texto con el JSON dentro. Estas funciones son
+// puras y tolerantes: si el valor no se puede interpretar, lo devuelven sin
+// cambios para que el esquema estricto decida.
 
 export const FEEDBACK_CORRECCION_NEUTRO = 'Tu respuesta fue revisada.'
 
@@ -30,7 +31,7 @@ function intentarParsearJson(texto: string): unknown | null {
   }
 }
 
-function extraerJson(texto: string): unknown {
+export function extraerJson(texto: string): unknown {
   const sinFences = texto
     .trim()
     .replace(/^```(?:json)?\s*/i, '')
@@ -126,6 +127,33 @@ function leerTextoOpcional(valor: unknown): string | undefined {
   return texto.length > 0 ? texto : undefined
 }
 
+const CLAVES_CONTENEDOR = ['mensaje', 'respuesta', 'data'] as const
+const LIMITE_PISTA = 220
+
+function desenvolver(valor: Record<string, unknown>): Record<string, unknown> {
+  for (const clave of CLAVES_CONTENEDOR) {
+    const candidato = valor[clave]
+
+    if (esRegistro(candidato)) {
+      return candidato
+    }
+  }
+
+  return valor
+}
+
+function leerPrimerTexto(valor: Record<string, unknown>, claves: readonly string[]): string {
+  for (const clave of claves) {
+    const texto = leerTexto(valor[clave])
+
+    if (texto.length > 0) {
+      return texto
+    }
+  }
+
+  return ''
+}
+
 export function normalizarResultadoCorreccion(bruto: unknown): unknown {
   const valor = typeof bruto === 'string' ? extraerJson(bruto) : bruto
 
@@ -167,6 +195,53 @@ export function normalizarResultadoCorreccion(bruto: unknown): unknown {
 
   if (nextHint !== undefined) {
     normalizado.nextHint = nextHint
+  }
+
+  return normalizado
+}
+
+export function normalizarRespuestaConversacion(bruto: unknown): unknown {
+  const parseado = typeof bruto === 'string' ? extraerJson(bruto) : bruto
+
+  if (!esRegistro(parseado)) {
+    return bruto
+  }
+
+  const valor = desenvolver(parseado)
+  const coreano = leerPrimerTexto(valor, ['coreano', 'korean', 'texto', 'respuesta'])
+
+  if (coreano.length === 0) {
+    return bruto
+  }
+
+  const romanizacion = leerPrimerTexto(valor, ['romanizacion', 'romanization', 'romanización'])
+  const traduccion = leerPrimerTexto(valor, [
+    'traduccion',
+    'translation',
+    'traducción',
+    'espanol',
+    'español',
+  ])
+  const correccion = leerPrimerTexto(valor, ['correccion', 'correction'])
+  // La pista es opcional: se acota al limite del esquema en vez de tumbar el turno.
+  const pista = leerPrimerTexto(valor, ['pista', 'hint']).slice(0, LIMITE_PISTA)
+
+  const normalizado: Record<string, unknown> = { coreano }
+
+  if (romanizacion.length > 0) {
+    normalizado.romanizacion = romanizacion
+  }
+
+  if (traduccion.length > 0) {
+    normalizado.traduccion = traduccion
+  }
+
+  if (correccion.length > 0) {
+    normalizado.correccion = correccion
+  }
+
+  if (pista.length > 0) {
+    normalizado.pista = pista
   }
 
   return normalizado
