@@ -20,7 +20,9 @@ import {
   RESPALDO_LOCUCION_LLAMADA_MS,
   debeAbrirMicrofono,
   elegirVozCoreana,
+  elegirVozCoreanaDe,
   esVozCoreana,
+  normalizarTranscripcionLlamada,
   registrarIntentoVoz,
 } from '../lib/llamada-sesion.ts'
 import { esquemaSolicitudConversacion } from '../lib/ia/esquemas.ts'
@@ -406,6 +408,17 @@ comprobar(!esVozCoreana('en-US'), 'descarta una voz en inglés')
 comprobar(!esVozCoreana('kok'), 'no confunde kok con coreano')
 comprobar(!esVozCoreana(''), 'una voz sin idioma no es coreana')
 
+comprobar(normalizarTranscripcionLlamada(null) === null, 'una transcripción nula no hay texto')
+comprobar(normalizarTranscripcionLlamada('') === null, 'una transcripción vacía no hay texto')
+comprobar(
+  normalizarTranscripcionLlamada('   ') === null,
+  'una transcripción de solo espacios no hay texto',
+)
+comprobar(
+  normalizarTranscripcionLlamada('  안녕   하세요  ') === '안녕 하세요',
+  'la transcripción con espacios sobrantes se recorta y une',
+)
+
 const vocesMezcladas = [
   { name: 'English', lang: 'en-US' },
   { name: 'Coreano', lang: 'ko-KR' },
@@ -417,6 +430,16 @@ comprobar(
 )
 comprobar(elegirVozCoreana([{ name: 'English', lang: 'en-US' }]) === null, 'sin coreano no hay voz')
 comprobar(elegirVozCoreana([]) === null, 'sin voces no hay voz')
+
+const vocesCargadas = [{ name: 'Coreano cargado', lang: 'ko-KR' }]
+comprobar(
+  elegirVozCoreanaDe(vocesMezcladas, vocesCargadas)?.name === 'Coreano',
+  'prefiere la lista actual cuando trae voces',
+)
+comprobar(
+  elegirVozCoreanaDe([], vocesCargadas)?.name === 'Coreano cargado',
+  'cae a la lista cargada cuando la actual está vacía',
+)
 
 const micBase = {
   iniciada: true,
@@ -461,6 +484,14 @@ comprobar(
 comprobar(
   !debeAbrirMicrofono({ ...micBase, enviando: true }),
   'no abre el micrófono mientras espera la respuesta',
+)
+comprobar(
+  debeAbrirMicrofono({ ...micBase, evaluando: false }),
+  'abre el micrófono cuando no está evaluando',
+)
+comprobar(
+  !debeAbrirMicrofono({ ...micBase, evaluando: true }),
+  'no abre el micrófono mientras evalúa la llamada',
 )
 
 const vozCorrecta = registrarIntentoVoz(3, '안녕하세요')

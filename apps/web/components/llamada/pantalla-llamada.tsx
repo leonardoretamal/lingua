@@ -5,11 +5,13 @@ import { Button } from '@lingua/ui/components/button'
 import { EstadoError } from '@lingua/ui/components/estado-error'
 import { cn } from '@lingua/ui/lib/utils'
 import {
+  CircleXIcon,
   LoaderCircleIcon,
   MicIcon,
   MicOffIcon,
   PhoneIcon,
   PhoneOffIcon,
+  RefreshCwIcon,
   Volume2Icon,
   VolumeXIcon,
 } from 'lucide-react'
@@ -221,6 +223,34 @@ export function AvisoEscuchaLlamada({
   )
 }
 
+interface PropsAvisoErrorTurno {
+  mensaje: string
+  onReintentar: () => void
+}
+
+export function AvisoErrorTurno({ mensaje, onReintentar }: PropsAvisoErrorTurno) {
+  return (
+    <div
+      role="alert"
+      className="flex flex-col gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-left"
+    >
+      <p className="text-sm">{mensaje}</p>
+      <div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="rounded-full"
+          onClick={onReintentar}
+        >
+          <RefreshCwIcon aria-hidden="true" />
+          Reintentar turno
+        </Button>
+      </div>
+    </div>
+  )
+}
+
 export interface SubtituloIa {
   coreano: string
   romanizacion?: string
@@ -232,6 +262,8 @@ interface PropsSubtitulos {
   transcripcionPropia: string | null
   fase: FaseLlamada
   silenciado: boolean
+  grabando?: boolean
+  transcribiendo?: boolean
 }
 
 export function SubtitulosLlamada({
@@ -239,7 +271,12 @@ export function SubtitulosLlamada({
   transcripcionPropia,
   fase,
   silenciado,
+  grabando,
+  transcribiendo,
 }: PropsSubtitulos) {
+  const estaGrabando = grabando ?? fase === 'escuchando'
+  const estaTranscribiendo = transcribiendo ?? fase === 'pensando'
+
   return (
     <section
       aria-live="polite"
@@ -274,7 +311,7 @@ export function SubtitulosLlamada({
         </p>
         {silenciado ? (
           <p className="text-sm text-muted-foreground">Micrófono apagado. Actívalo para hablar.</p>
-        ) : fase === 'escuchando' ? (
+        ) : estaGrabando ? (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <span
               className="size-2 animate-latido rounded-full bg-destructive"
@@ -282,8 +319,15 @@ export function SubtitulosLlamada({
             />
             Escuchando... habla en coreano.
           </p>
+        ) : estaTranscribiendo ? (
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
+            Transcribiendo...
+          </p>
         ) : transcripcionPropia ? (
           <p className="text-sm">{transcripcionPropia}</p>
+        ) : fase === 'error' ? (
+          <p className="text-sm text-destructive">No se pudo responder. Reintenta el turno.</p>
         ) : (
           <p className="text-sm text-muted-foreground">Espera tu turno o activa el micrófono.</p>
         )}
@@ -315,10 +359,18 @@ export function IndicadorFaseLlamada({ fase, silenciado }: PropsIndicadorFase) {
           className="size-4 animate-spin text-muted-foreground"
           aria-hidden="true"
         />
+      ) : fase === 'error' ? (
+        <CircleXIcon className="size-4 text-destructive" aria-hidden="true" />
       ) : (
         <Volume2Icon className="size-4 text-primary" aria-hidden="true" />
       )}
-      <span className={silenciado ? 'text-muted-foreground' : undefined}>{texto}</span>
+      <span
+        className={
+          silenciado ? 'text-muted-foreground' : fase === 'error' ? 'text-destructive' : undefined
+        }
+      >
+        {texto}
+      </span>
     </p>
   )
 }
