@@ -23,9 +23,11 @@ export const ORDEN_PROVEEDORES_IA: ProveedorIA[] = ['nvidia', 'gemini', 'groq', 
 // con margen acotado y NVIDIA al final para no quedarse esperando.
 export const ORDEN_PROVEEDORES_CONVERSACION: ProveedorIA[] = ['groq', 'gemini', 'nvidia', 'ling']
 
+// Groq y Gemini son los que sostienen la conversacion; Gemini necesita mas
+// margen y NVIDIA no responde en este endpoint, asi que no se espera de mas.
 export const TIMEOUTS_PROVEEDORES_CONVERSACION: Partial<Record<ProveedorIA, number>> = {
-  groq: 8000,
-  gemini: 12000,
+  groq: 10000,
+  gemini: 15000,
   nvidia: 6000,
   ling: 10000,
 }

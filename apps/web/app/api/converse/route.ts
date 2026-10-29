@@ -5,6 +5,7 @@ import { CASCADA_CONVERSACION } from '@/lib/ia/proveedores'
 import { esquemaRespuestaConversacionIa, esquemaSolicitudConversacion } from '@/lib/ia/esquemas'
 import { generarConversacion } from '@/lib/ia/generar'
 import { consumirLimite } from '@/lib/ia/limite'
+import { normalizarRespuestaConversacion } from '@/lib/ia/normalizacion'
 import { obtenerSesion } from '@/lib/sesion'
 import { withErrorHandler } from '@/lib/with-error-handler'
 
@@ -36,6 +37,7 @@ export const POST = withErrorHandler(async (peticion: Request) => {
       mensajes: solicitud.historial.length,
     },
     validar: (valorBruto) => esquemaRespuestaConversacionIa.parse(valorBruto),
+    normalizar: normalizarRespuestaConversacion,
     ejecutar: (modelo, signal) => generarConversacion(modelo, solicitud, signal),
   })
 

@@ -49,6 +49,9 @@ const OPCIONES_PROVEEDOR = {
   groq: { structuredOutputs: false },
 } as const
 
+// Una respuesta de conversacion es una frase corta; el tope acota la latencia.
+const MAX_TOKENS_CONVERSACION = 400
+
 export async function generarCorreccion(
   modelo: LanguageModel,
   solicitud: SolicitudCorreccionRespuesta,
@@ -207,6 +210,7 @@ export async function generarConversacion(
     system: sistema,
     prompt: usuario,
     temperature: 0.7,
+    maxOutputTokens: MAX_TOKENS_CONVERSACION,
     abortSignal: signal,
     providerOptions: OPCIONES_PROVEEDOR,
   })
@@ -226,6 +230,7 @@ export async function generarChat(
     system: sistema,
     prompt: usuario,
     temperature: 0.8,
+    maxOutputTokens: MAX_TOKENS_CONVERSACION,
     abortSignal: signal,
     providerOptions: OPCIONES_PROVEEDOR,
   })
@@ -245,6 +250,7 @@ export async function generarLlamadaLeccion(
     system: sistema,
     prompt: usuario,
     temperature: 0.8,
+    maxOutputTokens: MAX_TOKENS_CONVERSACION,
     abortSignal: signal,
     providerOptions: OPCIONES_PROVEEDOR,
   })

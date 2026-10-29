@@ -183,7 +183,27 @@ export async function transcribirAudio(archivo: Blob): Promise<string> {
   const datos = new FormData()
   datos.append('audio', archivo, nombreDeArchivo(archivo))
 
-  const respuesta = await fetch('/api/stt', { method: 'POST', body: datos })
+  let respuesta: Response
+
+  try {
+    respuesta = await fetch('/api/stt', {
+      method: 'POST',
+      body: datos,
+      signal: AbortSignal.timeout(45000),
+    })
+  } catch (excepcion) {
+    const nombre =
+      typeof excepcion === 'object' && excepcion !== null && 'name' in excepcion
+        ? excepcion.name
+        : undefined
+
+    if (nombre === 'AbortError' || nombre === 'TimeoutError') {
+      throw new Error('La transcripción tardó demasiado. Intenta de nuevo.')
+    }
+
+    throw excepcion
+  }
+
   const cuerpo = await leerCuerpo(respuesta)
 
   if (!respuesta.ok) {

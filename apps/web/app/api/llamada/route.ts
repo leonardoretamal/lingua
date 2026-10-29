@@ -10,6 +10,7 @@ import {
 } from '@/lib/ia/esquemas'
 import { generarEvaluacionLlamada, generarLlamadaLeccion } from '@/lib/ia/generar'
 import { consumirLimite } from '@/lib/ia/limite'
+import { normalizarRespuestaConversacion } from '@/lib/ia/normalizacion'
 import { obtenerSesion } from '@/lib/sesion'
 import { withErrorHandler } from '@/lib/with-error-handler'
 
@@ -39,6 +40,7 @@ export const POST = withErrorHandler(async (peticion: Request) => {
       entrada: solicitud,
       resumen: { accion: 'iniciar', nivel: solicitud.contexto.nivel, mensajes: 0 },
       validar: (valorBruto) => esquemaRespuestaConversacionIa.parse(valorBruto),
+      normalizar: normalizarRespuestaConversacion,
       ejecutar: (modelo, signal) =>
         generarLlamadaLeccion(modelo, { contexto: solicitud.contexto, historial: [] }, signal),
     })
@@ -58,6 +60,7 @@ export const POST = withErrorHandler(async (peticion: Request) => {
         mensajes: solicitud.historial.length,
       },
       validar: (valorBruto) => esquemaRespuestaConversacionIa.parse(valorBruto),
+      normalizar: normalizarRespuestaConversacion,
       ejecutar: (modelo, signal) =>
         generarLlamadaLeccion(
           modelo,
