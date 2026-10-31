@@ -1,6 +1,6 @@
 'use client'
 
-import { Monitor, Moon, Sun } from 'lucide-react'
+import { Leaf, Monitor, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 
 import { Button } from '@lingua/ui/components/button'
@@ -28,7 +28,8 @@ export function BotonTema() {
         }
       >
         <Sun className="size-4 dark:hidden" />
-        <Moon className="hidden size-4 dark:block" />
+        <Moon className="hidden size-4 dark:not-verde:block" />
+        <Leaf className="hidden size-4 verde:block" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-36">
         <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
@@ -39,6 +40,10 @@ export function BotonTema() {
           <DropdownMenuRadioItem value="dark">
             <Moon className="size-4" />
             Oscuro
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="verde">
+            <Leaf className="size-4" />
+            Verde
           </DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="system">
             <Monitor className="size-4" />

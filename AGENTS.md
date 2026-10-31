@@ -441,11 +441,12 @@ Este procedimiento se consolida en la FASE 6. Reglas vigentes desde ya:
 
 ### Tema
 
-- Dark y light con next-themes (attribute class, default system).
+- Modos claro, oscuro y verde con next-themes (attribute class, default system).
 - Variables CSS en packages/ui/src/styles/globals.css (estilo shadcn), en formato HSL.
 - Los colores se rigen por `design.md`, que es la fuente de verdad.
-- Modo White (light): fondo #F7FBF8 y marca verde #15803D.
-- Modo Black (dark): fondo #0B0B0F y marca morada #7C3AED.
+- Modo White (light): fondo #FCFCFD y marca violeta #743DF5.
+- Modo Black (dark): fondo #101019 y marca violeta #895AF6.
+- Modo Verde (bosque): oscuro monocromo en verdes, fondo #0A140D, marca verde #4FA86B y `color-scheme: dark`. Periwinkle y gold se remapean a verdes; el error es verde oliva y siempre lleva icono y texto, nunca solo color.
 - Tailwind es v4: no hay tailwind.config.ts. El mapeo de tokens a utilidades vive en `@theme inline` de globals.css y cada color se expone como `hsl(var(--token))`.
 - Motion: solo en transiciones, celebraciones y feedback. Nunca constante.
 
