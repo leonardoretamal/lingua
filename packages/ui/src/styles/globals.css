@@ -2,7 +2,8 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *, .verde *));
+@custom-variant verde (&:is(.verde *));
 @source '../../../../apps/web/**/*.{ts,tsx}';
 @source '../**/*.{ts,tsx}';
 @source '../../../config/src/**/*.{ts,tsx}';
@@ -241,6 +242,54 @@
   --sidebar-accent-foreground: 240 30% 97%;
   --sidebar-border: 240 14% 22%;
   --sidebar-ring: 258 90% 66%;
+}
+
+.verde {
+  color-scheme: dark;
+  --background: 138 33% 6%;
+  --foreground: 139 59% 90%;
+  --card: 146 33% 9%;
+  --card-foreground: 139 59% 90%;
+  --popover: 146 33% 9%;
+  --popover-foreground: 139 59% 90%;
+  --primary: 139 36% 48%;
+  --primary-foreground: 138 33% 6%;
+  --secondary: 143 32% 13%;
+  --secondary-foreground: 139 59% 90%;
+  --muted: 143 32% 13%;
+  --muted-foreground: 139 14% 52%;
+  --accent: 142 33% 18%;
+  --accent-foreground: 139 100% 83%;
+  --destructive: 94 40% 58%;
+  --destructive-foreground: 138 33% 6%;
+  --border: 142 33% 18%;
+  --input: 143 33% 34%;
+  --ring: 142 67% 66%;
+  --success: 139 73% 64%;
+  --success-foreground: 150 58% 5%;
+  --warning: 75 73% 66%;
+  --warning-foreground: 138 33% 6%;
+  --info: 142 67% 66%;
+  --info-foreground: 138 33% 6%;
+  --periwinkle: 142 67% 66%;
+  --periwinkle-foreground: 138 33% 6%;
+  --gold: 139 100% 83%;
+  --gold-foreground: 138 33% 6%;
+  --glass: 146 33% 9%;
+  --glass-border: 142 33% 18%;
+  --chart-1: 142 67% 66%;
+  --chart-2: 139 36% 48%;
+  --chart-3: 139 100% 83%;
+  --chart-4: 75 73% 66%;
+  --chart-5: 136 27% 33%;
+  --sidebar: 140 33% 7%;
+  --sidebar-foreground: 139 59% 90%;
+  --sidebar-primary: 139 36% 48%;
+  --sidebar-primary-foreground: 138 33% 6%;
+  --sidebar-accent: 143 32% 13%;
+  --sidebar-accent-foreground: 139 59% 90%;
+  --sidebar-border: 142 33% 18%;
+  --sidebar-ring: 142 67% 66%;
 }
 
 @layer base {

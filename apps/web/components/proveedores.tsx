@@ -13,7 +13,13 @@ interface PropsProveedores {
 
 export function Proveedores({ children }: PropsProveedores) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+      themes={['light', 'dark', 'verde']}
+    >
       <NuqsAdapter>
         <TooltipProvider delay={200}>
           <Toaster>{children}</Toaster>

@@ -4,31 +4,33 @@
 
 Este documento es la fuente única de verdad del sistema de diseño visual de Lingua. Es de lectura obligatoria siempre antes de escribir, modificar o revisar cualquier UI.
 
-La app usa Tailwind CSS v4 y shadcn/ui sobre Base UI. El modo se controla con la clase `dark` en el elemento `<html>` (next-themes, atributo class).
+La app usa Tailwind CSS v4 y shadcn/ui sobre Base UI. El modo se controla con la clase `dark` o `verde` en el elemento `<html>` (next-themes, atributo class).
 
 ## Concepto
 
 Estudio de coreano premium y cálido. El sistema une dos familias de referencias:
 
-- Un modo claro de base crema cálida, tarjetas blancas gordas con radios grandes, sombras suaves en capas y acentos terracota.
-- Un modo oscuro de carbón profundo con matiz lavanda, superficies elevadas y marca lavanda.
+- Un modo claro de base neutra y fría, tarjetas blancas gordas con radios grandes, sombras suaves en capas y acentos violeta.
+- Un modo oscuro de grafito profundo con matiz violeta, superficies elevadas y marca violeta.
+- Un modo verde bosque, oscuro y monocromo en verdes, para quien quiere la app en la familia del idioma que estudia.
 
-Las dos familias se unen con acentos cálidos (terracota y dorado) y fríos (periwinkle y lavanda). El esmeralda queda reservado al idioma coreano y al éxito, nunca como color de marca. El resultado busca la sensación de un cuaderno de estudio cuidado: cálido, cercano y con jerarquía tipográfica marcada por una serif de display.
+Las tres familias se unen con acentos fríos (violeta y azul) y cálidos (ámbar y dorado). El esmeralda queda reservado al idioma coreano, nunca como color de marca. El resultado busca la sensación de un cuaderno de estudio cuidado: limpio, cercano y con jerarquía tipográfica marcada por una serif de display.
 
 ## Modos oficiales
 
-- Modo Claro (crema): fondo crema cálida, tarjetas blancas, marca terracota.
-- Modo Oscuro (carbón): fondo carbón con matiz lavanda, superficies elevadas, marca lavanda.
+- Modo Claro (neutro): fondo casi blanco con matiz frío, tarjetas blancas, marca violeta.
+- Modo Oscuro (grafito): fondo grafito con matiz violeta, superficies elevadas, marca violeta.
+- Modo Verde (bosque): modo oscuro monocromo en verdes, con `color-scheme: dark`.
 
-Los dos modos se diseñan en paralelo. Ningún token puede quedar sin valor en alguno de los dos.
+Los tres modos se diseñan en paralelo. Ningún token puede quedar sin valor en alguno de los tres.
 
 ## Formato del proyecto
 
 Lingua usa Tailwind CSS v4, que no tiene `tailwind.config.ts`. La configuración vive dentro de `packages/ui/src/styles/globals.css`:
 
-- Los colores se definen como variables CSS en formato HSL crudo (solo los componentes, sin `hsl()`), en `:root` y en `.dark`.
+- Los colores se definen como variables CSS en formato HSL crudo (solo los componentes, sin `hsl()`), en `:root`, en `.dark` y en `.verde`.
 - El mapeo a utilidades de Tailwind se hace con `@theme inline`, y cada token se envuelve en `hsl()`, por ejemplo `--color-primary: hsl(var(--primary));`.
-- El modo oscuro se declara con `@custom-variant dark (&:is(.dark *))`.
+- El modo oscuro se declara con `@custom-variant dark (&:is(.dark *, .verde *))`, porque el modo verde también es oscuro; el modo verde se declara aparte con `@custom-variant verde (&:is(.verde *))`.
 
 Regla crítica de Tailwind v4: si en `@theme inline` falta el `hsl()`, el color es inválido y la UI queda transparente. Prohibido crear `tailwind.config.ts` o migrar a Tailwind v3.
 
@@ -86,115 +88,176 @@ Las tarjetas glass se construyen con `bg-glass/70`, `border-glass-border` y `bac
 
 ### Tokens de gráficas
 
-`chart-1` a `chart-5` se mantienen para la gráfica de actividad y las stat cards. Se conservan alineados con la paleta de cada modo: terracota, esmeralda, periwinkle, ámbar y violeta en claro; lavanda, esmeralda, periwinkle, ámbar y coral cálido en oscuro.
+`chart-1` a `chart-5` se mantienen para la gráfica de actividad y las stat cards. En los modos claro y oscuro siguen la paleta de cada uno (violeta, verde, azul, ámbar y violeta claro). En el modo verde son verde menta, verde marca, verde pálido, verde lima y verde musgo.
 
 ## Paleta oficial
 
-### Modo Claro (crema)
+### Modo Claro (neutro)
 
-| Token                      | HEX     | HSL         | Uso                           |
-| -------------------------- | ------- | ----------- | ----------------------------- |
-| background                 | #FBF7F0 | 38 58% 96%  | Fondo general crema           |
-| foreground                 | #2B211A | 25 25% 14%  | Texto principal espresso      |
-| card                       | #FFFFFF | 0 0% 100%   | Tarjetas blancas              |
-| card-foreground            | #2B211A | 25 25% 14%  | Texto en tarjetas             |
-| popover                    | #FFFFFF | 0 0% 100%   | Popovers                      |
-| popover-foreground         | #2B211A | 25 25% 14%  | Texto en popovers             |
-| primary                    | #C2410C | 17 88% 40%  | Marca terracota               |
-| primary-foreground         | #FFFFFF | 0 0% 100%   | Texto en primary              |
-| secondary                  | #F1E7DA | 34 45% 90%  | Superficies arena             |
-| secondary-foreground       | #2B211A | 25 25% 14%  | Texto en secondary            |
-| muted                      | #F2ECE3 | 36 37% 92%  | Fondos suaves                 |
-| muted-foreground           | #756658 | 29 14% 40%  | Texto secundario              |
-| accent                     | #E9E6FB | 249 72% 94% | Hover periwinkle suave        |
-| accent-foreground          | #3D3585 | 246 43% 36% | Texto sobre accent            |
-| destructive                | #DC2626 | 0 72% 51%   | Errores                       |
-| destructive-foreground     | #FFFFFF | 0 0% 100%   | Texto en destructive          |
-| border                     | #E9DFD1 | 35 35% 87%  | Bordes suaves                 |
-| input                      | #E9DFD1 | 35 35% 87%  | Bordes de campos              |
-| ring                       | #C2410C | 17 88% 40%  | Anillo de foco                |
-| success                    | #047857 | 163 94% 24% | Confirmaciones esmeralda      |
-| success-foreground         | #FFFFFF | 0 0% 100%   | Texto sobre success           |
-| warning                    | #B45309 | 26 90% 37%  | Avisos ámbar oscuro           |
-| warning-foreground         | #FFFFFF | 0 0% 100%   | Texto sobre warning           |
-| info                       | #4338CA | 245 58% 51% | Información periwinkle oscuro |
-| info-foreground            | #FFFFFF | 0 0% 100%   | Texto sobre info              |
-| chart-1                    | #C2410C | 17 88% 40%  | Terracota                     |
-| chart-2                    | #047857 | 163 94% 24% | Esmeralda                     |
-| chart-3                    | #4F46E5 | 243 75% 59% | Periwinkle                    |
-| chart-4                    | #B45309 | 26 90% 37%  | Ámbar                         |
-| chart-5                    | #7C3AED | 262 83% 58% | Violeta                       |
-| sidebar                    | #FFFDF8 | 43 100% 99% | Fondo de barra lateral        |
-| sidebar-foreground         | #2B211A | 25 25% 14%  | Texto en sidebar              |
-| sidebar-primary            | #C2410C | 17 88% 40%  | Marca en sidebar              |
-| sidebar-primary-foreground | #FFFFFF | 0 0% 100%   | Texto sobre sidebar-primary   |
-| sidebar-accent             | #F1E7DA | 34 45% 90%  | Hover en sidebar              |
-| sidebar-accent-foreground  | #2B211A | 25 25% 14%  | Texto sobre sidebar-accent    |
-| sidebar-border             | #E9DFD1 | 35 35% 87%  | Bordes de sidebar             |
-| sidebar-ring               | #C2410C | 17 88% 40%  | Anillo de foco en sidebar     |
-| periwinkle                 | #6D5AE6 | 248 74% 63% | Acento frío de apoyo          |
-| periwinkle-foreground      | #FFFFFF | 0 0% 100%   | Texto sobre periwinkle        |
-| gold                       | #EAB308 | 45 93% 47%  | Acento cálido de apoyo        |
-| gold-foreground            | #2B211A | 25 25% 14%  | Texto sobre gold              |
-| glass                      | #FFFFFF | 0 0% 100%   | Superficie glass              |
-| glass-border               | #EAE0D3 | 34 35% 87%  | Borde de superficie glass     |
+| Token                      | HEX     | HSL         | Uso                         |
+| -------------------------- | ------- | ----------- | --------------------------- |
+| background                 | #FCFCFD | 240 24% 99% | Fondo general               |
+| foreground                 | #1C1C2C | 240 22% 14% | Texto principal             |
+| card                       | #FFFFFF | 0 0% 100%   | Tarjetas                    |
+| card-foreground            | #1C1C2C | 240 22% 14% | Texto en tarjetas           |
+| popover                    | #FFFFFF | 0 0% 100%   | Popovers                    |
+| popover-foreground         | #1C1C2C | 240 22% 14% | Texto en popovers           |
+| primary                    | #743DF5 | 258 90% 60% | Marca violeta               |
+| primary-foreground         | #FFFFFF | 0 0% 100%   | Texto en primary            |
+| secondary                  | #F3F2F8 | 255 30% 96% | Superficies suaves          |
+| secondary-foreground       | #242438 | 240 22% 18% | Texto en secondary          |
+| muted                      | #F4F2F7 | 255 25% 96% | Fondos suaves               |
+| muted-foreground           | #67677E | 240 10% 45% | Texto secundario            |
+| accent                     | #EFEBFA | 258 60% 95% | Hover violeta suave         |
+| accent-foreground          | #452B82 | 258 50% 34% | Texto sobre accent          |
+| destructive                | #DC2828 | 0 72% 51%   | Errores                     |
+| destructive-foreground     | #FFFFFF | 0 0% 100%   | Texto en destructive        |
+| border                     | #E1E1EA | 240 16% 90% | Bordes                      |
+| input                      | #E1E1EA | 240 16% 90% | Bordes de campos            |
+| ring                       | #743DF5 | 258 90% 60% | Anillo de foco              |
+| success                    | #279B65 | 152 60% 38% | Confirmaciones              |
+| success-foreground         | #FFFFFF | 0 0% 100%   | Texto sobre success         |
+| warning                    | #D5770B | 32 90% 44%  | Avisos                      |
+| warning-foreground         | #FFFFFF | 0 0% 100%   | Texto sobre warning         |
+| info                       | #327DF5 | 217 91% 58% | Información                 |
+| info-foreground            | #FFFFFF | 0 0% 100%   | Texto sobre info            |
+| chart-1                    | #743DF5 | 258 90% 60% | Serie 1                     |
+| chart-2                    | #279B65 | 152 60% 38% | Serie 2                     |
+| chart-3                    | #327DF5 | 217 91% 58% | Serie 3                     |
+| chart-4                    | #D5770B | 32 90% 44%  | Serie 4                     |
+| chart-5                    | #9D7DE8 | 258 70% 70% | Serie 5                     |
+| sidebar                    | #FFFFFF | 0 0% 100%   | Fondo de barra lateral      |
+| sidebar-foreground         | #1C1C2C | 240 22% 14% | Texto en sidebar            |
+| sidebar-primary            | #743DF5 | 258 90% 60% | Marca en sidebar            |
+| sidebar-primary-foreground | #FFFFFF | 0 0% 100%   | Texto sobre sidebar-primary |
+| sidebar-accent             | #F3F2F8 | 255 30% 96% | Hover en sidebar            |
+| sidebar-accent-foreground  | #242438 | 240 22% 18% | Texto sobre sidebar-accent  |
+| sidebar-border             | #E1E1EA | 240 16% 90% | Bordes de sidebar           |
+| sidebar-ring               | #743DF5 | 258 90% 60% | Anillo de foco en sidebar   |
+| periwinkle                 | #743DF5 | 258 90% 60% | Acento frío de apoyo        |
+| periwinkle-foreground      | #FFFFFF | 0 0% 100%   | Texto sobre periwinkle      |
+| gold                       | #E99F0C | 40 90% 48%  | Acento cálido de apoyo      |
+| gold-foreground            | #1C1C2C | 240 22% 14% | Texto sobre gold            |
+| glass                      | #FFFFFF | 0 0% 100%   | Superficie glass            |
+| glass-border               | #E1E1EA | 240 16% 90% | Borde de superficie glass   |
 
-### Modo Oscuro (carbón)
+### Modo Oscuro (grafito)
 
-| Token                      | HEX     | HSL          | Uso                          |
-| -------------------------- | ------- | ------------ | ---------------------------- |
-| background                 | #141118 | 266 17% 8%   | Fondo general carbón lavanda |
-| foreground                 | #F4F1EA | 42 31% 94%   | Texto principal cálido       |
-| card                       | #1E1B27 | 255 18% 13%  | Tarjetas elevadas            |
-| card-foreground            | #F4F1EA | 42 31% 94%   | Texto en tarjetas            |
-| popover                    | #1E1B27 | 255 18% 13%  | Popovers                     |
-| popover-foreground         | #F4F1EA | 42 31% 94%   | Texto en popovers            |
-| primary                    | #A78BFA | 255 92% 76%  | Marca lavanda                |
-| primary-foreground         | #1E1633 | 257 40% 14%  | Texto sobre primary          |
-| secondary                  | #272231 | 260 18% 16%  | Superficies elevadas         |
-| secondary-foreground       | #F4F1EA | 42 31% 94%   | Texto en secondary           |
-| muted                      | #24202D | 258 17% 15%  | Fondos suaves                |
-| muted-foreground           | #B3A9C4 | 262 19% 72%  | Texto secundario lavanda     |
-| accent                     | #322A46 | 257 25% 22%  | Hover lavanda profundo       |
-| accent-foreground          | #E9E4FF | 251 100% 95% | Texto sobre accent           |
-| destructive                | #F26D6D | 0 84% 69%    | Errores                      |
-| destructive-foreground     | #2A0F0F | 0 47% 11%    | Texto sobre destructive      |
-| border                     | #322C3E | 260 17% 21%  | Bordes                       |
-| input                      | #322C3E | 260 17% 21%  | Bordes de campos             |
-| ring                       | #A78BFA | 255 92% 76%  | Anillo de foco               |
-| success                    | #34D399 | 158 64% 52%  | Confirmaciones esmeralda     |
-| success-foreground         | #06291D | 159 74% 9%   | Texto sobre success          |
-| warning                    | #FBBF24 | 43 96% 56%   | Avisos ámbar                 |
-| warning-foreground         | #2A1D00 | 41 100% 8%   | Texto sobre warning          |
-| info                       | #8AB4FF | 218 100% 77% | Información periwinkle claro |
-| info-foreground            | #0B1633 | 224 65% 12%  | Texto sobre info             |
-| chart-1                    | #A78BFA | 255 92% 76%  | Lavanda                      |
-| chart-2                    | #34D399 | 158 64% 52%  | Esmeralda                    |
-| chart-3                    | #8AB4FF | 218 100% 77% | Periwinkle                   |
-| chart-4                    | #FBBF24 | 43 96% 56%   | Ámbar                        |
-| chart-5                    | #F0A56B | 26 82% 68%   | Coral cálido                 |
-| sidebar                    | #1A1724 | 254 22% 12%  | Fondo de barra lateral       |
-| sidebar-foreground         | #F4F1EA | 42 31% 94%   | Texto en sidebar             |
-| sidebar-primary            | #A78BFA | 255 92% 76%  | Marca en sidebar             |
-| sidebar-primary-foreground | #1E1633 | 257 40% 14%  | Texto sobre sidebar-primary  |
-| sidebar-accent             | #272231 | 260 18% 16%  | Hover en sidebar             |
-| sidebar-accent-foreground  | #F4F1EA | 42 31% 94%   | Texto sobre sidebar-accent   |
-| sidebar-border             | #322C3E | 260 17% 21%  | Bordes de sidebar            |
-| sidebar-ring               | #A78BFA | 255 92% 76%  | Anillo de foco en sidebar    |
-| periwinkle                 | #9B8CFF | 248 100% 77% | Acento frío de apoyo         |
-| periwinkle-foreground      | #14102B | 249 46% 12%  | Texto sobre periwinkle       |
-| gold                       | #F2C14E | 42 86% 63%   | Acento cálido de apoyo       |
-| gold-foreground            | #2A1D00 | 41 100% 8%   | Texto sobre gold             |
-| glass                      | #1E1B27 | 255 18% 13%  | Superficie glass             |
-| glass-border               | #3A3348 | 260 17% 24%  | Borde de superficie glass    |
+| Token                      | HEX     | HSL         | Uso                         |
+| -------------------------- | ------- | ----------- | --------------------------- |
+| background                 | #101019 | 240 24% 8%  | Fondo general               |
+| foreground                 | #F5F5FA | 240 30% 97% | Texto principal             |
+| card                       | #181825 | 240 20% 12% | Tarjetas elevadas           |
+| card-foreground            | #F5F5FA | 240 30% 97% | Texto en tarjetas           |
+| popover                    | #181825 | 240 20% 12% | Popovers                    |
+| popover-foreground         | #F5F5FA | 240 30% 97% | Texto en popovers           |
+| primary                    | #895AF6 | 258 90% 66% | Marca violeta               |
+| primary-foreground         | #FFFFFF | 0 0% 100%   | Texto sobre primary         |
+| secondary                  | #242432 | 240 16% 17% | Superficies elevadas        |
+| secondary-foreground       | #F5F5FA | 240 30% 97% | Texto en secondary          |
+| muted                      | #22222F | 240 16% 16% | Fondos suaves               |
+| muted-foreground           | #A9A9BC | 240 12% 70% | Texto secundario            |
+| accent                     | #312749 | 258 30% 22% | Hover violeta profundo      |
+| accent-foreground          | #E4DAFB | 258 80% 92% | Texto sobre accent          |
+| destructive                | #F05656 | 0 84% 64%   | Errores                     |
+| destructive-foreground     | #FFFFFF | 0 0% 100%   | Texto sobre destructive     |
+| border                     | #303040 | 240 14% 22% | Bordes                      |
+| input                      | #303040 | 240 14% 22% | Bordes de campos            |
+| ring                       | #895AF6 | 258 90% 66% | Anillo de foco              |
+| success                    | #39C684 | 152 55% 50% | Confirmaciones              |
+| success-foreground         | #042515 | 152 80% 8%  | Texto sobre success         |
+| warning                    | #FBC02D | 43 96% 58%  | Avisos                      |
+| warning-foreground         | #302303 | 43 90% 10%  | Texto sobre warning         |
+| info                       | #6EA2F7 | 217 90% 70% | Información                 |
+| info-foreground            | #061937 | 217 80% 12% | Texto sobre info            |
+| chart-1                    | #895AF6 | 258 90% 66% | Serie 1                     |
+| chart-2                    | #39C684 | 152 55% 50% | Serie 2                     |
+| chart-3                    | #6EA2F7 | 217 90% 70% | Serie 3                     |
+| chart-4                    | #FBC02D | 43 96% 58%  | Serie 4                     |
+| chart-5                    | #B197ED | 258 70% 76% | Serie 5                     |
+| sidebar                    | #14141F | 240 22% 10% | Fondo de barra lateral      |
+| sidebar-foreground         | #F5F5FA | 240 30% 97% | Texto en sidebar            |
+| sidebar-primary            | #895AF6 | 258 90% 66% | Marca en sidebar            |
+| sidebar-primary-foreground | #FFFFFF | 0 0% 100%   | Texto sobre sidebar-primary |
+| sidebar-accent             | #242432 | 240 16% 17% | Hover en sidebar            |
+| sidebar-accent-foreground  | #F5F5FA | 240 30% 97% | Texto sobre sidebar-accent  |
+| sidebar-border             | #303040 | 240 14% 22% | Bordes de sidebar           |
+| sidebar-ring               | #895AF6 | 258 90% 66% | Anillo de foco en sidebar   |
+| periwinkle                 | #9E77F8 | 258 90% 72% | Acento frío de apoyo        |
+| periwinkle-foreground      | #170C31 | 258 60% 12% | Texto sobre periwinkle      |
+| gold                       | #F7C545 | 43 92% 62%  | Acento cálido de apoyo      |
+| gold-foreground            | #302303 | 43 90% 10%  | Texto sobre gold            |
+| glass                      | #1B1B28 | 240 20% 13% | Superficie glass            |
+| glass-border               | #353546 | 240 14% 24% | Borde de superficie glass   |
+
+### Modo Verde (bosque)
+
+Modo oscuro monocromo en verdes. Declara `color-scheme: dark` para que los controles nativos del navegador (scrollbars, campos, autofill) se pinten en oscuro. Vive en el bloque `.verde` de `globals.css`, con la variante `@custom-variant verde (&:is(.verde *))`.
+
+| Token                      | HEX     | HSL          | Uso                         |
+| -------------------------- | ------- | ------------ | --------------------------- |
+| background                 | #0A140D | 138 33% 6%   | Fondo general               |
+| foreground                 | #D8F5E1 | 139 59% 90%  | Texto principal             |
+| card                       | #102017 | 146 33% 9%   | Superficies                 |
+| card-foreground            | #D6F5E0 | 139 59% 90%  | Texto en tarjetas           |
+| popover                    | #102017 | 146 33% 9%   | Superficies                 |
+| popover-foreground         | #D6F5E0 | 139 59% 90%  | Texto en popovers           |
+| primary                    | #4FA86B | 139 36% 48%  | Marca y botones             |
+| primary-foreground         | #0A140D | 138 33% 6%   | Texto sobre primary         |
+| secondary                  | #162B1E | 143 32% 13%  | Superficies suaves          |
+| secondary-foreground       | #D6F5E0 | 139 59% 90%  | Texto en secondary          |
+| muted                      | #162B1E | 143 32% 13%  | Superficies suaves          |
+| muted-foreground           | #74977F | 139 14% 52%  | Texto secundario            |
+| accent                     | #1F3D2A | 142 33% 18%  | Hover y bordes              |
+| accent-foreground          | #A8FFC4 | 139 100% 83% | Logros y destacados         |
+| destructive                | #8FBF6A | 94 40% 58%   | Error y borrado             |
+| destructive-foreground     | #0A140D | 138 33% 6%   | Texto sobre destructive     |
+| border                     | #1F3D2A | 142 33% 18%  | Hover y bordes              |
+| input                      | #3A7450 | 143 33% 34%  | Borde de campos             |
+| ring                       | #6FE39A | 142 67% 66%  | Foco y acentos              |
+| success                    | #5EE68A | 139 73% 64%  | Éxito                       |
+| success-foreground         | #05140D | 150 58% 5%   | Texto sobre success         |
+| warning                    | #C9E86B | 75 73% 66%   | Avisos                      |
+| warning-foreground         | #0A140D | 138 33% 6%   | Texto sobre warning         |
+| info                       | #6FE39A | 142 67% 66%  | Foco y acentos              |
+| info-foreground            | #0A140D | 138 33% 6%   | Texto sobre info            |
+| chart-1                    | #6FE39A | 142 67% 66%  | Serie 1                     |
+| chart-2                    | #4FA86B | 139 36% 48%  | Serie 2                     |
+| chart-3                    | #A8FFC4 | 139 100% 83% | Serie 3                     |
+| chart-4                    | #C9E86B | 75 73% 66%   | Avisos                      |
+| chart-5                    | #3E6B4A | 136 27% 33%  | Verde musgo                 |
+| sidebar                    | #0C1810 | 140 33% 7%   | Barra lateral               |
+| sidebar-foreground         | #D6F5E0 | 139 59% 90%  | Texto en sidebar            |
+| sidebar-primary            | #4FA86B | 139 36% 48%  | Marca en sidebar            |
+| sidebar-primary-foreground | #0A140D | 138 33% 6%   | Texto sobre sidebar-primary |
+| sidebar-accent             | #162B1E | 143 32% 13%  | Hover en sidebar            |
+| sidebar-accent-foreground  | #D6F5E0 | 139 59% 90%  | Texto sobre sidebar-accent  |
+| sidebar-border             | #1F3D2A | 142 33% 18%  | Bordes de sidebar           |
+| sidebar-ring               | #6FE39A | 142 67% 66%  | Anillo de foco en sidebar   |
+| periwinkle                 | #6FE39A | 142 67% 66%  | Acento frío remapeado       |
+| periwinkle-foreground      | #0A140D | 138 33% 6%   | Texto sobre periwinkle      |
+| gold                       | #A8FFC4 | 139 100% 83% | Acento cálido remapeado     |
+| gold-foreground            | #0A140D | 138 33% 6%   | Texto sobre gold            |
+| glass                      | #102017 | 146 33% 9%   | Superficie glass            |
+| glass-border               | #1F3D2A | 142 33% 18%  | Hover y bordes              |
+
+`globals.css` es la fuente de verdad. Los valores HSL de `globals.css` son los que aplica la app y el HEX de esta tabla es su conversión redondeada, así que puede diferir en un punto.
+
+Reglas del modo Verde:
+
+1. `periwinkle` y `gold` se remapean a verdes: el modo no introduce morados ni dorados, y los componentes que los usan como acento de apoyo siguen funcionando sin cambios.
+2. `destructive` es verde oliva (`#8FBF6A`), no rojo. El error y el éxito comparten familia cromática, así que todo estado de error lleva icono y texto además del color, nunca solo color (WCAG 1.4.1, uso del color).
+3. `muted-foreground` (`#74977F`) es el único texto secundario admitido; no se baja más el contraste para atenuar.
+4. `input` es más claro que `border` para que el borde del campo se distinga de la superficie de la tarjeta.
 
 ## Reglas de uso
 
 1. Contraste mínimo de 4.5:1 para texto normal y 3:1 para textos grandes, iconos y componentes de interfaz. Toda la paleta de arriba fue verificada.
 2. Proporción 60-30-10:
-   - Claro: 60 por ciento crema y blanco, 30 por ciento arena y tan, 10 por ciento terracota, con periwinkle y dorado como apoyo puntual.
-   - Oscuro: 60 por ciento carbón, 30 por ciento superficies elevadas con lavanda, 10 por ciento lavanda brillante y ámbar de apoyo.
-3. Los colores semánticos son fijos por significado: éxito esmeralda, error rojo, advertencia ámbar, información periwinkle. No se usan para decorar.
+   - Claro: 60 por ciento blanco y gris frío, 30 por ciento superficies suaves, 10 por ciento violeta, con azul y ámbar como apoyo puntual.
+   - Oscuro: 60 por ciento grafito, 30 por ciento superficies elevadas con violeta, 10 por ciento violeta brillante y ámbar de apoyo.
+   - Verde: 60 por ciento verde bosque profundo, 30 por ciento superficies verdes, 10 por ciento verde marca y verde menta de foco.
+3. Los colores semánticos son fijos por significado: éxito verde, error rojo, advertencia ámbar, información azul. No se usan para decorar. En el modo verde el error pasa a verde oliva y por eso siempre lleva icono y texto.
 4. No usar rosa en ninguna parte de la paleta.
 5. Prohibido hardcodear HEX o colores arbitrarios en los componentes. Siempre tokens de shadcn, tokens de apoyo o utilidades de Tailwind.
 6. Si falta un color, se propone con justificación, se actualiza `design.md` y `globals.css`, y solo entonces se usa.
@@ -204,10 +267,11 @@ Las tarjetas glass se construyen con `bg-glass/70`, `border-glass-border` y `bac
 
 Lingua cambia el color de marca según el tema:
 
-- Modo Claro: terracota (`#C2410C`), cálido y de alto contraste sobre crema.
-- Modo Oscuro: lavanda (`#A78BFA`), luminosa sobre carbón.
+- Modo Claro: violeta (`#743DF5`), de alto contraste sobre el fondo casi blanco.
+- Modo Oscuro: violeta (`#895AF6`), aclarado para brillar sobre el grafito.
+- Modo Verde: verde (`#4FA86B`), sobre el verde bosque profundo.
 
-El verde esmeralda (`#10B981` en `packages/config/src/languages.ts`) se mantiene como color propio del idioma coreano y como color de `success`, independiente de la marca del tema.
+El verde esmeralda (`#10B981` en `packages/config/src/languages.ts`) se mantiene como color propio del idioma coreano, independiente de la marca del tema. `success` usa el verde de la paleta de cada modo: `152 60% 38%` en claro, `152 55% 50%` en oscuro y `139 73% 64%` en verde.
 
 ## Tipografía
 
@@ -298,7 +362,7 @@ Con eso se usan utilidades como `bg-background`, `text-foreground`, `bg-primary`
 
 1. Leer `design.md` siempre antes de tocar UI. Es la fuente de verdad y se actualiza antes que los componentes.
 2. Usar solo tokens de shadcn, tokens de apoyo y utilidades de Tailwind. Nunca HEX ni colores arbitrarios.
-3. Respetar el modo activo y verificar los dos modos; ningún token puede quedar sin contraste en alguno.
+3. Respetar el modo activo y verificar los tres modos; ningún token puede quedar sin contraste en alguno.
 4. Los colores semánticos son fijos por significado.
 5. Los títulos de display usan `font-display`, el cuerpo `font-sans` y el hangul la pila sans con Noto Sans KR.
 6. Para superficies destacadas usar los radios grandes, `bg-glass/70`, `backdrop-blur-md` y una sombra del sistema.

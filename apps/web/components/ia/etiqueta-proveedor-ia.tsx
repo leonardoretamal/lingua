@@ -16,9 +16,10 @@ const NOMBRES: Record<ProveedorIA, string> = {
 }
 
 const COLORES_RESPALDO: Record<ProveedorIA, string> = {
-  gemini: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400',
-  groq: 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400',
-  ling: 'border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-400',
+  gemini:
+    'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400 verde:border-gold/40 verde:bg-gold/10 verde:text-gold',
+  groq: 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400 verde:border-info/40 verde:bg-info/10 verde:text-info',
+  ling: 'border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-400 verde:border-periwinkle/40 verde:bg-periwinkle/10 verde:text-periwinkle',
   nvidia: 'border-border bg-secondary text-secondary-foreground',
   deepseek: 'border-border bg-secondary text-secondary-foreground',
 }
