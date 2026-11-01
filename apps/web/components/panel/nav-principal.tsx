@@ -108,7 +108,7 @@ export function NavPrincipal() {
         className="fixed inset-x-3 bottom-3 z-50 md:hidden"
       >
         <div className="flex items-center gap-0.5 overflow-x-auto rounded-full border border-border bg-card px-1.5 py-1.5 shadow-elevada [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {ENLACES.map((enlace) => {
+          {enlacesVisibles.map((enlace) => {
             const activo = ruta.startsWith(enlace.href)
 
             if (!enlace.disponible) {

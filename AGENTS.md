@@ -34,7 +34,7 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 
 ## Estado actual
 
-Última actualización: cierre de `docs/falta-lingua.md` al 20/10/2026 (P0 a P3 implementados), migraciones 0008, 0009, 0010, 0013, 0014 y 0015 aplicadas.
+Última actualización: 01/11/2026 (modo verde casi negro y Diario fuera de la interfaz).
 
 - FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a, FASE 3 en 2d38586, FASE 4 en fc9fc54, FASE 5 en 851faaf, FASE 6 en 21c9306, FASE 8 en 70dd67a, FASE 9 en 9ba7617 y FASE 10 en d27274e (FASE 7 con deploy hecho y verificación pendiente). El agente no ejecuta commit ni push de forma autónoma; al commitear cada fase, registrar el hash en esta sección. Los commits de FASE 8, 9 y 10 se hicieron con autorización explícita de la persona responsable, sin push, para acumular fases antes de gastar un deploy de Vercel.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas, más ai_cache en FASE 4), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
@@ -73,6 +73,7 @@ Lingua es una app web tipo Busuu, en español neutro, que enseña idiomas desde 
 - El repo real vive en /home/b0nfire/dev/lingua dentro de WSL2. El prompt original mencionaba ~/proyectos/lingua; rige la ruta real.
 - Librerías instaladas con autorización: el SDK de IA (ai, @ai-sdk/deepseek, @ai-sdk/google y @ai-sdk/groq) en FASE 4; @serwist/next, serwist, @serwist/cli, web-push y @types/web-push en FASE 8 (@ducanh2912/next-pwa quedó descartado); en FASE 9 se usó `next/og` (ImageResponse integrado) en vez de instalar @vercel/og; y en FASE 11 @sentry/nextjs y @playwright/test.
 - Audio y pronunciación (01/10/2026, issues #6 y #7): la reproducción usa solo la voz del navegador (`speechSynthesis`) en lecciones, modo audio y alfabeto; se retiró Gemini TTS del cliente (el helper `sintetizarAudio` y la elección de motor) y el badge del motor de voz ahora indica siempre "Voz del navegador". La ruta `/api/tts` sigue en el código pero el cliente no la consume. La comparación de pronunciación de los ejercicios de voz dejó de ser literal: un módulo nuevo (`apps/web/lib/voz/comparacion.ts`) descompone el Hangul en jamo, agrupa sonidos que se confunden (aspiradas o tensas, vocales fusionadas, neutralización del batchim) y aprueba desde 70 de similitud; además, al repetir la grabación se conserva la mejor transcripción de todos los intentos. Los casos de prueba quedaron documentados en `apps/web/lib/voz/casos-pronunciacion.ts` y se ejecutan con `pnpm --filter @lingua/web test:pronunciacion` (sin dependencias nuevas).
+- Modo Verde y Diario (01/11/2026): el tema Verde pasó a una base casi negra con acentos verdes (`background` #090B0A y `primary` #4EA66A) porque tanto verde fatigaba la vista de la usuaria, y el Diario se ocultó de toda la interfaz, tanto en la barra de escritorio como en la barra inferior móvil, conservando la ruta `/diario`, la API y la bandera `diario` para acceso por URL.
 
 ## Pendientes
 
@@ -149,6 +150,11 @@ Formato de cada ronda:
 - [x] Los `test-mixto` se corrigen de forma local con las respuestas esperadas del contenido (antes dependían de la IA y la prueba fallaba con 503 cuando todos los proveedores caían). El servidor también los recalcula desde el valor enviado, así que ya no confía en el puntaje del cliente.
 - [x] `/api/correct` prueba Groq primero (responde en cerca de un segundo), deja Gemini de respaldo con 15 s y coloca NVIDIA al final, porque hoy devuelve 404 en ese endpoint.
 - [x] La cobertura de tests se mide con `pnpm --filter @lingua/web test:cobertura` (c8 como dependencia de desarrollo).
+
+### 01/11/2026 - Sexta ronda (implementada)
+
+- [x] Modo Verde casi negro: la paleta del tema Verde se movió a una base casi negra con matices verdes mínimos y el verde quedó solo como acento de marca, foco y estados, porque tanto verde le dolía la vista a la usuaria.
+- [x] Diario fuera de la interfaz: el enlace de Diario se ocultó también en la barra inferior móvil (antes solo se filtraba en la barra de escritorio). La ruta `/diario`, la API y la bandera se conservan para acceso por URL.
 
 ## Reglas del agente
 
@@ -446,7 +452,7 @@ Este procedimiento se consolida en la FASE 6. Reglas vigentes desde ya:
 - Los colores se rigen por `design.md`, que es la fuente de verdad.
 - Modo White (light): fondo #FCFCFD y marca violeta #743DF5.
 - Modo Black (dark): fondo #101019 y marca violeta #895AF6.
-- Modo Verde (bosque): oscuro monocromo en verdes, fondo #0A140D, marca verde #4FA86B y `color-scheme: dark`. Periwinkle y gold se remapean a verdes; el error es verde oliva y siempre lleva icono y texto, nunca solo color.
+- Modo Verde (bosque): casi negro con un velo verde de baja saturación, fondo #090B0A, superficies #101412, marca verde #4EA66A y `color-scheme: dark`. El verde queda como acento de marca, foco y estados, no como superficie. Periwinkle (verde azulado) y gold se remapean a la familia verde; el error es verde oliva y siempre lleva icono y texto, nunca solo color.
 - Tailwind es v4: no hay tailwind.config.ts. El mapeo de tokens a utilidades vive en `@theme inline` de globals.css y cada color se expone como `hsl(var(--token))`.
 - Motion: solo en transiciones, celebraciones y feedback. Nunca constante.
 
@@ -689,7 +695,7 @@ Tabla analytics_events para eventos ligeros. Cursor-based en listados cronológi
 - /estadisticas: resumen, racha congelada, gráfica de XP de 30 días, logros y botón Compartir mi progreso.
 - /gramatica: índice buscable con filtro por nivel CEFR y paginación; las reglas se desbloquean según el nivel alcanzado en el curso (no por el interruptor de gramática profunda) y cada tarjeta y la cabecera explican por qué una regla sigue bloqueada; el modo profundo sigue controlando el badge, los ejemplos avanzados, las comparaciones con inglés y chino y la etimología.
 - /gramatica/[slug]/repaso: repaso a pantalla completa de una regla gramatical concreta (hasta 10 ejercicios, los más débiles primero), fuera del layout principal; respeta sesión y el desbloqueo por nivel de /gramatica y cierra con el flujo de repaso.
-- /diario: diario en coreano con una frase al día corregida por IA, chat de aclaración persistente por entrada e historial paginado. Queda oculto del navbar por pedido de la usuaria, pero sigue accesible por URL.
+- /diario: diario en coreano con una frase al día corregida por IA, chat de aclaración persistente por entrada e historial paginado. Queda oculto de toda la interfaz (barra de escritorio y barra móvil) por pedido de la usuaria, así que solo se llega por URL directa.
 - /audio: modo solo escuchar de las frases de una lección, con bucle, pausa configurable y Media Session API.
 - /reto: reto semanal de gramática con 5 respuestas evaluadas por IA, adaptado al nivel CEFR (palabras en A0, frases cortas en A1, oraciones en A2 o superior), disponible toda la semana.
 - /llamada: llamada libre con IA por voz (STT y voz del navegador) sobre la unidad y lección actual de la persona más lo ya pasado; práctica libre sin XP, con contexto real del progreso (nivel, unidad y lección en curso y temas pasados, nunca contenido futuro).
