@@ -1,3 +1,5 @@
+import pino from 'pino'
+
 type NivelRegistro = 'info' | 'error'
 
 interface EntradaRegistro {
@@ -6,19 +8,23 @@ interface EntradaRegistro {
   datos?: Record<string, unknown>
 }
 
-export function registrar(nivel: NivelRegistro, entrada: EntradaRegistro) {
-  const registro = {
-    fecha: new Date().toISOString(),
-    nivel,
-    evento: entrada.evento,
+const nivel = process.env.LOG_LEVEL ?? (process.env.NODE_ENV === 'production' ? 'info' : 'debug')
+
+const logger = pino({
+  level: nivel,
+  base: undefined,
+  timestamp: pino.stdTimeFunctions.isoTime,
+  messageKey: 'evento',
+  formatters: {
+    level: (etiqueta) => ({ nivel: etiqueta }),
+  },
+})
+
+export function registrar(nivelRegistro: NivelRegistro, entrada: EntradaRegistro) {
+  const contexto = {
     traceId: entrada.traceId ?? crypto.randomUUID(),
     ...entrada.datos,
   }
 
-  if (nivel === 'error') {
-    console.error(JSON.stringify(registro))
-    return
-  }
-
-  console.info(JSON.stringify(registro))
+  logger[nivelRegistro](contexto, entrada.evento)
 }

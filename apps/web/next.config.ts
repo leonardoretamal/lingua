@@ -17,6 +17,7 @@ const conPwa = withSerwistInit({
 const configuracionNext: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@lingua/ui', '@lingua/config', '@lingua/types', '@lingua/db'],
+  serverExternalPackages: ['pino'],
 }
 
 export default withSentryConfig(conPwa(configuracionNext), {

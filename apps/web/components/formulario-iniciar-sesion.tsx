@@ -10,9 +10,13 @@ import { Input } from '@lingua/ui/components/input'
 import { Label } from '@lingua/ui/components/label'
 import { toast } from '@lingua/ui/components/toast'
 
+import { MensajeError } from '@/components/formularios/mensaje-error'
 import { useAccionAsincrona } from '@/hooks/use-accion-asincrona'
 import { clienteAutenticacion } from '@/lib/auth-cliente'
+import { erroresPorCampo, limpiarCampo, type ErroresCampo } from '@/lib/errores-formulario'
 import { traducirErrorAutenticacion } from '@/lib/errores-autenticacion'
+
+const CAMPOS = ['correo', 'contrasena'] as const
 
 const esquemaFormulario = z.object({
   correo: z.email('Ingresa un correo válido'),
@@ -27,13 +31,17 @@ export function FormularioIniciarSesion({ destino }: PropsFormularioIniciarSesio
   const enrutador = useRouter()
   const [correo, setCorreo] = useState('')
   const [contrasena, setContrasena] = useState('')
+  const [errores, setErrores] = useState<ErroresCampo>({})
 
   const { ejecutar, cargando, error } = useAccionAsincrona(async () => {
     const validacion = esquemaFormulario.safeParse({ correo, contrasena })
 
     if (!validacion.success) {
-      throw new Error(validacion.error.issues[0]?.message ?? 'Revisa los datos ingresados')
+      setErrores(erroresPorCampo(validacion.error, CAMPOS))
+      return
     }
+
+    setErrores({})
 
     const { error: errorAutenticacion } = await clienteAutenticacion.signIn.email({
       email: correo,
@@ -73,10 +81,17 @@ export function FormularioIniciarSesion({ destino }: PropsFormularioIniciarSesio
           autoComplete="email"
           placeholder="tu@correo.com"
           value={correo}
-          onChange={(evento) => setCorreo(evento.target.value)}
+          onChange={(evento) => {
+            setCorreo(evento.target.value)
+            setErrores((actuales) => limpiarCampo(actuales, 'correo'))
+          }}
           disabled={cargando}
+          aria-invalid={Boolean(errores.correo)}
+          aria-describedby={errores.correo ? 'correo-error' : undefined}
+          className={errores.correo ? 'border-destructive' : undefined}
           required
         />
+        <MensajeError id="correo-error">{errores.correo}</MensajeError>
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="contrasena">Contraseña</Label>
@@ -84,10 +99,17 @@ export function FormularioIniciarSesion({ destino }: PropsFormularioIniciarSesio
           id="contrasena"
           autoComplete="current-password"
           value={contrasena}
-          onChange={(evento) => setContrasena(evento.target.value)}
+          onChange={(evento) => {
+            setContrasena(evento.target.value)
+            setErrores((actuales) => limpiarCampo(actuales, 'contrasena'))
+          }}
           disabled={cargando}
+          aria-invalid={Boolean(errores.contrasena)}
+          aria-describedby={errores.contrasena ? 'contrasena-error' : undefined}
+          className={errores.contrasena ? 'border-destructive' : undefined}
           required
         />
+        <MensajeError id="contrasena-error">{errores.contrasena}</MensajeError>
       </div>
       <Button
         type="submit"

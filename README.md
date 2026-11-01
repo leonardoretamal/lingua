@@ -5,6 +5,8 @@ App web para aprender idiomas con IA.
 ## Índice
 
 - [Qué es Lingua](#qué-es-lingua)
+- [Stack](#stack)
+- [Documentación](#documentación)
 - [Requisitos](#requisitos)
 - [Puesta en marcha](#puesta-en-marcha)
 - [Guía de variables de entorno](#guía-de-variables-de-entorno)
@@ -27,6 +29,25 @@ App web para aprender idiomas con IA.
 ## Qué es Lingua
 
 App web tipo Busuu, en español neutro, para aprender idiomas desde cero. El primer idioma de destino es el coreano (A1 a C2, TOPIK 1 a 6) para hispanohablantes. La arquitectura es agnóstica del idioma: coreano es el primero y la base permite agregar japonés y portugués sin refactor.
+
+## Stack
+
+- Monorepo con pnpm workspaces y Turborepo.
+- Next.js 15 con App Router, React, TypeScript estricto, Tailwind CSS v4 y shadcn/ui.
+- PostgreSQL en Supabase con Drizzle ORM.
+- Better Auth y Zod.
+- IA con el SDK de Vercel y la cascada NVIDIA, Gemini, Groq y Ling.
+- Despliegue en Vercel, errores en Sentry y verificación con Playwright.
+
+El inventario completo, con dependencias, variables y ramas, está en [`docs/agentes/stack-tecnico.md`](docs/agentes/stack-tecnico.md).
+
+## Documentación
+
+- [`AGENTS.md`](AGENTS.md): índice maestro y reglas del proyecto.
+- [`design.md`](design.md): sistema de diseño, obligatorio antes de tocar UI.
+- [`docs/agentes/`](docs/agentes): reglas de frontend, backend, seguridad, logs, Git, esperas, verificación y lanzamiento.
+- [`docs/producto/`](docs/producto): estado, roadmap, contenido, plataforma y base de datos.
+- [`BITACORA.md`](BITACORA.md): registro de trabajo por issue.
 
 ## Requisitos
 

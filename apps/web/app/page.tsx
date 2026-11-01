@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 
 import { Button } from '@lingua/ui/components/button'
 import {

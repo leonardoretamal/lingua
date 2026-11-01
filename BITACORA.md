@@ -1,6 +1,17 @@
-# Bitacora
+# Bitácora
 
-Una entrada por issue resuelto: que pedia, que se hizo, cuando y quien lo soluciono. Las entradas nuevas van al final. No escribas aqui nombres de variables de entorno, secretos, URLs de produccion ni umbrales exactos de seguridad.
+Una entrada por issue o tarea resuelta. Las entradas nuevas van al final y en orden cronológico. No se fragmenta y no contiene reglas.
+
+Campos mínimos de cada entrada:
+
+- Título en el encabezado, con el número de issue cuando exista.
+- `Fecha`, en formato AAAA-MM-DD.
+- `Estado`: abierto, en revisión o cerrado.
+- `Resuelto por`: la persona, nunca un agente.
+- `PR` o commit de referencia.
+- `Qué pedía` y `Qué se hizo`, en lenguaje claro.
+
+No escribas aquí nombres de variables de entorno, secretos, URLs de producción ni umbrales exactos de seguridad.
 
 ## #6: [bug] Pronunciacion: el reconocimiento de voz confunde la palabra
 
@@ -137,3 +148,24 @@ Una entrada por issue resuelto: que pedia, que se hizo, cuando y quien lo soluci
 - **PR:** pendiente
 - **Qué pedía:** Que el reto semanal siguiera el nivel real de la persona y no pidiera oraciones en A0, que el envío dejara de fallar, ocultar el botón de Diario sin eliminarlo y rehacer las lecciones con la estructura de Busuu investigada con REA y Playwright.
 - **Qué se hizo:** El reto usa el nivel CEFR alcanzado, pide palabras en A0, frases cortas en A1 y oraciones en A2 o superior, con un parser tolerante para los proveedores de IA y 15 s de margen. Se ocultó Diario del navbar conservando ruta y API. Se reescribieron las 320 lecciones (2.429 ejercicios) con una especificación de contenido y un validador nuevos, y el seed por lotes bajó a unos 10 s. La investigación quedó en `docs/busuu-benchmark.md` y `docs/especificacion-contenido.md`.
+
+## 2026-11-01: Alineación con la guía de setup con IA
+
+- **Fecha:** 2026-11-01
+- **Estado:** cerrado
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** pendiente
+- **Qué pedía:** alinear el repositorio con la guía personal de setup para programar con IA: documentación base completa, reglas en documentos temáticos, `AGENTS.md` como índice liviano, plantillas de PR e issues, bitácora con campos mínimos y cierre con verificación.
+- **Qué se hizo:** Se dividió `AGENTS.md` en un índice de menos de 300 líneas y se movieron las reglas a `docs/agentes/` y el estado del producto a `docs/producto/`. Se crearon dieciséis documentos nuevos de reglas e inventario técnico, se actualizaron el README, la plantilla de PR, la plantilla de issues y los ejemplos de entorno por paquete, se renombró la bitácora y se completaron sus campos. Se retiró el workflow de CI en la nube por la regla de costos en proyectos personales privados, se agregó la verificación de formato al gancho de pre-commit, se instaló Pino como logger del servidor y se documentaron las decisiones de idioma, internacionalización, arquitectura y agentes de cierre. Verificado con typecheck, lint, tests y build.
+- **Complemento (misma fecha):** se implementaron la pantalla de arranque, los esqueletos por sección, la restauración de la posición de scroll al retroceder y el debounce de 350 ms en la búsqueda de gramática, con verificación en navegador en escritorio y 390x600 sin errores de consola. Se agregó a las reglas de conducta la obligación de preguntar el alcance antes de ejecutar y de no marcar como hecho lo que solo quedó documentado.
+- **Subagentes:** ninguno en esta tarea. La regla de `security-auditor` en toda tarea entró en la misma fecha y aplica desde la próxima.
+
+## 2026-11-01: Ronda 3 de la guía de setup
+
+- **Fecha:** 2026-11-01
+- **Estado:** cerrado
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** pendiente
+- **Qué pedía:** aplicar el prompt de dos etapas sobre la guía actualizada, con matriz de trazabilidad y decisiones explícitas por cada punto de código o funcionalidad.
+- **Qué se hizo:** Se implementó la página 404, la flecha de retroceso, la restauración del foco, los errores de validación debajo de cada input y Ajustes con perfil, seguridad, sesiones y privacidad, incluida la eliminación básica de cuenta con doble confirmación y cascada. Se revisaron los metadatos de las páginas. Se descartaron por decisión la verificación por correo, el aviso legal, Lighthouse, robots, sitemap, JSON-LD y la base de prueba separada, y se registraron como exclusiones con motivo. La matriz quedó en 229 puntos con cobertura completa.
+- **Subagentes:** `security-auditor` ejecutado el 01/11/2026. Seis hallazgos corregidos (contraseña para borrar, redirección abierta, rate limit, auditoría del borrado, limpieza del navegador y validación del nombre) y tres pendientes (contenido personal en las tablas de IA, enumeración de cuentas y cabeceras de seguridad).

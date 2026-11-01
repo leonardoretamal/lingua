@@ -6,6 +6,9 @@ import { Input } from '@lingua/ui/components/input'
 import { PestanasPildora } from '@lingua/ui/components/pestanas-pildora'
 import { SearchIcon } from 'lucide-react'
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import { useEffect, useState } from 'react'
+
+import { useDebounce } from '@/hooks/use-debounce'
 
 const OPCIONES_NIVEL = ['todos', ...NIVELES_CEFR] as const
 
@@ -25,6 +28,20 @@ export function FiltrosGramatica() {
     },
     { shallow: false, scroll: false },
   )
+  const [texto, setTexto] = useState(filtros.q)
+  const textoDiferido = useDebounce(texto, 350)
+
+  useEffect(() => {
+    setTexto(filtros.q)
+  }, [filtros.q])
+
+  useEffect(() => {
+    if (textoDiferido === filtros.q) {
+      return
+    }
+
+    void setFiltros({ q: textoDiferido, pagina: 1 })
+  }, [textoDiferido, filtros.q, setFiltros])
 
   return (
     <TarjetaSuperficie className="flex flex-col gap-3 p-3 sm:p-4">
@@ -34,8 +51,8 @@ export function FiltrosGramatica() {
           aria-hidden="true"
         />
         <Input
-          value={filtros.q}
-          onChange={(evento) => void setFiltros({ q: evento.target.value, pagina: 1 })}
+          value={texto}
+          onChange={(evento) => setTexto(evento.target.value)}
           placeholder="Buscar regla o fórmula"
           aria-label="Buscar regla"
           className="h-10 rounded-xl pl-9 transition-all duration-200 hover:border-ring/40"

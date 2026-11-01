@@ -23,6 +23,25 @@ interface PropsPaginaIniciarSesion {
   searchParams: Promise<{ destino?: string }>
 }
 
+function resolverDestino(valor: string | undefined): string {
+  if (!valor) {
+    return '/panel'
+  }
+
+  try {
+    const base = new URL('https://lingua.local')
+    const candidato = new URL(valor, base)
+
+    if (candidato.origin !== base.origin) {
+      return '/panel'
+    }
+
+    return `${candidato.pathname}${candidato.search}`
+  } catch {
+    return '/panel'
+  }
+}
+
 export default async function PaginaIniciarSesion({ searchParams }: PropsPaginaIniciarSesion) {
   const [sesion, { destino }] = await Promise.all([obtenerSesion(), searchParams])
 
@@ -30,8 +49,7 @@ export default async function PaginaIniciarSesion({ searchParams }: PropsPaginaI
     redirect('/panel')
   }
 
-  const destinoSeguro =
-    destino && destino.startsWith('/') && !destino.startsWith('//') ? destino : '/panel'
+  const destinoSeguro = resolverDestino(destino)
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-6 px-4 py-10">

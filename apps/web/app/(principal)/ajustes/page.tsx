@@ -1,16 +1,37 @@
+import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import { Revelar } from '@lingua/ui/components/revelar'
 
 import { DIAS_ESTUDIO_POR_DEFECTO } from '@/lib/dias-estudio'
 import { isFeatureEnabled } from '@/lib/feature-flags'
 import { variableIaDisponible } from '@/lib/entorno'
+import { auth } from '@/lib/auth'
+import { describirDispositivo } from '@/lib/dispositivo'
 import { obtenerUsuarioXp } from '@/lib/panel'
 import { contarSuscripciones } from '@/lib/push'
 import { obtenerSesion } from '@/lib/sesion'
 
 import { PanelProveedores, type EstadoIntegraciones } from '@/components/ajustes/panel-proveedores'
+import { Perfil } from '@/components/ajustes/perfil'
 import { PlanEstudio } from '@/components/ajustes/plan-estudio'
 import { PreferenciasEstudio } from '@/components/ajustes/preferencias-estudio'
 import { PreferenciasRecordatorio } from '@/components/ajustes/preferencias-recordatorio'
+import { Privacidad } from '@/components/ajustes/privacidad'
+import { Seguridad } from '@/components/ajustes/seguridad'
+import { Sesiones, type SesionListada } from '@/components/ajustes/sesiones'
+
+export const metadata: Metadata = {
+  title: 'Ajustes',
+}
+
+const SECCIONES = [
+  { id: 'perfil', etiqueta: 'Perfil' },
+  { id: 'seguridad', etiqueta: 'Seguridad' },
+  { id: 'sesiones', etiqueta: 'Sesiones' },
+  { id: 'notificaciones', etiqueta: 'Notificaciones' },
+  { id: 'estudio', etiqueta: 'Estudio' },
+  { id: 'privacidad', etiqueta: 'Privacidad' },
+]
 
 export default async function PaginaAjustes() {
   const sesion = await obtenerSesion()
@@ -27,6 +48,14 @@ export default async function PaginaAjustes() {
       }
   const notificacionesPushActivas = await isFeatureEnabled('notificaciones-push')
   const suscripcionesPush = sesion ? await contarSuscripciones(sesion.user.id) : 0
+
+  const sesionesCrudas = sesion ? await auth.api.listSessions({ headers: await headers() }) : []
+  const sesiones: SesionListada[] = sesionesCrudas.map((item) => ({
+    id: item.id,
+    creada: item.createdAt instanceof Date ? item.createdAt.toISOString() : String(item.createdAt),
+    dispositivo: describirDispositivo(item.userAgent),
+    actual: item.id === sesion?.session.id,
+  }))
 
   const integraciones: EstadoIntegraciones = {
     nvidia: variableIaDisponible('NVIDIA_API_KEY'),
@@ -46,30 +75,61 @@ export default async function PaginaAjustes() {
           </span>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Ajustes</h1>
           <p className="text-sm text-muted-foreground">
-            Preferencias de estudio y estado de los proveedores de IA y de voz.
+            Perfil, seguridad, sesiones, notificaciones, preferencias de estudio y privacidad.
           </p>
         </div>
       </Revelar>
-      <Revelar retraso={0.06}>
-        <PreferenciasEstudio
-          metaDiariaMinutos={preferencias.metaDiariaMinutos}
-          modoGramaticaProfunda={preferencias.modoGramaticaProfunda}
-        />
+      <Revelar retraso={0.04}>
+        <nav aria-label="Secciones de ajustes" className="flex flex-wrap gap-2">
+          {SECCIONES.map((seccion) => (
+            <a
+              key={seccion.id}
+              href={`#${seccion.id}`}
+              className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-ring/40 hover:text-foreground"
+            >
+              {seccion.etiqueta}
+            </a>
+          ))}
+        </nav>
       </Revelar>
-      <PlanEstudio
-        diasEstudio={preferencias.diasEstudio}
-        minutosSesion={preferencias.minutosSesion}
-      />
-      {notificacionesPushActivas ? (
-        <Revelar retraso={0.12}>
-          <PreferenciasRecordatorio
-            clavePublica={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''}
-            habilitadoInicial={preferencias.recordatorioHabilitado && suscripcionesPush > 0}
-            horaInicial={preferencias.recordatorioHora}
-            zonaInicial={preferencias.recordatorioZona}
-          />
+      {sesion ? (
+        <Revelar retraso={0.06}>
+          <Perfil nombre={sesion.user.name} correo={sesion.user.email} />
         </Revelar>
       ) : null}
+      <Revelar retraso={0.08}>
+        <Seguridad />
+      </Revelar>
+      <Revelar retraso={0.1}>
+        <Sesiones sesiones={sesiones} />
+      </Revelar>
+      {notificacionesPushActivas ? (
+        <div id="notificaciones" className="scroll-mt-6">
+          <Revelar retraso={0.12}>
+            <PreferenciasRecordatorio
+              clavePublica={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''}
+              habilitadoInicial={preferencias.recordatorioHabilitado && suscripcionesPush > 0}
+              horaInicial={preferencias.recordatorioHora}
+              zonaInicial={preferencias.recordatorioZona}
+            />
+          </Revelar>
+        </div>
+      ) : null}
+      <div id="estudio" className="flex scroll-mt-6 flex-col gap-6">
+        <Revelar retraso={0.14}>
+          <PreferenciasEstudio
+            metaDiariaMinutos={preferencias.metaDiariaMinutos}
+            modoGramaticaProfunda={preferencias.modoGramaticaProfunda}
+          />
+        </Revelar>
+        <PlanEstudio
+          diasEstudio={preferencias.diasEstudio}
+          minutosSesion={preferencias.minutosSesion}
+        />
+      </div>
+      <Revelar retraso={0.16}>
+        <Privacidad />
+      </Revelar>
       <Revelar retraso={0.18}>
         <PanelProveedores integraciones={integraciones} />
       </Revelar>

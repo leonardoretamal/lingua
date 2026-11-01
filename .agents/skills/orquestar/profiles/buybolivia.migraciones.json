@@ -1,0 +1,22 @@
+{
+  "descripcion": "Migraciones de BuyBolivia: dev las aplica el orquestador con scripts/aplicar-migracion-dev.mjs por la API de gestion de Supabase con un token personal (decision del usuario del 6-oct: no se cambia la contrasena compartida de la base de dev); produccion es manual (desde el 19-oct-2026 la coordina Cristhian con Miro; antes Thom). Sin credenciales aqui: solo referencias de proyecto (no secretas) y rutas. Para volver al modo con contrasena: driver pg y credVar DEV_DB_URL.",
+  "driver": "management-api",
+  "credFile": "~/.config/orquestar/buybolivia-dev.env",
+  "credVar": "SUPABASE_ACCESS_TOKEN",
+  "devRef": "osycubeaksrtclybmgsh",
+  "prodRef": "qgvhlfhpujkaumxdcior",
+  "tablaControl": "public.orquestar_migraciones",
+  "carpetaMigraciones": "supabase/migrations",
+  "pgDesde": "api",
+  "produccion": {
+    "descripcion": "Produccion (desde el 29-oct-2026, decision de Leonardo): la aplica el orquestador con scripts/aplicar-migracion-prod.mjs (script APARTE del de dev) por la API de gestion con un token personal de produccion. Cada escritura exige selector con la lista exacta, --confirmo <sha12> del archivo y --respaldo-ok; en modo autonomo nunca escribe. lineaBaseHasta: las migraciones con numero <= 136 se aplicaron a mano y no se reaplican ni se registran (<= 125 por historia; 126 a 136 verificadas en produccion con consultas de solo lectura el 29-oct-2026); de la 137 en adelante se registran en la tabla de control al aplicarse. Dos tokens: lectura (endpoint de solo lectura, 90 dias) y escritura (solo durante la ventana autorizada, 1 dia).",
+    "credFile": "~/.config/orquestar/buybolivia-prod.env",
+    "credVar": "SUPABASE_PROD_ACCESS_TOKEN",
+    "tablaControl": "public.orquestar_migraciones",
+    "lineaBaseHasta": 136,
+    "fueraDeBase": [65],
+    "ramaFuente": "origin/dev",
+    "exigirRespaldo": true,
+    "statementTimeoutSegundos": 120
+  }
+}

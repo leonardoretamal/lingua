@@ -10,9 +10,13 @@ import { Input } from '@lingua/ui/components/input'
 import { Label } from '@lingua/ui/components/label'
 import { toast } from '@lingua/ui/components/toast'
 
+import { MensajeError } from '@/components/formularios/mensaje-error'
 import { useAccionAsincrona } from '@/hooks/use-accion-asincrona'
 import { clienteAutenticacion } from '@/lib/auth-cliente'
+import { erroresPorCampo, limpiarCampo, type ErroresCampo } from '@/lib/errores-formulario'
 import { traducirErrorAutenticacion } from '@/lib/errores-autenticacion'
+
+const CAMPOS = ['nombre', 'correo', 'contrasena', 'confirmacion'] as const
 
 const esquemaFormulario = z
   .object({
@@ -32,13 +36,17 @@ export function FormularioRegistro() {
   const [correo, setCorreo] = useState('')
   const [contrasena, setContrasena] = useState('')
   const [confirmacion, setConfirmacion] = useState('')
+  const [errores, setErrores] = useState<ErroresCampo>({})
 
   const { ejecutar, cargando, error } = useAccionAsincrona(async () => {
     const validacion = esquemaFormulario.safeParse({ nombre, correo, contrasena, confirmacion })
 
     if (!validacion.success) {
-      throw new Error(validacion.error.issues[0]?.message ?? 'Revisa los datos ingresados')
+      setErrores(erroresPorCampo(validacion.error, CAMPOS))
+      return
     }
+
+    setErrores({})
 
     const { error: errorAutenticacion } = await clienteAutenticacion.signUp.email({
       name: nombre,
@@ -78,10 +86,17 @@ export function FormularioRegistro() {
           autoComplete="name"
           placeholder="Tu nombre"
           value={nombre}
-          onChange={(evento) => setNombre(evento.target.value)}
+          onChange={(evento) => {
+            setNombre(evento.target.value)
+            setErrores((actuales) => limpiarCampo(actuales, 'nombre'))
+          }}
           disabled={cargando}
+          aria-invalid={Boolean(errores.nombre)}
+          aria-describedby={errores.nombre ? 'nombre-error' : undefined}
+          className={errores.nombre ? 'border-destructive' : undefined}
           required
         />
+        <MensajeError id="nombre-error">{errores.nombre}</MensajeError>
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="correo">Correo</Label>
@@ -91,10 +106,17 @@ export function FormularioRegistro() {
           autoComplete="email"
           placeholder="tu@correo.com"
           value={correo}
-          onChange={(evento) => setCorreo(evento.target.value)}
+          onChange={(evento) => {
+            setCorreo(evento.target.value)
+            setErrores((actuales) => limpiarCampo(actuales, 'correo'))
+          }}
           disabled={cargando}
+          aria-invalid={Boolean(errores.correo)}
+          aria-describedby={errores.correo ? 'correo-error' : undefined}
+          className={errores.correo ? 'border-destructive' : undefined}
           required
         />
+        <MensajeError id="correo-error">{errores.correo}</MensajeError>
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="contrasena">Contraseña</Label>
@@ -102,10 +124,17 @@ export function FormularioRegistro() {
           id="contrasena"
           autoComplete="new-password"
           value={contrasena}
-          onChange={(evento) => setContrasena(evento.target.value)}
+          onChange={(evento) => {
+            setContrasena(evento.target.value)
+            setErrores((actuales) => limpiarCampo(actuales, 'contrasena'))
+          }}
           disabled={cargando}
+          aria-invalid={Boolean(errores.contrasena)}
+          aria-describedby={errores.contrasena ? 'contrasena-error' : undefined}
+          className={errores.contrasena ? 'border-destructive' : undefined}
           required
         />
+        <MensajeError id="contrasena-error">{errores.contrasena}</MensajeError>
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="confirmacion">Confirmar contraseña</Label>
@@ -113,10 +142,17 @@ export function FormularioRegistro() {
           id="confirmacion"
           autoComplete="new-password"
           value={confirmacion}
-          onChange={(evento) => setConfirmacion(evento.target.value)}
+          onChange={(evento) => {
+            setConfirmacion(evento.target.value)
+            setErrores((actuales) => limpiarCampo(actuales, 'confirmacion'))
+          }}
           disabled={cargando}
+          aria-invalid={Boolean(errores.confirmacion)}
+          aria-describedby={errores.confirmacion ? 'confirmacion-error' : undefined}
+          className={errores.confirmacion ? 'border-destructive' : undefined}
           required
         />
+        <MensajeError id="confirmacion-error">{errores.confirmacion}</MensajeError>
       </div>
       <Button
         type="submit"

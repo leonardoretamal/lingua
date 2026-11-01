@@ -1,0 +1,92 @@
+name: Tarea técnica
+description: Trabajo de mantenimiento, documentación, infraestructura o deuda técnica
+title: '[task] '
+labels: ['task']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Para trabajo que no es un error ni una funcionalidad nueva.
+        Si la tarea toca UI, recuerda leer `design.md` y cargar las skills de antislop.
+        No incluyas secretos, tokens ni datos personales.
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Qué situación motiva la tarea y por qué conviene hacerla ahora.
+      placeholder: El documento de reglas quedó desactualizado tras la reestructura del repositorio.
+    validations:
+      required: true
+
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: Qué tiene que quedar hecho para considerar la tarea cerrada.
+      placeholder: |
+        - AGENTS.md queda por debajo de 600 líneas.
+        - Las reglas viven en docs/agentes.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      description: Dónde se concentra el trabajo.
+      options:
+        - Documentación
+        - Reglas del agente
+        - Frontend
+        - Backend
+        - Base de datos
+        - Infraestructura
+        - Contenido pedagógico
+        - Pruebas
+        - Otro
+    validations:
+      required: true
+
+  - type: textarea
+    id: alcance
+    attributes:
+      label: Alcance y límites
+      description: Qué entra y qué queda explícitamente fuera.
+      placeholder: |
+        Entra: dividir AGENTS.md.
+        No entra: cambiar componentes de la interfaz.
+    validations:
+      required: false
+
+  - type: textarea
+    id: verificacion
+    attributes:
+      label: Cómo se verifica
+      description: Comandos, recorridos o capturas que demuestran que quedó bien.
+      placeholder: |
+        - pnpm typecheck
+        - pnpm lint
+        - pnpm test
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridad
+    attributes:
+      label: Prioridad
+      options:
+        - Baja
+        - Media
+        - Alta
+        - Bloqueante
+    validations:
+      required: true
+
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas adicionales
+      description: Riesgos, dependencias con otros issues o referencias.
+    validations:
+      required: false

@@ -1,3 +1,5 @@
 pnpm lint-staged
 pnpm typecheck
 pnpm lint
+pnpm format:check
+shellcheck --severity=warning bin/*

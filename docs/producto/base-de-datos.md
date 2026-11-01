@@ -1,0 +1,55 @@
+# Base de datos
+
+Esquema, tablas y seeds de Lingua. Se extrajo de `AGENTS.md` el 01/11/2026.
+Las reglas de acceso a datos viven en `docs/agentes/reglas-backend.md`.
+
+## Stack de datos
+
+Supabase (PostgreSQL) con Drizzle ORM. Sin SQL a mano y sin TypeORM. Las migraciones se generan con drizzle-kit y los seeds son JSON versionados en `packages/db/seeds`, validados con Zod.
+
+## Tablas previstas
+
+- users y sessions (Better Auth), más accounts y verifications.
+- courses (sourceLanguage, targetLanguage, targetLevel).
+- units (courseId, cefrLevel, topikLevel, orden, título, slug).
+- lessons (unitId, cefrLevel, difficulty, orden, tipo, título).
+- exercises (lessonId, cefrLevel, tipo, formality, payload JSONB).
+- grammar_rules (cefrLevel, slug, name, formula, examples JSONB, exceptions JSONB, comparisonEs, comparisonEn, comparisonZh, advancedExamples JSONB, etymology); los campos de gramática profunda se agregaron el 21/09/2026 con la migración 0007.
+- lesson_grammar (lessonId, grammarRuleId).
+- user_progress (userId, lessonId, completed, score, xp).
+- user_xp (userId, totalXp, level, streak, streakFreezes, streakFreezeMonth, lastPracticeDate, dailyGoalMinutes, deepGrammarMode, reminderEnabled, reminderHour, reminderTimezone, lastReminderSentAt); `streak_freeze_month` se agregó en FASE 9 con la migración 0005.
+- push_subscriptions (userId, endpoint único, p256dh, auth, expirationTime, userAgent), agregada en FASE 8 con la migración 0004.
+- weekly_challenges con índice único (userId, weekStart), agregado en FASE 10 con la migración 0006.
+- review_cards (userId, exerciseId, easeFactor, interval, nextReview, repetitions, failureCount).
+- user_achievements, achievements, ai_logs.
+- journal_entries (userId, content, correction, feedback, score, clarifications JSONB), con el chat de aclaración agregado el 21/09/2026 con la migración 0007.
+- ai_cache (cache_key único, endpoint, provider, is_fallback, fallback_reason, response, expires_at), agregada en FASE 4 con la migración 0001.
+- feature_flags, analytics_events.
+- user_mistakes (errores persistentes), migración 0010, conectada al flujo de progreso y visible en `/repasos`.
+- Migraciones 0013 (intención y duración en lecciones), 0014 (fuerza de vocabulario) y 0015 (plan de estudio, idempotencia y enum de ejercicios nuevos), aplicadas el 20/10/2026.
+
+Todas las tablas llevan id uuid, createdAt y updatedAt. Soft delete (deleted_at) en users, lessons, grammar_rules y journal_entries. Hard delete solo en logs secundarios (analytics_events y ai_logs viejos).
+
+## Notas del esquema implementado
+
+- Better Auth usa las tablas users, sessions, accounts y verifications. Los ids son uuid: Better Auth los genera con advanced.database.generateId.
+- Se agregó user_achievements como tabla de unión de logros desbloqueados, necesaria para la FASE 5.
+- El nombrado de columnas sigue literalmente la especificación original: por ejemplo orden y titulo en units y lessons, nombre, descripcion, habilitado y metadatos en feature_flags.
+- El tipado de las tablas se consume desde `@lingua/db` con `db.query` para consultas relacionales.
+- El nivel A0 se agregó al enum `nivel_cefr` con la migración 0008 (`ADD VALUE 'A0' BEFORE 'A1'`).
+- El tipo de ejercicio `lectura` se agregó con la migración 0009.
+
+## Seeds
+
+- Versionados en JSON dentro de `packages/db/seeds/`.
+- El script `seed.ts` lee los JSON, valida con Zod e inserta con Drizzle. Las banderas usan `onConflictDoUpdate` (el JSON es la fuente de verdad); los logros siguen con `onConflictDoNothing`.
+- Comando: `pnpm db:seed`. Antes de sembrar, `pnpm --filter @lingua/db validar:contenido`.
+- El seed agrupa las actualizaciones de ejercicios en lotes de 200 y el contenido completo tarda alrededor de 10 segundos.
+- Contenido actual: banderas.json (feature flags), logros.json (7 logros con requisitos tipados en packages/db/src/validacion/logros.ts) y el contenido de los 7 niveles (A0 a C2) agrupado por curso, lecciones y gramática.
+- El sembrador (`seed-contenido.ts`) es idempotente por slug y por orden de ejercicio, para no perder las tarjetas de repaso existentes.
+
+## Estado del contenido
+
+- 7 cursos (A0 a C2), 173 reglas gramaticales y 86 archivos de lecciones al cierre de la FASE 12.
+- Reescritura del 20/10/2026: 320 lecciones y 2.429 ejercicios con la estructura de Busuu. El detalle está en `docs/busuu-benchmark.md`, `docs/duolingo-benchmark.md` y `docs/especificacion-contenido.md`.
+- Al 20/10/2026 la base quedó con 399 lecciones y 2.508 ejercicios sembrados.

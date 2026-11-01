@@ -11,6 +11,7 @@
 #   dev   · high effort · continue last session
 #   plan  · max effort  · new named session      (GSD planning)
 #   exec  · fast model  · continue last session  (GSD execution)
+#   opencode: the model is picked inside the TUI, V2 removed the --model flag
 #
 # HEADROOM
 #   All traffic is forced through the local headroom proxy (http://localhost:8787)
@@ -51,9 +52,9 @@ preset_flags() {
     claude:dev)       echo "--permission-mode bypassPermissions --model opus --effort high --ide -c" ;;
     claude:plan)      echo "--permission-mode bypassPermissions --model opus --effort max --ide" ;;
     claude:exec)      echo "--permission-mode bypassPermissions --model sonnet --effort high --ide -c" ;;
-    opencode:dev)     echo "-m opencode/claude-opus-4-8 -c" ;;
-    opencode:plan)    echo "-m opencode/claude-opus-4-8" ;;
-    opencode:exec)    echo "-m opencode/claude-sonnet-4-6 -c" ;;
+    opencode:dev)     echo "-c" ;;
+    opencode:plan)    echo "" ;;
+    opencode:exec)    echo "-c" ;;
     *) echo "" ;;
   esac
 }
@@ -64,9 +65,9 @@ preset_label() {
     claude:dev)       echo "opus · high · bypassPerms · continue" ;;
     claude:plan)      echo "opus · max effort · named session" ;;
     claude:exec)      echo "sonnet · high · bypassPerms · continue" ;;
-    opencode:dev)     echo "opus-4-8 · continue" ;;
-    opencode:plan)    echo "opus-4-8 · named session" ;;
-    opencode:exec)    echo "sonnet-4-6 · continue" ;;
+    opencode:dev)     echo "continue session" ;;
+    opencode:plan)    echo "new session" ;;
+    opencode:exec)    echo "continue session" ;;
     *) echo "" ;;
   esac
 }
@@ -167,7 +168,7 @@ PROJECT_DIR="${PROJECT_DIR:-$(pwd)}"
 if [[ $DO_STATUS -eq 1 ]]; then
   if [[ "$TOOL" == claude ]]; then
     command -v ruflo >/dev/null 2>&1 || { echo -e "${YELLOW}✗ ruflo not found${RESET}" >&2; exit 1; }
-    ruflo status
+    ruflo daemon status
   else
     echo -e "${YELLOW}⚠ --status shows ruflo swarm status (claude only)${RESET}" >&2
     echo -e "${DIM}  For opencode session info: opencode --help${RESET}" >&2
@@ -189,11 +190,11 @@ if [[ $FRESH -eq 1 ]]; then
 fi
 
 # plan: auto-name the session - MMDD-HHMM avoids same-day collisions
-if [[ "$PRESET" == "plan" ]]; then
+# opencode V2 has no --title/--session naming flag, so only Claude gets a named session
+if [[ "$PRESET" == "plan" && "$TOOL" == claude ]]; then
   SESSION_NAME="$(basename "$PROJECT_DIR")-$(date +%m%d-%H%M)"
-  NAME_FLAG="$( [[ "$TOOL" == claude ]] && echo "--name" || echo "--title" )"
-  if ! printf '%s\n' "${USER_ARGS[@]+"${USER_ARGS[@]}"}" | grep -q -- "^${NAME_FLAG}$"; then
-    USER_ARGS+=("$NAME_FLAG" "$SESSION_NAME")
+  if ! printf '%s\n' "${USER_ARGS[@]+"${USER_ARGS[@]}"}" | grep -q -- "^--name$"; then
+    USER_ARGS+=("--name" "$SESSION_NAME")
   fi
 fi
 
@@ -244,9 +245,10 @@ if [[ "$TOOL" == claude ]]; then
     fi
   fi
 
-  echo -e "${YELLOW}▶ Starting ruflo daemon + swarm (best-effort)...${RESET}"
-  ruflo start --daemon >/dev/null 2>&1 &
-  echo -e "${GREEN}✓ ruflo daemon launch issued (swarm: hierarchical-mesh)${RESET}"
+  echo -e "${YELLOW}▶ Starting ruflo daemon (best-effort)...${RESET}"
+  # v3.66: "ruflo start --daemon" initializes the swarm and exits; the worker daemon is what stays alive
+  ruflo daemon start >/dev/null 2>&1 || true
+  echo -e "${GREEN}✓ ruflo worker daemon launch issued (TTL 12h)${RESET}"
   echo -e "${GREEN}✓ MCP server: managed by Claude Code (registered in ~/.claude.json)${RESET}"
 
   echo ""
