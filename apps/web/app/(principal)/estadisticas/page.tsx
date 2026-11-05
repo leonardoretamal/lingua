@@ -1,6 +1,8 @@
 import { Card } from '@lingua/ui/components/card'
 import { Revelar } from '@lingua/ui/components/revelar'
 import { EncabezadoSeccion } from '@lingua/ui/components/encabezado-seccion'
+import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
+import { BarChart3Icon } from 'lucide-react'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 
@@ -33,6 +35,9 @@ export default async function PaginaEstadisticas() {
     isFeatureEnabled('compartir-progreso'),
   ])
 
+  const totalXp = xpPorDia.reduce((total, dia) => total + dia.xp, 0)
+  const hayActividad = xpPorDia.length > 0 && totalXp > 0
+
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       <Revelar>
@@ -41,7 +46,9 @@ export default async function PaginaEstadisticas() {
             <span className="text-xs font-semibold tracking-wide text-primary uppercase">
               Tu progreso
             </span>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Estadísticas</h1>
+            <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+              Estadísticas
+            </h1>
             <p className="text-sm text-muted-foreground">Tu progreso de los últimos 30 días.</p>
           </div>
           {puedeCompartir ? <BotonCompartir /> : null}
@@ -66,7 +73,15 @@ export default async function PaginaEstadisticas() {
             titulo="XP por día"
             descripcion="Actividad de los últimos 30 días."
           />
-          <GraficaXp datos={xpPorDia} />
+          {hayActividad ? (
+            <GraficaXp datos={xpPorDia} />
+          ) : (
+            <EstadoVacio
+              titulo="Aún no hay actividad"
+              descripcion="Completa una lección para ver tu XP aquí."
+              icono={<BarChart3Icon aria-hidden="true" />}
+            />
+          )}
         </Card>
       </Revelar>
 
