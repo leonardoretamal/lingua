@@ -146,7 +146,7 @@
               "romanizacion": "jumare mwo haesseoyo?",
               "traduccion": "¿Qué hiciste el fin de semana?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },
@@ -352,7 +352,7 @@
               "romanizacion": "mwo hago sipeoyo?",
               "traduccion": "¿Qué quieres hacer?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },

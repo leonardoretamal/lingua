@@ -148,7 +148,7 @@
               "romanizacion": "eodiga apayo?",
               "traduccion": "¿Qué le duele?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },
@@ -367,7 +367,7 @@
               "romanizacion": "museun yagi piryohaseyo?",
               "traduccion": "¿Qué medicina necesita?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },

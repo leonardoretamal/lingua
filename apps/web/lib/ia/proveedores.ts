@@ -13,23 +13,24 @@ export const MODELOS_IA: Record<ProveedorIA, string> = {
   nvidia: 'nvidia/nemotron-3-super-120b-a12b',
   gemini: 'gemini-3.6-flash',
   groq: 'openai/gpt-oss-120b',
-  ling: 'inclusionai/ling-3.0-flash-sante',
+  ling: 'google/gemini-2.5-flash',
   deepseek: 'deepseek/deepseek-v4.1-flash',
 }
 
-export const ORDEN_PROVEEDORES_IA: ProveedorIA[] = ['nvidia', 'gemini', 'groq', 'ling']
+export const ORDEN_PROVEEDORES_IA: ProveedorIA[] = ['gemini', 'groq', 'ling', 'nvidia']
 
 // Conversacion (chat, llamada y converse): Groq primero por latencia, Gemini
-// con margen acotado y NVIDIA al final para no quedarse esperando.
-export const ORDEN_PROVEEDORES_CONVERSACION: ProveedorIA[] = ['groq', 'gemini', 'nvidia', 'ling']
+// con margen acotado, el gateway de Vercel antes de NVIDIA (la cuenta actual
+// no tiene acceso a NVIDIA NIM y responde 404) y NVIDIA al final.
+export const ORDEN_PROVEEDORES_CONVERSACION: ProveedorIA[] = ['groq', 'gemini', 'ling', 'nvidia']
 
 // Groq y Gemini son los que sostienen la conversacion; Gemini necesita mas
 // margen y NVIDIA no responde en este endpoint, asi que no se espera de mas.
 export const TIMEOUTS_PROVEEDORES_CONVERSACION: Partial<Record<ProveedorIA, number>> = {
   groq: 10000,
   gemini: 15000,
-  nvidia: 6000,
   ling: 10000,
+  nvidia: 6000,
 }
 
 export const CASCADA_CONVERSACION = {

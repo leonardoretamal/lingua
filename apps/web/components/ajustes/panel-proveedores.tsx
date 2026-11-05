@@ -37,9 +37,9 @@ interface DatosProveedor {
 
 const PROVEEDORES: DatosProveedor[] = [
   {
-    proveedor: 'nvidia',
-    nombre: 'NVIDIA',
-    descripcion: 'Proveedor principal: Nemotron 3 Super 120B vía NVIDIA NIM, capa gratuita.',
+    proveedor: 'groq',
+    nombre: 'Groq',
+    descripcion: 'Proveedor principal de conversación, con GPT OSS 120B y razonamiento bajo.',
   },
   {
     proveedor: 'gemini',
@@ -47,14 +47,14 @@ const PROVEEDORES: DatosProveedor[] = [
     descripcion: 'Primer respaldo, con Gemini 3.6 Flash.',
   },
   {
-    proveedor: 'groq',
-    nombre: 'Groq',
-    descripcion: 'Segundo respaldo, con GPT OSS 120B.',
-  },
-  {
     proveedor: 'ling',
     nombre: 'Ling (Vercel)',
-    descripcion: 'Tercer respaldo: modelo gratuito de Vercel AI Gateway.',
+    descripcion: 'Segundo respaldo: Vercel AI Gateway con Gemini 2.5 Flash, capa gratuita.',
+  },
+  {
+    proveedor: 'nvidia',
+    nombre: 'NVIDIA',
+    descripcion: 'Último respaldo: Nemotron 3 Super 120B vía NVIDIA NIM, capa gratuita.',
   },
 ]
 

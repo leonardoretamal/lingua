@@ -1,34 +1,35 @@
 #!/usr/bin/env bash
-# lupe-start - unified launcher for Claude Code and opencode.
+# lupe-start — unified launcher for Claude Code, opencode and omp.
 # Boots headroom proxy (and ruflo swarm for Claude Code), then opens the chosen tool.
 # All tool flags are forwarded transparently.
 #
-# TOOL (anywhere in args - default: claude)
+# TOOL (anywhere in args — default: claude)
 #   claude    Claude Code + ruflo swarm
 #   opencode  opencode  (alias: oc)
+#   omp       omp       (syncs global + repo assets first)
 #
-# PRESETS (anywhere in args - default: dev)
+# PRESETS (anywhere in args — default: dev)
 #   dev   · high effort · continue last session
 #   plan  · max effort  · new named session      (GSD planning)
 #   exec  · fast model  · continue last session  (GSD execution)
-#   opencode: the model is picked inside the TUI, V2 removed the --model flag
 #
 # HEADROOM
 #   All traffic is forced through the local headroom proxy (http://localhost:8787)
-#   for 60-95% token compression. Sourcing ~/.headroom.env auto-starts the proxy.
-#   Override with --no-headroom (emergency bypass - prints a warning).
+#   for 60–95% token compression. Sourcing ~/.headroom.env auto-starts the proxy.
+#   Override with --no-headroom (emergency bypass — prints a warning).
 #
 # USAGE
 #   lupe-start                         claude · dev · current dir
 #   lupe-start opencode                opencode · dev · current dir
-#   lupe-start plan                    claude · plan · current dir
-#   lupe-start opencode plan           opencode · plan · current dir
-#   lupe-start plan /path/to/proj      claude · plan · explicit dir
-#   lupe-start opencode exec /path     all three, any order
+#   lupe-start omp                     omp · dev · current dir
+#   lupe-start omp plan                omp · plan · current dir
+#   lupe-start omp exec /path          all three, any order
 #   lupe-start exec --verbose          preset + extra tool flags
 #   lupe-start --fresh                 drop -c; start with clean context
+#   lupe-start --raw                    no preset flags; run the tool exactly as typed
+#   --auto (opencode/omp)               auto-approve permissions (omp: --auto-approve)
 #   lupe-start --graph                 refresh knowledge graph before launch
-#   lupe-start --status                show ruflo swarm status (claude only)
+#   lupe-start --status                show ruflo swarm status (claude) / omp info
 #   lupe-start --headroom-status       show headroom proxy status
 #   lupe-start --no-headroom           bypass headroom proxy
 #   lupe-start -h, --help              show this help
@@ -41,7 +42,7 @@ DIM='\033[2m'
 RESET='\033[0m'
 
 # ── Tool + preset classification ──────────────────────────────────────────────
-is_tool()   { [[ "$1" == claude || "$1" == opencode || "$1" == oc ]]; }
+is_tool()   { [[ "$1" == claude || "$1" == opencode || "$1" == oc || "$1" == omp ]]; }
 is_preset() { [[ "$1" == dev || "$1" == plan || "$1" == exec ]]; }
 
 normalize_tool() { [[ "$1" == oc ]] && echo opencode || echo "$1"; }
@@ -55,6 +56,9 @@ preset_flags() {
     opencode:dev)     echo "-c" ;;
     opencode:plan)    echo "" ;;
     opencode:exec)    echo "-c" ;;
+    omp:dev)          echo "--thinking high -c" ;;
+    omp:plan)         echo "--thinking max" ;;
+    omp:exec)         echo "--thinking low -c" ;;
     *) echo "" ;;
   esac
 }
@@ -68,6 +72,9 @@ preset_label() {
     opencode:dev)     echo "continue session" ;;
     opencode:plan)    echo "new session" ;;
     opencode:exec)    echo "continue session" ;;
+    omp:dev)          echo "thinking high · continue" ;;
+    omp:plan)         echo "thinking max · new session" ;;
+    omp:exec)         echo "thinking low · continue" ;;
     *) echo "" ;;
   esac
 }
@@ -81,7 +88,7 @@ headroom_status() {
     curl -fsS "http://localhost:${PORT}/livez" && echo " (healthy)" \
       || echo "headroom proxy not reachable on :${PORT}"
   else
-    echo "headroom not installed - run: pipx install \"headroom-ai[all]\"" >&2
+    echo "headroom not installed — run: pipx install \"headroom-ai[all]\"" >&2
     exit 1
   fi
 }
@@ -92,7 +99,7 @@ headroom_enforce() {
     source "$HOME/.headroom.env" >/dev/null 2>&1
   fi
   if ! command -v headroom >/dev/null 2>&1; then
-    echo -e "${YELLOW}✗ 'headroom' not on PATH - install with: pipx install \"headroom-ai[all]\"${RESET}" >&2
+    echo -e "${YELLOW}✗ 'headroom' not on PATH — install with: pipx install \"headroom-ai[all]\"${RESET}" >&2
     echo -e "${YELLOW}  (or rerun with --no-headroom to bypass)${RESET}" >&2
     exit 1
   fi
@@ -101,7 +108,7 @@ headroom_enforce() {
   fi
   HEADROOM_PORT="${HEADROOM_PORT:-8787}"
   if ! curl -fsS "http://localhost:${HEADROOM_PORT}/livez" >/dev/null 2>&1; then
-    echo -e "${YELLOW}✗ headroom proxy not reachable on :${HEADROOM_PORT} - aborting${RESET}" >&2
+    echo -e "${YELLOW}✗ headroom proxy not reachable on :${HEADROOM_PORT} — aborting${RESET}" >&2
     echo -e "${YELLOW}  (run 'lupe-start --headroom-status' to debug, or --no-headroom to bypass)${RESET}" >&2
     exit 1
   fi
@@ -114,6 +121,7 @@ headroom_enforce() {
 NO_HEADROOM=0
 FRESH=0
 GRAPH=0
+RAW=0
 DO_STATUS=0
 for arg in "$@"; do
   [[ "$arg" == "--" ]] && break   # everything after -- passes through verbatim
@@ -121,6 +129,7 @@ for arg in "$@"; do
     --no-headroom)     NO_HEADROOM=1 ;;
     --fresh)           FRESH=1 ;;
     --graph)           GRAPH=1 ;;
+    --raw)             RAW=1 ;;
     --status)          DO_STATUS=1 ;;
     --headroom-status) headroom_status; exit 0 ;;
     -h|--help)
@@ -130,7 +139,7 @@ for arg in "$@"; do
 done
 
 # ── Main arg parse ────────────────────────────────────────────────────────────
-# USER_ARGS collects only what the user explicitly typed - shown in the header.
+# USER_ARGS collects only what the user explicitly typed — shown in the header.
 # The preset flags are tracked separately so the header doesn't expose internals.
 USER_ARGS=()
 PROJECT_DIR=""
@@ -147,7 +156,7 @@ for arg in "$@"; do
     PASSTHROUGH_MODE=1
     continue
   fi
-  [[ "$arg" == "--no-headroom" || "$arg" == "--fresh" || "$arg" == "--graph" ]] && continue
+  [[ "$arg" == "--no-headroom" || "$arg" == "--fresh" || "$arg" == "--graph" || "$arg" == "--raw" ]] && continue
 
   if is_tool "$arg"; then
     TOOL="$(normalize_tool "$arg")"
@@ -164,11 +173,23 @@ TOOL="${TOOL:-claude}"
 PRESET="${PRESET:-dev}"
 PROJECT_DIR="${PROJECT_DIR:-$(pwd)}"
 
+# omp spells opencode's --auto as --auto-approve; keep one flag for both tools.
+if [[ "$TOOL" == omp ]]; then
+  for i in "${!USER_ARGS[@]}"; do
+    [[ "${USER_ARGS[i]}" == "--auto" ]] && USER_ARGS[i]="--auto-approve"
+  done
+fi
+
 # ── Tool-aware --status (resolved after TOOL is known) ────────────────────────
 if [[ $DO_STATUS -eq 1 ]]; then
   if [[ "$TOOL" == claude ]]; then
     command -v ruflo >/dev/null 2>&1 || { echo -e "${YELLOW}✗ ruflo not found${RESET}" >&2; exit 1; }
     ruflo daemon status
+  elif [[ "$TOOL" == omp ]]; then
+    echo -e "${GREEN}$(omp --version 2>/dev/null || echo omp)${RESET}"
+    echo -e "${DIM}  no swarm daemon — omp runs its own task/subagent runtime${RESET}"
+    echo -e "${DIM}  global: ~/.omp/agent (skills/agents/commands) · reporte ~/.omp/sync-report.md${RESET}"
+    echo -e "${DIM}  repo bridge: scripts/omp-bridge.mjs${RESET}"
   else
     echo -e "${YELLOW}⚠ --status shows ruflo swarm status (claude only)${RESET}" >&2
     echo -e "${DIM}  For opencode session info: opencode --help${RESET}" >&2
@@ -178,6 +199,50 @@ fi
 
 # ── Preset expansion ──────────────────────────────────────────────────────────
 IFS=' ' read -ra PRESET_EXPANDED <<< "$(preset_flags "$TOOL" "$PRESET")" || true
+
+# A flag typed by the user always wins over the same flag injected by the preset.
+# e.g. `lupe-start claude --model sonnet` must not end up with two --model flags.
+user_has_flag() {
+  local want="$1" alias="${2:-}" arg
+  for arg in "${USER_ARGS[@]+"${USER_ARGS[@]}"}"; do
+    [[ "$arg" == "$want" || "$arg" == "$want"=* ]] && return 0
+    [[ -n "$alias" && ( "$arg" == "$alias" || "$arg" == "$alias"=* ) ]] && return 0
+  done
+  return 1
+}
+
+drop_overridden_preset_flags() {
+  local -a kept=()
+  local i=0 flag name
+  while (( i < ${#PRESET_EXPANDED[@]} )); do
+    flag="${PRESET_EXPANDED[i]}"
+    name="${flag%%=*}"
+    case "$name" in
+      --model|--effort|--thinking|--permission-mode)
+        if user_has_flag "$name"; then
+          i=$((i + 1))
+          [[ "$flag" == *=* ]] || i=$((i + 1))   # skip the value token too
+          continue
+        fi
+        ;;
+      -c)
+        if user_has_flag "--continue" "-c"; then
+          i=$((i + 1))
+          continue
+        fi
+        ;;
+    esac
+    kept+=("$flag")
+    i=$((i + 1))
+  done
+  PRESET_EXPANDED=("${kept[@]+"${kept[@]}"}")
+}
+
+if [[ $RAW -eq 1 ]]; then
+  PRESET_EXPANDED=()          # --raw: run the tool exactly as typed
+else
+  drop_overridden_preset_flags
+fi
 
 # --fresh: strip -c from preset to force a clean context window
 if [[ $FRESH -eq 1 ]]; then
@@ -189,8 +254,8 @@ if [[ $FRESH -eq 1 ]]; then
   PRESET_EXPANDED=("${FILTERED[@]+"${FILTERED[@]}"}")
 fi
 
-# plan: auto-name the session - MMDD-HHMM avoids same-day collisions
-# opencode V2 has no --title/--session naming flag, so only Claude gets a named session
+# plan: auto-name the session — MMDD-HHMM avoids same-day collisions
+# opencode V2 and omp have no session-name flag, so only Claude gets a named session
 if [[ "$PRESET" == "plan" && "$TOOL" == claude ]]; then
   SESSION_NAME="$(basename "$PROJECT_DIR")-$(date +%m%d-%H%M)"
   if ! printf '%s\n' "${USER_ARGS[@]+"${USER_ARGS[@]}"}" | grep -q -- "^--name$"; then
@@ -199,20 +264,29 @@ if [[ "$PRESET" == "plan" && "$TOOL" == claude ]]; then
 fi
 
 # ── Header (printed before graphify so the user knows what's launching) ───────
-TOOL_LABEL="$( [[ "$TOOL" == claude ]] && echo "Claude Code" || echo "opencode" )"
+case "$TOOL" in
+  claude)   TOOL_LABEL="Claude Code" ;;
+  opencode) TOOL_LABEL="opencode" ;;
+  omp)      TOOL_LABEL="omp" ;;
+  *)        TOOL_LABEL="$TOOL" ;;
+esac
 echo -e "${CYAN}◆ lupe-start → ${TOOL_LABEL}${RESET}"
 echo -e "${DIM}  project: $PROJECT_DIR${RESET}"
 PRESET_DESC="$(preset_label "$TOOL" "$PRESET")"
+[[ $RAW -eq 1 ]] && PRESET_DESC="raw · sin flags del preset"
 [[ $FRESH -eq 1 ]] && PRESET_DESC="${PRESET_DESC} · fresh"
 [[ $GRAPH -eq 1 ]] && PRESET_DESC="${PRESET_DESC} · graph"
-echo -e "${DIM}  preset:  ${PRESET} - ${PRESET_DESC}${RESET}"
+if [[ $RAW -eq 0 ]] && user_has_flag --model; then
+  PRESET_DESC="${PRESET_DESC} · modelo propio"
+fi
+echo -e "${DIM}  preset:  ${PRESET} — ${PRESET_DESC}${RESET}"
 # Only show flags the user explicitly typed, not preset internals
 [[ ${#USER_ARGS[@]} -gt 0 ]] && echo -e "${DIM}  flags:   ${USER_ARGS[*]}${RESET}"
 echo ""
 
 # ── Preflight: required tool on PATH ─────────────────────────────────────────
 command -v "$TOOL" >/dev/null 2>&1 || {
-  echo -e "${YELLOW}✗ '$TOOL' not found on PATH - aborting${RESET}"; exit 1; }
+  echo -e "${YELLOW}✗ '$TOOL' not found on PATH — aborting${RESET}"; exit 1; }
 
 # ── Combine preset + user flags into final arg list ───────────────────────────
 TOOL_ARGS=(
@@ -234,14 +308,14 @@ cd "$PROJECT_DIR"
 # ── Claude-only: ruflo bootstrap + available services ─────────────────────────
 if [[ "$TOOL" == claude ]]; then
   command -v ruflo >/dev/null 2>&1 || {
-    echo -e "${YELLOW}✗ 'ruflo' not found on PATH - aborting${RESET}"; exit 1; }
+    echo -e "${YELLOW}✗ 'ruflo' not found on PATH — aborting${RESET}"; exit 1; }
 
   if [[ ! -d "$PROJECT_DIR/.claude-flow" ]]; then
     echo -e "${YELLOW}▶ Initializing ruflo in project...${RESET}"
     if ruflo init >/dev/null 2>&1 && [[ -d "$PROJECT_DIR/.claude-flow" ]]; then
       echo -e "${GREEN}✓ ruflo initialized${RESET}"
     else
-      echo -e "${YELLOW}⚠ ruflo init failed - continuing without swarm${RESET}"
+      echo -e "${YELLOW}⚠ ruflo init failed — continuing without swarm${RESET}"
     fi
   fi
 
@@ -260,8 +334,12 @@ if [[ "$TOOL" == claude ]]; then
     echo -e "${DIM}  • Headroom proxy: ${HEADROOM_URL}  (compression active)${RESET}"
 
 elif [[ -n "$HEADROOM_URL" ]]; then
-  # opencode: no ruflo block - just surface the headroom line
-  echo -e "${DIM}  Headroom proxy: ${HEADROOM_URL}  (compression active)${RESET}"
+  # opencode / omp: no ruflo block — just surface the headroom line
+  if [[ "$TOOL" == omp ]]; then
+    echo -e "${DIM}  Headroom: ${HEADROOM_URL} (vía ANTHROPIC_BASE_URL; los modelos opencode-go no pasan por el proxy)${RESET}"
+  else
+    echo -e "${DIM}  Headroom proxy: ${HEADROOM_URL}  (compression active)${RESET}"
+  fi
 fi
 echo ""
 
@@ -273,26 +351,63 @@ fi
 
 # ── Graphify: optional knowledge graph refresh (runs after header) ────────────
 # Runs AFTER the header so the user already knows what's launching.
-# Adds --add-dir graphify-out/ to TOOL_ARGS for Claude (read-only, no-op for opencode).
+# Adds --add-dir graphify-out/ to TOOL_ARGS for Claude and omp (no-op for opencode).
 if [[ $GRAPH -eq 1 ]]; then
   if command -v graphify >/dev/null 2>&1; then
     echo -e "${YELLOW}▶ Refreshing knowledge graph...${RESET}"
     ( cd "$PROJECT_DIR" && graphify update . --no-cluster ) && \
-      echo -e "${GREEN}✓ Knowledge graph updated - graphify-out/ ready${RESET}" || \
-      echo -e "${YELLOW}⚠ graphify update failed - continuing without graph${RESET}"
-    if [[ "$TOOL" == claude && -d "${PROJECT_DIR}/graphify-out" ]]; then
+      echo -e "${GREEN}✓ Knowledge graph updated — graphify-out/ ready${RESET}" || \
+      echo -e "${YELLOW}⚠ graphify update failed — continuing without graph${RESET}"
+    if [[ ( "$TOOL" == claude || "$TOOL" == omp ) && -d "${PROJECT_DIR}/graphify-out" ]]; then
       TOOL_ARGS+=("--add-dir" "${PROJECT_DIR}/graphify-out")
     fi
     echo ""
   else
-    echo -e "${YELLOW}⚠ --graph: graphify not found - skipping (install: pipx install graphifyy)${RESET}" >&2
+    echo -e "${YELLOW}⚠ --graph: graphify not found — skipping (install: pipx install graphifyy)${RESET}" >&2
   fi
+fi
+
+# ── omp: sync this repo's Claude/opencode assets before launch ───────────────
+# omp reuses the OpenCode credential when OPENCODE_API_KEY is not exported yet,
+# so `lupe-start omp` starts on the same provider/model as `opencode`.
+if [[ "$TOOL" == omp && -z "${OPENCODE_API_KEY:-}" ]]; then
+  if command -v python3 >/dev/null 2>&1 && [[ -f "$HOME/.local/share/opencode/auth.json" ]]; then
+    OPENCODE_API_KEY="$(
+      python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));print(d.get("opencode-go",{}).get("key") or d.get("opencode",{}).get("key") or "")' \
+        "$HOME/.local/share/opencode/auth.json" 2>/dev/null || true
+    )"
+    [[ -n "$OPENCODE_API_KEY" ]] && export OPENCODE_API_KEY
+  fi
+fi
+
+# Genera dos capas: la global (~/.omp/agent: skills, agentes, commands y MCP de
+# toda la máquina) y la del repo (.omp/agents + .omp/commands). Lo del repo gana
+# por precedencia de proyecto en omp. Nunca falla el lanzamiento: avisa y sigue.
+if [[ "$TOOL" == omp ]]; then
+  if command -v node >/dev/null 2>&1; then
+    if [[ -f "$HOME/.omp/bin/omp-global-sync.mjs" ]]; then
+      node "$HOME/.omp/bin/omp-global-sync.mjs" --quiet || \
+        echo -e "${YELLOW}⚠ omp-global-sync falló — omp usará la última capa global generada${RESET}" >&2
+    else
+      echo -e "${YELLOW}⚠ falta ~/.omp/bin/omp-global-sync.mjs — sin skills/agentes globales${RESET}" >&2
+    fi
+    if [[ -f "$PROJECT_DIR/scripts/omp-bridge.mjs" ]]; then
+      node "$PROJECT_DIR/scripts/omp-bridge.mjs" --quiet || \
+        echo -e "${YELLOW}⚠ omp-bridge falló — omp seguirá sin los agentes/comandos del repo${RESET}" >&2
+    fi
+  else
+    echo -e "${YELLOW}⚠ node no está en PATH — no se pudo sincronizar .omp/${RESET}" >&2
+  fi
+  echo ""
 fi
 
 # ── Launch ────────────────────────────────────────────────────────────────────
 if [[ "$TOOL" == claude ]]; then
-  # claude's positional is [prompt] not [dir] - cwd (already cd'd) is enough
+  # claude's positional is [prompt] not [dir] — cwd (already cd'd) is enough
   exec claude ${TOOL_ARGS[@]+"${TOOL_ARGS[@]}"}
+elif [[ "$TOOL" == omp ]]; then
+  # omp's positional is [messages] not [dir] — cwd (already cd'd) is enough
+  exec omp ${TOOL_ARGS[@]+"${TOOL_ARGS[@]}"}
 else
   # opencode takes a genuine directory positional
   exec opencode "$PROJECT_DIR" ${TOOL_ARGS[@]+"${TOOL_ARGS[@]}"}

@@ -246,3 +246,51 @@ export function normalizarRespuestaConversacion(bruto: unknown): unknown {
 
   return normalizado
 }
+
+// El veredicto del chat y de la llamada comparte forma. Groq a veces devuelve
+// la clave `score` o envuelve el objeto en `resultado`; sin esta normalizacion
+// el esquema estricto falla y la evaluacion cae al respaldo.
+export function normalizarEvaluacion(bruto: unknown): unknown {
+  const parseado = typeof bruto === 'string' ? extraerJson(bruto) : bruto
+
+  if (!esRegistro(parseado)) {
+    return bruto
+  }
+
+  const valor = desenvolver(parseado)
+  const contenido = esRegistro(valor.resultado) ? valor.resultado : valor
+  const puntajeCrudo = leerNumero(
+    leerCampo(contenido, ['puntaje', 'score', 'puntuacion', 'puntuación']),
+  )
+
+  // Un veredicto incompleto no se completa a mano: se deja tal cual para que
+  // el esquema lo rechace y la cascada pruebe otro proveedor.
+  if (
+    puntajeCrudo === null ||
+    !Number.isInteger(puntajeCrudo) ||
+    puntajeCrudo < 0 ||
+    puntajeCrudo > 100
+  ) {
+    return bruto
+  }
+
+  const feedback = leerTexto(
+    leerCampo(contenido, ['feedback', 'retroalimentacion', 'retroalimentación']),
+  )
+
+  if (feedback.length === 0) {
+    return bruto
+  }
+
+  const resumen = leerTextoOpcional(leerCampo(contenido, ['resumen', 'summary']))
+  const normalizado: Record<string, unknown> = {
+    puntaje: puntajeCrudo,
+    feedback,
+  }
+
+  if (resumen !== undefined) {
+    normalizado.resumen = resumen
+  }
+
+  return normalizado
+}

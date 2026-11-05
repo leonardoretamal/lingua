@@ -992,6 +992,8 @@ export function ReproductorLeccion({
             key={actual.id}
             payload={actual.payload}
             nivel={leccion.nivelCefr}
+            tituloLeccion={leccion.titulo}
+            unidadTitulo={leccion.unidadTitulo}
             bloqueado={bloqueado}
             onResultado={registrarResultado}
           />

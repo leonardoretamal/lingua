@@ -52,7 +52,7 @@ App web de aprendizaje de idiomas con IA, monolingüe en español, con coreano c
 ## IA y voz
 
 - SDK: `ai` con `@ai-sdk/deepseek` (usado como cliente compatible con OpenAI para NVIDIA), `@ai-sdk/google` y `@ai-sdk/groq`.
-- Cascada: NVIDIA NIM (Nemotron 3 Super 120B), Gemini 3.6 Flash, Groq GPT OSS 120B y Vercel AI Gateway con Ling 3.0 Flash Sante. Detalle en `docs/producto/plataforma.md`.
+- Cascada: Groq GPT OSS 120B como principal de conversación, Gemini 3.6 Flash, Vercel AI Gateway con Gemini 2.5 Flash y NVIDIA NIM (Nemotron 3 Super 120B) como último respaldo. Detalle en `docs/producto/plataforma.md`.
 - STT: Cohere Transcribe con respaldo a Web Speech API.
 - TTS: solo la voz del navegador. La ruta `/api/tts` existe pero el cliente no la consume.
 - Caché: tabla `ai_cache`. Trazabilidad: tabla `ai_logs`.
@@ -203,10 +203,10 @@ Validación con Zod en `apps/web/lib/entorno.ts` (solo servidor) y `apps/web/lib
 | DATABASE_URL                  | secreto | Drizzle y Supabase                |
 | BETTER_AUTH_SECRET            | secreto | Better Auth                       |
 | BETTER_AUTH_URL               | secreto | Better Auth                       |
-| NVIDIA_API_KEY                | secreto | NVIDIA NIM (Nemotron)             |
-| AI_GATEWAY_API_KEY            | secreto | Vercel AI Gateway (Ling gratuito) |
+| NVIDIA_API_KEY                | secreto | NVIDIA NIM (último respaldo)      |
+| AI_GATEWAY_API_KEY            | secreto | Vercel AI Gateway (Gemini 2.5)    |
 | GOOGLE_AI_API_KEY             | secreto | Gemini (respaldo) y TTS           |
-| GROQ_API_KEY                  | secreto | Groq (respaldo)                   |
+| GROQ_API_KEY                  | secreto | Groq (principal de conversación)  |
 | COHERE_API_KEY                | secreto | STT                               |
 | NEXT_PUBLIC_SUPABASE_URL      | público | Supabase                          |
 | NEXT_PUBLIC_SUPABASE_ANON_KEY | público | Supabase                          |

@@ -10,7 +10,7 @@ import {
 } from '@/lib/ia/esquemas'
 import { generarChat, generarEvaluacionChat } from '@/lib/ia/generar'
 import { consumirLimite } from '@/lib/ia/limite'
-import { normalizarRespuestaConversacion } from '@/lib/ia/normalizacion'
+import { normalizarEvaluacion, normalizarRespuestaConversacion } from '@/lib/ia/normalizacion'
 import { obtenerSesion } from '@/lib/sesion'
 import { withErrorHandler } from '@/lib/with-error-handler'
 
@@ -83,6 +83,7 @@ export const POST = withErrorHandler(async (peticion: Request) => {
       mensajes: solicitud.historial.length,
     },
     validar: (valorBruto) => esquemaEvaluacionChatIa.parse(valorBruto),
+    normalizar: normalizarEvaluacion,
     ejecutar: (modelo, signal) =>
       generarEvaluacionChat(
         modelo,

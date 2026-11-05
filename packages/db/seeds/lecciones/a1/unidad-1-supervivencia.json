@@ -147,7 +147,7 @@
               "romanizacion": "ne, museun iriseyo?",
               "traduccion": "Sí, ¿qué necesita?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },
@@ -355,7 +355,7 @@
               "romanizacion": "jigeum mwo haeyo?",
               "traduccion": "¿Qué haces ahora?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },
@@ -566,7 +566,7 @@
               "romanizacion": "eoseo oseyo. mwol chajeuseyo?",
               "traduccion": "Bienvenido. ¿Qué busca?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },
