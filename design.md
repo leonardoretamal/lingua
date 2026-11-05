@@ -279,18 +279,18 @@ El verde esmeralda (`#10B981` en `packages/config/src/languages.ts`) se mantiene
 
 Tres familias, cada una con un rol claro:
 
-| Rol               | Familia           | Cuándo usarla                                                               |
-| ----------------- | ----------------- | --------------------------------------------------------------------------- |
-| Display (títulos) | Fraunces Variable | Títulos de pantalla, héroes, cifras grandes y títulos de tarjeta destacada. |
-| Cuerpo (interfaz) | Inter             | Todo el texto de interfaz, párrafos, botones, etiquetas y campos.           |
-| Hangul            | Noto Sans KR      | Todo el texto en coreano, incluidas sílabas y jamo.                         |
+| Rol               | Familia      | Cuándo usarla                                                               |
+| ----------------- | ------------ | --------------------------------------------------------------------------- |
+| Display (títulos) | Inter        | Títulos de pantalla, héroes, cifras grandes y títulos de tarjeta destacada. |
+| Cuerpo (interfaz) | Inter        | Todo el texto de interfaz, párrafos, botones, etiquetas y campos.           |
+| Hangul            | Noto Sans KR | Todo el texto en coreano, incluidas sílabas y jamo.                         |
 
 Reglas tipográficas:
 
-- La display es una serif con itálica variable. La itálica se reserva a palabras de énfasis dentro de un título, no a bloques completos.
-- En Tailwind, el título de display se escribe `font-display`. El cuerpo usa `font-sans`. El hangul se muestra con la pila sans, que ya incluye Noto Sans KR como respaldo, y en modo oscuro con `font-medium` o superior.
-- La variable `--font-heading` sigue apuntando a la pila sans en la v2. Las fases de componentes que quieran serif en un título usan `font-display` de forma explícita.
-- Nunca usar la display para párrafos largos ni para texto de interfaz.
+- La display y el cuerpo comparten Inter. La jerarquía se marca con tamaño, peso y espaciado, no con un cambio de familia.
+- En Tailwind, el título de display se escribe `font-display`, que resuelve a Inter. El cuerpo usa `font-sans`. El hangul se muestra con la pila sans, que ya incluye Noto Sans KR como respaldo, y en modo oscuro con `font-medium` o superior.
+- La variable `--font-heading` sigue apuntando a la pila sans en la v2.
+- La serif Fraunces quedó fuera del sistema porque no se usaba y no encajaba con la dirección limpia; no se reintroduce sin actualizar este documento primero.
 
 ## Radios
 

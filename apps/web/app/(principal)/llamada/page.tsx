@@ -36,7 +36,9 @@ export default async function PaginaLlamada() {
           <span className="text-xs font-semibold tracking-wide text-primary uppercase">
             Modo llamada
           </span>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Llama y conversa</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Llama y conversa
+          </h1>
           <p className="text-sm text-muted-foreground">
             Habla por voz con la IA sobre la unidad en la que vas. No da XP: es práctica libre.
           </p>
@@ -79,7 +81,7 @@ export default async function PaginaLlamada() {
               icono={<PhoneIcon aria-hidden="true" />}
               accion={
                 <Button
-                  className="rounded-full active:scale-[0.98]"
+                  className="min-h-11 rounded-full active:scale-[0.98]"
                   nativeButton={false}
                   render={<Link href="/panel" />}
                 >

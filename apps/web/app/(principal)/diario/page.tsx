@@ -38,7 +38,7 @@ export default async function PaginaDiario() {
           <span className="text-xs font-semibold tracking-wide text-primary uppercase">
             Práctica diaria
           </span>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Diario</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Diario</h1>
           <p className="text-sm text-muted-foreground">
             Una frase al día sobre tu día, corregida por la IA.
           </p>

@@ -135,7 +135,9 @@ export default async function PaginaGramatica({ searchParams }: PropsPaginaGrama
             <span className="text-xs font-semibold tracking-wide text-primary uppercase">
               Gramática coreana
             </span>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Gramática</h1>
+            <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+              Gramática
+            </h1>
             <p className="text-sm text-muted-foreground">
               {preferencias.modoGramaticaProfunda
                 ? 'Modo profundo: más ejemplos, comparaciones con inglés y chino, y el origen de cada regla.'

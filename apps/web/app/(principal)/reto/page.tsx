@@ -59,7 +59,9 @@ export default async function PaginaReto() {
             </span>
             {esDomingo ? <Badge variant="gold">Hoy es domingo</Badge> : null}
           </div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Reto semanal</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Reto semanal
+          </h1>
           <p className="text-sm text-muted-foreground">
             Cada semana practicas una regla nueva con 5 {respuestas}. La IA evalúa si la aplicaste
             bien.
@@ -77,7 +79,7 @@ export default async function PaginaReto() {
               icono={<LockIcon aria-hidden="true" />}
               accion={
                 <Button
-                  className="rounded-full active:scale-[0.98]"
+                  className="min-h-11 rounded-full active:scale-[0.98]"
                   nativeButton={false}
                   render={<Link href="/panel" />}
                 >

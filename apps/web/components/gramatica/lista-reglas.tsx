@@ -138,7 +138,11 @@ export function ListaReglas({
                     <Dialog>
                       <DialogTrigger
                         render={
-                          <Button variant="outline" size="sm" className="w-full rounded-xl" />
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="min-h-11 w-full rounded-xl"
+                          />
                         }
                       >
                         <BookOpenIcon aria-hidden="true" />
@@ -156,7 +160,7 @@ export function ListaReglas({
                       <Button
                         variant="secondary"
                         size="sm"
-                        className="w-full rounded-xl"
+                        className="min-h-11 w-full rounded-xl"
                         nativeButton={false}
                         render={<Link href={`/gramatica/${item.slug}/repaso`} />}
                       >

@@ -23,7 +23,7 @@ export function BotonTema() {
             variant="ghost"
             size="icon"
             aria-label="Cambiar tema"
-            className="rounded-full text-muted-foreground hover:text-foreground"
+            className="min-h-11 min-w-11 rounded-full text-muted-foreground hover:text-foreground"
           />
         }
       >

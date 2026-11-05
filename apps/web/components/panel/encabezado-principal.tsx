@@ -18,7 +18,11 @@ export function EncabezadoPrincipal({ usuarioId, nombre }: PropsEncabezadoPrinci
   return (
     <header className="sticky top-0 z-40 border-b border-border/50 bg-background/95">
       <div className="flex h-16 items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-        <Link href="/panel" aria-label="Lingua, ir al panel" className="shrink-0">
+        <Link
+          href="/panel"
+          aria-label="Lingua, ir al panel"
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center"
+        >
           <Logo />
         </Link>
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">

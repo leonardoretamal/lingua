@@ -55,7 +55,7 @@ export function FiltrosGramatica() {
           onChange={(evento) => setTexto(evento.target.value)}
           placeholder="Buscar regla o fórmula"
           aria-label="Buscar regla"
-          className="h-10 rounded-xl pl-9 transition-all duration-200 hover:border-ring/40"
+          className="h-11 rounded-xl pl-9 transition-all duration-200 hover:border-ring/40"
         />
       </div>
       <PestanasPildora<NivelFiltro>
@@ -63,7 +63,7 @@ export function FiltrosGramatica() {
         valor={filtros.nivel}
         onCambio={(valor) => void setFiltros({ nivel: valor, pagina: 1 })}
         etiquetaAccesible="Filtrar por nivel"
-        className="flex-wrap"
+        className="w-full flex-wrap justify-center rounded-xl"
       />
     </TarjetaSuperficie>
   )

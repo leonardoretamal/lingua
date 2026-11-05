@@ -69,7 +69,7 @@ export function PestanasPildora<T extends string>({
             onClick={() => onCambio(item.valor)}
             onKeyDown={(event) => manejarTeclado(event, indice)}
             className={cn(
-              'inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-all duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50',
+              'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-all duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50',
               activo
                 ? 'bg-primary text-primary-foreground shadow-flotante'
                 : 'text-muted-foreground hover:bg-card hover:text-foreground',

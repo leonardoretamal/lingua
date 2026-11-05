@@ -42,7 +42,7 @@ export function BotonCerrarSesion() {
     <Button
       variant="ghost"
       size="sm"
-      className="rounded-full text-muted-foreground hover:text-foreground"
+      className="min-h-11 min-w-11 rounded-full text-muted-foreground hover:text-foreground"
       aria-label="Cerrar sesión"
       disabled={cargando}
       onClick={manejarCierre}

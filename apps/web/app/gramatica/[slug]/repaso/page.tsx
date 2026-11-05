@@ -56,7 +56,7 @@ export default async function PaginaRepasoRegla({ params }: PropsPaginaRepasoReg
             icono={<RepeatIcon aria-hidden="true" />}
             accion={
               <Button
-                className="w-full rounded-full"
+                className="min-h-11 w-full rounded-full"
                 nativeButton={false}
                 render={<Link href="/gramatica" />}
               >

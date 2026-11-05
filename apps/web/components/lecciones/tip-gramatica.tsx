@@ -31,7 +31,7 @@ export function TipGramatica({ regla, notaError, profundo = false, className }: 
           <Button
             variant="outline"
             size="sm"
-            className={cn('rounded-full', className)}
+            className={cn('min-h-11 min-w-11 rounded-full', className)}
             aria-label={
               notaError
                 ? 'Abrir la gramática y la explicación de tu error'
