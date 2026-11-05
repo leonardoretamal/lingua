@@ -204,8 +204,8 @@
   --card-foreground: 240 30% 97%;
   --popover: 240 20% 12%;
   --popover-foreground: 240 30% 97%;
-  --primary: 258 90% 66%;
-  --primary-foreground: 0 0% 100%;
+  --primary: 258 90% 76%;
+  --primary-foreground: 258 60% 12%;
   --secondary: 240 16% 17%;
   --secondary-foreground: 240 30% 97%;
   --muted: 240 16% 16%;
@@ -236,8 +236,8 @@
   --chart-5: 258 70% 76%;
   --sidebar: 240 22% 10%;
   --sidebar-foreground: 240 30% 97%;
-  --sidebar-primary: 258 90% 66%;
-  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-primary: 258 90% 76%;
+  --sidebar-primary-foreground: 258 60% 12%;
   --sidebar-accent: 240 16% 17%;
   --sidebar-accent-foreground: 240 30% 97%;
   --sidebar-border: 240 14% 22%;

@@ -3,6 +3,7 @@
 import {
   BarChart3Icon,
   BookOpenIcon,
+  EllipsisIcon,
   HeadphonesIcon,
   LayoutDashboardIcon,
   LanguagesIcon,
@@ -17,6 +18,12 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import { Badge } from '@lingua/ui/components/badge'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@lingua/ui/components/dropdown-menu'
 import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { cn } from '@lingua/ui/lib/utils'
 
@@ -41,9 +48,16 @@ const ENLACES: EnlaceNav[] = [
   { href: '/ajustes', etiqueta: 'Ajustes', icono: SettingsIcon, disponible: true },
 ]
 
+const DESTINOS_BARRA = ['/panel', '/repasos', '/audio', '/gramatica']
+
 export function NavPrincipal() {
   const ruta = usePathname()
   const enlacesVisibles = ENLACES.filter((enlace) => enlace.visible !== false)
+  const enlacesBarra = enlacesVisibles.filter(
+    (enlace) => enlace.disponible && DESTINOS_BARRA.includes(enlace.href),
+  )
+  const enlacesMenu = enlacesVisibles.filter((enlace) => !DESTINOS_BARRA.includes(enlace.href))
+  const menuActivo = enlacesMenu.some((enlace) => ruta.startsWith(enlace.href))
 
   return (
     <>
@@ -107,22 +121,9 @@ export function NavPrincipal() {
         aria-label="Navegación principal móvil"
         className="fixed inset-x-3 bottom-3 z-50 md:hidden"
       >
-        <div className="flex items-center gap-0.5 overflow-x-auto rounded-full border border-border bg-card px-1.5 py-1.5 shadow-elevada [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {enlacesVisibles.map((enlace) => {
+        <div className="grid grid-cols-5 items-center rounded-full border border-border bg-card p-1.5 shadow-elevada">
+          {enlacesBarra.map((enlace) => {
             const activo = ruta.startsWith(enlace.href)
-
-            if (!enlace.disponible) {
-              return (
-                <span
-                  key={enlace.href}
-                  aria-disabled="true"
-                  className="flex min-w-14 shrink-0 grow basis-16 flex-col items-center gap-1 rounded-2xl px-2 py-1.5 text-[0.65rem] font-medium text-muted-foreground"
-                >
-                  <enlace.icono className="size-5" aria-hidden="true" />
-                  {enlace.etiqueta}
-                </span>
-              )
-            }
 
             return (
               <Link
@@ -130,7 +131,7 @@ export function NavPrincipal() {
                 href={enlace.href}
                 aria-current={activo ? 'page' : undefined}
                 className={cn(
-                  'flex min-w-14 shrink-0 grow basis-16 flex-col items-center gap-1 rounded-2xl px-2 py-1.5 text-[0.65rem] font-medium transition-colors',
+                  'flex min-h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[0.65rem] font-medium transition-colors',
                   activo ? 'bg-primary/12 text-primary' : 'text-muted-foreground',
                 )}
               >
@@ -139,6 +140,47 @@ export function NavPrincipal() {
               </Link>
             )
           })}
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label="Más destinos"
+              className={cn(
+                'flex min-h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[0.65rem] font-medium transition-colors',
+                menuActivo ? 'bg-primary/12 text-primary' : 'text-muted-foreground',
+              )}
+            >
+              <EllipsisIcon className="size-5" aria-hidden="true" />
+              Más
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="top" align="end" sideOffset={8} className="min-w-48">
+              {enlacesMenu.map((enlace) => {
+                const activo = ruta.startsWith(enlace.href)
+
+                if (!enlace.disponible) {
+                  return (
+                    <DropdownMenuItem key={enlace.href} disabled>
+                      <enlace.icono aria-hidden="true" />
+                      {enlace.etiqueta}
+                      <Badge variant="outline" className="ml-auto">
+                        Pronto
+                      </Badge>
+                    </DropdownMenuItem>
+                  )
+                }
+
+                return (
+                  <DropdownMenuItem
+                    key={enlace.href}
+                    render={<Link href={enlace.href} aria-current={activo ? 'page' : undefined} />}
+                    className={cn('min-h-11 gap-3 px-3', activo && 'bg-primary/12 text-primary')}
+                  >
+                    <enlace.icono aria-hidden="true" />
+                    {enlace.etiqueta}
+                  </DropdownMenuItem>
+                )
+              })}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </nav>
     </>

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 
+import { TOTAL_LETRAS_HANGUL } from '@lingua/config'
 import { Button } from '@lingua/ui/components/button'
 import {
   ArrowRightIcon,
@@ -43,7 +44,7 @@ const DATOS = [
   { valor: 'A0-C2', etiqueta: 'Siete niveles' },
   { valor: '173', etiqueta: 'Reglas de gramática' },
   { valor: '14', etiqueta: 'Tipos de ejercicio' },
-  { valor: '24', etiqueta: 'Lecciones por nivel' },
+  { valor: String(TOTAL_LETRAS_HANGUL), etiqueta: 'Letras del hangul' },
 ]
 
 const BENEFICIOS = ['Sin anuncios', 'Audio en cada frase', 'Repaso adaptativo']
@@ -60,7 +61,7 @@ export default async function PaginaInicio() {
         <section className="border-b border-border">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2">
             <div className="flex flex-col items-start gap-6">
-              <h1 className="text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl">
+              <h1 className="font-display text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl">
                 Aprende coreano desde cero hasta nivel avanzado
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
@@ -105,38 +106,21 @@ export default async function PaginaInicio() {
                   <BookOpenIcon className="size-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold">Unidad 1, Supervivencia</p>
-                  <p className="text-xs text-muted-foreground">Lección 2 de 5</p>
+                  <p className="text-xs text-muted-foreground">Lección de ejemplo</p>
+                  <p className="truncate text-sm font-semibold">Hola y adiós</p>
                 </div>
               </div>
               <div className="flex flex-col gap-4 p-5">
-                <div>
-                  <div className="mb-2 flex items-center justify-between text-xs font-medium text-muted-foreground">
-                    <span>Progreso de la unidad</span>
-                    <span>42%</span>
-                  </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-muted">
-                    <div className="h-full w-[42%] rounded-full bg-primary" />
-                  </div>
+                <div className="rounded-xl border border-border bg-secondary/40 p-4">
+                  <p className="text-2xl font-semibold">안녕하세요.</p>
+                  <p className="mt-1 text-sm text-muted-foreground">annyeonghaseyo, hola</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    Es el saludo cortés que sirve a cualquier hora.
+                  </p>
                 </div>
-                <div className="rounded-xl border border-border p-4">
-                  <p className="text-2xl font-semibold">안녕하세요</p>
-                  <p className="mt-1 text-sm text-muted-foreground">annyeonghaseyo, Hola</p>
-                </div>
-                <div className="grid grid-cols-3 gap-3 text-center">
-                  <div className="rounded-xl border border-border p-3">
-                    <p className="text-lg font-semibold">12</p>
-                    <p className="text-xs text-muted-foreground">Racha</p>
-                  </div>
-                  <div className="rounded-xl border border-border p-3">
-                    <p className="text-lg font-semibold">340</p>
-                    <p className="text-xs text-muted-foreground">XP</p>
-                  </div>
-                  <div className="rounded-xl border border-border p-3">
-                    <p className="text-lg font-semibold">3</p>
-                    <p className="text-xs text-muted-foreground">Logros</p>
-                  </div>
-                </div>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Cada frase llega con romanización, traducción y audio en la voz del navegador.
+                </p>
               </div>
             </div>
           </div>
@@ -155,7 +139,7 @@ export default async function PaginaInicio() {
 
         <section className="border-b border-border">
           <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
               Todo lo que necesitas para avanzar
             </h2>
             <p className="mt-3 max-w-2xl text-pretty text-muted-foreground">
@@ -184,7 +168,7 @@ export default async function PaginaInicio() {
         <section>
           <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="flex flex-col items-start gap-5 rounded-2xl border border-border bg-card p-8 sm:items-center sm:p-12 sm:text-center">
-              <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
                 Tu primer paso en coreano empieza hoy
               </h2>
               <p className="max-w-xl text-pretty text-muted-foreground">
