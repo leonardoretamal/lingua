@@ -5,7 +5,7 @@ Se extrajo de `AGENTS.md` el 01/11/2026 para que el índice quede liviano. Las r
 
 ## Estado actual
 
-Última actualización: 01/11/2026 (modo verde casi negro y Diario fuera de la interfaz).
+Última actualización: 05/11/2026 (chat de 3 intercambios, /ajustes estable y cascada de IA reparada).
 
 - FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a, FASE 3 en 2d38586, FASE 4 en fc9fc54, FASE 5 en 851faaf, FASE 6 en 21c9306, FASE 8 en 70dd67a, FASE 9 en 9ba7617 y FASE 10 en d27274e (FASE 7 con deploy hecho y verificación pendiente). El agente no ejecuta commit ni push de forma autónoma; al commitear cada fase, registrar el hash en esta sección. Los commits de FASE 8, 9 y 10 se hicieron con autorización explícita de la persona responsable, sin push, para acumular fases antes de gastar un deploy de Vercel.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas, más ai_cache en FASE 4), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
@@ -126,3 +126,10 @@ Formato de cada ronda:
 
 - [x] Modo Verde casi negro: la paleta del tema Verde se movió a una base casi negra con matices verdes mínimos y el verde quedó solo como acento de marca, foco y estados, porque tanto verde le dolía la vista a la usuaria.
 - [x] Diario fuera de la interfaz: el enlace de Diario se ocultó también en la barra inferior móvil (antes solo se filtraba en la barra de escritorio). La ruta `/diario`, la API y la bandera se conservan para acceso por URL.
+
+### 05/11/2026 - Corrección de chat, ajustes y cascada
+
+- [x] La conversación libre y el chat dedicado quedaron en 3 respuestas como máximo en todos los niveles. Los 86 ejercicios de conversación de los seeds bajaron a 3, el cliente recorta cualquier valor viejo y el validador de contenido rechaza un mínimo mayor. El prompt de conversación recibe la lección y la unidad y prohíbe adelantar la unidad siguiente o cambiar de tema.
+- [x] `/ajustes` dejó de fallar con sesiones de más de 24 horas: se reemplazó `auth.api.listSessions` por una consulta Drizzle de sesiones activas y el formateo de fechas es defensivo.
+- [x] La cascada de IA volvió a responder: Groq usa razonamiento bajo y 1200 tokens, el gateway usa Gemini 2.5 Flash y NVIDIA queda al final. El veredicto del chat y de la llamada normaliza `score` a `puntaje`, así que ya no cae al respaldo.
+- [x] Se sumaron los cambios pendientes del lanzador `bin/lupe-start`, el puente `scripts/omp-bridge.mjs` y `.gitignore`.

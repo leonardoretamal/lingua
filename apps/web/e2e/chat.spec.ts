@@ -11,7 +11,7 @@ test('el chat de la lección cierra con veredicto de IA @ia', async ({ page }) =
   const entrada = page.getByLabel('Tu respuesta en coreano')
   await expect(entrada).toBeVisible({ timeout: 90_000 })
 
-  for (let intento = 0; intento < 6; intento += 1) {
+  for (let intento = 0; intento < 3; intento += 1) {
     await entrada.fill('안녕하세요 저는 한국어를 배워요')
     await page.getByRole('button', { name: 'Enviar respuesta' }).click()
   }

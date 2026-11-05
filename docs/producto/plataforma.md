@@ -5,12 +5,12 @@ Las reglas de seguridad y de costo de IA viven en `docs/agentes/reglas-seguridad
 
 ## Proveedores y cascada
 
-Cascada manual, nunca gateways externos ni OmniRoute. Todos los proveedores con timeout de 8 segundos:
+Cascada manual, nunca OmniRoute; el proveedor 'ling' usa Vercel AI Gateway. El margen por proveedor en conversación va de 6 a 15 segundos:
 
-1. NVIDIA NIM (SDK ai más @ai-sdk/deepseek con baseURL de NVIDIA, como cliente compatible con OpenAI): Nemotron 3 Super 120B, capa gratuita de 40 solicitudes por minuto. Modelo: nvidia/nemotron-3-super-120b-a12b. NVIDIA no ofrece DeepSeek V4.1 en su capa gratuita y el deepseek-v4-flash-0731 se retira el 21/09/2026. Desde el 21/09/2026 el cliente inyecta `chat_template_kwargs.enable_thinking = false` por un `fetch` propio para apagar el razonamiento y bajar la latencia; el parámetro está documentado por NVIDIA para Nemotron 3.
+1. Groq con GPT OSS 120B, proveedor principal de la conversación: structuredOutputs desactivado y la palabra JSON en el prompt, porque Groq exige el modo json_object, más razonamiento bajo (reasoningEffort low) y 1200 tokens de salida para que quepan el razonamiento y el JSON. Modelo: openai/gpt-oss-120b.
 2. Fallback 1: Google Gemini 3.6 Flash, con pensamiento mínimo (gemini-2.5-flash quedó retirado para cuentas nuevas). Modelo: gemini-3.6-flash.
-3. Fallback 2: Groq con GPT OSS 120B, con structuredOutputs desactivado y la palabra JSON en el prompt, porque Groq exige el modo json_object. Modelo: openai/gpt-oss-120b.
-4. Fallback 3: Vercel AI Gateway con el modelo gratuito Ling 3.0 Flash Sante. Modelo: inclusionai/ling-3.0-flash-sante. DeepSeek V4.1 Flash vía Gateway queda fuera de la cascada porque el plan gratuito de Vercel no lo incluye; el proveedor 'deepseek' se conserva como valor histórico del enum.
+3. Fallback 2: Vercel AI Gateway con Gemini 2.5 Flash, modelo verificado del free tier. Modelo: google/gemini-2.5-flash. DeepSeek V4.1 Flash vía Gateway queda fuera de la cascada porque el plan gratuito de Vercel no lo incluye; el proveedor 'deepseek' se conserva como valor histórico del enum.
+4. Fallback 3: NVIDIA NIM (SDK ai más @ai-sdk/deepseek con baseURL de NVIDIA, como cliente compatible con OpenAI): Nemotron 3 Super 120B, capa gratuita de 40 solicitudes por minuto. Modelo: nvidia/nemotron-3-super-120b-a12b. La cuenta actual no tiene acceso a este endpoint y responde 404, así que queda como último recurso. NVIDIA no ofrece DeepSeek V4.1 en su capa gratuita y el deepseek-v4-flash-0731 se retira el 21/09/2026. Desde el 21/09/2026 el cliente inyecta `chat_template_kwargs.enable_thinking = false` por un `fetch` propio para apagar el razonamiento y bajar la latencia; el parámetro está documentado por NVIDIA para Nemotron 3.
 
 - Toda llamada a IA pasa por API Routes para no exponer llaves.
 - STT: Cohere Transcribe, con fallback a Web Speech API.
@@ -25,7 +25,7 @@ El orden de la cascada se ajusta por endpoint con evidencia de cada corrida:
 
 ### Compatibilidad de proveedores
 
-- En `generateObject`: `providerOptions.google.thinkingConfig.thinkingLevel = minimal` y `groq.structuredOutputs = false`.
+- En `generateObject`: `providerOptions.google.thinkingConfig.thinkingLevel = minimal`, `groq.structuredOutputs = false` y `groq.reasoningEffort = low`; el tope de salida de conversación es de 1200 tokens para que el razonamiento no trunque el JSON.
 - Los prompts de sistema piden explícitamente un objeto JSON porque el modo json_object de Groq lo exige.
 
 ## Transparencia
@@ -41,10 +41,10 @@ latencyMs: number
 
 Badges:
 
-- NVIDIA primario: punto verde discreto.
+- Groq principal: punto verde discreto.
 - Gemini fallback: badge ámbar más "Respaldo: Gemini".
-- Groq fallback: badge naranja más "Respaldo: Groq".
-- Ling fallback: badge celeste más "Respaldo: Ling".
+- Gateway fallback: badge celeste más "Respaldo: Gateway".
+- NVIDIA fallback: badge neutro más "Respaldo: NVIDIA".
 - Todos fallan: mensaje amable y botón Reintentar.
 
 Cada respuesta queda registrada en ai_logs.
@@ -63,7 +63,7 @@ Aclaración del diario (`promptAclaracionDiario`, `/api/journal/[id]/aclarar`): 
 
 Diagnóstico de repaso (`promptDiagnosticoRepaso`, `/api/repaso/diagnostico`): explica el error concreto de un ejercicio fallado y da una pista.
 
-Chat y llamada (`/api/chat` y `/api/llamada`): escenario derivado de la lección y la unidad, con 6 o 7 intercambios en el chat y 4 o 5 en la llamada, y veredicto aprobado (70 o más) o reprobado con feedback.
+Chat y llamada (`/api/chat` y `/api/llamada`): escenario derivado de la lección y la unidad, con 3 intercambios en el chat y 4 o 5 en la llamada, y veredicto aprobado (70 o más) o reprobado con feedback.
 
 ## Caché
 

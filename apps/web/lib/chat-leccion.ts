@@ -3,24 +3,59 @@ import type { ContextoChat, MensajeConversacion, NivelCEFR } from '@lingua/types
 import type { LeccionCompleta } from './lecciones'
 import { obtenerEscenarioRoleplay } from './roleplay'
 
-// Limites de los ejercicios de conversacion de las lecciones estandar. La
-// leccion dedicada de chat usa limitesChat, que baja la sesion por nivel.
-export const MIN_INTERCAMBIOS_CHAT = 6
-export const MAX_INTERCAMBIOS_CHAT = 7
+// Tope duro del chat: la misma cantidad de intercambios en todas las lecciones,
+// unidades y niveles. El minimo tambien es 3 porque la evaluacion de la IA
+// necesita al menos tres turnos para juzgar la coherencia, y el maximo es 3
+// porque la persona pidio sesiones cortas. El nivel ya no cambia el numero de
+// turnos: solo cambia la complejidad del coreano (restriccionNivel).
+export const MIN_INTERCAMBIOS_CHAT = 3
+export const MAX_INTERCAMBIOS_CHAT = 3
 
-// Intercambios que pide el chat segun el nivel: menos turnos en los niveles
-// bajos para que la persona no se quede sin ideas. A0 no tiene lecciones de
-// chat, asi que usa el tramo de A1 como respaldo.
+// Tope de intercambios por nivel. Hoy es 3 en todos (la persona pidio sesiones
+// cortas y la evaluacion de la IA necesita al menos tres turnos); la tabla deja
+// el ajuste por banda en un solo lugar y el Math.min impide pasar del tope duro.
+const MAX_INTERCAMBIOS_POR_NIVEL: Record<NivelCEFR, number> = {
+  A0: 3,
+  A1: 3,
+  A2: 3,
+  B1: 3,
+  B2: 3,
+  C1: 3,
+  C2: 3,
+}
+
+// Intercambios que pide el chat. El tope es el mismo de A0 a C2.
 export function limitesChat(nivel: NivelCEFR): { min: number; max: number } {
-  if (nivel === 'A1' || nivel === 'A0') {
-    return { min: 3, max: 4 }
+  const max = Math.min(MAX_INTERCAMBIOS_POR_NIVEL[nivel], MAX_INTERCAMBIOS_CHAT)
+
+  return { min: Math.min(MIN_INTERCAMBIOS_CHAT, max), max }
+}
+
+// Texto visible del chat dedicado: "3 veces" cuando el rango es fijo y
+// "3 o 4 veces" cuando el minimo y el maximo difieren.
+export function textoIntercambios(min: number, max: number): string {
+  return min === max ? `${min} veces` : `${min} o ${max} veces`
+}
+
+// Tope de la conversacion libre de los ejercicios de leccion. Un seed viejo
+// puede traer `minimoIntercambios` mayor; el codigo nunca debe mostrar ni pedir
+// mas de 3 respuestas.
+export const MAX_INTERCAMBIOS_CONVERSACION = 3
+
+// Normaliza el minimo que llega del contenido: entero entre 1 y el tope duro,
+// con 3 por defecto cuando falta o no es un numero valido.
+export function limiteIntercambiosConversacion(minimo?: number): number {
+  if (typeof minimo !== 'number' || !Number.isFinite(minimo)) {
+    return MAX_INTERCAMBIOS_CONVERSACION
   }
 
-  if (nivel === 'A2' || nivel === 'B1' || nivel === 'B2') {
-    return { min: 4, max: 5 }
+  const entero = Math.trunc(minimo)
+
+  if (entero < 1) {
+    return 1
   }
 
-  return { min: 5, max: 6 }
+  return Math.min(entero, MAX_INTERCAMBIOS_CONVERSACION)
 }
 
 // Puntaje minimo del veredicto de la IA para aprobar el chat y pasar a la

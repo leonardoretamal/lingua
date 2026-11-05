@@ -17,6 +17,7 @@ import { useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { useTranscripcion } from '@/hooks/use-transcripcion'
+import { MAX_INTERCAMBIOS_CONVERSACION, limiteIntercambiosConversacion } from '@/lib/chat-leccion'
 import { solicitarConversacion } from '@/lib/ia/cliente'
 
 interface PropsEjercicioConversacion {
@@ -24,6 +25,8 @@ interface PropsEjercicioConversacion {
   nivel: NivelCEFR
   bloqueado: boolean
   onResultado: (resultado: ResultadoEjercicio) => void
+  tituloLeccion?: string
+  unidadTitulo?: string
 }
 
 interface MensajeVista {
@@ -40,6 +43,8 @@ export function EjercicioConversacion({
   nivel,
   bloqueado,
   onResultado,
+  tituloLeccion,
+  unidadTitulo,
 }: PropsEjercicioConversacion) {
   const [mensajes, setMensajes] = useState<MensajeVista[]>([
     { id: 'apertura', rol: 'asistente', ...payload.apertura },
@@ -50,14 +55,17 @@ export function EjercicioConversacion({
   const { estado, iniciar, detener } = useTranscripcion()
 
   const intercambios = mensajes.filter((mensaje) => mensaje.rol === 'usuario').length
-  const minimo = payload.minimoIntercambios ?? 3
+  // El contenido puede traer un minimo viejo (6 en algunas lecciones), pero la
+  // interfaz nunca pide mas de 3 respuestas.
+  const minimo = limiteIntercambiosConversacion(payload.minimoIntercambios)
   const puedeTerminar = intercambios >= minimo
+  const topeAlcanzado = intercambios >= MAX_INTERCAMBIOS_CONVERSACION
   const grabando = estado === 'grabando'
 
   async function enviar() {
     const limpio = texto.trim()
 
-    if (!limpio || enviando || bloqueado) {
+    if (!limpio || enviando || bloqueado || topeAlcanzado) {
       return
     }
 
@@ -83,6 +91,8 @@ export function EjercicioConversacion({
         nivel,
         tema: payload.tema,
         situacion: payload.situacion,
+        tituloLeccion,
+        unidadTitulo,
       })
       setMetadata(respuesta.metadata)
       setMensajes((actual) => [
@@ -90,6 +100,10 @@ export function EjercicioConversacion({
         { id: crypto.randomUUID(), rol: 'asistente', ...respuesta.mensaje },
       ])
     } catch (excepcion) {
+      // Si la IA falla, el turno no cuenta: se retira el mensaje y se devuelve
+      // el texto para que la persona pueda reintentarlo sin quedar en el tope.
+      setMensajes(mensajes)
+      setTexto(limpio)
       toast.add({
         title: 'No se pudo continuar la conversación',
         description:
@@ -174,8 +188,12 @@ export function EjercicioConversacion({
       >
         <Input
           value={texto}
-          disabled={bloqueado || enviando}
-          placeholder="Escribe o dicta tu respuesta"
+          disabled={bloqueado || enviando || topeAlcanzado}
+          placeholder={
+            topeAlcanzado
+              ? 'Termina la conversación para continuar'
+              : 'Escribe o dicta tu respuesta'
+          }
           aria-label="Tu respuesta"
           onChange={(evento) => setTexto(evento.target.value)}
           className="h-11 rounded-full border-border/60 px-4"
@@ -184,7 +202,7 @@ export function EjercicioConversacion({
           type="button"
           variant={grabando ? 'destructive' : 'outline'}
           size="icon"
-          disabled={bloqueado || enviando}
+          disabled={bloqueado || enviando || topeAlcanzado}
           aria-label={grabando ? 'Detener grabación' : 'Dictar respuesta'}
           onClick={() => void alternarMicrofono()}
           className={cn('rounded-full', grabando && 'animate-latido')}
@@ -194,7 +212,7 @@ export function EjercicioConversacion({
         <Button
           type="submit"
           size="icon"
-          disabled={bloqueado || enviando || texto.trim().length === 0}
+          disabled={bloqueado || enviando || topeAlcanzado || texto.trim().length === 0}
           aria-label="Enviar respuesta"
           className="rounded-full"
         >

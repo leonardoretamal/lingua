@@ -249,6 +249,10 @@ export const esquemaSolicitudConversacion = z.object({
   nivel: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
   tema: z.string().min(1).max(200),
   situacion: z.string().max(300).optional(),
+  // La conversacion libre de las lecciones ancla el tema a su leccion y unidad.
+  // El modo llamada las deduce del contexto de progreso.
+  tituloLeccion: z.string().min(1).max(200).optional(),
+  unidadTitulo: z.string().min(1).max(200).optional(),
   // Solo el modo llamada envia el contexto de progreso (unidad y leccion
   // actual); la conversacion libre de las lecciones no lo usa.
   contexto: esquemaContextoLlamada.optional(),

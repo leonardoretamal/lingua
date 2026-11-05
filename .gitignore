@@ -54,3 +54,7 @@ agentdb.rvf.lock
 
 __pycache__/
 *.pyc
+
+# omp (generado por scripts/omp-bridge.mjs)
+.omp/agents/
+.omp/commands/

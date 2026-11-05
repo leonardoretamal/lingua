@@ -95,6 +95,11 @@ const DURACION_POR_NIVEL: Record<Nivel, [number, number]> = {
 // oracion de mas de 6 palabras ya es contenido de A2.
 const MAX_PALABRAS_A1 = 6
 
+// La conversacion libre de las lecciones se limita a 3 respuestas en todos los
+// niveles. El tope duro vive en el codigo del cliente; el contenido no debe
+// declarar un minimo mayor.
+const MAX_INTERCAMBIOS_CONVERSACION = 3
+
 function textosDeEjercicio(tipo: string, payload: unknown): string[] {
   if (tipo === 'lectura') {
     return []
@@ -522,6 +527,16 @@ function validarEjercicio(
 
       if (!esTextoNoVacio(apertura.traduccion)) {
         anotar(`ejercicio ${ejercicio.orden} (${ejercicio.tipo}): falta apertura.traduccion`)
+      }
+
+      if (
+        ejercicio.tipo === 'conversacion' &&
+        ejercicio.payload.minimoIntercambios !== undefined &&
+        ejercicio.payload.minimoIntercambios > MAX_INTERCAMBIOS_CONVERSACION
+      ) {
+        anotar(
+          `ejercicio ${ejercicio.orden} (conversacion): minimoIntercambios ${ejercicio.payload.minimoIntercambios} supera el máximo de ${MAX_INTERCAMBIOS_CONVERSACION}`,
+        )
       }
       break
     }

@@ -17,14 +17,27 @@ import { useAccionAsincrona } from '@/hooks/use-accion-asincrona'
 import { clienteAutenticacion } from '@/lib/auth-cliente'
 
 export interface SesionListada {
-  id: string
-  creada: string
+  creada: string | null
   dispositivo: string
   actual: boolean
 }
 
 interface PropsSesiones {
   sesiones: SesionListada[]
+}
+
+const FORMATO_FECHA = new Intl.DateTimeFormat('es', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+})
+
+function formatearFecha(creada: string | null): string {
+  if (!creada) {
+    return 'Fecha desconocida'
+  }
+
+  const fecha = new Date(creada)
+  return Number.isNaN(fecha.getTime()) ? 'Fecha desconocida' : FORMATO_FECHA.format(fecha)
 }
 
 export function Sesiones({ sesiones }: PropsSesiones) {
@@ -59,7 +72,10 @@ export function Sesiones({ sesiones }: PropsSesiones) {
       <CardContent className="flex flex-col gap-3">
         <ul className="flex flex-col divide-y divide-border/60">
           {sesiones.map((sesion) => (
-            <li key={sesion.id} className="flex items-center justify-between gap-3 py-2.5">
+            <li
+              key={`${sesion.creada ?? 'sin-fecha'}-${sesion.dispositivo}`}
+              className="flex items-center justify-between gap-3 py-2.5"
+            >
               <div className="flex flex-col gap-0.5">
                 <span className="text-sm font-medium">
                   {sesion.dispositivo}
@@ -70,10 +86,7 @@ export function Sesiones({ sesiones }: PropsSesiones) {
                   ) : null}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {new Intl.DateTimeFormat('es', {
-                    dateStyle: 'medium',
-                    timeStyle: 'short',
-                  }).format(new Date(sesion.creada))}
+                  {formatearFecha(sesion.creada)}
                 </span>
               </div>
             </li>

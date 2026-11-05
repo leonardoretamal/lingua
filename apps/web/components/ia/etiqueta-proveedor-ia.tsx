@@ -11,7 +11,7 @@ const NOMBRES: Record<ProveedorIA, string> = {
   nvidia: 'NVIDIA',
   gemini: 'Gemini',
   groq: 'Groq',
-  ling: 'Ling',
+  ling: 'Gateway',
   deepseek: 'DeepSeek',
 }
 

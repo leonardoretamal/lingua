@@ -142,7 +142,7 @@ La estructura completa del monorepo y la decisión de no migrar a Arquitectura H
 - `/api/salud`: verificación con withErrorHandler.
 - `/api/correct`: corrección con IA de respuestas y tests mixtos.
 - `/api/converse`: conversación libre con IA. Acepta un `contexto` opcional (curso, unidad, lección, temas en curso y temas pasados del progreso) y entonces usa el prompt de llamada, limitado a la lección, la unidad y el nivel en curso y lo anterior ya pasado, nunca contenido futuro.
-- `/api/chat` (POST con `accion`: `iniciar`, `responder` o `evaluar`): modo chat de la lección con escenario derivado de la lección y la unidad; 6 o 7 intercambios en coreano y veredicto aprobado (70 o más) o reprobado con feedback. El cierre aprobado se registra con `modo: "chat"` en /api/progreso.
+- `/api/chat` (POST con `accion`: `iniciar`, `responder` o `evaluar`): modo chat de la lección con escenario derivado de la lección y la unidad; 3 intercambios en coreano en todos los niveles y veredicto aprobado (70 o más) o reprobado con feedback. El cierre aprobado se registra con `modo: "chat"` en /api/progreso.
 - `/api/llamada` (POST con `accion`: `iniciar`, `responder` o `evaluar`): modo llamada de la lección con tema específico derivado de la lección y la unidad; 4 o 5 intercambios en voz alta y veredicto aprobado (70 o más) o reprobado con feedback. El cierre aprobado se registra con `modo: "llamada"` en /api/progreso.
 - `/api/stt`: transcripción con Cohere Transcribe (respaldo del navegador en el cliente).
 - `/api/tts`: TTS con Gemini (`gemini-3.1-flash-tts-preview`); responde 503 si falta GOOGLE_AI_API_KEY. Sin uso desde el cliente: la reproducción usa solo la voz del navegador (01/10/2026).

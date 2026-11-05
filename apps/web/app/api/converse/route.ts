@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 
+import { MAX_INTERCAMBIOS_CONVERSACION } from '@/lib/chat-leccion'
 import { ejecutarCascada } from '@/lib/ia/cascada'
 import { CASCADA_CONVERSACION } from '@/lib/ia/proveedores'
 import { esquemaRespuestaConversacionIa, esquemaSolicitudConversacion } from '@/lib/ia/esquemas'
@@ -26,6 +27,19 @@ export const POST = withErrorHandler(async (peticion: Request) => {
   }
 
   const solicitud = esquemaSolicitudConversacion.parse(await peticion.json())
+
+  if (!solicitud.contexto) {
+    const respuestas = solicitud.historial.filter((mensaje) => mensaje.rol === 'usuario').length
+
+    if (respuestas > MAX_INTERCAMBIOS_CONVERSACION) {
+      return NextResponse.json(
+        {
+          error: 'La conversación ya tiene el máximo de 3 respuestas. Termínala para continuar.',
+        },
+        { status: 400 },
+      )
+    }
+  }
 
   const { valor, metadata } = await ejecutarCascada({
     ...CASCADA_CONVERSACION,

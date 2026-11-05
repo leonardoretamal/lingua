@@ -46,11 +46,15 @@ import {
 
 const OPCIONES_PROVEEDOR = {
   google: { thinkingConfig: { thinkingLevel: 'minimal' } },
-  groq: { structuredOutputs: false },
+  // GPT OSS 120B gasta tokens en razonamiento antes de emitir el JSON; con
+  // esfuerzo bajo el objeto entra completo y la latencia se mantiene.
+  groq: { structuredOutputs: false, reasoningEffort: 'low' },
 } as const
 
-// Una respuesta de conversacion es una frase corta; el tope acota la latencia.
-const MAX_TOKENS_CONVERSACION = 400
+// Una respuesta de conversacion es una frase corta, pero el tope tambien
+// cubre el razonamiento y el JSON del proveedor; por debajo de 1000 la salida
+// de Groq se truncaba y la cascada fallaba con json_validate_failed.
+const MAX_TOKENS_CONVERSACION = 1200
 
 export async function generarCorreccion(
   modelo: LanguageModel,

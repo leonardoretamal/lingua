@@ -152,7 +152,7 @@
               "romanizacion": "annyeonghaseyo! eoseo oseyo.",
               "traduccion": "¡Hola! Pase."
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },
@@ -357,7 +357,7 @@
               "romanizacion": "annyeonghaseyo! ireumi mwoyeyo?",
               "traduccion": "¡Hola! ¿Cómo te llamas?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },
@@ -562,7 +562,7 @@
               "romanizacion": "eodieseo wasseoyo?",
               "traduccion": "¿De dónde es?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },
@@ -767,7 +767,7 @@
               "romanizacion": "gwaenchanayo. anjeuseyo.",
               "traduccion": "Está bien. Siéntese."
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },
@@ -972,7 +972,7 @@
               "romanizacion": "seonghami eotteoke doeseyo?",
               "traduccion": "¿Cómo se llama usted?"
             },
-            "minimoIntercambios": 6
+            "minimoIntercambios": 3
           },
           "orden": 11
         },

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
-import { headers } from 'next/headers'
+import { and, desc, eq, gt } from 'drizzle-orm'
 import { Revelar } from '@lingua/ui/components/revelar'
+import { sessions } from '@lingua/db'
 
+import { obtenerBaseDeDatos } from '@/lib/base-de-datos'
 import { DIAS_ESTUDIO_POR_DEFECTO } from '@/lib/dias-estudio'
 import { isFeatureEnabled } from '@/lib/feature-flags'
 import { variableIaDisponible } from '@/lib/entorno'
-import { auth } from '@/lib/auth'
 import { describirDispositivo } from '@/lib/dispositivo'
 import { obtenerUsuarioXp } from '@/lib/panel'
 import { contarSuscripciones } from '@/lib/push'
@@ -49,13 +50,30 @@ export default async function PaginaAjustes() {
   const notificacionesPushActivas = await isFeatureEnabled('notificaciones-push')
   const suscripcionesPush = sesion ? await contarSuscripciones(sesion.user.id) : 0
 
-  const sesionesCrudas = sesion ? await auth.api.listSessions({ headers: await headers() }) : []
-  const sesiones: SesionListada[] = sesionesCrudas.map((item) => ({
-    id: item.id,
-    creada: item.createdAt instanceof Date ? item.createdAt.toISOString() : String(item.createdAt),
-    dispositivo: describirDispositivo(item.userAgent),
-    actual: item.id === sesion?.session.id,
-  }))
+  const sesionesCrudas = sesion
+    ? await obtenerBaseDeDatos()
+        .select({
+          id: sessions.id,
+          createdAt: sessions.createdAt,
+          userAgent: sessions.userAgent,
+        })
+        .from(sessions)
+        .where(and(eq(sessions.userId, sesion.user.id), gt(sessions.expiresAt, new Date())))
+        .orderBy(desc(sessions.createdAt))
+        .limit(50)
+    : []
+  const sesiones: SesionListada[] = sesionesCrudas.map((item) => {
+    const creada =
+      item.createdAt instanceof Date && !Number.isNaN(item.createdAt.getTime())
+        ? item.createdAt.toISOString()
+        : null
+
+    return {
+      creada,
+      dispositivo: describirDispositivo(item.userAgent),
+      actual: item.id === sesion?.session.id,
+    }
+  })
 
   const integraciones: EstadoIntegraciones = {
     nvidia: variableIaDisponible('NVIDIA_API_KEY'),

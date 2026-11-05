@@ -2,7 +2,12 @@
 //
 //   pnpm --filter @lingua/web test:ia
 
-import { extraerJson, normalizarRespuestaConversacion } from '../lib/ia/normalizacion.ts'
+import {
+  extraerJson,
+  normalizarEvaluacion,
+  normalizarRespuestaConversacion,
+} from '../lib/ia/normalizacion.ts'
+import { MODELOS_IA, ORDEN_PROVEEDORES_CONVERSACION } from '../lib/ia/proveedores.ts'
 
 let fallos = 0
 
@@ -118,6 +123,56 @@ comprobar(
 comprobar(
   iguales(extraerJson('Aquí está: {"a":1} y termina'), { a: 1 }),
   'extraerJson toma el JSON rodeado de texto',
+)
+
+comprobar(
+  iguales(normalizarEvaluacion({ score: '85', feedback: 'Bien' }), {
+    puntaje: 85,
+    feedback: 'Bien',
+  }),
+  'la evaluación acepta score como texto y lo convierte a puntaje',
+)
+
+comprobar(
+  iguales(
+    normalizarEvaluacion({
+      resultado: { puntaje: 70, feedback: 'Ok', summary: 'Resumen' },
+    }),
+    { puntaje: 70, feedback: 'Ok', resumen: 'Resumen' },
+  ),
+  'la evaluación desenvuelve resultado y traduce summary',
+)
+
+comprobar(
+  iguales(normalizarEvaluacion({ feedback: 'sin puntaje' }), { feedback: 'sin puntaje' }),
+  'sin puntaje la evaluación se devuelve sin cambios',
+)
+
+comprobar(
+  iguales(normalizarEvaluacion({ score: 69.6, feedback: 'x' }), { score: 69.6, feedback: 'x' }),
+  'un puntaje decimal no se redondea a aprobado',
+)
+
+comprobar(
+  iguales(normalizarEvaluacion({ score: 999, feedback: 'x' }), { score: 999, feedback: 'x' }),
+  'un puntaje fuera de rango no se acota a 100',
+)
+
+comprobar(
+  iguales(normalizarEvaluacion({ score: 100, feedback: '' }), { score: 100, feedback: '' }),
+  'un feedback vacío no se rellena con un texto genérico',
+)
+
+comprobar(
+  MODELOS_IA.ling === 'google/gemini-2.5-flash',
+  'el respaldo del gateway usa un modelo disponible en el free tier de Vercel AI Gateway',
+)
+
+comprobar(ORDEN_PROVEEDORES_CONVERSACION[0] === 'groq', 'la conversación prueba Groq primero')
+
+comprobar(
+  ORDEN_PROVEEDORES_CONVERSACION.indexOf('ling') < ORDEN_PROVEEDORES_CONVERSACION.indexOf('nvidia'),
+  'el gateway de Vercel va antes que NVIDIA en la conversación',
 )
 
 if (fallos > 0) {

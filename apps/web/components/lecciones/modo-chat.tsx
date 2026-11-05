@@ -19,6 +19,7 @@ import {
   contarIntercambiosChat,
   historialParaChat,
   limitesChat,
+  textoIntercambios,
 } from '@/lib/chat-leccion'
 import { debeMostrarPista } from '@/lib/conversacion-ayuda'
 import { evaluarChat, iniciarChat, responderChat } from '@/lib/ia/cliente'
@@ -277,8 +278,8 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
           {leccion.titulo}
         </p>
         <p className="text-sm text-muted-foreground">
-          Responde en coreano {limites.min} o {limites.max} veces y la IA evalúa si apruebas la
-          lección.
+          Responde en coreano {textoIntercambios(limites.min, limites.max)} y la IA evalúa si
+          apruebas la lección.
         </p>
       </div>
       {deQueHablar || contexto.objetivo ? (
