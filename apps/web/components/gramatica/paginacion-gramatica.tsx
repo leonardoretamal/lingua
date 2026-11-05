@@ -25,7 +25,7 @@ export function PaginacionGramatica({ pagina, totalPaginas }: PropsPaginacionGra
           size="sm"
           disabled={pagina <= 1}
           onClick={() => void setPagina(pagina - 1, { shallow: false, scroll: false })}
-          className="rounded-full transition-all duration-200 active:scale-[0.98]"
+          className="min-h-11 rounded-full transition-all duration-200 active:scale-[0.98]"
         >
           <ChevronLeftIcon />
           Anterior
@@ -38,7 +38,7 @@ export function PaginacionGramatica({ pagina, totalPaginas }: PropsPaginacionGra
           size="sm"
           disabled={pagina >= totalPaginas}
           onClick={() => void setPagina(pagina + 1, { shallow: false, scroll: false })}
-          className="rounded-full transition-all duration-200 active:scale-[0.98]"
+          className="min-h-11 rounded-full transition-all duration-200 active:scale-[0.98]"
         >
           Siguiente
           <ChevronRightIcon />

@@ -118,7 +118,7 @@ export default async function PaginaRepasos({
               {palabrasDebiles > 0 ? (
                 <Button
                   variant="outline"
-                  className="w-full rounded-full active:scale-[0.98]"
+                  className="min-h-11 w-full rounded-full active:scale-[0.98]"
                   nativeButton={false}
                   render={<Link href="/repasos?filtro=debiles&sesion=repaso" />}
                 >
@@ -126,7 +126,7 @@ export default async function PaginaRepasos({
                 </Button>
               ) : null}
               <Button
-                className="w-full rounded-full active:scale-[0.98]"
+                className="min-h-11 w-full rounded-full active:scale-[0.98]"
                 nativeButton={false}
                 render={<Link href="/panel" />}
               >
@@ -146,7 +146,7 @@ export default async function PaginaRepasos({
                 tus errores pendientes.
               </p>
               <Button
-                className="w-full rounded-full active:scale-[0.98]"
+                className="min-h-11 w-full rounded-full active:scale-[0.98]"
                 nativeButton={false}
                 render={<Link href="/repasos?sesion=repaso" />}
               >

@@ -146,10 +146,10 @@ export default async function PaginaAjustes() {
         />
       </div>
       <Revelar retraso={0.16}>
-        <Privacidad />
+        <PanelProveedores integraciones={integraciones} />
       </Revelar>
       <Revelar retraso={0.18}>
-        <PanelProveedores integraciones={integraciones} />
+        <Privacidad />
       </Revelar>
     </div>
   )

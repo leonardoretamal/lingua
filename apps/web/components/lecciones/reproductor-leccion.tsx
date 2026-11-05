@@ -394,7 +394,7 @@ export function ReproductorLeccion({
             Esta lección todavía no tiene ejercicios disponibles.
           </p>
           <Button
-            className="rounded-full px-6"
+            className="min-h-11 rounded-full px-6"
             nativeButton={false}
             render={<Link href="/panel" />}
           >
@@ -501,7 +501,7 @@ export function ReproductorLeccion({
           <div className="flex flex-wrap justify-center gap-2">
             {modo === 'leccion' && leccion.siguiente ? (
               <Button
-                className="rounded-full px-6"
+                className="min-h-11 rounded-full px-6"
                 nativeButton={false}
                 render={<Link href={`/lecciones/${leccion.siguiente.slug}`} />}
               >
@@ -511,7 +511,7 @@ export function ReproductorLeccion({
             {modo === 'leccion' ? (
               <Button
                 variant="outline"
-                className="rounded-full"
+                className="min-h-11 rounded-full"
                 onClick={() => {
                   setCola(ejercicios.map((_, posicion) => posicion))
                   setCursor(0)
@@ -537,7 +537,7 @@ export function ReproductorLeccion({
             ) : null}
             <Button
               variant={modo === 'leccion' && leccion.siguiente ? 'outline' : 'default'}
-              className="rounded-full"
+              className="min-h-11 rounded-full"
               nativeButton={false}
               render={<Link href="/panel" />}
             >
@@ -1078,7 +1078,7 @@ export function ReproductorLeccion({
           <Button
             variant="ghost"
             size="icon"
-            className="rounded-full"
+            className="min-h-11 min-w-11 rounded-full"
             nativeButton={false}
             render={<Link href="/panel" aria-label="Salir de la lección" />}
           >
@@ -1111,7 +1111,7 @@ export function ReproductorLeccion({
           <Button
             variant="ghost"
             size="icon"
-            className="rounded-full"
+            className="min-h-11 min-w-11 rounded-full"
             onClick={() => setSilenciado(alternarSilencioActivo())}
             aria-label={silenciado ? 'Activar los sonidos' : 'Silenciar los sonidos'}
             aria-pressed={silenciado}
@@ -1142,7 +1142,7 @@ export function ReproductorLeccion({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="self-start rounded-full"
+                  className="min-h-11 self-start rounded-full"
                   onClick={() => setPistaVisible((visible) => !visible)}
                 >
                   <LightbulbIcon />
@@ -1277,7 +1277,7 @@ export function ReproductorLeccion({
                     <Button
                       size="sm"
                       variant="outline"
-                      className="self-start rounded-full"
+                      className="min-h-11 self-start rounded-full"
                       onClick={() => void preguntarExplicacion()}
                       disabled={enviandoExplicacion || preguntaExplicacion.trim().length === 0}
                     >
@@ -1315,7 +1315,7 @@ export function ReproductorLeccion({
                         <div className="flex flex-wrap gap-2">
                           <Button
                             size="sm"
-                            className="rounded-full"
+                            className="min-h-11 rounded-full"
                             onClick={() => void refutar()}
                             disabled={enviandoRefutacion || justificacion.trim().length === 0}
                           >
@@ -1324,7 +1324,7 @@ export function ReproductorLeccion({
                           <Button
                             size="sm"
                             variant="ghost"
-                            className="rounded-full"
+                            className="min-h-11 rounded-full"
                             onClick={() => setRefutacionAbierta(false)}
                             disabled={enviandoRefutacion}
                           >
@@ -1336,7 +1336,7 @@ export function ReproductorLeccion({
                       <Button
                         size="sm"
                         variant="outline"
-                        className="rounded-full"
+                        className="min-h-11 rounded-full"
                         onClick={() => setRefutacionAbierta(true)}
                       >
                         <MessageSquareWarningIcon />
@@ -1358,17 +1358,21 @@ export function ReproductorLeccion({
             </span>
             <div className="flex gap-2">
               {ejercicio.tipo === 'presentacion' ? (
-                <Button className="rounded-full px-6" onClick={continuar}>
+                <Button className="min-h-11 rounded-full px-6" onClick={continuar}>
                   Continuar
                 </Button>
               ) : resultado ? (
                 <>
                   {!resultado.correcto && modo === 'leccion' ? (
-                    <Button variant="outline" className="rounded-full" onClick={reintentar}>
+                    <Button
+                      variant="outline"
+                      className="min-h-11 rounded-full"
+                      onClick={reintentar}
+                    >
                       Reintentar
                     </Button>
                   ) : null}
-                  <Button className="rounded-full px-6" onClick={continuar}>
+                  <Button className="min-h-11 rounded-full px-6" onClick={continuar}>
                     {!resultado.correcto && (intentos[indice] ?? 0) < MAX_INTENTOS_REPASO - 1
                       ? 'Volver a practicar'
                       : 'Continuar'}
@@ -1376,7 +1380,7 @@ export function ReproductorLeccion({
                 </>
               ) : ejercicio.tipo === 'conversacion' || ejercicio.tipo === 'llamada' ? null : (
                 <Button
-                  className="rounded-full px-6"
+                  className="min-h-11 rounded-full px-6"
                   onClick={() => void comprobar()}
                   disabled={!comprobacionPermitida() || enviando}
                 >

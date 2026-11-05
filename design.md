@@ -151,8 +151,8 @@ Las tarjetas glass se construyen con `bg-glass/70`, `border-glass-border` y `bac
 | card-foreground            | #F5F5FA | 240 30% 97% | Texto en tarjetas           |
 | popover                    | #181825 | 240 20% 12% | Popovers                    |
 | popover-foreground         | #F5F5FA | 240 30% 97% | Texto en popovers           |
-| primary                    | #895AF6 | 258 90% 66% | Marca violeta               |
-| primary-foreground         | #FFFFFF | 0 0% 100%   | Texto sobre primary         |
+| primary                    | #AC8BF9 | 258 90% 76% | Marca violeta               |
+| primary-foreground         | #170C31 | 258 60% 12% | Texto sobre primary         |
 | secondary                  | #242432 | 240 16% 17% | Superficies elevadas        |
 | secondary-foreground       | #F5F5FA | 240 30% 97% | Texto en secondary          |
 | muted                      | #22222F | 240 16% 16% | Fondos suaves               |
@@ -177,8 +177,8 @@ Las tarjetas glass se construyen con `bg-glass/70`, `border-glass-border` y `bac
 | chart-5                    | #B197ED | 258 70% 76% | Serie 5                     |
 | sidebar                    | #14141F | 240 22% 10% | Fondo de barra lateral      |
 | sidebar-foreground         | #F5F5FA | 240 30% 97% | Texto en sidebar            |
-| sidebar-primary            | #895AF6 | 258 90% 66% | Marca en sidebar            |
-| sidebar-primary-foreground | #FFFFFF | 0 0% 100%   | Texto sobre sidebar-primary |
+| sidebar-primary            | #AC8BF9 | 258 90% 76% | Marca en sidebar            |
+| sidebar-primary-foreground | #170C31 | 258 60% 12% | Texto sobre sidebar-primary |
 | sidebar-accent             | #242432 | 240 16% 17% | Hover en sidebar            |
 | sidebar-accent-foreground  | #F5F5FA | 240 30% 97% | Texto sobre sidebar-accent  |
 | sidebar-border             | #303040 | 240 14% 22% | Bordes de sidebar           |
@@ -254,7 +254,7 @@ Reglas del modo Verde:
 
 ## Reglas de uso
 
-1. Contraste mínimo de 4.5:1 para texto normal y 3:1 para textos grandes, iconos y componentes de interfaz. Toda la paleta de arriba fue verificada.
+1. Contraste mínimo de 4.5:1 para texto normal y 3:1 para textos grandes, iconos y componentes de interfaz. Los pares de texto de marca (`primary-foreground` sobre `primary`, `primary` como texto sobre `background` y `sidebar-primary-foreground` sobre `sidebar-primary`) se verificaron con el medidor de contraste en los tres modos.
 2. Proporción 60-30-10:
    - Claro: 60 por ciento blanco y gris frío, 30 por ciento superficies suaves, 10 por ciento violeta, con azul y ámbar como apoyo puntual.
    - Oscuro: 60 por ciento grafito, 30 por ciento superficies elevadas con violeta, 10 por ciento violeta brillante y ámbar de apoyo.
@@ -270,7 +270,7 @@ Reglas del modo Verde:
 Lingua cambia el color de marca según el tema:
 
 - Modo Claro: violeta (`#743DF5`), de alto contraste sobre el fondo casi blanco.
-- Modo Oscuro: violeta (`#895AF6`), aclarado para brillar sobre el grafito.
+- Modo Oscuro: violeta (`#AC8BF9`), aclarado para brillar sobre el grafito.
 - Modo Verde: verde (`#4EA66A`), sobre el fondo casi negro.
 
 El verde esmeralda (`#10B981` en `packages/config/src/languages.ts`) se mantiene como color propio del idioma coreano, independiente de la marca del tema. `success` usa el verde de la paleta de cada modo: `152 60% 38%` en claro, `152 55% 50%` en oscuro y `139 73% 64%` en verde.
@@ -279,18 +279,18 @@ El verde esmeralda (`#10B981` en `packages/config/src/languages.ts`) se mantiene
 
 Tres familias, cada una con un rol claro:
 
-| Rol               | Familia           | Cuándo usarla                                                               |
-| ----------------- | ----------------- | --------------------------------------------------------------------------- |
-| Display (títulos) | Fraunces Variable | Títulos de pantalla, héroes, cifras grandes y títulos de tarjeta destacada. |
-| Cuerpo (interfaz) | Inter             | Todo el texto de interfaz, párrafos, botones, etiquetas y campos.           |
-| Hangul            | Noto Sans KR      | Todo el texto en coreano, incluidas sílabas y jamo.                         |
+| Rol               | Familia      | Cuándo usarla                                                               |
+| ----------------- | ------------ | --------------------------------------------------------------------------- |
+| Display (títulos) | Inter        | Títulos de pantalla, héroes, cifras grandes y títulos de tarjeta destacada. |
+| Cuerpo (interfaz) | Inter        | Todo el texto de interfaz, párrafos, botones, etiquetas y campos.           |
+| Hangul            | Noto Sans KR | Todo el texto en coreano, incluidas sílabas y jamo.                         |
 
 Reglas tipográficas:
 
-- La display es una serif con itálica variable. La itálica se reserva a palabras de énfasis dentro de un título, no a bloques completos.
-- En Tailwind, el título de display se escribe `font-display`. El cuerpo usa `font-sans`. El hangul se muestra con la pila sans, que ya incluye Noto Sans KR como respaldo, y en modo oscuro con `font-medium` o superior.
-- La variable `--font-heading` sigue apuntando a la pila sans en la v2. Las fases de componentes que quieran serif en un título usan `font-display` de forma explícita.
-- Nunca usar la display para párrafos largos ni para texto de interfaz.
+- La display y el cuerpo comparten Inter. La jerarquía se marca con tamaño, peso y espaciado, no con un cambio de familia.
+- En Tailwind, el título de display se escribe `font-display`, que resuelve a Inter. El cuerpo usa `font-sans`. El hangul se muestra con la pila sans, que ya incluye Noto Sans KR como respaldo, y en modo oscuro con `font-medium` o superior.
+- La variable `--font-heading` sigue apuntando a la pila sans en la v2.
+- La serif Fraunces quedó fuera del sistema porque no se usaba y no encajaba con la dirección limpia; no se reintroduce sin actualizar este documento primero.
 
 ## Radios
 

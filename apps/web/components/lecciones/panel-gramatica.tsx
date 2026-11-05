@@ -30,7 +30,7 @@ function ListaEjemplos({ ejemplos }: { ejemplos: EjemploGramatica[] }) {
             <span className="text-xs text-muted-foreground">{ejemplo.romanizacion}</span>
             <span className="text-sm">{ejemplo.traduccion}</span>
           </div>
-          <BotonAudio texto={ejemplo.coreano} />
+          <BotonAudio texto={ejemplo.coreano} className="[&>button]:min-h-11 [&>button]:min-w-11" />
         </li>
       ))}
     </ul>

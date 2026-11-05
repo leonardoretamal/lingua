@@ -55,7 +55,9 @@ export default async function PaginaAudio({ searchParams }: PropsPaginaAudio) {
           <span className="text-xs font-semibold tracking-wide text-primary uppercase">
             Modo audio
           </span>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Escucha y practica</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Escucha y practica
+          </h1>
           <p className="text-sm text-muted-foreground">
             Escucha las frases de una lección en bucle, ideal para practicar sin mirar la pantalla.
           </p>
@@ -71,7 +73,7 @@ export default async function PaginaAudio({ searchParams }: PropsPaginaAudio) {
                   nativeButton={false}
                   variant={opcion.slug === slug ? 'default' : 'outline'}
                   size="sm"
-                  className="rounded-full active:scale-[0.98]"
+                  className="min-h-11 rounded-full active:scale-[0.98]"
                   render={<Link href={`/audio?leccion=${opcion.slug}`} />}
                 >
                   {opcion.titulo}
@@ -92,7 +94,7 @@ export default async function PaginaAudio({ searchParams }: PropsPaginaAudio) {
               icono={<HeadphonesIcon aria-hidden="true" />}
               accion={
                 <Button
-                  className="rounded-full active:scale-[0.98]"
+                  className="min-h-11 rounded-full active:scale-[0.98]"
                   nativeButton={false}
                   render={<Link href="/panel" />}
                 >

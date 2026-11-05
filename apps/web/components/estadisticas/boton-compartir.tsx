@@ -55,7 +55,7 @@ export function BotonCompartir() {
   return (
     <Button
       variant="outline"
-      className="rounded-full transition-all duration-200 hover:shadow-flotante active:scale-[0.98]"
+      className="min-h-11 rounded-full transition-all duration-200 hover:shadow-flotante active:scale-[0.98]"
       disabled={accion.cargando}
       onClick={() => void accion.ejecutar()}
     >

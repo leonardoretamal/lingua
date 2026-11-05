@@ -23,7 +23,7 @@ export function BotonRetroceder() {
       type="button"
       variant="ghost"
       size="sm"
-      className="mb-2 w-fit rounded-full text-muted-foreground"
+      className="mb-2 min-h-11 w-fit rounded-full text-muted-foreground"
       onClick={() => enrutador.back()}
     >
       <ArrowLeftIcon aria-hidden="true" />

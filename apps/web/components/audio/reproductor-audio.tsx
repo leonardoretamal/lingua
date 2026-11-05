@@ -128,7 +128,7 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
               type="button"
               variant={lector.pausa === opcion ? 'default' : 'outline'}
               size="sm"
-              className="rounded-full active:scale-[0.98]"
+              className="min-h-11 min-w-11 rounded-full active:scale-[0.98]"
               aria-pressed={lector.pausa === opcion}
               onClick={() => lector.setPausa(opcion)}
             >

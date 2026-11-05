@@ -26,7 +26,11 @@ export function FasePresentacion({ payload }: PropsFasePresentacion) {
         <p className="text-lg text-foreground">{payload.traduccion}</p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <BotonAudio texto={payload.coreano} mostrarMotor />
+        <BotonAudio
+          texto={payload.coreano}
+          mostrarMotor
+          className="[&>button]:min-h-11 [&>button]:min-w-11"
+        />
         {payload.formalidad ? <EtiquetaFormalidad formalidad={payload.formalidad} /> : null}
       </div>
       {payload.nota ? (

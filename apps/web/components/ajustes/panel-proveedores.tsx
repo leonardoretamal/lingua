@@ -11,6 +11,7 @@ import {
 } from '@lingua/ui/components/card'
 import { Revelar } from '@lingua/ui/components/revelar'
 import { toast } from '@lingua/ui/components/toast'
+import { ServerIcon } from 'lucide-react'
 import { useState } from 'react'
 
 import { useAccionAsincrona } from '@/hooks/use-accion-asincrona'
@@ -117,7 +118,20 @@ function TarjetaProveedor({ datos, configurado }: { datos: DatosProveedor; confi
 
 export function PanelProveedores({ integraciones }: PropsPanelProveedores) {
   return (
-    <div className="flex flex-col gap-4">
+    <section aria-labelledby="proveedores-ia" className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1.5">
+        <h2
+          id="proveedores-ia"
+          className="flex items-center gap-2 font-display text-xl leading-snug font-semibold tracking-tight"
+        >
+          <ServerIcon className="size-4 text-primary" aria-hidden="true" />
+          Proveedores de IA
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Servicios que corrigen tus respuestas y generan voz. Probar conexión envía una prueba y
+          muestra la latencia de cada uno.
+        </p>
+      </div>
       {PROVEEDORES.map((datos, indice) => (
         <Revelar key={datos.proveedor} retraso={indice * 0.06}>
           <TarjetaProveedor datos={datos} configurado={integraciones[datos.proveedor]} />
@@ -158,6 +172,6 @@ export function PanelProveedores({ integraciones }: PropsPanelProveedores) {
           </CardContent>
         </Card>
       </Revelar>
-    </div>
+    </section>
   )
 }
