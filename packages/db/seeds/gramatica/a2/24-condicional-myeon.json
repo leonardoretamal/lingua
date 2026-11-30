@@ -1,0 +1,57 @@
+{
+  "slug": "a2-condicional-myeon",
+  "nombre": "Condición: -(으)면 (si...)",
+  "cefrLevel": "A2",
+  "formula": "raíz + -으면 (tras consonante) o -면 (tras vocal) (si..., cuando...)",
+  "ejemplos": [
+    {
+      "coreano": "비가 오면 집에 있어요.",
+      "romanizacion": "biga omyeon jibe isseoyo.",
+      "traduccion": "Si llueve, me quedo en casa."
+    },
+    {
+      "coreano": "시간이 있으면 같이 가요.",
+      "romanizacion": "sigani isseumyeon gachi gayo.",
+      "traduccion": "Si tienes tiempo, vamos juntos."
+    },
+    {
+      "coreano": "날씨가 좋으면 공원에 가요.",
+      "romanizacion": "nalssiga joeumyeon gongwone gayo.",
+      "traduccion": "Si hace buen tiempo, voy al parque."
+    },
+    {
+      "coreano": "표가 없으면 내일 사요.",
+      "romanizacion": "pyoga eopseumyeon naeil sayo.",
+      "traduccion": "Si no hay pasajes, los compro mañana."
+    }
+  ],
+  "excepciones": [
+    "Tras consonante se usa -으면 y tras vocal -면: 좋다 → 좋으면, 오다 → 오면.",
+    "La raíz que termina en ㄹ conserva la ㄹ: 살다 → 살면.",
+    "Los verbos en ㅂ cambian la ㅂ por 우 antes de -면: 춥다 → 추우면, 덥다 → 더우면.",
+    "La condición va en presente o futuro; el pasado hipotético tiene otra forma que no se ve en este nivel.",
+    "-(으)면 admite propuestas en la segunda parte: 시간이 있으면 같이 가요."
+  ],
+  "comparacionEs": "El español usa si + presente para una condición real. El coreano pone -으면 o -면 en el verbo de la condición y deja el resultado en la segunda parte.",
+  "etimologia": "-면 es una terminación condicional que se une directo a la raíz del verbo.",
+  "comparacionEn": "English uses if + present. Korean attaches -(eu)myeon to the verb of the condition.",
+  "comparacionZh": "El chino usa 如果...就... o 的话. El coreano marca la condición con -(으)면 en el verbo.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "주말에 바쁘지 않으면 여행을 가요.",
+      "romanizacion": "jumare bappeuji aneumyeon yeohaengeul gayo.",
+      "traduccion": "Si no estoy ocupado el fin de semana, viajo."
+    },
+    {
+      "coreano": "비가 오면 택시로 가요.",
+      "romanizacion": "biga omyeon taeksiro gayo.",
+      "traduccion": "Si llueve, voy en taxi."
+    },
+    {
+      "coreano": "시간이 많으면 천천히 걸어요.",
+      "romanizacion": "sigani maneumyeon cheoncheonhi georeoyo.",
+      "traduccion": "Si tengo mucho tiempo, camino despacio."
+    }
+  ],
+  "orden": 24
+}

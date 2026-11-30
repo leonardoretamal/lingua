@@ -128,6 +128,18 @@
                 "enunciado": "Escribe \"He comido kimchi alguna vez\" en coreano",
                 "tipo": "escribir",
                 "respuesta": "김치를 먹은 적이 있어요."
+              },
+              {
+                "id": "b2p7",
+                "enunciado": "¿Qué significa 날씨가 좋으면 공원에 가요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si hace buen tiempo, voy al parque.",
+                  "Si llueve, voy al parque.",
+                  "Ayer fui al parque."
+                ],
+                "respuesta": "Si hace buen tiempo, voy al parque.",
+                "explicacion": "-으면 marca la condición."
               }
             ]
           }

@@ -6,7 +6,7 @@
       "slug": "viaje-agradable-chat",
       "titulo": "Chat: Un viaje inolvidable",
       "dificultad": 2,
-      "orden": 3,
+      "orden": 4,
       "tipo": "chat",
       "intencion": "fluidez",
       "duracionMinutos": 6,
