@@ -13,8 +13,26 @@
       "reglaSlug": "primeras-palabras",
       "ejercicios": [
         {
-          "tipo": "test-mixto",
+          "tipo": "dictado",
           "orden": 1,
+          "payload": {
+            "coreano": "사과",
+            "romanizacion": "sagwa",
+            "traduccion": "manzana"
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 2,
+          "payload": {
+            "coreano": "학교",
+            "romanizacion": "hakgyo",
+            "traduccion": "escuela"
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 3,
           "payload": {
             "instrucciones": "Prueba del nivel Introducción: demuestra que lees y escribes hangul con vocales, consonantes, sílabas, batchim y palabras. Responde todo lo que aprendiste.",
             "preguntas": [

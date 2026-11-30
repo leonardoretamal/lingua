@@ -9,7 +9,7 @@
       "orden": 1,
       "tipo": "estandar",
       "intencion": "vocabulario",
-      "duracionMinutos": 5,
+      "duracionMinutos": 6,
       "reglaSlug": "primeras-palabras",
       "ejercicios": [
         {
@@ -53,8 +53,28 @@
           }
         },
         {
-          "tipo": "leer-elegir",
+          "tipo": "presentacion",
           "orden": 5,
+          "payload": {
+            "coreano": "안녕하세요",
+            "romanizacion": "annyeonghaseyo",
+            "traduccion": "Hola",
+            "nota": "Saludo de cortesía a cualquier hora. El batchim ㅇ suena ng y la ㅎ de 하 suelta aire: an-nyeong-ha-se-yo."
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 6,
+          "payload": {
+            "coreano": "감사합니다",
+            "romanizacion": "gamsahamnida",
+            "traduccion": "Gracias",
+            "nota": "El batchim ㅂ de 합 se nasaliza antes de ㄴ y suena m: gam-sa-ham-ni-da."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 7,
           "payload": {
             "coreano": "사과",
             "opciones": ["sagwa", "saga", "sakwa"],
@@ -64,7 +84,7 @@
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
+          "orden": 8,
           "payload": {
             "coreano": "하늘",
             "opciones": ["haneul", "haneur", "haneun"],
@@ -74,7 +94,7 @@
         },
         {
           "tipo": "leer-elegir",
-          "orden": 7,
+          "orden": 9,
           "payload": {
             "coreano": "학교",
             "opciones": ["hakgyo", "hakkyo", "hagyo"],
@@ -84,7 +104,7 @@
         },
         {
           "tipo": "leer-elegir",
-          "orden": 8,
+          "orden": 10,
           "payload": {
             "coreano": "우유",
             "opciones": ["uyu", "uyo", "uiyu"],
@@ -94,7 +114,7 @@
         },
         {
           "tipo": "emparejar",
-          "orden": 9,
+          "orden": 11,
           "payload": {
             "pares": [
               {
@@ -123,8 +143,26 @@
           }
         },
         {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "payload": {
+            "coreano": "사과",
+            "romanizacion": "sagwa",
+            "traduccion": "manzana"
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "payload": {
+            "coreano": "나무",
+            "romanizacion": "namu",
+            "traduccion": "árbol"
+          }
+        },
+        {
           "tipo": "test-mixto",
-          "orden": 10,
+          "orden": 14,
           "payload": {
             "instrucciones": "Lee tus primeras palabras.",
             "preguntas": [
@@ -165,6 +203,22 @@
                 "opciones": ["Leche", "Agua", "Fuego"],
                 "respuesta": "Leche",
                 "explicacion": "우유 es leche."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 안녕하세요?",
+                "tipo": "elegir",
+                "opciones": ["Hola", "Gracias", "Adiós"],
+                "respuesta": "Hola",
+                "explicacion": "안녕하세요 es el saludo de cortesía."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 감사합니다?",
+                "tipo": "elegir",
+                "opciones": ["Gracias", "Hola", "Perdón"],
+                "respuesta": "Gracias",
+                "explicacion": "감사합니다 se usa para dar las gracias."
               }
             ]
           }
