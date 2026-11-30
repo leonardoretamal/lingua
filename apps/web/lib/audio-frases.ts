@@ -1,5 +1,7 @@
 import { obtenerLeccionPorSlug } from './lecciones'
 
+export { dividirFraseEnFragmentos } from './audio-fragmentos'
+
 export interface FraseAudio {
   coreano: string
   romanizacion?: string

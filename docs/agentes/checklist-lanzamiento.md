@@ -15,7 +15,7 @@ Estado al 01/11/2026: la app está desplegada y en uso personal. Los puntos marc
 - [ ] `SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` y `SENTRY_PROJECT` cargadas en Vercel para Production.
 - [x] `DATABASE_URL` en el pooler de transacción de Supabase (puerto 6543).
 - [x] `BETTER_AUTH_SECRET` y `BETTER_AUTH_URL` con el dominio de producción.
-- [x] Claves de IA: NVIDIA, Vercel AI Gateway, Google y Groq.
+- [x] Claves de IA: NVIDIA (Nemotron 3 Ultra), Vercel AI Gateway, Google y Groq.
 - [x] `COHERE_API_KEY` para STT.
 - [x] Claves públicas de Supabase.
 - [x] VAPID público y privado para push.

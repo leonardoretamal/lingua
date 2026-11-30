@@ -85,7 +85,12 @@ export default async function PaginaAudio({ searchParams }: PropsPaginaAudio) {
       ) : null}
       <Revelar retraso={0.12}>
         {leccion && slug && leccion.frases.length > 0 ? (
-          <ReproductorAudio titulo={leccion.titulo} leccionSlug={slug} frases={leccion.frases} />
+          <ReproductorAudio
+            key={slug}
+            titulo={leccion.titulo}
+            leccionSlug={slug}
+            frases={leccion.frases}
+          />
         ) : (
           <Card className="flex flex-col items-center gap-4 rounded-xl border-border p-5 text-center shadow-sm ring-0">
             <EstadoVacio

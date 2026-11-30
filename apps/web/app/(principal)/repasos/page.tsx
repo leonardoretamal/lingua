@@ -65,7 +65,7 @@ export default async function PaginaRepasos({
       siguiente: null,
     }
 
-    return <ReproductorLeccion leccion={leccion} modo="repaso" />
+    return <ReproductorLeccion leccion={leccion} modo="repaso" embebido />
   }
 
   const [{ ejercicios, nivelCefr }, erroresPendientes, palabrasDebiles] = await Promise.all([
@@ -92,18 +92,28 @@ export default async function PaginaRepasos({
       siguiente: null,
     }
 
-    return <ReproductorLeccion leccion={leccion} modo="repaso" />
+    return <ReproductorLeccion leccion={leccion} modo="repaso" embebido />
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center px-6 py-12">
-      <Revelar className="w-full max-w-md">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+      <Revelar>
+        <div className="flex flex-col gap-1">
+          <span className="text-xs font-semibold tracking-wide text-primary uppercase">
+            Repasos
+          </span>
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Repaso del día
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Practica las tarjetas que tocan hoy y refuerza los errores pendientes.
+          </p>
+        </div>
+      </Revelar>
+      <Revelar retraso={0.06}>
         <div className="flex flex-col gap-4">
           {ejercicios.length === 0 ? (
             <Card className="flex flex-col items-center gap-5 rounded-xl border-border p-6 text-center shadow-sm ring-0">
-              <span className="text-xs font-semibold tracking-wide text-primary uppercase">
-                Repasos
-              </span>
               <EstadoVacio
                 titulo={
                   soloDebiles ? 'No tienes vocabulario débil' : 'No tienes repasos pendientes'
@@ -138,9 +148,9 @@ export default async function PaginaRepasos({
               <span className="text-xs font-semibold tracking-wide text-primary uppercase">
                 Repasos
               </span>
-              <h1 className="font-display text-2xl leading-tight font-semibold tracking-tight">
+              <h2 className="font-display text-2xl leading-tight font-semibold tracking-tight">
                 ¿Qué quieres practicar?
-              </h1>
+              </h2>
               <p className="text-sm text-balance text-muted-foreground">
                 Tienes {ejercicios.length} tarjetas listas para repasar. También puedes practicar
                 tus errores pendientes.

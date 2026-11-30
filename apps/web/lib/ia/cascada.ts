@@ -26,6 +26,9 @@ export interface OpcionesCascada<T> {
   // proveedores ausentes usan timeoutMs o el valor por defecto.
   timeoutPorProveedor?: Partial<Record<ProveedorIA, number>>
   proveedores?: ProveedorIA[]
+  // Por tarea: apagado para conversacion y correccion en linea, alto para las
+  // tareas que toleran pensar mas. Sin la opcion se mantiene apagado.
+  razonamiento?: 'apagado' | 'alto'
 }
 
 export interface ResultadoCascada<T> {
@@ -45,6 +48,55 @@ function describirFallo(proveedor: string, excepcion: unknown): string {
 
   const primeraLinea = excepcion.message.split('\n')[0]?.slice(0, 160) ?? 'error desconocido'
   return `${proveedor}: ${primeraLinea}`
+}
+
+const PROVEEDORES_CONOCIDOS = new Set(['nvidia', 'gemini', 'groq', 'ling', 'deepseek'])
+const CATEGORIAS_FALLO = new Set(['tiempo', 'formato', 'error'])
+
+// El detalle del proveedor se queda en los logs; al navegador solo viaja el
+// nombre y la categoria del fallo.
+function describirFalloBreve(proveedor: string, excepcion: unknown): string {
+  if (!(excepcion instanceof Error)) {
+    return `${proveedor}:error`
+  }
+
+  if (excepcion.name === 'AbortError' || excepcion.name === 'TimeoutError') {
+    return `${proveedor}:tiempo`
+  }
+
+  if (NoObjectGeneratedError.isInstance(excepcion)) {
+    return `${proveedor}:formato`
+  }
+
+  return `${proveedor}:error`
+}
+
+// Las filas viejas de ai_cache guardan el motivo largo. Al leerlas se reduce a
+// proveedor y categoria, y un formato desconocido cae en error.
+function resumirMotivoCache(motivo: string): string | undefined {
+  const resumen = motivo
+    .split(';')
+    .map((parte) => parte.trim())
+    .map((parte) => {
+      const separador = parte.indexOf(':')
+
+      if (separador === -1) {
+        return null
+      }
+
+      const proveedor = parte.slice(0, separador).trim()
+      const categoria = parte.slice(separador + 1).trim()
+
+      if (!PROVEEDORES_CONOCIDOS.has(proveedor)) {
+        return null
+      }
+
+      return `${proveedor}:${CATEGORIAS_FALLO.has(categoria) ? categoria : 'error'}`
+    })
+    .filter((parte): parte is string => parte !== null)
+    .join('; ')
+
+  return resumen === '' ? undefined : resumen
 }
 
 function normalizarBruto(
@@ -91,7 +143,7 @@ async function intentarProveedor<T>(
   proveedor: ProveedorIA,
 ): Promise<IntentoProveedor<T>> {
   try {
-    const modelo = crearModeloIa(proveedor)
+    const modelo = crearModeloIa(proveedor, { razonamiento: opciones.razonamiento })
     const timeoutProveedor =
       opciones.timeoutPorProveedor?.[proveedor] ?? opciones.timeoutMs ?? TIMEOUT_PROVEEDOR_MS
     const bruto = await opciones.ejecutar(modelo, AbortSignal.timeout(timeoutProveedor))
@@ -118,10 +170,13 @@ export async function ejecutarCascada<T>(
   if (enCache) {
     try {
       const valor = opciones.validar(normalizarBruto(opciones.normalizar, enCache.response))
+      const fallbackReason = enCache.fallbackReason
+        ? resumirMotivoCache(enCache.fallbackReason)
+        : undefined
       const metadata: MetadataProveedorIa = {
         provider: enCache.provider,
         isFallback: enCache.isFallback,
-        fallbackReason: enCache.fallbackReason ?? undefined,
+        fallbackReason,
         latencyMs: 0,
         cacheHit: true,
       }
@@ -151,6 +206,7 @@ export async function ejecutarCascada<T>(
   }
 
   const fallos: string[] = []
+  const motivosBreves: string[] = []
   const inicioTotal = Date.now()
 
   for (const proveedor of disponibles) {
@@ -161,6 +217,7 @@ export async function ejecutarCascada<T>(
     if (!intento.ok) {
       const motivo = describirFallo(proveedor, intento.excepcion)
       fallos.push(motivo)
+      motivosBreves.push(describirFalloBreve(proveedor, intento.excepcion))
 
       registrar('info', {
         evento: 'proveedor_ia_fallo',
@@ -174,7 +231,7 @@ export async function ejecutarCascada<T>(
     const metadata: MetadataProveedorIa = {
       provider: proveedor,
       isFallback: esFallback,
-      fallbackReason: fallos.length > 0 ? fallos.join('; ') : undefined,
+      fallbackReason: motivosBreves.length > 0 ? motivosBreves.join('; ') : undefined,
       latencyMs,
     }
 
@@ -202,7 +259,7 @@ export async function ejecutarCascada<T>(
   const metadata: MetadataProveedorIa = {
     provider: disponibles[disponibles.length - 1] ?? 'deepseek',
     isFallback: true,
-    fallbackReason: fallos.join('; '),
+    fallbackReason: motivosBreves.join('; '),
     latencyMs: Date.now() - inicioTotal,
   }
 

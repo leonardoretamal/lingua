@@ -8,7 +8,7 @@ import {
   type BaseDeDatos,
 } from '@lingua/db'
 import type { MetadataProveedorIa, NivelCEFR } from '@lingua/types'
-import { and, asc, eq, isNull } from 'drizzle-orm'
+import { and, asc, desc, eq, isNull, lte } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
@@ -18,7 +18,7 @@ import { generarReto } from './ia/generar'
 import { obtenerNivelAlcanzado } from './panel'
 import { otorgarPracticaEnTransaccion } from './progreso'
 import { consignaRetoPorFormato, formatoRetoPorNivel, type FormatoReto } from './reto-normalizacion'
-import type { OracionReto, Reto } from './reto-esquemas'
+import { META_DOMINIO_RETO, type DominioReto, type OracionReto, type Reto } from './reto-esquemas'
 
 const ORIGEN_SEMANAS = '2025-01-06'
 
@@ -30,6 +30,7 @@ function semanaActualUtc(): string {
 
 interface ReglaResumen {
   id: string
+  slug: string
   name: string
   formula: string
 }
@@ -42,6 +43,7 @@ async function consultarReglas(
   const filas = await baseDeDatos
     .select({
       id: grammarRules.id,
+      slug: grammarRules.slug,
       name: grammarRules.name,
       formula: grammarRules.formula,
       orden: grammarRules.orden,
@@ -64,7 +66,12 @@ async function consultarReglas(
 
   for (const fila of filas) {
     if (!unicas.has(fila.id)) {
-      unicas.set(fila.id, { id: fila.id, name: fila.name, formula: fila.formula })
+      unicas.set(fila.id, {
+        id: fila.id,
+        slug: fila.slug,
+        name: fila.name,
+        formula: fila.formula,
+      })
     }
   }
 
@@ -114,20 +121,97 @@ interface FilaReto {
   grammarRuleId: string | null
 }
 
-function mapearReto(fila: FilaReto, regla: ReglaResumen | null, formato: FormatoReto): Reto {
+function mapearReto(
+  fila: FilaReto,
+  regla: ReglaResumen | null,
+  formato: FormatoReto,
+  dominio: DominioReto,
+): Reto {
   const oraciones = Array.isArray(fila.sentences) ? (fila.sentences as OracionReto[]) : []
 
   return {
     semana: fila.weekStart,
     estado: fila.status === 'completado' ? 'completado' : 'pendiente',
     reglaNombre: regla?.name ?? 'Regla de la semana',
+    reglaSlug: regla?.slug ?? '',
     reglaFormula: regla?.formula ?? '',
     formato,
     consigna: consignaRetoPorFormato(formato),
     oraciones,
     puntaje: fila.score,
     resumen: fila.feedback,
+    dominio,
   }
+}
+
+function dominioVacio(): DominioReto {
+  return { dominadas: 0, meta: META_DOMINIO_RETO, constanciaSemanas: 0 }
+}
+
+// El dominio mira solo los retos de la misma regla: cuenta cuantas veces
+// seguidas se completo cuando le toco aparecer, sin mezclar reglas distintas.
+// La constancia suma semanas consecutivas completadas, sea cual sea la regla.
+async function calcularDominioReto(
+  baseDeDatos: BaseDeDatos,
+  usuarioId: string,
+  semana: string,
+  reglaId: string,
+): Promise<DominioReto> {
+  const filas = await baseDeDatos
+    .select({
+      weekStart: weeklyChallenges.weekStart,
+      status: weeklyChallenges.status,
+      grammarRuleId: weeklyChallenges.grammarRuleId,
+    })
+    .from(weeklyChallenges)
+    .where(and(eq(weeklyChallenges.userId, usuarioId), lte(weeklyChallenges.weekStart, semana)))
+    .orderBy(desc(weeklyChallenges.weekStart))
+
+  const porSemana = new Map(filas.map((fila) => [fila.weekStart, fila]))
+  let dominadas = 0
+
+  for (const fila of filas) {
+    if (fila.grammarRuleId !== reglaId) {
+      continue
+    }
+
+    // El reto de esta semana todavia pendiente no rompe la racha de dominio.
+    if (fila.weekStart === semana && fila.status !== 'completado') {
+      continue
+    }
+
+    if (fila.status !== 'completado') {
+      break
+    }
+
+    dominadas += 1
+
+    if (dominadas >= META_DOMINIO_RETO) {
+      break
+    }
+  }
+
+  let esperado = Temporal.PlainDate.from(semana)
+  const actual = porSemana.get(semana)
+
+  if (!actual || actual.status !== 'completado') {
+    esperado = esperado.subtract({ days: 7 })
+  }
+
+  let constanciaSemanas = 0
+
+  for (let paso = 0; paso < 52; paso += 1) {
+    const fila = porSemana.get(esperado.toString())
+
+    if (!fila || fila.status !== 'completado') {
+      break
+    }
+
+    constanciaSemanas += 1
+    esperado = esperado.subtract({ days: 7 })
+  }
+
+  return { dominadas, meta: META_DOMINIO_RETO, constanciaSemanas }
 }
 
 async function reglaDeFila(
@@ -139,7 +223,12 @@ async function reglaDeFila(
   }
 
   const [regla] = await baseDeDatos
-    .select({ id: grammarRules.id, name: grammarRules.name, formula: grammarRules.formula })
+    .select({
+      id: grammarRules.id,
+      slug: grammarRules.slug,
+      name: grammarRules.name,
+      formula: grammarRules.formula,
+    })
     .from(grammarRules)
     .where(eq(grammarRules.id, grammarRuleId))
     .limit(1)
@@ -172,7 +261,10 @@ export async function obtenerOCrearReto(usuarioId: string): Promise<Reto | null>
 
   if (existente) {
     const regla = await reglaDeFila(baseDeDatos, existente.grammarRuleId)
-    return mapearReto(existente, regla, formato)
+    const dominio = existente.grammarRuleId
+      ? await calcularDominioReto(baseDeDatos, usuarioId, semana, existente.grammarRuleId)
+      : dominioVacio()
+    return mapearReto(existente, regla, formato, dominio)
   }
 
   const reglasAprendidas = await obtenerReglasAprendidas(baseDeDatos, usuarioId, nivel)
@@ -200,7 +292,12 @@ export async function obtenerOCrearReto(usuarioId: string): Promise<Reto | null>
     throw new Error('No se pudo crear el reto de la semana')
   }
 
-  return mapearReto(fila, await reglaDeFila(baseDeDatos, fila.grammarRuleId), formato)
+  return mapearReto(
+    fila,
+    await reglaDeFila(baseDeDatos, fila.grammarRuleId),
+    formato,
+    await calcularDominioReto(baseDeDatos, usuarioId, semana, regla.id),
+  )
 }
 
 export interface ResultadoEnvioReto {
@@ -240,7 +337,16 @@ export async function enviarReto(
   const consigna = consignaRetoPorFormato(formato)
 
   if (fila.status === 'completado') {
-    return { reto: mapearReto(fila, regla, formato), metadata: null, resumen: null }
+    return {
+      reto: mapearReto(
+        fila,
+        regla,
+        formato,
+        await calcularDominioReto(baseDeDatos, usuarioId, semana, regla.id),
+      ),
+      metadata: null,
+      resumen: null,
+    }
   }
 
   const { valor, metadata } = await ejecutarCascada({
@@ -249,10 +355,12 @@ export async function enviarReto(
     entrada: { nivel, formato, regla: regla.name, oraciones },
     resumen: { regla: regla.name, formato, oraciones: oraciones.length },
     validar: (valorBruto) => esquemaResultadoRetoIa.parse(valorBruto),
-    // Este endpoint usa salida JSON libre con normalizador, asi que NVIDIA
-    // queda fuera y se da mas margen a los proveedores que responden bien.
-    proveedores: ['gemini', 'groq', 'ling'],
+    // El reto no bloquea la interfaz: NVIDIA va primero con razonamiento alto
+    // y un margen mayor que el resto de proveedores.
+    proveedores: ['nvidia', 'gemini', 'groq', 'ling'],
+    razonamiento: 'alto',
     timeoutMs: 15000,
+    timeoutPorProveedor: { nvidia: 25000 },
     ejecutar: (modelo, signal) =>
       generarReto(
         modelo,
@@ -279,7 +387,7 @@ export async function enviarReto(
     }
   })
 
-  return baseDeDatos.transaction(async (tx) => {
+  const practica = await baseDeDatos.transaction(async (tx) => {
     await tx
       .update(weeklyChallenges)
       .set({
@@ -290,30 +398,32 @@ export async function enviarReto(
       })
       .where(eq(weeklyChallenges.id, fila.id))
 
-    const practica = await otorgarPracticaEnTransaccion(tx, usuarioId, XP_POR_RETO)
-
-    return {
-      reto: {
-        semana,
-        estado: 'completado',
-        reglaNombre: regla.name,
-        reglaFormula: regla.formula,
-        formato,
-        consigna,
-        oraciones: oracionesGuardadas,
-        puntaje: valor.puntaje,
-        resumen: valor.resumen,
-      },
-      metadata,
-      resumen: {
-        xpGanado: practica.xpGanado,
-        xpTotal: practica.xpTotal,
-        nivel: practica.nivel,
-        racha: practica.racha,
-        congeladaUsada: practica.congeladaUsada,
-        tarjetasActualizadas: 0,
-        logros: practica.logros,
-      },
-    }
+    return otorgarPracticaEnTransaccion(tx, usuarioId, XP_POR_RETO)
   })
+
+  return {
+    reto: {
+      semana,
+      estado: 'completado',
+      reglaNombre: regla.name,
+      reglaSlug: regla.slug,
+      reglaFormula: regla.formula,
+      formato,
+      consigna,
+      oraciones: oracionesGuardadas,
+      puntaje: valor.puntaje,
+      resumen: valor.resumen,
+      dominio: await calcularDominioReto(baseDeDatos, usuarioId, semana, regla.id),
+    },
+    metadata,
+    resumen: {
+      xpGanado: practica.xpGanado,
+      xpTotal: practica.xpTotal,
+      nivel: practica.nivel,
+      racha: practica.racha,
+      congeladaUsada: practica.congeladaUsada,
+      tarjetasActualizadas: 0,
+      logros: practica.logros,
+    },
+  }
 }

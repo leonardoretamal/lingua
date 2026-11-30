@@ -2,6 +2,8 @@ import { leerCuerpo, mensajeDeError, peticionJson } from './peticion-json'
 import {
   esquemaRespuestaEnvioReto,
   esquemaRespuestaReto,
+  normalizarRespuestaReto,
+  validarRespuestasReto,
   type Reto,
   type RespuestaEnvioReto,
 } from './reto-esquemas'
@@ -24,7 +26,16 @@ export async function obtenerReto(): Promise<Reto | null> {
 }
 
 export async function enviarReto(oraciones: string[]): Promise<RespuestaEnvioReto> {
-  const datos = await peticionJson('/api/weekly-challenge', { oraciones })
+  const normalizadas = oraciones.map(normalizarRespuestaReto)
+  const motivo = validarRespuestasReto(normalizadas).find(
+    (resultado): resultado is string => resultado !== null,
+  )
+
+  if (motivo) {
+    throw new Error(motivo)
+  }
+
+  const datos = await peticionJson('/api/weekly-challenge', { oraciones: normalizadas })
   const resultado = esquemaRespuestaEnvioReto.safeParse(datos)
 
   if (!resultado.success) {

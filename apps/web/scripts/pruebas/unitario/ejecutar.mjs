@@ -1,0 +1,17 @@
+// Punto de entrada de las pruebas unitarias. Cada archivo cubre un módulo y
+// registra sus casos al importarse.
+
+import { resumir } from '../apoyo.mjs'
+
+import './barajado.test.mjs'
+import './correctores.test.mjs'
+import './diario-feedback.test.mjs'
+import './dias-estudio.test.mjs'
+import './ia-audio.test.mjs'
+import './ia-errores.test.mjs'
+import './ia-normalizacion.test.mjs'
+import './pistas.test.mjs'
+import './reto-normalizacion.test.mjs'
+import './voz-comparacion.test.mjs'
+
+resumir('Unitarios')

@@ -7,13 +7,19 @@ import { Revelar } from '@lingua/ui/components/revelar'
 import { toast } from '@lingua/ui/components/toast'
 import { cn } from '@lingua/ui/lib/utils'
 import { CheckCircle2Icon, SendIcon, TriangleAlertIcon, TrophyIcon } from 'lucide-react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { useAccionAsincrona } from '@/hooks/use-accion-asincrona'
 import { enviarReto } from '@/lib/reto-cliente'
-import type { Reto } from '@/lib/reto-esquemas'
+import {
+  normalizarRespuestaReto,
+  validarRespuestasReto,
+  type DominioReto,
+  type Reto,
+} from '@/lib/reto-esquemas'
 
 const TOTAL_RESPUESTAS = 5
 
@@ -39,19 +45,78 @@ interface PropsRetoSemanal {
   retoInicial: Reto
 }
 
+function textDeConstancia(semanas: number): string {
+  if (semanas === 0) {
+    return 'Sin racha semanal todavía'
+  }
+
+  return semanas === 1
+    ? '1 semana seguida completando el reto'
+    : `${semanas} semanas seguidas completando el reto`
+}
+
+function ResumenDominio({
+  dominio,
+  reglaSlug,
+  reglaNombre,
+}: {
+  dominio: DominioReto
+  reglaSlug: string
+  reglaNombre: string
+}) {
+  return (
+    <div className="flex flex-col gap-3 rounded-xl border border-border bg-muted/40 p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <span className="text-sm font-medium">Dominio de esta regla</span>
+        <span className="text-sm text-muted-foreground">
+          {dominio.dominadas} de {dominio.meta} dominadas
+        </span>
+      </div>
+      <div className="flex gap-1.5" aria-hidden="true">
+        {Array.from({ length: dominio.meta }, (_, posicion) => (
+          <span
+            key={posicion}
+            className={cn(
+              'h-2 flex-1 rounded-full',
+              posicion < dominio.dominadas ? 'bg-primary' : 'bg-border',
+            )}
+          />
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span>{textDeConstancia(dominio.constanciaSemanas)}</span>
+        {reglaSlug ? (
+          <Link
+            href={`/gramatica/${reglaSlug}`}
+            className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Ver la regla: {reglaNombre}
+          </Link>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
 export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
   const router = useRouter()
   const [reto, setReto] = useState(retoInicial)
   const [respuestas, setRespuestas] = useState<string[]>(
     Array.from({ length: TOTAL_RESPUESTAS }, () => ''),
   )
+  const [tocados, setTocados] = useState<boolean[]>(
+    Array.from({ length: TOTAL_RESPUESTAS }, () => false),
+  )
+  const [intentoEnvio, setIntentoEnvio] = useState(false)
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
   const respuestasRef = useRef<string[]>(respuestas)
   const etiquetaFormato = ETIQUETAS_FORMATO[reto.formato]
+  const motivos = validarRespuestasReto(respuestas)
+  const completo = motivos.every((motivo) => motivo === null)
 
   const enviar = useAccionAsincrona(async () => {
     try {
-      const respuesta = await enviarReto(respuestasRef.current.map((respuesta) => respuesta.trim()))
+      const respuesta = await enviarReto(respuestasRef.current)
       setReto(respuesta.reto)
       setMetadata(respuesta.metadata)
       toast.add({ title: 'Reto enviado y evaluado', type: 'success' })
@@ -92,7 +157,27 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
     })
   }
 
-  const completo = respuestas.every((respuesta) => respuesta.trim().length > 0)
+  function marcarTocado(indice: number) {
+    setTocados((actuales) => {
+      if (actuales[indice]) {
+        return actuales
+      }
+
+      const copia = [...actuales]
+      copia[indice] = true
+      return copia
+    })
+  }
+
+  function enviarFormulario() {
+    setIntentoEnvio(true)
+
+    if (!completo) {
+      return
+    }
+
+    void enviar.ejecutar()
+  }
 
   if (reto.estado === 'completado') {
     return (
@@ -114,6 +199,11 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
           </div>
         </div>
         <div className="flex flex-col gap-4 p-6">
+          <ResumenDominio
+            dominio={reto.dominio}
+            reglaSlug={reto.reglaSlug}
+            reglaNombre={reto.reglaNombre}
+          />
           {reto.puntaje !== null ? (
             <div className="flex items-center gap-5 rounded-xl border border-border bg-muted/40 p-4">
               <AnilloProgreso
@@ -162,6 +252,14 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
                     </span>
                   </div>
                   <span className="text-xs text-muted-foreground">{oracion.feedback}</span>
+                  {!oracion.correcto && reto.reglaSlug ? (
+                    <Link
+                      href={`/gramatica/${reto.reglaSlug}`}
+                      className="self-start text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      Repasar la regla: {reto.reglaNombre}
+                    </Link>
+                  ) : null}
                 </Revelar>
               </li>
             ))}
@@ -193,34 +291,91 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
           </div>
         </div>
       </div>
-      <div className="flex flex-col gap-3 p-6">
-        {respuestas.map((respuesta, indice) => (
-          <Revelar key={indice} retraso={Math.min(indice * 0.05, 0.25)}>
-            <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5 transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
-                {indice + 1}
-              </span>
-              <input
-                type="text"
-                value={respuesta}
-                maxLength={etiquetaFormato.maxLength}
-                disabled={enviar.cargando}
-                onChange={(evento) => actualizar(indice, evento.target.value)}
-                placeholder={etiquetaFormato.placeholder}
-                aria-label={`${etiquetaFormato.singular} ${indice + 1}`}
-                className="h-8 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
-              />
-            </div>
-          </Revelar>
-        ))}
-        <Button
-          className="self-end rounded-full"
-          disabled={enviar.cargando || !completo}
-          onClick={() => void enviar.ejecutar()}
-        >
-          <SendIcon aria-hidden="true" />
-          {enviar.cargando ? 'Evaluando...' : 'Enviar reto'}
-        </Button>
+      <div className="flex flex-col gap-4 p-6">
+        <ResumenDominio
+          dominio={reto.dominio}
+          reglaSlug={reto.reglaSlug}
+          reglaNombre={reto.reglaNombre}
+        />
+        <p className="sr-only" aria-live="polite">
+          {completo
+            ? 'Las 5 respuestas están listas para enviar.'
+            : 'Todavía faltan respuestas válidas para enviar el reto.'}
+        </p>
+        <div className="flex flex-col gap-3">
+          {respuestas.map((respuesta, indice) => {
+            const motivo = motivos[indice] ?? null
+            const mostrarMotivo = motivo !== null && (tocados[indice] || intentoEnvio)
+            const idError = `reto-respuesta-${indice}-error`
+
+            return (
+              <Revelar key={indice} retraso={Math.min(indice * 0.05, 0.25)}>
+                <div className="flex flex-col gap-1.5">
+                  <div
+                    className={cn(
+                      'flex items-center gap-3 rounded-xl border bg-background/60 p-2.5 transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30',
+                      mostrarMotivo ? 'border-destructive/60' : 'border-border/60',
+                    )}
+                  >
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                      {indice + 1}
+                    </span>
+                    <input
+                      type="text"
+                      value={respuesta}
+                      maxLength={etiquetaFormato.maxLength}
+                      disabled={enviar.cargando}
+                      onChange={(evento) => actualizar(indice, evento.target.value)}
+                      onBlur={(evento) => {
+                        marcarTocado(indice)
+                        actualizar(indice, normalizarRespuestaReto(evento.target.value))
+                      }}
+                      placeholder={etiquetaFormato.placeholder}
+                      aria-label={`${etiquetaFormato.singular} ${indice + 1}`}
+                      aria-invalid={mostrarMotivo}
+                      aria-describedby={mostrarMotivo ? idError : undefined}
+                      className="h-8 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                    />
+                  </div>
+                  {mostrarMotivo ? (
+                    <p
+                      id={idError}
+                      className="flex items-start gap-1.5 text-xs text-destructive"
+                      role="status"
+                    >
+                      <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                      <span>
+                        {motivo}
+                        {reto.reglaSlug ? (
+                          <>
+                            {' '}
+                            <Link
+                              href={`/gramatica/${reto.reglaSlug}`}
+                              className="font-medium underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            >
+                              Ver la regla: {reto.reglaNombre}
+                            </Link>
+                          </>
+                        ) : null}
+                      </span>
+                    </p>
+                  ) : null}
+                </div>
+              </Revelar>
+            )
+          })}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs text-muted-foreground">
+            {completo
+              ? 'Las 5 respuestas están listas.'
+              : 'Completa las 5 respuestas para enviarlas.'}
+          </span>
+          <Button className="rounded-full" disabled={enviar.cargando} onClick={enviarFormulario}>
+            <SendIcon aria-hidden="true" />
+            {enviar.cargando ? 'Evaluando...' : 'Enviar reto'}
+          </Button>
+        </div>
       </div>
     </div>
   )

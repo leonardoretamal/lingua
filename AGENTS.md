@@ -26,7 +26,7 @@ App web tipo Busuu, en español neutro, que enseña idiomas desde cero hasta niv
 
 - Stack: monorepo con pnpm y Turborepo; Next.js 15 con App Router, TypeScript estricto, Tailwind v4 y shadcn/ui; PostgreSQL en Supabase con Drizzle; Better Auth con Zod.
 - Infraestructura: Vercel para frontend y API, Supabase para datos, Sentry para errores y un cron externo para los recordatorios.
-- IA: cascada NVIDIA NIM, Gemini, Groq y Vercel AI Gateway, con STT de Cohere y voz del navegador para la reproducción.
+- IA: cascada NVIDIA NIM (Nemotron 3 Ultra, razonamiento apagado en lo interactivo y alto en lo que no bloquea), Gemini, Groq y Vercel AI Gateway, con STT de Cohere y voz del navegador para la reproducción.
 
 El detalle, con dependencias, variables de entorno y ramas, está en `docs/agentes/stack-tecnico.md`.
 
@@ -131,10 +131,10 @@ La estructura completa del monorepo y la decisión de no migrar a Arquitectura H
 - `/gramatica`: índice buscable con filtro por nivel CEFR y paginación; las reglas se desbloquean según el nivel alcanzado en el curso (no por el interruptor de gramática profunda) y cada tarjeta y la cabecera explican por qué una regla sigue bloqueada; el modo profundo sigue controlando el badge, los ejemplos avanzados, las comparaciones con inglés y chino y la etimología.
 - `/gramatica/[slug]/repaso`: repaso a pantalla completa de una regla gramatical concreta (hasta 10 ejercicios, los más débiles primero), fuera del layout principal; respeta sesión y el desbloqueo por nivel de /gramatica y cierra con el flujo de repaso.
 - `/diario`: diario en coreano con una frase al día corregida por IA, chat de aclaración persistente por entrada e historial paginado. Queda oculto de toda la interfaz (barra de escritorio y barra móvil) por pedido de la usuaria, así que solo se llega por URL directa.
-- `/audio`: modo solo escuchar de las frases de una lección, con bucle, pausa configurable y Media Session API.
-- `/reto`: reto semanal de gramática con 5 respuestas evaluadas por IA, adaptado al nivel CEFR (palabras en A0, frases cortas en A1, oraciones en A2 o superior), disponible toda la semana.
+- `/audio`: modo solo escuchar de las frases de una lección, con bucle, pausa configurable, repeticiones y velocidad por frase (shadowing, con grabación y comparación de pronunciación), fragmentos por puntuación para que el navegador no corte las frases largas, voz coreana elegida por `voiceURI` y Media Session API con anterior y siguiente.
+- `/reto`: reto semanal de gramática con 5 respuestas evaluadas por IA, adaptado al nivel CEFR (palabras en A0, frases cortas en A1, oraciones en A2 o superior), disponible toda la semana, con validación local antes de gastar IA (respuestas vacías, repetidas o incompletas), feedback por respuesta con enlace a la regla, dominio por regla y constancia semanal.
 - `/llamada`: llamada libre con IA por voz (STT y voz del navegador) sobre la unidad y lección actual de la persona más lo ya pasado; práctica libre sin XP, con contexto real del progreso (nivel, unidad y lección en curso y temas pasados, nunca contenido futuro).
-- `/repasos`: sesión de repaso a pantalla completa con las tarjetas SM-2 vencidas (fuera del layout principal).
+- `/repasos`: sesión de repaso de las tarjetas SM-2 vencidas dentro del layout principal, con el sidebar y la barra superior visibles durante los ejercicios.
 - `/ajustes`: preferencias de estudio (meta diaria, gramática profunda y recordatorio diario) y estado de los proveedores de IA y de voz, con Probar conexión por proveedor.
 - `/lecciones/[slug]`: reproductor de lección a pantalla completa, fuera del layout principal; comprueba el bloqueo por nivel antes de abrir y redirige a /panel si la lección está en un nivel todavía bloqueado.
 - `/~offline`: página de respaldo que muestra el service worker cuando no hay conexión.

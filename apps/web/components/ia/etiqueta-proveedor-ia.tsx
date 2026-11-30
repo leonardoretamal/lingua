@@ -8,7 +8,7 @@ interface PropsEtiquetaProveedorIa {
 }
 
 const NOMBRES: Record<ProveedorIA, string> = {
-  nvidia: 'NVIDIA',
+  nvidia: 'Nemotron 3 Ultra',
   gemini: 'Gemini',
   groq: 'Groq',
   ling: 'Gateway',

@@ -103,13 +103,13 @@ Reglas:
 
 ### NVIDIA_API_KEY
 
-- **Qué es**: clave de NVIDIA NIM para el proveedor principal de la cascada de IA, Nemotron 3 Super 120B.
-- **Dónde se obtiene**: crea una cuenta gratuita en https://build.nvidia.com, abre la página del modelo (https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b) y pulsa Generate API Key. La misma clave sirve para todo el catálogo y empieza con `nvapi-`.
+- **Qué es**: clave de NVIDIA NIM para el proveedor principal de la cascada de IA, Nemotron 3 Ultra 550B.
+- **Dónde se obtiene**: crea una cuenta gratuita en https://build.nvidia.com, abre la página del modelo (https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b) y pulsa Generate API Key. La misma clave sirve para todo el catálogo y empieza con `nvapi-`.
 - **Capa gratuita**: sí, hasta 40 solicitudes por minuto y sin cobro por token, con los términos de servicio de prueba de NVIDIA.
-- **Modelo**: `nvidia/nemotron-3-super-120b-a12b`.
+- **Modelo**: `nvidia/nemotron-3-ultra-550b-a55b`.
 - **Obligatoria**: sí, para las rutas que usan IA. Si falta, la cascada arranca en Gemini.
 - **Cómo verificar**: en Ajustes, Probar conexión en la tarjeta de NVIDIA.
-- **Nota**: el catálogo gratuito de NVIDIA no incluye DeepSeek V4.1; el DeepSeek que ofrecía (`deepseek-v4-flash-0731`) se retira el 21/09/2026.
+- **Nota**: DeepSeek V4.1 Flash dejó de estar disponible en NVIDIA el 16/11/2026, y por eso la cascada usa Nemotron 3 Ultra.
 
 ### AI_GATEWAY_API_KEY
 
