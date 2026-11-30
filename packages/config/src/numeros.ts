@@ -366,6 +366,11 @@ function construirNumeroNativo(valor: number): NumeroNativo {
   }
 }
 
+// Ante una terminación que empieza por sonido vocálico, la consonante final del
+// número pasa a la sílaba siguiente: 십오 se lee [시보] y se romaniza sibo.
+const ENLACES_CONSONANTE: Record<string, string> = { l: 'r', p: 'b', k: 'g' }
+const INICIOS_VOCALICOS = ['a', 'e', 'i', 'o', 'u', 'w']
+
 function construirNumeroSino(valor: number): NumeroSino {
   if (!Number.isInteger(valor) || valor < 1 || valor > 99) {
     throw new RangeError(`El número sino-coreano ${valor} queda fuera del rango de 1 a 99.`)
@@ -403,7 +408,7 @@ function construirNumeroSino(valor: number): NumeroSino {
   return {
     valor,
     hangul,
-    romanizacion: `${decena.romanizacion}${unidad.romanizacion}`,
+    romanizacion: enlazarConsonante(decena.romanizacion, unidad.romanizacion),
     traduccion: traduccionCardinal(valor),
     audio: hangul,
   }
@@ -473,28 +478,75 @@ const GRUPOS_SINO = [
   { valor: 1, hangul: '', romanizacion: '' },
 ] as const
 
-function grupoSino(valor: number): { hangul: string; romanizacion: string } {
-  let hangul = ''
-  let romanizacion = ''
+export const MAXIMO_SINO = 99_999_999
+
+export interface SinoCompuesto {
+  hangul: string
+  romanizacion: string
+}
+
+interface SilabaSino {
+  hangul: string
+  romanizacion: string
+}
+
+export function enlazarConsonante(romanizacion: string, terminacion: string): string {
+  const ultima = romanizacion.at(-1) ?? ''
+  const enlace = INICIOS_VOCALICOS.includes(terminacion.at(0) ?? '')
+    ? ENLACES_CONSONANTE[ultima]
+    : undefined
+
+  if (!enlace) {
+    return `${romanizacion}${terminacion}`
+  }
+
+  return `${romanizacion.slice(0, -1)}${enlace}${terminacion}`
+}
+
+function silabasDelGrupoSino(valor: number): SilabaSino[] {
+  const silabas: SilabaSino[] = []
 
   for (const grupo of GRUPOS_SINO) {
     const digito = Math.floor(valor / grupo.valor) % 10
+
     if (digito === 0) {
       continue
     }
 
-    const prefijoHangul = digito === 1 ? '' : (DIGITOS_SINO[digito] ?? '')
-    const prefijoRomano = digito === 1 ? '' : (ROMANOS_SINO[digito] ?? '')
-    hangul += `${prefijoHangul}${grupo.hangul}`
-    romanizacion += `${prefijoRomano}${grupo.romanizacion}`
+    // 천, 백 y 십 omiten el 일 delante; la unidad suelta siempre lo escribe.
+    if (digito !== 1 || grupo.valor === 1) {
+      silabas.push({ hangul: DIGITOS_SINO[digito] ?? '', romanizacion: ROMANOS_SINO[digito] ?? '' })
+    }
+
+    if (grupo.hangul) {
+      silabas.push({ hangul: grupo.hangul, romanizacion: grupo.romanizacion })
+    }
+  }
+
+  return silabas
+}
+
+function unirSilabasSino(silabas: readonly SilabaSino[]): SinoCompuesto {
+  let hangul = ''
+  let romanizacion = ''
+
+  for (const silaba of silabas) {
+    if (hangul.length === 0) {
+      hangul = silaba.hangul
+      romanizacion = silaba.romanizacion
+      continue
+    }
+
+    hangul += silaba.hangul
+    romanizacion = enlazarConsonante(romanizacion, silaba.romanizacion)
   }
 
   return { hangul, romanizacion }
 }
 
-function descomponerSino(valor: number): { hangul: string; romanizacion: string } {
-  if (!Number.isInteger(valor) || valor < 0 || valor > 99_999_999) {
-    throw new RangeError(`El número ${valor} queda fuera del rango permitido.`)
+export function componerSino(valor: number): SinoCompuesto {
+  if (!Number.isInteger(valor) || valor < 0 || valor > MAXIMO_SINO) {
+    throw new RangeError(`El número ${valor} queda fuera del rango de 0 a ${MAXIMO_SINO}.`)
   }
 
   if (valor === 0) {
@@ -503,30 +555,28 @@ function descomponerSino(valor: number): { hangul: string; romanizacion: string 
 
   const manes = Math.floor(valor / 10000)
   const resto = valor % 10000
-  let hangul = ''
-  let romanizacion = ''
+  const silabas: SilabaSino[] = []
 
   if (manes > 0) {
-    const grupo = grupoSino(manes)
-    hangul += `${manes === 1 ? '' : grupo.hangul}만`
-    romanizacion += `${manes === 1 ? '' : grupo.romanizacion}man`
+    if (manes > 1) {
+      silabas.push(...silabasDelGrupoSino(manes))
+    }
+    silabas.push({ hangul: '만', romanizacion: 'man' })
   }
 
   if (resto > 0) {
-    const grupo = grupoSino(resto)
-    hangul += grupo.hangul
-    romanizacion += grupo.romanizacion
+    silabas.push(...silabasDelGrupoSino(resto))
   }
 
-  return { hangul, romanizacion }
+  return unirSilabasSino(silabas)
 }
 
 export function textoSino(valor: number): string {
-  return descomponerSino(valor).hangul
+  return componerSino(valor).hangul
 }
 
 export function romanizacionSino(valor: number): string {
-  return descomponerSino(valor).romanizacion
+  return componerSino(valor).romanizacion
 }
 
 function formatearMiles(valor: number): string {
@@ -538,7 +588,7 @@ export function precioEnWon(valor: number): PrecioEjemplo {
     throw new RangeError(`El precio ${valor} debe ser un entero mayor que cero.`)
   }
 
-  const { hangul, romanizacion } = descomponerSino(valor)
+  const { hangul, romanizacion } = componerSino(valor)
   const traduccion = valor === 1 ? 'un won' : `${formatearMiles(valor)} wones`
 
   return {
@@ -769,7 +819,7 @@ export const EJEMPLOS_HORA: EjemploUso[] = [
   },
   {
     hangul: '일곱 시 십오 분에 만나요.',
-    romanizacion: 'ilgop si sipo bune mannayo.',
+    romanizacion: 'ilgop si sibo bune mannayo.',
     traduccion: 'Nos vemos a las siete y cuarto.',
     audio: '일곱 시 십오 분에 만나요.',
   },

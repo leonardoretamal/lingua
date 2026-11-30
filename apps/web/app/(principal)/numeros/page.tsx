@@ -19,7 +19,7 @@ export default function PaginaNumeros() {
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Números coreanos (숫자)</h1>
           <p className="text-sm text-muted-foreground">
             Los {TOTAL_NUMEROS} números de cada sistema, con romanización, traducción y audio, más
-            los contadores, la hora y los precios.
+            los contadores, las duraciones, la hora, las fechas, los números grandes y los precios.
           </p>
         </div>
       </Revelar>
