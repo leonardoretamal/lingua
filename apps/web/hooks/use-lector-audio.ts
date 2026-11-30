@@ -3,7 +3,8 @@
 import { toast } from '@lingua/ui/components/toast'
 import { useEffect, useRef, useState } from 'react'
 
-import { dividirFraseEnFragmentos, type FraseAudio } from '@/lib/audio-frases'
+import { dividirFraseEnFragmentos } from '@/lib/audio-fragmentos'
+import type { FraseAudio } from '@/lib/audio-frases'
 
 export const PAUSAS_AUDIO = [3, 5, 8] as const
 
