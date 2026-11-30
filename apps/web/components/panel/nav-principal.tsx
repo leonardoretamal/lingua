@@ -4,6 +4,7 @@ import {
   BarChart3Icon,
   BookOpenIcon,
   EllipsisIcon,
+  HashIcon,
   HeadphonesIcon,
   LayoutDashboardIcon,
   LanguagesIcon,
@@ -38,6 +39,7 @@ interface EnlaceNav {
 const ENLACES: EnlaceNav[] = [
   { href: '/panel', etiqueta: 'Panel', icono: LayoutDashboardIcon, disponible: true },
   { href: '/alfabeto', etiqueta: 'Alfabeto', icono: LanguagesIcon, disponible: true },
+  { href: '/numeros', etiqueta: 'Números', icono: HashIcon, disponible: true },
   { href: '/repasos', etiqueta: 'Repasos', icono: RotateCcwIcon, disponible: true },
   { href: '/audio', etiqueta: 'Audio', icono: HeadphonesIcon, disponible: true },
   { href: '/llamada', etiqueta: 'Llamada', icono: PhoneIcon, disponible: true },
