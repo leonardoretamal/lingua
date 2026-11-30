@@ -16,17 +16,16 @@ import { withErrorHandler } from '@/lib/with-error-handler'
 
 const LIMITE_POR_MINUTO = 30
 
-// Groq responde rapido pero puede devolver el objeto con otro nombre de campo.
-// Gemini tarda mas y necesita margen. NVIDIA devuelve 404 casi al instante y
-// Ling responde 400, asi que no tiene sentido esperarlos.
+// NVIDIA responde primero con el razonamiento apagado. Gemini va despues con
+// mas margen por su latencia, y Groq y el gateway de Vercel quedan al final.
 const TIMEOUTS_CORRECCION: Partial<Record<ProveedorIA, number>> = {
-  groq: 8000,
-  gemini: 20000,
   nvidia: 6000,
+  gemini: 20000,
+  groq: 8000,
   ling: 10000,
 }
 
-const PROVEEDORES_CORRECCION: ProveedorIA[] = ['groq', 'gemini', 'nvidia', 'ling']
+const PROVEEDORES_CORRECCION: ProveedorIA[] = ['nvidia', 'gemini', 'groq', 'ling']
 
 // generateObject valida con el esquema antes de devolver el objeto. Cuando el
 // proveedor entrega JSON valido pero con claves o tipos distintos (por ejemplo
@@ -72,8 +71,8 @@ export const POST = withErrorHandler(async (peticion: Request) => {
       },
       validar: (valorBruto) =>
         esquemaResultadoCorreccionIa.parse(normalizarResultadoCorreccion(valorBruto)),
-      // Groq responde en cerca de un segundo y NVIDIA devuelve 404 en este
-      // endpoint; Gemini queda de respaldo con mas margen por su latencia.
+      // NVIDIA responde primero con el razonamiento apagado; Gemini queda de
+      // respaldo con mas margen por su latencia.
       proveedores: PROVEEDORES_CORRECCION,
       timeoutPorProveedor: TIMEOUTS_CORRECCION,
       timeoutMs: 15000,
