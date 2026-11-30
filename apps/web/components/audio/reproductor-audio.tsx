@@ -299,12 +299,16 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
           <p className="text-xs text-muted-foreground">
             Graba la frase y te decimos qué tan cerca quedó del coreano.
           </p>
+          <p id="aviso-grabacion" className="text-xs text-muted-foreground">
+            Tu grabación se envía a Groq o Cohere para transcribirla y no se guarda en Lingua.
+          </p>
         </div>
         <Button
           type="button"
           variant={grabando ? 'destructive' : 'outline'}
           className="min-h-11 self-start rounded-full"
           disabled={transcribiendo}
+          aria-describedby="aviso-grabacion"
           onClick={() => void alternarGrabacion()}
         >
           {transcribiendo ? (
