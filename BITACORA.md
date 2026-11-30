@@ -216,3 +216,15 @@ No escribas aquí nombres de variables de entorno, secretos, URLs de producción
 - **Verificación:** `tsc --noEmit` en 0, `test:unitario` con 14 casos nuevos para el presupuesto y el cupo (181 en total) y `test:integracion` en verde; el filtro de Turbo se probó con un cambio real en `apps/web` y apareció `@lingua/web:typecheck`; `bash -n` y `shellcheck` en 0; el propio commit pasó por el gancho nuevo.
 - **Riesgos:** `ai_logs` registra el proveedor que respondió, así que un intento fallido de NVIDIA no siempre suma al conteo del cupo.
 - **Subagentes:** un líder con DeepSeek V4.1 Flash en variante alta.
+
+## 2026-11-30: pronunciación por duración y ritmo, y errores de texto libre del reto en repasos
+
+- **Fecha:** 2026-11-30
+- **Estado:** cerrado
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** pendiente
+- **Qué pedía:** cerrar los dos pendientes elegidos al terminar el PR #63: que la comparación de pronunciación mire también la duración y el ritmo, y que las respuestas falladas del reto semanal se puedan repasar.
+- **Qué se hizo:** `lib/voz/comparacion.ts` estima la duración esperada de la frase por sílabas y pausas, la compara con la duración real de la grabación y combina el puntaje fonético con el de ritmo; en `/audio` se muestran los dos por separado y, sin duración disponible, se conserva el comportamiento anterior. Se creó la tabla `free_text_mistakes` (migración 0016, única por usuario y texto normalizado) y el reto guarda ahí las respuestas incorrectas dentro de su transacción, sumando las veces. `/repasos` muestra la sección "Errores del reto" con el texto, la regla enlazada y el botón de marcar resuelto.
+- **Verificación:** migración generada con drizzle-kit y aplicada en la base compartida; `tsc --noEmit` en 0, `test:unitario` y `test:integracion` en verde con 23 casos nuevos de ritmo y una suite nueva de errores de texto libre; en navegador se recorrió `/repasos` con un error real en escritorio y 390x600 (la sección aparece, el enlace a la regla funciona, "Marcar resuelto" la quita, sin errores de consola) y `/audio` se verificó en pantalla; la grabación con micrófono no es verificable en este entorno. El dato de prueba se borró al terminar.
+- **Riesgos:** la duración útil depende de detener la grabación a mano; los 220 ms por sílaba y 120 ms por pausa son ajustables. Si la migración no se aplicara antes del despliegue, el envío del reto fallaría dentro de su transacción.
+- **Subagentes:** dos líderes en paralelo con DeepSeek V4.1 Flash en variante alta.
