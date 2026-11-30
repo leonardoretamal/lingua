@@ -35,6 +35,8 @@ export const POST = withErrorHandler(async (peticion: Request) => {
       nivel: solicitud.nivel,
     },
     validar: (valorBruto) => esquemaResultadoExplicacionIa.parse(valorBruto),
+    razonamiento: 'alto',
+    timeoutPorProveedor: { nvidia: 25000 },
     ejecutar: (modelo, signal) => generarExplicacion(modelo, solicitud, signal),
   })
 

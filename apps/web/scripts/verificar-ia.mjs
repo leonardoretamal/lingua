@@ -7,7 +7,12 @@ import {
   normalizarEvaluacion,
   normalizarRespuestaConversacion,
 } from '../lib/ia/normalizacion.ts'
-import { MODELOS_IA, ORDEN_PROVEEDORES_CONVERSACION } from '../lib/ia/proveedores.ts'
+import {
+  MODELOS_IA,
+  ORDEN_PROVEEDORES_IA,
+  ORDEN_PROVEEDORES_CONVERSACION,
+  TIMEOUTS_PROVEEDORES_CONVERSACION,
+} from '../lib/ia/proveedores.ts'
 
 let fallos = 0
 
@@ -164,15 +169,30 @@ comprobar(
 )
 
 comprobar(
+  MODELOS_IA.nvidia === 'nvidia/nemotron-3-ultra-550b-a55b',
+  'NVIDIA usa Nemotron 3 Ultra 550B como proveedor principal',
+)
+
+comprobar(
   MODELOS_IA.ling === 'google/gemini-2.5-flash',
   'el respaldo del gateway usa un modelo disponible en el free tier de Vercel AI Gateway',
 )
 
-comprobar(ORDEN_PROVEEDORES_CONVERSACION[0] === 'groq', 'la conversación prueba Groq primero')
+comprobar(
+  ORDEN_PROVEEDORES_IA.join(',') === 'nvidia,gemini,groq,ling',
+  'el orden general prueba NVIDIA primero y deja Gemini, Groq y el gateway después',
+)
+
+comprobar(ORDEN_PROVEEDORES_CONVERSACION[0] === 'nvidia', 'la conversación prueba NVIDIA primero')
 
 comprobar(
-  ORDEN_PROVEEDORES_CONVERSACION.indexOf('ling') < ORDEN_PROVEEDORES_CONVERSACION.indexOf('nvidia'),
-  'el gateway de Vercel va antes que NVIDIA en la conversación',
+  ORDEN_PROVEEDORES_CONVERSACION.indexOf('ling') > ORDEN_PROVEEDORES_CONVERSACION.indexOf('nvidia'),
+  'el gateway de Vercel queda después de NVIDIA en la conversación',
+)
+
+comprobar(
+  TIMEOUTS_PROVEEDORES_CONVERSACION.nvidia === 8000,
+  'la conversación da 8 segundos a NVIDIA, el proveedor que responde primero',
 )
 
 if (fallos > 0) {

@@ -409,13 +409,13 @@ comprobar(debeMostrarPista(2), 'con dos correcciones se muestra la pista')
 comprobar(debeMostrarPista(3), 'con tres correcciones se mantiene la pista')
 
 comprobar(
-  ORDEN_PROVEEDORES_CONVERSACION.join(',') === 'groq,gemini,ling,nvidia',
-  'la conversación prueba Groq primero, el gateway antes de NVIDIA y deja NVIDIA al final',
+  ORDEN_PROVEEDORES_CONVERSACION.join(',') === 'nvidia,gemini,groq,ling',
+  'la conversación prueba NVIDIA primero y deja Gemini, Groq y el gateway después',
 )
 comprobar(
-  TIMEOUTS_PROVEEDORES_CONVERSACION.groq === 10000 &&
+  TIMEOUTS_PROVEEDORES_CONVERSACION.nvidia === 8000 &&
     TIMEOUTS_PROVEEDORES_CONVERSACION.gemini === 15000 &&
-    TIMEOUTS_PROVEEDORES_CONVERSACION.nvidia === 6000 &&
+    TIMEOUTS_PROVEEDORES_CONVERSACION.groq === 10000 &&
     TIMEOUTS_PROVEEDORES_CONVERSACION.ling === 10000,
   'la conversación usa los márgenes por proveedor definidos',
 )

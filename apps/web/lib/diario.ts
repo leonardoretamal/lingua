@@ -118,6 +118,8 @@ export async function crearEntradaDiario(
     entrada: { texto, nivel },
     resumen: { nivel, longitud: texto.length },
     validar: (valorBruto) => esquemaResultadoDiarioIa.parse(valorBruto),
+    razonamiento: 'alto',
+    timeoutPorProveedor: { nvidia: 25000 },
     ejecutar: (modelo, signal) => generarCorreccionDiario(modelo, { texto, nivel }, signal),
   })
 

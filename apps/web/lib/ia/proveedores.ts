@@ -10,27 +10,26 @@ export const URL_GATEWAY_IA = 'https://ai-gateway.vercel.sh/v1'
 export const URL_NVIDIA_IA = 'https://integrate.api.nvidia.com/v1'
 
 export const MODELOS_IA: Record<ProveedorIA, string> = {
-  nvidia: 'nvidia/nemotron-3-super-120b-a12b',
+  nvidia: 'nvidia/nemotron-3-ultra-550b-a55b',
   gemini: 'gemini-3.6-flash',
   groq: 'openai/gpt-oss-120b',
   ling: 'google/gemini-2.5-flash',
   deepseek: 'deepseek/deepseek-v4.1-flash',
 }
 
-export const ORDEN_PROVEEDORES_IA: ProveedorIA[] = ['gemini', 'groq', 'ling', 'nvidia']
+export const ORDEN_PROVEEDORES_IA: ProveedorIA[] = ['nvidia', 'gemini', 'groq', 'ling']
 
-// Conversacion (chat, llamada y converse): Groq primero por latencia, Gemini
-// con margen acotado, el gateway de Vercel antes de NVIDIA (la cuenta actual
-// no tiene acceso a NVIDIA NIM y responde 404) y NVIDIA al final.
-export const ORDEN_PROVEEDORES_CONVERSACION: ProveedorIA[] = ['groq', 'gemini', 'ling', 'nvidia']
+// Conversacion (chat, llamada y converse): NVIDIA con Nemotron 3 Ultra primero,
+// Gemini despues por su mayor margen, y Groq y el gateway de Vercel al final.
+export const ORDEN_PROVEEDORES_CONVERSACION: ProveedorIA[] = ['nvidia', 'gemini', 'groq', 'ling']
 
-// Groq y Gemini son los que sostienen la conversacion; Gemini necesita mas
-// margen y NVIDIA no responde en este endpoint, asi que no se espera de mas.
+// Nemotron 3 Ultra responde en menos de 3 segundos con razonamiento apagado;
+// Gemini, Groq y el gateway tienen margenes mas amplios por su latencia.
 export const TIMEOUTS_PROVEEDORES_CONVERSACION: Partial<Record<ProveedorIA, number>> = {
-  groq: 10000,
+  nvidia: 8000,
   gemini: 15000,
+  groq: 10000,
   ling: 10000,
-  nvidia: 6000,
 }
 
 export const CASCADA_CONVERSACION = {
@@ -54,6 +53,13 @@ export function proveedoresDisponibles(): ProveedorIA[] {
   return ORDEN_PROVEEDORES_IA.filter((proveedor) => proveedorConfigurado(proveedor))
 }
 
+export type RazonamientoIa = 'apagado' | 'alto'
+
+export interface OpcionesModeloIa {
+  // Sin la opcion se apaga el razonamiento.
+  razonamiento?: RazonamientoIa
+}
+
 function fetchConCuerpoExtra(campos: Record<string, unknown>): typeof fetch {
   return async (input, init) => {
     if (typeof init?.body === 'string') {
@@ -69,7 +75,18 @@ function fetchConCuerpoExtra(campos: Record<string, unknown>): typeof fetch {
   }
 }
 
-export function crearModeloIa(proveedor: ProveedorIA): LanguageModel {
+// Nemotron 3 Ultra apaga el pensamiento con enable_thinking; para las tareas que
+// se benefician de el, reasoning_effort lo activa. Los dos campos no se mezclan.
+function camposRazonamientoNvidia(razonamiento: RazonamientoIa): Record<string, unknown> {
+  return razonamiento === 'alto'
+    ? { reasoning_effort: 'high' }
+    : { chat_template_kwargs: { enable_thinking: false } }
+}
+
+export function crearModeloIa(
+  proveedor: ProveedorIA,
+  opciones: OpcionesModeloIa = {},
+): LanguageModel {
   const clave = obtenerVariableIaRequerida(VARIABLE_POR_PROVEEDOR[proveedor])
 
   switch (proveedor) {
@@ -77,7 +94,7 @@ export function crearModeloIa(proveedor: ProveedorIA): LanguageModel {
       return createDeepSeek({
         apiKey: clave,
         baseURL: URL_NVIDIA_IA,
-        fetch: fetchConCuerpoExtra({ chat_template_kwargs: { enable_thinking: false } }),
+        fetch: fetchConCuerpoExtra(camposRazonamientoNvidia(opciones.razonamiento ?? 'apagado')),
       })(MODELOS_IA.nvidia)
     case 'gemini':
       return createGoogleGenerativeAI({ apiKey: clave })(MODELOS_IA.gemini)

@@ -26,6 +26,9 @@ export interface OpcionesCascada<T> {
   // proveedores ausentes usan timeoutMs o el valor por defecto.
   timeoutPorProveedor?: Partial<Record<ProveedorIA, number>>
   proveedores?: ProveedorIA[]
+  // Por tarea: apagado para conversacion y correccion en linea, alto para las
+  // tareas que toleran pensar mas. Sin la opcion se mantiene apagado.
+  razonamiento?: 'apagado' | 'alto'
 }
 
 export interface ResultadoCascada<T> {
@@ -91,7 +94,7 @@ async function intentarProveedor<T>(
   proveedor: ProveedorIA,
 ): Promise<IntentoProveedor<T>> {
   try {
-    const modelo = crearModeloIa(proveedor)
+    const modelo = crearModeloIa(proveedor, { razonamiento: opciones.razonamiento })
     const timeoutProveedor =
       opciones.timeoutPorProveedor?.[proveedor] ?? opciones.timeoutMs ?? TIMEOUT_PROVEEDOR_MS
     const bruto = await opciones.ejecutar(modelo, AbortSignal.timeout(timeoutProveedor))
