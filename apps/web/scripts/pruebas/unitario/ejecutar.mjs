@@ -14,5 +14,6 @@ import './ia-presupuesto.test.mjs'
 import './pistas.test.mjs'
 import './reto-normalizacion.test.mjs'
 import './voz-comparacion.test.mjs'
+import './voz-ritmo.test.mjs'
 
 resumir('Unitarios')
