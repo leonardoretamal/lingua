@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
 import { ReproductorLeccion } from '@/components/lecciones/reproductor-leccion'
+import { obtenerErroresTextoPendientes } from '@/lib/errores-texto'
 import type { LeccionCompleta } from '@/lib/lecciones'
 import {
   contarErroresPendientes,
@@ -19,6 +20,7 @@ import {
 import { obtenerSesion } from '@/lib/sesion'
 
 import { SeccionErrores } from './seccion-errores'
+import { SeccionErroresTexto } from './seccion-errores-texto'
 
 export const metadata: Metadata = {
   title: 'Repasos',
@@ -68,11 +70,13 @@ export default async function PaginaRepasos({
     return <ReproductorLeccion leccion={leccion} modo="repaso" embebido />
   }
 
-  const [{ ejercicios, nivelCefr }, erroresPendientes, palabrasDebiles] = await Promise.all([
-    obtenerEjerciciosParaSesion(sesion.user.id, LIMITE_REPASOS_SESION, soloDebiles),
-    contarErroresPendientes(sesion.user.id),
-    contarPalabrasDebiles(sesion.user.id),
-  ])
+  const [{ ejercicios, nivelCefr }, erroresPendientes, palabrasDebiles, erroresTexto] =
+    await Promise.all([
+      obtenerEjerciciosParaSesion(sesion.user.id, LIMITE_REPASOS_SESION, soloDebiles),
+      contarErroresPendientes(sesion.user.id),
+      contarPalabrasDebiles(sesion.user.id),
+      obtenerErroresTextoPendientes(sesion.user.id),
+    ])
 
   if (ejercicios.length > 0) {
     const leccion: LeccionCompleta = {
@@ -165,6 +169,7 @@ export default async function PaginaRepasos({
             </Card>
           )}
           {erroresPendientes > 0 ? <SeccionErrores total={erroresPendientes} /> : null}
+          <SeccionErroresTexto errores={erroresTexto} />
         </div>
       </Revelar>
     </div>

@@ -39,6 +39,7 @@ interface PropsReproductorAudio {
 export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproductorAudio) {
   const lector = useLectorAudio({ titulo, frases })
   const eventoEnviado = useRef(false)
+  const inicioGrabacion = useRef<number | null>(null)
   const [resultado, setResultado] = useState<ResultadoPronunciacion | null>(null)
   const [transcripcion, setTranscripcion] = useState<string | null>(null)
   const frase = frases[lector.indice]
@@ -48,19 +49,23 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
     setTranscripcion(null)
   }, [lector.indice])
 
-  function compararConLaFrase(texto: string) {
+  function compararConLaFrase(texto: string, duracionMs: number | null) {
     if (!frase) {
       return
     }
 
     setTranscripcion(texto)
-    setResultado(compararPronunciacion(frase.coreano, texto))
+    setResultado(compararPronunciacion(frase.coreano, texto, duracionMs))
   }
 
   const { estado, iniciar, detener } = useTranscripcion({
     onAutoDetener: (texto) => {
+      // El auto-stop llega después de transcribir, así que su tiempo no mide
+      // el habla. Se compara solo por sonido.
+      inicioGrabacion.current = null
+
       if (texto) {
-        compararConLaFrase(texto)
+        compararConLaFrase(texto, null)
       }
     },
   })
@@ -83,10 +88,13 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
 
   async function alternarGrabacion() {
     if (grabando) {
+      const duracionMs =
+        inicioGrabacion.current === null ? null : performance.now() - inicioGrabacion.current
+      inicioGrabacion.current = null
       const texto = await detener()
 
       if (texto) {
-        compararConLaFrase(texto)
+        compararConLaFrase(texto, duracionMs)
       }
 
       return
@@ -95,7 +103,10 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
     lector.detener()
     setResultado(null)
     setTranscripcion(null)
-    await iniciar()
+    // El cronómetro arranca cuando el micrófono ya está grabando: si se toma
+    // antes, el tiempo del permiso inflaría la duración.
+    const empezo = await iniciar()
+    inicioGrabacion.current = empezo ? performance.now() : null
   }
 
   if (!frase) {
@@ -348,6 +359,16 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
                 100
               </p>
               <p className="text-xs text-muted-foreground">{resultado.explicacion}</p>
+              <p className="text-xs text-muted-foreground">
+                Sonidos{' '}
+                <span className="font-medium text-foreground">{resultado.puntajeFonetico}</span>
+                {resultado.puntajeRitmo === null ? null : (
+                  <>
+                    {' · '}Ritmo{' '}
+                    <span className="font-medium text-foreground">{resultado.puntajeRitmo}</span>
+                  </>
+                )}
+              </p>
               {transcripcion ? (
                 <p className="text-xs text-muted-foreground">Escuchamos: {transcripcion}</p>
               ) : null}

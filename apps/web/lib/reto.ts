@@ -1,5 +1,6 @@
 import { NIVELES_CEFR, XP_POR_RETO } from '@lingua/config'
 import {
+  freeTextMistakes,
   grammarRules,
   lessonGrammar,
   lessons,
@@ -8,10 +9,11 @@ import {
   type BaseDeDatos,
 } from '@lingua/db'
 import type { MetadataProveedorIa, NivelCEFR } from '@lingua/types'
-import { and, asc, desc, eq, isNull, lte } from 'drizzle-orm'
+import { and, asc, desc, eq, isNull, lte, sql } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { obtenerBaseDeDatos } from './base-de-datos'
+import { construirFilasErrorTexto } from './errores-texto'
 import { ejecutarCascada } from './ia/cascada'
 import { esquemaResultadoRetoIa } from './ia/esquemas'
 import { generarReto } from './ia/generar'
@@ -395,6 +397,35 @@ export async function enviarReto(
         status: 'completado',
       })
       .where(eq(weeklyChallenges.id, fila.id))
+
+    const erroresTexto = construirFilasErrorTexto(oracionesGuardadas)
+
+    // Las falladas alimentan la bandeja de texto libre de /repasos. La misma
+    // frase reenviada suma veces y vuelve a pendiente en lugar de duplicarse.
+    if (erroresTexto.length > 0) {
+      await tx
+        .insert(freeTextMistakes)
+        .values(
+          erroresTexto.map((error) => ({
+            userId: usuarioId,
+            texto: error.texto,
+            grammarRuleId: regla.id,
+            origen: 'reto' as const,
+            estado: 'pendiente' as const,
+            veces: error.veces,
+          })),
+        )
+        .onConflictDoUpdate({
+          target: [freeTextMistakes.userId, freeTextMistakes.texto],
+          set: {
+            veces: sql`${freeTextMistakes.veces} + excluded.veces`,
+            estado: 'pendiente',
+            grammarRuleId: regla.id,
+            deletedAt: null,
+            updatedAt: new Date(),
+          },
+        })
+    }
 
     return otorgarPracticaEnTransaccion(tx, usuarioId, XP_POR_RETO)
   })

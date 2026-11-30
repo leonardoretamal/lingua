@@ -170,10 +170,29 @@ const CLASES_FINALES: Record<string, string> = {
 const UMBRAL_APROBACION = 70
 const AJUSTE_CONTENCION = 0.08
 
+// Referencias de una lectura pausada en coreano: una sílaba tarda 220 ms y cada
+// pausa (espacio o signo) agrega 120 ms. Se ajustan aquí sin tocar la fórmula.
+export const SEGUNDOS_POR_SILABA = 0.22
+export const SEGUNDOS_POR_PAUSA = 0.12
+
+// Una desviación de ritmo dentro de esta fracción no resta puntos; por encima,
+// cada unidad de exceso quita puntos de la escala de 100.
+const TOLERANCIA_RITMO = 0.2
+const PENALIZACION_RITMO = 150
+
+// Una grabación más corta que esto no alcanza para juzgar el ritmo.
+const DURACION_MINIMA_MS = 150
+
+// El fonético manda sobre el ritmo: una lectura clara y apurada no se hunde.
+export const PESO_FONETICO = 0.75
+export const PESO_RITMO = 0.25
+
 export interface ResultadoPronunciacion {
   puntaje: number
   correcto: boolean
   explicacion: string
+  puntajeFonetico: number
+  puntajeRitmo: number | null
 }
 
 // Desglose por sonido para la interfaz: alinea las sílabas del objetivo con las
@@ -266,7 +285,39 @@ function distanciaLevenshtein(original: string, propuesta: string): number {
   return anterior[columnas - 1] ?? original.length
 }
 
-export function compararPronunciacion(esperado: string, obtenido: string): ResultadoPronunciacion {
+// Estima cuánto debería durar la frase: una sílaba Hangul por bloque y una
+// pausa por cada grupo de espacios o signos de puntuación.
+export function estimarDuracionEsperadaMs(texto: string): number {
+  const silabas = (texto.match(/[\uac00-\ud7a3]/gu) ?? []).length
+  const pausas = (texto.match(/[\s\p{P}]+/gu) ?? []).length
+
+  return Math.round(silabas * SEGUNDOS_POR_SILABA * 1000 + pausas * SEGUNDOS_POR_PAUSA * 1000)
+}
+
+// Puntúa el ritmo de 0 a 100 según qué tan lejos quedó la grabación de la
+// duración esperada. Devuelve null cuando no hay una duración medible.
+export function puntuarRitmo(texto: string, duracionMs: number): number | null {
+  if (!Number.isFinite(duracionMs) || duracionMs < DURACION_MINIMA_MS) {
+    return null
+  }
+
+  const esperada = estimarDuracionEsperadaMs(texto)
+
+  if (esperada <= 0) {
+    return null
+  }
+
+  const desviacion = Math.abs(duracionMs - esperada) / esperada
+  const exceso = Math.max(0, desviacion - TOLERANCIA_RITMO)
+
+  return Math.max(0, Math.min(100, Math.round(100 - exceso * PENALIZACION_RITMO)))
+}
+
+export function compararPronunciacion(
+  esperado: string,
+  obtenido: string,
+  duracionMs?: number | null,
+): ResultadoPronunciacion {
   const objetivo = fonetizar(esperado)
   const dicho = fonetizar(obtenido)
 
@@ -275,6 +326,8 @@ export function compararPronunciacion(esperado: string, obtenido: string): Resul
       puntaje: 0,
       correcto: false,
       explicacion: 'No se escuchó ninguna frase. Intenta de nuevo.',
+      puntajeFonetico: 0,
+      puntajeRitmo: null,
     }
   }
 
@@ -282,12 +335,22 @@ export function compararPronunciacion(esperado: string, obtenido: string): Resul
   const similitud = 1 - distancia / Math.max(objetivo.length, dicho.length, 1)
   const seContienen = dicho.includes(objetivo) || objetivo.includes(dicho)
   const ajuste = seContienen && Math.min(objetivo.length, dicho.length) >= 2 ? AJUSTE_CONTENCION : 0
-  const puntaje = Math.max(0, Math.min(100, Math.round((similitud + ajuste) * 100)))
+  const puntajeFonetico = Math.max(0, Math.min(100, Math.round((similitud + ajuste) * 100)))
+  const puntajeRitmo = typeof duracionMs === 'number' ? puntuarRitmo(esperado, duracionMs) : null
+  const puntaje =
+    puntajeRitmo === null
+      ? puntajeFonetico
+      : Math.max(
+          0,
+          Math.min(100, Math.round(puntajeFonetico * PESO_FONETICO + puntajeRitmo * PESO_RITMO)),
+        )
   const correcto = puntaje >= UMBRAL_APROBACION
 
   return {
     puntaje,
     correcto,
+    puntajeFonetico,
+    puntajeRitmo,
     explicacion: correcto
       ? '¡Buena pronunciación!'
       : 'Se entendió, pero puedes acercarte más a la frase objetivo.',
