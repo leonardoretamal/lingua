@@ -19,9 +19,9 @@
             "tema": "Recomendaciones para visitar la ciudad",
             "situacion": "Un amigo que vive en la ciudad te recomienda lugares y te explica qué se puede hacer en cada uno.",
             "apertura": {
-              "coreano": "이 도시에서 꼭 가 봐야 할 곳이 어디예요?",
-              "romanizacion": "i dosieseo kkok ga bwaya hal gosi eodiyeyo?",
-              "traduccion": "¿Qué lugar de esta ciudad hay que visitar sin falta?"
+              "coreano": "이 도시에서 꼭 가 보고 싶은 곳이 어디예요?",
+              "romanizacion": "i dosieseo kkok ga bogo sipeun gosi eodiyeyo?",
+              "traduccion": "¿Qué lugar de esta ciudad quieres visitar sin falta?"
             },
             "minimoIntercambios": 3
           }

@@ -19,9 +19,9 @@
             "tema": "Una invitación a un pasatiempo",
             "situacion": "Una amiga te llama para invitarte a su clase de cerámica el próximo sábado.",
             "apertura": {
-              "coreano": "여보세요? 이번 주에 같이 취미 수업 들을래요?",
-              "romanizacion": "yeoboseyo? ibeon jue gachi chwimi sueop deureullaeyo?",
-              "traduccion": "¿Hola? ¿Quieres tomar una clase de pasatiempo conmigo esta semana?"
+              "coreano": "여보세요? 이번 주에 같이 취미 수업 들을까요?",
+              "romanizacion": "yeoboseyo? ibeon jue gachi chwimi sueop deureulkkayo?",
+              "traduccion": "¿Hola? ¿Tomamos juntos una clase de pasatiempo esta semana?"
             },
             "minimoIntercambios": 4
           }

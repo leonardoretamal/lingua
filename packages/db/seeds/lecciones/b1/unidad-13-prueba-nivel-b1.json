@@ -281,8 +281,52 @@
           }
         },
         {
-          "tipo": "escribir-coreano",
+          "tipo": "test-mixto",
           "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Bloque 4: las reglas nuevas de las unidades 10 y 12.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 친구가 내일 온다고 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mi amigo dijo que viene mañana.",
+                  "Mi amigo vino ayer.",
+                  "Mi amigo preguntó si vengo mañana."
+                ],
+                "respuesta": "Mi amigo dijo que viene mañana.",
+                "explicacion": "Unidad 12: estilo indirecto con -다고 하다."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa en coreano: 친구가 같이 가___ 했어요.",
+                "tipo": "escribir",
+                "respuesta": "자고",
+                "explicacion": "Unidad 12: -자고 하다 para proponer."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 와, 춥네요?",
+                "tipo": "elegir",
+                "opciones": ["Vaya, hace frío.", "No hace frío.", "Va a hacer frío mañana."],
+                "respuesta": "Vaya, hace frío.",
+                "explicacion": "Unidad 10: -네요 marca lo que acabas de notar."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe en coreano: Mi amigo dijo que está ocupado.",
+                "tipo": "escribir",
+                "respuesta": "친구가 바쁘다고 했어요.",
+                "explicacion": "Unidad 12: 바쁘다 + -다고 했어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 6,
           "formality": "formal",
           "payload": {
             "espanol": "Escribe una oración sobre lo que harás el próximo fin de semana.",
@@ -294,7 +338,7 @@
         },
         {
           "tipo": "detectar-error",
-          "orden": 6,
+          "orden": 7,
           "formality": "formal",
           "payload": {
             "oracionConError": "지금 바쁘은데 조금만 기다려 주세요.",

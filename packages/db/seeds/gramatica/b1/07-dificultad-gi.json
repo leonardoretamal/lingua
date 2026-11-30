@@ -24,7 +24,8 @@
   "excepciones": [
     "La partícula 가 se puede omitir: 청소하기 싫어요.",
     "El sujeto psicológico es la acción, no la persona.",
-    "Con 다른 사람과 비교 se añade 보다: 생각하기가 더 어려워요."
+    "Con 다른 사람과 비교 se añade 보다: 생각하기가 더 어려워요.",
+    "Con contraste se marca el tema: 요리하기는 쉬워요."
   ],
   "comparacionEs": "El español dice me cuesta limpiar; el coreano pone la acción como sujeto y le aplica el adjetivo: limpiar es odioso.",
   "comparacionEn": "The action becomes the grammatical subject: cleaning is hard, rather than I find cleaning hard.",
