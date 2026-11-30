@@ -175,8 +175,20 @@
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "presentacion",
           "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "월세가 오십만 원이에요.",
+            "romanizacion": "wolsega osimman wonieyo.",
+            "traduccion": "El alquiler es de 500.000 wones.",
+            "nota": "오십만 es 500.000: 오십 (50) + 만 (10.000).",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Dar contexto: -는데 / -(으)ㄴ데 y recicla lo aprendido en la unidad.",
@@ -242,6 +254,18 @@
                 ],
                 "respuesta": "Estudio coreano todos los días.",
                 "explicacion": "날마다 significa todos los días."
+              },
+              {
+                "id": "p8",
+                "enunciado": "¿Qué significa 월세가 오십만 원이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El alquiler es de 500.000 wones.",
+                  "El alquiler es de 50.000 wones.",
+                  "La casa cuesta 500.000 wones."
+                ],
+                "respuesta": "El alquiler es de 500.000 wones.",
+                "explicacion": "오십 es cincuenta y 만 es diez mil: 오십만 es 500.000."
               }
             ]
           }
@@ -421,8 +445,34 @@
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "lectura",
           "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Mi casa",
+            "texto": "제 집은 공원 근처에 있어요. 집은 작고 조용해요. 주말에는 집에서 책을 읽어요. 창문에서 공원이 보여요.",
+            "traduccion": "Mi casa está cerca del parque. Es pequeña y tranquila. Los fines de semana leo en casa. Desde la ventana se ve el parque.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Dónde está la casa?",
+                "opciones": ["Cerca del parque", "Cerca de la escuela", "En el centro"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 공원 근처에 있어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hace los fines de semana?",
+                "opciones": ["Lee en casa", "Trabaja", "Viaja"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 주말에는 집에서 책을 읽어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Negación: -지 않다 y -지 못하다 y recicla lo aprendido en la unidad.",

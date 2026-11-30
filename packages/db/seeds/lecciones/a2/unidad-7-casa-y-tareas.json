@@ -251,7 +251,7 @@
       "orden": 2,
       "tipo": "estandar",
       "intencion": "produccion",
-      "duracionMinutos": 7,
+      "duracionMinutos": 8,
       "reglaSlug": "a2-durante-dongan",
       "ejercicios": [
         {
@@ -262,7 +262,7 @@
             "coreano": "두 시간 동안 공부했어요.",
             "romanizacion": "du sigan dongan gongbuhaesseoyo.",
             "traduccion": "Estudié durante dos horas.",
-            "nota": "동안 va después del periodo.",
+            "nota": "동안 va después del periodo. 두 es el número nativo dos; 시간 es hora.",
             "formalidad": "informal"
           }
         },
@@ -443,8 +443,23 @@
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "conversacion",
           "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "tema": "Cuánto tiempo estudias",
+            "situacion": "Hablas de tu tiempo de estudio y de tus tareas.",
+            "apertura": {
+              "coreano": "하루에 몇 시간 공부해요?",
+              "romanizacion": "harue myeot sigan gongbuhaeyo?",
+              "traduccion": "¿Cuántas horas estudias al día?"
+            },
+            "minimoIntercambios": 3
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Durante: 동안 y recicla lo aprendido en la unidad.",

@@ -421,8 +421,34 @@
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "lectura",
           "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Hábitos saludables",
+            "texto": "저는 건강을 위해 매일 운동해요. 아침에는 음악을 들으면서 걸어요. 저녁에는 일찍 자요. 건강에는 운동과 잠이 중요한 것 같아요.",
+            "traduccion": "Hago ejercicio todos los días por mi salud. En la mañana camino mientras escucho música. En la noche me duermo temprano. Parece que el ejercicio y el sueño son importantes para la salud.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué hace mientras escucha música?",
+                "opciones": ["Camina", "Corre", "Estudia"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 음악을 들으면서 걸어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué es importante para la salud según el texto?",
+                "opciones": ["El ejercicio y el sueño", "El café y el té", "El trabajo"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 운동과 잠이 중요해요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Parece que: -(으)ㄴ/는 것 같다 y recicla lo aprendido en la unidad.",

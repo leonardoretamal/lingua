@@ -417,8 +417,34 @@
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "lectura",
           "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Té o café",
+            "texto": "저는 커피보다 차를 더 좋아해요. 아침에는 따뜻한 차를 마셔요. 커피는 조금 써요. 주말에는 친구와 같이 차를 마시려고 해요.",
+            "traduccion": "Me gusta más el té que el café. En la mañana tomo té caliente. El café es un poco amargo. El fin de semana pienso tomar té con una amiga.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué le gusta más?",
+                "opciones": ["El té", "El café", "El agua"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 차를 더 좋아해요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué piensa hacer el fin de semana?",
+                "opciones": ["Tomar té con una amiga", "Trabajar", "Viajar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 친구와 같이 차를 마시려고 해요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Intención: -(으)려고 하다 y recicla lo aprendido en la unidad.",
