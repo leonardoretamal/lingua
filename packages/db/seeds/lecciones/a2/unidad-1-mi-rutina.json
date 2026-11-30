@@ -175,8 +175,23 @@
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "conversacion",
           "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "tema": "Tu rutina diaria",
+            "situacion": "Cuentas a qué hora te levantas y qué haces.",
+            "apertura": {
+              "coreano": "아침에 몇 시에 일어나요?",
+              "romanizacion": "achime myeot sie ireonayo?",
+              "traduccion": "¿A qué hora te levantas en la mañana?"
+            },
+            "minimoIntercambios": 3
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Enumerar acciones: -고 y recicla lo aprendido en la unidad.",
@@ -417,8 +432,34 @@
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "lectura",
           "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un día de semana",
+            "texto": "날마다 아침 일곱 시에 일어나요. 일어나고 세수를 해요. 그리고 밥을 먹고 학교에 가요. 학교에서는 한국어를 공부해요.",
+            "traduccion": "Todos los días me levanto a las siete. Me levanto y me lavo la cara. Luego como y voy a la escuela. En la escuela estudio coreano.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿A qué hora se levanta?",
+                "opciones": ["A las siete", "A las ocho", "A las seis"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 아침 일곱 시에 일어나요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué estudia en la escuela?",
+                "opciones": ["Coreano", "Matemáticas", "Inglés"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 한국어를 공부해요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Frecuencia: 마다 (cada) y recicla lo aprendido en la unidad.",

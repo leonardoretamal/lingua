@@ -9,7 +9,7 @@
       "orden": 1,
       "tipo": "estandar",
       "intencion": "fluidez",
-      "duracionMinutos": 6,
+      "duracionMinutos": 7,
       "reglaSlug": "plan-futuro-eul-geoyeyo",
       "ejercicios": [
         {
@@ -157,6 +157,32 @@
           "orden": 11
         },
         {
+          "tipo": "lectura",
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un viaje a Busan",
+            "texto": "내일 부산에 갈 거예요. 아침에 기차를 타요. 바다를 보고 맛있는 음식을 먹을 거예요.",
+            "traduccion": "Mañana voy a ir a Busan. En la mañana tomo el tren. Voy a ver el mar y comer comida rica.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿A dónde va a viajar?",
+                "opciones": ["A Busan.", "A Seúl.", "A Jeju."],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 부산에 갈 거예요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué va a hacer allí?",
+                "opciones": ["Ver el mar y comer.", "Trabajar.", "Estudiar."],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 바다를 보고 음식을 먹을 거예요."
+              }
+            ]
+          },
+          "orden": 12
+        },
+        {
           "tipo": "test-mixto",
           "formality": "formal",
           "payload": {
@@ -214,7 +240,7 @@
               }
             ]
           },
-          "orden": 12
+          "orden": 13
         }
       ]
     },

@@ -3,13 +3,253 @@
   "unidadSlug": "tiempo-y-clima",
   "lecciones": [
     {
-      "slug": "tiempo-1",
-      "titulo": "Qué hora es",
+      "slug": "numeros-1",
+      "titulo": "Números nativos y sino-coreanos",
       "dificultad": 2,
       "orden": 1,
       "tipo": "estandar",
+      "intencion": "vocabulario",
+      "duracionMinutos": 7,
+      "reglaSlug": "numeros-nativos-sino-coreanos",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "하나, 둘, 셋, 넷",
+            "romanizacion": "hana, dul, set, net",
+            "traduccion": "Uno, dos, tres, cuatro (nativos)",
+            "nota": "Los nativos se usan para contar cosas, personas y horas. Antes de un contador, 넷 cambia a 네.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "다섯, 여섯, 일곱, 여덟, 아홉, 열",
+            "romanizacion": "daseot, yeoseot, ilgop, yeodeol, ahop, yeol",
+            "traduccion": "Cinco, seis, siete, ocho, nueve, diez (nativos)",
+            "nota": "여덟 se pronuncia yeodeol: el batchim ㄼ suena l.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "일, 이, 삼, 사, 오",
+            "romanizacion": "il, i, sam, sa, o",
+            "traduccion": "Uno, dos, tres, cuatro, cinco (sino-coreanos)",
+            "nota": "Los sino-coreanos se usan para minutos, dinero, fechas y números grandes.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "육, 칠, 팔, 구, 십",
+            "romanizacion": "yuk, chil, pal, gu, sip",
+            "traduccion": "Seis, siete, ocho, nueve, diez (sino-coreanos)",
+            "nota": "Se combinan: 십일 es once y 이십 es veinte.",
+            "formalidad": "formal"
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "열한, 열두, 이십, 삼십",
+            "romanizacion": "yeolhan, yeoldu, isip, samsip",
+            "traduccion": "Once, doce, veinte, treinta",
+            "nota": "En aislado se dice 열하나 y 열둘; antes de 시 o de un contador se usan 열한 y 열두. Las decenas sino-coreanas sirven para minutos y precios.",
+            "formalidad": "formal"
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "다섯이에요.",
+            "romanizacion": "daseosieyo.",
+            "opciones": ["Es cinco.", "Es seis.", "Es diez."],
+            "indiceCorrecto": 0,
+            "explicacion": "다섯 es el número nativo cinco."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "이십",
+            "romanizacion": "isip",
+            "opciones": ["Veinte", "Doce", "Dos"],
+            "indiceCorrecto": 0,
+            "explicacion": "이 es dos y 십 es diez: 이십 es veinte."
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "하나",
+                "romanizacion": "hana",
+                "espanol": "uno (nativo)"
+              },
+              {
+                "id": "p2",
+                "coreano": "둘",
+                "romanizacion": "dul",
+                "espanol": "dos (nativo)"
+              },
+              {
+                "id": "p3",
+                "coreano": "일",
+                "romanizacion": "il",
+                "espanol": "uno (sino-coreano)"
+              },
+              {
+                "id": "p4",
+                "coreano": "이",
+                "romanizacion": "i",
+                "espanol": "dos (sino-coreano)"
+              }
+            ],
+            "explicacion": "Los dos sistemas pueden expresar la misma cantidad; el contexto decide cuál se usa."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "Escribe el número nativo cinco.",
+            "coreano": "다섯",
+            "romanizacion": "daseot",
+            "pista": "Empieza con ㄷ y termina con ㅅ.",
+            "explicacion": "다섯 es cinco en el sistema nativo."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "학생 ___ 명이 있어요.",
+            "traduccion": "Hay tres estudiantes.",
+            "respuesta": "세",
+            "alternativas": ["세", "삼", "셋"],
+            "explicacion": "Antes de un contador, 셋 cambia a 세."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "일, 이, 삼, 사.",
+            "romanizacion": "il, i, sam, sa.",
+            "traduccion": "Uno, dos, tres, cuatro (sino-coreanos)."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "하나, 둘, 셋, 넷, 다섯.",
+            "romanizacion": "hana, dul, set, net, daseot.",
+            "traduccion": "Uno, dos, tres, cuatro, cinco (nativos)."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "conversacion",
+          "formality": "formal",
+          "payload": {
+            "tema": "Tu número favorito",
+            "situacion": "Hablas con una amiga sobre números y dices cuál te gusta.",
+            "apertura": {
+              "coreano": "좋아하는 숫자가 뭐예요?",
+              "romanizacion": "joahaneun sujaga mwoyeyo?",
+              "traduccion": "¿Qué número te gusta?"
+            },
+            "minimoIntercambios": 3
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba los dos sistemas de números.",
+            "preguntas": [
+              {
+                "id": "n1",
+                "enunciado": "¿Qué significa 다섯?",
+                "tipo": "elegir",
+                "opciones": ["Cinco", "Siete", "Diez"],
+                "indiceCorrecto": 0,
+                "respuesta": "Cinco",
+                "explicacion": "다섯 es cinco."
+              },
+              {
+                "id": "n2",
+                "enunciado": "¿Qué significa 십?",
+                "tipo": "elegir",
+                "opciones": ["Diez", "Dos", "Seis"],
+                "indiceCorrecto": 0,
+                "respuesta": "Diez",
+                "explicacion": "십 es diez."
+              },
+              {
+                "id": "n3",
+                "enunciado": "Escribe \"tres\" con el número nativo.",
+                "tipo": "escribir",
+                "respuesta": "셋",
+                "explicacion": "셋 es tres en el sistema nativo."
+              },
+              {
+                "id": "n4",
+                "enunciado": "Escribe \"siete\" con el número sino-coreano.",
+                "tipo": "escribir",
+                "respuesta": "칠",
+                "explicacion": "칠 es siete en el sistema sino-coreano."
+              },
+              {
+                "id": "n5",
+                "enunciado": "¿Cuál par es correcto?",
+                "tipo": "elegir",
+                "opciones": ["하나 = uno nativo", "일 = uno nativo", "하나 = uno sino-coreano"],
+                "indiceCorrecto": 0,
+                "respuesta": "하나 = uno nativo",
+                "explicacion": "하나 es nativo; 일 es sino-coreano."
+              },
+              {
+                "id": "n6",
+                "enunciado": "Completa: 학생 ___ 명이 있어요.",
+                "tipo": "escribir",
+                "respuesta": "세",
+                "explicacion": "Antes de 명, 셋 cambia a 세."
+              }
+            ]
+          },
+          "orden": 14
+        }
+      ]
+    },
+    {
+      "slug": "tiempo-1",
+      "titulo": "Qué hora es",
+      "dificultad": 2,
+      "orden": 2,
+      "tipo": "estandar",
       "intencion": "fluidez",
-      "duracionMinutos": 6,
+      "duracionMinutos": 7,
       "reglaSlug": "hora-si-bun",
       "ejercicios": [
         {
@@ -31,7 +271,7 @@
             "coreano": "두 시예요.",
             "romanizacion": "du siyeyo.",
             "traduccion": "Son las dos.",
-            "nota": "La hora 2 usa el número nativo 두.",
+            "nota": "La hora usa números nativos: 두 시.",
             "formalidad": "formal"
           },
           "orden": 2
@@ -52,13 +292,25 @@
           "tipo": "presentacion",
           "formality": "formal",
           "payload": {
+            "coreano": "세 시 삼십 분이에요.",
+            "romanizacion": "se si samsip bunieyo.",
+            "traduccion": "Son las tres y treinta.",
+            "nota": "Los minutos usan números sino-coreanos: 삼십 분.",
+            "formalidad": "formal"
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
             "coreano": "아홉 시에 만나요.",
             "romanizacion": "ahop sie mannayo.",
             "traduccion": "Nos vemos a las nueve.",
             "nota": "에 marca el momento.",
             "formalidad": "formal"
           },
-          "orden": 4
+          "orden": 5
         },
         {
           "tipo": "escuchar-elegir",
@@ -68,7 +320,7 @@
             "indiceCorrecto": 0,
             "explicacion": "몇 시 pregunta la hora."
           },
-          "orden": 5
+          "orden": 6
         },
         {
           "tipo": "leer-elegir",
@@ -78,7 +330,7 @@
             "indiceCorrecto": 0,
             "explicacion": "반 significa media."
           },
-          "orden": 6
+          "orden": 7
         },
         {
           "tipo": "emparejar",
@@ -104,7 +356,7 @@
               }
             ]
           },
-          "orden": 7
+          "orden": 8
         },
         {
           "tipo": "escribir-coreano",
@@ -114,7 +366,7 @@
             "romanizacion": "du siyeyo.",
             "pista": "Usa el número nativo 두."
           },
-          "orden": 8
+          "orden": 9
         },
         {
           "tipo": "completar-hueco",
@@ -124,7 +376,7 @@
             "respuesta": "시예요",
             "explicacion": "시예요 pregunta la hora."
           },
-          "orden": 9
+          "orden": 10
         },
         {
           "tipo": "dictado",
@@ -133,7 +385,7 @@
             "romanizacion": "ahop sie mannayo.",
             "traduccion": "Nos vemos a las nueve."
           },
-          "orden": 10
+          "orden": 11
         },
         {
           "tipo": "conversacion",
@@ -148,7 +400,7 @@
             },
             "minimoIntercambios": 3
           },
-          "orden": 11
+          "orden": 12
         },
         {
           "tipo": "test-mixto",
@@ -199,11 +451,20 @@
                 "opciones": ["시간이 있어요?", "몇 시예요?", "세 시 반이에요."],
                 "indiceCorrecto": 0,
                 "respuesta": "시간이 있어요?",
-                "explicacion": "Recicla la lección anterior."
+                "explicacion": "Recicla la Unidad 3."
+              },
+              {
+                "id": "h7",
+                "enunciado": "¿Qué sistema se usa para los minutos?",
+                "tipo": "elegir",
+                "opciones": ["Sino-coreano", "Nativo", "El mismo de la hora"],
+                "indiceCorrecto": 0,
+                "respuesta": "Sino-coreano",
+                "explicacion": "Las horas usan nativos y los minutos sino-coreanos."
               }
             ]
           },
-          "orden": 12
+          "orden": 13
         }
       ]
     },
@@ -211,10 +472,10 @@
       "slug": "tiempo-2",
       "titulo": "El clima",
       "dificultad": 2,
-      "orden": 2,
+      "orden": 3,
       "tipo": "estandar",
       "intencion": "fluidez",
-      "duracionMinutos": 6,
+      "duracionMinutos": 8,
       "reglaSlug": "adjetivos-b-irregular",
       "ejercicios": [
         {
@@ -266,6 +527,40 @@
           "orden": 4
         },
         {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "오늘은 무슨 요일이에요?",
+            "romanizacion": "oneureun museun yoirieyo?",
+            "traduccion": "¿Qué día es hoy?",
+            "nota": "요일 es día de la semana.",
+            "formalidad": "formal"
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "오늘은 월요일이에요.",
+            "romanizacion": "oneureun woryoirieyo.",
+            "traduccion": "Hoy es lunes.",
+            "nota": "Los días terminan en 요일: 월요일, 화요일, 수요일, 목요일, 금요일, 토요일, 일요일.",
+            "formalidad": "formal"
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "오늘은 무슨 요일이에요?",
+            "opciones": ["¿Qué día es hoy?", "¿Qué hora es?", "¿Cómo está el clima?"],
+            "indiceCorrecto": 0,
+            "explicacion": "무슨 요일 pregunta el día de la semana."
+          },
+          "orden": 7
+        },
+        {
           "tipo": "escuchar-elegir",
           "payload": {
             "coreano": "날씨가 더워요.",
@@ -273,7 +568,7 @@
             "indiceCorrecto": 0,
             "explicacion": "더워요 describe el clima caluroso."
           },
-          "orden": 5
+          "orden": 8
         },
         {
           "tipo": "leer-elegir",
@@ -283,7 +578,7 @@
             "indiceCorrecto": 0,
             "explicacion": "추워요 describe el clima frío."
           },
-          "orden": 6
+          "orden": 9
         },
         {
           "tipo": "emparejar",
@@ -309,7 +604,7 @@
               }
             ]
           },
-          "orden": 7
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
@@ -319,7 +614,7 @@
             "romanizacion": "nalssiga deowoyo.",
             "pista": "Usa 날씨가 y 더워요."
           },
-          "orden": 8
+          "orden": 11
         },
         {
           "tipo": "completar-hueco",
@@ -329,7 +624,7 @@
             "respuesta": "와요",
             "explicacion": "오다 es venir y 와요, llover."
           },
-          "orden": 9
+          "orden": 12
         },
         {
           "tipo": "pronunciar",
@@ -338,7 +633,7 @@
             "romanizacion": "oneureun chuwoyo.",
             "traduccion": "Hoy hace frío."
           },
-          "orden": 10
+          "orden": 13
         },
         {
           "tipo": "conversacion",
@@ -353,7 +648,7 @@
             },
             "minimoIntercambios": 3
           },
-          "orden": 11
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
@@ -405,10 +700,18 @@
                 "indiceCorrecto": 0,
                 "respuesta": "지금 몇 시예요?",
                 "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "t7",
+                "enunciado": "¿Qué significa 오늘은 월요일이에요?",
+                "tipo": "elegir",
+                "opciones": ["Hoy es lunes.", "Hoy es martes.", "Hoy hace frío."],
+                "indiceCorrecto": 0,
+                "respuesta": "Hoy es lunes."
               }
             ]
           },
-          "orden": 12
+          "orden": 15
         }
       ]
     },
@@ -416,7 +719,7 @@
       "slug": "tiempo-y-clima-prueba",
       "titulo": "Prueba de la unidad: Hora y clima",
       "dificultad": 2,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,
@@ -454,7 +757,7 @@
                 "tipo": "elegir",
                 "opciones": ["시간이 있어요?", "몇 시예요?", "세 시 반이에요."],
                 "respuesta": "시간이 있어요?",
-                "explicacion": "Recicla la lección anterior."
+                "explicacion": "Recicla la Unidad 3."
               },
               {
                 "id": "q5",

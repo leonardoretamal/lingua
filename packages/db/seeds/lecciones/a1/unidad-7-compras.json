@@ -9,7 +9,7 @@
       "orden": 1,
       "tipo": "estandar",
       "intencion": "fluidez",
-      "duracionMinutos": 6,
+      "duracionMinutos": 8,
       "reglaSlug": "contadores-unidad",
       "ejercicios": [
         {
@@ -61,6 +61,52 @@
           "orden": 4
         },
         {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "오천 원이에요.",
+            "romanizacion": "ocheon wonieyo.",
+            "traduccion": "Son cinco mil wones.",
+            "nota": "천 es mil. Los precios usan números sino-coreanos.",
+            "formalidad": "formal"
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "만 원이에요.",
+            "romanizacion": "man wonieyo.",
+            "traduccion": "Son diez mil wones.",
+            "nota": "만 es diez mil.",
+            "formalidad": "formal"
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "얼마예요?",
+            "romanizacion": "eolmayeyo?",
+            "opciones": ["¿Cuánto cuesta?", "¿Acepta tarjeta?", "Es caro."],
+            "indiceCorrecto": 0,
+            "explicacion": "Recicla la pregunta de la Unidad 1."
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "이거 ___ 원이에요.",
+            "traduccion": "Esto cuesta cinco mil wones.",
+            "respuesta": "오천",
+            "alternativas": ["오천", "오백", "오십"],
+            "explicacion": "오 es cinco y 천 es mil: 오천."
+          },
+          "orden": 8
+        },
+        {
           "tipo": "escuchar-elegir",
           "payload": {
             "coreano": "사과 두 개 주세요.",
@@ -68,7 +114,7 @@
             "indiceCorrecto": 0,
             "explicacion": "사과 es manzana y 개, el contador."
           },
-          "orden": 5
+          "orden": 9
         },
         {
           "tipo": "leer-elegir",
@@ -78,7 +124,7 @@
             "indiceCorrecto": 0,
             "explicacion": "명 cuenta personas."
           },
-          "orden": 6
+          "orden": 10
         },
         {
           "tipo": "emparejar",
@@ -104,7 +150,7 @@
               }
             ]
           },
-          "orden": 7
+          "orden": 11
         },
         {
           "tipo": "escribir-coreano",
@@ -114,7 +160,7 @@
             "romanizacion": "keopi han jan juseyo.",
             "pista": "Usa 한 잔."
           },
-          "orden": 8
+          "orden": 12
         },
         {
           "tipo": "construir-oracion",
@@ -126,7 +172,7 @@
             "oracionCorrecta": "커피 두 잔 주세요.",
             "explicacion": "El contador va después del número."
           },
-          "orden": 9
+          "orden": 13
         },
         {
           "tipo": "pronunciar",
@@ -135,7 +181,7 @@
             "romanizacion": "sagwa du gae juseyo.",
             "traduccion": "Deme dos manzanas."
           },
-          "orden": 10
+          "orden": 14
         },
         {
           "tipo": "conversacion",
@@ -150,7 +196,7 @@
             },
             "minimoIntercambios": 3
           },
-          "orden": 11
+          "orden": 15
         },
         {
           "tipo": "test-mixto",
@@ -205,11 +251,24 @@
                 "opciones": ["요리하는 것을 좋아해요.", "커피를 좋아해요.", "운동을 싫어해요."],
                 "indiceCorrecto": 0,
                 "respuesta": "요리하는 것을 좋아해요.",
-                "explicacion": "Recicla la lección anterior."
+                "explicacion": "Recicla la Unidad 6."
+              },
+              {
+                "id": "c7",
+                "enunciado": "¿Qué significa 오천 원이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Son cinco mil wones.",
+                  "Son diez mil wones.",
+                  "Son quinientos wones."
+                ],
+                "indiceCorrecto": 0,
+                "respuesta": "Son cinco mil wones.",
+                "explicacion": "오천 es cinco mil."
               }
             ]
           },
-          "orden": 12
+          "orden": 16
         }
       ]
     },

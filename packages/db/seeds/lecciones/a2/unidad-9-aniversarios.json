@@ -20,7 +20,7 @@
             "coreano": "한국어를 배운 지 일 년 됐어요.",
             "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo.",
             "traduccion": "Hace un año que aprendo coreano.",
-            "nota": "배우다 en pasado + 지.",
+            "nota": "배우다 en pasado + 지. 일 년 es un año con número sino-coreano; 두 달 es dos meses con número nativo.",
             "formalidad": "informal"
           }
         },
@@ -257,7 +257,7 @@
       "orden": 2,
       "tipo": "estandar",
       "intencion": "produccion",
-      "duracionMinutos": 7,
+      "duracionMinutos": 8,
       "reglaSlug": "a2-celebrar-chukhahada",
       "ejercicios": [
         {
@@ -312,6 +312,30 @@
           "orden": 5,
           "formality": "informal",
           "payload": {
+            "coreano": "생일이 언제예요?",
+            "romanizacion": "saengiri eonjeyeyo?",
+            "traduccion": "¿Cuándo es tu cumpleaños?",
+            "nota": "언제 es cuándo.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 6,
+          "formality": "informal",
+          "payload": {
+            "coreano": "제 생일은 시월 십일이에요.",
+            "romanizacion": "je saengireun siwol sibirieyo.",
+            "traduccion": "Mi cumpleaños es el 10 de octubre.",
+            "nota": "Los meses usan sino-coreanos; octubre es 시월, no 십월.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 7,
+          "formality": "informal",
+          "payload": {
             "coreano": "정말 잘됐어요!",
             "romanizacion": "jeongmal jal dwaesseoyo!",
             "traduccion": "¡Qué bien!",
@@ -321,7 +345,7 @@
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
+          "orden": 8,
           "formality": "formal",
           "payload": {
             "coreano": "합격을 축하해요.",
@@ -336,7 +360,7 @@
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
+          "orden": 9,
           "formality": "formal",
           "payload": {
             "pares": [
@@ -364,7 +388,7 @@
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 8,
+          "orden": 10,
           "formality": "formal",
           "payload": {
             "espanol": "¡Feliz cumpleaños!",
@@ -376,7 +400,7 @@
         },
         {
           "tipo": "completar-hueco",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
             "oracionConHueco": "합격을 ___.",
@@ -387,7 +411,7 @@
         },
         {
           "tipo": "construir-oracion",
-          "orden": 10,
+          "orden": 12,
           "formality": "formal",
           "payload": {
             "reglaNombre": "Felicitar: 축하하다 y 축하 표현",
@@ -400,7 +424,7 @@
         },
         {
           "tipo": "pronunciar",
-          "orden": 11,
+          "orden": 13,
           "formality": "formal",
           "payload": {
             "coreano": "생일 축하해요!",
@@ -410,7 +434,7 @@
         },
         {
           "tipo": "dictado",
-          "orden": 12,
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "coreano": "합격을 축하해요.",
@@ -420,7 +444,7 @@
         },
         {
           "tipo": "lectura",
-          "orden": 13,
+          "orden": 15,
           "formality": "formal",
           "payload": {
             "titulo": "Una fiesta sorpresa",
@@ -446,7 +470,7 @@
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "orden": 16,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Felicitar: 축하하다 y 축하 표현 y recicla lo aprendido en la unidad.",
@@ -508,6 +532,18 @@
                 ],
                 "respuesta": "Hace un año que aprendo coreano.",
                 "explicacion": "-(으)ㄴ지 marca el tiempo transcurrido."
+              },
+              {
+                "id": "a7",
+                "enunciado": "¿Qué significa 제 생일은 시월 십일이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mi cumpleaños es el 10 de octubre.",
+                  "Mi cumpleaños es en septiembre.",
+                  "Hoy es mi cumpleaños."
+                ],
+                "respuesta": "Mi cumpleaños es el 10 de octubre.",
+                "explicacion": "시월 es octubre y 십일 es el día diez."
               }
             ]
           }

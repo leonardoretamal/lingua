@@ -1,0 +1,74 @@
+{
+  "cursoSlug": "coreano-a1",
+  "unidadSlug": "fin-de-semana",
+  "lecciones": [
+    {
+      "slug": "a1-gramatica-sugerencia-eulkkayo",
+      "titulo": "Gramática: proponer algo",
+      "dificultad": 2,
+      "orden": 3,
+      "tipo": "gramatica",
+      "intencion": "gramatica",
+      "duracionMinutos": 3,
+      "reglaSlug": "sugerencia-eulkkayo",
+      "ejercicios": [
+        {
+          "tipo": "gramatica",
+          "orden": 1,
+          "payload": {
+            "reglaNombre": "Proponer algo: -(으)ㄹ까요?",
+            "reglaFormula": "verbo sin -다 + -(으)ㄹ까요? = ¿hacemos...?",
+            "ensenanza": {
+              "explicacion": "Se usa para proponer una acción juntos o preguntar la opinión de otra persona.",
+              "ejemplos": [
+                {
+                  "coreano": "같이 갈까요?",
+                  "romanizacion": "gachi galkkayo?",
+                  "traduccion": "¿Vamos juntos?"
+                },
+                {
+                  "coreano": "뭐 먹을까요?",
+                  "romanizacion": "mwo meogeulkkayo?",
+                  "traduccion": "¿Qué comemos?"
+                },
+                {
+                  "coreano": "내일 만날까요?",
+                  "romanizacion": "naeil mannalkkayo?",
+                  "traduccion": "¿Nos vemos mañana?"
+                }
+              ],
+              "nota": "Con consonante se usa -을까요? y con vocal -ㄹ까요?."
+            },
+            "preguntas": [
+              {
+                "id": "g1",
+                "enunciado": "¿Qué significa 같이 갈까요?",
+                "opciones": ["¿Vamos juntos?", "Ya fuimos.", "No puedo ir."],
+                "indiceCorrecto": 0,
+                "explicacion": "갈까요 propone ir y 같이 significa juntos."
+              },
+              {
+                "id": "g2",
+                "enunciado": "Completa: 뭐 ___?",
+                "opciones": ["먹을까요", "먹었어요", "먹고 있어요"],
+                "indiceCorrecto": 0,
+                "explicacion": "먹다 termina en consonante, así que toma -을까요."
+              },
+              {
+                "id": "g3",
+                "enunciado": "¿Para qué se usa -(으)ㄹ까요?",
+                "opciones": [
+                  "Para proponer o preguntar la opinión.",
+                  "Para narrar el pasado.",
+                  "Para negar."
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "La terminación invita a hacer algo juntos o pide una opinión."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

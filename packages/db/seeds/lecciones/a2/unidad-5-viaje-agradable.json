@@ -419,8 +419,34 @@
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "lectura",
           "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un viaje a Jeju",
+            "texto": "작년에 제주도에 여행을 갔어요. 바다를 보고 맛있는 음식을 먹었어요. 저는 제주도에 두 번 가 본 적이 있어요. 다음에도 또 가고 싶어요.",
+            "traduccion": "El año pasado viajé a Jeju. Vi el mar y comí comida rica. He ido a Jeju dos veces. La próxima vez quiero volver.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Adónde viajó el año pasado?",
+                "opciones": ["A Jeju", "A Busan", "A Seúl"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 제주도에 여행을 갔어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cuántas veces ha ido a Jeju?",
+                "opciones": ["Dos veces", "Una vez", "Nunca"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 두 번 가 본 적이 있어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Experiencia: -(으)ㄴ 적이 있다 y recicla lo aprendido en la unidad.",

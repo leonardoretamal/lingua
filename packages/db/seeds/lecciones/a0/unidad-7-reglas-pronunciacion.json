@@ -453,8 +453,17 @@
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "pronunciar",
           "orden": 10,
+          "payload": {
+            "coreano": "학교",
+            "romanizacion": "hakgyo",
+            "traduccion": "escuela"
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 11,
           "payload": {
             "instrucciones": "Practica las reglas en palabras reales.",
             "preguntas": [

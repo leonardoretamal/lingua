@@ -4,9 +4,11 @@
 import { resumir } from '../apoyo.mjs'
 
 import './chat-llamada.test.mjs'
+import './contenido-numeros.test.mjs'
 import './correccion.test.mjs'
 import './diario.test.mjs'
 import './errores-texto.test.mjs'
+import './numeros.test.mjs'
 import './preferencias-push.test.mjs'
 import './progreso.test.mjs'
 import './reto.test.mjs'

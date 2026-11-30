@@ -252,6 +252,30 @@
                 "enunciado": "Escribe \"Es coreano, ¿verdad?\" en coreano",
                 "tipo": "escribir",
                 "respuesta": "한국 사람이지요?"
+              },
+              {
+                "id": "b4p9",
+                "enunciado": "¿Qué significa 제 생일은 시월 십일이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mi cumpleaños es el 10 de octubre.",
+                  "Mi cumpleaños es en septiembre.",
+                  "Hoy es mi cumpleaños."
+                ],
+                "respuesta": "Mi cumpleaños es el 10 de octubre.",
+                "explicacion": "시월 es octubre y 십일 es el día diez."
+              },
+              {
+                "id": "b4p10",
+                "enunciado": "¿Qué significa 오천 원이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Son cinco mil wones.",
+                  "Son diez mil wones.",
+                  "Son quinientos wones."
+                ],
+                "respuesta": "Son cinco mil wones.",
+                "explicacion": "오천 es cinco mil."
               }
             ]
           }

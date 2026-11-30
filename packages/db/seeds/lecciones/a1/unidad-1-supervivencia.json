@@ -9,7 +9,7 @@
       "orden": 1,
       "tipo": "estandar",
       "intencion": "fluidez",
-      "duracionMinutos": 6,
+      "duracionMinutos": 7,
       "reglaSlug": "terminacion-cortes-yo",
       "ejercicios": [
         {
@@ -61,6 +61,33 @@
           "orden": 4
         },
         {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "메뉴 주세요.",
+            "romanizacion": "menyu juseyo.",
+            "traduccion": "El menú, por favor.",
+            "nota": "En un restaurante se pide el menú con 주세요.",
+            "formalidad": "formal"
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "conversacion",
+          "formality": "formal",
+          "payload": {
+            "tema": "Pedir en un restaurante",
+            "situacion": "Estás en un restaurante y pides el menú.",
+            "apertura": {
+              "coreano": "뭐 드릴까요?",
+              "romanizacion": "mwo deurilkkayo?",
+              "traduccion": "¿Qué le sirvo?"
+            },
+            "minimoIntercambios": 3
+          },
+          "orden": 6
+        },
+        {
           "tipo": "escuchar-elegir",
           "payload": {
             "coreano": "도와주세요.",
@@ -68,7 +95,7 @@
             "indiceCorrecto": 0,
             "explicacion": "도와주세요 es una petición de ayuda."
           },
-          "orden": 5
+          "orden": 7
         },
         {
           "tipo": "leer-elegir",
@@ -78,7 +105,7 @@
             "indiceCorrecto": 0,
             "explicacion": "이해 significa comprensión y 돼요, funcionar."
           },
-          "orden": 6
+          "orden": 8
         },
         {
           "tipo": "emparejar",
@@ -104,7 +131,7 @@
               }
             ]
           },
-          "orden": 7
+          "orden": 9
         },
         {
           "tipo": "escribir-coreano",
@@ -115,7 +142,7 @@
             "pista": "Empieza con 이해가 y usa 안.",
             "explicacion": "안 se coloca justo antes del verbo."
           },
-          "orden": 8
+          "orden": 10
         },
         {
           "tipo": "completar-hueco",
@@ -125,7 +152,7 @@
             "respuesta": "어디예요",
             "explicacion": "어디예요 pregunta por el lugar."
           },
-          "orden": 9
+          "orden": 11
         },
         {
           "tipo": "pronunciar",
@@ -134,7 +161,7 @@
             "romanizacion": "dowajuseyo.",
             "traduccion": "Ayúdeme, por favor."
           },
-          "orden": 10
+          "orden": 12
         },
         {
           "tipo": "conversacion",
@@ -149,7 +176,7 @@
             },
             "minimoIntercambios": 3
           },
-          "orden": 11
+          "orden": 13
         },
         {
           "tipo": "test-mixto",
@@ -199,10 +226,18 @@
                 "tipo": "escribir",
                 "respuesta": "물이에요",
                 "explicacion": "Recicla el contenido de A0."
+              },
+              {
+                "id": "v7",
+                "enunciado": "¿Qué dices para pedir el menú?",
+                "tipo": "elegir",
+                "opciones": ["메뉴 주세요.", "물이 있어요.", "얼마예요?"],
+                "indiceCorrecto": 0,
+                "respuesta": "메뉴 주세요."
               }
             ]
           },
-          "orden": 12
+          "orden": 14
         }
       ]
     },

@@ -394,8 +394,34 @@
           }
         },
         {
-          "tipo": "test-mixto",
+          "tipo": "lectura",
           "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una clase nueva",
+            "texto": "안녕하세요? 제 이름은 수진이에요. 저는 회사원이에요. 주말에는 책을 읽거나 영화를 봐요. 오늘은 새 수업에 처음 왔어요.",
+            "traduccion": "Hola, me llamo Sujin. Soy empleada. Los fines de semana leo un libro o veo una película. Hoy vine por primera vez a una clase nueva.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo se llama?",
+                "opciones": ["Sujin", "Minsu", "Jinhee"],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 제 이름은 수진이에요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hace los fines de semana?",
+                "opciones": ["Lee o ve películas", "Trabaja", "Viaja"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 책을 읽거나 영화를 봐요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Dar opciones: -거나 y (이)나 y recicla lo aprendido en la unidad.",

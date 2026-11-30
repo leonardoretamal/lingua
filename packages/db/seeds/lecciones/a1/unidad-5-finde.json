@@ -9,7 +9,7 @@
       "orden": 1,
       "tipo": "estandar",
       "intencion": "fluidez",
-      "duracionMinutos": 6,
+      "duracionMinutos": 7,
       "reglaSlug": "pasado-asseo-eosseo",
       "ejercicios": [
         {
@@ -151,6 +151,32 @@
           "orden": 11
         },
         {
+          "tipo": "lectura",
+          "formality": "formal",
+          "payload": {
+            "titulo": "Mi sábado",
+            "texto": "토요일에 친구를 만났어요. 우리는 영화를 봤어요. 저녁에는 같이 밥을 먹었어요.",
+            "traduccion": "El sábado me encontré con un amigo. Vimos una película. Por la noche comimos juntos.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué hizo la persona el sábado?",
+                "opciones": ["Se encontró con un amigo.", "Trabajó.", "Viajó a Busan."],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 친구를 만났어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué vieron?",
+                "opciones": ["Una película.", "Un partido.", "Una exposición."],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 영화를 봤어요."
+              }
+            ]
+          },
+          "orden": 12
+        },
+        {
           "tipo": "test-mixto",
           "formality": "formal",
           "payload": {
@@ -204,7 +230,7 @@
               }
             ]
           },
-          "orden": 12
+          "orden": 13
         }
       ]
     },
@@ -417,7 +443,7 @@
       "slug": "fin-de-semana-prueba",
       "titulo": "Prueba de la unidad: El fin de semana",
       "dificultad": 2,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,
