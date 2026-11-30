@@ -355,10 +355,12 @@ export async function enviarReto(
     entrada: { nivel, formato, regla: regla.name, oraciones },
     resumen: { regla: regla.name, formato, oraciones: oraciones.length },
     validar: (valorBruto) => esquemaResultadoRetoIa.parse(valorBruto),
-    // Este endpoint usa salida JSON libre con normalizador, asi que NVIDIA
-    // queda fuera y se da mas margen a los proveedores que responden bien.
-    proveedores: ['gemini', 'groq', 'ling'],
+    // El reto no bloquea la interfaz: NVIDIA va primero con razonamiento alto
+    // y un margen mayor que el resto de proveedores.
+    proveedores: ['nvidia', 'gemini', 'groq', 'ling'],
+    razonamiento: 'alto',
     timeoutMs: 15000,
+    timeoutPorProveedor: { nvidia: 25000 },
     ejecutar: (modelo, signal) =>
       generarReto(
         modelo,
