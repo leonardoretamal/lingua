@@ -220,7 +220,7 @@
       "orden": 2,
       "tipo": "estandar",
       "intencion": "fluidez",
-      "duracionMinutos": 6,
+      "duracionMinutos": 8,
       "reglaSlug": "copula-ieyo-yeyo",
       "ejercicios": [
         {
@@ -272,6 +272,63 @@
           "orden": 4
         },
         {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "우리 가족은 서울에 살아요.",
+            "romanizacion": "uri gajogeun seoure sarayo.",
+            "traduccion": "Mi familia vive en Seúl.",
+            "nota": "가족 es familia.",
+            "formalidad": "formal"
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "어머니, 아버지, 언니, 오빠",
+            "romanizacion": "eomeoni, abeoji, eonni, oppa",
+            "traduccion": "Madre, padre, hermana mayor y hermano mayor (desde una mujer)",
+            "nota": "Una mujer dice 언니 y 오빠; un hombre dice 누나 y 형.",
+            "formalidad": "formal"
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "어머니",
+                "romanizacion": "eomeoni",
+                "espanol": "Madre"
+              },
+              {
+                "id": "p2",
+                "coreano": "아버지",
+                "romanizacion": "abeoji",
+                "espanol": "Padre"
+              },
+              {
+                "id": "p3",
+                "coreano": "언니",
+                "romanizacion": "eonni",
+                "espanol": "Hermana mayor"
+              },
+              {
+                "id": "p4",
+                "coreano": "오빠",
+                "romanizacion": "oppa",
+                "espanol": "Hermano mayor"
+              }
+            ],
+            "explicacion": "Los términos de familia cambian según quién habla."
+          },
+          "orden": 7
+        },
+        {
           "tipo": "escuchar-elegir",
           "payload": {
             "coreano": "이름이 뭐예요?",
@@ -279,7 +336,7 @@
             "indiceCorrecto": 0,
             "explicacion": "이름 es nombre."
           },
-          "orden": 5
+          "orden": 8
         },
         {
           "tipo": "leer-elegir",
@@ -289,7 +346,7 @@
             "indiceCorrecto": 0,
             "explicacion": "학생 es estudiante."
           },
-          "orden": 6
+          "orden": 9
         },
         {
           "tipo": "emparejar",
@@ -315,7 +372,7 @@
               }
             ]
           },
-          "orden": 7
+          "orden": 10
         },
         {
           "tipo": "escribir-coreano",
@@ -325,7 +382,7 @@
             "romanizacion": "jeoneun haksaengieyo.",
             "pista": "Usa 저는 y 학생."
           },
-          "orden": 8
+          "orden": 11
         },
         {
           "tipo": "completar-hueco",
@@ -335,7 +392,7 @@
             "respuesta": "레오예요",
             "explicacion": "Tras vocal se usa 예요."
           },
-          "orden": 9
+          "orden": 12
         },
         {
           "tipo": "pronunciar",
@@ -344,7 +401,7 @@
             "romanizacion": "jeoneun haksaengieyo.",
             "traduccion": "Soy estudiante."
           },
-          "orden": 10
+          "orden": 13
         },
         {
           "tipo": "conversacion",
@@ -359,7 +416,7 @@
             },
             "minimoIntercambios": 3
           },
-          "orden": 11
+          "orden": 14
         },
         {
           "tipo": "test-mixto",
@@ -411,10 +468,18 @@
                 "indiceCorrecto": 0,
                 "respuesta": "내일 봐요.",
                 "explicacion": "Recicla la lección anterior."
+              },
+              {
+                "id": "s7",
+                "enunciado": "¿Qué significa 어머니?",
+                "tipo": "elegir",
+                "opciones": ["Madre", "Padre", "Hermana mayor"],
+                "indiceCorrecto": 0,
+                "respuesta": "Madre"
               }
             ]
           },
-          "orden": 12
+          "orden": 15
         }
       ]
     },

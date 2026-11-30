@@ -81,6 +81,15 @@
                 "tipo": "escribir",
                 "respuesta": "오늘은 추워요.",
                 "explicacion": "Unidad 4: Hora y clima."
+              },
+              {
+                "id": "u23",
+                "enunciado": "¿Qué significa 다섯?",
+                "tipo": "elegir",
+                "opciones": ["Cinco", "Diez", "Dos"],
+                "indiceCorrecto": 0,
+                "respuesta": "Cinco",
+                "explicacion": "Unidad 4: Números nativos."
               }
             ]
           },
@@ -155,6 +164,19 @@
                 "tipo": "escribir",
                 "respuesta": "밥을 먹으러 가요.",
                 "explicacion": "Unidad 8: Cómo moverse."
+              },
+              {
+                "id": "u24",
+                "enunciado": "¿Qué significa 오천 원이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Son cinco mil wones.",
+                  "Son diez mil wones.",
+                  "Son quinientos wones."
+                ],
+                "indiceCorrecto": 0,
+                "respuesta": "Son cinco mil wones.",
+                "explicacion": "Unidad 7: De compras."
               }
             ]
           },
