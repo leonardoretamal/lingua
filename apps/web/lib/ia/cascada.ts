@@ -1,14 +1,21 @@
+import type { BaseDeDatos } from '@lingua/db'
 import type { MetadataProveedorIa, ProveedorIA } from '@lingua/types'
 import { NoObjectGeneratedError, type LanguageModel } from 'ai'
+import { and, count, eq, gte } from 'drizzle-orm'
 
 import { obtenerBaseDeDatos } from '../base-de-datos'
 import { registrar } from '../registro'
 import { crearClaveCache, guardarCacheIa, leerCacheIa } from './cache'
 import { ErrorProveedoresIa } from './errores'
+import { PRESUPUESTO_TOTAL_MS, calcularCorteIntento, debeDescansarProveedor } from './limite'
 import { crearModeloIa, proveedoresDisponibles } from './proveedores'
 import { registrarLogIa } from './registro'
 
+export { calcularCorteIntento, debeDescansarProveedor } from './limite'
+
 export const TIMEOUT_PROVEEDOR_MS = 8000
+const VENTANA_CUOTA_PROVEEDOR_MS = 60_000
+const TOPE_NVIDIA_POR_MINUTO = 35
 
 export interface OpcionesCascada<T> {
   endpoint: string
@@ -29,6 +36,8 @@ export interface OpcionesCascada<T> {
   // Por tarea: apagado para conversacion y correccion en linea, alto para las
   // tareas que toleran pensar mas. Sin la opcion se mantiene apagado.
   razonamiento?: 'apagado' | 'alto'
+  // Tope total de la peticion, compartido por todos los intentos.
+  presupuestoMs?: number
 }
 
 export interface ResultadoCascada<T> {
@@ -141,12 +150,11 @@ function recuperarDeTextoCrudo<T>(opciones: OpcionesCascada<T>, excepcion: unkno
 async function intentarProveedor<T>(
   opciones: OpcionesCascada<T>,
   proveedor: ProveedorIA,
+  corteMs: number,
 ): Promise<IntentoProveedor<T>> {
   try {
     const modelo = crearModeloIa(proveedor, { razonamiento: opciones.razonamiento })
-    const timeoutProveedor =
-      opciones.timeoutPorProveedor?.[proveedor] ?? opciones.timeoutMs ?? TIMEOUT_PROVEEDOR_MS
-    const bruto = await opciones.ejecutar(modelo, AbortSignal.timeout(timeoutProveedor))
+    const bruto = await opciones.ejecutar(modelo, AbortSignal.timeout(corteMs))
     return { ok: true, valor: opciones.validar(normalizarBruto(opciones.normalizar, bruto)) }
   } catch (excepcion) {
     const recuperado = recuperarDeTextoCrudo(opciones, excepcion)
@@ -157,6 +165,68 @@ async function intentarProveedor<T>(
 
     return { ok: false, excepcion }
   }
+}
+
+// La cuota de NVIDIA es por cuenta, no por persona: dos usuarios concurrentes
+// consumen el mismo cupo, asi que se cuenta por proveedor y sin filtrar usuario.
+async function nvidiaDebeDescansar(
+  baseDeDatos: BaseDeDatos,
+  traceId: string,
+  endpoint: string,
+): Promise<boolean> {
+  const desde = new Date(Date.now() - VENTANA_CUOTA_PROVEEDOR_MS)
+
+  try {
+    // Import diferido: el arnés de pruebas de Node no resuelve el paquete como
+    // directorio, y la cuota solo se consulta en el servidor.
+    const { aiLogs } = await import('@lingua/db')
+    const [fila] = await baseDeDatos
+      .select({ total: count() })
+      .from(aiLogs)
+      .where(and(eq(aiLogs.provider, 'nvidia'), gte(aiLogs.createdAt, desde)))
+
+    return debeDescansarProveedor(Number(fila?.total ?? 0), TOPE_NVIDIA_POR_MINUTO)
+  } catch (excepcion) {
+    registrar('info', {
+      evento: 'cuota_nvidia_no_disponible',
+      traceId,
+      datos: {
+        endpoint,
+        nombre: excepcion instanceof Error ? excepcion.name : 'desconocido',
+      },
+    })
+    return false
+  }
+}
+
+async function filtrarProveedoresPorCuota(
+  baseDeDatos: BaseDeDatos,
+  disponibles: ProveedorIA[],
+  traceId: string,
+  endpoint: string,
+): Promise<ProveedorIA[]> {
+  if (
+    !disponibles.includes('nvidia') ||
+    !(await nvidiaDebeDescansar(baseDeDatos, traceId, endpoint))
+  ) {
+    return disponibles
+  }
+
+  const restantes = disponibles.filter((proveedor) => proveedor !== 'nvidia')
+
+  // Sin otro proveedor configurado, se conserva la lista: fallar por la guarda
+  // de cupo seria peor que intentar el proveedor.
+  if (restantes.length === 0) {
+    return disponibles
+  }
+
+  registrar('info', {
+    evento: 'proveedor_ia_en_descanso',
+    traceId,
+    datos: { endpoint, proveedor: 'nvidia', motivo: 'cuota_por_minuto' },
+  })
+
+  return restantes
 }
 
 export async function ejecutarCascada<T>(
@@ -199,20 +269,46 @@ export async function ejecutarCascada<T>(
     }
   }
 
-  const disponibles = opciones.proveedores ?? proveedoresDisponibles()
+  const configurados = opciones.proveedores ?? proveedoresDisponibles()
 
-  if (disponibles.length === 0) {
+  if (configurados.length === 0) {
     throw new ErrorProveedoresIa('No hay proveedores de IA configurados')
   }
+
+  const disponibles = await filtrarProveedoresPorCuota(
+    baseDeDatos,
+    configurados,
+    traceId,
+    opciones.endpoint,
+  )
 
   const fallos: string[] = []
   const motivosBreves: string[] = []
   const inicioTotal = Date.now()
+  const limitePresupuesto = inicioTotal + (opciones.presupuestoMs ?? PRESUPUESTO_TOTAL_MS)
 
   for (const proveedor of disponibles) {
+    const corteProveedor =
+      opciones.timeoutPorProveedor?.[proveedor] ?? opciones.timeoutMs ?? TIMEOUT_PROVEEDOR_MS
+    const corte = calcularCorteIntento(limitePresupuesto - Date.now(), corteProveedor)
+
+    if (corte === null) {
+      if (fallos.length === 0) {
+        fallos.push('presupuesto: se agotó el tiempo total')
+        motivosBreves.push('presupuesto:tiempo')
+      }
+
+      registrar('info', {
+        evento: 'cascada_sin_presupuesto',
+        traceId,
+        datos: { endpoint: opciones.endpoint, proveedor },
+      })
+      break
+    }
+
     const esFallback = fallos.length > 0
     const inicio = Date.now()
-    const intento = await intentarProveedor(opciones, proveedor)
+    const intento = await intentarProveedor(opciones, proveedor, corte)
 
     if (!intento.ok) {
       const motivo = describirFallo(proveedor, intento.excepcion)

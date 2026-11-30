@@ -355,12 +355,10 @@ export async function enviarReto(
     entrada: { nivel, formato, regla: regla.name, oraciones },
     resumen: { regla: regla.name, formato, oraciones: oraciones.length },
     validar: (valorBruto) => esquemaResultadoRetoIa.parse(valorBruto),
-    // El reto no bloquea la interfaz: NVIDIA va primero con razonamiento alto
-    // y un margen mayor que el resto de proveedores.
+    // El reto se espera en pantalla: sin razonamiento alto y con el margen
+    // comun para no pasar de los 15 segundos.
     proveedores: ['nvidia', 'gemini', 'groq', 'ling'],
-    razonamiento: 'alto',
     timeoutMs: 15000,
-    timeoutPorProveedor: { nvidia: 25000 },
     ejecutar: (modelo, signal) =>
       generarReto(
         modelo,

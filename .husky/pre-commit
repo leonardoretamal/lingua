@@ -1,5 +1,17 @@
+#!/bin/sh
+
+set -e
+
 pnpm lint-staged
-pnpm typecheck
-pnpm lint
-pnpm format:check
+
+# Solo los paquetes afectados desde HEAD: el pre-push sigue revisando todo.
+pnpm exec turbo run typecheck --filter='...[HEAD]'
+pnpm exec turbo run lint --filter='...[HEAD]'
+
+archivos=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|tsx|js|jsx|mjs|cjs|json|md|css|yml|yaml)$' || true)
+
+if [ -n "$archivos" ]; then
+  printf '%s\n' "$archivos" | tr '\n' '\0' | xargs -0 pnpm exec prettier --check
+fi
+
 shellcheck --severity=warning bin/*
