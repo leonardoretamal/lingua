@@ -1,0 +1,13 @@
+// Punto de entrada de las pruebas de integración. Cada archivo cruza contratos
+// Zod, normalización y reglas de dominio sin base de datos ni red.
+
+import { resumir } from '../apoyo.mjs'
+
+import './chat-llamada.test.mjs'
+import './correccion.test.mjs'
+import './diario.test.mjs'
+import './preferencias-push.test.mjs'
+import './progreso.test.mjs'
+import './reto.test.mjs'
+
+resumir('Integración')
