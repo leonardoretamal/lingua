@@ -26,6 +26,7 @@ Supabase (PostgreSQL) con Drizzle ORM. Sin SQL a mano y sin TypeORM. Las migraci
 - ai_cache (cache_key único, endpoint, provider, is_fallback, fallback_reason, response, expires_at), agregada en FASE 4 con la migración 0001.
 - feature_flags, analytics_events.
 - user_mistakes (errores persistentes), migración 0010, conectada al flujo de progreso y visible en `/repasos`.
+- free_text_mistakes (respuestas abiertas falladas, como las del reto semanal): userId, texto normalizado, grammarRuleId opcional, origen (`reto`), estado (`pendiente` o `resuelto`), veces y deletedAt; restricción única por (userId, texto) e índice por (userId, estado). Migración 0016, se escribe al cerrar el reto y se cierra a mano desde `/repasos`.
 - Migraciones 0013 (intención y duración en lecciones), 0014 (fuerza de vocabulario) y 0015 (plan de estudio, idempotencia y enum de ejercicios nuevos), aplicadas el 20/10/2026.
 
 Todas las tablas llevan id uuid, createdAt y updatedAt. Soft delete (deleted_at) en users, lessons, grammar_rules y journal_entries. Hard delete solo en logs secundarios (analytics_events y ai_logs viejos).
