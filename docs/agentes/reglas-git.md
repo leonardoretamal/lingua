@@ -36,8 +36,8 @@ Si se trabajó en una rama, el cierre es `git checkout main`, `git merge <rama>`
 
 Los ganchos del repositorio se cumplen siempre y nunca se saltan: ni `--no-verify`, ni variables para desactivarlos, ni editar su configuración.
 
-- `pre-commit`: lint-staged (prettier sobre los archivos preparados), `pnpm typecheck`, `pnpm lint`, `pnpm format:check` y `shellcheck bin/*`. Debe ser rápido. `shellcheck` requiere el binario instalado en la máquina; si falta, se instala antes de commitear.
-- `pre-push`: `pnpm typecheck`, `pnpm lint`, `pnpm build` y `pnpm test`. Es el más lento.
+- `pre-commit`: lint-staged (prettier sobre los archivos preparados), el typecheck y el lint de los paquetes afectados desde `HEAD` (`turbo run <tarea> --filter='...[HEAD]'`), el formato de los archivos preparados (`.husky/pre-commit` pasa solo los archivos preparados a `prettier --check`, y salta el paso si no hay) y `shellcheck bin/*`. Debe ser rápido. `shellcheck` requiere el binario instalado en la máquina; si falta, se instala antes de commitear.
+- `pre-push`: `pnpm typecheck`, `pnpm lint`, `pnpm build` y `pnpm test`, siempre sobre todo el repositorio. Es el más lento.
 - **El `pre-push` borra `.next` y `.turbo` al terminar**, para no dejar la caché del build ocupando espacio. El siguiente build arranca en frío y tarda más, y eso es esperado.
 
 Si un gancho falla:

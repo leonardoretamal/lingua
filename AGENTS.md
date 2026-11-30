@@ -102,7 +102,7 @@ Resumen operativo. El texto completo está en los documentos enlazados.
 - Rama única: `main`. Prohibido crear ramas de entorno.
 - El agente puede hacer `git add`, inspeccionar historial y hacer merges locales. No commitea, no pushea y no abre PRs por su cuenta.
 - Al cerrar cada fase se entrega la secuencia exacta de comandos para que la persona los ejecute.
-- Ganchos: `pre-commit` corre lint-staged, typecheck, lint y formato; `pre-push` corre typecheck, lint, build y test. Nunca se saltan.
+- Ganchos: `pre-commit` corre lint-staged, el typecheck y el lint solo de lo afectado desde `HEAD`, el formato de los archivos preparados y `shellcheck bin/*`; `pre-push` corre todo (typecheck, lint, build y test). Nunca se saltan.
 - Sin CI en la nube en un proyecto personal privado. Detalle en `docs/agentes/reglas-git.md`.
 
 ## Reporte final
