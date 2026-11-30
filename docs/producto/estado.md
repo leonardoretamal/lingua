@@ -5,7 +5,7 @@ Se extrajo de `AGENTS.md` el 01/11/2026 para que el índice quede liviano. Las r
 
 ## Estado actual
 
-Última actualización: 05/11/2026 (chat de 3 intercambios, /ajustes estable y cascada de IA reparada).
+Última actualización: 30/11/2026 (auditoría de A0, A1 y A2 y pestaña de números).
 
 - FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a, FASE 3 en 2d38586, FASE 4 en fc9fc54, FASE 5 en 851faaf, FASE 6 en 21c9306, FASE 8 en 70dd67a, FASE 9 en 9ba7617 y FASE 10 en d27274e (FASE 7 con deploy hecho y verificación pendiente). El agente no ejecuta commit ni push de forma autónoma; al commitear cada fase, registrar el hash en esta sección. Los commits de FASE 8, 9 y 10 se hicieron con autorización explícita de la persona responsable, sin push, para acumular fases antes de gastar un deploy de Vercel.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas, más ai_cache en FASE 4), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
@@ -133,3 +133,16 @@ Formato de cada ronda:
 - [x] `/ajustes` dejó de fallar con sesiones de más de 24 horas: se reemplazó `auth.api.listSessions` por una consulta Drizzle de sesiones activas y el formateo de fechas es defensivo.
 - [x] La cascada de IA volvió a responder: Groq usa razonamiento bajo y 1200 tokens, el gateway usa Gemini 2.5 Flash y NVIDIA queda al final. El veredicto del chat y de la llamada normaliza `score` a `puntaje`, así que ya no cae al respaldo.
 - [x] Se sumaron los cambios pendientes del lanzador `bin/lupe-start`, el puente `scripts/omp-bridge.mjs` y `.gitignore`.
+
+### 30/11/2026 - Auditoría de A0, A1 y A2 y pestaña de números
+
+- [x] Se auditaron los niveles A0, A1 y A2 contra repositorios y sitios abiertos (Wiktionary, Tatoeba, diccionario del NIKL, `jabborov/korean_vocabulary`, `DongsuKang/awesome-korean-learning` y How to Study Korean), con evidencia archivo y línea. El documento es `docs/auditoria-a0-a1-a2.md` y el resultado fueron 2 huecos P0, 7 P1 y 5 P2. B1, B2, C1 y C2 no se auditaron.
+- [x] Pestaña `/numeros`: explorador de los 99 números de cada sistema con pestañas Nativos y Sino-coreanos, paginación por decenas en la URL, romanización, traducción, audio y los bloques de contadores, hora y precios. No reemplaza la enseñanza dentro del curso.
+- [x] P0-1 cerrado: la lección nueva `numeros-1` abre la unidad 4 de A1, con los dos sistemas, las formas 한, 두, 세 y 네 y la combinación con 십 y con las decenas, antes de la lección de hora. Se sumó la regla `numeros-nativos-sino-coreanos` (orden 10) y se renumeraron sin huecos las 17 reglas A1 que iban del orden 10 al 26.
+- [x] P0-2 cerrado: `compras-1` enseña precios con 오천 원, 만 원 y 얼마예요, y la prueba de nivel A1 evalúa un precio.
+- [x] P1 cerrados: días de la semana en la unidad 4 y meses y fecha en la unidad 9 de A2; bloque de familia en `saludos-2`; lectura con preguntas en `finde-1` y `viajes-1` de A1 y en las seis unidades de A2 que no la tenían; pronunciación y dictado en A0; y lección de gramática de -(으)ㄹ까요? en la unidad 5 de A1 para la regla que estaba huérfana.
+- [x] P2 atendidos: conversación dentro de las lecciones estándar de A2 (`a2-rutina-1` y `a2-tareas-2`), referencias de reciclaje corregidas, prueba de nivel A0 con dictado y pronunciación, y presentaciones de 안녕하세요 y 감사합니다 en A0.
+- [ ] P1-5 queda parcial: la situación de restaurante se agregó a `supervivencia-1` (메뉴 주세요 y la conversación de pedido con 뭐 드릴까요), pero la unidad completa de comida y restaurante sigue pendiente.
+- [ ] P2-4 queda parcial: 천 y 만 entraron con el dinero; los ordinales y los números por encima de 99 siguen sin enseñarse.
+- [x] Cifras tras la corrida: A0 con 34 lecciones y 253 ejercicios, A1 con 62 y 378, A2 con 61 y 369; el repositorio queda en 401 lecciones y 2.556 ejercicios (antes 399 y 2.508). `validar:contenido` dio 3 niveles, 81 archivos, 157 lecciones y 1.000 ejercicios para A0, A1 y A2; `test:seeds` y `test:niveles` en verde.
+- [ ] GRANDE pendiente: unidad de restaurante (menú, pedido, pago y conversación completa), unidad de familia y A0 con las seis fases completas, incluida conversación y evaluación de pronunciación.
