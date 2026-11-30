@@ -188,8 +188,8 @@
           "formality": "formal",
           "payload": {
             "titulo": "Novedades de Mina",
-            "texto": "요즘 저는 아침 일찍 일어나서 운동해요. 운동을 하면서 좋아하는 음악을 들어요. 일이 많아서 바쁘지만 주말에는 여유가 있어요. 토요일에는 친구를 만나서 서로의 근황을 이야기해요. 친구의 건강도 걱정했는데 지금은 많이 좋아졌어요. 다음 주에는 다른 친구의 소식도 들을 거예요. 우리는 서로 바쁘지만 연락을 자주 하는 편이에요. 친구는 요즘 새로운 회사에서 일한다고 했어요. 우리는 커피를 마시면서 오래 이야기했어요. 비가 와서 실내 카페에 오래 있었는데도 시간이 빨리 갔어요. 헤어질 때 다음에 또 만나기로 약속했어요. 다음 만남이 벌써 기다려져요. 친구의 밝은 소식 덕분에 제 하루도 기분 좋게 시작됐어요.",
-            "traduccion": "Estos días me levanto temprano y hago ejercicio. Mientras hago ejercicio escucho música que me gusta. Tengo mucho trabajo y estoy ocupado, pero los fines de semana tengo tiempo libre. El sábado me encuentro con una amiga y hablamos de cómo nos va. También me preocupaba su salud, pero ahora está mucho mejor. La próxima semana escucharé noticias de otro amigo. Aunque ambos estamos ocupados, solemos mantener el contacto con frecuencia. Mi amiga me contó que estos días trabaja en una empresa nueva. Conversamos largo rato mientras tomábamos café. Aunque llovía y estuvimos mucho tiempo dentro de la cafetería, el tiempo pasó rápido. Al despedirnos, quedamos en encontrarnos otra vez. Ya espero con ganas el próximo encuentro. La buena noticia de mi amiga hizo que mi día empezara con buen ánimo.",
+            "texto": "요즘 저는 아침 일찍 일어나서 운동해요. 운동을 하면서 좋아하는 음악을 들어요. 일이 많아서 바쁘지만 주말에는 여유가 있어요. 토요일에는 친구를 만나서 서로의 근황을 이야기해요. 친구의 건강도 걱정했는데 지금은 많이 좋아졌어요. 다음 주에는 다른 친구의 소식도 들을 거예요. 우리는 서로 바쁘지만 연락을 자주 해요. 친구는 요즘 새로운 회사에서 일해요. 우리는 커피를 마시면서 오래 이야기했어요. 비가 와서 실내 카페에 오래 있었지만 시간이 빨리 갔어요. 헤어질 때 다음에 또 만나기로 약속했어요. 다음 만남이 벌써 기다려져요. 친구의 밝은 소식 덕분에 제 기분도 좋아졌어요.",
+            "traduccion": "Estos días me levanto temprano y hago ejercicio. Mientras hago ejercicio escucho música que me gusta. Tengo mucho trabajo y estoy ocupado, pero los fines de semana tengo tiempo libre. El sábado me encuentro con una amiga y hablamos de cómo nos va. También me preocupaba su salud, pero ahora está mucho mejor. La próxima semana escucharé noticias de otro amigo. Aunque ambos estamos ocupados, solemos mantener el contacto con frecuencia. Mi amiga me contó que estos días trabaja en una empresa nueva. Conversamos largo rato mientras tomábamos café. Aunque llovía y estuvimos mucho tiempo dentro de la cafetería, el tiempo pasó rápido. Al despedirnos, quedamos en encontrarnos otra vez. Ya espero con ganas el próximo encuentro. La buena noticia de mi amiga también mejoró mi ánimo.",
             "preguntas": [
               {
                 "id": "r1",
@@ -471,7 +471,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Mi nueva compañera",
-            "texto": "새로 온 동료는 첫인상이 아주 좋았어요. 그녀는 항상 밝게 웃고 목소리도 부드럽게 말해요. 회의에서는 조용하게 의견을 내지만 내용은 아주 분명해요. 주변 사람들의 이야기를 끝까지 듣는 태도가 인상적이에요. 점심시간에는 우리와 함께 걸으면서 이야기를 나눠요. 어려운 일이 있어도 표정이 어둡지 않아서 주변 분위기도 좋아져요. 저는 그녀처럼 친절하게 대답하는 사람이 되고 싶어요. 회의가 끝난 뒤에도 그녀는 먼저 다가와 인사를 해요. 우리는 점심을 함께 먹으며 서로의 취미를 이야기했어요. 그녀의 밝은 표정 덕분에 팀의 분위기가 더 좋아졌어요. 다음 주에는 함께 프로젝트를 진행할 예정이에요. 우리는 서로의 강점을 배우며 좋은 팀이 되었어요.",
+            "texto": "새로 온 동료는 첫인상이 아주 좋았어요. 그녀는 항상 밝게 웃고 목소리도 부드럽게 말해요. 회의에서는 조용하게 의견을 내지만 내용은 아주 분명해요. 주변 사람들의 이야기를 끝까지 듣는 태도가 인상적이에요. 점심시간에는 우리와 함께 걸으면서 이야기를 나눠요. 어려운 일이 있어도 표정이 어둡지 않아서 주변 분위기도 좋아져요. 저는 그녀처럼 친절하게 대답하는 사람이 되고 싶어요. 회의가 끝난 뒤에도 그녀는 먼저 다가와 인사를 해요. 우리는 점심을 함께 먹으면서 서로의 취미를 이야기했어요. 그녀의 밝은 표정 덕분에 팀의 분위기가 더 좋아졌어요. 다음 주에는 함께 프로젝트를 진행할 예정이에요. 우리는 서로의 강점을 배우면서 좋은 팀이 되었어요.",
             "traduccion": "La primera impresión de mi nueva compañera fue muy buena. Siempre sonríe de forma alegre y habla con una voz suave. En las reuniones da su opinión en voz baja, pero su contenido es muy claro. Su actitud de escuchar hasta el final lo que dicen los demás es impresionante. A la hora del almuerzo conversa con nosotros mientras caminamos. Aunque haya dificultades, su expresión no se oscurece y el ambiente alrededor mejora. Quiero ser una persona que responda con amabilidad como ella. Incluso después de la reunión, ella se acerca primero a saludar. Comimos juntos y hablamos de nuestros pasatiempos. Gracias a su expresión alegre, el ambiente del equipo mejoró. La próxima semana trabajaremos juntos en un proyecto. Aprendimos de las fortalezas del otro y formamos un buen equipo.",
             "preguntas": [
               {
@@ -573,10 +573,309 @@
       ]
     },
     {
+      "slug": "b2-novedades-3-dicen-que",
+      "titulo": "Dicen que...",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-cita-indirecta-dago-hada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "친구가 내일 온다고 했어요.",
+            "romanizacion": "chinguga naeil ondago haesseoyo",
+            "traduccion": "Mi amigo dijo que vendrá mañana.",
+            "nota": "Los verbos de acción toman -ㄴ/는다고 하다 en presente.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 식당은 맛있다고 들었어요.",
+            "romanizacion": "geu sikdangeun masitdago deureosseoyo",
+            "traduccion": "Escuché que ese restaurante es delicioso.",
+            "nota": "Los adjetivos toman -다고 하다; 들었어요 indica que la información se oyó.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그분이 의사라고 했어요.",
+            "romanizacion": "geubuni uisarago haesseoyo",
+            "traduccion": "Dijo que esa persona es médica.",
+            "nota": "Los sustantivos toman (이)라고 하다: 의사라고.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "동생이 내일 시험이 있다고 했어요.",
+            "opciones": [
+              "Mi hermano menor dijo que mañana tiene examen.",
+              "Mi hermano menor dijo que ayer tuvo examen.",
+              "Mi hermano menor no tiene examen."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "있다고 했어요 transmite lo que dijo otra persona."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "날씨가 좋다고 들었어요.",
+            "opciones": [
+              "Escuché que hace buen tiempo.",
+              "Escuché que va a llover.",
+              "No sé nada del tiempo."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "좋다고 retoma la información que otra persona dio."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "소문",
+                "romanizacion": "somun",
+                "espanol": "rumor"
+              },
+              {
+                "id": "p2",
+                "coreano": "기대",
+                "romanizacion": "gidae",
+                "espanol": "expectativa"
+              },
+              {
+                "id": "p3",
+                "coreano": "후기",
+                "romanizacion": "hugi",
+                "espanol": "reseña"
+              },
+              {
+                "id": "p4",
+                "coreano": "추천",
+                "romanizacion": "chucheon",
+                "espanol": "recomendación"
+              }
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Cita indirecta: -다고 하다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "지수 씨가 이번 주에 바쁘___ 했어요.",
+            "traduccion": "Jisoo dijo que esta semana está ocupada.",
+            "respuesta": "다고",
+            "alternativas": ["다고"],
+            "explicacion": "바쁘다 es adjetivo: 바쁘다고 하다."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Mi amiga dijo que la exposición estuvo muy buena.",
+            "palabras": ["친구가", "전시회가", "아주", "좋았다고", "했어요"],
+            "oracionCorrecta": "친구가 전시회가 아주 좋았다고 했어요.",
+            "explicacion": "좋았다 + -다고 하다 para citar el pasado."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Cita indirecta: -다고 하다",
+            "reglaFormula": "verbo + -ㄴ/는다고 하다 · adjetivo + -다고 하다 · sustantivo + (이)라고 하다",
+            "contexto": "Contar lo que dijo un amigo sobre un restaurante",
+            "palabras": ["친구가", "그 식당은", "맛있다고", "했어요"],
+            "oracionCorrecta": "친구가 그 식당은 맛있다고 했어요.",
+            "explicacion": "El adjetivo 맛있다 toma -다고 하다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "친구가 내일 오다고 했어요.",
+            "traduccion": "Mi amigo dijo que vendrá mañana.",
+            "reglaNombre": "Cita indirecta: -다고 하다",
+            "reglaFormula": "verbo + -ㄴ/는다고 하다 · adjetivo + -다고 하다 · sustantivo + (이)라고 하다",
+            "correccion": "친구가 내일 온다고 했어요.",
+            "explicacion": "오다 termina en vocal y toma -ㄴ다고: 온다고."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Dicen que ese drama es muy divertido.",
+            "coreano": "그 드라마는 아주 재미있다고 해요.",
+            "romanizacion": "geu deuramaneun aju jaemiitdago haeyo",
+            "pista": "재미있다 + -다고 하다; 해요 es la forma cortés de 하다."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 식당은 맛있다고 들었어요.",
+            "romanizacion": "geu sikdangeun masitdago deureosseoyo",
+            "traduccion": "Escuché que ese restaurante es delicioso."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Lo que decían de Busan",
+            "texto": "지난주에 부산에 다녀왔어요. 친구가 부산은 바다가 아름답다고 했어요. 그래서 저는 기대를 많이 했어요. 실제로 풍경이 정말 좋았어요. 현지 사람들은 이 계절에 비가 자주 온다고 했어요. 다행히 우리가 간 날은 날씨가 맑았어요. 한 식당에서는 해산물이 신선하다고 들었어요. 그래서 저녁에 그 식당에 가 봤어요. 음식이 정말 맛있었고 가격도 괜찮았어요. 친구들은 다음에 같이 가고 싶다고 했어요. 저는 이 여행을 친구들에게도 추천했어요.",
+            "traduccion": "La semana pasada fui a Busan. Una amiga dijo que el mar de Busan es hermoso. Por eso me hice muchas expectativas. De verdad, el paisaje era muy bonito. La gente del lugar dijo que en esta estación llueve con frecuencia. Por suerte, el día que fuimos el tiempo estaba despejado. Escuché que en un restaurante el marisco era fresco. Por eso fui a ese restaurante por la noche. La comida estaba realmente deliciosa y el precio era razonable. Mis amigos dijeron que querían ir juntos la próxima vez. Yo también recomendé este viaje a mis amigos.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué dijo la amiga sobre Busan?",
+                "opciones": [
+                  "Que el mar es hermoso",
+                  "Que la comida es cara",
+                  "Que llueve todo el año"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 부산은 바다가 아름답다고 했어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué dijeron los lugareños sobre la lluvia?",
+                "opciones": [
+                  "Que en esta estación llueve con frecuencia",
+                  "Que nunca llueve",
+                  "Que solo llueve en invierno"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 이 계절에 비가 자주 온다고 했어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué dijeron los amigos al final?",
+                "opciones": [
+                  "Que querían ir juntos la próxima vez",
+                  "Que no querían volver",
+                  "Que el viaje fue aburrido"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 다음에 같이 가고 싶다고 했어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Cita indirecta: -다고 하다 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 친구가 내일 온다고 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mi amigo dijo que vendrá mañana.",
+                  "Mi amigo vino ayer.",
+                  "Mi amigo no vendrá mañana."
+                ],
+                "respuesta": "Mi amigo dijo que vendrá mañana.",
+                "explicacion": "온다고 했어요 cita lo que dijo el amigo."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그 식당은 맛있___ 들었어요",
+                "tipo": "escribir",
+                "respuesta": "다고",
+                "explicacion": "맛있다 es adjetivo: 맛있다고 하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "친구가 내일 온다고 했어요.",
+                  "친구가 내일 오다고 했어요.",
+                  "친구가 내일 온다고요 했어요."
+                ],
+                "respuesta": "친구가 내일 온다고 했어요.",
+                "explicacion": "오다 toma -ㄴ다고: 온다고 했어요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Dicen que ese drama es muy divertido.",
+                "tipo": "escribir",
+                "respuesta": "그 드라마는 아주 재미있다고 해요.",
+                "explicacion": "재미있다 + -다고 하다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 동생이 내일 시험이 있다고 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mi hermano menor dijo que mañana tiene examen.",
+                  "Mi hermano menor tuvo examen ayer.",
+                  "Mi hermano menor no tiene examen."
+                ],
+                "respuesta": "Mi hermano menor dijo que mañana tiene examen.",
+                "explicacion": "있다고 했어요 transmite la información de otra persona."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de B1: ¿qué significa 비가 올 것 같아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Parece que va a llover.",
+                  "Seguro que no llueve.",
+                  "Ya dejó de llover."
+                ],
+                "respuesta": "Parece que va a llover.",
+                "explicacion": "Repaso de -는/(으)ㄴ 것 같다: expresa una suposición."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "novedades-y-descripcion-prueba",
       "titulo": "Prueba de la unidad: Novedades y descripción",
       "dificultad": 4,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,
@@ -666,6 +965,18 @@
                 ],
                 "respuesta": "A la hora del almuerzo conversamos mientras caminamos con el equipo.",
                 "explicacion": "Repaso de -(으)면서: dos acciones simultáneas."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Qué significa 친구가 내일 온다고 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mi amigo dijo que vendrá mañana.",
+                  "Mi amigo vino ayer.",
+                  "Mi amigo no vendrá mañana."
+                ],
+                "respuesta": "Mi amigo dijo que vendrá mañana.",
+                "explicacion": "온다고 했어요 cita lo que dijo el amigo."
               }
             ]
           }

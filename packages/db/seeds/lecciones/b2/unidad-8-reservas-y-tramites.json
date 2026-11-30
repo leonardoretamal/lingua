@@ -49,23 +49,50 @@
           }
         },
         {
-          "tipo": "escuchar-elegir",
+          "tipo": "presentacion",
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "아시다시피 예약금은 환불되지 않아요.",
+            "coreano": "이월 십오일 오후 세 시에 예약하고 싶어요.",
+            "romanizacion": "iwol siboil ohu se sie yeyakhago sipeoyo",
+            "traduccion": "Quiero reservar para el 15 de febrero a las tres de la tarde.",
+            "nota": "이월 es febrero y 십오일 es el día quince; el mes y el día usan números sino-coreanos. Repasa las fechas en /numeros#fechas y la hora en /numeros#la-hora.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이월 십오일 오후 세 시에 예약했고 예약금은 삼만 원이에요.",
             "opciones": [
-              "Como sabe, el depósito no es reembolsable.",
+              "Reservé para el 15 de febrero a las tres de la tarde y el depósito es de 30.000 wones.",
+              "Reservé para el 25 de enero a las tres de la tarde y el depósito es de 30.000 wones.",
+              "Reservé para el 15 de febrero a las tres de la tarde y el depósito es de 3.000 wones."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "이월 es febrero, 십오일 es el quince y 삼만 원 son 30.000 wones: 삼 (3) y 만 (10.000)."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아시다시피 예약금은 돌려받을 수 없어요.",
+            "opciones": [
+              "Como sabe, el depósito no se puede recuperar.",
               "El depósito se devuelve completo.",
               "No hay ningún depósito."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "예약금 es el depósito de reserva; 환불되다, ser reembolsado."
+            "explicacion": "예약금 es el depósito de reserva; 돌려받다, recuperar lo que se pagó."
           }
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 7,
           "formality": "formal",
           "payload": {
             "coreano": "보시다시피 오늘은 자리가 모두 찼어요.",
@@ -80,7 +107,7 @@
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 8,
           "formality": "formal",
           "payload": {
             "pares": [
@@ -114,7 +141,7 @@
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
+          "orden": 9,
           "formality": "formal",
           "payload": {
             "oracionConHueco": "아시___ 주말에는 예약이 꼭 필요해요.",
@@ -126,7 +153,7 @@
         },
         {
           "tipo": "ordenar-palabras",
-          "orden": 8,
+          "orden": 10,
           "formality": "formal",
           "payload": {
             "traduccion": "Como puede ver, hoy no hay asientos.",
@@ -137,7 +164,7 @@
         },
         {
           "tipo": "construir-oracion",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
             "reglaNombre": "Como sabes: -다시피",
@@ -150,7 +177,7 @@
         },
         {
           "tipo": "detectar-error",
-          "orden": 10,
+          "orden": 12,
           "formality": "formal",
           "payload": {
             "oracionConError": "아시는 다시피 주말에는 예약이 필요해요.",
@@ -163,7 +190,7 @@
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 11,
+          "orden": 13,
           "formality": "formal",
           "payload": {
             "espanol": "Como puede ver, ahora no hay asientos libres.",
@@ -174,7 +201,7 @@
         },
         {
           "tipo": "pronunciar",
-          "orden": 12,
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "coreano": "아시다시피 주말에는 예약이 꼭 필요해요.",
@@ -184,12 +211,12 @@
         },
         {
           "tipo": "lectura",
-          "orden": 13,
+          "orden": 15,
           "formality": "formal",
           "payload": {
             "titulo": "Una reserva complicada",
-            "texto": "주말에 가족과 함께 식당을 예약하려고 전화했어요. 아시다시피 주말 저녁은 예약이 꼭 필요해요. 직원이 보시다시피 오늘은 자리가 모두 찼다고 했어요. 저는 인원을 줄이거나 시간을 바꿀 수 있는지 물었어요. 규정상 변경은 하루 전까지 가능하다고 안내받았어요. 하지만 오늘은 이미 예약 시간이 지나서 변경이 불가능했어요. 결국 다음 주로 예약을 옮겼어요. 절차가 복잡했지만 직원이 친절하게 설명해 줬어요. 직원은 다음 주에는 자리가 넉넉하다고 알려 주었어요. 저는 가족들과 상의해서 시간을 다시 정했어요. 예약금은 카드로 미리 결제했어요. 확인 문자를 받고 나서야 안심이 됐어요. 이번에는 규정을 미리 읽어 두었어요.",
-            "traduccion": "El fin de semana llamé para reservar un restaurante para mi familia. Como usted sabe, las cenas de fin de semana requieren reserva. El empleado me dijo que, como podía ver, hoy todos los asientos estaban ocupados. Le pregunté si podía reducir el número de personas o cambiar la hora. Me informó que, según la norma, el cambio era posible hasta un día antes. Sin embargo, hoy ya había pasado la hora de la reserva y el cambio era imposible. Al final trasladé la reserva a la próxima semana. El procedimiento fue complicado, pero el empleado me explicó con amabilidad. El empleado me avisó de que la próxima semana habría suficientes asientos. Lo consulté con mi familia y fijamos otra hora. Pagué el depósito con tarjeta por adelantado. Solo después de recibir el mensaje de confirmación me tranquilicé. Esta vez leí la norma con antelación.",
+            "texto": "주말에 가족과 함께 식당을 예약하려고 전화했어요. 아시다시피 주말 저녁은 예약이 꼭 필요해요. 직원이 보시다시피 오늘은 자리가 모두 찼다고 했어요. 저는 인원을 줄이거나 시간을 바꾸고 싶다고 말했어요. 규정상 변경은 하루 전까지 가능하다고 안내받았어요. 하지만 오늘은 이미 예약 시간이 지나서 변경이 불가능했어요. 결국 다음 주로 예약을 옮겼어요. 절차가 복잡했지만 직원이 친절하게 설명해 줬어요. 직원은 다음 주에는 자리가 넉넉하다고 알려 주었어요. 저는 가족들과 상의해서 시간을 다시 정했어요. 예약금은 삼만 원이고 카드로 미리 결제했어요. 확인 문자를 받은 후에 안심이 됐어요. 이번에는 규정을 미리 읽었어요.",
+            "traduccion": "El fin de semana llamé para reservar un restaurante para mi familia. Como usted sabe, las cenas de fin de semana requieren reserva. El empleado me dijo que, como podía ver, hoy todos los asientos estaban ocupados. Le pregunté si podía reducir el número de personas o cambiar la hora. Me informó que, según la norma, el cambio era posible hasta un día antes. Sin embargo, hoy ya había pasado la hora de la reserva y el cambio era imposible. Al final trasladé la reserva a la próxima semana. El procedimiento fue complicado, pero el empleado me explicó con amabilidad. El empleado me avisó de que la próxima semana habría suficientes asientos. Lo consulté con mi familia y fijamos otra hora. El depósito era de 30.000 wones y lo pagué con tarjeta por adelantado. Solo después de recibir el mensaje de confirmación me tranquilicé. Esta vez leí la norma con antelación.",
             "preguntas": [
               {
                 "id": "r1",
@@ -229,7 +256,7 @@
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "orden": 16,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa Como sabes: -다시피 y la regla anterior del curso.",
@@ -286,15 +313,35 @@
               },
               {
                 "id": "q6",
-                "enunciado": "Repaso de la regla anterior: ¿qué significa 비가 쏟아지는 통에 행사가 취소됐어요?",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 비가 쏟아지는 통에 행사를 열지 못했어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Por culpa de que cayó un aguacero, se canceló el evento.",
-                  "El evento se canceló porque hacía buen tiempo.",
+                  "Por culpa de que cayó un aguacero, no pudimos celebrar el evento.",
+                  "El evento se celebró porque hacía buen tiempo.",
                   "El evento siguió a pesar de la lluvia."
                 ],
-                "respuesta": "Por culpa de que cayó un aguacero, se canceló el evento.",
+                "respuesta": "Por culpa de que cayó un aguacero, no pudimos celebrar el evento.",
                 "explicacion": "Repaso de -는 통에: causa negativa."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 이월 십오일 오후 세 시에 예약하고 싶어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Quiero reservar para el 15 de febrero a las tres de la tarde.",
+                  "Quiero reservar para el 25 de enero a las tres de la tarde.",
+                  "Quiero cancelar la reserva del 15 de febrero."
+                ],
+                "respuesta": "Quiero reservar para el 15 de febrero a las tres de la tarde.",
+                "explicacion": "이월 es febrero, 십오일 es el día quince y 오후 세 시, las tres de la tarde."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Cuánto es el depósito de la reserva?",
+                "tipo": "elegir",
+                "opciones": ["삼만 원", "삼천 원", "이만 원"],
+                "respuesta": "삼만 원",
+                "explicacion": "삼만 원 son 30.000 wones: 삼 (3) y 만 (10.000)."
               }
             ]
           }
@@ -487,7 +534,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Una reclamación formal",
-            "texto": "지난주에 온라인으로 신발을 주문했어요. 그런데 배송된 상품에 문제가 있었어요. 고객으로서 환불을 요구할 권리가 있다고 생각했어요. 고객센터에 전화해서 직원에게 상황을 설명했어요. 직원은 담당자로서 확인이 필요하다고 말했어요. 저는 소비자로서 기다릴 의무는 있지만 계속 연락을 받지 못하면 다음 단계로 넘어가겠다고 했어요. 결국 대표가 직접 연락을 주었고 문제가 해결됐어요. 권리를 정확히 아는 것이 중요하다는 것을 배웠어요. 저는 주문 번호와 사진을 함께 보냈어요. 담당자는 이틀 안에 답변을 주겠다고 약속했어요. 그동안 저는 규정을 다시 읽으며 제 권리를 확인했어요. 문제가 해결된 뒤에는 직원에게 고맙다는 말도 전했어요. 다음에는 같은 문제가 생기지 않도록 확인서를 꼭 보관할 거예요.",
+            "texto": "지난주에 온라인으로 신발을 주문했어요. 그런데 배송된 상품에 문제가 있었어요. 고객으로서 환불을 요구할 권리가 있다고 생각했어요. 고객센터에 전화해서 직원에게 상황을 설명했어요. 직원은 담당자로서 확인이 필요하다고 말했어요. 저는 소비자로서 기다릴 의무는 있지만 계속 연락을 받지 못하면 다음 단계로 넘어가겠다고 했어요. 결국 대표가 직접 연락을 주었고 문제를 해결했어요. 권리를 정확히 아는 것이 중요하다는 것을 배웠어요. 저는 주문 번호와 사진을 함께 보냈어요. 담당자는 이틀 안에 답변을 주겠다고 약속했어요. 그동안 저는 규정을 다시 읽으면서 제 권리를 확인했어요. 문제를 해결한 뒤에는 직원에게 고맙다는 말도 전했어요. 다음에는 같은 문제가 생기지 않게 확인서를 꼭 보관할 거예요.",
             "traduccion": "La semana pasada pedí unos zapatos por internet. Sin embargo, el producto que llegó tenía un problema. Pensé que, como cliente, tenía derecho a exigir un reembolso. Llamé al servicio de atención y expliqué la situación a un empleado. El empleado dijo que, como responsable, necesitaba confirmarlo. Yo respondí que, como consumidor, tenía el deber de esperar, pero que si no recibía respuesta pasaría a la siguiente etapa. Al final el representante me contactó directamente y el problema se resolvió. Aprendí que es importante conocer bien los derechos. Envié juntos el número de pedido y las fotos. El responsable prometió responderme en dos días. Mientras tanto, volví a leer la norma para confirmar mis derechos. Cuando se resolvió el problema, también di las gracias al empleado. La próxima vez guardaré el comprobante para que no vuelva a pasar el mismo problema.",
             "preguntas": [
               {
@@ -521,7 +568,7 @@
                   "La empresa de transporte"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 대표가 직접 연락을 주었고 문제가 해결됐어요."
+                "explicacion": "Dice 대표가 직접 연락을 주었고 문제를 해결했어요."
               }
             ]
           }
@@ -653,14 +700,14 @@
               },
               {
                 "id": "q4",
-                "enunciado": "Repaso de la regla anterior: ¿qué significa 비가 쏟아지는 통에 행사가 취소됐어요?",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 비가 쏟아지는 통에 행사를 열지 못했어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Por culpa de que cayó un aguacero, se canceló el evento.",
-                  "El evento se canceló porque hacía buen tiempo.",
+                  "Por culpa de que cayó un aguacero, no pudimos celebrar el evento.",
+                  "El evento se celebró porque hacía buen tiempo.",
                   "El evento siguió a pesar de la lluvia."
                 ],
-                "respuesta": "Por culpa de que cayó un aguacero, se canceló el evento.",
+                "respuesta": "Por culpa de que cayó un aguacero, no pudimos celebrar el evento.",
                 "explicacion": "Repaso de -는 통에: causa negativa."
               },
               {
