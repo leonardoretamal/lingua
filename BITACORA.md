@@ -204,3 +204,15 @@ No escribas aquí nombres de variables de entorno, secretos, URLs de producción
 - **Verificación:** `pnpm typecheck` pasa en los cinco paquetes; `pnpm lint` sin errores; `pnpm test` incluye las dos suites nuevas en menos de un segundo cada una. En navegador se recorrieron `/repasos` con y sin tarjetas vencidas, `/audio` con sus controles de repetición, velocidad y pausa, y `/reto` con el formulario, la validación local, el envío real y el resultado 100 con el sello Nemotron 3 Ultra, en escritorio y 390x600, sin desborde horizontal y con la consola sin errores. La verificación encontró un 500 en `/audio` y `/reto` por un módulo de servidor que llegaba al bundle del cliente; se corrigió separando la fragmentación de audio y se volvió a probar. Los datos de prueba del usuario E2E (3 tarjetas, 25 lecciones y 1 reto) se borraron al terminar.
 - **Seguridad:** `security-auditor` ejecutado una vez sobre el diff completo. La clave de NVIDIA quedó solo en el `.env` local, que no se versiona, y se advirtió que se rotará por haber viajado por el chat.
 - **Subagentes:** tres líderes en paralelo (IA, repasos y audio, pruebas) con DeepSeek V4.1 Flash en variante alta, más dos investigadores en variante baja y un cierre de seguridad.
+
+## 2026-11-30: presupuesto de IA, cupo compartido de NVIDIA, reto más rápido y pre-commit acotado
+
+- **Fecha:** 2026-11-30
+- **Estado:** cerrado
+- **Resuelto por:** Leonardo Retamal (@leonardoretamal)
+- **PR:** pendiente
+- **Qué pedía:** bajar el costo y la espera de la capa de IA y dejar de repetir el typecheck completo en cada commit, aprovechando las mejoras que quedaron medidas al cerrar la corrida anterior.
+- **Qué se hizo:** la cascada de IA tiene un presupuesto total de 30 segundos por petición, con un mínimo de 500 ms por intento y corte limpio al agotarse; antes de llamar a los proveedores se cuentan en `ai_logs` las llamadas a NVIDIA de los últimos 60 segundos (la cuota es de la cuenta, no de la persona) y, al llegar a 35, NVIDIA se saca de esa petición y la cascada sigue con el resto en vez de fallar. El reto semanal pasó a razonamiento apagado y dejó de tardar 31 segundos. El `pre-commit` corre lint-staged, el typecheck y el lint solo de lo afectado desde `HEAD`, el formato de los archivos preparados y `shellcheck`, mientras que el `pre-push` sigue corriendo todo.
+- **Verificación:** `tsc --noEmit` en 0, `test:unitario` con 14 casos nuevos para el presupuesto y el cupo (181 en total) y `test:integracion` en verde; el filtro de Turbo se probó con un cambio real en `apps/web` y apareció `@lingua/web:typecheck`; `bash -n` y `shellcheck` en 0; el propio commit pasó por el gancho nuevo.
+- **Riesgos:** `ai_logs` registra el proveedor que respondió, así que un intento fallido de NVIDIA no siempre suma al conteo del cupo.
+- **Subagentes:** un líder con DeepSeek V4.1 Flash en variante alta.
