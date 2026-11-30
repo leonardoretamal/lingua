@@ -175,7 +175,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "El día de la mudanza",
-            "texto": "오늘은 제 친구가 이사를 하는 날이에요. 친구는 새 집으로 짐을 옮겨야 해서 저에게 도와달라고 했어요. 저는 아침 일찍 친구 집에 갔어요. 상자가 많아서 혼자 옮기기는 힘들었어요. 그래서 우리는 같이 상자를 들었어요. 친구는 저에게 물을 좀 가져다줄래요? 하고 부탁했어요. 저는 잠깐 쉬면서 물을 마셨어요. 오후에는 가구를 새 집에 놓았어요. 일이 끝난 뒤에 친구는 고맙다고 말했어요. 힘들었지만 같이 해서 기분이 좋았어요. 우리는 저녁까지 함께 일했어요.",
+            "texto": "오늘은 제 친구가 이사를 하는 날이에요. 친구는 새 집으로 짐을 옮겨야 해서 저에게 '같이 도와주세요'라고 말했어요. 저는 아침 일찍 친구 집에 갔어요. 상자가 많아서 혼자 옮기기가 힘들었어요. 그래서 우리는 같이 상자를 들었어요. 친구는 저에게 물을 좀 가져다줄래요? 하고 부탁했어요. 저는 잠깐 쉬면서 물을 마셨어요. 오후에는 가구를 새 집에 놓았어요. 일이 끝난 후에 친구는 저에게 '고마워'라고 말했어요. 힘들었지만 같이 해서 기분이 좋았어요. 우리는 저녁까지 함께 일했어요.",
             "traduccion": "Hoy es el día de la mudanza de mi amigo. Como tenía que llevar las cosas a la casa nueva, me pidió ayuda. Fui temprano a la casa de mi amigo. Había muchas cajas, así que moverlas solo era duro. Por eso levantamos las cajas juntos. Mi amigo me pidió: ¿me traes un poco de agua? Descansé un momento y bebí agua. Por la tarde colocamos los muebles en la casa nueva. Cuando terminamos, mi amigo me dio las gracias. Fue duro, pero me sentí bien por hacerlo juntos. Trabajamos juntos hasta la noche.",
             "preguntas": [
               {
@@ -454,7 +454,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Una llegada tarde",
-            "texto": "오늘 저는 친구와 약속이 있었어요. 그런데 갑자기 회사에 일이 생겼어요. 일이 많아서 약속 시간에 늦을 것 같았어요. 그래서 친구에게 전화를 했어요. 지금 바쁜데 조금 늦을 것 같다고 말했어요. 친구는 괜찮다고 했어요. 버스가 늦는데 택시를 타는 것이 더 빠를 것 같았어요. 길이 막혀서 결국 삼십 분 늦게 도착했어요. 친구는 화내지 않고 웃으면서 기다렸다고 했어요. 다음에는 시간을 더 넉넉하게 잡기로 했어요. 다음부터는 더 일찍 출발하려고 해요.",
+            "texto": "오늘 저는 친구와 약속이 있었어요. 그런데 갑자기 회사에 일이 생겼어요. 일이 많아서 약속 시간에 늦을 것 같았어요. 그래서 친구에게 전화를 했어요. 지금 바쁜데 '조금 늦을 것 같아요'라고 말했어요. 친구는 '괜찮아요'라고 했어요. 버스가 늦는데 택시를 타는 것이 더 빠를 것 같았어요. 길이 막혀서 결국 삼십 분 늦게 도착했어요. 친구는 화내지 않고 웃으면서 '기다렸어요'라고 했어요. 다음에는 시간을 더 넉넉하게 잡기로 했어요. 다음부터는 더 일찍 출발하려고 해요.",
             "traduccion": "Hoy tenía una cita con un amigo. Pero de repente surgió trabajo en la oficina. Había mucho trabajo, así que parecía que llegaría tarde a la cita. Por eso llamé a mi amigo. Le dije que estaba ocupado y que llegaría un poco tarde. Mi amigo dijo que no había problema. Como el autobús llegaba tarde, pensé que tomar un taxi sería más rápido. El tráfico estaba congestionado, así que al final llegué treinta minutos tarde. Mi amigo no se enojó y me dijo sonriendo que me había esperado. La próxima vez decidimos calcular más tiempo. A partir de ahora intentaré salir más temprano.",
             "preguntas": [
               {
@@ -484,7 +484,7 @@
                   "No contestó el teléfono"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 친구는 화내지 않고 웃으면서 기다렸다고 했어요."
+                "explicacion": "Dice 친구는 화내지 않고 웃으면서 '기다렸어요'라고 했어요."
               }
             ]
           }
@@ -569,10 +569,298 @@
       ]
     },
     {
+      "slug": "b1-favores-3-lo-que-dijo",
+      "titulo": "Lo que dijo cada uno",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b1-estilo-indirecto",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "친구가 내일 이사한다고 했어요.",
+            "romanizacion": "chinguga naeil isahandago haesseoyo",
+            "traduccion": "Mi amigo dijo que se muda mañana.",
+            "nota": "-다고 했어요 cuenta lo que otra persona dijo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "친구가 저에게 같이 도와달라고 했어요.",
+            "romanizacion": "chinguga jeoege gachi dowadallago haesseoyo",
+            "traduccion": "Mi amigo me pidió que lo ayudara.",
+            "nota": "Para pedir un favor se usa -아/어 달라고 하다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "친구가 몇 시에 오냐고 물었어요.",
+            "romanizacion": "chinguga myeot sie onyago mureosseoyo",
+            "traduccion": "Mi amigo preguntó a qué hora vengo.",
+            "nota": "Para las preguntas se usa -냐고 하다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우리는 같이 점심을 먹자고 했어요.",
+            "romanizacion": "urineun gachi jeomsimeul meokjago haesseoyo",
+            "traduccion": "Propusimos comer juntos.",
+            "nota": "Para proponer se usa -자고 하다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "친구가 내일 이사한다고 했어요.",
+            "opciones": [
+              "Mi amigo dijo que se muda mañana.",
+              "Mi amigo se mudó ayer.",
+              "Mi amigo quiere mudarse la próxima semana."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-다고 했어요 cuenta lo que dijo el amigo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "선생님이 내일 일찍 오라고 하셨어요.",
+            "opciones": [
+              "El profesor dijo que venga temprano mañana.",
+              "El profesor viene temprano mañana.",
+              "El profesor preguntó si vengo temprano."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "오라고 es la forma de orden en estilo indirecto."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "친구가 온다고 했어요",
+                "romanizacion": "chinguga ondago haesseoyo",
+                "espanol": "Dijo que viene"
+              },
+              {
+                "id": "p2",
+                "coreano": "친구가 오냐고 물었어요",
+                "romanizacion": "chinguga onyago mureosseoyo",
+                "espanol": "Preguntó si vengo"
+              },
+              {
+                "id": "p3",
+                "coreano": "친구가 오자고 했어요",
+                "romanizacion": "chinguga ojago haesseoyo",
+                "espanol": "Propuso que viniéramos"
+              },
+              {
+                "id": "p4",
+                "coreano": "친구가 오라고 했어요",
+                "romanizacion": "chinguga orago haesseoyo",
+                "espanol": "Dijo que viniera"
+              }
+            ],
+            "explicacion": "Cada terminación cambia el tipo de frase que se cuenta."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "친구가 내일 만나___ 했어요.",
+            "traduccion": "Mi amigo propuso que nos viéramos mañana.",
+            "respuesta": "자고",
+            "explicacion": "Propuesta en estilo indirecto: 만나자고 하다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Mi amigo dijo que está ocupado.",
+            "coreano": "친구가 바쁘다고 했어요.",
+            "romanizacion": "chinguga bappeudago haesseoyo",
+            "pista": "바쁘다 + -다고 하다.",
+            "explicacion": "Con adjetivos también se usa -다고."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Estilo indirecto: -다고 하다",
+            "reglaFormula": "verbo + -다고 하다 = decir que...",
+            "contexto": "Cuenta lo que dijo tu amigo sobre la mudanza.",
+            "palabras": ["친구가", "내일", "이사한다고", "했어요"],
+            "oracionCorrecta": "친구가 내일 이사한다고 했어요",
+            "explicacion": "이사하다 + -ㄴ다고 → 이사한다고."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "창문을 열어 줄레요?",
+            "traduccion": "¿Me abres la ventana?",
+            "reglaNombre": "Pedir un favor: -아/어 줄래요",
+            "reglaFormula": "verbo + -아/어 줄래요? = ¿me haces el favor de...?",
+            "correccion": "창문을 열어 줄래요?",
+            "explicacion": "줄래요 se escribe con 래, no con 레."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Lo que dijo cada uno",
+            "texto": "오늘은 친구가 이사를 하는 날이에요. 어제 친구가 저에게 같이 도와달라고 했어요. 그래서 저는 아침 일찍 친구 집에 갔어요. 친구는 짐이 아주 많다고 했어요. 우리는 상자를 같이 들었어요. 점심 시간에 친구가 배고프냐고 물었어요. 저는 괜찮다고 했어요. 그런데 친구가 같이 점심을 먹자고 했어요. 우리는 근처 식당에서 같이 먹었어요. 저녁에 친구가 오늘 정말 고맙다고 했어요. 저는 다음에 또 도와주겠다고 했어요.",
+            "traduccion": "Hoy es el día de la mudanza de mi amigo. Ayer mi amigo me pidió que lo ayudara. Por eso fui temprano a su casa. Mi amigo dijo que tiene muchísimo equipaje. Levantamos las cajas juntos. A la hora del almuerzo mi amigo preguntó si tenía hambre. Yo dije que estaba bien. Pero mi amigo propuso comer juntos. Comimos juntos en un restaurante cercano. Por la noche mi amigo dijo que hoy está muy agradecido. Yo dije que lo ayudaría otra vez la próxima vez.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué le pidió el amigo?",
+                "opciones": [
+                  "Que lo ayudara con la mudanza",
+                  "Que comprara cajas",
+                  "Que cocinara para él"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 같이 도와달라고 했어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué preguntó el amigo al mediodía?",
+                "opciones": ["Si tenía hambre", "Si tenía tiempo", "Si sabía cocinar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 배고프냐고 물었어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué propuso el amigo?",
+                "opciones": ["Comer juntos", "Cancelar la mudanza", "Llamar a un taxi"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 같이 점심을 먹자고 했어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "친구가 내일 이사한다고 했어요",
+            "romanizacion": "chinguga naeil isahandago haesseoyo",
+            "traduccion": "Mi amigo dijo que se muda mañana."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa el estilo indirecto y el favor de la lección anterior.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 친구가 내일 온다고 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mi amigo dijo que viene mañana.",
+                  "Mi amigo vino ayer.",
+                  "Mi amigo preguntó si vengo mañana."
+                ],
+                "respuesta": "Mi amigo dijo que viene mañana.",
+                "explicacion": "-다고 했어요 cuenta lo que dijo el amigo."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa en coreano: 친구가 같이 가___ 했어요.",
+                "tipo": "escribir",
+                "respuesta": "자고",
+                "explicacion": "Para proponer se usa -자고 하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta para preguntar en estilo indirecto.",
+                "tipo": "elegir",
+                "opciones": [
+                  "친구가 어디에 가냐고 물었어요.",
+                  "친구가 어디에 간다고 물었어요.",
+                  "친구가 어디에 가자고 물었어요."
+                ],
+                "respuesta": "친구가 어디에 가냐고 물었어요.",
+                "explicacion": "Para las preguntas se usa -냐고 하다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe en coreano: Mi amigo dijo que está ocupado.",
+                "tipo": "escribir",
+                "respuesta": "친구가 바쁘다고 했어요.",
+                "explicacion": "바쁘다 + -다고 했어요."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 동생이 물을 가져다 달라고 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mi hermano me pidió que le trajera agua.",
+                  "Mi hermano me trajo agua.",
+                  "Mi hermano bebió agua."
+                ],
+                "respuesta": "Mi hermano me pidió que le trajera agua.",
+                "explicacion": "-아/어 달라고 pide un favor."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué forma se usa para proponer algo?",
+                "tipo": "elegir",
+                "opciones": ["-자고 하다", "-냐고 하다", "-다고 하다"],
+                "respuesta": "-자고 하다",
+                "explicacion": "-자고 하다 cuenta una propuesta."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "favores-y-situaciones-prueba",
       "titulo": "Prueba de la unidad: Favores y situaciones",
       "dificultad": 3,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,

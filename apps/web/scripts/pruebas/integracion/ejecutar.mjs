@@ -4,6 +4,7 @@
 import { resumir } from '../apoyo.mjs'
 
 import './chat-llamada.test.mjs'
+import './contenido-b1-b2.test.mjs'
 import './contenido-numeros.test.mjs'
 import './correccion.test.mjs'
 import './diario.test.mjs'

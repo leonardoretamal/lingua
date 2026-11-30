@@ -19,8 +19,8 @@
             "tema": "Preparar una fiesta de cumpleaños",
             "situacion": "Organizas una fiesta sorpresa y hablas con un amigo sobre la comida, el regalo y la hora.",
             "apertura": {
-              "coreano": "이번 주말에 생일 파티가 있는데 같이 준비할래요?",
-              "romanizacion": "ibeon jumare saengil patiga inneunde gachi junbihallaeyo?",
+              "coreano": "이번 주말에 생일 파티가 있는데 같이 준비할까요?",
+              "romanizacion": "ibeon jumare saengil patiga inneunde gachi junbihalkkayo?",
               "traduccion": "Este fin de semana hay una fiesta de cumpleaños, ¿quieres prepararla conmigo?"
             },
             "minimoIntercambios": 3

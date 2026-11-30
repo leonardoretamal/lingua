@@ -519,10 +519,295 @@
       ]
     },
     {
+      "slug": "a2-viaje-3-si-llueve",
+      "titulo": "Si llueve, cambiamos el plan",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "a2-condicional-myeon",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "informal",
+          "payload": {
+            "coreano": "비가 오면 집에 있어요.",
+            "romanizacion": "biga omyeon jibe isseoyo.",
+            "traduccion": "Si llueve, me quedo en casa.",
+            "nota": "오다 termina en vocal, así que la condición toma -면.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "informal",
+          "payload": {
+            "coreano": "날씨가 좋으면 공원에 가요.",
+            "romanizacion": "nalssiga joeumyeon gongwone gayo.",
+            "traduccion": "Si hace buen tiempo, voy al parque.",
+            "nota": "좋다 termina en consonante, así que toma -으면.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "informal",
+          "payload": {
+            "coreano": "표가 없으면 내일 사요.",
+            "romanizacion": "pyoga eopseumyeon naeil sayo.",
+            "traduccion": "Si no hay pasajes, los compro mañana.",
+            "nota": "표 es el pasaje o la entrada; 없으면 es 없어요 con -으면.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "informal",
+          "payload": {
+            "coreano": "주말에 바쁘면 여행을 안 가요.",
+            "romanizacion": "jumare bappeumyeon yeohaengeul an gayo.",
+            "traduccion": "Si estoy ocupado el fin de semana, no viajo.",
+            "nota": "바쁘다 mantiene la ㅡ antes de -면: 바쁘면.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 5,
+          "formality": "informal",
+          "payload": {
+            "coreano": "시간이 있으면 기차로 가요.",
+            "romanizacion": "sigani isseumyeon gicharo gayo.",
+            "traduccion": "Si tengo tiempo, voy en tren.",
+            "nota": "있으면 viene de 있다; 기차로 usa la partícula de medio -(으)로.",
+            "formalidad": "informal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "날씨가 좋으면 공원에 가요.",
+            "opciones": [
+              "Si hace buen tiempo, voy al parque.",
+              "Si llueve, me quedo en casa.",
+              "Ayer fui al parque."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-으면 marca la condición y la segunda parte es el resultado."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "표가 없으면 내일 사요.",
+            "opciones": [
+              "Si no hay pasajes, los compro mañana.",
+              "Compré los pasajes ayer.",
+              "Si hay pasajes, los compro mañana."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "없으면 es la condición negativa."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "비가 오면",
+                "romanizacion": "biga omyeon",
+                "espanol": "si llueve"
+              },
+              {
+                "id": "p2",
+                "coreano": "시간이 있으면",
+                "romanizacion": "sigani isseumyeon",
+                "espanol": "si tengo tiempo"
+              },
+              {
+                "id": "p3",
+                "coreano": "표가 없으면",
+                "romanizacion": "pyoga eopseumyeon",
+                "espanol": "si no hay pasajes"
+              }
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Condición: -(으)면."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Si llueve, me quedo en casa.",
+            "coreano": "비가 오면 집에 있어요.",
+            "romanizacion": "biga omyeon jibe isseoyo.",
+            "pista": "오다 + -면.",
+            "explicacion": "-면 une la condición con el resultado."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "날씨가 좋___ 공원에 가요.",
+            "traduccion": "Si hace buen tiempo, voy al parque.",
+            "respuesta": "으면",
+            "explicacion": "좋다 termina en consonante y toma -으면."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Condición: -(으)면",
+            "reglaFormula": "raíz + -으면 (tras consonante) o -면 (tras vocal)",
+            "contexto": "Decir que si tienes tiempo vas en tren",
+            "palabras": ["시간이", "있으면", "기차로", "가요"],
+            "oracionCorrecta": "시간이 있으면 기차로 가요.",
+            "explicacion": "La condición va primero y el resultado después."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "비가 오면 집에 있어요.",
+            "romanizacion": "biga omyeon jibe isseoyo.",
+            "traduccion": "Si llueve, me quedo en casa."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "날씨가 좋으면 공원에 가요.",
+            "romanizacion": "nalssiga joeumyeon gongwone gayo.",
+            "traduccion": "Si hace buen tiempo, voy al parque."
+          }
+        },
+        {
+          "tipo": "conversacion",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "tema": "Planes según el tiempo",
+            "situacion": "Hablas de lo que haces según el clima del fin de semana.",
+            "apertura": {
+              "coreano": "주말에 비가 오면 뭐 해요?",
+              "romanizacion": "jumare biga omyeon mwo haeyo?",
+              "traduccion": "¿Qué haces si llueve el fin de semana?"
+            },
+            "minimoIntercambios": 3
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Condición: -(으)면 y recicla lo aprendido en la unidad.",
+            "preguntas": [
+              {
+                "id": "p1",
+                "enunciado": "¿Qué significa 비가 오면 집에 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si llueve, me quedo en casa.",
+                  "Si llueve, voy al parque.",
+                  "Ayer llovió en casa."
+                ],
+                "respuesta": "Si llueve, me quedo en casa.",
+                "explicacion": "오면 marca la condición."
+              },
+              {
+                "id": "p2",
+                "enunciado": "Completa la frase: 날씨가 좋___ 공원에 가요.",
+                "tipo": "escribir",
+                "respuesta": "으면"
+              },
+              {
+                "id": "p3",
+                "enunciado": "¿Qué significa 표가 없으면 내일 사요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si no hay pasajes, los compro mañana.",
+                  "Compré los pasajes ayer.",
+                  "Si hay pasajes, los compro mañana."
+                ],
+                "respuesta": "Si no hay pasajes, los compro mañana.",
+                "explicacion": "없으면 es la condición negativa."
+              },
+              {
+                "id": "p4",
+                "enunciado": "Escribe \"Si tengo tiempo, voy en tren\" en coreano",
+                "tipo": "escribir",
+                "respuesta": "시간이 있으면 기차로 가요."
+              },
+              {
+                "id": "p5",
+                "enunciado": "¿Cuál es la forma correcta de 좋다 con -면?",
+                "tipo": "elegir",
+                "opciones": ["좋으면", "좋면", "좋고"],
+                "respuesta": "좋으면",
+                "explicacion": "좋다 termina en consonante."
+              },
+              {
+                "id": "p6",
+                "enunciado": "¿Qué significa 시간이 있으면 기차로 가요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si tengo tiempo, voy en tren.",
+                  "Si tengo tiempo, voy en bus.",
+                  "No tengo tiempo para el tren."
+                ],
+                "respuesta": "Si tengo tiempo, voy en tren.",
+                "explicacion": "있으면 marca la condición."
+              },
+              {
+                "id": "p7",
+                "enunciado": "¿Qué significa 주말에 바쁘면 여행을 안 가요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si estoy ocupado el fin de semana, no viajo.",
+                  "El fin de semana viajo siempre.",
+                  "Estuve ocupado el fin de semana."
+                ],
+                "respuesta": "Si estoy ocupado el fin de semana, no viajo.",
+                "explicacion": "바쁘면 marca la condición."
+              },
+              {
+                "id": "p8",
+                "enunciado": "Completa la frase: 비가 오___ 집에 있어요.",
+                "tipo": "escribir",
+                "respuesta": "면"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "viaje-agradable-prueba",
       "titulo": "Prueba de la unidad: Viaje agradable",
       "dificultad": 3,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,

@@ -179,7 +179,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Las reglas de la biblioteca",
-            "texto": "우리 동네 도서관에는 지켜야 할 규칙이 있어요. 도서관 안에서는 큰 소리로 말하면 안 돼요. 음식과 음료는 가져올 수 없어요. 책을 읽은 뒤에는 꼭 원래 자리에 꽂아야 해요. 컴퓨터를 사용하면 안 되는 시간도 있어요. 휴대 전화는 조용한 모드로 해야 해요. 이 규칙을 지키지 않으면 직원이 조용히 주의를 줘요. 하지만 규칙은 모두를 위해 필요해요. 저는 도서관에서 공부하는 것을 좋아해요. 조용한 곳에서 공부하면 집중이 잘 돼요.",
+            "texto": "우리 동네 도서관에는 지켜야 하는 규칙이 있어요. 도서관 안에서는 큰 소리로 말하면 안 돼요. 음식과 음료는 가져올 수 없어요. 책을 읽은 후에는 꼭 원래 자리에 꽂아야 해요. 컴퓨터를 사용하면 안 되는 시간도 있어요. 휴대 전화는 조용한 모드로 해야 해요. 이 규칙을 지키지 않으면 직원이 조용히 주의를 줘요. 하지만 규칙은 모두에게 필요해요. 저는 도서관에서 공부하는 것을 좋아해요. 조용한 곳에서 공부하면 집중이 잘 돼요.",
             "traduccion": "La biblioteca de mi barrio tiene reglas que hay que respetar. Dentro de la biblioteca no se debe hablar en voz alta. No se puede traer comida ni bebidas. Después de leer un libro hay que devolverlo a su lugar. También hay horarios en los que no se puede usar la computadora. El teléfono debe estar en modo silencioso. Si no se respetan estas reglas, un empleado llama la atención con calma. Pero las reglas son necesarias para todos. Me gusta estudiar en la biblioteca. Cuando estudio en un lugar tranquilo, me concentro bien.",
             "preguntas": [
               {
@@ -470,7 +470,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Lo que se permite en el museo",
-            "texto": "저는 오늘 미술관에 갔어요. 안내소에서 무엇을 해도 되는지 물어보았어요. 사진을 찍어도 된다고 했어요. 다만 플래시는 사용하면 안 된대요. 작은 가방은 가지고 들어가도 돼요. 큰 가방은 입구에 맡겨야 해요. 전시실에서는 조용히 이야기해도 괜찮아요. 벤치에 앉아서 쉬어도 돼요. 물은 마셔도 되지만 음식은 먹으면 안 돼요. 저는 안내 책자를 받아서 천천히 읽었어요. 규칙을 알면 더 편하게 관람할 수 있어요. 저는 다음 주에 다시 오려고 해요.",
+            "texto": "저는 오늘 미술관에 갔어요. 안내소에서 규칙을 물어보았어요. 사진을 찍어도 돼요. 다만 플래시는 사용하면 안 돼요. 작은 가방은 가지고 들어가도 돼요. 큰 가방은 입구에 맡겨야 해요. 전시실에서는 조용히 이야기해도 괜찮아요. 벤치에 앉아서 쉬어도 돼요. 물은 마셔도 되지만 음식은 먹으면 안 돼요. 저는 안내 책자를 받아서 천천히 읽었어요. 규칙을 알면 더 편하게 관람할 수 있어요. 저는 다음 주에 다시 오려고 해요.",
             "traduccion": "Hoy fui al museo de arte. En el mostrador de información pregunté qué se podía hacer. Me dijeron que se pueden tomar fotos. Sin embargo, no se puede usar el flash. Se puede entrar con un bolso pequeño. Los bolsos grandes hay que dejarlos en la entrada. En las salas se puede hablar en voz baja. Se puede sentar en un banco a descansar. Se puede beber agua, pero no se puede comer. Recibí un folleto y lo leí despacio. Cuando conoces las reglas, puedes visitar el museo con más comodidad. Voy a volver la próxima semana.",
             "preguntas": [
               {
@@ -478,7 +478,7 @@
                 "enunciado": "¿Se pueden tomar fotos?",
                 "opciones": ["Sí, pero sin flash", "No, en absoluto", "Solo con un guía"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 사진을 찍어도 된다고 했어요. 다만 플래시는 사용하면 안 된대요."
+                "explicacion": "Dice 사진을 찍어도 돼요. 다만 플래시는 사용하면 안 돼요."
               },
               {
                 "id": "r2",

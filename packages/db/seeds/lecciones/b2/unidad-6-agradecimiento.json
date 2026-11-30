@@ -29,10 +29,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "솔직하게 이야기했더라면 친구가 화내지 않았을 텐데.",
-            "romanizacion": "soljikhage iyagihaetdeoramyeon chinguga hwanaeji anasseul tende",
+            "coreano": "솔직하게 이야기했더라면 친구가 화내지 않았을 거예요.",
+            "romanizacion": "soljikhage iyagihaetdeoramyeon chinguga hwanaeji anasseul geoyeyo",
             "traduccion": "Si hubiera hablado con sinceridad, mi amigo no se habría enojado.",
-            "nota": "화내다 es enojarse; -았을 텐데 añade el lamento.",
+            "nota": "화내다 es enojarse; -았을 거예요 expresa la suposición sobre el pasado.",
             "formalidad": "formal"
           }
         },
@@ -130,8 +130,8 @@
           "formality": "formal",
           "payload": {
             "traduccion": "Si hubiera hablado con sinceridad, mi amigo no se habría enojado.",
-            "palabras": ["솔직하게", "이야기했더라면", "친구가", "화내지", "않았을 텐데"],
-            "oracionCorrecta": "솔직하게 이야기했더라면 친구가 화내지 않았을 텐데.",
+            "palabras": ["솔직하게", "이야기했더라면", "친구가", "화내지", "않았을 거예요"],
+            "oracionCorrecta": "솔직하게 이야기했더라면 친구가 화내지 않았을 거예요.",
             "explicacion": "La condición irreal va primero."
           }
         },
@@ -188,7 +188,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Una disculpa pendiente",
-            "texto": "작년에 친한 친구와 크게 다퉜어요. 저는 화가 나서 연락을 모두 끊었어요. 시간이 지나고 생각해 보니 제가 먼저 오해한 부분도 있었어요. 그때 솔직하게 이야기했더라면 싸우지 않았을 거예요. 처음에는 화가 났는데 지금은 후회해요. 친구에게 먼저 사과했더라면 관계가 이렇게 멀어지지 않았을 텐데요. 오랜 고민 끝에 용서를 구하는 문자를 보냈어요. 친구는 바로 답장을 주었어요. 늦었지만 사과하길 잘했어요. 친구는 저보다 먼저 연락을 기다리고 있었다고 했어요. 우리는 그날 밤 오랫동안 이야기를 나눴어요. 서로 오해했던 부분을 하나씩 풀어 갔어요. 다시 만나기로 약속했고, 이제는 예전처럼 편하게 지내요. 그날의 대화 덕분에 우리는 서로를 더 잘 알게 됐어요.",
+            "texto": "작년에 친한 친구와 크게 다퉜어요. 저는 화가 나서 연락을 모두 끊었어요. 시간이 지나고 생각해 보니 제가 먼저 오해한 부분도 있었어요. 그때 솔직하게 이야기했더라면 싸우지 않았을 거예요. 처음에는 화가 났는데 지금은 후회해요. 친구에게 먼저 사과했더라면 관계가 이렇게 멀어지지 않았을 거예요. 오랜 고민 끝에 용서를 구하는 문자를 보냈어요. 친구는 바로 답장을 주었어요. 늦었지만 사과하길 잘했어요. 친구는 저보다 먼저 연락을 기다리고 있었다고 했어요. 우리는 그날 밤 오랫동안 이야기를 나눴어요. 서로 오해했던 부분을 하나씩 풀어 갔어요. 다시 만나기로 약속했고, 이제는 예전처럼 편하게 지내요. 그날의 대화 덕분에 우리는 서로를 더 잘 알게 됐어요.",
             "traduccion": "El año pasado discutí gravemente con una amiga cercana. Yo estaba tan enojado que corté todo contacto. Con el tiempo, al pensarlo, me di cuenta de que yo también había malinterpretado primero. Si en ese momento hubiera hablado con sinceridad, no habríamos peleado. Al principio estaba enojado, pero ahora me arrepiento. Si le hubiera pedido disculpas primero, la relación no se habría alejado tanto. Después de mucho pensarlo, le envié un mensaje pidiendo perdón. Ella respondió de inmediato. Llegué tarde, pero hice bien en disculparme. Mi amiga me dijo que había estado esperando mi contacto. Esa noche hablamos durante mucho tiempo. Fuimos aclarando uno por uno los malentendidos. Quedamos en volver a encontrarnos y ahora nos tratamos con la misma comodidad de antes. Gracias a la conversación de ese día nos conocimos mejor.",
             "preguntas": [
               {
@@ -475,7 +475,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Un susto en la calle",
-            "texto": "어제 집에서 나오다가 계단에서 넘어질 뻔했어요. 손에 가방이 많아서 앞이 잘 보이지 않았어요. 옆에 있던 사람이 제 팔을 잡아 줘서 다행이었어요. 그 뒤로 버스를 타려고 뛰었는데 문이 닫히기 직전에 겨우 탔어요. 조금만 늦었더라면 버스를 놓칠 뻔했어요. 회사에 도착하고 나서야 가방 안에 지갑이 없는 것을 알았어요. 깜짝 놀라서 다시 버스 정류장으로 갔는데 지갑은 그대로 있었어요. 오늘은 정말 조심해야겠어요. 지갑을 찾은 뒤에는 그 사람에게 고맙다고 인사를 했어요. 집에 돌아와서 가방을 정리했어요. 앞으로는 외출할 때 가방을 꼭 확인하려고 해요. 작은 실수가 큰일로 이어질 수 있다는 것을 느꼈어요.",
+            "texto": "어제 집에서 나오다가 계단에서 넘어질 뻔했어요. 손에 가방이 많아서 앞이 잘 보이지 않았어요. 옆에 있던 사람이 제 팔을 잡아 줘서 다행이었어요. 그 뒤로 버스를 타려고 뛰었는데 문이 닫히기 직전에 겨우 탔어요. 조금만 늦었더라면 버스를 놓칠 뻔했어요. 회사에 도착해서 가방 안에 지갑이 없는 것을 알았어요. 깜짝 놀라서 다시 버스 정류장으로 갔는데 지갑은 그대로 있었어요. 오늘은 정말 조심해야겠어요. 지갑을 찾은 뒤에는 그 사람에게 고맙다고 인사를 했어요. 집에 돌아와서 가방을 정리했어요. 앞으로는 외출할 때 가방을 꼭 확인하려고 해요. 작은 실수가 큰일로 이어질 수 있다는 것을 느꼈어요.",
             "traduccion": "Ayer, al salir de casa, casi me caigo en la escalera. Tenía muchas bolsas en las manos y no veía bien delante. Fue una suerte que la persona de al lado me sujetara el brazo. Después corrí para tomar el autobús y lo abordé justo antes de que se cerrara la puerta. Si hubiera llegado un poco más tarde, casi lo pierdo. Solo al llegar a la oficina me di cuenta de que no tenía la cartera en la bolsa. Me asusté y volví a la parada, pero la cartera seguía allí. Hoy tengo que tener mucho cuidado. Después de encontrar la cartera, di las gracias a esa persona. Al volver a casa ordené la bolsa. En adelante revisaré siempre la bolsa antes de salir. Sentí que un pequeño descuido puede convertirse en un problema grande.",
             "preguntas": [
               {

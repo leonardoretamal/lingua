@@ -470,7 +470,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "La profesora que no es médica",
-            "texto": "저는 박하늘이에요. 저는 회사원이 아니에요. 초등학교에서 아이들을 가르치는 선생님이에요. 제 전공은 의학이 아니라 교육학이에요. 아침에는 학교에 일찍 가고 오후에는 아이들과 함께 공부해요. 제 일은 아이들이 새로운 것을 배우도록 돕는 일이에요. 가끔 힘들지만 아주 보람 있어요. 제 가방은 회사 가방이 아니고 책이 많이 들어 있는 큰 가방이에요. 제 친구는 저를 의사라고 자주 착각해요. 그래서 저는 웃으면서 의사가 아니라고 말해요. 우리는 함께 웃으면서 이야기를 나눠요.",
+            "texto": "저는 박하늘이에요. 저는 회사원이 아니에요. 초등학교에서 아이들을 가르치는 선생님이에요. 제 전공은 의학이 아니고 교육학이에요. 아침에는 학교에 일찍 가고 오후에는 아이들과 함께 공부해요. 제 일은 아이들에게 새로운 것을 가르치는 일이에요. 가끔 힘들지만 아주 보람 있어요. 제 가방은 회사 가방이 아니고 책이 많이 들어 있는 큰 가방이에요. 제 친구는 저를 의사라고 자주 착각해요. 그래서 저는 웃으면서 의사가 아니라고 말해요. 우리는 함께 웃으면서 이야기를 나눠요.",
             "traduccion": "Soy Park Haneul. No soy empleada de empresa. Soy maestra y enseño a niños en una escuela primaria. Mi especialidad no es medicina, sino pedagogía. Por la mañana voy temprano a la escuela y por la tarde estudio con los niños. Mi trabajo es ayudar a los niños a aprender cosas nuevas. A veces es duro, pero es muy gratificante. Mi bolso no es un bolso de oficina, sino un bolso grande con muchos libros. Mis amigos a menudo me confunden con una médica. Por eso les digo sonriendo que no soy médica. Conversamos y nos reímos juntos.",
             "preguntas": [
               {
@@ -485,7 +485,7 @@
                 "enunciado": "¿Cuál es su especialidad?",
                 "opciones": ["Pedagogía", "Medicina", "Derecho"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 제 전공은 의학이 아니라 교육학이에요."
+                "explicacion": "Dice 제 전공은 의학이 아니고 교육학이에요."
               },
               {
                 "id": "r3",

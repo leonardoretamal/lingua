@@ -132,6 +132,7 @@ Antes llamada "Escalado". La persona responsable pidió foco en coreano y trabaj
 - [x] Fase 2: todo B1 y B2
   - [x] B1 Sejong 3A + 3B (12 unidades y prueba, 25 lecciones, 28 reglas)
   - [x] B2 Sejong 4A + 4B (12 unidades y prueba, 25 lecciones, 27 reglas)
+  - Auditoría de B1 y B2 del 30/11/2026: huecos, fuentes, matrices y pendientes en `docs/auditoria-b1-b2.md`.
 - [x] Fase 3: todo C1 y C2
   - [x] C1 Sejong 5A + 5B (12 unidades y prueba, 25 lecciones, 29 reglas)
   - [x] C2 Sejong 6A + 6B (12 unidades y prueba, 25 lecciones, 29 reglas, enfoque mixto gramática y cultura)

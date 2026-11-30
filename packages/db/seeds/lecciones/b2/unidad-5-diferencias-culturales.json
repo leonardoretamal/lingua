@@ -281,11 +281,11 @@
                 "enunciado": "Repaso de la regla anterior: ¿qué significa 문화가 다르더라도 서로 설명하면 오해가 줄어들어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen. Al principio pensaba que mi forma era más cómoda. Pero cada vez que comía en casa de mis amigos coreanos aprendía algo nuevo. Descubrí que la consideración hacia los mayores es el centro de la etiqueta. Ahora acepto con naturalidad las diferencias entre las dos culturas.",
+                  "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen.",
                   "Como las culturas son distintas, no vale la pena explicar.",
                   "Los malentendidos aumentan siempre."
                 ],
-                "respuesta": "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen. Al principio pensaba que mi forma era más cómoda. Pero cada vez que comía en casa de mis amigos coreanos aprendía algo nuevo. Descubrí que la consideración hacia los mayores es el centro de la etiqueta. Ahora acepto con naturalidad las diferencias entre las dos culturas.",
+                "respuesta": "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen.",
                 "explicacion": "Repaso de -더라도: concesión fuerte."
               }
             ]
@@ -332,10 +332,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "설명을 들었는데도 아직 잘 모르겠어요.",
-            "romanizacion": "seolmyeongeul deureonneundedo ajik jal moreugesseoyo",
-            "traduccion": "Aunque escuché la explicación, todavía no entiendo bien.",
-            "nota": "-는데도 añade concesión sobre el contexto anterior.",
+            "coreano": "설명을 들었지만 아직 잘 모르겠어요.",
+            "romanizacion": "seolmyeongeul deureotjiman ajik jal moreugesseoyo",
+            "traduccion": "Escuché la explicación, pero todavía no entiendo bien.",
+            "nota": "-지만 marca el contraste con la acción anterior.",
             "formalidad": "formal"
           }
         },
@@ -468,9 +468,9 @@
           "orden": 12,
           "formality": "formal",
           "payload": {
-            "coreano": "설명을 들었는데도 아직 잘 모르겠어요.",
-            "romanizacion": "seolmyeongeul deureonneundedo ajik jal moreugesseoyo",
-            "traduccion": "Aunque escuché la explicación, todavía no entiendo bien."
+            "coreano": "설명을 들었지만 아직 잘 모르겠어요.",
+            "romanizacion": "seolmyeongeul deureotjiman ajik jal moreugesseoyo",
+            "traduccion": "Escuché la explicación, pero todavía no entiendo bien."
           }
         },
         {
@@ -479,7 +479,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Un malentendido en la oficina",
-            "texto": "어제 회사에서 작은 실수를 했어요. 회의 시간을 착각해서 늦게 들어갔어요. 팀장님은 아무 말도 하지 않았는데 표정이 좋지 않았어요. 저는 혼날까 봐 걱정했어요. 그런데 회의가 끝난 뒤에 팀장님이 조용히 설명해 주셨어요. 사실은 제 실수가 아니라 안내 메일의 시간이 잘못되었어요. 오해가 풀려서 다행이었어요. 앞으로는 메일을 두 번 확인해야겠어요. 팀장님은 제가 걱정하는 모습을 보고 먼저 다가와 주셨어요. 저는 그 자리에서 제가 착각한 부분을 솔직하게 말했어요. 팀장님은 웃으면서 괜찮다고 하셨어요. 그 뒤로 우리는 회의 시간을 더 분명하게 공유하기로 했어요. 다음 회의에서는 시간을 미리 확인하고 여유 있게 출발하려고 해요.",
+            "texto": "어제 회사에서 작은 실수를 했어요. 회의 시간을 착각해서 늦게 들어갔어요. 팀장님은 아무 말도 하지 않았는데 표정이 좋지 않았어요. 저는 혼날까 봐 걱정했어요. 그런데 회의가 끝난 뒤에 팀장님이 조용히 설명해 주셨어요. 사실은 제 실수가 아니라 안내 메일의 시간이 틀렸어요. 오해가 풀려서 다행이었어요. 앞으로는 메일을 두 번 확인해야겠어요. 팀장님은 제가 걱정하는 모습을 보고 먼저 다가와 주셨어요. 저는 그 자리에서 제가 착각한 부분을 솔직하게 말했어요. 팀장님은 웃으면서 괜찮다고 하셨어요. 그 뒤로 우리는 회의 시간을 더 분명하게 공유하기로 했어요. 다음 회의에서는 시간을 미리 확인하고 여유 있게 출발하려고 해요.",
             "traduccion": "Ayer cometí un pequeño error en la oficina. Confundí la hora de la reunión y entré tarde. El jefe no dijo nada, pero su expresión no era buena. Me preocupaba que me regañara. Sin embargo, al terminar la reunión el jefe me explicó en voz baja. En realidad no era mi error, sino que la hora del correo de aviso estaba mal. Fue un alivio que se aclarara el malentendido. De ahora en adelante tendré que revisar el correo dos veces. El jefe vio que yo estaba preocupado y se acercó primero. En ese momento le dije con sinceridad en qué me había confundido. Él sonrió y me dijo que no pasaba nada. Desde entonces decidimos compartir la hora de las reuniones con más claridad. En la próxima reunión confirmaré la hora con antelación y saldré con tiempo.",
             "preguntas": [
               {
@@ -498,7 +498,7 @@
                 "enunciado": "¿Quién tenía la culpa del problema?",
                 "opciones": ["La hora equivocada en el correo de aviso", "El jefe", "Nadie"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 안내 메일의 시간이 잘못되었어요."
+                "explicacion": "Dice 안내 메일의 시간이 틀렸어요."
               },
               {
                 "id": "r3",
@@ -561,15 +561,15 @@
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 설명을 들었는데도 아직 잘 모르겠어요?",
+                "enunciado": "¿Qué significa 설명을 들었지만 아직 잘 모르겠어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Aunque escuché la explicación, todavía no entiendo bien.",
+                  "Escuché la explicación, pero todavía no entiendo bien.",
                   "Entendí todo con la explicación.",
                   "No escuché la explicación."
                 ],
-                "respuesta": "Aunque escuché la explicación, todavía no entiendo bien.",
-                "explicacion": "-는데도 añade concesión."
+                "respuesta": "Escuché la explicación, pero todavía no entiendo bien.",
+                "explicacion": "-지만 marca el contraste entre las dos ideas."
               },
               {
                 "id": "q6",
@@ -589,10 +589,301 @@
       ]
     },
     {
+      "slug": "b2-cultura-3-a-diferencia-de",
+      "titulo": "A diferencia de mi país",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-comparacion-dalri",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국과 달리 스페인은 여름이 건조해요.",
+            "romanizacion": "hangukgwa dalli seupaineun yeoreumi geonjohaeyo",
+            "traduccion": "A diferencia de Corea, en España el verano es seco.",
+            "nota": "달리 viene de 다르다; 한국 termina en consonante y toma 과 달리.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우리나라와 달리 한국에서는 어른에게 물건을 두 손으로 드려요.",
+            "romanizacion": "urinarawa dalli hangugeseoneun eoreunege mulgeoneul du soneuro deuryeoyo",
+            "traduccion": "A diferencia de mi país, en Corea se entrega un objeto a un adulto con las dos manos.",
+            "nota": "우리나라 termina en vocal y toma 와 달리; 드리다 es la forma humilde de 주다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "예전과 달리 요즘은 배달 음식을 자주 시켜요.",
+            "romanizacion": "yejeongwa dalli yojeumeun baedal eumsigeul jaju sikyeoyo",
+            "traduccion": "A diferencia de antes, estos días pido comida a domicilio con frecuencia.",
+            "nota": "예전 es el pasado; 시키다, pedir comida o encargar algo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국과 달리 우리나라에서는 집에 들어갈 때 신발을 신어요.",
+            "opciones": [
+              "A diferencia de Corea, en mi país se entra a la casa con zapatos.",
+              "En mi país y en Corea se entra descalzo.",
+              "En mi país no se puede entrar a las casas."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "와/과 달리 presenta la diferencia entre dos costumbres."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "형과 달리 동생은 말이 적어요.",
+            "opciones": [
+              "A diferencia del hermano mayor, el menor habla poco.",
+              "El hermano mayor y el menor hablan mucho.",
+              "El hermano menor no tiene hermanos."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "형 termina en consonante: 과 달리."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "풍습",
+                "romanizacion": "pungseup",
+                "espanol": "costumbre"
+              },
+              {
+                "id": "p2",
+                "coreano": "기후",
+                "romanizacion": "gihu",
+                "espanol": "clima"
+              },
+              {
+                "id": "p3",
+                "coreano": "인사",
+                "romanizacion": "insa",
+                "espanol": "saludo"
+              },
+              {
+                "id": "p4",
+                "coreano": "예절",
+                "romanizacion": "yejeol",
+                "espanol": "etiqueta"
+              }
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla A diferencia de: 와/과 달리."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "한국___ 달리 우리나라에서는 악수를 자주 해요.",
+            "traduccion": "A diferencia de Corea, en mi país se da la mano con frecuencia.",
+            "respuesta": "과",
+            "alternativas": ["과"],
+            "explicacion": "한국 termina en consonante, así que toma 과 달리."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "A diferencia del año pasado, este año llueve menos.",
+            "palabras": ["작년과", "달리", "올해는", "비가 적어요"],
+            "oracionCorrecta": "작년과 달리 올해는 비가 적어요.",
+            "explicacion": "작년 termina en consonante: 과 달리."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "A diferencia de: 와/과 달리",
+            "reglaFormula": "sustantivo + 와/과 달리 = a diferencia de",
+            "contexto": "Comparar el invierno de Corea con el de tu país",
+            "palabras": ["한국과", "달리", "우리나라는", "겨울이 따뜻해요"],
+            "oracionCorrecta": "한국과 달리 우리나라는 겨울이 따뜻해요.",
+            "explicacion": "El contraste se marca con 과 달리 después del sustantivo."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "한국와 달리 스페인은 여름이 건조해요.",
+            "traduccion": "A diferencia de Corea, en España el verano es seco.",
+            "reglaNombre": "A diferencia de: 와/과 달리",
+            "reglaFormula": "sustantivo + 와/과 달리 = a diferencia de",
+            "correccion": "한국과 달리 스페인은 여름이 건조해요.",
+            "explicacion": "한국 termina en consonante, así que toma 과, no 와."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "espanol": "A diferencia de mi país, en Corea se usa el lenguaje formal incluso con alguien que se conoce por primera vez.",
+            "coreano": "우리나라와 달리 한국에서는 처음 만난 사람에게도 존댓말을 해요.",
+            "romanizacion": "urinarawa dalli hangugeseoneun cheoeum mannan saramegedo jondaenmareul haeyo",
+            "pista": "우리나라 + 와 달리; 에게도 acumula la partícula de destinatario."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국과 달리 스페인은 여름이 건조해요.",
+            "romanizacion": "hangukgwa dalli seupaineun yeoreumi geonjohaeyo",
+            "traduccion": "A diferencia de Corea, en España el verano es seco."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Dos formas de saludar",
+            "texto": "저는 한국에 온 지 일 년이 됐어요. 우리나라와 달리 한국에서는 어른에게 물건을 드릴 때 두 손을 사용해요. 식사할 때도 어른이 먼저 수저를 드신 후에 우리가 먹어요. 처음에는 이 규칙이 어려웠지만 지금은 자연스러워요. 우리나라와 달리 한국 친구들은 나이를 아주 중요하게 생각해요. 그래서 처음 만나면 나이를 물어보는 경우가 많아요. 예전과 달리 요즘은 외국인에게 먼저 말을 거는 사람도 늘었어요. 저는 이 차이를 설명해 주는 친구가 고마워요. 문화마다 예절이 다르기 때문에 서로 이해하는 마음이 중요해요. 우리나라와 달리 한국에서는 집에 들어갈 때 신발을 벗어요. 이제는 저도 습관처럼 신발을 벗고 들어가요.",
+            "traduccion": "Llevo un año en Corea. A diferencia de mi país, en Corea se usan las dos manos cuando se entrega un objeto a un adulto. Al comer, también esperamos a que el adulto tome primero los cubiertos para empezar. Al principio esta regla me resultaba difícil, pero ahora me sale natural. A diferencia de mi país, mis amigos coreanos dan mucha importancia a la edad. Por eso, al conocerse, es frecuente preguntar la edad. A diferencia de antes, estos días también hay más gente que habla primero con los extranjeros. Agradezco a la amiga que me explica estas diferencias. Como la etiqueta es distinta en cada cultura, lo importante es la disposición a comprenderse. A diferencia de mi país, en Corea uno se quita los zapatos al entrar a una casa. Ahora yo también me los quito por costumbre.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo se entrega un objeto a un adulto en Corea?",
+                "opciones": ["Con las dos manos", "Con una sola mano", "No se entrega"],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 두 손을 사용해요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué se pregunta la edad al conocer a alguien?",
+                "opciones": [
+                  "Porque la edad es muy importante",
+                  "Porque quieren saber la profesión",
+                  "Porque olvidan los nombres"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 나이를 아주 중요하게 생각해요 y 나이를 물어보는 경우가 많아요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hace la persona al entrar a una casa?",
+                "opciones": ["Se quita los zapatos", "Entra con zapatos", "No entra"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 집에 들어갈 때 신발을 벗어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa A diferencia de: 와/과 달리 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국과 달리 스페인은 여름이 건조해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A diferencia de Corea, en España el verano es seco.",
+                  "En Corea y en España el verano es seco.",
+                  "En España el verano es húmedo como en Corea."
+                ],
+                "respuesta": "A diferencia de Corea, en España el verano es seco.",
+                "explicacion": "과 달리 marca el contraste entre los dos países."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 한국___ 달리 우리나라에서는 악수를 자주 해요",
+                "tipo": "escribir",
+                "respuesta": "과",
+                "explicacion": "한국 termina en consonante: 과 달리."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "한국과 달리 스페인은 여름이 건조해요.",
+                  "한국와 달리 스페인은 여름이 건조해요.",
+                  "한국과 달리는 스페인은 여름이 건조해요."
+                ],
+                "respuesta": "한국과 달리 스페인은 여름이 건조해요.",
+                "explicacion": "한국 toma 과 y 달리 no lleva partícula adicional."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: A diferencia del año pasado, este año llueve menos.",
+                "tipo": "escribir",
+                "respuesta": "작년과 달리 올해는 비가 적어요.",
+                "explicacion": "작년 + 과 달리; 적다 describe poca cantidad."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 우리나라와 달리 한국에서는 나이를 중요하게 생각해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A diferencia de mi país, en Corea se da importancia a la edad.",
+                  "En Corea y en mi país la edad no importa.",
+                  "En mi país se da más importancia a la edad."
+                ],
+                "respuesta": "A diferencia de mi país, en Corea se da importancia a la edad.",
+                "explicacion": "와 달리 contrasta mi país con Corea."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 한국 식당은 시끄러운데 저는 그 분위기가 좋아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Los restaurantes coreanos son ruidosos, pero me gusta ese ambiente.",
+                  "Los restaurantes coreanos son silenciosos, pero no me gustan.",
+                  "No conozco los restaurantes coreanos."
+                ],
+                "respuesta": "Los restaurantes coreanos son ruidosos, pero me gusta ese ambiente.",
+                "explicacion": "Repaso de -는데: contexto y contraste."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "diferencias-culturales-prueba",
       "titulo": "Prueba de la unidad: Diferencias culturales",
       "dificultad": 4,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,
@@ -644,11 +935,11 @@
                 "enunciado": "Repaso de la regla anterior: ¿qué significa 문화가 다르더라도 서로 설명하면 오해가 줄어들어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen. Al principio pensaba que mi forma era más cómoda. Pero cada vez que comía en casa de mis amigos coreanos aprendía algo nuevo. Descubrí que la consideración hacia los mayores es el centro de la etiqueta. Ahora acepto con naturalidad las diferencias entre las dos culturas.",
+                  "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen.",
                   "Como las culturas son distintas, no vale la pena explicar.",
                   "Los malentendidos aumentan siempre."
                 ],
-                "respuesta": "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen. Al principio pensaba que mi forma era más cómoda. Pero cada vez que comía en casa de mis amigos coreanos aprendía algo nuevo. Descubrí que la consideración hacia los mayores es el centro de la etiqueta. Ahora acepto con naturalidad las diferencias entre las dos culturas.",
+                "respuesta": "Aunque las culturas sean distintas, si nos explicamos, los malentendidos disminuyen.",
                 "explicacion": "Repaso de -더라도: concesión fuerte."
               },
               {
@@ -665,15 +956,15 @@
               },
               {
                 "id": "q6",
-                "enunciado": "¿Qué significa 설명을 들었는데도 아직 잘 모르겠어요?",
+                "enunciado": "¿Qué significa 설명을 들었지만 아직 잘 모르겠어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Aunque escuché la explicación, todavía no entiendo bien.",
+                  "Escuché la explicación, pero todavía no entiendo bien.",
                   "Entendí todo con la explicación.",
                   "No escuché la explicación."
                 ],
-                "respuesta": "Aunque escuché la explicación, todavía no entiendo bien.",
-                "explicacion": "-는데도 añade concesión."
+                "respuesta": "Escuché la explicación, pero todavía no entiendo bien.",
+                "explicacion": "-지만 marca el contraste entre las dos ideas."
               },
               {
                 "id": "q7",
@@ -686,6 +977,18 @@
                 ],
                 "respuesta": "No como carne, pero pescado sí.",
                 "explicacion": "Repaso de 은/는: contraste entre dos temas."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Qué significa 한국과 달리 스페인은 여름이 건조해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A diferencia de Corea, en España el verano es seco.",
+                  "En Corea y en España el verano es seco.",
+                  "En España el verano es húmedo como en Corea."
+                ],
+                "respuesta": "A diferencia de Corea, en España el verano es seco.",
+                "explicacion": "과 달리 marca el contraste entre los dos países."
               }
             ]
           }

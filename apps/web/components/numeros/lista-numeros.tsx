@@ -16,8 +16,11 @@ import { Revelar } from '@lingua/ui/components/revelar'
 import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
+import { BloqueCantidades } from './bloque-cantidades'
 import { BloqueContadores } from './bloque-contadores'
+import { BloqueFechas } from './bloque-fechas'
 import { BloqueHora } from './bloque-hora'
+import { BloqueNumerosGrandes } from './bloque-numeros-grandes'
 import { BloquePrecios } from './bloque-precios'
 import { PaginacionNumeros } from './paginacion-numeros'
 import { TarjetaNumero } from './tarjeta-numero'
@@ -103,7 +106,10 @@ export function ListaNumeros() {
       </section>
 
       <BloqueContadores />
+      <BloqueCantidades />
       <BloqueHora />
+      <BloqueFechas />
+      <BloqueNumerosGrandes />
       <BloquePrecios />
     </div>
   )

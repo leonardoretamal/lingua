@@ -20,7 +20,7 @@
             "coreano": "한국에 이사한 지 벌써 일 년이 됐어요.",
             "romanizacion": "hanguge isahan ji beolsseo illyeoni dwaesseoyo",
             "traduccion": "Ya hace un año que me mudé a Corea.",
-            "nota": "-(으)ㄴ 지 expresa el tiempo transcurrido desde una acción.",
+            "nota": "-(으)ㄴ 지 expresa el tiempo transcurrido desde una acción. El número 일 es sino-coreano: puedes repasarlo en la pestaña Números.",
             "formalidad": "formal"
           }
         },
@@ -53,14 +53,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "한국에 온 지 두 달밖에 안 됐어요.",
+            "coreano": "한국에 온 지 아직 두 달이 안 됐어요.",
             "opciones": [
-              "Hace solo dos meses que llegué a Corea.",
+              "Todavía no llevo dos meses en Corea.",
               "Hace dos años que llegué a Corea.",
               "Llegué hace dos días."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-(으)ㄴ 지 + 두 달 indica dos meses desde la llegada."
+            "explicacion": "-(으)ㄴ 지 + 두 달 indica el tiempo desde la llegada; 안 됐어요 lo niega."
           }
         },
         {

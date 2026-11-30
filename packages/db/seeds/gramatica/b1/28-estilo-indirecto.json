@@ -1,0 +1,56 @@
+{
+  "slug": "b1-estilo-indirecto",
+  "nombre": "Contar lo que dijo alguien: estilo indirecto",
+  "cefrLevel": "B1",
+  "formula": "verbo + -다고 / -냐고 / -자고 / -(으)라고 하다 = decir que, preguntar si, proponer o pedir algo",
+  "orden": 28,
+  "ejemplos": [
+    {
+      "coreano": "친구가 내일 온다고 했어요.",
+      "romanizacion": "chinguga naeil ondago haesseoyo",
+      "traduccion": "Mi amigo dijo que viene mañana."
+    },
+    {
+      "coreano": "선생님이 어디에 가냐고 물었어요.",
+      "romanizacion": "seonsaengnimi eodie ganyago mureosseoyo",
+      "traduccion": "El profesor preguntó adónde voy."
+    },
+    {
+      "coreano": "친구가 같이 가자고 했어요.",
+      "romanizacion": "chinguga gachi jagago haesseoyo",
+      "traduccion": "Mi amigo propuso ir juntos."
+    },
+    {
+      "coreano": "동생이 물을 가져다 달라고 했어요.",
+      "romanizacion": "dongsaengi mureul gajyeoda dallago haesseoyo",
+      "traduccion": "Mi hermano menor me pidió que le trajera agua."
+    }
+  ],
+  "excepciones": [
+    "Con adjetivos también se usa -다고: 바쁘다고 했어요.",
+    "Para pedir un favor con 주다 se usa -아/어 달라고: 도와달라고 했어요.",
+    "Las órdenes usan -(으)라고: 일찍 오라고 했어요.",
+    "En conversación se contrae a -대요, -냬요, -재요 y -달래요."
+  ],
+  "comparacionEs": "Es el estilo indirecto del español: dijo que..., preguntó si..., propuso que..., pidió que...",
+  "comparacionEn": "Reported speech: he said that, asked whether, suggested that, asked someone to do something.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "비가 온다고 들었어요.",
+      "romanizacion": "biga ondago deureosseoyo",
+      "traduccion": "Oí que va a llover."
+    },
+    {
+      "coreano": "엄마가 일찍 자라고 하셨어요.",
+      "romanizacion": "eommaga iljjik jarago hasyeosseoyo",
+      "traduccion": "Mi mamá me dijo que durmiera temprano."
+    },
+    {
+      "coreano": "친구가 어제 아팠냐고 물었어요.",
+      "romanizacion": "chinguga eoje apatnyago mureosseoyo",
+      "traduccion": "Mi amigo preguntó si estuve enfermo ayer."
+    }
+  ],
+  "etimologia": "-다고 nace de la terminación escrita -다 más 고 하다, decir de esa manera.",
+  "comparacionZh": "El chino coloca 说 después de la frase citada sin cambiar la terminación; el coreano cambia la terminación según el tipo de frase."
+}

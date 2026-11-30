@@ -462,7 +462,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Las estaciones cambian",
-            "texto": "한국에는 봄, 여름, 가을, 겨울이 뚜렷하게 있어요. 봄에는 날씨가 따뜻해져요. 여름에는 아주 더워지고 낮이 길어져요. 가을에는 하늘이 맑아지고 공기가 시원해져요. 겨울에는 추워지고 낮이 짧아져요. 요즘은 계절이 조금씩 달라지고 있어요. 여름은 더 길어지고 겨울은 짧아졌어요. 그래서 사람들은 날씨 변화에 관심이 많아졌어요. 저는 계절마다 다른 풍경을 보는 것을 좋아해요. 날씨가 변해도 우리의 생활은 계속 이어져요. 가을에는 단풍이 아름다워져요. 저는 가을 하늘을 가장 좋아해요.",
+            "texto": "한국에는 봄, 여름, 가을, 겨울이 뚜렷하게 있어요. 봄에는 날씨가 따뜻해져요. 여름에는 아주 더워지고 낮이 길어져요. 가을에는 하늘이 맑아지고 공기가 시원해져요. 겨울에는 추워지고 낮이 짧아져요. 요즘은 계절이 조금 달라지고 있어요. 여름은 더 길어지고 겨울은 짧아졌어요. 그래서 사람들은 날씨 변화에 관심이 많아졌어요. 저는 계절마다 다른 풍경을 보는 것을 좋아해요. 날씨가 변해도 우리의 생활은 계속 이어져요. 가을에는 단풍이 아름다워져요. 저는 가을 하늘을 가장 좋아해요.",
             "traduccion": "En Corea hay cuatro estaciones bien marcadas. En primavera el clima se vuelve cálido. En verano hace mucho más calor y los días se alargan. En otoño el cielo se despeja y el aire se vuelve fresco. En invierno hace frío y los días se acortan. Últimamente las estaciones están cambiando poco a poco. El verano se está alargando y el invierno se ha acortado. Por eso la gente se interesa más por los cambios del clima. Me gusta ver paisajes distintos en cada estación. Aunque el clima cambie, nuestra vida continúa. En otoño las hojas se vuelven hermosas. El cielo de otoño es mi favorito.",
             "preguntas": [
               {
@@ -488,7 +488,7 @@
                   "Porque ya no hay invierno"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 계절이 조금씩 달라지고 있어요."
+                "explicacion": "Dice 계절이 조금 달라지고 있어요."
               }
             ]
           }
@@ -573,10 +573,306 @@
       ]
     },
     {
+      "slug": "b1-objetos-3-que-sorpresa",
+      "titulo": "Qué sorpresa",
+      "dificultad": 3,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b1-descubrimiento-neyo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "와, 날씨가 정말 춥네요.",
+            "romanizacion": "wa, nalssiga jeongmal chupneyo",
+            "traduccion": "Vaya, hace muchísimo frío.",
+            "nota": "-네요 marca lo que acabas de notar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 가방이 아주 예쁘네요.",
+            "romanizacion": "i gabangi aju yeppeuneyo",
+            "traduccion": "Este bolso es muy bonito, vaya.",
+            "nota": "Con adjetivos, la raíz va directa antes de -네요.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "벌써 열두 시네요.",
+            "romanizacion": "beolsseo yeoldu sineyo",
+            "traduccion": "Vaya, ya son las doce.",
+            "nota": "La hora usa números nativos: repasa las horas en la pestaña Números.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "생각보다 어렵네요.",
+            "romanizacion": "saenggakboda eoryeopneyo",
+            "traduccion": "Es más difícil de lo que pensaba.",
+            "nota": "생각보다 significa más de lo que pensaba.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "여기 사람이 많네요.",
+            "opciones": [
+              "Hay mucha gente aquí, vaya.",
+              "Aquí no hay nadie.",
+              "La gente ya se fue."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "많네요 expresa lo que el hablante acaba de notar."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국어를 잘하시네요!",
+            "opciones": [
+              "¡Habla muy bien coreano!",
+              "No habla coreano.",
+              "Está aprendiendo coreano ahora."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-시- marca respeto y -네요 la sorpresa."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "춥네요",
+                "romanizacion": "chupneyo",
+                "espanol": "Hace frío, vaya"
+              },
+              {
+                "id": "p2",
+                "coreano": "예쁘네요",
+                "romanizacion": "yeppeuneyo",
+                "espanol": "Es bonito, vaya"
+              },
+              {
+                "id": "p3",
+                "coreano": "많네요",
+                "romanizacion": "manneyo",
+                "espanol": "Hay mucho, vaya"
+              },
+              {
+                "id": "p4",
+                "coreano": "어렵네요",
+                "romanizacion": "eoryeopneyo",
+                "espanol": "Es difícil, vaya"
+              }
+            ],
+            "explicacion": "-네요 se une a la raíz del verbo o del adjetivo."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "와, 날씨가 정말 춥___.",
+            "traduccion": "Vaya, hace muchísimo frío.",
+            "respuesta": "네요",
+            "explicacion": "춥다 + -네요."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Este bolso es muy bonito, vaya.",
+            "coreano": "이 가방이 아주 예쁘네요.",
+            "romanizacion": "i gabangi aju yeppeuneyo",
+            "pista": "예쁘다 + -네요.",
+            "explicacion": "La raíz del adjetivo va antes de -네요."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Descubrimiento o sorpresa: -네요",
+            "reglaFormula": "verbo o adjetivo + -네요 = ¡ah, con que...! / veo que...",
+            "contexto": "Comenta que hay mucha gente en el lugar.",
+            "palabras": ["여기", "사람이", "정말", "많네요"],
+            "oracionCorrecta": "여기 사람이 정말 많네요",
+            "explicacion": "많다 + -네요 para lo que acabas de ver."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "날씨가 따뜻해지었어요.",
+            "traduccion": "El clima se volvió cálido.",
+            "reglaNombre": "Cambios: -아지다/어지다",
+            "reglaFormula": "adjetivo + -아지다/어지다 = volverse, ponerse (más)",
+            "correccion": "날씨가 따뜻해졌어요.",
+            "explicacion": "지다 se contrae: 해지었어요 se dice 해졌어요."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La primera nieve",
+            "texto": "오늘 아침에 창문을 열었어요. 밖을 보니까 눈이 많이 오네요. 눈이 많이 와서 세상이 아주 예쁘네요. 작년보다 눈이 더 많이 오네요. 저는 따뜻한 코트를 꺼냈어요. 그런데 코트가 조금 작네요. 그래서 새 코트를 사야 돼요. 오후에 친구에게 전화를 했어요. 친구도 지금 눈을 보고 있네요. 우리는 같이 눈사람을 만들 거예요. 우리는 두 시에 공원에서 만날 거예요.",
+            "traduccion": "Esta mañana abrí la ventana. Al mirar afuera veo que está nevando mucho. Como nieva mucho, el mundo está muy bonito. Este año nieva más que el año pasado. Saqué un abrigo abrigado. Pero el abrigo me queda un poco pequeño. Por eso tengo que comprar un abrigo nuevo. Por la tarde llamé a un amigo. Mi amigo también está mirando la nieve ahora. Vamos a hacer un muñeco de nieve juntos. Nos vamos a encontrar a las dos en el parque.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué ve cuando abre la ventana?",
+                "opciones": [
+                  "Que está nevando mucho",
+                  "Que hace mucho viento",
+                  "Que está lloviendo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 눈이 많이 오네요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué problema tiene el abrigo?",
+                "opciones": ["Le queda un poco pequeño", "Es demasiado grande", "No abriga nada"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 코트가 조금 작네요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué van a hacer juntos?",
+                "opciones": [
+                  "Hacer un muñeco de nieve",
+                  "Comprar un abrigo",
+                  "Ver la nieve desde casa"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 같이 눈사람을 만들 거예요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "와, 날씨가 정말 춥네요",
+            "romanizacion": "wa, nalssiga jeongmal chupneyo",
+            "traduccion": "Vaya, hace muchísimo frío."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa la sorpresa con -네요 y el cambio con -아지다/어지다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 여기 사람이 많네요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hay mucha gente aquí, vaya.",
+                  "Aquí no hay nadie.",
+                  "La gente ya se fue."
+                ],
+                "respuesta": "Hay mucha gente aquí, vaya.",
+                "explicacion": "-네요 expresa lo que acabas de notar."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa en coreano: 와, 날씨가 정말 춥___.",
+                "tipo": "escribir",
+                "respuesta": "네요",
+                "explicacion": "춥다 + -네요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 가방이 아주 예쁘네요.",
+                  "이 가방이 아주 예쁘은네요.",
+                  "이 가방이 아주 예뻐네요."
+                ],
+                "respuesta": "이 가방이 아주 예쁘네요.",
+                "explicacion": "La raíz del adjetivo va antes de -네요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe en coreano: Es más difícil de lo que pensaba.",
+                "tipo": "escribir",
+                "respuesta": "생각보다 어렵네요.",
+                "explicacion": "생각보다 + 어렵다 + -네요."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué expresa -네요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Lo que el hablante acaba de notar",
+                  "Una orden directa",
+                  "Una acción del pasado lejano"
+                ],
+                "respuesta": "Lo que el hablante acaba de notar",
+                "explicacion": "-네요 marca un descubrimiento en el momento."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 벌써 열두 시네요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Vaya, ya son las doce.",
+                  "Son las doce y media.",
+                  "Todavía no son las doce."
+                ],
+                "respuesta": "Vaya, ya son las doce.",
+                "explicacion": "벌써 indica que algo llegó antes de lo esperado."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "objetos-y-clima-prueba",
       "titulo": "Prueba de la unidad: Objetos y clima",
       "dificultad": 3,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,

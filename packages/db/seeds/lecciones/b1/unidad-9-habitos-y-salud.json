@@ -179,7 +179,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Pequeños hábitos",
-            "texto": "저는 건강을 위해 매일 작은 습관을 지켜요. 아침마다 물을 한 잔 마셔요. 매주 월요일, 수요일, 금요일에 운동해요. 주말마다 친구와 산책을 해요. 매달 마지막 주에는 새로운 운동을 하나 배워요. 사람마다 건강을 지키는 방법이 달라요. 저는 규칙적으로 움직이는 것이 가장 중요하다고 생각해요. 잠은 매일 일곱 시간 이상 자요. 식사는 매일 같은 시간에 해요. 작은 습관이 쌓이면 몸과 마음이 좋아져요. 저녁에는 가족과 짧게 이야기를 해요.",
+            "texto": "저는 건강하게 살려고 매일 작은 습관을 지켜요. 아침마다 물을 한 잔 마셔요. 매주 월요일, 수요일, 금요일에 운동해요. 주말마다 친구와 산책을 해요. 매달 마지막 주에는 새로운 운동을 하나 배워요. 사람마다 건강을 지키는 방법이 달라요. 저는 규칙적으로 움직이는 것이 가장 중요해요. 잠은 매일 일곱 시간 이상 자요. 식사는 매일 같은 시간에 해요. 작은 습관이 쌓이면 몸과 마음이 좋아져요. 저녁에는 가족과 짧게 이야기를 해요.",
             "traduccion": "Para cuidar mi salud mantengo pequeños hábitos todos los días. Cada mañana bebo un vaso de agua. Hago ejercicio todos los lunes, miércoles y viernes. Cada fin de semana paseo con una amiga. El último semana de cada mes aprendo un ejercicio nuevo. Cada persona tiene una forma distinta de cuidar su salud. Creo que lo más importante es moverse con regularidad. Duermo más de siete horas todos los días. Como a la misma hora cada día. Cuando se acumulan los pequeños hábitos, mejoran el cuerpo y la mente. Por la noche converso un rato con mi familia.",
             "preguntas": [
               {
@@ -462,7 +462,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Mi rutina de la mañana",
-            "texto": "저는 아침에 일어나면 먼저 물을 마셔요. 세수하기 전에 창문을 열어요. 양치하기 전에는 아무것도 먹지 않아요. 아침을 먹기 전에 가볍게 스트레칭을 해요. 학교에 가기 전에 가방을 미리 싸 두어요. 자기 전에는 휴대 전화를 보지 않아요. 대신에 책을 조금 읽어요. 운동하기 전에 꼭 준비 운동을 해요. 이런 습관을 지키기 시작한 뒤로 아침이 훨씬 편해졌어요. 좋은 습관은 하루를 바꾸고, 하루는 한 달을 바꿔요.",
+            "texto": "저는 아침에 일어나면 먼저 물을 마셔요. 세수하기 전에 창문을 열어요. 양치하기 전에는 아무것도 먹지 않아요. 아침을 먹기 전에 가볍게 스트레칭을 해요. 학교에 가기 전에 가방을 미리 싸요. 자기 전에는 휴대 전화를 보지 않아요. 그래서 책을 조금 읽어요. 운동하기 전에 꼭 준비 운동을 해요. 이런 습관을 지킨 후에 아침이 훨씬 편해졌어요. 좋은 습관은 하루를 바꾸고, 하루는 한 달을 바꿔요.",
             "traduccion": "Cuando me levanto por la mañana, primero bebo agua. Antes de lavarme la cara, abro la ventana. Antes de cepillarme los dientes no como nada. Antes de desayunar hago estiramientos suaves. Antes de ir a la escuela preparo la mochila con antelación. Antes de dormir no miro el teléfono. En cambio, leo un poco. Antes de hacer ejercicio siempre caliento. Desde que empecé a mantener estos hábitos, mis mañanas son mucho más cómodas. Un buen hábito cambia un día, y un día cambia un mes.",
             "preguntas": [
               {
@@ -484,7 +484,7 @@
                 "enunciado": "¿Qué hace antes de dormir?",
                 "opciones": ["Lee un libro", "Mira el teléfono", "Hace ejercicio"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 자기 전에는 휴대 전화를 보지 않아요. 대신에 책을 조금 읽어요."
+                "explicacion": "Dice 자기 전에는 휴대 전화를 보지 않아요. 그래서 책을 조금 읽어요."
               }
             ]
           }

@@ -17,6 +17,7 @@ import {
   horaCompleta,
   precioEnWon,
   rangoPaginaNumeros,
+  romanizacionSino,
   textoSino,
 } from '../../../../../packages/config/src/numeros.ts'
 import { comprobar, comprobarIgual, comprobarLanza, describir } from '../apoyo.mjs'
@@ -113,6 +114,13 @@ comprobarIgual(textoSino(3500), '삼천오백', 'tres mil quinientos se dice 삼
 comprobarIgual(textoSino(10000), '만', 'diez mil se dice 만')
 comprobarIgual(textoSino(12000), '만이천', 'doce mil se dice 만이천')
 comprobarIgual(textoSino(30000), '삼만', 'treinta mil se dice 삼만')
+comprobarIgual(textoSino(21), '이십일', 'veintiuno conserva el 일 de la unidad')
+comprobarIgual(textoSino(101), '백일', 'ciento uno conserva el 일 de la unidad')
+comprobarIgual(textoSino(10001), '만일', 'diez mil uno conserva el 일 de la unidad')
+comprobarIgual(romanizacionSino(15), 'sibo', 'quince enlaza la p con la vocal siguiente')
+comprobarIgual(romanizacionSino(21), 'isibil', 'veintiuno enlaza la p con el 일 siguiente')
+comprobarIgual(romanizacionSino(101), 'baegil', 'ciento uno enlaza la k con el 일 siguiente')
+comprobarIgual(romanizacionSino(10001), 'manil', 'diez mil uno une la n con el 일 siguiente')
 
 describir('Precios')
 
