@@ -1,15 +1,34 @@
 'use client'
 
+import { Badge } from '@lingua/ui/components/badge'
 import { Button } from '@lingua/ui/components/button'
 import { EstadoVacio } from '@lingua/ui/components/estado-vacio'
 import { EtiquetaMotorVoz } from '@lingua/ui/components/etiqueta-motor-voz'
 import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { cn } from '@lingua/ui/lib/utils'
-import { HeadphonesIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from 'lucide-react'
-import { useRef } from 'react'
+import {
+  CheckCircle2Icon,
+  HeadphonesIcon,
+  LoaderCircleIcon,
+  MicIcon,
+  PauseIcon,
+  PlayIcon,
+  SkipBackIcon,
+  SkipForwardIcon,
+  SquareIcon,
+  TriangleAlertIcon,
+} from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
-import { PAUSAS_AUDIO, useLectorAudio } from '@/hooks/use-lector-audio'
+import {
+  PAUSAS_AUDIO,
+  REPETICIONES_AUDIO,
+  VELOCIDADES_AUDIO,
+  useLectorAudio,
+} from '@/hooks/use-lector-audio'
+import { useTranscripcion } from '@/hooks/use-transcripcion'
 import type { FraseAudio } from '@/lib/audio-frases'
+import { compararPronunciacion, type ResultadoPronunciacion } from '@/lib/voz/comparacion'
 
 interface PropsReproductorAudio {
   titulo: string
@@ -20,7 +39,34 @@ interface PropsReproductorAudio {
 export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproductorAudio) {
   const lector = useLectorAudio({ titulo, frases })
   const eventoEnviado = useRef(false)
+  const [resultado, setResultado] = useState<ResultadoPronunciacion | null>(null)
+  const [transcripcion, setTranscripcion] = useState<string | null>(null)
   const frase = frases[lector.indice]
+
+  useEffect(() => {
+    setResultado(null)
+    setTranscripcion(null)
+  }, [lector.indice])
+
+  function compararConLaFrase(texto: string) {
+    if (!frase) {
+      return
+    }
+
+    setTranscripcion(texto)
+    setResultado(compararPronunciacion(frase.coreano, texto))
+  }
+
+  const { estado, iniciar, detener } = useTranscripcion({
+    onAutoDetener: (texto) => {
+      if (texto) {
+        compararConLaFrase(texto)
+      }
+    },
+  })
+
+  const grabando = estado === 'grabando'
+  const transcribiendo = estado === 'transcribiendo'
 
   function alternar() {
     if (!lector.reproduciendo && !eventoEnviado.current) {
@@ -33,6 +79,23 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
     }
 
     lector.alternar()
+  }
+
+  async function alternarGrabacion() {
+    if (grabando) {
+      const texto = await detener()
+
+      if (texto) {
+        compararConLaFrase(texto)
+      }
+
+      return
+    }
+
+    lector.detener()
+    setResultado(null)
+    setTranscripcion(null)
+    await iniciar()
   }
 
   if (!frase) {
@@ -48,18 +111,33 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
   }
 
   const progreso = lector.total > 0 ? ((lector.indice + 1) / lector.total) * 100 : 0
+  const avisoVoz =
+    lector.estadoVoz === 'sin-soporte'
+      ? 'Tu navegador no permite reproducir audio. Puedes seguir leyendo las frases, pero no se escucharán.'
+      : lector.estadoVoz === 'sin-coreana'
+        ? 'Este dispositivo no tiene una voz en coreano instalada. La frase se leerá con la voz del sistema y puede sonar distinta. Instala una voz coreana en los ajustes de idioma si quieres acercarte más.'
+        : null
 
   return (
     <TarjetaSuperficie className="flex flex-col gap-6">
       <div className="flex flex-col items-center gap-1 text-center">
         <span className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-          Reproduciendo en bucle
+          {lector.repeticiones > 1 ? 'Repitiendo en bucle' : 'Reproduciendo en bucle'}
         </span>
         <h2 className="font-display text-xl leading-snug font-semibold tracking-tight">{titulo}</h2>
         <p className="text-sm text-muted-foreground">
           Frase {lector.indice + 1} de {lector.total}
         </p>
+        {lector.repeticiones > 1 ? (
+          <Badge variant="periwinkle">
+            Repetición {lector.repeticionActual} de {lector.repeticiones}
+          </Badge>
+        ) : null}
       </div>
+
+      <p className="sr-only" aria-live="polite">
+        {`Frase ${lector.indice + 1} de ${lector.total}: ${frase.coreano}`}
+      </p>
 
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted" aria-hidden="true">
         <div
@@ -78,6 +156,16 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
         ) : null}
       </div>
 
+      {avisoVoz ? (
+        <div
+          role="status"
+          className="flex items-start gap-3 rounded-2xl border border-warning/40 bg-warning/10 p-4"
+        >
+          <TriangleAlertIcon className="mt-0.5 size-5 shrink-0 text-warning" aria-hidden="true" />
+          <p className="text-sm text-muted-foreground">{avisoVoz}</p>
+        </div>
+      ) : null}
+
       <div className="flex items-center justify-center gap-4">
         <Button
           type="button"
@@ -93,6 +181,7 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
           type="button"
           size="icon-lg"
           aria-label={lector.reproduciendo ? 'Pausar' : 'Reproducir'}
+          aria-pressed={lector.reproduciendo}
           onClick={alternar}
           className={cn(
             'size-20 rounded-full shadow-glow transition-transform duration-200 hover:scale-105 active:scale-95',
@@ -117,28 +206,150 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
         </Button>
       </div>
 
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-border/60 bg-card/60 p-4">
-        <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Pausa entre frases
-        </span>
-        <div className="flex flex-wrap justify-center gap-2">
-          {PAUSAS_AUDIO.map((opcion) => (
-            <Button
-              key={opcion}
-              type="button"
-              variant={lector.pausa === opcion ? 'default' : 'outline'}
-              size="sm"
-              className="min-h-11 min-w-11 rounded-full active:scale-[0.98]"
-              aria-pressed={lector.pausa === opcion}
-              onClick={() => lector.setPausa(opcion)}
-            >
-              {opcion} s
-            </Button>
-          ))}
+      <div className="flex flex-col gap-4 rounded-2xl border border-border/60 bg-card/60 p-4">
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Repeticiones por frase
+          </span>
+          <div
+            className="flex flex-wrap justify-center gap-2"
+            role="group"
+            aria-label="Repeticiones por frase"
+          >
+            {REPETICIONES_AUDIO.map((opcion) => (
+              <Button
+                key={opcion}
+                type="button"
+                variant={lector.repeticiones === opcion ? 'default' : 'outline'}
+                size="sm"
+                className="min-h-11 min-w-11 rounded-full active:scale-[0.98]"
+                aria-pressed={lector.repeticiones === opcion}
+                aria-label={`Repetir ${opcion} ${opcion === 1 ? 'vez' : 'veces'}`}
+                onClick={() => lector.setRepeticiones(opcion)}
+              >
+                {opcion}x
+              </Button>
+            ))}
+          </div>
         </div>
-        <div className="flex items-center gap-2">
+
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Velocidad
+          </span>
+          <div
+            className="flex flex-wrap justify-center gap-2"
+            role="group"
+            aria-label="Velocidad de la voz"
+          >
+            {VELOCIDADES_AUDIO.map((opcion) => (
+              <Button
+                key={opcion}
+                type="button"
+                variant={lector.velocidad === opcion ? 'default' : 'outline'}
+                size="sm"
+                className="min-h-11 min-w-11 rounded-full active:scale-[0.98]"
+                aria-pressed={lector.velocidad === opcion}
+                aria-label={`Velocidad ${opcion}`}
+                onClick={() => lector.setVelocidad(opcion)}
+              >
+                {opcion}x
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Pausa entre frases
+          </span>
+          <div
+            className="flex flex-wrap justify-center gap-2"
+            role="group"
+            aria-label="Pausa entre frases"
+          >
+            {PAUSAS_AUDIO.map((opcion) => (
+              <Button
+                key={opcion}
+                type="button"
+                variant={lector.pausa === opcion ? 'default' : 'outline'}
+                size="sm"
+                className="min-h-11 min-w-11 rounded-full active:scale-[0.98]"
+                aria-pressed={lector.pausa === opcion}
+                aria-label={`Pausa de ${opcion} segundos`}
+                onClick={() => lector.setPausa(opcion)}
+              >
+                {opcion} s
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-center gap-2">
+          {lector.nombreVoz ? (
+            <span className="text-xs text-muted-foreground">Voz: {lector.nombreVoz}</span>
+          ) : null}
           <EtiquetaMotorVoz />
         </div>
+      </div>
+
+      <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-card/60 p-4">
+        <div className="flex flex-col gap-1">
+          <span className="text-sm font-medium">Compara tu pronunciación</span>
+          <p className="text-xs text-muted-foreground">
+            Graba la frase y te decimos qué tan cerca quedó del coreano.
+          </p>
+        </div>
+        <Button
+          type="button"
+          variant={grabando ? 'destructive' : 'outline'}
+          className="min-h-11 self-start rounded-full"
+          disabled={transcribiendo}
+          onClick={() => void alternarGrabacion()}
+        >
+          {transcribiendo ? (
+            <LoaderCircleIcon className="animate-spin" aria-hidden="true" />
+          ) : grabando ? (
+            <SquareIcon aria-hidden="true" />
+          ) : (
+            <MicIcon aria-hidden="true" />
+          )}
+          {transcribiendo ? 'Transcribiendo...' : grabando ? 'Detener' : 'Grabar y comparar'}
+        </Button>
+        {resultado ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className={cn(
+              'flex items-start gap-3 rounded-xl border p-3',
+              resultado.correcto
+                ? 'border-success/40 bg-success/10'
+                : 'border-warning/40 bg-warning/10',
+            )}
+          >
+            {resultado.correcto ? (
+              <CheckCircle2Icon
+                className="mt-0.5 size-5 shrink-0 text-success"
+                aria-hidden="true"
+              />
+            ) : (
+              <TriangleAlertIcon
+                className="mt-0.5 size-5 shrink-0 text-warning"
+                aria-hidden="true"
+              />
+            )}
+            <div className="flex flex-col gap-1">
+              <p className="text-sm font-medium">
+                {resultado.correcto ? 'Se entendió bien' : 'Casi lo logras'}: {resultado.puntaje} de
+                100
+              </p>
+              <p className="text-xs text-muted-foreground">{resultado.explicacion}</p>
+              {transcripcion ? (
+                <p className="text-xs text-muted-foreground">Escuchamos: {transcripcion}</p>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
       </div>
     </TarjetaSuperficie>
   )

@@ -129,6 +129,9 @@ interface PropsReproductorLeccion {
   modo?: 'leccion' | 'repaso' | 'revision'
   modoProfundo?: boolean
   repasoIntercalado?: EjercicioReproducible[]
+  // Dentro del layout principal el reproductor no debe ocupar la ventana ni
+  // fijar su cabecera al borde superior: el encabezado de la app ya es sticky.
+  embebido?: boolean
 }
 
 export function ReproductorLeccion({
@@ -136,6 +139,7 @@ export function ReproductorLeccion({
   modo = 'leccion',
   modoProfundo = false,
   repasoIntercalado = [],
+  embebido = false,
 }: PropsReproductorLeccion) {
   // Las tarjetas vencidas se intercalan entre los ejercicios nuevos, nunca en
   // la primera ni en la ultima posicion, para que no rompan el cierre.
@@ -382,7 +386,12 @@ export function ReproductorLeccion({
 
   if (total === 0) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
+      <div
+        className={cn(
+          'flex flex-col items-center justify-center gap-4 px-6 text-center',
+          embebido ? 'py-10' : 'min-h-dvh',
+        )}
+      >
         <div className="flex w-full max-w-sm animate-entrada flex-col items-center gap-4 rounded-xl border border-border bg-card p-7">
           <span
             className="grid size-14 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground [&_svg]:size-6"
@@ -422,7 +431,12 @@ export function ReproductorLeccion({
       .map((item) => NOMBRES_EJERCICIO_REPASO[item.tipo] ?? item.tipo)
 
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-5 px-5 py-10">
+      <div
+        className={cn(
+          'flex flex-col items-center justify-center gap-5 px-5',
+          embebido ? 'py-6' : 'min-h-dvh py-10',
+        )}
+      >
         <div className="flex w-full max-w-md flex-col items-center gap-5 rounded-xl border border-border bg-card p-7 text-center">
           <AnilloProgreso valor={puntaje} tamano={148} grosor={13}>
             <span className="font-display text-3xl leading-none font-semibold tracking-tight">
@@ -1072,8 +1086,13 @@ export function ReproductorLeccion({
   }
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-40 border-b border-border/40 bg-background transition-all duration-300">
+    <div className={cn('flex flex-col', !embebido && 'min-h-dvh')}>
+      <header
+        className={cn(
+          'border-b border-border/40 bg-background transition-all duration-300',
+          embebido ? 'relative' : 'sticky top-0 z-40',
+        )}
+      >
         <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 py-3 sm:px-6">
           <Button
             variant="ghost"
@@ -1351,7 +1370,12 @@ export function ReproductorLeccion({
         ) : null}
       </main>
       {!esChat && !esLlamada ? (
-        <footer className="sticky bottom-0 border-t border-border/40 bg-background px-4 py-4 transition-all duration-300 sm:px-6">
+        <footer
+          className={cn(
+            'border-t border-border/40 bg-background px-4 py-4 transition-all duration-300 sm:px-6',
+            embebido ? 'relative' : 'sticky bottom-0',
+          )}
+        >
           <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
             <span className="text-xs text-muted-foreground">
               Ejercicio {cursor + 1} de {total}
