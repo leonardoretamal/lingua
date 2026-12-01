@@ -131,11 +131,13 @@ Antes llamada "Escalado". La persona responsable pidió foco en coreano y trabaj
 - [x] Panel multinivel y repaso adaptativo (23/09/2026): `obtenerMapaNiveles` muestra de A0 a C2 con sus unidades y lecciones (futuros como "Próximamente"), plegables y con el nivel actual destacado; el rediseño usa nodos circulares, cabecera de unidad con progreso y tokens del sistema, sin dependencias nuevas. En repaso, al fallar un ejercicio la IA diagnostica el error y el ejercicio se reencola hasta acertarlo (máximo 3 intentos).
 - [x] Fase 2: todo B1 y B2
   - [x] B1 Sejong 3A + 3B (12 unidades y prueba, 26 lecciones estándar, 26 reglas y ninguna huérfana)
-  - [x] B2 Sejong 4A + 4B (12 unidades y prueba, 28 lecciones estándar, 29 reglas y ninguna huérfana, con la pasiva y la causativa que llegaron desde C1)
+  - [x] B2 Sejong 4A + 4B (14 unidades y prueba, 34 lecciones estándar, 35 reglas y ninguna huérfana, con la pasiva y la causativa que llegaron desde C1, y las unidades 9 de consumo y 10 de sociedad y medio ambiente)
   - Auditoría de B1 y B2 del 30/11/2026: huecos, fuentes, matrices y pendientes en `docs/auditoria-b1-b2.md`. La segunda parte de la corrida reescribió las 11 lecciones de B1 que repetían A1 o A2 y movió la pasiva y la causativa a B2.
 - [x] Fase 3: todo C1 y C2
-  - [x] C1 Sejong 5A + 5B (12 unidades y prueba, 25 lecciones, 29 reglas)
-  - [x] C2 Sejong 6A + 6B (12 unidades y prueba, 25 lecciones, 29 reglas, enfoque mixto gramática y cultura)
+  - [x] C1 Sejong 5A + 5B (12 unidades y prueba, 31 lecciones estándar, 30 reglas y ninguna huérfana)
+  - [x] C2 Sejong 6A + 6B (12 unidades y prueba, 29 lecciones estándar, 29 reglas y ninguna huérfana, enfoque mixto gramática y cultura)
+  - Auditoría de C1 y C2 del 30/11/2026: huecos, fuentes, matrices y pendientes en `docs/auditoria-c1-c2.md`. C1 y C2 quedaron sin reglas huérfanas, con sus pruebas de nivel ampliadas y la secuencia de reglas renumerada en orden de enseñanza.
+  - Pendiente de la fase: la prueba final de todo el curso, de A0 a C2, que no se ejecutó en la auditoría de cada nivel.
 - [x] Tipo de ejercicio `lectura` (comprensión de lectura) añadido antes de B1 (migración 0009), usado en todos los niveles.
 - [ ] A futuro, sin fecha: panel de admin, inglés y portugués, exportar e importar progreso y certificados CEFR
 
