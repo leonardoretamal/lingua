@@ -1,0 +1,56 @@
+{
+  "slug": "c2-preferencia-neuni",
+  "nombre": "Antes que: -느니",
+  "cefrLevel": "C2",
+  "formula": "verbo + -느니 ... -는 편이 낫다 o -겠다 = antes que..., es mejor...",
+  "orden": 2,
+  "ejemplos": [
+    {
+      "coreano": "확인되지 않은 소문을 보도하느니 침묵하는 편이 낫다.",
+      "romanizacion": "hwagin doeji aneun somuneul bodohaneuni chimmukhaneun pyeoni natda",
+      "traduccion": "Antes que publicar un rumor sin confirmar, es mejor guardar silencio."
+    },
+    {
+      "coreano": "남의 말을 그대로 옮기느니 직접 확인하겠다.",
+      "romanizacion": "namui mareul geudaero omgineuni jikjeop hwaginhagetda",
+      "traduccion": "Antes que repetir lo que dicen otros, lo verificaré yo mismo."
+    },
+    {
+      "coreano": "추측으로 빈칸을 채우느니 빈칸을 남기는 편이 낫다.",
+      "romanizacion": "chucheukeuro binkaneul chaeuneuni binkaneul namgineun pyeoni natda",
+      "traduccion": "Antes que rellenar un hueco con conjeturas, es mejor dejarlo vacío."
+    },
+    {
+      "coreano": "그렇게 늦게 알리느니 아예 알리지 않는 편이 낫다.",
+      "romanizacion": "geureoke neutge allineuni aye alliji anneun pyeoni natda",
+      "traduccion": "Antes que informar tan tarde, es mejor no informar en absoluto."
+    }
+  ],
+  "excepciones": [
+    "El verbo de -느니 va sin tiempo ni honorífico: se dice -느니, no -었느니.",
+    "La opción preferida va después y suele cerrar con -는 편이 낫다, -겠다 o 차라리.",
+    "Se une a verbos; con sustantivos se usa 보다 o -는 것보다.",
+    "Presenta una preferencia por descarte, no una prohibición."
+  ],
+  "comparacionEs": "Es el antes que o en lugar de del español cuando se descarta una opción: antes que eso, mejor lo otro.",
+  "comparacionEn": "Rather than: the first option is rejected in favor of the second.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "소문을 퍼뜨리느니 차라리 기사를 쓰지 않겠다.",
+      "romanizacion": "somuneul peotteurineuni charari gisareul sseuji anketda",
+      "traduccion": "Antes que difundir un rumor, preferiría no escribir la nota."
+    },
+    {
+      "coreano": "남에게 묻느니 스스로 확인하는 편이 빠르다.",
+      "romanizacion": "namege mutneuni seuseuro hwagin-haneun pyeoni ppareuda",
+      "traduccion": "Antes que preguntar a otros, es más rápido verificarlo uno mismo."
+    },
+    {
+      "coreano": "변명하느니 인정하는 편이 낫다.",
+      "romanizacion": "byeonmyeonghaneuni injeonghaneun pyeoni natda",
+      "traduccion": "Antes que excusarse, es mejor reconocerlo."
+    }
+  ],
+  "etimologia": "-느니 procede de la terminación -니 que enlaza dos opciones; el verbo queda en forma base y la segunda parte declara la preferida.",
+  "comparacionZh": "El chino usa 与其...不如 (yǔqí...bùrú). El coreano coloca la opción descartada con -느니 y la preferida después."
+}

@@ -9,7 +9,7 @@
       "orden": 1,
       "tipo": "estandar",
       "intencion": "produccion",
-      "duracionMinutos": 7,
+      "duracionMinutos": 8,
       "reglaSlug": "b1-proposito-dorok",
       "ejercicios": [
         {
@@ -61,7 +61,19 @@
           }
         },
         {
+          "tipo": "presentacion",
           "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "첫째, 매일 물을 한 잔 마셔요.",
+            "romanizacion": "cheotjjae, maeil mureul han jan masyeoyo",
+            "traduccion": "Primero, tomo un vaso de agua todos los días.",
+            "nota": "첫째, 둘째 y 셋째 ordenan los pasos de una lista: primero, segundo, tercero.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "orden": 6,
           "formality": "formal",
           "tipo": "escuchar-elegir",
           "payload": {
@@ -76,7 +88,7 @@
           }
         },
         {
-          "orden": 6,
+          "orden": 7,
           "formality": "formal",
           "tipo": "leer-elegir",
           "payload": {
@@ -91,7 +103,7 @@
           }
         },
         {
-          "orden": 7,
+          "orden": 8,
           "formality": "formal",
           "tipo": "emparejar",
           "payload": {
@@ -125,7 +137,7 @@
           }
         },
         {
-          "orden": 8,
+          "orden": 9,
           "formality": "formal",
           "tipo": "completar-hueco",
           "payload": {
@@ -136,7 +148,19 @@
           }
         },
         {
-          "orden": 9,
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "___ , 자기 전에 스트레칭을 해요.",
+            "traduccion": "Segundo, hago estiramientos antes de dormir.",
+            "respuesta": "둘째",
+            "alternativas": ["둘째"],
+            "explicacion": "둘째 es segundo en una lista; el tercero es 셋째."
+          }
+        },
+        {
+          "orden": 11,
           "formality": "formal",
           "tipo": "escribir-coreano",
           "payload": {
@@ -148,7 +172,7 @@
           }
         },
         {
-          "orden": 10,
+          "orden": 12,
           "formality": "formal",
           "tipo": "construir-oracion",
           "payload": {
@@ -161,7 +185,7 @@
           }
         },
         {
-          "orden": 11,
+          "orden": 13,
           "formality": "formal",
           "tipo": "detectar-error",
           "payload": {
@@ -174,7 +198,7 @@
           }
         },
         {
-          "orden": 12,
+          "orden": 14,
           "formality": "formal",
           "tipo": "lectura",
           "payload": {
@@ -215,7 +239,7 @@
           }
         },
         {
-          "orden": 13,
+          "orden": 15,
           "formality": "formal",
           "tipo": "pronunciar",
           "payload": {
@@ -225,7 +249,7 @@
           }
         },
         {
-          "orden": 14,
+          "orden": 16,
           "formality": "formal",
           "tipo": "test-mixto",
           "payload": {

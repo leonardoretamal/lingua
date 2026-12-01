@@ -1,0 +1,50 @@
+{
+  "slug": "c1-formal-neun-ba",
+  "nombre": "Formal: -는 바",
+  "cefrLevel": "C1",
+  "formula": "verbo + -는 바 = el hecho que, según lo que (registro formal)",
+  "orden": 32,
+  "ejemplos": [
+    {
+      "coreano": "조사한 바에 따르면 효과가 있습니다.",
+      "romanizacion": "josahan ba-e ttareumyeon hyogwaga itseumnida",
+      "traduccion": "Según lo que se investigó, tiene efecto."
+    },
+    {
+      "coreano": "제가 아는 바와 다릅니다.",
+      "romanizacion": "jega aneun bawa dareubnida",
+      "traduccion": "Es distinto de lo que yo sé."
+    },
+    {
+      "coreano": "발표한 바와 같이 이번 결과는 중요합니다.",
+      "romanizacion": "balpyohan bawa gachi ibeon gyeolgwaneun jungyohamnida",
+      "traduccion": "Tal como se anunció, este resultado es importante."
+    }
+  ],
+  "excepciones": [
+    "Registro escrito y formal, típico de informes y discursos.",
+    "Aparece en fórmulas como 아는 바, 조사한 바.",
+    "No se usa en conversación cotidiana."
+  ],
+  "comparacionEs": "Es el según lo que o el hecho que del español formal.",
+  "comparacionEn": "It is a formal nominalization: the fact that, as far as.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "들은 바에 의하면 그 소문은 사실이 아닙니다.",
+      "romanizacion": "deureun ba-e uihamyeon geu somuneun sasiri animnida",
+      "traduccion": "Según lo que oí, ese rumor no es cierto."
+    },
+    {
+      "coreano": "제가 아는 바에 따르면 그는 무죄입니다.",
+      "romanizacion": "jega aneun bae ttareumyeon geuneun mujoeimnida",
+      "traduccion": "Según lo que sé, él es inocente."
+    },
+    {
+      "coreano": "들은 바와 다르게 결과가 나왔어요.",
+      "romanizacion": "deureun bawa dareuge gyeolgwaga nawasseoyo",
+      "traduccion": "El resultado salió distinto de lo que había oído."
+    }
+  ],
+  "etimologia": "바 significa el hecho o lo que; es la forma escrita de la nominalización.",
+  "comparacionZh": "El chino escrito usa 所 (suǒ) para el registro culto. El coreano usa -는 바 como nominalización formal de lo dicho o hecho."
+}

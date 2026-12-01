@@ -1,0 +1,50 @@
+{
+  "slug": "b2-comparacion-dalri",
+  "nombre": "A diferencia de: 와/과 달리",
+  "cefrLevel": "B2",
+  "formula": "sustantivo + 와/과 달리 = a diferencia de",
+  "orden": 8,
+  "ejemplos": [
+    {
+      "coreano": "한국과 달리 스페인은 여름이 건조해요.",
+      "romanizacion": "hangukgwa dalli seupaineun yeoreumi geonjohaeyo",
+      "traduccion": "A diferencia de Corea, España tiene un verano seco."
+    },
+    {
+      "coreano": "작년과 달리 올해는 비가 적어요.",
+      "romanizacion": "jaknyeongwa dalli olhaeneun biga jeogeoyo",
+      "traduccion": "A diferencia del año pasado, este año llueve menos."
+    },
+    {
+      "coreano": "예상과 달리 잘됐어요.",
+      "romanizacion": "yesang-gwa dalli jaldwaesseoyo",
+      "traduccion": "A diferencia de lo esperado, salió bien."
+    }
+  ],
+  "excepciones": [
+    "와 después de vocal y 과 después de consonante.",
+    "Puede acortarse a 달리 solo en contexto claro.",
+    "Más formal que 와 다르게."
+  ],
+  "comparacionEs": "Es el a diferencia de del español, contrastando dos realidades.",
+  "comparacionEn": "It means unlike or in contrast to.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "형과 달리 동생은 조용해요.",
+      "romanizacion": "hyeonggwa dalli dongsaengeun joyonghaeyo",
+      "traduccion": "A diferencia de su hermano mayor, su hermano menor es callado."
+    },
+    {
+      "coreano": "예전과 달리 요즘은 바빠요.",
+      "romanizacion": "yejeongwa dalli yojeumeun bappayo",
+      "traduccion": "A diferencia de antes, ahora estoy ocupado."
+    },
+    {
+      "coreano": "다른 사람들과 달리 그는 서두르지 않아요.",
+      "romanizacion": "dareun saramdeulgwa dalli geuneun seodureuji anayo",
+      "traduccion": "A diferencia de los demás, él no se apura."
+    }
+  ],
+  "etimologia": "달리 viene de 다르다 (ser distinto): de manera distinta a.",
+  "comparacionZh": "El chino usa 与...不同 (yǔ...bùtóng). El coreano usa 와/과 달리, con el mismo contraste entre dos realidades."
+}

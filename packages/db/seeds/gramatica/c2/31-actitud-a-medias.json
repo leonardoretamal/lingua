@@ -1,0 +1,56 @@
+{
+  "slug": "c2-actitud-a-medias",
+  "nombre": "A medias: -는 둥 마는 둥",
+  "cefrLevel": "C2",
+  "formula": "verbo + -는 둥 마는 둥 (하다) = hacer como que se hace sin hacerlo de verdad",
+  "orden": 21,
+  "ejemplos": [
+    {
+      "coreano": "그 기사는 사실을 확인하는 둥 마는 둥 했다.",
+      "romanizacion": "geu gisaneun sasireul hwagin-haneun dung maneun dung haetda",
+      "traduccion": "La nota hizo como que verificaba los hechos, pero no los verificó."
+    },
+    {
+      "coreano": "회의에서 그는 듣는 둥 마는 둥 고개만 끄덕였다.",
+      "romanizacion": "hoe-uieseo geuneun deutneun dung maneun dung gogaeman kkeudeongnyeotda",
+      "traduccion": "En la reunión asintió, como si escuchara sin escuchar de verdad."
+    },
+    {
+      "coreano": "보도는 책임을 지는 둥 마는 둥 해서 신뢰를 잃었다.",
+      "romanizacion": "bodoneun chaegimeul jineun dung maneun dung haeseo sinnoereul ireotda",
+      "traduccion": "La cobertura fingió asumir su responsabilidad y perdió la confianza."
+    },
+    {
+      "coreano": "밥을 먹는 둥 마는 둥 하고 다시 일어섰다.",
+      "romanizacion": "babeul meongneun dung maneun dung hago dasi ireoseotda",
+      "traduccion": "Comió a medias y se levantó otra vez."
+    }
+  ],
+  "excepciones": [
+    "Se repite el mismo verbo: -는 둥 마는 둥.",
+    "Casi siempre cierra con 하다: -는 둥 마는 둥 하다.",
+    "Tiene carga crítica: señala una acción sin compromiso.",
+    "No es una negación total: algo se hizo, pero mal o solo en apariencia."
+  ],
+  "comparacionEs": "Es el a medias o como que sí pero no del español.",
+  "comparacionEn": "Half-hearted: doing something only nominally.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그는 대답하는 둥 마는 둥 하며 자리를 떴다.",
+      "romanizacion": "geuneun daedaphaneun dung maneun dung hamyeo jarireul tteotda",
+      "traduccion": "Respondió a medias y se marchó."
+    },
+    {
+      "coreano": "확인하는 둥 마는 둥 한 보도는 신뢰를 잃기 마련이다.",
+      "romanizacion": "hwaginhaneun dung maneun dung han bodoneun sinnoereul ilgi maryeonida",
+      "traduccion": "Una cobertura que finge verificar acaba perdiendo la confianza."
+    },
+    {
+      "coreano": "청소를 하는 둥 마는 둥 해서 방이 그대로였다.",
+      "romanizacion": "cheong soreul haneun dung maneun dung haeseo bangi geudaero-yeotda",
+      "traduccion": "Limpió a medias y la habitación quedó igual."
+    }
+  ],
+  "etimologia": "둥 marca la apariencia de una acción; al repetirlo con 마는 (no hacer) queda la idea de hacer solo en apariencia.",
+  "comparacionZh": "El chino usa 敷衍 (fūyǎn) o 做做样子. El coreano usa -는 둥 마는 둥 para la acción aparente."
+}

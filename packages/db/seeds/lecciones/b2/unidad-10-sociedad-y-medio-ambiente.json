@@ -1,0 +1,894 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "sociedad-y-medio-ambiente",
+  "lecciones": [
+    {
+      "slug": "b2-sociedad-1-reciclar",
+      "titulo": "Reciclar en el barrio",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-tendencia-pyeonida",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국 사람들은 분리수거를 잘하는 편이에요.",
+            "romanizacion": "hanguk saramdeureun bunrisugeoreul jalhaneun pyeonieyo",
+            "traduccion": "Los coreanos suelen separar bien la basura.",
+            "nota": "Con verbo se usa -는 편이다; presenta una tendencia.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 동네는 조용한 편이에요.",
+            "romanizacion": "i dongneneun joyonghan pyeonieyo",
+            "traduccion": "Este barrio es más bien tranquilo.",
+            "nota": "Con adjetivo se usa -(으)ㄴ 편이다: 조용한 편이에요.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "저는 일회용품을 안 쓰는 편이에요.",
+            "romanizacion": "jeoneun ilhoeyongpumeul an sseuneun pyeonieyo",
+            "traduccion": "Yo suelo no usar productos desechables.",
+            "nota": "일회용품 son los desechables; 쓰다, usar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우리 회사는 종이를 아끼는 편이에요.",
+            "romanizacion": "uri hoesaneun jongireul akkineun pyeonieyo",
+            "traduccion": "En mi empresa se suele ahorrar papel.",
+            "nota": "아끼다 es ahorrar o cuidar un recurso.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람들이 재활용을 잘하는 편이에요.",
+            "opciones": [
+              "La gente suele reciclar bien.",
+              "La gente no recicla nunca.",
+              "Nadie sabe reciclar."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-는 편이다 presenta una inclinación general."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 도시는 대중교통이 편리한 편이에요.",
+            "opciones": [
+              "En esta ciudad el transporte público es más bien cómodo.",
+              "El transporte público es muy incómodo.",
+              "No hay transporte público."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "편리한 편이에요 suaviza la afirmación: es más bien cómodo."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "분리수거",
+                "romanizacion": "bunrisugeo",
+                "espanol": "separación de residuos"
+              },
+              {
+                "id": "p2",
+                "coreano": "일회용품",
+                "romanizacion": "ilhoeyongpum",
+                "espanol": "productos desechables"
+              },
+              {
+                "id": "p3",
+                "coreano": "재활용",
+                "romanizacion": "jaehwallyong",
+                "espanol": "reciclaje"
+              },
+              {
+                "id": "p4",
+                "coreano": "환경",
+                "romanizacion": "hwangyeong",
+                "espanol": "medio ambiente"
+              }
+            ],
+            "explicacion": "Se reciclan los cuatro ítems nuevos y la regla Tendencia: -는 편이다."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "한국 사람들은 분리수거를 잘하___ 편이에요.",
+            "traduccion": "Los coreanos suelen separar bien la basura.",
+            "respuesta": "는",
+            "alternativas": ["는"],
+            "explicacion": "Con verbo se usa -는 편이다: 잘하는 편이에요."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "En mi empresa se suele ahorrar papel.",
+            "coreano": "우리 회사는 종이를 아끼는 편이에요.",
+            "romanizacion": "uri hoesaneun jongireul akkineun pyeonieyo",
+            "pista": "아끼다 + -는 편이다."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Tendencia: -는 편이다",
+            "reglaFormula": "verbo + -는 편이다 = tiende a, suele",
+            "contexto": "Describir una tendencia del barrio",
+            "palabras": ["사람들이", "재활용을", "잘하는", "편이에요"],
+            "oracionCorrecta": "사람들이 재활용을 잘하는 편이에요.",
+            "explicacion": "재활용하다 + -는 편이다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "한국 사람들은 분리수거를 잘한 편이에요.",
+            "traduccion": "Los coreanos suelen separar bien la basura.",
+            "reglaNombre": "Tendencia: -는 편이다",
+            "reglaFormula": "verbo + -는 편이다 = tiende a, suele",
+            "correccion": "한국 사람들은 분리수거를 잘하는 편이에요.",
+            "explicacion": "Con verbo se usa -는 편이다, no -(으)ㄴ 편이다."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Reciclar en el barrio",
+            "texto": "우리 동네는 작년부터 분리수거를 열심히 해요. 처음에는 규칙이 어려워서 사람들이 잘 참여하지 않았어요. 그래서 관리 사무소에서 안내문을 만들었어요. 안내문에는 버리는 방법이 자세히 적혀 있었어요. 지금은 사람들이 재활용을 잘하는 편이에요. 일회용품을 안 쓰는 가게도 늘었어요. 아이들은 학교에서 환경을 배워요. 어른들도 아이들에게 배우는 경우가 많아요. 우리 동네는 다른 동네에 비해서 쓰레기가 적은 편이에요.",
+            "traduccion": "En mi barrio, desde el año pasado separamos los residuos con esfuerzo. Al principio las reglas eran difíciles y la gente no participaba bien. Por eso la administración hizo un aviso. En el aviso estaba detallado cómo desechar cada cosa. Ahora la gente suele reciclar bien. También aumentaron las tiendas que no usan desechables. Los niños aprenden sobre el medio ambiente en la escuela. Los adultos también aprenden de los niños en muchos casos. Nuestro barrio tiene menos basura en comparación con otros barrios.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo era la participación al principio?",
+                "opciones": [
+                  "No era buena porque las reglas eran difíciles",
+                  "Muy buena desde el inicio",
+                  "No había reglas"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 규칙이 어려워서 사람들이 잘 참여하지 않았어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hizo la administración?",
+                "opciones": [
+                  "Hizo un aviso con la forma de desechar",
+                  "Prohibió reciclar",
+                  "Cerró el barrio"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 관리 사무소에서 안내문을 만들었어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué se dice del barrio al final?",
+                "opciones": [
+                  "Tiene menos basura que otros barrios",
+                  "Tiene más basura que otros barrios",
+                  "No tiene basura"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 다른 동네에 비해서 쓰레기가 적은 편이에요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "한국 사람들은 분리수거를 잘하는 편이에요.",
+            "romanizacion": "hanguk saramdeureun bunrisugeoreul jalhaneun pyeonieyo",
+            "traduccion": "Los coreanos suelen separar bien la basura."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Tendencia: -는 편이다 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 한국 사람들은 분리수거를 잘하는 편이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Los coreanos suelen separar bien la basura.",
+                  "Los coreanos nunca separan la basura.",
+                  "Nadie sabe separar la basura."
+                ],
+                "respuesta": "Los coreanos suelen separar bien la basura.",
+                "explicacion": "-는 편이다 describe una tendencia."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이 동네는 조용한 ___이에요",
+                "tipo": "escribir",
+                "respuesta": "편",
+                "explicacion": "조용한 편이에요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "저는 일회용품을 안 쓰는 편이에요.",
+                  "저는 일회용품을 안 쓴 편이에요.",
+                  "저는 일회용품을 안 쓰는 편이에요가."
+                ],
+                "respuesta": "저는 일회용품을 안 쓰는 편이에요.",
+                "explicacion": "Con verbo se usa -는 편이다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: En mi empresa se suele ahorrar papel.",
+                "tipo": "escribir",
+                "respuesta": "우리 회사는 종이를 아끼는 편이에요.",
+                "explicacion": "아끼다 + -는 편이다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 이 도시는 대중교통이 편리한 편이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "En esta ciudad el transporte público es más bien cómodo.",
+                  "El transporte público es incómodo.",
+                  "No hay transporte público."
+                ],
+                "respuesta": "En esta ciudad el transporte público es más bien cómodo.",
+                "explicacion": "Con adjetivo se usa -(으)ㄴ 편이다."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 예산이 빠듯할 텐데 괜찮겠어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El presupuesto estará ajustado, ¿está seguro de que está bien?",
+                  "El presupuesto es amplio, no hay problema.",
+                  "No hay presupuesto."
+                ],
+                "respuesta": "El presupuesto estará ajustado, ¿está seguro de que está bien?",
+                "explicacion": "Repaso de -(으)ㄹ 텐데."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-sociedad-2-problemas",
+      "titulo": "Problemas de la comunidad",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-pregunta-indirecta-neunji",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "왜 분리수거가 중요한지 알아요?",
+            "romanizacion": "wae bunrisugeoga jungyohanji arayo",
+            "traduccion": "¿Sabes por qué es importante separar la basura?",
+            "nota": "Con adjetivo se usa -(으)ㄴ지: 중요한지.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 쓰레기가 재활용되는지 확인해 주세요.",
+            "romanizacion": "i sseuregiga jaehwallyongdoeneunji hwagin hae juseyo",
+            "traduccion": "Confirme si esta basura se recicla.",
+            "nota": "재활용되다 es la pasiva de 재활용하다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람들이 왜 참여하지 않는지 궁금해요.",
+            "romanizacion": "saramdeuri wae chamyeohaji anneunji gunggeumhaeyo",
+            "traduccion": "Me pregunto por qué la gente no participa.",
+            "nota": "궁금하다 es tener curiosidad, preguntarse.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어디에 버려야 하는지 물어봤어요.",
+            "romanizacion": "eodie beoryeoya haneunji mureobwasseoyo",
+            "traduccion": "Pregunté dónde hay que desecharlo.",
+            "nota": "버려야 하다, hay que desechar, más -는지.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "회의가 몇 시에 시작하는지 아세요?",
+            "opciones": [
+              "¿Sabe a qué hora empieza la reunión?",
+              "¿Sabe si la reunión terminó?",
+              "¿Sabe dónde es la reunión?"
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "시작하는지 introduce la pregunta indirecta sobre la hora."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 약속이 지켜지는지 확인할 거예요.",
+            "opciones": [
+              "Voy a comprobar si se cumple este acuerdo.",
+              "Voy a comprobar quién hizo el acuerdo.",
+              "El acuerdo ya se cumplió."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "지켜지는지, pasiva de 지키다 con -는지."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "참여",
+                "romanizacion": "chamyeo",
+                "espanol": "participación"
+              },
+              {
+                "id": "p2",
+                "coreano": "쓰레기",
+                "romanizacion": "sseuregi",
+                "espanol": "basura"
+              },
+              {
+                "id": "p3",
+                "coreano": "규칙",
+                "romanizacion": "gyuchik",
+                "espanol": "regla"
+              },
+              {
+                "id": "p4",
+                "coreano": "확인",
+                "romanizacion": "hwagin",
+                "espanol": "comprobación"
+              }
+            ],
+            "explicacion": "Se reciclan los cuatro ítems nuevos y la regla Pregunta indirecta: -는지."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "왜 분리수거가 중요하___ 알아요?",
+            "traduccion": "¿Sabes por qué es importante separar la basura?",
+            "respuesta": "ㄴ지",
+            "alternativas": ["ㄴ지"],
+            "explicacion": "중요하다 + -(으)ㄴ지: 중요한지."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Me pregunto por qué la gente no participa.",
+            "coreano": "사람들이 왜 참여하지 않는지 궁금해요.",
+            "romanizacion": "saramdeuri wae chamyeohaji anneunji gunggeumhaeyo",
+            "pista": "참여하다 + -지 않다 + -는지."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Pregunta indirecta: -는지",
+            "reglaFormula": "verbo + -는지 = si, qué, cómo",
+            "contexto": "Pedir que se confirme si un residuo se recicla",
+            "palabras": ["이 쓰레기가", "재활용되는지", "확인해", "주세요"],
+            "oracionCorrecta": "이 쓰레기가 재활용되는지 확인해 주세요.",
+            "explicacion": "재활용되다 + -는지."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "왜 분리수거가 중요하는지 알아요?",
+            "traduccion": "¿Sabes por qué es importante separar la basura?",
+            "reglaNombre": "Pregunta indirecta: -는지",
+            "reglaFormula": "adjetivo + -(으)ㄴ지 = si, qué, cómo",
+            "correccion": "왜 분리수거가 중요한지 알아요?",
+            "explicacion": "El adjetivo toma -(으)ㄴ지, no -는지."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La reunión de vecinos",
+            "texto": "지난주에 우리 아파트에서 주민 회의가 있었어요. 관리 사무소에서는 왜 쓰레기 문제가 심각한지 설명했어요. 그리고 사람들이 왜 회의에 잘 참여하지 않는지도 물었어요. 한 주민은 언제 분리수거 차가 오는지 몰라서 늦게 버린다고 했어요. 다른 주민은 어디에 큰 쓰레기를 버려야 하는지 안내가 필요하다고 했어요. 우리는 안내문을 더 자주 붙이기로 했어요. 다음 회의에서는 규칙이 잘 지켜지는지 확인할 거예요.",
+            "traduccion": "La semana pasada hubo una reunión de residentes en nuestro edificio. La administración explicó por qué el problema de la basura es grave. Y también preguntó por qué la gente no participa bien en las reuniones. Un residente dijo que tira la basura tarde porque no sabe cuándo pasa el camión de reciclaje. Otro residente dijo que hace falta una guía sobre dónde desechar los objetos grandes. Decidimos pegar el aviso con más frecuencia. En la próxima reunión comprobaremos si las reglas se cumplen bien.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué explicó la administración?",
+                "opciones": [
+                  "Por qué el problema de la basura es grave",
+                  "Cómo ahorrar dinero",
+                  "Cuándo llega el invierno"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 왜 쓰레기 문제가 심각한지 설명했어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué un residente tira la basura tarde?",
+                "opciones": [
+                  "Porque no sabe cuándo pasa el camión",
+                  "Porque no quiere reciclar",
+                  "Porque trabaja de noche"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 언제 분리수거 차가 오는지 몰라서 늦게 버린다고 했어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué decidieron?",
+                "opciones": [
+                  "Pegar el aviso con más frecuencia",
+                  "Cerrar el edificio",
+                  "Cambiar de administración"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 안내문을 더 자주 붙이기로 했어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람들이 왜 참여하지 않는지 궁금해요.",
+            "romanizacion": "saramdeuri wae chamyeohaji anneunji gunggeumhaeyo",
+            "traduccion": "Me pregunto por qué la gente no participa."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Pregunta indirecta: -는지 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 왜 분리수거가 중요한지 알아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Sabes por qué es importante separar la basura?",
+                  "¿Sabes cómo separar la basura?",
+                  "¿Sabes quién separa la basura?"
+                ],
+                "respuesta": "¿Sabes por qué es importante separar la basura?",
+                "explicacion": "중요한지 es la pregunta indirecta con adjetivo."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 어디에 버려야 하___ 물어봤어요",
+                "tipo": "escribir",
+                "respuesta": "는지",
+                "explicacion": "버려야 하다 + -는지."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 쓰레기가 재활용되는지 확인해 주세요.",
+                  "이 쓰레기가 재활용되는지가 확인해 주세요.",
+                  "이 쓰레기가 재활용하은지 확인해 주세요."
+                ],
+                "respuesta": "이 쓰레기가 재활용되는지 확인해 주세요.",
+                "explicacion": "재활용되다 + -는지."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Me pregunto por qué la gente no participa.",
+                "tipo": "escribir",
+                "respuesta": "사람들이 왜 참여하지 않는지 궁금해요.",
+                "explicacion": "참여하지 않다 + -는지."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 회의가 몇 시에 시작하는지 아세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Sabe a qué hora empieza la reunión?",
+                  "¿Sabe si la reunión terminó?",
+                  "¿Sabe dónde es la reunión?"
+                ],
+                "respuesta": "¿Sabe a qué hora empieza la reunión?",
+                "explicacion": "시작하는지 introduce la pregunta indirecta."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 한국 사람들은 분리수거를 잘하는 편이에요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Los coreanos suelen separar bien la basura.",
+                  "Los coreanos nunca separan la basura.",
+                  "Nadie separa la basura."
+                ],
+                "respuesta": "Los coreanos suelen separar bien la basura.",
+                "explicacion": "Repaso de -는 편이다."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-sociedad-3-vecinos",
+      "titulo": "Vecinos y respeto",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-honorifico-kkeseo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "동네 어르신께서 청소를 하셨어요.",
+            "romanizacion": "dongne eoreusinkkeseo cheongsoleul hasyeosseoyo",
+            "traduccion": "La persona mayor del barrio hizo la limpieza.",
+            "nota": "께서 sustituye a 이/가 cuando el sujeto merece respeto.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "선생님께서 학생들에게 환경을 가르치세요.",
+            "romanizacion": "seonsaengnimkkeseo haksaengdeurege hwangyeongeul gareuchiseyo",
+            "traduccion": "El profesor enseña medio ambiente a los estudiantes.",
+            "nota": "El verbo lleva -시-: 가르치시다, 가르치세요.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "부모님께 선물을 드렸어요.",
+            "romanizacion": "bumonimkke seonmureul deuryeosseoyo",
+            "traduccion": "Les di un regalo a mis padres.",
+            "nota": "께 sustituye a 에게 para el destinatario respetado; 드리다 es dar con respeto.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이웃 어른께 인사를 드렸어요.",
+            "romanizacion": "iut eoreunkke insareul deuryeosseoyo",
+            "traduccion": "Saludé a la persona mayor del vecindario.",
+            "nota": "인사를 드리다 es saludar con respeto.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어르신께서 먼저 인사를 하셨어요.",
+            "opciones": [
+              "La persona mayor saludó primero.",
+              "La persona mayor no saludó.",
+              "Yo saludé primero a la persona mayor."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "께서 marca el sujeto respetado y 하셨어요 lleva -시-."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사장님께서 회의에 오세요.",
+            "opciones": [
+              "El jefe viene a la reunión.",
+              "El jefe no viene a la reunión.",
+              "El jefe ya terminó la reunión."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "오시다 es la forma honorífica de 오다."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "어르신",
+                "romanizacion": "eoreusin",
+                "espanol": "persona mayor"
+              },
+              {
+                "id": "p2",
+                "coreano": "이웃",
+                "romanizacion": "iut",
+                "espanol": "vecino"
+              },
+              {
+                "id": "p3",
+                "coreano": "예의",
+                "romanizacion": "yeui",
+                "espanol": "cortesía"
+              },
+              {
+                "id": "p4",
+                "coreano": "인사",
+                "romanizacion": "insa",
+                "espanol": "saludo"
+              }
+            ],
+            "explicacion": "Se reciclan los cuatro ítems nuevos y la regla Sujeto y destinatario honoríficos: 께서 y 께."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "동네 어르신___ 청소를 하셨어요.",
+            "traduccion": "La persona mayor del barrio hizo la limpieza.",
+            "respuesta": "께서",
+            "alternativas": ["께서"],
+            "explicacion": "El sujeto respetado toma 께서."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "El profesor enseña medio ambiente a los estudiantes.",
+            "coreano": "선생님께서 학생들에게 환경을 가르치세요.",
+            "romanizacion": "seonsaengnimkkeseo haksaengdeurege hwangyeongeul gareuchiseyo",
+            "pista": "선생님 + 께서; 가르치시다, 가르치세요."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Sujeto y destinatario honoríficos: 께서 y 께",
+            "reglaFormula": "sujeto respetado + 께서 · destinatario + 께",
+            "contexto": "Saludar con respeto a una persona mayor del barrio",
+            "palabras": ["이웃 어른", "께", "인사를", "드렸어요"],
+            "oracionCorrecta": "이웃 어른께 인사를 드렸어요.",
+            "explicacion": "El destinatario respetado lleva 께."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "동네 어르신이 청소를 하셨어요.",
+            "traduccion": "La persona mayor del barrio hizo la limpieza.",
+            "reglaNombre": "Sujeto y destinatario honoríficos: 께서 y 께",
+            "reglaFormula": "sujeto respetado + 께서 + verbo con -(으)시-",
+            "correccion": "동네 어르신께서 청소를 하셨어요.",
+            "explicacion": "El sujeto respetado toma 께서; 이 deja la frase incoherente con -시-."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Voluntariado en el barrio",
+            "texto": "우리 동네에는 어르신들이 모이는 작은 센터가 있어요. 지난 주말에 센터 어르신께서 공원 청소를 하셨어요. 젊은 사람들도 많이 참여했어요. 어르신께서는 우리에게 쓰레기를 줄이는 방법을 가르쳐 주셨어요. 저는 어르신께 감사 인사를 드렸어요. 센터에서는 매달 이웃과 함께하는 날을 만들어요. 다음 달에는 아이들에게 환경을 가르치는 시간도 있을 거예요. 어르신들은 예의를 중요하게 생각하세요. 그래서 우리는 어르신께 존댓말을 써요.",
+            "traduccion": "En mi barrio hay un pequeño centro donde se reúnen las personas mayores. El fin de semana pasado, las personas mayores del centro limpiaron el parque. También participó mucha gente joven. Una persona mayor nos enseñó cómo reducir la basura. Yo le di las gracias con respeto. En el centro organizan una jornada con los vecinos cada mes. El mes que viene también habrá un tiempo para enseñar medio ambiente a los niños. Las personas mayores valoran la cortesía. Por eso les hablamos con respeto.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Quiénes limpiaron el parque?",
+                "opciones": ["Las personas mayores del centro", "Solo los jóvenes", "Nadie"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 센터 어르신께서 공원 청소를 하셨어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué enseñó la persona mayor?",
+                "opciones": ["Cómo reducir la basura", "Cómo cocinar", "Cómo cantar"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 쓰레기를 줄이는 방법을 가르쳐 주셨어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hacen en el centro cada mes?",
+                "opciones": ["Una jornada con los vecinos", "Una fiesta privada", "Un examen"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 매달 이웃과 함께하는 날을 만들어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "동네 어르신께서 청소를 하셨어요.",
+            "romanizacion": "dongne eoreusinkkeseo cheongsoleul hasyeosseoyo",
+            "traduccion": "La persona mayor del barrio hizo la limpieza."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Sujeto y destinatario honoríficos: 께서 y 께 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 동네 어르신께서 청소를 하셨어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La persona mayor del barrio hizo la limpieza.",
+                  "La persona mayor del barrio no limpió.",
+                  "Yo limpié con la persona mayor."
+                ],
+                "respuesta": "La persona mayor del barrio hizo la limpieza.",
+                "explicacion": "께서 marca el sujeto respetado."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 부모님___ 선물을 드렸어요",
+                "tipo": "escribir",
+                "respuesta": "께",
+                "explicacion": "El destinatario respetado lleva 께."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "선생님께서 학생들에게 환경을 가르치세요.",
+                  "선생님께 학생들에게 환경을 가르치세요.",
+                  "선생님께서 학생들에게 환경을 가르쳐요."
+                ],
+                "respuesta": "선생님께서 학생들에게 환경을 가르치세요.",
+                "explicacion": "El sujeto respetado lleva 께서 y el verbo, -시-: 가르치세요."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Les di un regalo a mis padres.",
+                "tipo": "escribir",
+                "respuesta": "부모님께 선물을 드렸어요.",
+                "explicacion": "부모님 + 께; 드리다, dar con respeto."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 이웃 어른께 인사를 드렸어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Saludé a la persona mayor del vecindario.",
+                  "La persona mayor me saludó a mí.",
+                  "No saludé a nadie."
+                ],
+                "respuesta": "Saludé a la persona mayor del vecindario.",
+                "explicacion": "께 marca el destinatario respetado."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 왜 분리수거가 중요한지 알아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Sabes por qué es importante separar la basura?",
+                  "¿Sabes cómo separar la basura?",
+                  "¿Sabes quién separa la basura?"
+                ],
+                "respuesta": "¿Sabes por qué es importante separar la basura?",
+                "explicacion": "Repaso de -는지."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

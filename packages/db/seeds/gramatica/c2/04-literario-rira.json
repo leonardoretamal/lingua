@@ -3,7 +3,7 @@
   "nombre": "Futuro literario: -(으)리라",
   "cefrLevel": "C2",
   "formula": "verbo + -(으)리라 = habré de, ciertamente (literario)",
-  "orden": 4,
+  "orden": 8,
   "ejemplos": [
     {
       "coreano": "반드시 성공하리라 믿습니다.",
@@ -19,12 +19,18 @@
       "coreano": "우리는 이겨 내리라.",
       "romanizacion": "urineun igyeo naerira",
       "traduccion": "Ciertamente lo superaremos."
+    },
+    {
+      "coreano": "조금만 일찍 왔더라면 좋으련만.",
+      "romanizacion": "jogeumman iljjik watdeoramyeon joeuryeonman",
+      "traduccion": "Si hubiera llegado un poco antes, sería mejor."
     }
   ],
   "excepciones": [
     "Registro literario, poético o de discurso solemne.",
     "Equivale a -(으)ㄹ 것이다 en el coreano moderno.",
-    "-리라(고) 하다 también puede indicar intención citada."
+    "-리라(고) 하다 también puede indicar intención citada.",
+    "-(으)련만 añade un deseo contrariado: ojalá, pero no."
   ],
   "comparacionEs": "Es el habré de o ciertamente del español literario.",
   "comparacionEn": "A literary future assertion found in poetry, hymns and oaths.",

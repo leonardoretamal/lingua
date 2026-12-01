@@ -1,0 +1,32 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "sociedad-y-medio-ambiente",
+  "lecciones": [
+    {
+      "slug": "sociedad-y-medio-ambiente-chat",
+      "titulo": "Chat: Sociedad y medio ambiente",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "chat",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Sociedad y medio ambiente",
+            "situacion": "Hablas con una vecina sobre el reciclaje del edificio. Cuenta qué hace tu familia, pregunta cómo participan los demás y propón una solución.",
+            "apertura": {
+              "coreano": "우리 아파트 분리수거가 요즘 잘 안 되는 것 같아요.",
+              "romanizacion": "uri apateu bunrisugeoga yojeum jal an doeneun geot gatayo",
+              "traduccion": "Parece que últimamente la separación de basura no se hace bien en nuestro edificio."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    }
+  ]
+}

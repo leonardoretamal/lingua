@@ -159,6 +159,17 @@
           "orden": 8
         },
         {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "그는 자기 몫___ 챙기지 못했다.",
+            "traduccion": "Ni siquiera pudo cuidar su propia parte.",
+            "respuesta": "조차",
+            "explicacion": "-조차 añade incluso con matiz negativo.",
+            "alternativas": ["조차", "마저"]
+          },
+          "orden": 9
+        },
+        {
           "tipo": "construir-oracion",
           "payload": {
             "reglaNombre": "Énfasis",
@@ -168,7 +179,7 @@
             "oracionCorrecta": "그 침묵이야말로 모든 것을 말해 주었다.",
             "explicacion": "El énfasis señala el elemento decisivo."
           },
-          "orden": 9
+          "orden": 10
         },
         {
           "tipo": "detectar-error",
@@ -180,7 +191,7 @@
             "correccion": "하물며 어른인 우리가 모르는 척할 수 있겠는가.",
             "explicacion": "La pregunta retórica cierra el argumento con más fuerza."
           },
-          "orden": 10
+          "orden": 11
         },
         {
           "tipo": "escribir-coreano",
@@ -191,7 +202,7 @@
             "pista": "말이 아니라 + (이)야말로.",
             "explicacion": "El contraste refuerza el foco."
           },
-          "orden": 11
+          "orden": 12
         },
         {
           "tipo": "pronunciar",
@@ -200,7 +211,7 @@
             "romanizacion": "jeongjak jung-yohan geoseun mari anira haengdong-ida.",
             "traduccion": "Lo verdaderamente importante no son las palabras, sino los actos."
           },
-          "orden": 12
+          "orden": 13
         },
         {
           "tipo": "dictado",
@@ -209,7 +220,7 @@
             "romanizacion": "hamulmyeo eoreunin uriga moreuneun cheokhal su itgetneun-ga.",
             "traduccion": "Mucho menos podemos fingir que no sabemos nosotros, que somos adultos."
           },
-          "orden": 13
+          "orden": 14
         },
         {
           "tipo": "lectura",
@@ -253,7 +264,7 @@
               }
             ]
           },
-          "orden": 14
+          "orden": 15
         },
         {
           "tipo": "test-mixto",
@@ -311,7 +322,7 @@
               }
             ]
           },
-          "orden": 15
+          "orden": 16
         }
       ]
     },
@@ -615,10 +626,291 @@
       ]
     },
     {
+      "slug": "c2-matices-3-termino-pasando",
+      "titulo": "Lo que terminó pasando",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c2-terminar-go-malda",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "결국 그는 그 비밀을 말하고 말았다.",
+            "romanizacion": "gyeolguk geuneun geu bimireul malhago maratda.",
+            "traduccion": "Al final, acabó contando el secreto.",
+            "nota": "El desenlace ya ocurrió; -고 말다 añade el matiz de que no se pudo evitar.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "우리는 급하게 움직여서 중요한 서류를 잃고 말았다.",
+            "romanizacion": "urineun geuphage umjigyeoseo jungyohan seoryureul ilko maratda.",
+            "traduccion": "Nos movimos con prisa y acabamos perdiendo documentos importantes.",
+            "nota": "-고 말다 suele acompañar un resultado con pesar.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 결국 아무 말도 하지 않고 떠나고 말았다.",
+            "romanizacion": "geuneun gyeolguk amu maldo haji anko tteonago maratda.",
+            "traduccion": "Al final, se marchó sin decir nada.",
+            "nota": "-고 말다 describe un desenlace que ya ocurrió, no un plan.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "그는 결국 사과하고 말았다.",
+            "romanizacion": "geuneun gyeolguk sagwahago maratda.",
+            "opciones": [
+              "Al final, acabó disculpándose.",
+              "Al final, se negó a disculparse.",
+              "Nunca se disculpó."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-고 말다 marca que la acción se cumplió, aunque no fuera lo deseado."
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "비가 와서 경기는 취소되고 말았다.",
+            "romanizacion": "biga waseo gyeonggineun chwisodoego maratda.",
+            "opciones": [
+              "Llovió y el partido acabó cancelándose.",
+              "Llovió, pero el partido se jugó.",
+              "El partido se canceló antes de la lluvia."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "La pasiva con -되고 말았다 presenta el desenlace consumado."
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "말하고 말았다",
+                "romanizacion": "malhago maratda",
+                "espanol": "acabó contando"
+              },
+              {
+                "id": "p2",
+                "coreano": "잃고 말았다",
+                "romanizacion": "ilko maratda",
+                "espanol": "acabó perdiendo"
+              },
+              {
+                "id": "p3",
+                "coreano": "취소되고 말았다",
+                "romanizacion": "chwisodoego maratda",
+                "espanol": "acabó cancelándose"
+              },
+              {
+                "id": "p4",
+                "coreano": "떠나고 말았다",
+                "romanizacion": "tteonago maratda",
+                "espanol": "acabó marchándose"
+              }
+            ],
+            "explicacion": "El mismo desenlace consumado con verbos distintos."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "결국 그는 비밀을 ___.",
+            "traduccion": "Al final, acabó contando el secreto.",
+            "respuesta": "말하고 말았다",
+            "explicacion": "La fórmula completa es -고 말았다.",
+            "alternativas": ["말하고 말았다"]
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Terminar haciendo: -고 말다",
+            "reglaFormula": "verbo + -고 말다 = acabar haciendo, con pesar",
+            "contexto": "Escribe que él terminó disculpándose, aunque le costara.",
+            "palabras": ["그는", "결국", "사과하고", "말았다"],
+            "oracionCorrecta": "그는 결국 사과하고 말았다.",
+            "explicacion": "El resultado se presenta como un hecho consumado."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "그는 내일 서류를 잃고 말았다.",
+            "traduccion": "Él perdió los documentos mañana.",
+            "reglaNombre": "Terminar haciendo: -고 말다",
+            "reglaFormula": "-고 말다 describe un desenlace ya ocurrido",
+            "correccion": "그는 어제 서류를 잃고 말았다.",
+            "explicacion": "El marcador temporal debe corresponder al pasado del desenlace."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "Al final, el partido quedó cancelado.",
+            "coreano": "경기는 결국 취소되고 말았다.",
+            "romanizacion": "gyeonggineun gyeolguk chwisodoego maratda.",
+            "pista": "Pasiva + -고 말았다.",
+            "explicacion": "El desenlace no deseado se expresa con -고 말았다."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "우리는 급하게 움직여서 서류를 잃고 말았다.",
+            "romanizacion": "urineun geuphage umjigyeoseo seoryureul ilko maratda.",
+            "traduccion": "Nos movimos con prisa y acabamos perdiendo los documentos."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "결국 그는 아무 말도 하지 않고 떠나고 말았다.",
+            "romanizacion": "gyeolguk geuneun amu maldo haji anko tteonago maratda.",
+            "traduccion": "Al final, se marchó sin decir nada."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "lectura",
+          "payload": {
+            "titulo": "La carta que no quería enviar",
+            "texto": "지수는 한 달 동안 편지를 쓰지 못했다. 친구와 크게 다툰 뒤였기 때문이다. 그는 매일 책상 앞에 앉았지만, 첫 문장을 쓰면 손이 멈추었다. 사과한다는 말이 너무 늦게 느껴졌다.\n\n어느 날 저녁, 지수는 결국 편지를 보내고 말았다. 내용은 짧았다. \"그때 내 말이 너무 심했어. 미안해.\" 봉투를 넣고 나서 그는 후회했다. 더 잘 쓸 수 있었는데, 하는 생각이 들었다.\n\n일주일 뒤 답장이 왔다. 친구는 오래 고민했다고 했다. 그러나 마지막에는 이렇게 적혀 있었다. \"네가 먼저 보내 줘서 고마워.\" 지수는 그 문장을 여러 번 읽었다.\n\n완벽한 사과는 없을지도 모른다. 그러나 늦은 사과도 관계를 완전히 끊지 않는다. 지수는 그날 배웠다. 때로는 서툰 말이 침묵보다 낫다.",
+            "traduccion": "Jisu no pudo escribir la carta durante un mes. Había sido después de una gran pelea con una amiga. Se sentaba cada día frente al escritorio, pero tras escribir la primera frase la mano se detenía. Sentía que pedir perdón llegaba demasiado tarde.\n\nUna noche, Jisu al final acabó enviando la carta. El contenido era breve: \"Mis palabras de entonces fueron demasiado duras. Lo siento\". Después de meterla en el sobre, se arrepintió. Pensó que podría haberla escrito mejor.\n\nUna semana después llegó la respuesta. La amiga dijo que lo había pensado mucho. Sin embargo, al final estaba escrito: \"Gracias por enviarla tú primero\". Jisu leyó esa frase varias veces.\n\nPuede que no exista una disculpa perfecta. Sin embargo, incluso una disculpa tardía no rompe del todo la relación. Jisu aprendió ese día que a veces una palabra torpe es mejor que el silencio.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Por qué no podía escribir la carta?",
+                "opciones": [
+                  "Porque había peleado con una amiga",
+                  "Porque no tenía papel",
+                  "Porque estaba de viaje"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 친구와 크게 다툰 뒤였기 때문이다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hizo al final con la carta?",
+                "opciones": [
+                  "La envió, aunque era breve",
+                  "La rompió sin enviarla",
+                  "La guardó un año"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 지수는 결국 편지를 보내고 말았다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué le escribió la amiga al final?",
+                "opciones": [
+                  "Que le agradecía haber enviado primero",
+                  "Que no quería volver a hablar",
+                  "Que había olvidado la pelea"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 네가 먼저 보내 줘서 고마워."
+              }
+            ]
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Repasa el desenlace con -고 말다.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué expresa -고 말다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Un desenlace que ya ocurrió, a veces con pesar",
+                  "Un plan para el futuro",
+                  "Una prohibición"
+                ],
+                "respuesta": "Un desenlace que ya ocurrió, a veces con pesar",
+                "explicacion": "La nota de la presentación lo define así."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 결국 그는 비밀을 ___.",
+                "tipo": "escribir",
+                "respuesta": "말하고 말았다",
+                "explicacion": "La acción se consuma con -고 말았다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué matiz añade -고 말다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Pesar por el resultado",
+                  "Alegría por el plan",
+                  "Duda sobre el pasado"
+                ],
+                "respuesta": "Pesar por el resultado",
+                "explicacion": "El resultado suele leerse con pesar."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Al final, el partido quedó cancelado.",
+                "tipo": "escribir",
+                "respuesta": "경기는 결국 취소되고 말았다.",
+                "explicacion": "Pasiva más desenlace consumado."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿En qué tiempo aparece el desenlace de -고 말다?",
+                "tipo": "elegir",
+                "opciones": ["Pasado", "Futuro", "Presente"],
+                "respuesta": "Pasado",
+                "explicacion": "El hablante presenta un hecho ya ocurrido."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Se marchó sin decir nada.",
+                "tipo": "escribir",
+                "respuesta": "그는 아무 말도 하지 않고 떠나고 말았다.",
+                "explicacion": "La negación se encadena con -지 않고."
+              }
+            ]
+          },
+          "orden": 14
+        }
+      ]
+    },
+    {
       "slug": "ironia-y-matices-prueba",
       "titulo": "Prueba de la unidad: Ironía y matices",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -680,6 +972,13 @@
                 "opciones": ["Fingir ignorancia con descaro", "Confesar", "Preguntar"],
                 "respuesta": "Fingir ignorancia con descaro",
                 "explicacion": "Es una pose de no saber."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Completa: 결국 그는 비밀을 ___.",
+                "tipo": "escribir",
+                "respuesta": "말하고 말았다",
+                "explicacion": "-고 말았다 presenta el desenlace consumado."
               }
             ]
           }

@@ -2,8 +2,8 @@
   "slug": "c2-solo-ppunida",
   "nombre": "No es más que: -(으)ㄹ 뿐이다",
   "cefrLevel": "C2",
-  "formula": "verbo o adjetivo + -(으)ㄹ 뿐이다 = no es más que, solo",
-  "orden": 27,
+  "formula": "verbo o adjetivo + -(으)ㄹ 뿐이다 = no es más que, solo; -(으)ㄹ 따름이다 = no queda otra que",
+  "orden": 31,
   "ejemplos": [
     {
       "coreano": "저는 최선을 다했을 뿐입니다.",
@@ -19,12 +19,23 @@
       "coreano": "사실을 말했을 뿐이에요.",
       "romanizacion": "sasireul malhaesseul ppunieyo",
       "traduccion": "Solo dije la verdad."
+    },
+    {
+      "coreano": "저는 감사할 따름입니다.",
+      "romanizacion": "jeoneun gamsahal ttareumimnida",
+      "traduccion": "No puedo más que agradecer."
+    },
+    {
+      "coreano": "그 소식을 듣고 놀랄 따름이었다.",
+      "romanizacion": "geu sosigeul deutgo nollal ttareumieotda",
+      "traduccion": "Al oír la noticia, no pude más que sorprenderme."
     }
   ],
   "excepciones": [
     "Minimiza o delimita la acción: nada más.",
     "Con vocal -ㄹ 뿐이다 y con consonante -을 뿐이다.",
-    "No confundir con -(으)ㄹ 뿐만 아니라 (no solo...)."
+    "No confundir con -(으)ㄹ 뿐만 아니라 (no solo...).",
+    "-(으)ㄹ 따름이다 presenta una única reacción posible y suena más culto que -(으)ㄹ 뿐이다."
   ],
   "comparacionEs": "Es el no hice más que o solo del español.",
   "comparacionEn": "It means nothing but, merely.",
@@ -35,9 +46,9 @@
       "traduccion": "No fue más que un comentario al pasar."
     },
     {
-      "coreano": "저는 최선을 다했을 뿐이에요.",
-      "romanizacion": "jeoneun choeseoneul dahaesseul ppunieyo",
-      "traduccion": "Yo solo hice lo posible."
+      "coreano": "우리는 기다릴 뿐이었습니다.",
+      "romanizacion": "urineun gidaril ppunieotseumnida",
+      "traduccion": "No pudimos más que esperar."
     },
     {
       "coreano": "그는 웃었을 뿐, 아무 말도 하지 않았어요.",

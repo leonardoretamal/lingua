@@ -178,8 +178,8 @@
         {
           "tipo": "pronunciar",
           "payload": {
-            "coreano": "관계자는 논란을 일축하며 잠정적 결론이라고 말했다.",
-            "romanizacion": "gwangyejaneun nonnaneul ilchukhamyeo jamjeongjeok gyeollonirago malhaetda.",
+            "coreano": "관계자는 논란을 일축하고 잠정적 결론이라고 말했다.",
+            "romanizacion": "gwangyejaneun nonnaneul ilchukhago jamjeongjeok gyeollonirago malhaetda.",
             "traduccion": "Un responsable descartó la polémica y dijo que era una conclusión provisional."
           },
           "orden": 12
@@ -197,8 +197,8 @@
           "tipo": "lectura",
           "payload": {
             "titulo": "La medida y la calle",
-            "texto": "시청은 어제 출퇴근 시간을 조정하는 대책을 발표했다. 관계자에 따르면, 이번 조치는 혼잡을 절반으로 줄이기 위한 잠정적 실험이라고 한다. 그러나 발표 직후부터 논란이 일었다. 상인들은 영업 시간이 줄어든다며 반발했고, 시민 단체는 근본적인 해결책이 아니라고 지적했다.\n\n기자회견에서 한 기자는 \"보완 대책은 있습니까?\"라고 물었다. 담당자는 \"다음 달까지 세부안을 마련하겠습니다\"라고 답했다. 그는 구체적인 일정을 묻는 질문에는 \"아직 확정되지 않았습니다\"라고만 말했다. 현장에서는 추가 질문이 이어졌지만, 답변은 짧았다.\n\n여론은 엇갈린다. 출근 시간이 줄어든 직장인들은 대체로 환영하는 분위기다. 반면에 소상공인들은 대책이 현장을 모른다고 비판한다. 전문가들은 효과를 섣불리 단정하기 어렵다며, 최소 두 달은 지켜봐야 한다고 말한다.\n\n시청은 논란을 일축하지 않았다. 대신 다음 주에 공청회를 열고 의견을 듣겠다고 밝혔다. 담당 부서는 \"결과를 투명하게 공개하겠다\"고 덧붙였다. 정책의 성패는 결국 시민이 체감하는 변화에 달려 있다. 숫자만으로는 판단하기 어렵다는 뜻이다.\n\n비슷한 실험은 다른 도시에서도 있었다. 작년 부산에서는 출근 시간대 지하철 요금을 낮춘 뒤 혼잡이 일부 줄었다는 보고가 나왔다. 그러나 상권에는 거의 도움이 되지 않았다는 평가도 함께 나왔다. 이번 대책이 같은 한계를 반복할지 지켜보자는 목소리도 있다.",
-            "traduccion": "El ayuntamiento anunció ayer una medida para ajustar el horario de entrada y salida. Según un responsable, se trata de un experimento provisional para reducir la congestión a la mitad. Sin embargo, la polémica surgió justo después del anuncio. Los comerciantes protestaron porque sus horas de venta se reducen, y una organización ciudadana señaló que no es una solución de fondo.\n\nEn la rueda de prensa, un periodista preguntó: \"¿Hay medidas complementarias?\". El responsable respondió: \"Prepararemos un plan detallado para el próximo mes\". A la pregunta por el calendario concreto, solo dijo: \"Todavía no está confirmado\". En la sala siguieron las preguntas, pero las respuestas fueron breves.\n\nLa opinión pública está dividida. Los trabajadores que llegan antes ven la medida con buenos ojos. En cambio, los pequeños comerciantes critican que la medida no conoce la realidad. Los expertos dicen que es difícil determinar el efecto a la ligera y que hay que observarlo al menos dos meses.\n\nEl ayuntamiento no descartó la polémica. En su lugar, anunció que abrirá una audiencia pública la próxima semana para escuchar opiniones. El departamento responsable añadió que publicará los resultados con transparencia. El éxito de la política depende, al final, del cambio que la ciudadanía perciba. No basta con las cifras.\n\nExperimentos parecidos ya se hicieron en otras ciudades. El año pasado, en Busan, se informó que la congestión disminuyó en parte tras bajar la tarifa del metro en hora punta. Sin embargo, también se evaluó que la medida apenas ayudó al comercio local. Hay quien pide observar si esta iniciativa repetirá la misma limitación.",
+            "texto": "시청은 어제 출퇴근 시간을 조정하는 대책을 발표했다. 관계자에 따르면, 이번 조치는 혼잡을 절반으로 줄이기 위한 잠정적 실험이라고 한다. 그러나 발표 직후부터 논란이 일었다. 상인들은 영업 시간이 줄어든다며 반발했고, 시민 단체는 근본적인 해결책이 아니라고 지적했다.\n\n기자회견에서 한 기자는 \"보완 대책은 있습니까?\"라고 물었다. 담당자는 \"다음 달까지 세부안을 마련하겠습니다\"라고 답했다. 그는 구체적인 일정을 묻는 질문에는 \"아직 확정되지 않았습니다\"라고만 말했다. 현장에서는 추가 질문이 이어졌지만, 답변은 짧았다.\n\n여론은 엇갈린다. 출근 시간이 줄어든 직장인들은 대체로 환영하는 분위기다. 반면에 소상공인들은 대책이 현장을 모른다고 비판한다. 전문가들은 효과를 섣불리 단정하기 어렵다며, 최소 두 달은 지켜봐야 한다고 말한다.\n\n시청은 논란을 일축하지 않았다. 다음 주에 공청회를 열고 의견을 듣겠다고 밝혔다. 담당 부서는 \"결과를 투명하게 공개하겠다\"고 덧붙였다. 정책의 성패는 결국 시민이 체감하는 변화에 달려 있다. 숫자만으로는 판단하기 어렵다는 뜻이다.\n\n비슷한 실험은 다른 도시에서도 있었다. 작년 부산에서는 출근 시간대 지하철 요금을 낮춘 뒤 혼잡이 일부 줄었다는 보고가 나왔다. 그러나 상권에는 거의 도움이 되지 않았다는 평가도 함께 나왔다. 이번 대책이 같은 한계를 반복할지 지켜보자는 목소리도 있다.",
+            "traduccion": "El ayuntamiento anunció ayer una medida para ajustar el horario de entrada y salida. Según un responsable, se trata de un experimento provisional para reducir la congestión a la mitad. Sin embargo, la polémica surgió justo después del anuncio. Los comerciantes protestaron porque sus horas de venta se reducen, y una organización ciudadana señaló que no es una solución de fondo.\n\nEn la rueda de prensa, un periodista preguntó: \"¿Hay medidas complementarias?\". El responsable respondió: \"Prepararemos un plan detallado para el próximo mes\". A la pregunta por el calendario concreto, solo dijo: \"Todavía no está confirmado\". En la sala siguieron las preguntas, pero las respuestas fueron breves.\n\nLa opinión pública está dividida. Los trabajadores que llegan antes ven la medida con buenos ojos. En cambio, los pequeños comerciantes critican que la medida no conoce la realidad. Los expertos dicen que es difícil determinar el efecto a la ligera y que hay que observarlo al menos dos meses.\n\nEl ayuntamiento no descartó la polémica. Anunció que abrirá una audiencia pública la próxima semana para escuchar opiniones. El departamento responsable añadió que publicará los resultados con transparencia. El éxito de la política depende, al final, del cambio que la ciudadanía perciba. No basta con las cifras.\n\nExperimentos parecidos ya se hicieron en otras ciudades. El año pasado, en Busan, se informó que la congestión disminuyó en parte tras bajar la tarifa del metro en hora punta. Sin embargo, también se evaluó que la medida apenas ayudó al comercio local. Hay quien pide observar si esta iniciativa repetirá la misma limitación.",
             "preguntas": [
               {
                 "id": "r1",
@@ -486,8 +486,8 @@
           "tipo": "lectura",
           "payload": {
             "titulo": "El rumor del florero",
-            "texto": "우리 동네에는 이상한 소문이 하나 있다. 작년 가을, 골목 끝 빈집에 누군가 이사 왔다는 이야기다. 목격자의 전언에 따르면, 그 집에는 밤늦게까지 불이 켜져 있었고, 창가에는 낯선 화분이 놓여 있었다고 한다.\n\n사람들은 그 집 주인이 유명한 배우라고들 했다. 어떤 이는 해외에서 돌아온 과학자라고 했고, 또 다른 이는 그저 부동산 중개인일 뿐이라고 빈정댔다. 소문은 일주일 만에 동네 전체로 퍼졌다. 입방아에 오르내리는 동안 이야기는 점점 더 구체적으로 변했다. 누군가는 집 안에서 피아노 소리가 났다고 했고, 또 누군가는 외제 차를 보았다고 주장했다.\n\n그런데 확인된 것은 아무것도 없었다. 집주인은 끝내 모습을 드러내지 않았고, 화분은 관리인이 옮겨 놓은 것이었다. 피아노 소리는 옆집 라디오였고, 외제 차는 택배 회사 차량이었다. 사실무근이라는 결론이 났을 때, 사람들은 조금 민망해하면서도 아쉬워했다. 재미있는 이야기가 사라졌기 때문이다.\n\n지금도 누군가 그 집을 지나칠 때면, 농담처럼 말한다. \"혹시 그 배우 아직 살아요?\" 아무도 확인하지 않지만, 모두가 한 번쯤 웃는다. 소문은 사라져도, 소문을 나누던 저녁은 남아 있다.\n\n소문이 사라진 뒤에도 동네 사람들은 가끔 그 집 앞에서 서로를 바라보며 웃는다. 누군가는 \"우리가 너무 심심했나 봐\"라고 말했고, 다른 이는 \"다음에는 더 그럴듯한 이야기를 만들자\"고 농담했다. 관리인은 그런 사람들을 보며 고개를 저었지만, 표정은 그리 엄하지 않았다.",
-            "traduccion": "En nuestro barrio hay un rumor extraño. El otoño pasado corrió la voz de que alguien se había mudado a la casa vacía al final del callejón. Según el testimonio de un testigo, en esa casa la luz quedaba encendida hasta tarde y en la ventana había una maceta desconocida.\n\nLa gente decía que el dueño era un actor famoso. Alguien afirmaba que era un científico que había vuelto del extranjero, y otro bromeaba con sarcasmo diciendo que no era más que un agente inmobiliario. El rumor se extendió por todo el barrio en una semana. Mientras se repetía en las conversaciones, la historia se volvía cada vez más concreta. Alguien decía haber oído un piano dentro de la casa, y otro aseguraba haber visto un coche extranjero.\n\nSin embargo, no se confirmó nada. El dueño nunca apareció, y la maceta la había movido el conserje. El piano era la radio del vecino y el coche extranjero era un vehículo de reparto. Cuando se concluyó que todo carecía de fundamento, los vecinos se sintieron un poco avergonzados, pero también decepcionados. Había desaparecido una historia divertida.\n\nTodavía hoy, cuando alguien pasa frente a la casa, lo dice en broma: \"¿Será que el actor sigue viviendo ahí?\". Nadie lo comprueba, pero todos se ríen al menos una vez. El rumor se va, pero quedan las tardes en que se contaba.\n\nAun después de que el rumor desapareció, los vecinos a veces se miran frente a la casa y sonríen. Alguien dijo: \"Debíamos de estar muy aburridos\". Otro bromeó: \"La próxima vez inventemos una historia más creíble\". El conserje negaba con la cabeza al verlos, aunque su expresión no era del todo severa.",
+            "texto": "우리 동네에는 이상한 소문이 하나 있다. 작년 가을, 골목 끝 빈집에 누군가 이사 왔다는 이야기다. 목격자의 전언에 따르면, 그 집에는 밤늦게까지 불이 켜져 있었고, 창가에는 낯선 화분이 놓여 있었다고 한다.\n\n사람들은 그 집 주인이 유명한 배우라고들 했다. 어떤 이는 해외에서 돌아온 과학자라고 했고, 또 다른 이는 그저 부동산 중개인이라고 빈정댔다. 소문은 일주일 만에 동네 전체로 퍼졌다. 입방아에 오르내리는 동안 이야기는 점점 더 구체적으로 변했다. 누군가는 집 안에서 피아노 소리가 났다고 했고, 또 누군가는 외제 차를 보았다고 주장했다.\n\n그런데 확인된 것은 아무것도 없었다. 집주인은 끝내 모습을 드러내지 않았고, 화분은 관리인이 옮겨 놓은 것이었다. 피아노 소리는 옆집 라디오였고, 외제 차는 택배 회사 차량이었다. 사실무근이라는 결론이 났을 때, 사람들은 조금 민망해하면서도 아쉬워했다. 재미있는 이야기가 사라졌기 때문이다.\n\n지금도 누군가 그 집을 지나칠 때면, 농담처럼 말한다. \"혹시 그 배우 아직 살아요?\" 아무도 확인하지 않지만, 모두가 한 번쯤 웃는다. 소문은 사라져도, 소문을 나누던 저녁은 남아 있다.\n\n소문이 사라진 뒤에도 동네 사람들은 가끔 그 집 앞에서 서로를 바라보며 웃는다. 누군가는 \"우리가 너무 심심했나 봐\"라고 말했고, 다른 이는 \"다음에는 더 그럴듯한 이야기를 만들자\"고 농담했다. 관리인은 그런 사람들을 보며 고개를 저었지만, 표정은 그리 엄하지 않았다.",
+            "traduccion": "En nuestro barrio hay un rumor extraño. El otoño pasado corrió la voz de que alguien se había mudado a la casa vacía al final del callejón. Según el testimonio de un testigo, en esa casa la luz quedaba encendida hasta tarde y en la ventana había una maceta desconocida.\n\nLa gente decía que el dueño era un actor famoso. Alguien afirmaba que era un científico que había vuelto del extranjero, y otro bromeaba con sarcasmo diciendo que era un agente inmobiliario. El rumor se extendió por todo el barrio en una semana. Mientras se repetía en las conversaciones, la historia se volvía cada vez más concreta. Alguien decía haber oído un piano dentro de la casa, y otro aseguraba haber visto un coche extranjero.\n\nSin embargo, no se confirmó nada. El dueño nunca apareció, y la maceta la había movido el conserje. El piano era la radio del vecino y el coche extranjero era un vehículo de reparto. Cuando se concluyó que todo carecía de fundamento, los vecinos se sintieron un poco avergonzados, pero también decepcionados. Había desaparecido una historia divertida.\n\nTodavía hoy, cuando alguien pasa frente a la casa, lo dice en broma: \"¿Será que el actor sigue viviendo ahí?\". Nadie lo comprueba, pero todos se ríen al menos una vez. El rumor se va, pero quedan las tardes en que se contaba.\n\nAun después de que el rumor desapareció, los vecinos a veces se miran frente a la casa y sonríen. Alguien dijo: \"Debíamos de estar muy aburridos\". Otro bromeó: \"La próxima vez inventemos una historia más creíble\". El conserje negaba con la cabeza al verlos, aunque su expresión no era del todo severa.",
             "preguntas": [
               {
                 "id": "r1",
@@ -603,10 +603,289 @@
       ]
     },
     {
+      "slug": "c2-periodistico-3-antes-que-publicar",
+      "titulo": "Antes que publicar, verificar",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c2-preferencia-neuni",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "확인되지 않은 소문을 보도하느니 침묵하는 편이 낫다.",
+            "romanizacion": "hwagin doeji aneun somuneul bodohaneuni chimmukhaneun pyeoni natda.",
+            "traduccion": "Antes que publicar un rumor sin confirmar, es mejor guardar silencio.",
+            "nota": "-느니 presenta la opción que se descarta; la preferida va después.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "남의 말을 그대로 옮기느니 직접 확인하겠다.",
+            "romanizacion": "namui mareul geudaero omgineuni jikjeop hwaginhagetda.",
+            "traduccion": "Antes que repetir lo que dicen otros, lo verificaré yo mismo.",
+            "nota": "El verbo de -느니 no lleva tiempo verbal.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "빨리 보도하느니 정확하게 보도하는 편이 낫다.",
+            "romanizacion": "ppalli bodohaneuni jeonghwakhage bodohaneun pyeoni natda.",
+            "traduccion": "Antes que publicar rápido, es mejor publicar con exactitud.",
+            "nota": "En la prensa, la preferencia por descarte justifica una decisión editorial.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "추측으로 빈칸을 채우느니 빈칸을 남기겠다.",
+            "opciones": [
+              "Antes que rellenar el hueco con conjeturas, lo dejaré vacío.",
+              "Rellenaré el hueco con cualquier dato.",
+              "El hueco no existe."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-느니 rechaza la primera opción.",
+            "romanizacion": "chucheukeuro binkaneul chaeuneuni binkaneul namgigetda."
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "늦게 알리느니 정확하게 알리겠다.",
+            "opciones": [
+              "Antes que informar tarde, informaré con exactitud.",
+              "No informaré nunca.",
+              "Informaré sin comprobar."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "La opción preferida cierra la frase.",
+            "romanizacion": "neutge allineuni jeonghwakhage alligetda."
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "확인",
+                "romanizacion": "hwagin",
+                "espanol": "verificación"
+              },
+              {
+                "id": "p2",
+                "coreano": "소문",
+                "romanizacion": "somun",
+                "espanol": "rumor"
+              },
+              {
+                "id": "p3",
+                "coreano": "침묵",
+                "romanizacion": "chimmuk",
+                "espanol": "silencio"
+              },
+              {
+                "id": "p4",
+                "coreano": "편집국",
+                "romanizacion": "pyeonjipguk",
+                "espanol": "mesa de edición"
+              },
+              {
+                "id": "p5",
+                "coreano": "보도",
+                "romanizacion": "bodo",
+                "espanol": "reportaje"
+              }
+            ],
+            "explicacion": "Léxico de la verificación y de la decisión editorial."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "소문을 퍼뜨리___ 침묵하는 편이 낫다.",
+            "traduccion": "Antes que difundir un rumor, es mejor guardar silencio.",
+            "respuesta": "느니",
+            "explicacion": "El verbo 퍼뜨리다 toma -느니: 퍼뜨리느니.",
+            "alternativas": ["느니"]
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Antes que: -느니",
+            "reglaFormula": "verbo + -느니 + opción preferida (-는 편이 낫다, -겠다)",
+            "contexto": "Escribe: antes que repetir lo que dicen otros, lo verificaré yo mismo.",
+            "palabras": ["남의", "말을", "옮기느니", "직접", "확인하겠다"],
+            "oracionCorrecta": "남의 말을 옮기느니 직접 확인하겠다.",
+            "explicacion": "La opción descartada va primero, sin tiempo verbal."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "늦게 보도했느니 정확하게 보도하는 편이 낫다.",
+            "traduccion": "Antes que publicar tarde, es mejor publicar con exactitud.",
+            "reglaNombre": "Antes que: -느니",
+            "reglaFormula": "-느니, no -었느니",
+            "correccion": "늦게 보도하느니 정확하게 보도하는 편이 낫다.",
+            "explicacion": "El verbo de -느니 no se conjuga en pasado."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "Antes que rellenar el hueco con conjeturas, es mejor dejarlo vacío.",
+            "coreano": "추측으로 빈칸을 채우느니 빈칸을 남기는 편이 낫다.",
+            "romanizacion": "chucheukeuro binkaneul chaeuneuni binkaneul namgineun pyeoni natda.",
+            "pista": "채우다 + -느니.",
+            "explicacion": "La segunda parte repite la idea con -는 편이 낫다."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "확인되지 않은 소문을 보도하느니 침묵하는 편이 낫다.",
+            "romanizacion": "hwagin doeji aneun somuneul bodohaneuni chimmukhaneun pyeoni natda.",
+            "traduccion": "Antes que publicar un rumor sin confirmar, es mejor guardar silencio."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "정확하지 않은 보도는 독자를 속이는 일이다.",
+            "romanizacion": "jeonghwakhaji aneun bodoneun dokjareul sogineun irida.",
+            "traduccion": "Una cobertura inexacta es engañar al lector."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "lectura",
+          "payload": {
+            "titulo": "La nota que no salió",
+            "texto": "편집국 회의에서 한 기자가 속보를 제안했다. 목격자의 말만 있는 사안이었지만, 다른 매체가 먼저 보도할 것 같았다. 편집장은 잠시 화면을 보다가 물었다. \"확인된 내용이 어디까지입니까?\"\n\n기자는 목격자 한 명의 진술만 있다고 답했다. 편집장은 고개를 저었다. 빨리 보도하느니 정확하게 보도하는 편이 낫다는 판단이었다. 속보를 놓치면 조회 수는 줄겠지만, 틀린 기사를 내면 신뢰를 잃는다. 신뢰는 한 번 잃으면 되찾기 어렵다.\n\n기자는 전화를 걸어 추가 취재를 시작했다. 두 시간 뒤, 그는 사실이 처음 들은 것과 다르다는 것을 알게 되었다. 목격자는 다른 사건을 보고 있었다. 만약 그대로 보도했다면, 편집국은 하루 만에 정정 기사를 내야 했을 것이다.\n\n다음 날, 매체는 다른 각도에서 기사를 냈다. 속보는 아니었지만, 확인된 내용만 담았다. 독자들은 댓글로 신뢰를 표시했다. 늦은 보도가 늘 나쁜 것은 아니다. 확인이 빠진 보도는 늘 위험하다.",
+            "traduccion": "En la reunión de la mesa de edición, un periodista propuso una noticia de última hora. El asunto solo tenía la palabra de un testigo, pero parecía que otro medio lo publicaría primero. El editor miró la pantalla un momento y preguntó: \"¿Hasta dónde llega lo confirmado?\".\n\nEl periodista respondió que solo tenía el testimonio de un testigo. El editor negó con la cabeza. Su criterio era que, antes que publicar rápido, es mejor publicar con exactitud. Si se pierde la primicia bajan las visitas, pero una nota equivocada hace perder la confianza. La confianza, una vez perdida, es difícil de recuperar.\n\nEl periodista llamó y empezó a reportear más. Dos horas después descubrió que el hecho era distinto de lo que había oído. El testigo había visto otro incidente. Si lo hubiera publicado tal cual, la mesa de edición habría tenido que emitir una corrección al día siguiente.\n\nAl día siguiente, el medio publicó la nota desde otro ángulo. No era una primicia, pero solo contenía lo confirmado. Los lectores expresaron su confianza en los comentarios. Una publicación tardía no siempre es mala. Una cobertura sin verificación siempre es riesgosa.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué propuso el periodista en la reunión?",
+                "opciones": [
+                  "Una noticia de última hora",
+                  "Cerrar la sección de economía",
+                  "Cambiar al editor"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto abre con 속보를 제안했다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué el editor prefirió esperar?",
+                "opciones": [
+                  "Porque prefería publicar con exactitud",
+                  "Porque no le interesaba el tema",
+                  "Porque no había testigos"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 빨리 보도하느니 정확하게 보도하는 편이 낫다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué descubrió el periodista dos horas después?",
+                "opciones": [
+                  "Que el testigo había visto otro incidente",
+                  "Que la noticia era falsa por completo",
+                  "Que no existía ningún testigo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 목격자는 다른 사건을 보고 있었다."
+              }
+            ]
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Repasa -느니 y el léxico de la verificación.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 보도하느니?",
+                "tipo": "elegir",
+                "opciones": ["Antes que publicar", "Después de publicar", "Sin publicar"],
+                "respuesta": "Antes que publicar",
+                "explicacion": "-느니 descarta la primera opción."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 소문을 퍼뜨리___ 침묵하는 편이 낫다.",
+                "tipo": "escribir",
+                "respuesta": "느니",
+                "explicacion": "El verbo de -느니 va en forma base."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa rumor?",
+                "tipo": "elegir",
+                "opciones": ["소문", "보도", "침묵"],
+                "respuesta": "소문",
+                "explicacion": "소문 es el rumor que todavía no se confirma."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Antes que difundir un rumor, es mejor guardar silencio.",
+                "tipo": "escribir",
+                "respuesta": "소문을 퍼뜨리느니 침묵하는 편이 낫다.",
+                "explicacion": "La segunda parte cierra con -는 편이 낫다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué forma verbal lleva -느니?",
+                "tipo": "elegir",
+                "opciones": ["Un verbo sin tiempo", "Un sustantivo", "Un adverbio"],
+                "respuesta": "Un verbo sin tiempo",
+                "explicacion": "No se dice -었느니: el verbo queda en forma base."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Antes que informar tarde, es mejor informar con exactitud.",
+                "tipo": "escribir",
+                "respuesta": "늦게 알리느니 정확하게 알리는 편이 낫다.",
+                "explicacion": "Se descarta lo primero y se prefiere lo segundo."
+              }
+            ]
+          },
+          "orden": 14
+        }
+      ]
+    },
+    {
       "slug": "registro-periodistico-prueba",
       "titulo": "Prueba de la unidad: Registro periodístico",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,
@@ -692,6 +971,14 @@
                 ],
                 "respuesta": "La opinión pública sigue fría",
                 "explicacion": "Recicla 여론 de la lección anterior."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Qué significa 보도하느니?",
+                "tipo": "elegir",
+                "opciones": ["Antes que publicar", "Después de publicar", "Sin publicar"],
+                "respuesta": "Antes que publicar",
+                "explicacion": "-느니 descarta la primera opción."
               }
             ]
           }

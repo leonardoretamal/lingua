@@ -2,8 +2,8 @@
   "slug": "c2-enfasis-clasico",
   "nombre": "Énfasis: (이)야말로, 이라야",
   "cefrLevel": "C2",
-  "formula": "sustantivo + (이)야말로 = precisamente, este mismísimo",
-  "orden": 8,
+  "formula": "sustantivo + (이)야말로 = precisamente; -조차 y -마저 refuerzan la negación",
+  "orden": 27,
   "ejemplos": [
     {
       "coreano": "이것이야말로 진정한 우정이다.",
@@ -19,12 +19,18 @@
       "coreano": "그 사람이야말로 진짜 전문가다.",
       "romanizacion": "geu saram iyamallo jinjja jeonmungada",
       "traduccion": "Esa persona es precisamente el verdadero experto."
+    },
+    {
+      "coreano": "그는 자기 몫조차 챙기지 못했고, 마지막 인사마저 잊었다.",
+      "romanizacion": "geuneun jagi mokjocha chaenggiji mothaetgo, majimak insamajeo ijeotda",
+      "traduccion": "Ni siquiera pudo cuidar su propia parte y hasta olvidó la última despedida."
     }
   ],
   "excepciones": [
     "Refuerza con fuerza el elemento señalado.",
     "이라야 expresa condición exclusiva: solo si.",
-    "Frecuente en discursos, editoriales y textos solemnes."
+    "Frecuente en discursos, editoriales y textos solemnes.",
+    "-조차 y -마저 añaden incluso con matiz negativo; -마저 suele cerrar una serie."
   ],
   "comparacionEs": "Es el precisamente o el mismísimo del español, con énfasis.",
   "comparacionEn": "Emphatic constructions that single out an element: this very, only if.",

@@ -9,7 +9,7 @@
     {
       "slug": "cambios-en-el-ocio",
       "titulo": "Unidad 1: Cambios en el ocio",
-      "descripcion": "Analizar cómo cambia el tiempo libre en la sociedad moderna.",
+      "descripcion": "Analizar cómo cambia el tiempo libre en la sociedad moderna y llevar el ocio hasta el extremo con -기까지 하다.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 1
@@ -17,7 +17,7 @@
     {
       "slug": "poblacion-y-hogares",
       "titulo": "Unidad 2: Población y hogares",
-      "descripcion": "Hablar de demografía, familias y tipos de hogar.",
+      "descripcion": "Hablar de demografía, familias y tipos de hogar, y relacionar dos cambios con -는 만큼.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 2
@@ -25,7 +25,7 @@
     {
       "slug": "donde-vivir",
       "titulo": "Unidad 3: Dónde vivir",
-      "descripcion": "Comparar lugares para vivir y sus condiciones.",
+      "descripcion": "Comparar lugares para vivir y sus condiciones, y describir el entorno con -는 가운데.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 3
@@ -33,7 +33,7 @@
     {
       "slug": "arquitectura-urbana",
       "titulo": "Unidad 4: Arquitectura urbana",
-      "descripcion": "Describir edificios y el espacio de la ciudad.",
+      "descripcion": "Describir edificios y el espacio de la ciudad, y presentar lo que da fama a un lugar con -기로 유명하다.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 4
@@ -41,7 +41,7 @@
     {
       "slug": "ritos-de-paso",
       "titulo": "Unidad 5: Ritos de paso",
-      "descripcion": "Hablar de ceremonias y etapas de la vida.",
+      "descripcion": "Hablar de ceremonias y etapas de la vida, y expresar requisitos con -지 않고서는.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 5
@@ -49,7 +49,7 @@
     {
       "slug": "vida-sin-arrepentimientos",
       "titulo": "Unidad 6: Una vida sin arrepentimientos",
-      "descripcion": "Reflexionar sobre decisiones y satisfacción personal.",
+      "descripcion": "Reflexionar sobre decisiones, hábitos y satisfacción personal con -곤 하다.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 6
@@ -57,7 +57,7 @@
     {
       "slug": "el-ensayo-coreano",
       "titulo": "Unidad 7: El ensayo coreano",
-      "descripcion": "Leer y comentar textos de opinión y ensayo.",
+      "descripcion": "Leer y comentar textos de opinión y ensayo, sumando razones con -는 데다가.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 7
@@ -65,7 +65,7 @@
     {
       "slug": "palabras-que-cambian",
       "titulo": "Unidad 8: Palabras que nacen y mueren",
-      "descripcion": "Hablar de neologismos y cambios en la lengua.",
+      "descripcion": "Hablar de neologismos y cambios en la lengua, y advertir consecuencias con -다가는.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 8
@@ -73,7 +73,7 @@
     {
       "slug": "objetos-practicos",
       "titulo": "Unidad 9: Objetos prácticos",
-      "descripcion": "Explicar inventos y objetos de la vida diaria.",
+      "descripcion": "Explicar inventos y objetos de la vida diaria, y aceptar una sola condición con -(으)면 몰라도.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 9
@@ -81,7 +81,7 @@
     {
       "slug": "ciencia-cotidiana",
       "titulo": "Unidad 10: Ciencia cotidiana",
-      "descripcion": "Explicar fenómenos científicos con lenguaje claro.",
+      "descripcion": "Explicar fenómenos científicos con lenguaje claro y leer un estudio con -에 따르면, -는 반면 y -을 토대로.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 10
@@ -89,7 +89,7 @@
     {
       "slug": "economia-y-sociedad",
       "titulo": "Unidad 11: Economía y sociedad",
-      "descripcion": "Comentar temas económicos y sociales actuales.",
+      "descripcion": "Comentar temas económicos y sociales actuales y contrastar cifras con -음에도 불구하고.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 11
@@ -97,7 +97,7 @@
     {
       "slug": "cultura-y-patrimonio",
       "titulo": "Unidad 12: Cultura y patrimonio",
-      "descripcion": "Presentar patrimonio y tradiciones con registro formal.",
+      "descripcion": "Presentar patrimonio y tradiciones con registro formal y citar lo investigado con -는 바.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 12

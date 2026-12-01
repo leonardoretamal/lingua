@@ -1,0 +1,56 @@
+{
+  "slug": "c2-suficiencia-nawi",
+  "nombre": "No hace falta: -(으)ㄹ 나위가 없다",
+  "cefrLevel": "C2",
+  "formula": "verbo + -(으)ㄹ 나위(가) 없다 = no hay necesidad ni espacio para",
+  "orden": 26,
+  "ejemplos": [
+    {
+      "coreano": "그 번역은 더 설명할 나위가 없다.",
+      "romanizacion": "geu beonyeogeun deo seolmyeonghal nawiga eopda",
+      "traduccion": "Esa traducción no necesita más explicación."
+    },
+    {
+      "coreano": "원문의 어조가 살아 있으니 손댈 나위가 없다.",
+      "romanizacion": "wonmunui eojoga sara isseuni sondael nawiga eopda",
+      "traduccion": "El tono del original está vivo, así que no hay nada que retocar."
+    },
+    {
+      "coreano": "이 정도면 비교할 나위도 없다.",
+      "romanizacion": "i jeongdomyeon bigyohal nawido eopda",
+      "traduccion": "A este nivel, ni siquiera hay lugar para comparar."
+    },
+    {
+      "coreano": "더 말할 나위 없이 좋은 번역이다.",
+      "romanizacion": "deo malhal nawieopsi joeun beonyeogida",
+      "traduccion": "Es una buena traducción, no hace falta decir más."
+    }
+  ],
+  "excepciones": [
+    "Se usa en negativo: 나위가 없다, 나위도 없다.",
+    "También aparece como adverbio: 더 말할 나위 없이.",
+    "No confundir con 여지, el margen que sí admite formas positivas.",
+    "Registro culto, frecuente en reseñas y evaluaciones."
+  ],
+  "comparacionEs": "Es el no hace falta decir más o sobra del español.",
+  "comparacionEn": "No need or no room for; used to close an evaluation.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "바랄 나위가 없을 만큼 좋은 결과였다.",
+      "romanizacion": "baral nawiga eopseul mankeum joeun gyeolgwayeotda",
+      "traduccion": "Fue un resultado tan bueno que no había nada más que desear."
+    },
+    {
+      "coreano": "설명할 나위도 없이 분명한 사실이다.",
+      "romanizacion": "seolmyeonghal nawido eopsi bunmyeonghan sasirida",
+      "traduccion": "Es un hecho evidente, no hace falta explicarlo."
+    },
+    {
+      "coreano": "이 문장은 고칠 나위가 없다.",
+      "romanizacion": "i munjangeun gochil nawiga eopda",
+      "traduccion": "Esta frase no necesita corrección."
+    }
+  ],
+  "etimologia": "나위 es la ocasión o el espacio para hacer algo; con 없다 se niega la necesidad.",
+  "comparacionZh": "El chino usa 不必 (bùbì) o 无须. El coreano prefiere -(으)ㄹ 나위가 없다 en la evaluación formal."
+}

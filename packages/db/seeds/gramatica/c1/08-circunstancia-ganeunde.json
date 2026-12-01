@@ -1,0 +1,53 @@
+{
+  "slug": "c1-circunstancia-ganeunde",
+  "nombre": "En medio de: -는 가운데",
+  "cefrLevel": "C1",
+  "formula": "verbo + -는 가운데 · adjetivo + -(으)ㄴ 가운데 = mientras, en medio de",
+  "orden": 8,
+  "ejemplos": [
+    {
+      "coreano": "공사가 계속되는 가운데 주민들은 이사를 고민합니다.",
+      "romanizacion": "gongsaga gyesokdoeneun gadeunde jumindeureun isareul gominhamnida",
+      "traduccion": "Mientras continúan las obras, los vecinos piensan en mudarse."
+    },
+    {
+      "coreano": "이웃들이 지켜보는 가운데 새 집으로 이사했습니다.",
+      "romanizacion": "iutdeuri jikyeoboneun gadeunde sae jibeuro isahaetseumnida",
+      "traduccion": "Me mudé a la casa nueva mientras los vecinos miraban."
+    },
+    {
+      "coreano": "집값이 오르는 가운데 작은 집을 찾는 사람이 늘었습니다.",
+      "romanizacion": "jipgabi oreuneun gadeunde jageun jibeul chatneun sarami neureotseumnida",
+      "traduccion": "Mientras sube el precio de la vivienda, aumentó quien busca casas pequeñas."
+    }
+  ],
+  "excepciones": [
+    "Con verbo se usa -는 가운데: 비가 내리는 가운데.",
+    "Con adjetivo se usa -(으)ㄴ 가운데: 조용한 가운데.",
+    "Con sustantivo, 가운데 significa entre o dentro de: 신조어 가운데.",
+    "No expresa causa: solo describe las circunstancias que rodean el hecho principal.",
+    "En registro formal escrito equivale a 중에, pero con un tono más literario.",
+    "El hecho principal va después de la circunstancia y cierra la oración."
+  ],
+  "comparacionEs": "Es mientras o en medio de; el hecho principal ocurre rodeado por esa circunstancia.",
+  "comparacionEn": "It means amid or while, and frames the situation around the main event.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "많은 사람이 지켜보는 가운데 새 건물이 문을 열었습니다.",
+      "romanizacion": "maneun sarami jikyeoboneun gadeunde sae geonmuri muneul yeoreotseumnida",
+      "traduccion": "El nuevo edificio abrió mientras mucha gente miraba."
+    },
+    {
+      "coreano": "소음이 심한 가운데에서도 그는 집중해서 공부했습니다.",
+      "romanizacion": "soeumi simhan gadeundeseodo geuneun jipjunghaeseo gongbuhaetseumnida",
+      "traduccion": "Incluso en medio del ruido fuerte, él estudió concentrado."
+    },
+    {
+      "coreano": "경제가 어려운 가운데 청년들의 취업 문제가 커지고 있습니다.",
+      "romanizacion": "gyeongjega eoryeoun gadeunde cheongnyeondeurui chwieop munjega keojigo itseumnida",
+      "traduccion": "Mientras la economía es difícil, el problema de empleo de los jóvenes crece."
+    }
+  ],
+  "etimologia": "가운데 significa centro o medio; con -는 describe el entorno en el que ocurre algo.",
+  "comparacionZh": "El chino usa 在...之中 (zài...zhīzhōng) para el mismo marco de circunstancias."
+}

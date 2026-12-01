@@ -1,0 +1,32 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "experiencias",
+  "lecciones": [
+    {
+      "slug": "experiencias-llamada",
+      "titulo": "Llamada: Experiencias",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "llamada",
+      "intencion": "fluidez",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Experiencias",
+            "situacion": "Un amigo te llama para pedir recomendaciones de viaje. Explica qué lugares valen la pena y qué expectativas eran ciertas o no.",
+            "apertura": {
+              "coreano": "여보세요, 여행지를 추천해 줄 수 있어요?",
+              "romanizacion": "yeoboseyo, yeohaengjireul chucheonhae jul su isseoyo",
+              "traduccion": "¿Hola, puedes recomendarme un destino de viaje?"
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

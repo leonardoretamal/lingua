@@ -3,7 +3,7 @@
   "nombre": "Al borde de: -(으)ㄹ 지경이다",
   "cefrLevel": "C2",
   "formula": "verbo o adjetivo + -(으)ㄹ 지경이다 = estar al borde de, a punto de",
-  "orden": 26,
+  "orden": 4,
   "ejemplos": [
     {
       "coreano": "너무 바빠서 쓰러질 지경이에요.",
@@ -19,12 +19,18 @@
       "coreano": "길이 막혀서 지각할 지경입니다.",
       "romanizacion": "giri makhyeoseo jigakhal jigyeongimnida",
       "traduccion": "El tráfico está tan atascado que estoy al borde de llegar tarde."
+    },
+    {
+      "coreano": "그는 지칠 대로 지쳐 있었다.",
+      "romanizacion": "geuneun jichil daero jichyeo isseotda",
+      "traduccion": "Estaba agotado hasta el límite."
     }
   ],
   "excepciones": [
     "Expresa una situación extrema, casi insoportable.",
     "Con vocal -ㄹ 지경 y con consonante -을 지경.",
-    "Suele tener un resultado negativo inminente."
+    "Suele tener un resultado negativo inminente.",
+    "-(으)ㄹ 대로 refuerza el grado máximo: 지칠 대로 지치다, 늙을 대로 늙다."
   ],
   "comparacionEs": "Es el estar al borde de o a punto de del español, con matiz extremo.",
   "comparacionEn": "It means to the point of, on the verge of an extreme situation.",

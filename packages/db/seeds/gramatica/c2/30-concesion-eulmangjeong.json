@@ -1,0 +1,56 @@
+{
+  "slug": "c2-concesion-eulmangjeong",
+  "nombre": "Aunque sea: -(으)ㄹ망정",
+  "cefrLevel": "C2",
+  "formula": "verbo o adjetivo + -(으)ㄹ망정 ... -지는 않다 = aunque haya que..., no se hará lo otro",
+  "orden": 7,
+  "ejemplos": [
+    {
+      "coreano": "패배할망정 거짓말은 하지 않겠다.",
+      "romanizacion": "paebaehalmangjeong geojinmareun haji anketda",
+      "traduccion": "Aunque pierda, no mentiré."
+    },
+    {
+      "coreano": "비판을 받을망정 편견에는 굴하지 않겠다.",
+      "romanizacion": "bipaneul badeulmangjeong pyeongyeoneneun gulhaji anketda",
+      "traduccion": "Aunque reciba críticas, no cederé ante el prejuicio."
+    },
+    {
+      "coreano": "늦어질망정 서두르지는 않겠다.",
+      "romanizacion": "neujeojilmangjeong seodureuji-neun anketda",
+      "traduccion": "Aunque se retrase, no voy a apurarme."
+    },
+    {
+      "coreano": "가난할망정 부정한 돈은 받지 않겠다.",
+      "romanizacion": "gananhalmangjeong bujeonghan doneun batji anketda",
+      "traduccion": "Aunque sea pobre, no aceptaré dinero sucio."
+    }
+  ],
+  "excepciones": [
+    "La segunda parte va en negativo: -지는 않다, -지 않겠다.",
+    "Con vocal se escribe -ㄹ망정 y con consonante -을망정.",
+    "Acepta un costo real o supuesto, pero no describe un hecho cumplido.",
+    "Es más enfático y culto que -더라도, que ya se enseñó en B2."
+  ],
+  "comparacionEs": "Es el aunque tenga que... no... del español: se acepta el costo, no la renuncia.",
+  "comparacionEn": "Even if it means X, I will not do Y.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "목숨을 잃을망정 원칙은 버리지 않겠다.",
+      "romanizacion": "moksumeul ireulmangjeong wonchigeun beoriji anketda",
+      "traduccion": "Aunque pierda la vida, no abandonaré mis principios."
+    },
+    {
+      "coreano": "오해를 받을망정 침묵하지는 않겠다.",
+      "romanizacion": "ohaereul badeulmangjeong chimmukhaji-neun anketda",
+      "traduccion": "Aunque me malinterpreten, no callaré."
+    },
+    {
+      "coreano": "시간이 걸릴망정 대충 끝내지는 않겠다.",
+      "romanizacion": "sigani geollilmangjeong daechung kkeutnaeji-neun anketda",
+      "traduccion": "Aunque lleve tiempo, no lo terminaré a la ligera."
+    }
+  ],
+  "etimologia": "망정 viene de 망정하다, tener por bueno; -(으)ㄹ망정 concede lo primero y niega con firmeza lo segundo.",
+  "comparacionZh": "El chino usa 宁可...也不 (nìngkě...yě bù). El coreano usa -(으)ㄹ망정 con la negación en la segunda parte."
+}

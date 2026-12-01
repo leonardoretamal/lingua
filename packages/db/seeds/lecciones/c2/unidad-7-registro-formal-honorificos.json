@@ -161,6 +161,18 @@
           "orden": 10
         },
         {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "어르신, 이리 오게.",
+            "traduccion": "Señor, venga aquí.",
+            "reglaNombre": "Niveles de habla clásicos",
+            "reglaFormula": "하게체 para un inferior cercano; a un mayor, 하오체 o 하십시오체",
+            "correccion": "어르신, 이리 오시오.",
+            "explicacion": "하게체 (-게) no se usa con un mayor: corresponde 하오체 (-오)."
+          },
+          "orden": 11
+        },
+        {
           "tipo": "escribir-coreano",
           "payload": {
             "espanol": "Le preguntaré a la profesora y le informaré el resultado.",
@@ -169,7 +181,7 @@
             "pista": "여쭙다 y 아뢰다 comparten el eje de respeto.",
             "explicacion": "Preguntar y informar a un superior exige verbos propios."
           },
-          "orden": 11
+          "orden": 12
         },
         {
           "tipo": "pronunciar",
@@ -178,7 +190,7 @@
             "romanizacion": "budi neogeureoi boa jusiopseo.",
             "traduccion": "Por favor, mírelo con indulgencia."
           },
-          "orden": 12
+          "orden": 13
         },
         {
           "tipo": "dictado",
@@ -187,7 +199,7 @@
             "romanizacion": "areusinkkeseo jinjireul deusigo daekkeuro doragasyeotda.",
             "traduccion": "El mayor comió y regresó a su casa."
           },
-          "orden": 13
+          "orden": 14
         },
         {
           "tipo": "lectura",
@@ -223,7 +235,7 @@
               }
             ]
           },
-          "orden": 14
+          "orden": 15
         },
         {
           "tipo": "test-mixto",
@@ -277,7 +289,7 @@
               }
             ]
           },
-          "orden": 15
+          "orden": 16
         }
       ]
     },
@@ -585,10 +597,283 @@
       ]
     },
     {
+      "slug": "c2-honorificos-3-haye",
+      "titulo": "El registro que sostiene un documento",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c2-literario-hayeo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 결정은 법에 의하여 보호받는다.",
+            "romanizacion": "i gyeoljeongeun beobe uihayeo bohobatneunda.",
+            "traduccion": "Esta decisión está protegida conforme a la ley.",
+            "nota": "의하여 es la forma culta de 의해 en textos legales y académicos.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 회사를 위하여 오랫동안 일하였다.",
+            "romanizacion": "geuneun hoesareul wihayeo oraetdongan ilhaeyeotda.",
+            "traduccion": "Trabajó durante mucho tiempo para la empresa.",
+            "nota": "위하여 significa para o por; 하였다 es la forma escrita de 했다.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "요컨대 이 문제는 공동의 노력으로 해결하여야 한다.",
+            "romanizacion": "yokeondae i munjeneun gongdongui noryeogeuro haegyeolhayeoya handa.",
+            "traduccion": "En resumen, este problema debe resolverse con un esfuerzo conjunto.",
+            "nota": "요컨대 ordena el cierre de un texto formal.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "법에 의하여 처리되었다.",
+            "romanizacion": "beobe uihayeo cheoridoe-eotda.",
+            "opciones": [
+              "Se tramitó conforme a la ley.",
+              "Se prohibió por la ley.",
+              "Se olvidó la ley."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "의하여 introduce la norma que rige el trámite."
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "관계자와 협의하여 결정하였다.",
+            "romanizacion": "gwangyejawa hyeobuihayeo gyeoljeonghaeyeotda.",
+            "opciones": [
+              "Se decidió en consulta con los interesados.",
+              "Se decidió sin consultar a nadie.",
+              "Los interesados decidieron no hablar."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "협의하여 encadena la consulta con la decisión."
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "의하여",
+                "romanizacion": "uihayeo",
+                "espanol": "conforme a"
+              },
+              {
+                "id": "p2",
+                "coreano": "위하여",
+                "romanizacion": "wihayeo",
+                "espanol": "para o por"
+              },
+              {
+                "id": "p3",
+                "coreano": "하였다",
+                "romanizacion": "haeyeotda",
+                "espanol": "hizo, forma escrita"
+              },
+              {
+                "id": "p4",
+                "coreano": "요컨대",
+                "romanizacion": "yokeondae",
+                "espanol": "en resumen"
+              }
+            ],
+            "explicacion": "Fórmulas fijas del registro formal escrito."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "이 결정은 법에 ___ 보호받는다.",
+            "traduccion": "Esta decisión está protegida conforme a la ley.",
+            "respuesta": "의하여",
+            "explicacion": "La fórmula es 법에 의하여.",
+            "alternativas": ["의하여"]
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Estilo elevado: 하여",
+            "reglaFormula": "하여, 의하여, 위하여 y 하였다 en el registro escrito",
+            "contexto": "Escribe en registro formal que el calendario se decidió en consulta con los interesados.",
+            "palabras": ["관계자와", "협의하여", "일정을", "결정하였다"],
+            "oracionCorrecta": "관계자와 협의하여 일정을 결정하였다.",
+            "explicacion": "하여 encadena la consulta y 하였다 cierra en registro escrito."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "이 결정은 법에 의하어 보호받는다.",
+            "traduccion": "Esta decisión está protegida conforme a la ley.",
+            "reglaNombre": "Estilo elevado: 하여",
+            "reglaFormula": "의하다 + -여 = 의하여",
+            "correccion": "이 결정은 법에 의하여 보호받는다.",
+            "explicacion": "La forma correcta es 의하여, no 의하어."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "Se decidió conforme a la ley.",
+            "coreano": "법에 의하여 결정되었다.",
+            "romanizacion": "beobe uihayeo gyeoljeongdoeeotda.",
+            "pista": "법에 의하여 + pasada.",
+            "explicacion": "El registro escrito conserva 의하여 en lugar de 의해."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "이 조항은 법에 의하여 보호받는다.",
+            "romanizacion": "i johangeun beobe uihayeo bohobatneunda.",
+            "traduccion": "Esta cláusula está protegida conforme a la ley."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "그는 회사를 위하여 오랫동안 일하였다.",
+            "romanizacion": "geuneun hoesareul wihayeo oraetdongan ilhaeyeotda.",
+            "traduccion": "Trabajó durante mucho tiempo para la empresa."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "lectura",
+          "payload": {
+            "titulo": "El aviso del archivo",
+            "texto": "국립기록원은 오늘 새로운 열람 규정을 발표하였다. 이 규정은 법에 의하여 마련되었으며, 다음 달부터 시행된다. 이용자는 신분증을 제시하여야 한다. 또한 귀중한 자료는 사전에 신청하여야 열람할 수 있다.\n\n규정을 준비한 담당자는 관계자와 협의하여 세부 기준을 결정하였다고 밝혔다. 그는 \"자료를 보호하면서 접근성을 높이기 위하여 노력하였다\"고 말했다. 이어서 \"이용자의 불편을 줄이기 위하여 안내 인력을 늘리겠다\"고 덧붙였다.\n\n다만 일부 연구자는 규정이 지나치게 엄격하다고 지적하였다. 이에 대하여 기록원은 \"예외 사유를 명확히 하여 운영의 부담을 줄이겠다\"고 답하였다. 요컨대 이번 규정은 보호와 공개 사이의 균형을 찾는 시도이다.\n\n규정은 시행 후 6개월 동안 검토된다. 기록원은 이용자의 의견을 수집하여 다음 개정에 반영할 예정이다. 문의는 누리집의 안내를 참고하면 된다.",
+            "traduccion": "El Archivo Nacional anunció hoy un nuevo reglamento de consulta. Este reglamento se preparó conforme a la ley y entra en vigor el próximo mes. El usuario debe presentar un documento de identidad. Además, los materiales valiosos solo pueden consultarse si se solicitan con antelación.\n\nEl responsable que preparó el reglamento señaló que decidió los criterios detallados en consulta con los interesados. Dijo: \"Nos esforzamos para proteger los materiales y, al mismo tiempo, aumentar el acceso\". Añadió: \"Aumentaremos el personal de orientación para reducir las molestias de los usuarios\".\n\nSin embargo, algunos investigadores señalaron que el reglamento es demasiado estricto. Al respecto, el archivo respondió: \"Aclararemos las excepciones para reducir la carga operativa\". En resumen, este reglamento es un intento de encontrar el equilibrio entre protección y apertura.\n\nEl reglamento se revisará durante seis meses después de su entrada en vigor. El archivo recogerá las opiniones de los usuarios y las reflejará en la próxima revisión. Para consultas, se puede revisar la información del sitio web.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué debe presentar el usuario?",
+                "opciones": [
+                  "Un documento de identidad",
+                  "Una carta del investigador",
+                  "Un pago en efectivo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 이용자는 신분증을 제시하여야 한다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Para qué se aumentará el personal de orientación?",
+                "opciones": [
+                  "Para reducir las molestias de los usuarios",
+                  "Para vigilar a los investigadores",
+                  "Para cerrar el archivo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 이용자의 불편을 줄이기 위하여 안내 인력을 늘리겠다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué busca el reglamento según el cierre del texto?",
+                "opciones": [
+                  "El equilibrio entre protección y apertura",
+                  "Aumentar el precio de las copias",
+                  "Eliminar todos los materiales"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 보호와 공개 사이의 균형을 찾는 시도이다."
+              }
+            ]
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Repasa las formas 하여 del registro escrito.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué forma verbal conserva el registro formal escrito?",
+                "tipo": "elegir",
+                "opciones": ["하였다", "했어", "했지"],
+                "respuesta": "하였다",
+                "explicacion": "하였다 es la variante escrita de 했다."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이 결정은 법에 ___ 보호받는다.",
+                "tipo": "escribir",
+                "respuesta": "의하여",
+                "explicacion": "La norma se introduce con 법에 의하여."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 위하여 en este registro?",
+                "tipo": "elegir",
+                "opciones": ["Para o por", "Contra", "Sin"],
+                "respuesta": "Para o por",
+                "explicacion": "위하여 expresa el beneficiario o la finalidad."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Se decidió en consulta con los interesados.",
+                "tipo": "escribir",
+                "respuesta": "관계자와 협의하여 결정하였다.",
+                "explicacion": "협의하여 encadena consulta y decisión."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué fórmula resume el texto al cerrar?",
+                "tipo": "elegir",
+                "opciones": ["요컨대", "그런데", "혹시"],
+                "respuesta": "요컨대",
+                "explicacion": "요컨대 equivale a en resumen."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe la forma escrita de 했다.",
+                "tipo": "escribir",
+                "respuesta": "하였다",
+                "explicacion": "El registro formal conserva 하였다."
+              }
+            ]
+          },
+          "orden": 14
+        }
+      ]
+    },
+    {
       "slug": "registro-formal-honorificos-prueba",
       "titulo": "Prueba de la unidad: Registro formal y honoríficos",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -646,6 +931,13 @@
                 "opciones": ["La relación entre hablantes", "El clima", "La hora"],
                 "respuesta": "La relación entre hablantes",
                 "explicacion": "Construye distancia y respeto."
+              },
+              {
+                "id": "q7",
+                "enunciado": "Completa: 이 결정은 법에 ___ 보호받는다.",
+                "tipo": "escribir",
+                "respuesta": "의하여",
+                "explicacion": "El registro escrito conserva 의하여."
               }
             ]
           }

@@ -169,7 +169,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "El barrio que no descansa",
-            "texto": "저는 큰 길 옆 건물에서 삼 년을 살았습니다. 처음에는 교통이 편해서 좋았습니다. 그러나 시간이 지나면서 소음이 점점 심해졌습니다. 밤에도 버스와 오토바이가 지나갔고, 새벽에는 쓰레기차가 멈췄습니다. 어느 날은 잠을 자다 못해 거실로 나와 앉아 있어야 했습니다. 창문을 닫아도 소리는 사라지지 않았습니다. 결국 참다 못해 이사를 결심했습니다. 집을 구할 때는 조용한 골목을 가장 중요하게 생각했습니다. 지금 사는 곳은 교통이 조금 불편합니다. 그래도 밤에 창문을 열어 둘 수 있고, 새소리를 들으며 아침을 시작할 수 있습니다. 편리함보다 중요한 것이 있다는 것을 그때 배웠습니다. 소음은 잠뿐 아니라 건강에도 영향을 줍니다. 밤에 제대로 쉬지 못하면 낮에 집중하기 어렵습니다. 이사를 한 뒤에는 규칙적으로 잠을 자게 되었고, 아침에 일어나는 일도 즐거워졌습니다. 집을 고를 때는 가격과 교통만 보기 쉽습니다. 그러나 오래 살 집이라면 조용함과 햇빛도 꼭 확인해야 합니다. 작은 조건 하나가 매일의 기분을 바꿉니다.",
+            "texto": "저는 큰 길 옆 건물에서 삼 년을 살았습니다. 처음에는 교통이 편해서 좋았습니다. 그러나 시간이 지나면서 소음이 점점 심해졌습니다. 밤에도 버스와 오토바이가 지나갔고, 새벽에는 쓰레기차가 멈췄습니다. 어느 날은 잠을 자다 못해 거실로 나와 앉아 있어야 했습니다. 창문을 닫아도 소리는 사라지지 않았습니다. 결국 참다 못해 이사를 결심했습니다. 집을 구할 때는 조용한 골목을 가장 중요하게 생각했습니다. 지금 사는 곳은 교통이 조금 불편합니다. 그래도 밤에 창문을 열어 둘 수 있고, 새소리를 들으면서 아침을 시작할 수 있습니다. 편리함보다 중요한 것이 있다는 것을 그때 배웠습니다. 소음은 잠에만 영향을 주는 것이 아니라 건강에도 영향을 줍니다. 밤에 제대로 쉬지 못하면 낮에 집중하기 어렵습니다. 이사를 한 뒤에는 규칙적으로 잠을 자게 되었고, 아침에 일어나는 일도 즐거워졌습니다. 집을 고를 때는 가격과 교통만 보기 쉽습니다. 그러나 오래 살 집이라면 조용함과 햇빛도 꼭 확인해야 합니다. 작은 조건 하나가 매일의 기분을 바꿉니다.",
             "traduccion": "Viví tres años en un edificio junto a una avenida grande. Al principio me gustaba porque el transporte era cómodo. Sin embargo, con el tiempo el ruido se hizo cada vez más fuerte. De noche pasaban autobuses y motos, y al amanecer se detenía el camión de basura. Un día, de tanto no poder dormir, tuve que salir a sentarme a la sala. Aunque cerraba la ventana, el sonido no desaparecía. Al final, de tanto aguantar, decidí mudarme. Al buscar casa, lo más importante fue un callejón tranquilo. Donde vivo ahora el transporte es un poco incómodo. Aun así, puedo dejar la ventana abierta de noche y empezar el día escuchando a los pájaros. Entonces aprendí que hay cosas más importantes que la comodidad. El ruido afecta no solo al sueño, sino también a la salud. Si no se descansa bien de noche, es difícil concentrarse de día. Después de mudarme, empecé a dormir con regularidad y también se volvió agradable levantarme por la mañana. Al elegir casa es fácil mirar solo el precio y el transporte. Sin embargo, si es una casa para mucho tiempo, hay que revisar también el silencio y la luz solar. Una sola condición pequeña cambia el ánimo de cada día.",
             "preguntas": [
               {
@@ -585,10 +585,314 @@
       ]
     },
     {
+      "slug": "c1-vivir-3-en-medio-del-ruido",
+      "titulo": "El barrio que cambia en medio del ruido",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-circunstancia-ganeunde",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "공사가 계속되는 가운데 주민들은 이사를 고민합니다.",
+            "romanizacion": "gongsaga gyesokdoeneun gadeunde jumindeureun isareul gominhamnida",
+            "traduccion": "Mientras continúan las obras, los vecinos piensan en mudarse.",
+            "nota": "Registro formal. -는 가운데 describe las circunstancias que rodean el hecho principal.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이웃들이 지켜보는 가운데 새 집으로 이사했습니다.",
+            "romanizacion": "iutdeuri jikyeoboneun gadeunde sae jibeuro isahaetseumnida",
+            "traduccion": "Me mudé a la casa nueva mientras los vecinos miraban.",
+            "nota": "El verbo en presente toma -는 가운데; el hecho principal va al final.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "집값이 오르는 가운데 작은 집을 찾는 사람이 늘었습니다.",
+            "romanizacion": "jipgabi oreuneun gadeunde jageun jibeul chatneun sarami neureotseumnida",
+            "traduccion": "Mientras sube el precio de la vivienda, aumentó quien busca casas pequeñas.",
+            "nota": "La primera parte es el entorno; la segunda es el hecho que se informa.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "조용한 가운데 음악회가 시작되었습니다.",
+            "opciones": [
+              "El concierto comenzó en medio del silencio.",
+              "El concierto se canceló por el ruido.",
+              "El concierto empezó con mucha gente hablando."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "조용하다 es adjetivo: -(으)ㄴ 가운데."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "많은 사람이 지켜보는 가운데 새 건물이 문을 열었습니다.",
+            "romanizacion": "maneun sarami jikyeoboneun gadeunde sae geonmuri muneul yeoreotseumnida",
+            "opciones": [
+              "El nuevo edificio abrió mientras mucha gente miraba.",
+              "El edificio cerró porque había gente.",
+              "Nadie vio la apertura del edificio."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "지켜보다 + -는 가운데: el verbo describe la circunstancia."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "가운데",
+                "romanizacion": "gadeunde",
+                "espanol": "en medio de"
+              },
+              {
+                "id": "p2",
+                "coreano": "공사",
+                "romanizacion": "gongsa",
+                "espanol": "obras de construcción"
+              },
+              {
+                "id": "p3",
+                "coreano": "주민",
+                "romanizacion": "jumin",
+                "espanol": "residente, vecino"
+              },
+              {
+                "id": "p4",
+                "coreano": "지켜보다",
+                "romanizacion": "jikyeoboda",
+                "espanol": "observar, vigilar"
+              }
+            ],
+            "explicacion": "Vocabulario para describir un barrio en plena obra."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "공사가 계속되___ 주민들은 이사를 고민합니다.",
+            "traduccion": "Mientras continúan las obras, los vecinos piensan en mudarse.",
+            "respuesta": "는 가운데",
+            "alternativas": ["는 가운데"],
+            "explicacion": "계속되다 es verbo y toma -는 가운데."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Mientras continúan las obras, los vecinos piensan en mudarse.",
+            "coreano": "공사가 계속되는 가운데 주민들은 이사를 고민합니다.",
+            "romanizacion": "gongsaga gyesokdoeneun gadeunde jumindeureun isareul gominhamnida",
+            "pista": "계속되다 + -는 가운데.",
+            "explicacion": "La circunstancia abre la oración y el hecho principal la cierra."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "En medio de: -는 가운데",
+            "reglaFormula": "verbo + -는 가운데 · adjetivo + -(으)ㄴ 가운데 = mientras, en medio de",
+            "contexto": "Escribes una nota para el boletín del barrio.",
+            "palabras": [
+              "많은",
+              "사람이",
+              "지켜보는",
+              "가운데",
+              "새",
+              "건물이",
+              "문을",
+              "열었습니다."
+            ],
+            "oracionCorrecta": "많은 사람이 지켜보는 가운데 새 건물이 문을 열었습니다.",
+            "explicacion": "El entorno va primero y el hecho principal cierra la oración."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "공사가 계속되은 가운데 주민들은 이사를 고민합니다.",
+            "traduccion": "Mientras continúan las obras, los vecinos piensan en mudarse.",
+            "reglaNombre": "En medio de: -는 가운데",
+            "reglaFormula": "verbo + -는 가운데 · adjetivo + -(으)ㄴ 가운데 = mientras, en medio de",
+            "correccion": "공사가 계속되는 가운데 주민들은 이사를 고민합니다.",
+            "explicacion": "계속되다 es verbo: toma -는 가운데, no -은 가운데."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El barrio que cambia en medio del ruido",
+            "texto": "우리 동네에서는 지난봄부터 큰 공사가 시작되었습니다. 공사가 계속되는 가운데 주민들은 매일 아침 소음 속에서 하루를 시작합니다. 많은 사람이 지켜보는 가운데 새 건물의 골조가 세워졌습니다. 기대하는 사람도 있고 걱정하는 사람도 있습니다. 집값이 오르는 가운데 작은 집을 찾는 젊은 사람이 늘었습니다. 그러나 오래 산 주민들은 조용한 골목을 잃을지도 모른다고 걱정합니다. 한 할머니는 이웃들이 지켜보는 가운데 이사 인사를 했습니다. 그 장면은 사진처럼 마음에 남았습니다. 공사가 끝나면 가게도 늘고 길도 넓어질 것입니다. 그러나 우리가 잃는 것도 생각해야 합니다. 편리함과 조용함을 함께 지키는 방법을 찾아야 합니다. 그래서 주민들은 매달 회의를 엽니다. 회의에서는 소음 시간과 먼지 문제를 함께 이야기합니다. 서로의 목소리를 듣는 동안 마음의 거리도 가까워집니다.",
+            "traduccion": "En mi barrio empezaron unas obras grandes la primavera pasada. Mientras las obras continúan, los vecinos empiezan el día entre el ruido cada mañana. Ante la mirada de mucha gente se levantó la estructura del nuevo edificio. Hay quien lo espera y quien se preocupa. Mientras sube el precio de la vivienda, aumentó el número de jóvenes que buscan casas pequeñas. Sin embargo, los vecinos de toda la vida temen perder el callejón tranquilo. Una señora mayor se despidió de la mudanza mientras los vecinos miraban. Esa escena quedó en mi memoria como una foto. Cuando terminen las obras habrá más tiendas y las calles serán más anchas. Pero también debemos pensar en lo que perdemos. Hay que encontrar la forma de conservar juntos la comodidad y el silencio. Por eso los vecinos se reúnen cada mes. En la reunión hablan del horario del ruido y del problema del polvo. Mientras escuchamos la voz del otro, también se acorta la distancia entre nosotros.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo empiezan el día los vecinos desde que hay obras?",
+                "opciones": [
+                  "Entre el ruido, cada mañana",
+                  "En un parque silencioso",
+                  "Después de terminar las obras"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 매일 아침 소음 속에서 하루를 시작합니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué preocupa a los vecinos que viven allí desde hace mucho?",
+                "opciones": [
+                  "Perder el callejón tranquilo",
+                  "Que suba el precio de la vivienda",
+                  "Que lleguen más tiendas"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 조용한 골목을 잃을지도 모른다고 걱정합니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hacen los vecinos para convivir con las obras?",
+                "opciones": [
+                  "Se reúnen cada mes para hablar",
+                  "Se mudan todos a la vez",
+                  "Evitan hablar del problema"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 주민들은 매달 회의를 엽니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "공사가 계속되는 가운데 주민들은 이사를 고민합니다.",
+            "romanizacion": "gongsaga gyesokdoeneun gadeunde jumindeureun isareul gominhamnida",
+            "traduccion": "Mientras continúan las obras, los vecinos piensan en mudarse."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "집값이 오르는 가운데 작은 집을 찾는 사람이 늘었습니다.",
+            "romanizacion": "jipgabi oreuneun gadeunde jageun jibeul chatneun sarami neureotseumnida",
+            "traduccion": "Mientras sube el precio de la vivienda, aumentó quien busca casas pequeñas."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Me mudé a la casa nueva mientras los vecinos miraban.",
+            "palabras": ["이웃들이", "지켜보는", "가운데", "새", "집으로", "이사했습니다."],
+            "oracionCorrecta": "이웃들이 지켜보는 가운데 새 집으로 이사했습니다.",
+            "explicacion": "La circunstancia con -는 가운데 precede al hecho principal."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba -는 가운데 y recicla la regla anterior de la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 소음이 심해서 참다 못해 창문을 닫았어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El ruido era tan fuerte que, de tanto aguantar, cerré la ventana.",
+                  "Cerré la ventana antes de que empezara el ruido.",
+                  "El ruido no era un problema."
+                ],
+                "respuesta": "El ruido era tan fuerte que, de tanto aguantar, cerré la ventana.",
+                "explicacion": "Reciclaje: -다 못해."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 공사가 계속되___ 주민들은 이사를 고민합니다.",
+                "tipo": "escribir",
+                "respuesta": "는 가운데",
+                "explicacion": "Verbo + -는 가운데."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Me mudé a la casa nueva mientras los vecinos miraban en coreano.",
+                "tipo": "escribir",
+                "respuesta": "이웃들이 지켜보는 가운데 새 집으로 이사했습니다.",
+                "explicacion": "지켜보다 + -는 가운데."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "조용한 가운데 음악회가 시작되었습니다.",
+                  "조용하는 가운데 음악회가 시작되었습니다.",
+                  "조용하은 가운데 음악회가 시작되었습니다."
+                ],
+                "respuesta": "조용한 가운데 음악회가 시작되었습니다.",
+                "explicacion": "조용하다 es adjetivo: -(으)ㄴ 가운데."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa residente?",
+                "tipo": "elegir",
+                "opciones": ["주민", "공사", "가운데"],
+                "respuesta": "주민",
+                "explicacion": "주민 es residente; 공사 son las obras."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "donde-vivir-prueba",
       "titulo": "Prueba de la unidad: Dónde vivir",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -650,6 +954,18 @@
                 "opciones": ["골목", "시장", "바다"],
                 "respuesta": "골목",
                 "explicacion": "골목 es callejón; 시장 es mercado."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 조용한 가운데 음악회가 시작되었습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El concierto comenzó en medio del silencio.",
+                  "El concierto se canceló por el ruido.",
+                  "El concierto empezó con mucha gente hablando."
+                ],
+                "respuesta": "El concierto comenzó en medio del silencio.",
+                "explicacion": "Adjetivo + -(으)ㄴ 가운데 describe la circunstancia."
               }
             ]
           }

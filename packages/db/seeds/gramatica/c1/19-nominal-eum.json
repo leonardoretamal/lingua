@@ -1,0 +1,50 @@
+{
+  "slug": "c1-nominal-eum",
+  "nombre": "Nominalización formal: -(으)ㅁ",
+  "cefrLevel": "C1",
+  "formula": "verbo o adjetivo + -(으)ㅁ = nominalización de registro escrito",
+  "orden": 19,
+  "ejemplos": [
+    {
+      "coreano": "그의 성공은 노력의 결과임이 분명합니다.",
+      "romanizacion": "geuui seonggongeun noryeogui gyeolgwaimi bunmyeonghamnida",
+      "traduccion": "Es claro que su éxito es resultado del esfuerzo."
+    },
+    {
+      "coreano": "경제가 발전함에 따라 생활이 나아졌습니다.",
+      "romanizacion": "gyeongjega baljeonhame ttara saenghwari naajyeotseumnida",
+      "traduccion": "A medida que la economía se desarrolló, la vida mejoró."
+    },
+    {
+      "coreano": "이 사실이 중요함을 강조하고 싶습니다.",
+      "romanizacion": "i sasiri jungyohameul gangjohago sipeumnida",
+      "traduccion": "Quiero enfatizar que este hecho es importante."
+    }
+  ],
+  "excepciones": [
+    "Es la nominalización formal, propia de textos académicos.",
+    "-기 es neutro, -는 것 enfatiza el proceso y -(으)ㅁ es formal y literario.",
+    "Aparece en fórmulas como -음에 따라, -음에도."
+  ],
+  "comparacionEs": "El español usa el que o el hecho de; el coreano escrito usa -(으)ㅁ.",
+  "comparacionEn": "It is the formal written nominalizer, frequent in academic prose.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "연구 결과가 발표됨에 따라 논의가 시작됐습니다.",
+      "romanizacion": "yeongu gyeolgwaga balpyodoeme ttara nonuiga sijakdwaetseumnida",
+      "traduccion": "Al anunciarse los resultados, comenzó el debate."
+    },
+    {
+      "coreano": "이 사실이 밝혀짐에 따라 조사가 시작되었다.",
+      "romanizacion": "i sasiri barkhyeojime ttara josa ga sijakdoeeotda",
+      "traduccion": "Al revelarse este hecho, comenzó la investigación."
+    },
+    {
+      "coreano": "회의를 진행함에 있어 주의가 필요하다.",
+      "romanizacion": "hoeuireul jinhaenghame isseo juuiga piryohada",
+      "traduccion": "Al llevar a cabo la reunión, se necesita cuidado."
+    }
+  ],
+  "etimologia": "ㅁ convierte el verbo en sustantivo, con un tono más culto que 것.",
+  "comparacionZh": "El chino escrito usa 的 o 所 para nominalizar. El coreano usa -(으)ㅁ, propia del registro académico y de los documentos."
+}

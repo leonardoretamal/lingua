@@ -1,0 +1,56 @@
+{
+  "slug": "b2-pregunta-indirecta-neunji",
+  "nombre": "Pregunta indirecta: -는지",
+  "cefrLevel": "B2",
+  "formula": "verbo + -는지 · adjetivo + -(으)ㄴ지 · sustantivo + 인지 = si, qué, cómo, por qué (pregunta indirecta)",
+  "orden": 21,
+  "ejemplos": [
+    {
+      "coreano": "왜 분리수거가 중요한지 알아요?",
+      "romanizacion": "wae bunrisugeoga jungyohanji arayo",
+      "traduccion": "¿Sabes por qué es importante separar la basura?"
+    },
+    {
+      "coreano": "이 쓰레기가 재활용되는지 확인해 주세요.",
+      "romanizacion": "i sseuregiga jaehwallyongdoeneunji hwagin hae juseyo",
+      "traduccion": "Confirme si esta basura se recicla."
+    },
+    {
+      "coreano": "사람들이 왜 참여하지 않는지 궁금해요.",
+      "romanizacion": "saramdeuri wae chamyeohaji anneunji gunggeumhaeyo",
+      "traduccion": "Me pregunto por qué la gente no participa."
+    },
+    {
+      "coreano": "어디에 버려야 하는지 물어봤어요.",
+      "romanizacion": "eodie beoryeoya haneunji mureobwasseoyo",
+      "traduccion": "Pregunté dónde hay que desecharlo."
+    }
+  ],
+  "excepciones": [
+    "Con verbo se usa -는지; con adjetivo, -(으)ㄴ지; con sustantivo, 인지.",
+    "Cuando es parte de otra oración no lleva signo de interrogación.",
+    "Con pasado se usa -았/었는지.",
+    "Se combina con 알다, 모르다, 궁금하다, 확인하다 y 물어보다."
+  ],
+  "comparacionEs": "Es el si o el qué de la pregunta indirecta: no pregunta, informa que algo se pregunta.",
+  "comparacionEn": "It is an embedded question: I know whether, please check if.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "회의가 몇 시에 시작하는지 아세요?",
+      "romanizacion": "hoeiga myeot sie sijak haneunji aseyo",
+      "traduccion": "¿Sabe a qué hora empieza la reunión?"
+    },
+    {
+      "coreano": "그 소식이 사실인지 확인이 필요해요.",
+      "romanizacion": "geu sosigi sasirinji hwagini piryohaeyo",
+      "traduccion": "Hace falta confirmar si esa noticia es cierta."
+    },
+    {
+      "coreano": "작년에 얼마나 많이 버렸는지 생각해 보세요.",
+      "romanizacion": "jangnyeone eolmana mani beoryeonneunji saenggak hae boseyo",
+      "traduccion": "Piense en cuánto tiró el año pasado."
+    }
+  ],
+  "etimologia": "-는지 contiene 지, la marca de duda que nominaliza la pregunta y la convierte en complemento.",
+  "comparacionZh": "El chino usa 是否 o 知不知道. El coreano usa -는지 con verbos de conocimiento."
+}

@@ -63,7 +63,7 @@
                   "No comparte comida con nadie"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 절반 이상이 요리를 직접 하며."
+                "explicacion": "Dice 절반 이상이 요리를 직접 하고."
               },
               {
                 "id": "r5",
@@ -84,7 +84,7 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Primer bloque: simultaneidad, modo, tiempo, cambios, intención y propósito.",
+            "instrucciones": "Primer bloque: simultaneidad, modo, tiempo y cambios.",
             "preguntas": [
               {
                 "id": "b1q1",
@@ -123,32 +123,6 @@
                 "tipo": "escribir",
                 "respuesta": "하게",
                 "explicacion": "지원하다 + -게 되다."
-              },
-              {
-                "id": "b1q5",
-                "enunciado": "¿Qué significa 이번 주말에 친구들을 초대할까 해요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Estoy pensando invitar a mis amigos este fin de semana.",
-                  "Ya invité a mis amigos el fin de semana pasado.",
-                  "No quiero invitar a nadie."
-                ],
-                "respuesta": "Estoy pensando invitar a mis amigos este fin de semana.",
-                "explicacion": "-(으)ㄹ까 하다 expresa un plan flexible."
-              },
-              {
-                "id": "b1q6",
-                "enunciado": "Completa: 제가 재료를 준비할 테___ 걱정하지 마세요",
-                "tipo": "escribir",
-                "respuesta": "니까",
-                "explicacion": "La forma fija es -ㄹ 테니까."
-              },
-              {
-                "id": "b1q7",
-                "enunciado": "Escribe: Estudio para aprobar el examen de coreano.",
-                "tipo": "escribir",
-                "respuesta": "한국어 시험에 합격하기 위해서 공부해요.",
-                "explicacion": "합격하다 + -기 위해서."
               }
             ]
           }
@@ -430,6 +404,73 @@
                 "tipo": "escribir",
                 "respuesta": "직원에게 예약을 다시 확인하게 했어요.",
                 "explicacion": "확인하다 + -게 하다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Sexto bloque: comparación, concesión, suposición, tendencia, pregunta indirecta y honoríficos.",
+            "preguntas": [
+              {
+                "id": "b6q1",
+                "enunciado": "¿Qué significa 온라인 몰이 매장에 비해서 가격이 싸요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La tienda en línea tiene precios más baratos que la tienda física.",
+                  "La tienda física es más barata que la tienda en línea.",
+                  "Las dos tienen el mismo precio."
+                ],
+                "respuesta": "La tienda en línea tiene precios más baratos que la tienda física.",
+                "explicacion": "-에 비해서 toma la referencia 매장."
+              },
+              {
+                "id": "b6q2",
+                "enunciado": "Completa: 아직 새것___ 교환이 안 돼요",
+                "tipo": "escribir",
+                "respuesta": "인데도",
+                "explicacion": "Con sustantivo se usa 인데도: 새것인데도."
+              },
+              {
+                "id": "b6q3",
+                "enunciado": "¿Qué significa 이 신발은 조금 작을 텐데 큰 사이즈로 바꿔 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estos zapatos le quedarán un poco pequeños, así que cámbielos por una talla más.",
+                  "Estos zapatos le quedan grandes.",
+                  "Los zapatos le quedan perfectos."
+                ],
+                "respuesta": "Estos zapatos le quedarán un poco pequeños, así que cámbielos por una talla más.",
+                "explicacion": "-(으)ㄹ 텐데 presenta una suposición antes del consejo."
+              },
+              {
+                "id": "b6q4",
+                "enunciado": "Completa: 한국 사람들은 분리수거를 잘하___ 편이에요",
+                "tipo": "escribir",
+                "respuesta": "는",
+                "explicacion": "Con verbo se usa -는 편이다: 잘하는 편이에요."
+              },
+              {
+                "id": "b6q5",
+                "enunciado": "¿Qué significa 왜 분리수거가 중요한지 알아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "¿Sabes por qué es importante separar la basura?",
+                  "¿Sabes cuándo se recicla?",
+                  "¿Sabes quién limpia el barrio?"
+                ],
+                "respuesta": "¿Sabes por qué es importante separar la basura?",
+                "explicacion": "중요한지 es la pregunta indirecta con adjetivo."
+              },
+              {
+                "id": "b6q6",
+                "enunciado": "Completa: 동네 어르신___ 청소를 하셨어요",
+                "tipo": "escribir",
+                "respuesta": "께서",
+                "explicacion": "El sujeto respetado toma 께서."
               }
             ]
           }

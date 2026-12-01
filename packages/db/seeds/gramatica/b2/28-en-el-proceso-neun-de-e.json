@@ -1,0 +1,50 @@
+{
+  "slug": "b2-en-el-proceso-neun-de-e",
+  "nombre": "En el proceso de: -는 데에",
+  "cefrLevel": "B2",
+  "formula": "verbo + -는 데에 = en el proceso de, para (hacer algo)",
+  "orden": 28,
+  "ejemplos": [
+    {
+      "coreano": "한국어를 배우는 데에 시간이 걸려요.",
+      "romanizacion": "hangugeoreul baeuneun dee sigani geollyeoyo",
+      "traduccion": "Aprender coreano lleva tiempo."
+    },
+    {
+      "coreano": "일을 끝내는 데에 이틀 걸렸어요.",
+      "romanizacion": "ireul kkeutnaeneun dee iteul geollyeosseoyo",
+      "traduccion": "Terminar el trabajo me llevó dos días."
+    },
+    {
+      "coreano": "이 앱은 공부하는 데에 유용해요.",
+      "romanizacion": "i aebeun gongbuhaneun dee yuyonghaeyo",
+      "traduccion": "Esta app es útil para estudiar."
+    }
+  ],
+  "excepciones": [
+    "Indica el ámbito o el proceso en el que se usa algo.",
+    "Puede escribirse -는 데 o -는 데에.",
+    "No confundir con -는 데도, que es concesión."
+  ],
+  "comparacionEs": "Es el en el proceso de o para del español, señalando el ámbito de la acción.",
+  "comparacionEn": "It marks the sphere or process in which something is done.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "집을 찾는 데에 어려웠어요.",
+      "romanizacion": "jibeul channeun dee eoryeowosseoyo",
+      "traduccion": "Me costó encontrar la casa."
+    },
+    {
+      "coreano": "운동하는 데에 시간을 많이 써요.",
+      "romanizacion": "undonghaneun dee siganeul mani sseoyo",
+      "traduccion": "Dedico mucho tiempo a hacer ejercicio."
+    },
+    {
+      "coreano": "이 일을 끝내는 데에 이틀이 걸렸어요.",
+      "romanizacion": "i ireul kkeutnaeneun dee ituri geollyeosseoyo",
+      "traduccion": "Tardé dos días en terminar este trabajo."
+    }
+  ],
+  "etimologia": "데 significa lugar o punto; -는 데 es el punto donde ocurre la acción.",
+  "comparacionZh": "El chino usa 在...方面 (zài...fāngmiàn) o 上 para el ámbito. El coreano usa -는 데에 para señalar en qué parte se invierte algo."
+}

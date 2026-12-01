@@ -413,7 +413,7 @@ comprobar(
   'la conversación prueba NVIDIA primero y deja Gemini, Groq y el gateway después',
 )
 comprobar(
-  TIMEOUTS_PROVEEDORES_CONVERSACION.nvidia === 8000 &&
+  TIMEOUTS_PROVEEDORES_CONVERSACION.nvidia === 12000 &&
     TIMEOUTS_PROVEEDORES_CONVERSACION.gemini === 15000 &&
     TIMEOUTS_PROVEEDORES_CONVERSACION.groq === 10000 &&
     TIMEOUTS_PROVEEDORES_CONVERSACION.ling === 10000,

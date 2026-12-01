@@ -6,18 +6,13 @@ export interface EscenarioRoleplay {
   unidad: string
   rol: string
   objetivo: string
-  apertura: {
-    coreano: string
-    romanizacion?: string
-    traduccion: string
-  }
   turnos: number
   rubrica: string[]
 }
 
 // Catalogo explicito de roleplay generado desde seeds/roleplay.json.
-// Cada leccion de chat o llamada declara su rol, objetivo, apertura, turnos y
-// rubrica; la evaluacion de la IA usa esa rubrica.
+// Cada leccion de chat o llamada declara su rol, objetivo, turnos y rubrica;
+// la evaluacion de la IA usa esa rubrica. La apertura vive en el ejercicio.
 const ESCENARIOS: Record<string, EscenarioRoleplay> = {
   'supervivencia-chat': {
     leccionSlug: 'supervivencia-chat',
@@ -25,11 +20,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Supervivencia',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Pedir ayuda en la calle',
-    apertura: {
-      coreano: '네, 도와드릴까요?',
-      romanizacion: 'ne, dowadeurilkkayo?',
-      traduccion: 'Sí, ¿puedo ayudarle?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Pedir ayuda en la calle',
@@ -44,11 +34,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Supervivencia',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Preguntar una dirección por teléfono',
-    apertura: {
-      coreano: '여보세요?',
-      romanizacion: 'yeoboseyo?',
-      traduccion: '¿Diga?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Preguntar una dirección por teléfono',
@@ -63,11 +48,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Salud',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'En la farmacia',
-    apertura: {
-      coreano: '어디가 불편하세요?',
-      romanizacion: 'eodiga bulpyeonhaseyo?',
-      traduccion: '¿Qué le molesta?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: En la farmacia',
@@ -82,11 +62,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Salud',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Pedir una cita médica',
-    apertura: {
-      coreano: '여보세요? 진료를 예약하시겠어요?',
-      romanizacion: 'yeoboseyo? jillyoreul yeyakhasigesseoyo?',
-      traduccion: '¿Diga? ¿Quiere reservar una cita?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Pedir una cita médica',
@@ -101,11 +76,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Reuniones y regalos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Quedar con un amigo',
-    apertura: {
-      coreano: '주말에 시간이 있어요?',
-      romanizacion: 'jumare sigani isseoyo?',
-      traduccion: '¿Tiene tiempo el fin de semana?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Quedar con un amigo',
@@ -120,11 +90,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Reuniones y regalos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Agradecer un regalo',
-    apertura: {
-      coreano: '여보세요? 선물 잘 받았어요?',
-      romanizacion: 'yeoboseyo? seonmul jal badasseoyo?',
-      traduccion: '¿Diga? ¿Recibió bien el regalo?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Agradecer un regalo',
@@ -139,11 +104,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Saludos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Conocer a una persona nueva',
-    apertura: {
-      coreano: '안녕하세요! 처음 뵙겠습니다.',
-      romanizacion: 'annyeonghaseyo! cheoeum boepgesseumnida.',
-      traduccion: 'Hola, mucho gusto.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Conocer a una persona nueva',
@@ -158,11 +118,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Saludos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Presentarte por teléfono',
-    apertura: {
-      coreano: '여보세요? 누구세요?',
-      romanizacion: 'yeoboseyo? nuguseyo?',
-      traduccion: '¿Diga? ¿Quién es?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Presentarte por teléfono',
@@ -177,11 +132,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Cosas y acciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Preguntar por un objeto',
-    apertura: {
-      coreano: '그거 뭐예요?',
-      romanizacion: 'geugeo mwoyeyo?',
-      traduccion: '¿Qué es eso?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Preguntar por un objeto',
@@ -196,11 +146,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Cosas y acciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Preguntar si hay un objeto',
-    apertura: {
-      coreano: '여보세요? 무엇을 찾으세요?',
-      romanizacion: 'yeoboseyo? mueoseul chajeuseyo?',
-      traduccion: '¿Diga? ¿Qué busca?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Preguntar si hay un objeto',
@@ -215,11 +160,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Hora y clima',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Quedar a una hora',
-    apertura: {
-      coreano: '우리 몇 시에 만날까요?',
-      romanizacion: 'uri myeot sie mannalkkayo?',
-      traduccion: '¿A qué hora nos vemos?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Quedar a una hora',
@@ -234,11 +174,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Hora y clima',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Preguntar el clima',
-    apertura: {
-      coreano: '여보세요? 거기 날씨가 어때요?',
-      romanizacion: 'yeoboseyo? geogi nalssiga eottaeyo?',
-      traduccion: '¿Diga? ¿Cómo está el clima allá?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Preguntar el clima',
@@ -253,11 +188,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: El fin de semana',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Contar el fin de semana',
-    apertura: {
-      coreano: '주말 잘 보냈어요?',
-      romanizacion: 'jumal jal bonaesseoyo?',
-      traduccion: '¿Pasaste bien el fin de semana?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Contar el fin de semana',
@@ -272,11 +202,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: El fin de semana',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Planes del fin de semana',
-    apertura: {
-      coreano: '여보세요? 주말에 뭐 하고 싶어요?',
-      romanizacion: 'yeoboseyo? jumare mwo hago sipeoyo?',
-      traduccion: '¿Diga? ¿Qué quieres hacer el fin de semana?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Planes del fin de semana',
@@ -291,11 +216,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Lo que me gusta',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Hablar de gustos y aficiones',
-    apertura: {
-      coreano: '뭐 하는 것을 좋아해요?',
-      romanizacion: 'mwo haneun geoseul joahaeyo?',
-      traduccion: '¿Qué te gusta hacer?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Hablar de gustos y aficiones',
@@ -310,11 +230,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Lo que me gusta',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Recomendar una afición',
-    apertura: {
-      coreano: '여보세요? 뭐 하고 있어요?',
-      romanizacion: 'yeoboseyo? mwo hago isseoyo?',
-      traduccion: '¿Diga? ¿Qué estás haciendo?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Recomendar una afición',
@@ -329,11 +244,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: De compras',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Comprar ropa',
-    apertura: {
-      coreano: '어서 오세요. 옷을 찾으세요?',
-      romanizacion: 'eoseo oseyo. oseul chajeuseyo?',
-      traduccion: 'Bienvenido. ¿Busca ropa?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Comprar ropa',
@@ -348,11 +258,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: De compras',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Comprar por teléfono',
-    apertura: {
-      coreano: '여보세요? 이 옷 있어요?',
-      romanizacion: 'yeoboseyo? i ot isseoyo?',
-      traduccion: '¿Diga? ¿Tiene esta ropa?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Comprar por teléfono',
@@ -367,11 +272,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Cómo moverse',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Preguntar cómo llegar a un lugar',
-    apertura: {
-      coreano: '지하철로 가세요?',
-      romanizacion: 'jihacheollo gaseyo?',
-      traduccion: '¿Va en metro?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Preguntar cómo llegar a un lugar',
@@ -386,11 +286,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Cómo moverse',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Pedir un taxi',
-    apertura: {
-      coreano: '여보세요? 어디로 가세요?',
-      romanizacion: 'yeoboseyo? eodiro gaseyo?',
-      traduccion: '¿Diga? ¿Adónde va?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Pedir un taxi',
@@ -405,11 +300,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: De viaje',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Planear un viaje',
-    apertura: {
-      coreano: '주말에 어디에 갈 거예요?',
-      romanizacion: 'jumare eodie gal geoyeyo?',
-      traduccion: '¿Adónde van a ir el fin de semana?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Planear un viaje',
@@ -424,11 +314,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: De viaje',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Reservar un hotel',
-    apertura: {
-      coreano: '여보세요? 무엇을 도와드릴까요?',
-      romanizacion: 'yeoboseyo? mueoseul dowadeurilkkayo?',
-      traduccion: '¿Diga? ¿En qué puedo ayudarle?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Reservar un hotel',
@@ -443,11 +328,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 0: Nuevos encuentros',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Conocer a una persona nueva',
-    apertura: {
-      coreano: '안녕하세요. 저는 수진이라고 해요. 이름이 뭐예요?',
-      romanizacion: 'annyeonghaseyo. jeoneun sujinirago haeyo. ireumi mwoyeyo?',
-      traduccion: 'Hola. Me llamo Sujin. ¿Cómo te llamas?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Conocer a una persona nueva',
@@ -462,11 +342,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 0: Nuevos encuentros',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Llamar para presentarse',
-    apertura: {
-      coreano: '여보세요. 저는 민수라고 해요. 통화 괜찮아요?',
-      romanizacion: 'yeoboseyo. jeoneun minsurago haeyo. tonghwa gwaenchanayo?',
-      traduccion: '¿Aló? Soy Minsu. ¿Está bien si hablamos?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Llamar para presentarse',
@@ -481,11 +356,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Mi rutina',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Contar un día normal',
-    apertura: {
-      coreano: '아침에 보통 뭐 해요?',
-      romanizacion: 'achime botong mwo haeyo?',
-      traduccion: '¿Qué haces normalmente en la mañana?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Contar un día normal',
@@ -500,11 +370,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Mi rutina',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Coordinar la mañana',
-    apertura: {
-      coreano: '여보세요. 내일 아침에 몇 시에 일어나요?',
-      romanizacion: 'yeoboseyo. naeil achime myeot sie ireonayo?',
-      traduccion: '¿Aló? ¿A qué hora te levantas mañana?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Coordinar la mañana',
@@ -519,11 +384,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Emociones y salud',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Expresar cómo se siente alguien',
-    apertura: {
-      coreano: '오늘 피곤해 보여요. 왜 그래요?',
-      romanizacion: 'oneul pigonhae boyeoyo. wae geuraeyo?',
-      traduccion: 'Hoy te ves cansada. ¿Por qué?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Expresar cómo se siente alguien',
@@ -538,11 +398,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Emociones y salud',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Llamar a la farmacia',
-    apertura: {
-      coreano: '여보세요. 배가 아파서 약을 사고 싶은데요.',
-      romanizacion: 'yeoboseyo. baega apaseo yageul sago sipeundeyo.',
-      traduccion: '¿Aló? Quiero comprar medicina porque me duele el estómago.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Llamar a la farmacia',
@@ -557,11 +412,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Ocio agradable',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Proponer un plan de ocio',
-    apertura: {
-      coreano: '토요일에 뭐 하는 게 어때요?',
-      romanizacion: 'toyoire mwo haneun ge eottaeyo?',
-      traduccion: '¿Qué tal si hacemos algo el sábado?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Proponer un plan de ocio',
@@ -576,11 +426,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Ocio agradable',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Invitar a un amigo',
-    apertura: {
-      coreano: '여보세요. 이번 주말에 같이 영화를 보는 게 어때요?',
-      romanizacion: 'yeoboseyo. ibeon jumare gachi yeonghwareul boneun ge eottaeyo?',
-      traduccion: '¿Aló? ¿Qué tal si vemos una película juntos este fin de semana?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Invitar a un amigo',
@@ -595,11 +440,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Mi espacio',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Describir tu casa',
-    apertura: {
-      coreano: '집이 어때요? 조용해요?',
-      romanizacion: 'jibi eottaeyo? joyonghaeyo?',
-      traduccion: '¿Cómo es tu casa? ¿Es tranquila?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Describir tu casa',
@@ -614,11 +454,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Mi espacio',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Preguntar por un departamento',
-    apertura: {
-      coreano: '여보세요. 방을 보고 싶은데요. 지금 통화 괜찮아요?',
-      romanizacion: 'yeoboseyo. bangeul bogo sipeundeyo. jigeum tonghwa gwaenchanayo?',
-      traduccion: '¿Aló? Quiero ver un departamento. ¿Está bien si hablamos ahora?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Preguntar por un departamento',
@@ -633,11 +468,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Vida saludable',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Hablar de hábitos saludables',
-    apertura: {
-      coreano: '요즘 건강을 위해 뭐 해요?',
-      romanizacion: 'yojeum geongangeul wihae mwo haeyo?',
-      traduccion: '¿Qué haces últimamente por tu salud?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Hablar de hábitos saludables',
@@ -652,11 +482,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Vida saludable',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Llamar al gimnasio',
-    apertura: {
-      coreano: '여보세요. 헬스장 운영 시간이 어떻게 되세요?',
-      romanizacion: 'yeoboseyo. helseujang unyeong sigani eotteoke doeseyo?',
-      traduccion: '¿Aló? ¿Cuál es el horario del gimnasio?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Llamar al gimnasio',
@@ -671,11 +496,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Mis favoritos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Comparar gustos y planes',
-    apertura: {
-      coreano: '커피하고 차 중에 뭐를 더 좋아해요?',
-      romanizacion: 'keopihago cha junge mworeul deo joahaeyo?',
-      traduccion: 'Entre café y té, ¿qué te gusta más?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Comparar gustos y planes',
@@ -690,11 +510,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Mis favoritos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Hacer un plan',
-    apertura: {
-      coreano: '여보세요. 주말에 뭐 하려고 해요?',
-      romanizacion: 'yeoboseyo. jumare mwo haryeogo haeyo?',
-      traduccion: '¿Aló? ¿Qué piensas hacer el fin de semana?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Hacer un plan',
@@ -709,11 +524,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: Viaje agradable',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Organizar un viaje',
-    apertura: {
-      coreano: '이번 주말에 어디에 가기로 했어요?',
-      romanizacion: 'ibeon jumare eodie gagiro haesseoyo?',
-      traduccion: '¿A dónde quedaron en ir este fin de semana?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Organizar un viaje',
@@ -728,11 +538,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: Viaje agradable',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Reservar un viaje',
-    apertura: {
-      coreano: '여보세요. 여행 예약을 하고 싶은데요.',
-      romanizacion: 'yeoboseyo. yeohaeng yeyageul hago sipeundeyo.',
-      traduccion: '¿Aló? Quiero reservar un viaje.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Reservar un viaje',
@@ -747,11 +552,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Saludos y noticias',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Comentar noticias',
-    apertura: {
-      coreano: '오늘 좋은 소식 들었어요?',
-      romanizacion: 'oneul joeun sosik deureosseoyo?',
-      traduccion: '¿Escuchaste una buena noticia hoy?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Comentar noticias',
@@ -766,11 +566,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Saludos y noticias',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Contar una noticia',
-    apertura: {
-      coreano: '여보세요. 좋은 소식이 있어서 전화했어요.',
-      romanizacion: 'yeoboseyo. joeun sosigi isseoseo jeonhwahaesseoyo.',
-      traduccion: '¿Aló? Llamé porque tengo una buena noticia.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Contar una noticia',
@@ -785,11 +580,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: Casa y tareas',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Repartir tareas de la casa',
-    apertura: {
-      coreano: '우리 집 청소는 언제 하는 게 좋아요?',
-      romanizacion: 'uri jip cheongso neun eonje haneun ge joayo?',
-      traduccion: '¿Cuándo es bueno limpiar nuestra casa?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Repartir tareas de la casa',
@@ -804,11 +594,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: Casa y tareas',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Pedir ayuda con la casa',
-    apertura: {
-      coreano: '여보세요. 오늘 집 청소를 도와줄 수 있어요?',
-      romanizacion: 'yeoboseyo. oneul jip cheongso reul dowajul su isseoyo?',
-      traduccion: '¿Aló? ¿Puedes ayudarme a limpiar la casa hoy?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Pedir ayuda con la casa',
@@ -823,11 +608,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Cambios y reparaciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Pedir y ofrecer ayuda',
-    apertura: {
-      coreano: '자전거를 고치는 것을 도와 드릴까요?',
-      romanizacion: 'jajeongeoreul gochineun geoseul dowa deurilkkayo?',
-      traduccion: '¿Le ayudo a reparar la bicicleta?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Pedir y ofrecer ayuda',
@@ -842,11 +622,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Cambios y reparaciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Coordinar una reparación',
-    apertura: {
-      coreano: '여보세요. 세탁기가 고장 났는데요. 수리해 주실 수 있어요?',
-      romanizacion: 'yeoboseyo. setakgiga gojang nanneundeyo. surihae jusil su isseoyo?',
-      traduccion: '¿Aló? La lavadora se averió. ¿Puede repararla?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Coordinar una reparación',
@@ -861,11 +636,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: Aniversarios',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Celebrar un aniversario',
-    apertura: {
-      coreano: '결혼한 지 얼마나 됐어요?',
-      romanizacion: 'gyeolhonhan ji eolmana dwaesseoyo?',
-      traduccion: '¿Cuánto hace que se casaron?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Celebrar un aniversario',
@@ -880,11 +650,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: Aniversarios',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Invitar a un cumpleaños',
-    apertura: {
-      coreano: '여보세요. 다음 주 토요일에 시간이 있어요?',
-      romanizacion: 'yeoboseyo. daeum ju toyoire sigani isseoyo?',
-      traduccion: '¿Aló? ¿Tienes tiempo el próximo sábado?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Invitar a un cumpleaños',
@@ -899,11 +664,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Trabajo y rutina',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Tu oficio y tu jornada',
-    apertura: {
-      coreano: '안녕하세요, 어떤 일을 하세요?',
-      romanizacion: 'annyeonghaseyo, eotteon ireul haseyo?',
-      traduccion: 'Hola, ¿a qué te dedicas?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Tu oficio y tu jornada',
@@ -918,11 +678,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Trabajo y rutina',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Un cambio de trabajo',
-    apertura: {
-      coreano: '여보세요? 요즘 회사는 어때요?',
-      romanizacion: 'yeoboseyo? yojeum hoesaneun eottaeyo?',
-      traduccion: '¿Hola? ¿Cómo está la empresa estos días?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Un cambio de trabajo',
@@ -937,11 +692,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Objetos y clima',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El pronóstico y los planes',
-    apertura: {
-      coreano: '내일 날씨가 어떨 것 같아요?',
-      romanizacion: 'naeil nalssiga eotteol geot gatayo?',
-      traduccion: '¿Cómo crees que estará el clima mañana?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: El pronóstico y los planes',
@@ -956,11 +706,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Objetos y clima',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Un cambio de planes por el clima',
-    apertura: {
-      coreano: '여보세요? 내일 비가 온대요. 계획을 바꿀까요?',
-      romanizacion: 'yeoboseyo? naeil biga ondaeyo. gyehoekeul bakkulkka yo?',
-      traduccion: '¿Hola? Dicen que mañana llueve. ¿Cambiamos el plan?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Un cambio de planes por el clima',
@@ -975,11 +720,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Casa y sueños',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La casa de tus sueños',
-    apertura: {
-      coreano: '어떤 집에서 살고 싶어요?',
-      romanizacion: 'eotteon jibeseo salgo sipeoyo?',
-      traduccion: '¿En qué tipo de casa quieres vivir?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: La casa de tus sueños',
@@ -994,11 +734,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Casa y sueños',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El sueño de comprar una casa',
-    apertura: {
-      coreano: '여보세요? 요즘 집을 알아보고 있다면서요?',
-      romanizacion: 'yeoboseyo? yojeum jibeul arabogo itdamentyeoyo?',
-      traduccion: '¿Hola? ¿Dicen que estás buscando casa estos días?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: El sueño de comprar una casa',
@@ -1013,11 +748,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 12: Favores y situaciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Pedir ayuda en una mudanza',
-    apertura: {
-      coreano: '이번 주말에 이사하는데 좀 도와줄래요?',
-      romanizacion: 'ibeon jumare isahaneunde jom dowajullaeyo?',
-      traduccion: 'Este fin de semana me mudo, ¿me ayudas un poco?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Pedir ayuda en una mudanza',
@@ -1032,11 +762,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 12: Favores y situaciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Avisar que llegarás tarde',
-    apertura: {
-      coreano: '여보세요? 길이 막혀서 조금 늦을 것 같아요.',
-      romanizacion: 'yeoboseyo? giri makhyeoseo jogeum neujeul geot gatayo.',
-      traduccion: '¿Hola? Hay tráfico, así que creo que llegaré un poco tarde.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Avisar que llegarás tarde',
@@ -1051,11 +776,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Gustos y aficiones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Planes y gustos del fin de semana',
-    apertura: {
-      coreano: '주말에 뭐 하고 싶어요?',
-      romanizacion: 'jumare mwo hago sipeoyo?',
-      traduccion: '¿Qué quieres hacer el fin de semana?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Planes y gustos del fin de semana',
@@ -1070,11 +790,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Gustos y aficiones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Una invitación a un pasatiempo',
-    apertura: {
-      coreano: '여보세요? 이번 주에 같이 취미 수업 들을래요?',
-      romanizacion: 'yeoboseyo? ibeon jue gachi chwimi sueop deureullaeyo?',
-      traduccion: '¿Hola? ¿Quieres tomar una clase de pasatiempo conmigo esta semana?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Una invitación a un pasatiempo',
@@ -1089,11 +804,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Celebraciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Preparar una fiesta de cumpleaños',
-    apertura: {
-      coreano: '이번 주말에 생일 파티가 있는데 같이 준비할래요?',
-      romanizacion: 'ibeon jumare saengil patiga inneunde gachi junbihallaeyo?',
-      traduccion: 'Este fin de semana hay una fiesta de cumpleaños, ¿quieres prepararla conmigo?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Preparar una fiesta de cumpleaños',
@@ -1108,11 +818,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Celebraciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El aniversario de los abuelos',
-    apertura: {
-      coreano: '여보세요? 다음 주 할머니 기념일 기억해요?',
-      romanizacion: 'yeoboseyo? daeum ju halmeoni ginyeomil gieokhaeyo?',
-      traduccion: '¿Hola? ¿Recuerdas el aniversario de la abuela la próxima semana?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: El aniversario de los abuelos',
@@ -1127,11 +832,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Tareas de casa',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Repartir las tareas de casa',
-    apertura: {
-      coreano: '오늘 집안일을 같이 나눠서 할까요?',
-      romanizacion: 'oneul jib-anireul gachi nanwoseo halkkayo?',
-      traduccion: '¿Repartimos hoy las tareas de la casa?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Repartir las tareas de casa',
@@ -1146,11 +846,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Tareas de casa',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La casa está desordenada',
-    apertura: {
-      coreano: '여보세요? 지금 집이 너무 어지러운데 좀 도와줄 수 있어요?',
-      romanizacion: 'yeoboseyo? jigeum jibi neomu eojireounde jom dowajul su isseoyo?',
-      traduccion: '¿Hola? Ahora la casa está muy desordenada, ¿puedes ayudarme un poco?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La casa está desordenada',
@@ -1165,11 +860,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: Planes de vacaciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Planear un viaje juntos',
-    apertura: {
-      coreano: '이번 휴가에 어디로 갈지 같이 정해요.',
-      romanizacion: 'ibeon hyugae eodiro galji gachi jeonghaeyo.',
-      traduccion: 'Decidamos juntos adónde ir en estas vacaciones.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Planear un viaje juntos',
@@ -1184,12 +874,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: Planes de vacaciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Confirmar una reserva de viaje',
-    apertura: {
-      coreano: '안녕하세요, 예약하신 여행 날짜를 확인하려고 전화드렸어요.',
-      romanizacion:
-        'annyeonghaseyo, yeyakhasin yeohaeng naljjareul hwagin-haryeogo jeonhwa-deuryeosseoyo.',
-      traduccion: 'Hola, llamo para confirmar las fechas del viaje que reservó.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Confirmar una reserva de viaje',
@@ -1204,11 +888,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Compras y objetos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Cambiar un artículo',
-    apertura: {
-      coreano: '이 옷을 다른 색으로 바꿀 수 있을까요?',
-      romanizacion: 'i oseul dareun saegeuro bakkul su isseulkkayo?',
-      traduccion: '¿Puedo cambiar esta ropa por otro color?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Cambiar un artículo',
@@ -1223,11 +902,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Compras y objetos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El pedido está listo',
-    apertura: {
-      coreano: '여보세요? 주문한 물건이 벌써 준비됐어요?',
-      romanizacion: 'yeoboseyo? jumunhan mulgeoni beolsseo junbidwaesseoyo?',
-      traduccion: '¿Hola? ¿Ya está listo el pedido?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: El pedido está listo',
@@ -1242,11 +916,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: Viajes y visitas',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Recomendaciones para visitar la ciudad',
-    apertura: {
-      coreano: '이 도시에서 꼭 가 봐야 할 곳이 어디예요?',
-      romanizacion: 'i dosieseo kkok ga bwaya hal gosi eodiyeyo?',
-      traduccion: '¿Qué lugar de esta ciudad hay que visitar sin falta?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Recomendaciones para visitar la ciudad',
@@ -1261,12 +930,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: Viajes y visitas',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Confirmar la visita al museo',
-    apertura: {
-      coreano: '안녕하세요, 내일 박물관 방문 일정을 확인하려고 전화드렸어요.',
-      romanizacion:
-        'annyeonghaseyo, naeil bangmulgwan bangmun iljeongeul hwagin-haryeogo jeonhwa-deuryeosseoyo.',
-      traduccion: 'Hola, llamo para confirmar el itinerario de la visita al museo de mañana.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Confirmar la visita al museo',
@@ -1281,11 +944,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Etiqueta pública',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Reglas de la biblioteca',
-    apertura: {
-      coreano: '도서관에서 음식을 먹어도 돼요?',
-      romanizacion: 'doseogwaneseo eumsigeul meogeodo dwaeyo?',
-      traduccion: '¿Se puede comer en la biblioteca?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Reglas de la biblioteca',
@@ -1300,11 +958,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Etiqueta pública',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Reglas de la sala de exposiciones',
-    apertura: {
-      coreano: '여보세요? 전시실에서 사진을 찍어도 되나요?',
-      romanizacion: 'yeoboseyo? jeonsisireseo sajineul jjigeodo doenayo?',
-      traduccion: '¿Hola? ¿Se pueden tomar fotos en la sala de exposiciones?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Reglas de la sala de exposiciones',
@@ -1319,11 +972,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: Hábitos y salud',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Hábitos y salud',
-    apertura: {
-      coreano: '요즘 매일 운동해요?',
-      romanizacion: 'yojeum maeil undonghaeyo?',
-      traduccion: '¿Haces ejercicio todos los días últimamente?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Hábitos y salud',
@@ -1338,11 +986,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: Hábitos y salud',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Revisar la rutina antes de entrenar',
-    apertura: {
-      coreano: '여보세요? 오늘 운동하기 전에 준비됐어요?',
-      romanizacion: 'yeoboseyo? oneul undonghagi jeone junbidwaesseoyo?',
-      traduccion: '¿Hola? ¿Estás listo antes de hacer ejercicio hoy?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Revisar la rutina antes de entrenar',
@@ -1357,11 +1000,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Novedades y descripción',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Novedades y descripción',
-    apertura: {
-      coreano: '요즘 어떻게 지내요?',
-      romanizacion: 'yojeum eotteoke jinaeyo',
-      traduccion: '¿Cómo te va estos días?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Novedades y descripción',
@@ -1376,11 +1014,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Novedades y descripción',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Novedades y descripción',
-    apertura: {
-      coreano: '여보세요, 요즘 어떻게 지내요?',
-      romanizacion: 'yeoboseyo, yojeum eotteoke jinaeyo',
-      traduccion: '¿Hola, cómo te va estos días?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Novedades y descripción',
@@ -1395,11 +1028,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Cocina',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Cocina',
-    apertura: {
-      coreano: '오늘은 같이 김치를 만들어 볼까요?',
-      romanizacion: 'oneureun gachi kimchireul mandeureo bolkkayo',
-      traduccion: '¿Hacemos kimchi juntos hoy?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Cocina',
@@ -1414,11 +1042,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Cocina',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Cocina',
-    apertura: {
-      coreano: '여보세요, 엄마, 요리를 배우고 싶어요.',
-      romanizacion: 'yeoboseyo, eomma, yorireul baeugo sipeoyo',
-      traduccion: 'Hola, mamá, quiero aprender a cocinar.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Cocina',
@@ -1433,11 +1056,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Cine, dramas y moda',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Cine, dramas y moda',
-    apertura: {
-      coreano: '요즘 재미있게 본 드라마 있어요?',
-      romanizacion: 'yojeum jaemiitge bon deurama isseoyo',
-      traduccion: '¿Hay algún drama que hayas visto y te haya gustado últimamente?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Cine, dramas y moda',
@@ -1452,11 +1070,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Cine, dramas y moda',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Cine, dramas y moda',
-    apertura: {
-      coreano: '여보세요, 이 드라마 꼭 봐야 해요.',
-      romanizacion: 'yeoboseyo, i deurama kkok bwaya haeyo',
-      traduccion: 'Hola, tienes que ver este drama.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Cine, dramas y moda',
@@ -1471,11 +1084,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 12: Personalidad y opiniones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Personalidad y opiniones',
-    apertura: {
-      coreano: '새로 온 동료는 어떤 사람 같아요?',
-      romanizacion: 'saero on dongnyoneun eotteon saram gatayo',
-      traduccion: '¿Qué clase de persona les parece el compañero nuevo?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Personalidad y opiniones',
@@ -1490,11 +1098,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 12: Personalidad y opiniones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Personalidad y opiniones',
-    apertura: {
-      coreano: '여보세요, 요즘 한 사람 때문에 고민이에요.',
-      romanizacion: 'yeoboseyo, yojeum han saram ttaemune gominiyeoyo',
-      traduccion: 'Hola, estos días estoy preocupado por una persona.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Personalidad y opiniones',
@@ -1509,11 +1112,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Vida en el extranjero',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Vida en el extranjero',
-    apertura: {
-      coreano: '한국에 온 지 얼마나 됐어요?',
-      romanizacion: 'hanguge on ji eolmana dwaesseoyo',
-      traduccion: '¿Cuánto tiempo llevas en Corea?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Vida en el extranjero',
@@ -1528,11 +1126,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Vida en el extranjero',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Vida en el extranjero',
-    apertura: {
-      coreano: '한국 생활은 어때요?',
-      romanizacion: 'hanguk saenghwareun eottaeyo',
-      traduccion: '¿Cómo es la vida en Corea?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Vida en el extranjero',
@@ -1547,11 +1140,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Invitaciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Invitaciones',
-    apertura: {
-      coreano: '이번 주말에 우리 집에서 저녁 먹을까요?',
-      romanizacion: 'ibeon jumare uri jibeseo jeonyeok meogeulkkayo',
-      traduccion: '¿Comemos en mi casa este fin de semana?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Invitaciones',
@@ -1566,11 +1154,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Invitaciones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Invitaciones',
-    apertura: {
-      coreano: '여보세요, 토요일에 시간 있어요?',
-      romanizacion: 'yeoboseyo, toyoire sigani isseoyo',
-      traduccion: '¿Hola, tienes tiempo el sábado?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Invitaciones',
@@ -1585,11 +1168,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Decisiones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Decisiones',
-    apertura: {
-      coreano: '내년에 뭐 할 거예요?',
-      romanizacion: 'naenyeone mwo hal geoyeyo',
-      traduccion: '¿Qué vas a hacer el próximo año?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Decisiones',
@@ -1604,11 +1182,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Decisiones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Decisiones',
-    apertura: {
-      coreano: '여보세요, 요즘 고민이 많아요.',
-      romanizacion: 'yeoboseyo, yojeum gomini manayo',
-      traduccion: 'Hola, estos días tengo muchas preocupaciones.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Decisiones',
@@ -1623,11 +1196,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: Diferencias culturales',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Diferencias culturales',
-    apertura: {
-      coreano: '여러분 나라에서는 식사할 때 어떤 예절이 있어요?',
-      romanizacion: 'yeoreobun naraseoneun siksahal ttae eotteon yejeori isseoyo',
-      traduccion: '¿Qué etiqueta hay en sus países al comer?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Diferencias culturales',
@@ -1642,11 +1210,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: Diferencias culturales',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Diferencias culturales',
-    apertura: {
-      coreano: '여보세요, 오늘 이상한 일이 있었어요.',
-      romanizacion: 'yeoboseyo, oneul isanghan iri isseosseoyo',
-      traduccion: 'Hola, hoy me pasó algo extraño.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Diferencias culturales',
@@ -1661,11 +1224,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Agradecimiento y disculpas',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Agradecimiento y disculpas',
-    apertura: {
-      coreano: '어제 친구와 싸웠어요.',
-      romanizacion: 'eoje chingugwa ssawosseoyo',
-      traduccion: 'Ayer peleé con un amigo.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Agradecimiento y disculpas',
@@ -1680,11 +1238,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Agradecimiento y disculpas',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Agradecimiento y disculpas',
-    apertura: {
-      coreano: '여보세요, 어제 정말 미안해요.',
-      romanizacion: 'yeoboseyo, eoje jeongmal mianhaeyo',
-      traduccion: 'Hola, de verdad lo siento por ayer.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Agradecimiento y disculpas',
@@ -1699,11 +1252,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: Uso de servicios públicos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Uso de servicios públicos',
-    apertura: {
-      coreano: '안녕하세요, 서류를 갱신하려고 왔어요.',
-      romanizacion: 'annyeonghaseyo, seoryureul gaengsinharyeogo wasseoyo',
-      traduccion: 'Hola, vine a renovar un documento.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Uso de servicios públicos',
@@ -1718,11 +1266,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: Uso de servicios públicos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Uso de servicios públicos',
-    apertura: {
-      coreano: '여보세요, 신청한 서류가 아직 안 왔어요.',
-      romanizacion: 'yeoboseyo, sincheonghan seoryuga ajik an wasseoyo',
-      traduccion: 'Hola, los documentos que solicité todavía no llegaron.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Uso de servicios públicos',
@@ -1737,11 +1280,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Reservas y trámites',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Reservas y trámites',
-    apertura: {
-      coreano: '안녕하세요, 예약하고 싶어요.',
-      romanizacion: 'annyeonghaseyo, yeyakhago sipeoyo',
-      traduccion: 'Hola, quiero hacer una reserva.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Reservas y trámites',
@@ -1756,11 +1294,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Reservas y trámites',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Reservas y trámites',
-    apertura: {
-      coreano: '여보세요, 예약 확인차 전화드렸어요.',
-      romanizacion: 'yeoboseyo, yeyak hwagincha jeonhwahatseumnida',
-      traduccion: 'Hola, llamo para confirmar mi reserva.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Reservas y trámites',
@@ -1775,11 +1308,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: Experiencias',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Experiencias',
-    apertura: {
-      coreano: '지난주에 여행 다녀왔어요.',
-      romanizacion: 'jinanjue yeohaeng danyeowasseoyo',
-      traduccion: 'La semana pasada fui de viaje.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Experiencias',
@@ -1794,11 +1322,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: Experiencias',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Experiencias',
-    apertura: {
-      coreano: '여보세요, 여행지를 추천해 줄 수 있어요?',
-      romanizacion: 'yeoboseyo, yeohaengjireul chucheonhae jul su isseoyo',
-      traduccion: '¿Hola, puedes recomendarme un destino de viaje?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Experiencias',
@@ -1813,12 +1336,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Cambios en el ocio',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Cómo cambia el ocio y por qué conviene observarlo antes de opinar',
-    apertura: {
-      coreano: '요즘 사람들이 책을 전혀 읽지 않는다고 하는데, 저는 그렇게 생각하지 않습니다.',
-      romanizacion:
-        'yojeum saramdeuri chaegeul jeonhyeo ilji anneundago haneunde, jeoneun geureoke saenggakhaji anseumnida',
-      traduccion: 'Dicen que hoy la gente no lee nada, pero yo no lo creo.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Cómo cambia el ocio y por qué conviene observarlo antes de opinar',
@@ -1833,12 +1350,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Cambios en el ocio',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Observar el ocio de un domingo y deducir qué busca la gente',
-    apertura: {
-      coreano: '지금 공원에 나와 있는데 사람이 정말 많아요. 다들 무언가를 기다리는 것 같아요.',
-      romanizacion:
-        'jigeum gongwone naawa inneunde sarami jeongmal manayo. dadeul mueongareul gidarineun geot gatayo',
-      traduccion: 'Estoy en el parque y hay muchísima gente. Parece que todos esperan algo.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Observar el ocio de un domingo y deducir qué busca la gente',
@@ -1853,13 +1364,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Ciencia cotidiana',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Cómo se pasa de una observación cotidiana a una conclusión científica',
-    apertura: {
-      coreano: '관찰을 통해 규칙을 찾기 전에 결론을 내리면 위험하지 않을까요?',
-      romanizacion:
-        'gwanchareul tonghae gyuchigeul chatgi jeone gyeolloneul naerimyeon wiheomhaji ankeolkkayo?',
-      traduccion:
-        'Si sacamos conclusiones antes de encontrar el patrón mediante la observación, ¿no es peligroso?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Cómo se pasa de una observación cotidiana a una conclusión científica',
@@ -1874,14 +1378,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Ciencia cotidiana',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Revisar un informe basado en datos incompletos',
-    apertura: {
-      coreano:
-        '조사 결과를 토대로 결론을 썼는데, 자료가 충분하지 않다는 생각이 들어. 같이 봐 줄 수 있어?',
-      romanizacion:
-        'josa gyeolgwareul todaero gyeolloneul sseonneunde, jaryoga chungbunhaji anta neun saenggagi deureo. gachi bwa jul su isseo?',
-      traduccion:
-        'Escribí la conclusión con base en los resultados de la encuesta, pero siento que los datos no bastan. ¿Puedes revisarlo conmigo?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Revisar un informe basado en datos incompletos',
@@ -1896,13 +1392,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Economía y sociedad',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Indicadores económicos frente a la vida cotidiana',
-    apertura: {
-      coreano: '경제가 좋아지기는 했지만 물가 때문에 체감은 아직이라는 의견이 많습니다.',
-      romanizacion:
-        'gyeongjega joajigineun haetjiman mulga ttaemune chegameun ajik iraneun uigyeoni manheumnida',
-      traduccion:
-        'Muchos opinan que la economía sí mejoró, pero que por los precios todavía no se siente.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Indicadores económicos frente a la vida cotidiana',
@@ -1917,12 +1406,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Economía y sociedad',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Negociar condiciones laborales justas',
-    apertura: {
-      coreano: '계약 조건이 불안정한데, 어떤 일이든지 시작해 보는 게 좋을까?',
-      romanizacion: 'gyeyak jogeoni buranjeonghande, eotteon irideunji sijakae boneun ge joeulkka?',
-      traduccion:
-        'Las condiciones del contrato son inestables. ¿Será bueno empezar con cualquier trabajo?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Negociar condiciones laborales justas',
@@ -1937,13 +1420,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 12: Cultura y patrimonio',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Qué significa conservar el patrimonio en una ciudad que cambia',
-    apertura: {
-      coreano: '이 유산은 후손에게 전해지며 지역의 정체성을 보여 주는 공간이 되어야 합니다.',
-      romanizacion:
-        'i yusaneun husonege jeonhaejimyeo jiyeogui jeongcheseongeul boyeo juneun gonggani doeeoya hamnida',
-      traduccion:
-        'Este patrimonio debe ser un espacio que se transmita a los descendientes y muestre la identidad de la región.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Qué significa conservar el patrimonio en una ciudad que cambia',
@@ -1958,13 +1434,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 12: Cultura y patrimonio',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Restaurar un edificio antiguo con presupuesto limitado',
-    apertura: {
-      coreano: '지붕이 무너져서 급해요. 이 건물은 백 년 전에 지어졌는데 예산이 부족합니다.',
-      romanizacion:
-        'jibungi muneojyeoseo geuphaeyo. i geonmureun baek nyeon jeone jieojyeonneunde yesani bujokhamnida',
-      traduccion:
-        'El techo se derrumbó y es urgente. Este edificio fue construido hace cien años, pero el presupuesto no basta.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Restaurar un edificio antiguo con presupuesto limitado',
@@ -1979,13 +1448,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Población y hogares',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Demografía, vivienda y decisiones de las familias jóvenes',
-    apertura: {
-      coreano: '빈집을 고쳐서 새 가족을 받으면 마을에 아이들이 다시 늘어날지도 모릅니다.',
-      romanizacion:
-        'binjibeul gochyeoseo sae gajogeul badeumyeon maeure aideuri dasi neureonaljido moreumnida',
-      traduccion:
-        'Si arreglamos las casas vacías y recibimos nuevas familias, puede que vuelvan a aumentar los niños en el pueblo.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Demografía, vivienda y decisiones de las familias jóvenes',
@@ -2000,13 +1462,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Población y hogares',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Una familia evalúa mudarse por el precio de la vivienda',
-    apertura: {
-      coreano: '월세가 또 올라서 우리도 이사할 수밖에 없을 것 같아. 네 생각은 어때?',
-      romanizacion:
-        'wolsega tto ollaseo urido isahal subakke eopseul geot gata. ne saenggageun eottae?',
-      traduccion:
-        'El alquiler subió otra vez, así que parece que no nos queda más remedio que mudarnos. ¿Qué piensas?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Una familia evalúa mudarse por el precio de la vivienda',
@@ -2021,12 +1476,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Dónde vivir',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Ruido, transporte y calidad de vida en la ciudad',
-    apertura: {
-      coreano: '저는 소음 때문에 참다 못해 이사를 했어요. 그쪽 동네는 조용한가요?',
-      romanizacion:
-        'jeoneun soeum ttaemune chamda motae isareul haesseoyo. geujjok dongneneun joyonghangayo?',
-      traduccion: 'Por el ruido, de tanto aguantar, me mudé. ¿Tu barrio es tranquilo?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Ruido, transporte y calidad de vida en la ciudad',
@@ -2041,13 +1490,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Dónde vivir',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Elegir dónde vivir y aceptar sus límites',
-    apertura: {
-      coreano: '새 집은 정말 조용한데 지하철역까지 너무 멀어. 그래도 여기서 살아야 할까?',
-      romanizacion:
-        'sae jibeun jeongmal joyonghande jihacheollyeokkkaji neomu meoreo. geuraedo yeogiseo saraya halkka?',
-      traduccion:
-        'La casa nueva es muy silenciosa, pero está muy lejos del metro. ¿Aun así debería vivir aquí?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Elegir dónde vivir y aceptar sus límites',
@@ -2062,14 +1504,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Arquitectura urbana',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Ventajas y desventajas de la arquitectura vertical en la ciudad',
-    apertura: {
-      coreano:
-        '새 빌딩은 공간을 효율적으로 쓰는 반면에 주변 집에 햇빛을 가립니다. 어떻게 생각하세요?',
-      romanizacion:
-        'sae bildingeun gongganeul hyoyuljeogeuro sseuneun banmyeone jubyeon jibe haetbicheul garimnida. eotteoke saenggakaseyo?',
-      traduccion:
-        'El edificio nuevo usa el espacio de forma eficiente, mientras que les quita la luz solar a las casas vecinas. ¿Qué opina?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Ventajas y desventajas de la arquitectura vertical en la ciudad',
@@ -2084,13 +1518,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Arquitectura urbana',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Las obras del metro y su efecto en el comercio del barrio',
-    apertura: {
-      coreano: '공사로 인해 손님이 거의 없어요. 이대로 가게를 계속 열어야 할까요?',
-      romanizacion:
-        'gongsaro inhae sonnimi geoui eopseoyo. idaeroneun gagegeul gyesok yeoreoya halkkayo?',
-      traduccion:
-        'Debido a las obras casi no hay clientes. ¿Debo seguir con la tienda abierta así?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Las obras del metro y su efecto en el comercio del barrio',
@@ -2105,12 +1532,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: Ritos de paso',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Bodas y graduaciones: lo que se espera y lo que de verdad importa',
-    apertura: {
-      coreano: '요즘은 예식장을 예약하기는커녕 작은 공원에서 결혼하는 사람도 많아요.',
-      romanizacion:
-        'yojeumeun yesikjangeul yeyakhagineunkeonyeong jageun gongwoneseo gyeolhonhaneun saramdo manayo',
-      traduccion: 'Hoy, lejos de reservar un salón, mucha gente se casa en un parque pequeño.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Bodas y graduaciones: lo que se espera y lo que de verdad importa',
@@ -2125,13 +1546,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: Ritos de paso',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Preparar un discurso emotivo para una graduación',
-    apertura: {
-      coreano: '내일 연설을 해야 하는데 실수할까 봐 너무 떨려. 어떻게 준비하면 좋을까?',
-      romanizacion:
-        'naeil yeonseoreul haeya haneunde silsuhalkkwa bwa neomu tteollyeo. eotteoke junbihamyeon joeulkka?',
-      traduccion:
-        'Mañana tengo que dar el discurso y tiemblo por miedo a equivocarme. ¿Cómo debería prepararme?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Preparar un discurso emotivo para una graduación',
@@ -2146,11 +1560,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Una vida sin arrepentimientos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Decisiones, arrepentimiento y aprendizaje',
-    apertura: {
-      coreano: '전공을 바꾸고 싶은데 후회할까 봐 계속 망설이고 있어요.',
-      romanizacion: 'jeongongeul bakkugo sipeunde huhoehalkkwa bwa gyesok mangseorigo isseoyo',
-      traduccion: 'Quiero cambiar de carrera, pero sigo dudando por miedo a arrepentirme.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Decisiones, arrepentimiento y aprendizaje',
@@ -2165,13 +1574,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Una vida sin arrepentimientos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Una conversación sobre el miedo a equivocarse',
-    apertura: {
-      coreano: '안정적인 일을 그만두려니까 두려워. 실패할까 봐 밤에 잠도 잘 못 자.',
-      romanizacion:
-        'anjeongjeogin ireul geumanduryeonikka duryeowo. silpaehalkkwa bwa bame jamdo jal mot ja',
-      traduccion:
-        'Me da miedo dejar un trabajo estable. Por miedo a fracasar, ni siquiera duermo bien de noche.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Una conversación sobre el miedo a equivocarse',
@@ -2186,12 +1588,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: El ensayo coreano',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Cómo se construye un ensayo y cómo se responde a la crítica',
-    apertura: {
-      coreano: '비판이 많았음에도 불구하고 글을 계속 쓰는 것이 쉽지 않다고 생각해요.',
-      romanizacion:
-        'bipani manhasseumeudobulguhago geureul gyesok sseuneun geosi swipji anta go saenggakhaeyo',
-      traduccion: 'Creo que no es fácil seguir escribiendo a pesar de las muchas críticas.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Cómo se construye un ensayo y cómo se responde a la crítica',
@@ -2206,13 +1602,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: El ensayo coreano',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Elegir un título claro para un texto de opinión',
-    apertura: {
-      coreano: '제목이 글의 주장을 충분히 보여 주지 못하는 것 같아요. 어떻게 고치면 좋을까요?',
-      romanizacion:
-        'jemogi geurui jujangeul chungbunhi boyeo ju ji mothaneun geot gatayo. eotteoke gochimyeon joeulkkayo?',
-      traduccion:
-        'Creo que el título no muestra bien la idea del texto. ¿Cómo sería mejor cambiarlo?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Elegir un título claro para un texto de opinión',
@@ -2227,13 +1616,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Palabras que nacen y mueren',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Neologismos, diccionarios y prejuicios sobre el habla joven',
-    apertura: {
-      coreano: '국립국어원에 따르면 모든 신조어가 사전에 실리는 것은 아니라고 해요.',
-      romanizacion:
-        'gungnipgugeowone ttareumyeon modeun sinjoeoga sajeone sillineun geoseun anirago haeyo',
-      traduccion:
-        'Según el Instituto Nacional de la Lengua Coreana, no todos los neologismos entran en el diccionario.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Neologismos, diccionarios y prejuicios sobre el habla joven',
@@ -2248,14 +1630,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Palabras que nacen y mueren',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Una palabra antigua que desaparece del habla cotidiana',
-    apertura: {
-      coreano:
-        '요즘 아이들은 내가 쓰는 말을 못 알아들어. 세대에 따라 말이 이렇게 달라져도 괜찮은 걸까?',
-      romanizacion:
-        'yojeum aideureun naega sseuneun mareul mot aradeureo. sedaee ttara mari ireoke dallajyeodo gwaenchaneun geolkka?',
-      traduccion:
-        'Los niños de hoy no entienden las palabras que uso. ¿Está bien que el lenguaje cambie tanto según la generación?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Una palabra antigua que desaparece del habla cotidiana',
@@ -2270,11 +1644,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: Objetos prácticos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Inventos cotidianos y su efecto en el tiempo libre',
-    apertura: {
-      coreano: '접이식 카트가 나온 이래로 장보는 시간이 절반으로 줄었어요.',
-      romanizacion: 'jeopisi kateuga naon iraero jangboneun sigani jeolbaneuro jureosseoyo',
-      traduccion: 'Desde que salió el carrito plegable, el tiempo de compra se redujo a la mitad.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: Inventos cotidianos y su efecto en el tiempo libre',
@@ -2289,13 +1658,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: Objetos prácticos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Organizar una visita a una feria de objetos hechos a mano',
-    apertura: {
-      coreano: '토요일에 장터가 열리는데 점심 무렵이 가장 붐빈다고 해. 같이 갈래?',
-      romanizacion:
-        'toyoire jangteoga yeollineunde jeomsim muryeobi gajang bumbindago hae. gachi gallae?',
-      traduccion:
-        'El sábado hay una feria y dicen que alrededor del mediodía es cuando más llena está. ¿Vamos juntos?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: Organizar una visita a una feria de objetos hechos a mano',
@@ -2310,11 +1672,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Registro periodístico',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La sala de redacción',
-    apertura: {
-      coreano: '기자님, 이 기사에서 인용과 서술을 어떻게 구분하셨어요?',
-      romanizacion: 'gijanim, i gisa-eseo inyong-gwa seosureul eotteoke gubunhasyeosseoyo?',
-      traduccion: 'Periodista, ¿cómo distinguió la cita de la narración en este artículo?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: La sala de redacción',
@@ -2329,11 +1686,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 1: Registro periodístico',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La fuente anónima',
-    apertura: {
-      coreano: '관계자분, 방금 말씀하신 내용을 확인해도 될까요?',
-      romanizacion: 'gwangyejabun, banggeum malsseumhasin naeyongeul hwaginhaedo doelkkayo?',
-      traduccion: 'Señor, ¿puedo confirmar lo que acaba de decir?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La fuente anónima',
@@ -2348,12 +1700,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Traducción y registro',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La mesa de negociación',
-    apertura: {
-      coreano: '이 조건이면 저희도 검토해 볼 여지가 있을 것 같습니다.',
-      romanizacion: 'i jogeonimyeon jeohuido geomtohae bol yeojiga isseul geot gatseumnida.',
-      traduccion:
-        'Con estas condiciones, creo que nosotros también tendríamos margen para revisarlo.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: La mesa de negociación',
@@ -2368,11 +1714,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 10: Traducción y registro',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La contraoferta',
-    apertura: {
-      coreano: '제안은 이해했지만, 예산 안에서 조정이 가능할까요?',
-      romanizacion: 'je-aneun ihaehaetjiman, yesan aneseo jojeongi ganeunghalkkayo?',
-      traduccion: 'Entiendo la propuesta, pero ¿sería posible ajustarla dentro del presupuesto?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La contraoferta',
@@ -2387,11 +1728,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Ironía y matices',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El comentario con doble filo',
-    apertura: {
-      coreano: '그 칭찬, 듣고 나서 기분이 좋았어요, 나빴어요?',
-      romanizacion: 'geu chingchan, deutgo naseo gibuni joasseoyo, nappasseoyo?',
-      traduccion: 'Ese elogio, después de oírlo, ¿le sentó bien o mal?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: El comentario con doble filo',
@@ -2406,11 +1742,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 11: Ironía y matices',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La disculpa a medias',
-    apertura: {
-      coreano: '아까 제가 한 말이 빈정처럼 들렸다면 미안해요.',
-      romanizacion: 'akka jega han mari binjeongcheoreom deullyeotdamyeon mianhaeyo.',
-      traduccion: 'Si lo que dije antes sonó sarcástico, lo siento.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La disculpa a medias',
@@ -2425,12 +1756,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 12: Cultura profunda',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La petición incómoda',
-    apertura: {
-      coreano: '바쁘신 건 알지만, 혹시 시간이 되실 때 한 번만 봐 주실 수 있을까요?',
-      romanizacion:
-        'bappeusin geon aljiman, hoksi sigani doesil ttae han beonman bwa jusil su isseulkkayo?',
-      traduccion: 'Sé que está ocupada, pero si tiene tiempo, ¿podría revisarlo una vez?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: La petición incómoda',
@@ -2445,13 +1770,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 12: Cultura profunda',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La despedida con tacto',
-    apertura: {
-      coreano: '조심스럽게 말씀드리자면, 일정을 조금 조정해야 할 것 같습니다.',
-      romanizacion:
-        'josimseureopge malsseumdeurijamyeon, iljeongeul jogeum jojeonghaeya hal geot gatseumnida.',
-      traduccion:
-        'Si me permite decirlo con cuidado, creo que habrá que ajustar un poco el calendario.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La despedida con tacto',
@@ -2466,11 +1784,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Ciencia, tecnología y ética',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El comité de ética tecnológica',
-    apertura: {
-      coreano: '이 알고리즘이 정말 공정하다고 볼 수 있을까요?',
-      romanizacion: 'i algoreijeumi jeongmal gongjeonghada-go bol su isseulkkayo?',
-      traduccion: '¿De verdad podemos considerar justo este algoritmo?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: El comité de ética tecnológica',
@@ -2485,12 +1798,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 2: Ciencia, tecnología y ética',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La alerta del algoritmo',
-    apertura: {
-      coreano: '방금 시스템에서 편향 경고가 떴는데, 확인해 주실 수 있나요?',
-      romanizacion:
-        'banggeum siseutem-eseo pyeonhyang gyeonggoga tteotneunde, hwagin-hae jusil su innayo?',
-      traduccion: 'Acaba de aparecer una alerta de sesgo en el sistema, ¿puede revisarla?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La alerta del algoritmo',
@@ -2505,11 +1812,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Política y sociedad',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El pleno municipal',
-    apertura: {
-      coreano: '이 조례가 정말 보행자에게 도움이 될까요?',
-      romanizacion: 'i joryega jeongmal bohaengja-ege doumi doelkkayo?',
-      traduccion: '¿De verdad esta ordenanza ayudará a los peatones?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: El pleno municipal',
@@ -2524,12 +1826,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 3: Política y sociedad',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La entrevista delicada',
-    apertura: {
-      coreano: '바쁘신데 죄송합니다. 발언 내용을 한 가지만 확인하고 싶습니다.',
-      romanizacion:
-        'bappeusinde joesonghamnida. baleon naeyongeul han gajiman hwagin-hago sipeumnida.',
-      traduccion: 'Perdone que le interrumpa. Solo quiero confirmar un punto de su declaración.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La entrevista delicada',
@@ -2544,11 +1840,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Literatura y estilo',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El club de lectura',
-    apertura: {
-      coreano: '이 소설의 마지막 문장이 왜 이렇게 오래 남을까요?',
-      romanizacion: 'i soseorui majimak munjangi wae ireoke orae nameulkkayo?',
-      traduccion: '¿Por qué la última frase de esta novela permanece tanto tiempo?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: El club de lectura',
@@ -2563,11 +1854,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 4: Literatura y estilo',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La corrección del editor',
-    apertura: {
-      coreano: '첫 문장의 도치가 너무 과한 것 같지 않으세요?',
-      romanizacion: 'cheot munjangui dochiga neomu gwahan geot gatji aneuseyo?',
-      traduccion: '¿No le parece excesiva la inversión de la primera frase?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La corrección del editor',
@@ -2582,11 +1868,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: Idiomas y expresiones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El refrán oportuno',
-    apertura: {
-      coreano: '그 사람에게 무슨 속담을 써 주면 좋을까요?',
-      romanizacion: 'geu saramege museun sokdameul sseo jumyeon joeulkkayo?',
-      traduccion: '¿Qué refrán le dirías a esa persona?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: El refrán oportuno',
@@ -2601,11 +1882,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 5: Idiomas y expresiones',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La sobremesa de los mayores',
-    apertura: {
-      coreano: '할머니, 요즘 고민이 있는데 좋은 말씀 하나 해 주실래요?',
-      romanizacion: 'halmeoni, yojeum gominni inneunde joeun malsseum hana hae jusillaeyo?',
-      traduccion: 'Abuela, últimamente tengo una preocupación, ¿me dice una buena frase?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La sobremesa de los mayores',
@@ -2620,11 +1896,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Discurso académico',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El coloquio académico',
-    apertura: {
-      coreano: '이 결과를 어느 정도까지 일반화할 수 있을까요?',
-      romanizacion: 'i gyeolgwareul eoneu jeongdokkaji ilbanhwahal su isseulkkayo?',
-      traduccion: '¿Hasta qué punto se puede generalizar este resultado?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: El coloquio académico',
@@ -2639,11 +1910,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 6: Discurso académico',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La revisión del artículo',
-    apertura: {
-      coreano: '리뷰어 지적을 어떻게 반영할지 의견을 듣고 싶습니다.',
-      romanizacion: 'ribyueo jijeogeul eotteoke banyeonghalji uigyeoneul deutgo sipeumnida.',
-      traduccion: 'Quiero oír su opinión sobre cómo incorporar la observación del revisor.',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La revisión del artículo',
@@ -2658,11 +1924,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: Registro formal y honoríficos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La carta al maestro',
-    apertura: {
-      coreano: '이 편지에서 존칭이 너무 많은 것 같지 않나요?',
-      romanizacion: 'i pyeonji-eseo jonchingi neomu maneun geot gatji annayo?',
-      traduccion: '¿No le parece que hay demasiados honoríficos en esta carta?',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: La carta al maestro',
@@ -2677,11 +1938,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 7: Registro formal y honoríficos',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La audiencia formal',
-    apertura: {
-      coreano: '내일 오후에 어르신을 뵈어도 괜찮을까요?',
-      romanizacion: 'naeil ohue areusineul boe-eodo gwaenchaneulkkayo?',
-      traduccion: '¿Estaría bien ver al mayor mañana por la tarde?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La audiencia formal',
@@ -2696,11 +1952,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Medios y comunicación',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La tertulia irónica',
-    apertura: {
-      coreano: '그 말이 칭찬인지 빈정인지 잘 모르겠어요.',
-      romanizacion: 'geu mari chingchaninji binjeonginji jal moreugesseoyo.',
-      traduccion: 'No sé si eso fue un elogio o un sarcasmo.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: La tertulia irónica',
@@ -2715,11 +1966,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 8: Medios y comunicación',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El titular ambiguo',
-    apertura: {
-      coreano: '이 제목이 반대로 읽힐 수도 있지 않을까요?',
-      romanizacion: 'i jemogi bandaero ilkil su-do itji aneulkkayo?',
-      traduccion: '¿No podría leerse este titular al revés?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: El titular ambiguo',
@@ -2734,12 +1980,6 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: Historia y tradición',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'El archivo histórico',
-    apertura: {
-      coreano: '이 문서의 표현이 현대어와 많이 달라서 어렵네요.',
-      romanizacion: 'i munseoui pyohyeoni hyeondaeeowa mani dallaseo eoryeopneyo.',
-      traduccion:
-        'Las expresiones de este documento son muy distintas del coreano moderno, así que resulta difícil.',
-    },
     turnos: 6,
     rubrica: [
       'Cumple el objetivo: El archivo histórico',
@@ -2754,14 +1994,65 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     unidad: 'Unidad 9: Historia y tradición',
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'La visita al museo',
-    apertura: {
-      coreano: '내일 오전에 전시 해설을 들을 수 있을까요?',
-      romanizacion: 'naeil ojeone jeonsi haeseoreul deureul su isseulkkayo?',
-      traduccion: '¿Se puede escuchar la explicación de la exposición mañana por la mañana?',
-    },
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La visita al museo',
+      'Usa el registro adecuado a la situación',
+      'Responde con frases propias del nivel',
+      'Mantiene la conversación y pide aclaraciones si hace falta',
+    ],
+  },
+  'consumo-y-compras-chat': {
+    leccionSlug: 'consumo-y-compras-chat',
+    nivel: 'B2',
+    unidad: 'Unidad 9: Consumo y compras',
+    rol: 'Una persona nativa coreana en la situación descrita',
+    objetivo: 'Consumo y compras',
+    turnos: 6,
+    rubrica: [
+      'Cumple el objetivo: Consumo y compras',
+      'Usa el registro adecuado a la situación',
+      'Responde con frases propias del nivel',
+      'Mantiene la conversación y pide aclaraciones si hace falta',
+    ],
+  },
+  'consumo-y-compras-llamada': {
+    leccionSlug: 'consumo-y-compras-llamada',
+    nivel: 'B2',
+    unidad: 'Unidad 9: Consumo y compras',
+    rol: 'Una persona nativa coreana en la situación descrita',
+    objetivo: 'Reclamación de compra',
+    turnos: 5,
+    rubrica: [
+      'Cumple el objetivo: Reclamación de compra',
+      'Usa el registro adecuado a la situación',
+      'Responde con frases propias del nivel',
+      'Mantiene la conversación y pide aclaraciones si hace falta',
+    ],
+  },
+  'sociedad-y-medio-ambiente-chat': {
+    leccionSlug: 'sociedad-y-medio-ambiente-chat',
+    nivel: 'B2',
+    unidad: 'Unidad 10: Sociedad y medio ambiente',
+    rol: 'Una persona nativa coreana en la situación descrita',
+    objetivo: 'Sociedad y medio ambiente',
+    turnos: 6,
+    rubrica: [
+      'Cumple el objetivo: Sociedad y medio ambiente',
+      'Usa el registro adecuado a la situación',
+      'Responde con frases propias del nivel',
+      'Mantiene la conversación y pide aclaraciones si hace falta',
+    ],
+  },
+  'sociedad-y-medio-ambiente-llamada': {
+    leccionSlug: 'sociedad-y-medio-ambiente-llamada',
+    nivel: 'B2',
+    unidad: 'Unidad 10: Sociedad y medio ambiente',
+    rol: 'Una persona nativa coreana en la situación descrita',
+    objetivo: 'Medio ambiente en la comunidad',
+    turnos: 5,
+    rubrica: [
+      'Cumple el objetivo: Medio ambiente en la comunidad',
       'Usa el registro adecuado a la situación',
       'Responde con frases propias del nivel',
       'Mantiene la conversación y pide aclaraciones si hace falta',

@@ -1,0 +1,57 @@
+{
+  "slug": "b2-comparacion-e-bihaeseo",
+  "nombre": "Comparar con una referencia: -에 비해서",
+  "cefrLevel": "B2",
+  "formula": "sustantivo + 에 비해서(는) = comparado con, en comparación con",
+  "orden": 17,
+  "ejemplos": [
+    {
+      "coreano": "온라인 몰이 매장에 비해서 가격이 싸요.",
+      "romanizacion": "onrain molli maejange bihaeseo gagyeogi ssayo",
+      "traduccion": "La tienda en línea tiene precios más baratos que la tienda física."
+    },
+    {
+      "coreano": "지난달에 비해서 생활비가 많이 올랐어요.",
+      "romanizacion": "jinandare bihaeseo saenghwalbiga mani ollasseoyo",
+      "traduccion": "Comparado con el mes pasado, el costo de vida subió mucho."
+    },
+    {
+      "coreano": "이 제품은 가격에 비해서 품질이 좋아요.",
+      "romanizacion": "i jepumeun gagyeoge bihaeseo pumjiri joayo",
+      "traduccion": "Este producto tiene buena calidad para su precio."
+    },
+    {
+      "coreano": "작년에 비해서 손님이 줄었어요.",
+      "romanizacion": "jangnyeone bihaeseo sonnimi jureosseoyo",
+      "traduccion": "Comparado con el año pasado, bajaron los clientes."
+    }
+  ],
+  "excepciones": [
+    "La referencia es un sustantivo con 에: 매장에 비해서, 작년에 비해서. No se une a un verbo conjugado.",
+    "La forma larga es -에 비해서 y la corta -에 비해; el matiz es el mismo.",
+    "No equivale a -보다: -보다 compara dos elementos directamente y -에 비해서 toma una referencia y afirma una diferencia de grado.",
+    "Se refuerza con 훨씬 o 많이: 훨씬 비싸요, 많이 올랐어요.",
+    "En registro escrito aparece como -에 비하여."
+  ],
+  "comparacionEs": "Equivale a comparado con o en comparación con: se nombra la referencia y luego se afirma la diferencia.",
+  "comparacionEn": "It means compared with: the reference takes 에 비해서 and the clause states the difference.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "같은 옷인데 백화점이 인터넷에 비해서 훨씬 비싸요.",
+      "romanizacion": "gateun osinde baekhwajeomi inteonese bihaeseo hwolssin bissayo",
+      "traduccion": "Es la misma ropa, pero en los grandes almacenes es mucho más cara que en internet."
+    },
+    {
+      "coreano": "그 배우는 나이에 비해서 젊어 보여요.",
+      "romanizacion": "geu baeuneun naie bihaeseo jeolmeo boyeoyo",
+      "traduccion": "Ese actor se ve joven para su edad."
+    },
+    {
+      "coreano": "작년에 비해 재활용 비율이 높아졌어요.",
+      "romanizacion": "jangnyeone bihae jaehwallyong biyuri nopajyeosseoyo",
+      "traduccion": "Comparado con el año pasado, subió la proporción de reciclaje."
+    }
+  ],
+  "etimologia": "비하다 viene del chino 比 (comparar); -에 비해서 es literalmente al comparar con.",
+  "comparacionZh": "El chino usa 跟...相比. El coreano coloca la referencia con 에 비해서 antes del contraste."
+}

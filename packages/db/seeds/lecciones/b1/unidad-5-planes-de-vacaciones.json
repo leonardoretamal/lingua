@@ -9,7 +9,7 @@
       "orden": 1,
       "tipo": "estandar",
       "intencion": "produccion",
-      "duracionMinutos": 7,
+      "duracionMinutos": 8,
       "reglaSlug": "b1-aprovechar-neum-gimye",
       "ejercicios": [
         {
@@ -61,8 +61,20 @@
           }
         },
         {
-          "tipo": "escuchar-elegir",
+          "tipo": "presentacion",
           "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "부산까지 기차로 두 시간 걸려서 일주일 동안 머물 거예요.",
+            "romanizacion": "busankkaji gicharo du sigan geollyeoseo iljuil dongan meomul geoyeyo",
+            "traduccion": "El tren a Busan tarda dos horas, así que me quedaré una semana.",
+            "nota": "Las horas y las semanas usan número nativo (두 시간, 한 주); los meses y los años, sino-coreano (삼 개월, 이 년). La pestaña Números trae el bloque de duraciones.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
           "formality": "formal",
           "payload": {
             "coreano": "부산에 가는 김에 친구를 만나려고 해요.",
@@ -77,7 +89,7 @@
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
+          "orden": 7,
           "formality": "formal",
           "payload": {
             "coreano": "시장에 가는 김에 과일을 샀어요.",
@@ -92,7 +104,7 @@
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
+          "orden": 8,
           "formality": "formal",
           "payload": {
             "pares": [
@@ -126,7 +138,7 @@
         },
         {
           "tipo": "completar-hueco",
-          "orden": 8,
+          "orden": 9,
           "formality": "formal",
           "payload": {
             "oracionConHueco": "부산에 가___ 친구를 만나려고 해요.",
@@ -136,8 +148,20 @@
           }
         },
         {
+          "tipo": "completar-hueco",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "한국에서 삼 ___ 살았어요.",
+            "traduccion": "Viví tres meses en Corea.",
+            "respuesta": "개월",
+            "alternativas": ["개월"],
+            "explicacion": "개월 toma número sino-coreano: 삼 개월. Para años se usa 년: 이 년."
+          }
+        },
+        {
           "tipo": "escribir-coreano",
-          "orden": 9,
+          "orden": 11,
           "formality": "formal",
           "payload": {
             "espanol": "Aprovechando que voy a Busan, pienso ver a un amigo.",
@@ -149,7 +173,7 @@
         },
         {
           "tipo": "construir-oracion",
-          "orden": 10,
+          "orden": 12,
           "formality": "formal",
           "payload": {
             "reglaNombre": "Aprovechar la ocasión: -는 김에",
@@ -162,7 +186,7 @@
         },
         {
           "tipo": "detectar-error",
-          "orden": 11,
+          "orden": 13,
           "formality": "formal",
           "payload": {
             "oracionConError": "친구를 만나기 위해사 부산에 가요.",
@@ -175,7 +199,7 @@
         },
         {
           "tipo": "lectura",
-          "orden": 12,
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "titulo": "Paradas de paso",
@@ -212,7 +236,7 @@
         },
         {
           "tipo": "pronunciar",
-          "orden": 13,
+          "orden": 15,
           "formality": "formal",
           "payload": {
             "coreano": "부산에 가는 김에 친구를 만나려고 해요",
@@ -222,7 +246,7 @@
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "orden": 16,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa -는 김에 y el reciclaje de -아/어 두다.",

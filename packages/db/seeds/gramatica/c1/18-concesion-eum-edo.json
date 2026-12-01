@@ -1,0 +1,50 @@
+{
+  "slug": "c1-concesion-eum-edo",
+  "nombre": "A pesar de: -음에도 불구하고",
+  "cefrLevel": "C1",
+  "formula": "verbo o adjetivo + -음에도 불구하고 = a pesar de que",
+  "orden": 18,
+  "ejemplos": [
+    {
+      "coreano": "노력했음에도 불구하고 실패했어요.",
+      "romanizacion": "noryeokhaesseumedo bulguhago silpaehaesseoyo",
+      "traduccion": "A pesar de que me esforcé, fracasé."
+    },
+    {
+      "coreano": "비가 왔음에도 불구하고 경기는 계속됐습니다.",
+      "romanizacion": "biga wasseumedo bulguhago gyeonggineun gyesokdwaetseumnida",
+      "traduccion": "A pesar de que llovió, el partido continuó."
+    },
+    {
+      "coreano": "어려움에도 불구하고 성공했어요.",
+      "romanizacion": "eoryeoumedo bulguhago seonggonghaesseoyo",
+      "traduccion": "A pesar de las dificultades, tuvo éxito."
+    }
+  ],
+  "excepciones": [
+    "Registro formal y escrito; en habla se usa -는데도.",
+    "Con verbos y adjetivos se añade -음에도.",
+    "불구하고 significa a pesar de."
+  ],
+  "comparacionEs": "Es el a pesar de del español en registro formal.",
+  "comparacionEn": "It means despite, in spite of.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "여러 문제에도 불구하고 일정이 유지됐습니다.",
+      "romanizacion": "yeoreo munjedo bulguhago iljeongi yujidwaetseumnida",
+      "traduccion": "A pesar de varios problemas, el plan se mantuvo."
+    },
+    {
+      "coreano": "그는 아픔에도 불구하고 출근했어요.",
+      "romanizacion": "geuneun apeumedo bulguhago chulgeunhaesseoyo",
+      "traduccion": "A pesar del dolor, fue a trabajar."
+    },
+    {
+      "coreano": "여름임에도 불구하고 날씨가 추워요.",
+      "romanizacion": "yeoreumimedo bulguhago nalssiga chuwoyo",
+      "traduccion": "A pesar de que es verano, hace frío."
+    }
+  ],
+  "etimologia": "불구(하다) viene del chino 不拘: sin atender a, sin importar.",
+  "comparacionZh": "El chino usa 尽管 (jǐnguǎn) o 虽然...但是. El coreano usa -음에도 불구하고, de registro más formal."
+}

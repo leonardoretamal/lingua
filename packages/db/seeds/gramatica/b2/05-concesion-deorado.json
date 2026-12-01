@@ -1,0 +1,50 @@
+{
+  "slug": "b2-concesion-deorado",
+  "nombre": "Aunque (concesión fuerte): -더라도",
+  "cefrLevel": "B2",
+  "formula": "verbo o adjetivo + -더라도 = aunque, aun si",
+  "orden": 5,
+  "ejemplos": [
+    {
+      "coreano": "비가 오더라도 갈 거예요.",
+      "romanizacion": "biga odeorado gal geoyeyo",
+      "traduccion": "Aunque llueva, iré."
+    },
+    {
+      "coreano": "힘들더라도 끝까지 해요.",
+      "romanizacion": "himdeuldeorado kkeutkkaji haeyo",
+      "traduccion": "Aunque sea difícil, lo hago hasta el final."
+    },
+    {
+      "coreano": "늦더라도 꼭 와 주세요.",
+      "romanizacion": "neutdeorado kkok wa juseyo",
+      "traduccion": "Aunque llegue tarde, venga, por favor."
+    }
+  ],
+  "excepciones": [
+    "Concesión más fuerte que -아/어도.",
+    "Se usa con situaciones hipotéticas, presentes o futuras.",
+    "No se usa para hechos ya ocurridos."
+  ],
+  "comparacionEs": "Es el aun si o aunque del español, con una concesión que no cambia el resultado.",
+  "comparacionEn": "It expresses strong concession: even if.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "무슨 일이 있더라도 연락하세요.",
+      "romanizacion": "museun iri itdeorado yeonlakhaseyo",
+      "traduccion": "Aunque pase lo que pase, avise."
+    },
+    {
+      "coreano": "아무리 바쁘더라도 건강을 챙기세요.",
+      "romanizacion": "amuri bappeudeorado geongangeul chaenggiseyo",
+      "traduccion": "No importa cuán ocupado esté, cuide su salud."
+    },
+    {
+      "coreano": "힘들더라도 끝까지 해 보세요.",
+      "romanizacion": "himdeuldeorado kkeutkkaji hae boseyo",
+      "traduccion": "Aunque sea duro, inténtelo hasta el final."
+    }
+  ],
+  "etimologia": "Combina -더 (recuerdo/hipótesis) con 라도 (aunque), reforzando la concesión.",
+  "comparacionZh": "El chino usa 即使 (jíshǐ) para la concesión fuerte. El coreano usa -더라도, que no cambia el resultado aunque la condición se cumpla."
+}

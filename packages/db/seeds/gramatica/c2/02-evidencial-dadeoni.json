@@ -3,7 +3,7 @@
   "nombre": "Evidencial compuesto: -라고 한다더니",
   "cefrLevel": "C2",
   "formula": "cita + evidencial encadenados: -라고 한다더니, -라고들 한다, -다고 하던데",
-  "orden": 2,
+  "orden": 1,
   "ejemplos": [
     {
       "coreano": "그가 유명하다고 한다더니 정말 유명하네요.",

@@ -178,7 +178,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Un patrimonio que se cuenta",
-            "texto": "문화유산은 오래된 물건만을 뜻하지 않습니다. 그것은 한 공동체가 시간을 견디며 쌓아 온 이야기입니다. 이 지역의 옛 길은 사람과 물자가 오가던 통로였으며, 지금도 마을의 정체성을 보여 줍니다. 기록이 남아 있으므로 우리는 그 길이 언제 만들어졌는지 알 수 있습니다. 그러나 기록만으로는 충분하지 않습니다. 어른들이 들려주는 이야기와 노래도 중요한 자료입니다. 지역 주민은 이 이야기를 다음 세대에 전하고자 노력하고 있습니다. 축제를 열고, 아이들에게 옛 노래를 가르칩니다. 문화를 보존한다는 것은 과거를 그대로 두는 일이 아닙니다. 오늘의 삶 속에서 그 의미를 다시 발견하는 일입니다. 젊은 세대도 이 이야기에 관심을 보입니다. 그들은 사진과 영상으로 기록을 남깁니다. 할머니의 노래를 휴대폰으로 녹음해 인터넷에 올리기도 합니다. 새로운 방식이지만 내용은 오래된 것입니다. 기록은 이렇게 형태를 바꾸며 이어집니다. 중요한 것은 다음 세대가 그 의미를 이해하는 일입니다. 문화는 박물관 안에만 있지 않습니다. 사람들의 대화와 기억 속에서 계속 살아 있습니다.",
+            "texto": "문화유산은 오래된 물건만을 뜻하지 않습니다. 그것은 한 공동체가 시간을 견디며 쌓아 온 이야기입니다. 이 지역의 옛 길은 사람과 물자가 오가는 통로였으며, 지금도 마을의 정체성을 보여 줍니다. 기록이 남아 있으므로 우리는 그 길이 만들어진 때를 알 수 있습니다. 그러나 기록만으로는 충분하지 않습니다. 어른들이 들려주는 이야기와 노래도 중요한 자료입니다. 지역 주민은 이 이야기를 다음 세대에 전하고자 노력하고 있습니다. 축제를 열고, 아이들에게 옛 노래를 가르칩니다. 문화를 보존한다는 것은 과거를 그대로 두는 일이 아닙니다. 오늘의 삶 속에서 그 의미를 다시 발견하는 일입니다. 젊은 세대도 이 이야기에 관심을 보입니다. 그들은 사진과 영상으로 기록을 남깁니다. 할머니의 노래를 휴대폰으로 녹음해 인터넷에 올리기도 합니다. 새로운 방식이지만 내용은 오래된 것입니다. 기록은 이렇게 형태를 바꾸며 이어집니다. 중요한 것은 다음 세대가 그 의미를 이해하는 일입니다. 문화는 박물관 안에만 있지 않습니다. 사람들의 대화와 기억 속에서 계속 살아 있습니다.",
             "traduccion": "El patrimonio cultural no significa solo objetos antiguos. Es la historia que una comunidad ha acumulado resistiendo el paso del tiempo. El antiguo camino de esta región fue una vía por la que circulaban personas y mercancías, y todavía hoy muestra la identidad del pueblo. Como quedan registros, podemos saber cuándo se construyó ese camino. Sin embargo, los registros no bastan. Las historias y canciones que cuentan los mayores también son materiales importantes. Los vecinos se esfuerzan por transmitir estas historias a la próxima generación. Organizan festivales y enseñan las canciones antiguas a los niños. Conservar la cultura no es dejar el pasado intacto, sino volver a descubrir su sentido en la vida de hoy. La generación joven también muestra interés en esta historia. Deja registros con fotos y videos. Incluso graba con el móvil la canción de la abuela y la sube a internet. El método es nuevo, pero el contenido es antiguo. Los registros continúan así, cambiando de forma. Lo importante es que la próxima generación entienda su significado. La cultura no está solo dentro de un museo: sigue viva en las conversaciones y la memoria de la gente.",
             "preguntas": [
               {
@@ -627,10 +627,301 @@
       ]
     },
     {
+      "slug": "c1-cultura-3-segun-lo-investigado",
+      "titulo": "Según lo investigado",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-formal-neun-ba",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "조사한 바에 따르면 이 건물은 십구 세기에 지어졌습니다.",
+            "romanizacion": "josahan bae ttareumyeon i geonmureun sipgu segie jieojyeotseumnida",
+            "traduccion": "Según lo que se investigó, este edificio se construyó en el siglo diecinueve.",
+            "nota": "Registro escrito y formal, propio de informes. -는 바 nominaliza el hecho.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "앞서 발표한 바와 같이 복원 공사는 다음 달에 시작됩니다.",
+            "romanizacion": "apseo balpyohan bawa gachi bogwon gongsaneun daeum dare sijakdoemnida",
+            "traduccion": "Tal como se anunció antes, las obras de restauración comienzan el próximo mes.",
+            "nota": "바와 같이 equivale a tal como se dijo, se anunció o se comprobó.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "제가 아는 바와 다르게 기록이 더 많이 남아 있었습니다.",
+            "romanizacion": "jega aneun bawa dareuge girogi deo mani nama itseotseumnida",
+            "traduccion": "A diferencia de lo que yo sabía, quedaban más registros.",
+            "nota": "바와 다르게 presenta un contraste con lo que se creía saber.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "전문가들이 지적한 바에 의하면 구조 보강이 시급합니다.",
+            "opciones": [
+              "Según lo que señalaron los expertos, el refuerzo estructural es urgente.",
+              "Los expertos dicen que la estructura está perfecta.",
+              "Nadie ha revisado la estructura."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "지적한 바에 의하면 cita lo dicho por los expertos."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "보고서에서 밝힌 바와 같이 예산은 한정되어 있습니다.",
+            "romanizacion": "bogoseo eseo balghin bawa gachi yesaneun hanjeongdoeeo itseumnida",
+            "opciones": [
+              "Tal como se indicó en el informe, el presupuesto es limitado.",
+              "El informe dice que el presupuesto es ilimitado.",
+              "El informe no menciona el presupuesto."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "밝힌 바와 같이 remite a lo ya expuesto en el informe."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "유산",
+                "romanizacion": "yusan",
+                "espanol": "patrimonio, herencia"
+              },
+              {
+                "id": "p2",
+                "coreano": "복원",
+                "romanizacion": "bogwon",
+                "espanol": "restauración"
+              },
+              {
+                "id": "p3",
+                "coreano": "기록",
+                "romanizacion": "girok",
+                "espanol": "registro, documento"
+              },
+              {
+                "id": "p4",
+                "coreano": "발표하다",
+                "romanizacion": "balpyohada",
+                "espanol": "anunciar, presentar"
+              }
+            ],
+            "explicacion": "Vocabulario del informe patrimonial que acompaña a la regla."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "조사한 ___ 따르면 이 건물은 오래되었습니다.",
+            "traduccion": "Según lo que se investigó, este edificio es antiguo.",
+            "respuesta": "바에",
+            "alternativas": ["바에"],
+            "explicacion": "La fórmula fija es 바에 따르면, con la partícula 에."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Según lo que se investigó, este edificio tiene valor histórico.",
+            "coreano": "조사한 바에 따르면 이 건물은 역사적 가치가 있습니다.",
+            "romanizacion": "josahan bae ttareumyeon i geonmureun yeoksajeok gachiga itseumnida",
+            "pista": "조사하다 + -(으)ㄴ 바에 따르면.",
+            "explicacion": "El hecho investigado se nominaliza con 바 y se cita con 에 따르면."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Formal: -는 바",
+            "reglaFormula": "verbo + -는 바 = el hecho que, según lo que (registro formal)",
+            "contexto": "En un comunicado oficial se remite a un anuncio anterior sobre las obras.",
+            "palabras": ["앞서", "발표한", "바와", "같이", "공사는", "다음", "달에", "시작됩니다."],
+            "oracionCorrecta": "앞서 발표한 바와 같이 공사는 다음 달에 시작됩니다.",
+            "explicacion": "발표한 바와 같이 remite a lo ya anunciado antes del comunicado."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "조사한 바가 따르면 이 건물은 오래되었습니다.",
+            "traduccion": "Según lo que se investigó, este edificio es antiguo.",
+            "reglaNombre": "Formal: -는 바",
+            "reglaFormula": "verbo + -는 바 = el hecho que, según lo que (registro formal)",
+            "correccion": "조사한 바에 따르면 이 건물은 오래되었습니다.",
+            "explicacion": "La fórmula fija lleva la partícula 에: 바에 따르면."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Informe sobre el mercado antiguo",
+            "texto": "이 보고서는 오래된 시장 건물의 복원 과정을 기록한 것입니다. 조사한 바에 따르면 이 건물은 십구 세기 말에 지어졌고, 지역 주민에게 중요한 장소였습니다. 앞서 발표한 바와 같이 구조는 대체로 튼튼하지만 지붕과 배수 시설은 보수가 필요합니다. 현장 조사에서 확인한 바에 의하면 바닥 일부가 물에 젖어 있었습니다. 전문가들이 지적한 바와 같이 이 문제를 미루면 비용이 더 커집니다. 다만 일부 상인은 복원을 반대하고 철거를 원했습니다. 의견이 갈렸으므로 시는 공청회를 열었습니다. 회의에서 밝힌 바와 같이 결정은 주민의 의견을 듣고 내릴 것입니다. 예산이 한정되어 있으므로 공사는 단계적으로 진행합니다. 첫 단계에서는 지붕을 고치고, 다음 단계에서 배수 시설을 정비합니다. 우리가 아는 바와 다르게 이 건물에는 오래된 기록이 많이 남아 있었습니다. 기록은 복원의 근거가 됩니다. 문화유산은 과거의 물건이 아니라 다음 세대와 나누어야 할 이야기입니다.",
+            "traduccion": "Este informe documenta el proceso de restauración del antiguo edificio del mercado. Según lo que se investigó, el edificio se construyó a finales del siglo diecinueve y fue un lugar importante para los vecinos. Tal como se anunció antes, la estructura es en general sólida, pero el techo y el drenaje necesitan reparación. Según lo que se confirmó en la inspección, una parte del suelo estaba mojada. Tal como señalaron los expertos, si se aplaza este problema el costo será mayor. Sin embargo, algunos comerciantes se opusieron a la restauración y querían la demolición. Como las opiniones estaban divididas, el ayuntamiento convocó una audiencia pública. Tal como se indicó en la reunión, la decisión se tomará después de escuchar a los vecinos. Como el presupuesto es limitado, la obra avanza por etapas. En la primera etapa se repara el techo y en la siguiente se ordena el drenaje. A diferencia de lo que sabíamos, en este edificio quedaban muchos registros antiguos. Los registros son la base de la restauración. El patrimonio cultural no es un objeto del pasado, sino una historia que hay que compartir con la próxima generación.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué necesita reparación según el informe?",
+                "opciones": ["El techo y el drenaje", "Solo la fachada", "Nada, está todo bien"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 지붕과 배수 시설은 보수가 필요합니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué se convocó una audiencia pública?",
+                "opciones": [
+                  "Porque las opiniones sobre la restauración estaban divididas",
+                  "Porque el edificio ya estaba demolido",
+                  "Porque no había presupuesto"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 의견이 갈렸으므로 시는 공청회를 열었습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué sorprendió al equipo respecto de lo que sabía?",
+                "opciones": [
+                  "Que quedaban muchos registros antiguos",
+                  "Que el edificio era nuevo",
+                  "Que no había ningún documento"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 우리가 아는 바와 다르게 이 건물에는 오래된 기록이 많이 남아 있었습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "조사한 바에 따르면 이 건물은 십구 세기에 지어졌습니다.",
+            "romanizacion": "josahan bae ttareumyeon i geonmureun sipgu segie jieojyeotseumnida",
+            "traduccion": "Según lo que se investigó, este edificio se construyó en el siglo diecinueve."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "앞서 발표한 바와 같이 복원 공사는 다음 달에 시작됩니다.",
+            "romanizacion": "apseo balpyohan bawa gachi bogwon gongsaneun daeum dare sijakdoemnida",
+            "traduccion": "Tal como se anunció antes, las obras de restauración comienzan el próximo mes."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Tal como se indicó en el informe, el presupuesto es limitado.",
+            "palabras": ["보고서에서", "밝힌", "바와", "같이", "예산은", "한정되어", "있습니다."],
+            "oracionCorrecta": "보고서에서 밝힌 바와 같이 예산은 한정되어 있습니다.",
+            "explicacion": "밝힌 바와 같이 remite a lo ya dicho en el informe."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba -는 바 y el vocabulario del informe patrimonial.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 전문가들이 지적한 바에 의하면 구조 보강이 시급합니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Según lo que señalaron los expertos, el refuerzo estructural es urgente.",
+                  "Los expertos dicen que la estructura está perfecta.",
+                  "Nadie ha revisado la estructura."
+                ],
+                "respuesta": "Según lo que señalaron los expertos, el refuerzo estructural es urgente.",
+                "explicacion": "바 cita el contenido de lo que dijeron los expertos."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 조사한 ___ 따르면 이 건물은 오래되었습니다.",
+                "tipo": "escribir",
+                "respuesta": "바에",
+                "explicacion": "La fórmula fija es 바에 따르면."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Tal como se anunció antes, las obras comienzan el próximo mes en coreano.",
+                "tipo": "escribir",
+                "respuesta": "앞서 발표한 바와 같이 공사는 다음 달에 시작됩니다.",
+                "explicacion": "발표한 바와 같이 remite al anuncio anterior."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "조사한 바에 따르면 이 건물은 오래되었습니다.",
+                  "조사한 바가 따르면 이 건물은 오래되었습니다.",
+                  "조사한 바를 따르면 이 건물은 오래되었습니다."
+                ],
+                "respuesta": "조사한 바에 따르면 이 건물은 오래되었습니다.",
+                "explicacion": "La partícula de la fórmula es 에."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa restauración?",
+                "tipo": "elegir",
+                "opciones": ["복원", "유산", "기록"],
+                "respuesta": "복원",
+                "explicacion": "복원 es restauración; 유산 es patrimonio y 기록 es registro."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "cultura-y-patrimonio-prueba",
       "titulo": "Prueba de la unidad: Cultura y patrimonio",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -691,6 +982,13 @@
                 "tipo": "escribir",
                 "respuesta": "으므로",
                 "explicacion": "Causa formal con -(으)므로."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Completa: 조사한 ___ 따르면 이 건물은 오래되었습니다.",
+                "tipo": "escribir",
+                "respuesta": "바에",
+                "explicacion": "El informe cita el hecho con 바에 따르면."
               }
             ]
           }

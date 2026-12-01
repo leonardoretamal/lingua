@@ -1,0 +1,32 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "consumo-y-compras",
+  "lecciones": [
+    {
+      "slug": "consumo-y-compras-llamada",
+      "titulo": "Llamada: Consumo y compras",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "llamada",
+      "intencion": "fluidez",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Reclamación de compra",
+            "situacion": "Un asesor de la tienda te llama para resolver tu reclamación. Explica el problema, lo que ya intentaste y lo que esperas: cambio, reembolso o garantía, y habla del presupuesto.",
+            "apertura": {
+              "coreano": "고객님, 문의하신 교환 건으로 연락드렸어요.",
+              "romanizacion": "gogaengnim, munuihasin gyohwan geoneuro yeollakdeuryeosseoyo",
+              "traduccion": "Estimado cliente, lo llamo por el cambio que consultó."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

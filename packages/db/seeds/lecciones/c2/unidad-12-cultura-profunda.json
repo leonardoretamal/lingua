@@ -197,8 +197,8 @@
           "tipo": "lectura",
           "payload": {
             "titulo": "La petición que no pesa",
-            "texto": "회사에서 부탁을 잘하는 사람이 있다. 그는 절대 명령하지 않는다. 대신 이렇게 말한다. \"조심스럽게 말씀드리자면, 이 부분을 한 번 더 확인해 주시면 좋겠습니다.\" 같은 내용인데도 듣는 사람의 기분은 전혀 다르다.\n\n부탁의 기술은 세 가지다. 첫째, 상대의 시간을 존중한다. 둘째, 이유를 짧게 설명한다. 셋째, 선택의 여지를 남긴다. 이 세 가지가 갖춰지면 거절도 덜 어색해진다.\n\n반대로 명령처럼 들리는 부탁이 있다. \"이거 오늘까지 해 주세요\"는 부탁이 아니라 지시다. 물론 급한 상황에서는 지시가 필요하다. 그러나 모든 부탁을 지시로 하면 관계가 소모된다.\n\n문화에 따라 부탁의 방식도 다르다. 어떤 문화에서는 직접 말하는 것이 정직으로 여겨진다. 한국에서는 완곡한 표현이 배려로 읽히는 경우가 많다. 그래서 같은 문장이 다른 의미로 들릴 수 있다.\n\n한 외국인 동료는 처음에 한국식 부탁을 이해하지 못했다. \"혹시 괜찮으시다면\"이라는 말을 들으면, 정말 괜찮지 않아도 된다고 생각했다. 나중에 그것이 정중한 요청이라는 것을 배웠다.\n\n결국 부탁은 관계를 확인하는 일이다. 말의 형식은 상대를 향한 태도다. 부탁을 잘하는 사람은 일을 잘하는 사람이 아니라, 사람을 잘 대하는 사람이다.\n\n같은 부탁도 타이밍에 따라 다르게 들린다. 상대가 급할 때 길게 설명하면 부담이 된다. 짧게, 그러나 분명하게 말하는 것이 오히려 배려다.",
-            "traduccion": "En la empresa hay alguien que sabe pedir muy bien. Nunca da órdenes. En su lugar dice: \"Si me permite decirlo con cuidado, le agradecería que revisara una vez más esta parte\". El contenido es el mismo, pero la sensación de quien escucha es completamente distinta.\n\nLa técnica de pedir tiene tres elementos. Primero, respetar el tiempo del otro. Segundo, explicar el motivo en pocas palabras. Tercero, dejar un margen de elección. Cuando se cumplen los tres, incluso un rechazo resulta menos incómodo.\n\nA la inversa, hay peticiones que suenan a orden. \"Haga esto para hoy\" no es una petición, es una instrucción. Claro que en una urgencia hace falta dar instrucciones. Pero si toda petición se convierte en orden, la relación se desgasta.\n\nEl modo de pedir también cambia según la cultura. En algunas culturas, hablar directo se considera honestidad. En Corea, la expresión indirecta suele leerse como cuidado. Por eso una misma frase puede sonar distinta.\n\nUn colega extranjero no entendió al principio la forma coreana de pedir. Cuando oía \"si no le importa\", pensaba que realmente podía negarse. Después aprendió que era una petición cortés.\n\nAl final, pedir es confirmar la relación. La forma de la palabra es una actitud hacia el otro. Quien sabe pedir no es solo quien trabaja bien, sino quien trata bien a las personas.\n\nLa misma petición suena distinta según el momento. Si el otro tiene prisa, una explicación larga se vuelve una carga. Hablar breve, pero con claridad, es más bien un cuidado.",
+            "texto": "회사에서 부탁을 잘하는 사람이 있다. 그는 절대 명령하지 않는다. 늘 이렇게 말한다. \"조심스럽게 말씀드리자면, 이 부분을 한 번 더 확인해 주시면 좋겠습니다.\" 같은 내용이지만 듣는 사람의 기분은 전혀 다르다.\n\n부탁의 기술은 세 가지다. 첫째, 상대의 시간을 존중한다. 둘째, 이유를 짧게 설명한다. 셋째, 선택의 여지를 남긴다. 이 세 가지가 갖춰지면 거절도 덜 어색해진다.\n\n반대로 명령처럼 들리는 부탁이 있다. \"이거 오늘까지 해 주세요\"는 부탁이 아니라 지시다. 물론 급한 상황에서는 지시가 필요하다. 그러나 모든 부탁을 지시로 하면 관계가 소모된다.\n\n문화에 따라 부탁의 방식도 다르다. 어떤 문화에서는 직접 말하는 것이 정직으로 여겨진다. 한국에서는 완곡한 표현이 배려로 읽히는 경우가 많다. 그래서 같은 문장이 다른 의미로 들릴 수 있다.\n\n한 외국인 동료는 처음에 한국식 부탁을 이해하지 못했다. \"혹시 괜찮으시다면\"이라는 말을 들으면, 정말 괜찮지 않아도 된다고 생각했다. 나중에 그것이 정중한 요청이라는 것을 배웠다.\n\n결국 부탁은 관계를 확인하는 일이다. 말의 형식은 상대를 향한 태도다. 부탁을 잘하는 사람은 일을 잘하는 사람이 아니라, 사람을 잘 대하는 사람이다.\n\n같은 부탁도 타이밍에 따라 다르게 들린다. 상대가 급할 때 길게 설명하면 부담이 된다. 짧게, 그러나 분명하게 말하는 것이 오히려 배려다.",
+            "traduccion": "En la empresa hay alguien que sabe pedir muy bien. Nunca da órdenes. Siempre dice: \"Si me permite decirlo con cuidado, le agradecería que revisara una vez más esta parte\". El contenido es el mismo, pero la sensación de quien escucha es completamente distinta.\n\nLa técnica de pedir tiene tres elementos. Primero, respetar el tiempo del otro. Segundo, explicar el motivo en pocas palabras. Tercero, dejar un margen de elección. Cuando se cumplen los tres, incluso un rechazo resulta menos incómodo.\n\nA la inversa, hay peticiones que suenan a orden. \"Haga esto para hoy\" no es una petición, es una instrucción. Claro que en una urgencia hace falta dar instrucciones. Pero si toda petición se convierte en orden, la relación se desgasta.\n\nEl modo de pedir también cambia según la cultura. En algunas culturas, hablar directo se considera honestidad. En Corea, la expresión indirecta suele leerse como cuidado. Por eso una misma frase puede sonar distinta.\n\nUn colega extranjero no entendió al principio la forma coreana de pedir. Cuando oía \"si no le importa\", pensaba que realmente podía negarse. Después aprendió que era una petición cortés.\n\nAl final, pedir es confirmar la relación. La forma de la palabra es una actitud hacia el otro. Quien sabe pedir no es solo quien trabaja bien, sino quien trata bien a las personas.\n\nLa misma petición suena distinta según el momento. Si el otro tiene prisa, una explicación larga se vuelve una carga. Hablar breve, pero con claridad, es más bien un cuidado.",
             "preguntas": [
               {
                 "id": "r1",
@@ -489,13 +489,24 @@
           "orden": 11
         },
         {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "No nos queda otra que esperar.",
+            "coreano": "우리는 기다릴 따름이다.",
+            "romanizacion": "urineun gidaril ttareumida.",
+            "pista": "기다리다 + -(으)ㄹ 따름이다.",
+            "explicacion": "따름이다 presenta una única reacción posible y suena más culto que 뿐이다."
+          },
+          "orden": 12
+        },
+        {
           "tipo": "pronunciar",
           "payload": {
             "coreano": "한낱 소문일 뿐이라고 말하기에는 증거가 너무 많다.",
             "romanizacion": "hannat somunil ppunirago malhagieneun jeunggeoga neomu manta.",
             "traduccion": "Hay demasiadas pruebas para decir que no es más que un rumor."
           },
-          "orden": 12
+          "orden": 13
         },
         {
           "tipo": "dictado",
@@ -504,7 +515,7 @@
             "romanizacion": "i seonggwaneun kkeuchi anira sijagil ppunida.",
             "traduccion": "Este logro no es el final, sino solo el comienzo."
           },
-          "orden": 13
+          "orden": 14
         },
         {
           "tipo": "lectura",
@@ -548,7 +559,7 @@
               }
             ]
           },
-          "orden": 14
+          "orden": 15
         },
         {
           "tipo": "test-mixto",
@@ -613,7 +624,288 @@
               }
             ]
           },
-          "orden": 15
+          "orden": 16
+        }
+      ]
+    },
+    {
+      "slug": "c2-cultura-3-palabras-de-ceremonia",
+      "titulo": "Palabras para una ceremonia",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c2-discurso-ceremonial",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "여러분의 앞날에 행복이 가득하시길 기원합니다.",
+            "romanizacion": "yeoreobunui apnare haengbogi gadeukhasigil giwonhamnida.",
+            "traduccion": "Deseo que su futuro esté lleno de felicidad.",
+            "nota": "Fórmula de un discurso de felicitación, el 축사.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 자리를 빌려 감사의 말씀을 드립니다.",
+            "romanizacion": "i jarireul billyeo gamsaui malsseumeul deurimnida.",
+            "traduccion": "Aprovecho este momento para darles las gracias.",
+            "nota": "Apertura habitual en el 송사 y en los discursos de homenaje.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "삼가 고인의 명복을 빕니다.",
+            "romanizacion": "samga goinui myeongbogeul bimnida.",
+            "traduccion": "Expreso mis condolencias por el difunto.",
+            "nota": "Fórmula fija de un discurso fúnebre, el 추모사.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "오늘의 영광을 모든 분께 돌립니다.",
+            "romanizacion": "oneurui yeonggwangeul modeun bunke dollimnida.",
+            "opciones": [
+              "Dedico la gloria de hoy a todos ustedes.",
+              "Recibo la gloria de hoy para mí.",
+              "Renuncio a la gloria de hoy."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "돌리다 aqui significa atribuir un mérito a otras personas."
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "여러분의 노고에 깊이 감사드립니다.",
+            "romanizacion": "yeoreobunui nogoe gipi gamsadeurimnida.",
+            "opciones": [
+              "Les agradezco profundamente su esfuerzo.",
+              "Les pido disculpas por su esfuerzo.",
+              "No conozco su esfuerzo."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "노고 es el esfuerzo sostenido; 감사드립니다 es la forma cortés de agradecer."
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "축사",
+                "romanizacion": "chuksa",
+                "espanol": "discurso de felicitación"
+              },
+              {
+                "id": "p2",
+                "coreano": "송사",
+                "romanizacion": "songsa",
+                "espanol": "discurso de homenaje"
+              },
+              {
+                "id": "p3",
+                "coreano": "추모사",
+                "romanizacion": "chumosa",
+                "espanol": "discurso fúnebre"
+              },
+              {
+                "id": "p4",
+                "coreano": "명복",
+                "romanizacion": "myeongbok",
+                "espanol": "descanso del difunto"
+              }
+            ],
+            "explicacion": "Cada ceremonia tiene su género y su fórmula."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "삼가 고인의 ___을 빕니다.",
+            "traduccion": "Expreso mis condolencias por el difunto.",
+            "respuesta": "명복",
+            "explicacion": "La fórmula completa es 명복을 빕니다.",
+            "alternativas": ["명복"]
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Discurso ceremonial",
+            "reglaFormula": "fórmulas fijas con -시- y -ㅂ니다",
+            "contexto": "Abre un discurso de homenaje para agradecer el esfuerzo del equipo.",
+            "palabras": ["이", "자리를", "빌려", "감사의", "말씀을", "드립니다"],
+            "oracionCorrecta": "이 자리를 빌려 감사의 말씀을 드립니다.",
+            "explicacion": "La apertura reconoce al público y mantiene el registro solemne."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "여러분의 앞날에 행복이 가득하길 바란다.",
+            "traduccion": "Deseo que su futuro esté lleno de felicidad.",
+            "reglaNombre": "Discurso ceremonial",
+            "reglaFormula": "mantener -시- y -ㅂ니다 en el discurso público",
+            "correccion": "여러분의 앞날에 행복이 가득하시길 기원합니다.",
+            "explicacion": "Un discurso ceremonial mantiene -시- y -ㅂ니다; 바란다 es registro llano."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "Expreso mis condolencias por el difunto.",
+            "coreano": "삼가 고인의 명복을 빕니다.",
+            "romanizacion": "samga goinui myeongbogeul bimnida.",
+            "pista": "Fórmula fija del 추모사.",
+            "explicacion": "La fórmula no se parafrasea: se conserva completa."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "이 자리를 빌려 감사의 말씀을 드립니다.",
+            "romanizacion": "i jarireul billyeo gamsaui malsseumeul deurimnida.",
+            "traduccion": "Aprovecho este momento para darles las gracias."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "여러분의 앞날에 행복이 가득하시길 기원합니다.",
+            "romanizacion": "yeoreobunui apnare haengbogi gadeukhasigil giwonhamnida.",
+            "traduccion": "Deseo que su futuro esté lleno de felicidad."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "lectura",
+          "payload": {
+            "titulo": "El brindis de la jubilación",
+            "texto": "존경하는 선배님, 그리고 함께해 주신 여러분. 오늘 이 자리는 한 사람의 오랜 시간을 기억하기 위해 마련되었습니다. 이 자리를 빌려 감사의 말씀을 드립니다.\n\n선배님은 삼십 년 동안 이 회사의 가장 조용한 자리에서 일하였습니다. 화려한 발표보다는 매일의 기록을 남겼고, 어려운 순간에는 먼저 손을 내밀었습니다. 우리는 그 모습을 오래 기억할 것입니다.\n\n오늘의 영광은 한 사람의 것이 아닙니다. 함께 일한 동료들의 것이고, 때로는 실수를 견뎌 준 가족의 것이기도 합니다. 그래서 이 자리에서 가족께도 감사의 말씀을 전합니다.\n\n선배님, 앞날에 행복이 가득하시길 기원합니다. 새로운 아침이 조금은 느리게 시작되면 좋겠습니다. 그리고 언제든 이 문을 두드려 주십시오. 우리는 여전히 여기에 있겠습니다.",
+            "traduccion": "Estimado senior y todos los que nos acompañan. Este acto se preparó para recordar el largo tiempo de una persona. Aprovecho este momento para darles las gracias.\n\nDurante treinta años, el senior trabajó en el rincón más silencioso de esta empresa. Más que presentaciones brillantes, dejó registros diarios, y en los momentos difíciles extendió la mano primero. Recordaremos mucho tiempo esa actitud.\n\nLa gloria de hoy no es de una sola persona. Es de los colegas con quienes trabajó y, a veces, también de la familia que soportó sus errores. Por eso, en este acto también agradezco a la familia.\n\nSenior, deseo que su futuro esté lleno de felicidad. Ojalá las nuevas mañanas empiecen un poco más despacio. Y llame a esta puerta cuando quiera. Nosotros seguiremos aquí.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Para qué se preparó el acto?",
+                "opciones": [
+                  "Para recordar el largo tiempo de una persona",
+                  "Para anunciar un nuevo producto",
+                  "Para despedir a toda la empresa"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 한 사람의 오랜 시간을 기억하기 위해 마련되었습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cómo trabajó el senior según el texto?",
+                "opciones": [
+                  "En un lugar discreto, con registros diarios",
+                  "Siempre en presentaciones públicas",
+                  "Sin hablar con sus colegas"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 가장 조용한 자리에서 일하였습니다 y 매일의 기록을 남겼고."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué desea el hablante para el senior?",
+                "opciones": [
+                  "Un futuro lleno de felicidad",
+                  "Que vuelva a trabajar mañana",
+                  "Que se mude de país"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 앞날에 행복이 가득하시길 기원합니다."
+              }
+            ]
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Repasa las fórmulas del discurso ceremonial.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué fórmula se usa para las condolencias?",
+                "tipo": "elegir",
+                "opciones": [
+                  "삼가 고인의 명복을 빕니다",
+                  "여러분의 앞날에 행복이 가득하시길 기원합니다",
+                  "이 자리를 빌려 감사의 말씀을 드립니다"
+                ],
+                "respuesta": "삼가 고인의 명복을 빕니다",
+                "explicacion": "Es la fórmula fija del discurso fúnebre."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 삼가 고인의 ___을 빕니다.",
+                "tipo": "escribir",
+                "respuesta": "명복",
+                "explicacion": "명복 es el descanso del difunto."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué registro mantiene un discurso ceremonial?",
+                "tipo": "elegir",
+                "opciones": ["-시- y -ㅂ니다", "반말", "해요체 sin honoríficos"],
+                "respuesta": "-시- y -ㅂ니다",
+                "explicacion": "El tono elevado exige honorífico y terminación formal."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Aprovecho este momento para darles las gracias.",
+                "tipo": "escribir",
+                "respuesta": "이 자리를 빌려 감사의 말씀을 드립니다.",
+                "explicacion": "Apertura habitual del homenaje."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué tipo de discurso es 축사?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Discurso de felicitación",
+                  "Discurso fúnebre",
+                  "Discurso de protesta"
+                ],
+                "respuesta": "Discurso de felicitación",
+                "explicacion": "축사 celebra un logro o un nuevo comienzo."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Deseo que su futuro esté lleno de felicidad.",
+                "tipo": "escribir",
+                "respuesta": "여러분의 앞날에 행복이 가득하시길 기원합니다.",
+                "explicacion": "La fórmula conserva -시- y 기원합니다."
+              }
+            ]
+          },
+          "orden": 14
         }
       ]
     },
@@ -621,7 +913,7 @@
       "slug": "cultura-profunda-prueba",
       "titulo": "Prueba de la unidad: Cultura profunda",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -687,6 +979,18 @@
                 "opciones": ["Mero, de poca importancia", "Enorme", "Sagrado"],
                 "respuesta": "Mero, de poca importancia",
                 "explicacion": "Añade desprecio o pequeñez."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué fórmula se usa para las condolencias?",
+                "tipo": "elegir",
+                "opciones": [
+                  "삼가 고인의 명복을 빕니다",
+                  "여러분의 앞날에 행복이 가득하시길 기원합니다",
+                  "이 자리를 빌려 감사의 말씀을 드립니다"
+                ],
+                "respuesta": "삼가 고인의 명복을 빕니다",
+                "explicacion": "Es la fórmula fija del discurso fúnebre."
               }
             ]
           }

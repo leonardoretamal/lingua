@@ -3,7 +3,7 @@
   "nombre": "Equivale a: -(으)ㄴ/는 셈이다",
   "cefrLevel": "C2",
   "formula": "verbo o adjetivo + -(으)ㄴ/는 셈이다 = equivale a, se puede decir que",
-  "orden": 23,
+  "orden": 25,
   "ejemplos": [
     {
       "coreano": "거의 다 온 셈이다.",
@@ -19,12 +19,18 @@
       "coreano": "그는 혼자 사는 셈이다.",
       "romanizacion": "geuneun honja saneun semida",
       "traduccion": "Él vive, en la práctica, solo."
+    },
+    {
+      "coreano": "그 결정은 사실상 포기한 격이다.",
+      "romanizacion": "geu gyeoljeongeun sasilsang pogihan gyeogida",
+      "traduccion": "Esa decisión equivale, en la práctica, a renunciar."
     }
   ],
   "excepciones": [
     "No afirma el hecho, sino que lo equipara.",
     "Con adjetivos se usa -(으)ㄴ 셈이다.",
-    "Frecuente para cerrar un razonamiento."
+    "Frecuente para cerrar un razonamiento.",
+    "-(으)ㄴ/는 격이다 es la variante más formal: equivale a, se puede considerar que."
   ],
   "comparacionEs": "Es el equivale a o se puede decir que del español.",
   "comparacionEn": "It amounts to, effectively: a reckoning rather than a fact.",

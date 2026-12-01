@@ -1,0 +1,50 @@
+{
+  "slug": "c1-enfasis-gineun",
+  "nombre": "Conceder y matizar: -기는 하다",
+  "cefrLevel": "C1",
+  "formula": "verbo o adjetivo + -기는 하다 = sí, pero... (concede algo)",
+  "orden": 29,
+  "ejemplos": [
+    {
+      "coreano": "맛있기는 해요.",
+      "romanizacion": "masitgineun haeyo",
+      "traduccion": "Sí, está rico (pero...)."
+    },
+    {
+      "coreano": "가기는 했는데 오래 못 있었어요.",
+      "romanizacion": "gagineun haenneunde orae mot isseosseoyo",
+      "traduccion": "Sí fui, pero no pude quedarme mucho."
+    },
+    {
+      "coreano": "예쁘기는 하지만 비싸요.",
+      "romanizacion": "yeppeugineun hajiman bissayo",
+      "traduccion": "Es linda, sí, pero es cara."
+    }
+  ],
+  "excepciones": [
+    "Reconoce algo antes de matizar o contradecir.",
+    "Suele ir seguido de 하지만 o -는데.",
+    "No es una afirmación plena, implica reserva."
+  ],
+  "comparacionEs": "Es el sí, pero... del español, concediendo con reservas.",
+  "comparacionEn": "It concedes a point before adding a caveat: it is true that, but.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "알기는 알아요.",
+      "romanizacion": "algineun arayo",
+      "traduccion": "Sí, lo sé (pero...)."
+    },
+    {
+      "coreano": "맛있기는 한데 조금 짜요.",
+      "romanizacion": "masitgineun hande jogeum jjayo",
+      "traduccion": "Sí está rico, pero está algo salado."
+    },
+    {
+      "coreano": "그는 착하기는 해요.",
+      "romanizacion": "geuneun chakhagineun haeyo",
+      "traduccion": "El sí es buena persona, con reservas."
+    }
+  ],
+  "etimologia": "-기는 nominaliza y enfatiza el verbo, y 하다 lo afirma de forma parcial.",
+  "comparacionZh": "El chino usa 是...但是 (shì...dànshì) para conceder y matizar. El coreano usa -기는 하다 con el mismo vaivén."
+}

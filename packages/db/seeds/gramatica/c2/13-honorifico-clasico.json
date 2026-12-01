@@ -3,7 +3,7 @@
   "nombre": "Honoríficos clásicos (reconocimiento)",
   "cefrLevel": "C2",
   "formula": "infijos -옵-, -삽-, -자옵- en cartas antiguas y oraciones",
-  "orden": 13,
+  "orden": 16,
   "ejemplos": [
     {
       "coreano": "하옵소서.",
@@ -19,12 +19,23 @@
       "coreano": "가시옵니까?",
       "romanizacion": "gasiomnikka",
       "traduccion": "¿Se va (su merced)?"
+    },
+    {
+      "coreano": "자네, 이리 오게.",
+      "romanizacion": "jane, iri oge",
+      "traduccion": "Ven aquí, joven (하게체, a un inferior cercano)."
+    },
+    {
+      "coreano": "이리 오시오.",
+      "romanizacion": "iri osio",
+      "traduccion": "Venga aquí (하오체, cortés y algo solemne)."
     }
   ],
   "excepciones": [
     "Se reconoce en textos históricos, oraciones y dramas de época.",
     "El coreano moderno usa -(으)시- con -ㅂ니다.",
-    "Marca humildad extrema ante un rey, deidad o anciano."
+    "Marca humildad extrema ante un rey, deidad o anciano.",
+    "하게체 se usa con un inferior cercano; 하오체 es cortés pero menos formal que 하십시오체."
   ],
   "comparacionEs": "Es como el vos y vuestra merced del español antiguo: se reconoce, no se usa.",
   "comparacionEn": "Classical humble infixes recognized in old letters, prayers and period dramas.",

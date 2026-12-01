@@ -515,7 +515,7 @@
           "tipo": "lectura",
           "payload": {
             "titulo": "El recibo en la hoja de aprobación",
-            "texto": "신입 사원이 첫 결재를 올렸다. 그런데 결재란에 서명 대신 영수증이 붙어 있었다. 선배가 웃으며 말했다. \"이건 결재가 아니라 결제예요.\" 신입 사원은 얼굴이 빨개졌다. 한 글자 차이였지만, 뜻은 전혀 달랐다.\n\n한국어에는 소리가 같거나 비슷한 말이 많다. 보장, 보상, 보증도 그렇다. 보장은 안전을 약속하는 일이고, 보상은 손해를 갚는 일이며, 보증은 책임을 보증하는 일이다. 계약서에서 이 셋을 바꿔 쓰면 큰 문제가 생긴다.\n\n지양과 지향도 자주 헷갈린다. 지양은 피해야 할 것을 피하는 일이고, 지향은 나아가야 할 방향을 향하는 일이다. \"편견을 지향한다\"고 쓰면 뜻이 반대가 된다.\n\n전문가들은 문맥을 먼저 보라고 조언한다. 소리만으로는 구별하기 어렵기 때문이다. 특히 계약, 의료, 행정 문서에서는 한 글자의 실수가 책임 문제로 이어질 수 있다.\n\n물론 일상에서는 실수가 웃음이 되기도 한다. 신입 사원은 그날 이후 결재와 결제를 헷갈리지 않는다. 값비싼 수업이었지만, 잊히지 않는 수업이었다. 선배는 그를 볼 때마다 조용히 웃는다.\n\n결국 언어는 맥락 속에서 살아 있다. 단어 하나를 고를 때, 그 단어가 놓일 자리를 먼저 상상해야 한다. 그것이 실수를 줄이는 가장 확실한 방법이다.",
+            "texto": "신입 사원이 첫 결재를 올렸다. 그런데 결재란에 서명 자리에 영수증이 붙어 있었다. 선배가 웃으며 말했다. \"이건 결재가 아니라 결제예요.\" 신입 사원은 얼굴이 빨개졌다. 한 글자 차이였지만, 뜻은 전혀 달랐다.\n\n한국어에는 소리가 같거나 비슷한 말이 많다. 보장, 보상, 보증도 그렇다. 보장은 안전을 약속하는 일이고, 보상은 손해를 갚는 일이며, 보증은 책임을 보증하는 일이다. 계약서에서 이 셋을 바꿔 쓰면 큰 문제가 생긴다.\n\n지양과 지향도 자주 헷갈린다. 지양은 피해야 할 것을 피하는 일이고, 지향은 나아가야 할 방향을 향하는 일이다. \"편견을 지향한다\"고 쓰면 뜻이 반대가 된다.\n\n전문가들은 문맥을 먼저 보라고 조언한다. 소리만으로는 구별하기 어렵기 때문이다. 특히 계약, 의료, 행정 문서에서는 한 글자의 실수가 책임 문제로 이어질 수 있다.\n\n물론 일상에서는 실수가 웃음이 되기도 한다. 신입 사원은 그날 이후 결재와 결제를 헷갈리지 않는다. 값비싼 수업이었지만, 잊히지 않는 수업이었다. 선배는 그를 볼 때마다 조용히 웃는다.\n\n결국 언어는 맥락 속에서 살아 있다. 단어 하나를 고를 때, 그 단어가 놓일 자리를 먼저 상상해야 한다. 그것이 실수를 줄이는 가장 확실한 방법이다.",
             "traduccion": "El nuevo empleado presentó su primera solicitud de aprobación. Pero en el campo de aprobación, en lugar de una firma, había un recibo pegado. El colega mayor dijo con una sonrisa: \"Esto no es 결재, es 결제\". Al novato se le puso la cara roja. Era una diferencia de una letra, pero el significado era completamente distinto.\n\nEn coreano hay muchas palabras que suenan igual o parecido. 보장, 보상 y 보증 son un ejemplo. 보장 es prometer seguridad; 보상 es reparar un daño, y 보증 es avalar una responsabilidad. Si se intercambian en un contrato, surge un problema serio.\n\n지양 y 지향 también se confunden a menudo. 지양 es evitar lo que debe evitarse; 지향 es orientarse hacia una dirección. Si alguien escribe \"지향한다\" donde corresponde \"지양한다\", el sentido se invierte.\n\nLos expertos aconsejan mirar primero el contexto. Solo con el sonido es difícil distinguirlos. En documentos contractuales, médicos o administrativos, un error de una letra puede convertirse en un problema de responsabilidad.\n\nClaro que en la vida diaria el error también puede volverse una risa. Desde ese día, el novato no vuelve a confundir 결재 con 결제. Fue una lección costosa, pero inolvidable. El colega mayor sonríe en silencio cada vez que lo ve.\n\nAl final, el lenguaje vive en el contexto. Al elegir una palabra, hay que imaginar primero el lugar donde va a colocarse. Esa es la manera más segura de reducir errores.",
             "preguntas": [
               {
@@ -527,7 +527,7 @@
                   "No entregó nada"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 결재란에 서명 대신 영수증이 붙어 있었다."
+                "explicacion": "Dice 결재란에 서명 자리에 영수증이 붙어 있었다."
               },
               {
                 "id": "r2",
@@ -620,10 +620,297 @@
       ]
     },
     {
+      "slug": "c2-medios-3-a-medias",
+      "titulo": "Informar a medias",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c2-actitud-a-medias",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 기사는 사실을 확인하는 둥 마는 둥 했다.",
+            "romanizacion": "geu gisaneun sasireul hwagin-haneun dung maneun dung haetda.",
+            "traduccion": "La nota hizo como que verificaba los hechos, pero no los verificó.",
+            "nota": "-는 둥 마는 둥 presenta una acción hecha solo en apariencia.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "회의에서 그는 듣는 둥 마는 둥 고개만 끄덕였다.",
+            "romanizacion": "hoe-uieseo geuneun deutneun dung maneun dung gogaeman kkeudeongnyeotda.",
+            "traduccion": "En la reunión asintió, como si escuchara sin escuchar de verdad.",
+            "nota": "Se repite el mismo verbo: 듣는 둥 마는 둥.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "보도는 책임을 지는 둥 마는 둥 해서 신뢰를 잃었다.",
+            "romanizacion": "bodoneun chaegimeul jineun dung maneun dung haeseo sinnoereul ireotda.",
+            "traduccion": "La cobertura fingió asumir su responsabilidad y perdió la confianza.",
+            "nota": "Carga crítica: no se hizo lo que se aparentaba.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "밥을 먹는 둥 마는 둥 하고 다시 일어섰다.",
+            "opciones": [
+              "Comió a medias y se levantó otra vez.",
+              "Terminó toda la comida.",
+              "No se levantó de la mesa."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "La acción se hizo solo a medias.",
+            "romanizacion": "babeul meongneun dung maneun dung hago dasi ireoseotda."
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "그는 대답하는 둥 마는 둥 하며 자리를 떴다.",
+            "opciones": [
+              "Respondió a medias y se marchó.",
+              "Respondió con detalle y se quedó.",
+              "Nunca dijo una palabra."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "La expresión señala una respuesta sin compromiso.",
+            "romanizacion": "geuneun daedaphaneun dung maneun dung hamyeo jarireul tteotda."
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "보도",
+                "romanizacion": "bodo",
+                "espanol": "reportaje"
+              },
+              {
+                "id": "p2",
+                "coreano": "책임",
+                "romanizacion": "chaegim",
+                "espanol": "responsabilidad"
+              },
+              {
+                "id": "p3",
+                "coreano": "확인",
+                "romanizacion": "hwagin",
+                "espanol": "verificación"
+              },
+              {
+                "id": "p4",
+                "coreano": "신뢰",
+                "romanizacion": "sinnoe",
+                "espanol": "confianza"
+              },
+              {
+                "id": "p5",
+                "coreano": "출처",
+                "romanizacion": "chulcheo",
+                "espanol": "fuente"
+              }
+            ],
+            "explicacion": "Vocabulario del trabajo periodístico y de su ética."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "사실을 확인하는 둥 ___ 둥 했다.",
+            "traduccion": "Hizo como que verificaba los hechos.",
+            "respuesta": "마는",
+            "explicacion": "La forma se cierra con 마는: -는 둥 마는 둥.",
+            "alternativas": ["마는"]
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "A medias: -는 둥 마는 둥",
+            "reglaFormula": "verbo + -는 둥 마는 둥 (하다)",
+            "contexto": "Escribe: la nota hizo como que verificaba los hechos.",
+            "palabras": ["그", "기사는", "사실을", "확인하는", "둥", "마는", "둥", "했다"],
+            "oracionCorrecta": "그 기사는 사실을 확인하는 둥 마는 둥 했다.",
+            "explicacion": "El verbo se repite entre 둥 y 마는 둥."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "그는 대답하는 둥 마는 했다.",
+            "traduccion": "Respondió a medias.",
+            "reglaNombre": "A medias: -는 둥 마는 둥",
+            "reglaFormula": "-는 둥 마는 둥, con 둥 repetido",
+            "correccion": "그는 대답하는 둥 마는 둥 했다.",
+            "explicacion": "La expresión repite 둥: -는 둥 마는 둥."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "La cobertura fingió asumir su responsabilidad y perdió la confianza.",
+            "coreano": "보도는 책임을 지는 둥 마는 둥 해서 신뢰를 잃었다.",
+            "romanizacion": "bodoneun chaegimeul jineun dung maneun dung haeseo sinnoereul ireotda.",
+            "pista": "책임을 지다 + -는 둥 마는 둥 하다.",
+            "explicacion": "La apariencia de responsabilidad no sostiene la confianza."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "회의에서 그는 듣는 둥 마는 둥 고개만 끄덕였다.",
+            "romanizacion": "hoe-uieseo geuneun deutneun dung maneun dung gogaeman kkeudeongnyeotda.",
+            "traduccion": "En la reunión asintió, como si escuchara sin escuchar de verdad."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "확인하지 않은 보도는 신뢰를 잃기 쉽다.",
+            "romanizacion": "hwaginhaji aneun bodoneun sinnoereul ilgi swipda.",
+            "traduccion": "Una cobertura sin verificar pierde la confianza con facilidad."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "lectura",
+          "payload": {
+            "titulo": "El informe a medias",
+            "texto": "한 신문사에서 지역 축제를 다루는 기사가 나갔다. 기자는 현장에 한 번 들렀고, 주최 측의 보도자료를 거의 그대로 옮겼다. 취재는 반나절이면 끝났다. 편집국은 마감이 급하다는 이유로 그대로 실었다.\n\n기사는 화려했다. 참가자 수와 프로그램이 자세하게 소개되었고, 사진도 많았다. 그러나 현장에 있던 사람들은 다른 이야기를 했다. 준비가 부족해서 행사가 한 시간 늦게 시작되었고, 안내 표지판도 없었다. 기사에는 그런 내용이 없었다. 기자는 확인하는 둥 마는 둥 했고, 주최 측의 말만 옮겼다.\n\n일주일 뒤, 독자들의 항의가 이어졌다. 신문사는 정정 기사를 내고 사과했다. 편집장은 회의에서 말했다. 보도자료는 출발점이지 결론이 아니라고. 취재를 아끼면 신뢰를 잃는다고.\n\n그 뒤로 신문사는 현장 확인 절차를 만들었다. 짧은 기사라도 두 곳 이상의 출처를 확인하기로 했다. 일은 조금 느려졌지만, 정정 기사는 줄었다. 독자는 완벽한 기사보다 정직한 기사를 원한다.",
+            "traduccion": "En un periódico salió una nota sobre un festival local. El periodista pasó una vez por el lugar y copió casi tal cual el comunicado de los organizadores. La cobertura se terminó en medio día. La mesa de edición la publicó igual, porque el cierre estaba encima.\n\nLa nota era vistosa. Presentaba con detalle el número de asistentes y el programa, y tenía muchas fotos. Sin embargo, quienes estuvieron allí contaban otra cosa. El evento empezó una hora tarde por falta de preparación y no había letreros de orientación. Nada de eso aparecía. El periodista hizo como que verificaba y solo repitió lo que decían los organizadores.\n\nUna semana después llegaron las quejas de los lectores. El periódico publicó una corrección y pidió disculpas. El editor dijo en la reunión que un comunicado es un punto de partida, no una conclusión. Que ahorrar reporteo hace perder confianza.\n\nDesde entonces el periódico creó un procedimiento de verificación en el lugar. Decidió confirmar cada nota, aunque fuera breve, con dos fuentes o más. El trabajo se volvió un poco más lento, pero las correcciones disminuyeron. El lector prefiere una nota honesta a una nota perfecta.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo hizo el periodista la cobertura?",
+                "opciones": [
+                  "Copió casi tal cual el comunicado",
+                  "Entrevistó a veinte asistentes",
+                  "No asistió al festival"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 보도자료를 거의 그대로 옮겼다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué faltaba en la nota?",
+                "opciones": [
+                  "El retraso y la falta de letreros",
+                  "El número de asistentes",
+                  "Las fotos del evento"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 행사가 한 시간 늦게 시작되었고, 안내 표지판도 없었다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué decidió el periódico después?",
+                "opciones": [
+                  "Confirmar cada nota con dos fuentes o más",
+                  "Dejar de cubrir festivales",
+                  "Publicar solo comunicados"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 두 곳 이상의 출처를 확인하기로 했다."
+              }
+            ]
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Repasa -는 둥 마는 둥 y el vocabulario de la verificación.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 확인하는 둥 마는 둥 했다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hizo como que verificaba",
+                  "Verificó dos veces",
+                  "No tenía nada que verificar"
+                ],
+                "respuesta": "Hizo como que verificaba",
+                "explicacion": "La acción se hizo solo en apariencia."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 사실을 확인하는 둥 ___ 둥 했다.",
+                "tipo": "escribir",
+                "respuesta": "마는",
+                "explicacion": "La forma es -는 둥 마는 둥."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 출처?",
+                "tipo": "elegir",
+                "opciones": ["Fuente", "Puerta", "Salida"],
+                "respuesta": "Fuente",
+                "explicacion": "출처 es el origen de la información."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: La cobertura fingió asumir su responsabilidad.",
+                "tipo": "escribir",
+                "respuesta": "보도는 책임을 지는 둥 마는 둥 했다.",
+                "explicacion": "El verbo 지다 se repite en la estructura."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué matiz tiene -는 둥 마는 둥?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Una crítica a la acción sin compromiso",
+                  "Un elogio del esfuerzo",
+                  "Una orden de repetir"
+                ],
+                "respuesta": "Una crítica a la acción sin compromiso",
+                "explicacion": "Señala que algo se hizo a medias."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Asintió como si escuchara sin escuchar de verdad.",
+                "tipo": "escribir",
+                "respuesta": "듣는 둥 마는 둥 고개만 끄덕였다.",
+                "explicacion": "El verbo 듣다 se repite entre 둥 y 마는 둥."
+              }
+            ]
+          },
+          "orden": 14
+        }
+      ]
+    },
+    {
       "slug": "medios-y-comunicacion-prueba",
       "titulo": "Prueba de la unidad: Medios y comunicación",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,
@@ -697,6 +984,14 @@
                 "opciones": ["Capta rápido el ambiente", "Ve mal de lejos", "Habla despacio"],
                 "respuesta": "Capta rápido el ambiente",
                 "explicacion": "Recicla 눈치 de la lección anterior."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Qué significa -는 둥 마는 둥?",
+                "tipo": "elegir",
+                "opciones": ["Hacer algo a medias", "Hacerlo dos veces", "No hacer nada"],
+                "respuesta": "Hacer algo a medias",
+                "explicacion": "Señala una acción hecha solo en apariencia."
               }
             ]
           }

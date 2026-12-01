@@ -1,0 +1,32 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "experiencias",
+  "lecciones": [
+    {
+      "slug": "experiencias-chat",
+      "titulo": "Chat: Experiencias",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "chat",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Experiencias",
+            "situacion": "Cuentas a una amiga un viaje reciente. Recomienda lo que vale la pena, cuenta lo que decían y compara con la realidad.",
+            "apertura": {
+              "coreano": "지난주에 여행 다녀왔어요.",
+              "romanizacion": "jinanjue yeohaeng danyeowasseoyo",
+              "traduccion": "La semana pasada fui de viaje."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    }
+  ]
+}

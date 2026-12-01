@@ -1,0 +1,32 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "sociedad-y-medio-ambiente",
+  "lecciones": [
+    {
+      "slug": "sociedad-y-medio-ambiente-llamada",
+      "titulo": "Llamada: Sociedad y medio ambiente",
+      "dificultad": 4,
+      "orden": 5,
+      "tipo": "llamada",
+      "intencion": "fluidez",
+      "duracionMinutos": 5,
+      "ejercicios": [
+        {
+          "tipo": "llamada",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Medio ambiente en la comunidad",
+            "situacion": "El encargado del barrio te llama para organizar una jornada de limpieza. Explica qué problemas hay, pregunta cómo participar y acuerda una fecha.",
+            "apertura": {
+              "coreano": "안녕하세요, 다음 달 환경 행사 때문에 연락드렸어요.",
+              "romanizacion": "annyeonghaseyo, daeum dal hwangyeong haengsa ttaemune yeollakdeuryeosseoyo",
+              "traduccion": "Hola, lo llamo por el evento ambiental del mes que viene."
+            },
+            "minimoIntercambios": 4
+          }
+        }
+      ]
+    }
+  ]
+}

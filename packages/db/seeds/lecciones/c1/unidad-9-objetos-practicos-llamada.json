@@ -6,7 +6,7 @@
       "slug": "objetos-practicos-llamada",
       "titulo": "Llamada: La feria del mediodía",
       "dificultad": 5,
-      "orden": 4,
+      "orden": 5,
       "tipo": "llamada",
       "intencion": "fluidez",
       "duracionMinutos": 5,
@@ -19,8 +19,8 @@
             "tema": "Organizar una visita a una feria de objetos hechos a mano",
             "situacion": "Una amiga te llama para invitarte a una feria. Quiere saber a qué hora conviene llegar y qué llevar.",
             "apertura": {
-              "coreano": "토요일에 장터가 열리는데 점심 무렵이 가장 붐빈다고 해. 같이 갈래?",
-              "romanizacion": "toyoire jangteoga yeollineunde jeomsim muryeobi gajang bumbindago hae. gachi gallae?",
+              "coreano": "토요일에 장터가 열리는데 점심 무렵이 가장 붐빈다고 해. 같이 갈까?",
+              "romanizacion": "toyoire jangteoga yeollineunde jeomsim muryeobi gajang bumbindago hae. gachi galkka?",
               "traduccion": "El sábado hay una feria y dicen que alrededor del mediodía es cuando más llena está. ¿Vamos juntos?"
             },
             "minimoIntercambios": 4

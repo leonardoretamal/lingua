@@ -9,7 +9,7 @@
       "orden": 1,
       "tipo": "prueba-nivel",
       "intencion": "prueba",
-      "duracionMinutos": 6,
+      "duracionMinutos": 7,
       "reglaSlug": "b1-compromiso-eul-tenikka",
       "ejercicios": [
         {
@@ -225,6 +225,122 @@
             "reglaFormula": "verbo o adjetivo + -(으)ㄹ 테니까 = yo me encargo, así que",
             "correccion": "제가 준비할 테니까 걱정하지 마세요.",
             "explicacion": "La forma correcta es 테니까, no 테니가."
+          }
+        },
+        {
+          "orden": 8,
+          "formality": "formal",
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Bloque 5: contadores de duración, el contador 그루, los ordinales y la forma -기는.",
+            "preguntas": [
+              {
+                "id": "b5q1",
+                "enunciado": "Completa en coreano: 부산까지 두 ___ 걸려요",
+                "tipo": "escribir",
+                "respuesta": "시간",
+                "explicacion": "Las horas usan número nativo: 두 시간."
+              },
+              {
+                "id": "b5q2",
+                "enunciado": "Completa en coreano: 한국에서 삼 ___ 살았어요",
+                "tipo": "escribir",
+                "respuesta": "개월",
+                "explicacion": "개월 toma número sino-coreano: 삼 개월."
+              },
+              {
+                "id": "b5q3",
+                "enunciado": "¿Qué significa 마당에 나무를 한 그루 심었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Planté un árbol en el patio.",
+                  "Planté dos árboles en el patio.",
+                  "Corté un árbol del patio."
+                ],
+                "respuesta": "Planté un árbol en el patio.",
+                "explicacion": "그루 es el contador de árboles: 한 그루."
+              },
+              {
+                "id": "b5q4",
+                "enunciado": "¿Qué significa 첫째, 매일 물을 한 잔 마셔요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Primero, tomo un vaso de agua todos los días.",
+                  "Por último, tomo un vaso de agua.",
+                  "Nunca tomo agua."
+                ],
+                "respuesta": "Primero, tomo un vaso de agua todos los días.",
+                "explicacion": "첫째 ordena el primer paso de una lista."
+              },
+              {
+                "id": "b5q5",
+                "enunciado": "¿Qué matiz agrega -기는 en 요리하기는 쉬워요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Contrasta: cocinar sí es fácil, a diferencia de otra cosa.",
+                  "Indica que cocinar es imposible.",
+                  "Indica pasado."
+                ],
+                "respuesta": "Contrasta: cocinar sí es fácil, a diferencia de otra cosa.",
+                "explicacion": "-기는 marca el tema y contrasta; -기가 solo marca el sujeto."
+              }
+            ]
+          }
+        },
+        {
+          "orden": 9,
+          "formality": "formal",
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Bloque 6: unidades 1, 6, 7, 8 y 11. Elige o escribe la respuesta correcta.",
+            "preguntas": [
+              {
+                "id": "b6q1",
+                "enunciado": "¿Qué significa 저는 의사가 아니에요?",
+                "tipo": "elegir",
+                "opciones": ["No soy médico.", "Soy médico.", "Trabajo en un hospital."],
+                "respuesta": "No soy médico.",
+                "explicacion": "Unidad 1: 이/가 아니다 niega el sustantivo."
+              },
+              {
+                "id": "b6q2",
+                "enunciado": "Completa en coreano: 커피 ___ 차를 주세요",
+                "tipo": "escribir",
+                "respuesta": "말고",
+                "explicacion": "Unidad 6: 말고 excluye la primera opción."
+              },
+              {
+                "id": "b6q3",
+                "enunciado": "¿Qué significa 어제 본 영화가 재미있었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La película que vi ayer fue divertida.",
+                  "La película de ayer no era divertida.",
+                  "Ayer no vi ninguna película."
+                ],
+                "respuesta": "La película que vi ayer fue divertida.",
+                "explicacion": "Unidad 7: -(으)ㄴ describe con una acción pasada."
+              },
+              {
+                "id": "b6q4",
+                "enunciado": "Completa en coreano: 도서관에서 큰 소리로 말하___ 안 돼요",
+                "tipo": "escribir",
+                "respuesta": "면",
+                "explicacion": "Unidad 8: -(으)면 안 되다 prohíbe una acción."
+              },
+              {
+                "id": "b6q5",
+                "enunciado": "¿Qué significa 가족이 보고 싶기 때문에 자주 전화해요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como extraño a mi familia, llamo a menudo.",
+                  "Llamo a mi familia para no extrañarla.",
+                  "No llamo a mi familia."
+                ],
+                "respuesta": "Como extraño a mi familia, llamo a menudo.",
+                "explicacion": "Unidad 11: -기 때문에 presenta la causa."
+              }
+            ]
           }
         }
       ]

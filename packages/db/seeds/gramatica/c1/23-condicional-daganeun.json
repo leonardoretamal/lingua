@@ -1,0 +1,51 @@
+{
+  "slug": "c1-condicional-daganeun",
+  "nombre": "Si sigues así: -다가는",
+  "cefrLevel": "C1",
+  "formula": "verbo + -다가는 = si sigue haciendo esto, va a terminar mal",
+  "orden": 23,
+  "ejemplos": [
+    {
+      "coreano": "그렇게 계속 먹다가는 건강을 해칠 거예요.",
+      "romanizacion": "geureoke gyesok meokdaganeun geongangeul haechil geoyeyo",
+      "traduccion": "Si sigues comiendo así, vas a dañar tu salud."
+    },
+    {
+      "coreano": "준비하지 않고 그렇게 일하다가는 실수가 생깁니다.",
+      "romanizacion": "junbihaji anko geureoke ildaganeun silsuga saenggimnida",
+      "traduccion": "Si sigues trabajando así sin prepararte, van a aparecer errores."
+    },
+    {
+      "coreano": "그 말을 계속 쓰다가는 오해를 받을 수 있습니다.",
+      "romanizacion": "geu mareul gyesok sseudaganeun ohaereul badeul su itseumnida",
+      "traduccion": "Si sigues usando esa palabra, pueden malinterpretarte."
+    }
+  ],
+  "excepciones": [
+    "La consecuencia es negativa: advierte de un resultado que conviene evitar.",
+    "El verbo va en forma de diccionario antes de -다가는: 먹다 → 먹다가는.",
+    "Con hecho ya ocurrido se usa -았/었다가는: 늦었다가는 혼났을 거예요.",
+    "No se usa para consecuencias buenas ni para una condición neutra."
+  ],
+  "comparacionEs": "Es el si sigues así, al final va a pasar algo malo del español.",
+  "comparacionEn": "It warns that continuing an action will lead to a bad result.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "신조어를 확인하지 않고 쓰다가는 세대 차이를 느낄 수 있습니다.",
+      "romanizacion": "sinjoreul hwagin haji anko sseudaganeun sedae chaireul neukkil su itseumnida",
+      "traduccion": "Si usas neologismos sin verificar, puedes sentir la brecha generacional."
+    },
+    {
+      "coreano": "그렇게 미루다가는 기회를 놓칠 거예요.",
+      "romanizacion": "geureoke mirudaganeun gihoereul nochil geoyeyo",
+      "traduccion": "Si sigues aplazándolo, vas a perder la oportunidad."
+    },
+    {
+      "coreano": "자료를 확인하지 않다가는 큰 실수를 하게 됩니다.",
+      "romanizacion": "jaryoreul hwagin haji anatdaganeun keun silsureul hage doemnida",
+      "traduccion": "Si no revisas los datos, terminarás cometiendo un error grande."
+    }
+  ],
+  "etimologia": "Proviene de -다가, que marca una acción que se interrumpe, más el sentido condicional de la misma terminación.",
+  "comparacionZh": "El chino usa 再...就... (zài...jiù...) para la advertencia. El coreano usa -다가는 con una consecuencia negativa."
+}

@@ -191,8 +191,8 @@ comprobar(
 )
 
 comprobar(
-  TIMEOUTS_PROVEEDORES_CONVERSACION.nvidia === 8000,
-  'la conversación da 8 segundos a NVIDIA, el proveedor que responde primero',
+  TIMEOUTS_PROVEEDORES_CONVERSACION.nvidia === 12000,
+  'la conversación da 12 segundos a NVIDIA, el proveedor que responde primero',
 )
 
 if (fallos > 0) {

@@ -562,6 +562,18 @@
                 "tipo": "escribir",
                 "respuesta": "저녁을 만들기 위해서 재료를 사요.",
                 "explicacion": "Reciclaje de -기 위해서."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué matiz agrega -기는 en 요리하기는 쉬워요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Contrasta: cocinar sí es fácil, a diferencia de otra cosa.",
+                  "Indica que cocinar es imposible.",
+                  "Indica pasado."
+                ],
+                "respuesta": "Contrasta: cocinar sí es fácil, a diferencia de otra cosa.",
+                "explicacion": "La forma -기는 marca el tema y contrasta con otra acción; -기가 solo marca el sujeto."
               }
             ]
           }

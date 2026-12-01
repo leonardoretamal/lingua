@@ -1,0 +1,53 @@
+{
+  "slug": "c1-inclusion-gikkaji",
+  "nombre": "Incluso llegar a: -기까지 하다",
+  "cefrLevel": "C1",
+  "formula": "verbo + -기까지 하다 = incluso llegar a hacer, hasta el punto de",
+  "orden": 2,
+  "ejemplos": [
+    {
+      "coreano": "그는 취미로 그림을 그리기까지 했습니다.",
+      "romanizacion": "geuneun chwimiro geurimeul geurigikkaji haetseumnida",
+      "traduccion": "Él incluso llegó a pintar como afición."
+    },
+    {
+      "coreano": "사람들은 책을 읽고 감상을 쓰기까지 합니다.",
+      "romanizacion": "saramdeureun chaegeul ilgo gamssangeul sseugikkaji hamnida",
+      "traduccion": "La gente no solo lee libros: incluso escribe sus impresiones."
+    },
+    {
+      "coreano": "요즘은 집에서 커피를 직접 만들기까지 합니다.",
+      "romanizacion": "yojeumeun jibeseo keopireul jikjeop mandeulgikkaji hamnida",
+      "traduccion": "Hoy incluso llegan a preparar el café en casa."
+    }
+  ],
+  "excepciones": [
+    "Se añade a la raíz del verbo: 읽다 → 읽기까지 하다.",
+    "Presenta el hecho como un extremo que va más allá de lo esperado.",
+    "No se usa con adjetivos; con adjetivos se recurre a otras formas de grado.",
+    "Suele acompañar a -는 데다가: además de eso, incluso llega a hacerlo.",
+    "También marca el límite temporal: 여기까지 오기까지 두 시간이 걸렸습니다.",
+    "No confundir con 에서 까지 (A1), que marca un trayecto."
+  ],
+  "comparacionEs": "Equivale a incluso llegar a o hasta el punto de; el español usa incluso o hasta.",
+  "comparacionEn": "It means even go so far as to do something.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "아이들은 영상을 보고 따라 하기까지 합니다.",
+      "romanizacion": "aideureun yeongsangeul bogo ttara hagikkaji hamnida",
+      "traduccion": "Los niños ven videos e incluso los imitan."
+    },
+    {
+      "coreano": "그 모임은 매달 책을 출판하기까지 했습니다.",
+      "romanizacion": "geu moimeun maedal chaegeul chulpanhagikkaji haetseumnida",
+      "traduccion": "Ese grupo incluso llegó a publicar un libro cada mes."
+    },
+    {
+      "coreano": "그녀는 직접 악기를 배우기까지 했습니다.",
+      "romanizacion": "geunyeoneun jikjeop akkireul baeugikkaji haetseumnida",
+      "traduccion": "Ella incluso llegó a aprender un instrumento por su cuenta."
+    }
+  ],
+  "etimologia": "-기 nominaliza el verbo y 까지 (A1) añade el límite: hasta el extremo de hacerlo.",
+  "comparacionZh": "El chino marca el extremo con 甚至 (shènzhì), que también puede preceder al verbo."
+}

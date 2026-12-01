@@ -169,7 +169,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "La recuperación que no se siente",
-            "texto": "최근 몇 년 동안 경제 지표는 조금씩 좋아졌습니다. 수출이 늘고 실업률도 낮아졌습니다. 그러나 많은 사람은 아직 회복을 체감하지 못합니다. 물가가 오르고 집세가 비싸졌기 때문입니다. 경제가 좋아지기는 했습니다. 그러나 혜택이 모든 사람에게 고르게 돌아가지는 않았습니다. 정부는 일자리 정책을 만들기는 했지만, 실제로 도움이 필요한 사람에게 닿기까지 시간이 걸립니다. 전문가들은 격차가 커지면 회복의 효과도 약해진다고 말합니다. 그래서 지표만 보는 것으로는 충분하지 않습니다. 사람들의 생활이 어떻게 변했는지 함께 살펴야 합니다. 좋은 정책은 숫자를 만들기 전에 사람의 하루를 먼저 생각합니다. 청년들은 좋은 일자리가 늘었다고 말하기 어렵습니다. 임시 계약이 많고 임금도 충분하지 않습니다. 물가는 매일 오르는데 월급은 그대로입니다. 그래서 지표가 좋아져도 생활은 나아지지 않았다고 느낍니다. 정부는 지원금을 늘리기는 했습니다. 그러나 신청 절차가 복잡해서 필요한 사람이 놓치기도 합니다. 경제 정책은 숫자보다 생활의 속도를 따라가야 합니다. 사람들이 체감할 수 있을 때 회복은 진짜가 됩니다.",
+            "texto": "최근 몇 년 동안 경제 지표는 조금씩 좋아졌습니다. 수출이 늘고 실업률도 낮아졌습니다. 그러나 많은 사람은 아직 회복을 체감하지 못합니다. 물가가 오르고 집세가 비싸졌기 때문입니다. 경제가 좋아지기는 했습니다. 그러나 혜택이 모든 사람에게 고르게 돌아가지는 않았습니다. 정부는 일자리 정책을 만들기는 했지만, 실제로 도움이 필요한 사람에게 닿기까지 시간이 걸립니다. 전문가들은 격차가 커지면 회복의 효과도 약해진다고 말합니다. 그래서 지표만 보는 것으로는 충분하지 않습니다. 사람들의 생활 변화도 함께 살펴야 합니다. 좋은 정책은 숫자를 만들기 전에 사람의 하루를 먼저 생각합니다. 청년들은 좋은 일자리가 늘었다고 말하기 어렵습니다. 임시 계약이 많고 임금도 충분하지 않습니다. 물가는 매일 오르는데 월급은 그대로입니다. 그래서 지표가 좋아져도 생활은 나아지지 않았다고 느낍니다. 정부는 지원금을 늘리기는 했습니다. 그러나 신청 절차가 복잡해서 필요한 사람이 놓치기도 합니다. 경제 정책은 숫자보다 생활의 속도를 따라가야 합니다. 사람들이 체감할 수 있을 때 회복은 진짜가 됩니다.",
             "traduccion": "En los últimos años los indicadores económicos mejoraron poco a poco. Aumentaron las exportaciones y bajó el desempleo. Sin embargo, mucha gente todavía no siente la recuperación. Es porque subieron los precios y se encareció el alquiler. Sí, la economía mejoró, pero los beneficios no llegaron de forma equitativa a todos. El gobierno sí creó políticas de empleo, pero pasa tiempo hasta que llegan a quienes de verdad las necesitan. Los expertos dicen que, si la brecha crece, también se debilita el efecto de la recuperación. Por eso no basta con mirar los indicadores: hay que observar también cómo cambió la vida de la gente. Una buena política piensa primero en el día de las personas antes de fabricar cifras. Para los jóvenes es difícil decir que aumentaron los buenos empleos. Hay muchos contratos temporales y los salarios no bastan. Los precios suben cada día mientras el sueldo sigue igual. Por eso, aunque mejoren los indicadores, sienten que su vida no mejoró. Es cierto que el gobierno aumentó las ayudas, pero el trámite es complejo y a veces quienes las necesitan quedan fuera. La política económica debe seguir el ritmo de la vida más que el de las cifras. La recuperación es real cuando la gente puede sentirla.",
             "preguntas": [
               {
@@ -199,7 +199,7 @@
                   "Ignorar la brecha"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Cierra con 사람들의 생활이 어떻게 변했는지 함께 살펴야 합니다."
+                "explicacion": "Cierra con 사람들의 생활 변화도 함께 살펴야 합니다."
               }
             ]
           }
@@ -585,10 +585,313 @@
       ]
     },
     {
+      "slug": "c1-economia-3-a-pesar-de-las-cifras",
+      "titulo": "A pesar de las cifras",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-concesion-eum-edo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "경제가 성장했음에도 불구하고 생활은 나아지지 않았습니다.",
+            "romanizacion": "gyeongjega seongjanghaesseumedo bulguhago saenghwareun naajiji anatseumnida",
+            "traduccion": "A pesar de que la economía creció, la vida no mejoró.",
+            "nota": "Registro formal escrito. -음에도 불구하고 es la variante formal de -는데도, que se estudió en B2.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "일자리가 많음에도 불구하고 청년들은 다른 지역으로 떠납니다.",
+            "romanizacion": "iljariga maneumedo bulguhago cheongnyeondeureun dareun jiyeogeuro tteonamnida",
+            "traduccion": "A pesar de que hay muchos empleos, los jóvenes se van a otra región.",
+            "nota": "Con adjetivo se añade -음에도: 많다 → 많음에도.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물가가 오름에도 불구하고 소비는 줄지 않았습니다.",
+            "romanizacion": "mulgaga oreumedo bulguhago sobineun julji anatseumnida",
+            "traduccion": "A pesar de que los precios suben, el consumo no disminuyó.",
+            "nota": "La segunda parte contradice lo que se esperaba de la primera.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "임금이 올랐음에도 불구하고 저축은 늘지 않았습니다.",
+            "opciones": [
+              "A pesar de que el salario subió, el ahorro no aumentó.",
+              "El salario subió y el ahorro también.",
+              "El salario bajó y el ahorro aumentó."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "올랐음에도 불구하고 presenta el hecho y niega el resultado esperado."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지원금을 받았음에도 불구하고 가게 문을 닫는 곳이 많습니다.",
+            "romanizacion": "jiwongeumeul badasseumedo bulguhago gage muneul datneun gosi manseumnida",
+            "opciones": [
+              "A pesar de que recibieron la ayuda, muchas tiendas cierran.",
+              "Las tiendas abren porque reciben ayuda.",
+              "Ninguna tienda recibe ayuda."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "받았음에도 불구하고 + 많습니다: la ayuda no impidió el cierre."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "성장",
+                "romanizacion": "seongjang",
+                "espanol": "crecimiento"
+              },
+              {
+                "id": "p2",
+                "coreano": "물가",
+                "romanizacion": "mulga",
+                "espanol": "precios, costo de vida"
+              },
+              {
+                "id": "p3",
+                "coreano": "임금",
+                "romanizacion": "imgeum",
+                "espanol": "salario"
+              },
+              {
+                "id": "p4",
+                "coreano": "소비",
+                "romanizacion": "sobi",
+                "espanol": "consumo"
+              }
+            ],
+            "explicacion": "Vocabulario económico que acompaña a la regla."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "물가가 오르___ 불구하고 소비는 줄지 않았습니다.",
+            "traduccion": "A pesar de que los precios suben, el consumo no disminuyó.",
+            "respuesta": "음에도",
+            "alternativas": ["음에도"],
+            "explicacion": "오르다 termina en vocal: 오르 + -ㅁ에도 → 오름에도."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "A pesar de que el salario subió, el ahorro no aumentó.",
+            "coreano": "임금이 올랐음에도 불구하고 저축은 늘지 않았습니다.",
+            "romanizacion": "imgeumi ollasseumedo bulguhago jeochugeun neulji anatseumnida",
+            "pista": "오르다 en pasado + -음에도 불구하고.",
+            "explicacion": "올랐음에도 = 올랐 + 음에도, porque el hecho ya ocurrió."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "A pesar de: -음에도 불구하고",
+            "reglaFormula": "verbo o adjetivo + -음에도 불구하고 = a pesar de que",
+            "contexto": "En un informe sobre empleo juvenil, contrasta la oferta de trabajo con la salida de los jóvenes.",
+            "palabras": [
+              "일자리가",
+              "많음에도",
+              "불구하고",
+              "청년들은",
+              "다른",
+              "지역으로",
+              "떠납니다."
+            ],
+            "oracionCorrecta": "일자리가 많음에도 불구하고 청년들은 다른 지역으로 떠납니다.",
+            "explicacion": "많음에도 acumula el hecho esperado y la segunda parte muestra que no bastó."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "물가가 오르음에도 불구하고 소비는 줄지 않았습니다.",
+            "traduccion": "A pesar de que los precios suben, el consumo no disminuyó.",
+            "reglaNombre": "A pesar de: -음에도 불구하고",
+            "reglaFormula": "verbo o adjetivo + -음에도 불구하고 = a pesar de que",
+            "correccion": "물가가 오름에도 불구하고 소비는 줄지 않았습니다.",
+            "explicacion": "오르다 termina en vocal: la raíz 오르 toma -ㅁ에도, no -음에도."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El crecimiento que no se siente",
+            "texto": "지난해 우리나라 경제는 이 퍼센트 성장했습니다. 신문은 이 숫자를 크게 보도했습니다. 그러나 시장에서 만난 사람들은 체감이 다르다고 말했습니다. 월급은 삼 년 동안 거의 오르지 않았습니다. 그래도 집세와 식료품 값은 계속 올랐습니다. 어떤 사람은 월급이 삼십만 원 올랐음에도 불구하고 저축은 늘지 않았다고 했습니다. 오른 만큼 생활비도 올랐기 때문입니다. 정부는 일자리를 늘리기 위해 예산을 늘렸습니다. 일자리가 많아졌음에도 불구하고 청년들은 수도권으로 떠납니다. 임금이 높은 곳이 거의 수도권에 몰려 있기 때문입니다. 전문가들은 성장률만으로 삶의 질을 설명할 수 없다고 말합니다. 숫자가 좋아도 사람의 하루가 나아지지 않으면 정책은 절반만 성공한 것입니다. 그래서 최근에는 분배와 생활비를 함께 보는 지표가 주목받습니다. 좋은 경제는 평균이 아니라 가장 어려운 사람의 생활로 확인해야 합니다.",
+            "traduccion": "El año pasado la economía de nuestro país creció un dos por ciento. Los periódicos informaron de esta cifra con grandes titulares. Sin embargo, las personas que encontré en el mercado decían que su percepción era distinta. El salario casi no subió en tres años. Aun así, el alquiler y el precio de los alimentos siguieron subiendo. Alguien dijo que, a pesar de que su salario subió trescientos mil wones, su ahorro no aumentó. Porque, tanto como subió, también subió el costo de vida. El gobierno aumentó el presupuesto para crear empleos. A pesar de que hay más empleos, los jóvenes se van a la región metropolitana. Porque los puestos con salarios altos se concentran casi todos allí. Los expertos dicen que la tasa de crecimiento sola no explica la calidad de vida. Aunque las cifras sean buenas, si el día a día de la gente no mejora, la política solo tuvo medio éxito. Por eso últimamente llama la atención un indicador que mira juntos la distribución y el costo de vida. Una buena economía debe comprobarse con la vida de las personas más vulnerables, no con el promedio.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué contraste describe el texto sobre el salario?",
+                "opciones": [
+                  "Subió, pero el ahorro no aumentó porque también subió el costo de vida",
+                  "Bajó y el ahorro aumentó",
+                  "No cambió y el costo de vida tampoco"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 월급이 삼십만 원 올랐음에도 불구하고 저축은 늘지 않았습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué se van los jóvenes aunque haya más empleos?",
+                "opciones": [
+                  "Porque los empleos bien pagados están en la región metropolitana",
+                  "Porque no hay ningún empleo",
+                  "Porque el salario es más alto en su región"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 임금이 높은 곳이 거의 수도권에 몰려 있기 때문입니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cómo se debe comprobar una buena economía según el texto?",
+                "opciones": [
+                  "Con la vida de las personas más vulnerables",
+                  "Con el promedio de crecimiento",
+                  "Con la cantidad de periódicos"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 평균이 아니라 가장 어려운 사람의 생활로 확인해야 합니다. Las cifras y los porcentajes se leen con números sino-coreanos; repasa /numeros#numeros-grandes."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "경제가 성장했음에도 불구하고 생활은 나아지지 않았습니다.",
+            "romanizacion": "gyeongjega seongjanghaesseumedo bulguhago saenghwareun naajiji anatseumnida",
+            "traduccion": "A pesar de que la economía creció, la vida no mejoró."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "물가가 오름에도 불구하고 소비는 줄지 않았습니다.",
+            "romanizacion": "mulgaga oreumedo bulguhago sobineun julji anatseumnida",
+            "traduccion": "A pesar de que los precios suben, el consumo no disminuyó."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "A pesar de que el salario subió, el ahorro no aumentó.",
+            "palabras": ["임금이", "올랐음에도", "불구하고", "저축은", "늘지", "않았습니다."],
+            "oracionCorrecta": "임금이 올랐음에도 불구하고 저축은 늘지 않았습니다.",
+            "explicacion": "La concesión formal abre la oración y el resultado inesperado la cierra."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba -음에도 불구하고 y el vocabulario económico de la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 임금이 올랐음에도 불구하고 저축은 늘지 않았습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "A pesar de que el salario subió, el ahorro no aumentó.",
+                  "El salario subió y el ahorro también.",
+                  "El salario bajó y el ahorro aumentó."
+                ],
+                "respuesta": "A pesar de que el salario subió, el ahorro no aumentó.",
+                "explicacion": "-음에도 불구하고 presenta un resultado que contradice lo esperado."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 물가가 오르___ 불구하고 소비는 줄지 않았습니다.",
+                "tipo": "escribir",
+                "respuesta": "음에도",
+                "explicacion": "오르다 + -ㅁ에도 → 오름에도."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe A pesar de que la economía creció, la vida no mejoró en coreano.",
+                "tipo": "escribir",
+                "respuesta": "경제가 성장했음에도 불구하고 생활은 나아지지 않았습니다.",
+                "explicacion": "성장했음에도 불구하고 + 나아지지 않았습니다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "물가가 오름에도 불구하고 소비는 줄지 않았습니다.",
+                  "물가가 오르음에도 불구하고 소비는 줄지 않았습니다.",
+                  "물가가 오름에도 불구하고서 소비는 줄지 않았습니다."
+                ],
+                "respuesta": "물가가 오름에도 불구하고 소비는 줄지 않았습니다.",
+                "explicacion": "Con raíz en vocal se usa -ㅁ에도, no -음에도."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa salario?",
+                "tipo": "elegir",
+                "opciones": ["임금", "물가", "소비"],
+                "respuesta": "임금",
+                "explicacion": "임금 es salario; 물가 es el nivel de precios y 소비 es consumo."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "economia-y-sociedad-prueba",
       "titulo": "Prueba de la unidad: Economía y sociedad",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -650,6 +953,13 @@
                 "opciones": ["보장하다", "참가하다", "존중하다"],
                 "respuesta": "보장하다",
                 "explicacion": "보장하다 es garantizar; 참가하다 es participar."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Completa: 경제가 성장했___ 불구하고 생활은 나아지지 않았습니다.",
+                "tipo": "escribir",
+                "respuesta": "음에도",
+                "explicacion": "A pesar del crecimiento: -음에도 불구하고."
               }
             ]
           }
