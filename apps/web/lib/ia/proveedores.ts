@@ -23,10 +23,12 @@ export const ORDEN_PROVEEDORES_IA: ProveedorIA[] = ['nvidia', 'gemini', 'groq', 
 // Gemini despues por su mayor margen, y Groq y el gateway de Vercel al final.
 export const ORDEN_PROVEEDORES_CONVERSACION: ProveedorIA[] = ['nvidia', 'gemini', 'groq', 'ling']
 
-// Nemotron 3 Ultra responde en menos de 3 segundos con razonamiento apagado;
-// Gemini, Groq y el gateway tienen margenes mas amplios por su latencia.
+// Nemotron 3 Ultra responde en menos de 3 segundos con razonamiento apagado y
+// alrededor de 23 segundos con el encendido; con la maquina cargada se vieron
+// picos por encima de 8 segundos, asi que NVIDIA tiene 12 segundos de margen.
+// Gemini, Groq y el gateway conservan margenes mas amplios por su latencia.
 export const TIMEOUTS_PROVEEDORES_CONVERSACION: Partial<Record<ProveedorIA, number>> = {
-  nvidia: 8000,
+  nvidia: 12000,
   gemini: 15000,
   groq: 10000,
   ling: 10000,
