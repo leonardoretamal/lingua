@@ -1,0 +1,50 @@
+{
+  "slug": "b2-como-oseo",
+  "nombre": "En calidad de: (으)로서",
+  "cefrLevel": "B2",
+  "formula": "sustantivo + (으)로서 = como, en calidad de",
+  "orden": 18,
+  "ejemplos": [
+    {
+      "coreano": "학생으로서 열심히 공부해야 해요.",
+      "romanizacion": "haksaengeuroseo yeolsimhi gongbuhaeya haeyo",
+      "traduccion": "Como estudiante, debo estudiar con esfuerzo."
+    },
+    {
+      "coreano": "부모로서 책임이 있어요.",
+      "romanizacion": "bumoroseo chaegimi isseoyo",
+      "traduccion": "Como padre, tengo responsabilidad."
+    },
+    {
+      "coreano": "한국 사람으로서 자랑스러워요.",
+      "romanizacion": "hanguk saram euroseo jarangseureowoyo",
+      "traduccion": "Como coreano, me siento orgulloso."
+    }
+  ],
+  "excepciones": [
+    "Marca el rol o la identidad desde la que se habla.",
+    "Con consonante se usa 으로서: 학생으로서.",
+    "No confundir con (으)로써, que indica medio o instrumento."
+  ],
+  "comparacionEs": "Es el como o en calidad de del español cuando señala un rol.",
+  "comparacionEn": "It marks the capacity or role: as a student, as a parent.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "대표로서 인사드리겠습니다.",
+      "romanizacion": "daepyoroseo insadeurigetseumnida",
+      "traduccion": "Les saludo en calidad de representante."
+    },
+    {
+      "coreano": "학생으로서 공부에 집중해야 해요.",
+      "romanizacion": "haksaeng euroseo gongbue jipjunghaeya haeyo",
+      "traduccion": "Como estudiante, debo concentrarme en estudiar."
+    },
+    {
+      "coreano": "부모로서 책임이 커요.",
+      "romanizacion": "bumoro seo chaegimi keoyo",
+      "traduccion": "Como padre, mi responsabilidad es grande."
+    }
+  ],
+  "etimologia": "로 marca el modo y 서 lo sitúa; juntos señalan la posición desde la que se actúa.",
+  "comparacionZh": "El chino usa 作为 (zuòwéi) para el rol. El coreano usa (으)로서, que marca la capacidad o el papel con que alguien actúa."
+}

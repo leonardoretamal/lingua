@@ -226,6 +226,66 @@
             "correccion": "제가 준비할 테니까 걱정하지 마세요.",
             "explicacion": "La forma correcta es 테니까, no 테니가."
           }
+        },
+        {
+          "orden": 8,
+          "formality": "formal",
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Bloque 5: contadores de duración, el contador 그루, los ordinales y la forma -기는.",
+            "preguntas": [
+              {
+                "id": "b5q1",
+                "enunciado": "Completa en coreano: 부산까지 두 ___ 걸려요",
+                "tipo": "escribir",
+                "respuesta": "시간",
+                "explicacion": "Las horas usan número nativo: 두 시간."
+              },
+              {
+                "id": "b5q2",
+                "enunciado": "Completa en coreano: 한국에서 삼 ___ 살았어요",
+                "tipo": "escribir",
+                "respuesta": "개월",
+                "explicacion": "개월 toma número sino-coreano: 삼 개월."
+              },
+              {
+                "id": "b5q3",
+                "enunciado": "¿Qué significa 마당에 나무를 한 그루 심었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Planté un árbol en el patio.",
+                  "Planté dos árboles en el patio.",
+                  "Corté un árbol del patio."
+                ],
+                "respuesta": "Planté un árbol en el patio.",
+                "explicacion": "그루 es el contador de árboles: 한 그루."
+              },
+              {
+                "id": "b5q4",
+                "enunciado": "¿Qué significa 첫째, 매일 물을 한 잔 마셔요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Primero, tomo un vaso de agua todos los días.",
+                  "Por último, tomo un vaso de agua.",
+                  "Nunca tomo agua."
+                ],
+                "respuesta": "Primero, tomo un vaso de agua todos los días.",
+                "explicacion": "첫째 ordena el primer paso de una lista."
+              },
+              {
+                "id": "b5q5",
+                "enunciado": "¿Qué matiz agrega -기는 en 요리하기는 쉬워요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Contrasta: cocinar sí es fácil, a diferencia de otra cosa.",
+                  "Indica que cocinar es imposible.",
+                  "Indica pasado."
+                ],
+                "respuesta": "Contrasta: cocinar sí es fácil, a diferencia de otra cosa.",
+                "explicacion": "-기는 marca el tema y contrasta; -기가 solo marca el sujeto."
+              }
+            ]
+          }
         }
       ]
     }

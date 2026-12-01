@@ -1,0 +1,902 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "consumo-y-compras",
+  "lecciones": [
+    {
+      "slug": "b2-consumo-1-comparar-precios",
+      "titulo": "Comparar precios",
+      "dificultad": 4,
+      "orden": 1,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-comparacion-e-bihaeseo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "온라인 몰이 매장에 비해서 가격이 싸요.",
+            "romanizacion": "onrain molli maejange bihaeseo gagyeogi ssayo",
+            "traduccion": "La tienda en línea tiene precios más baratos que la tienda física.",
+            "nota": "매장 es la tienda física; -에 비해서 toma la referencia de la comparación.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지난달에 비해서 생활비가 많이 올랐어요.",
+            "romanizacion": "jinandare bihaeseo saenghwalbiga mani ollasseoyo",
+            "traduccion": "Comparado con el mes pasado, el costo de vida subió mucho.",
+            "nota": "생활비 es el gasto de vida; 오르다 significa subir de precio.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 제품은 가격에 비해서 품질이 좋아요.",
+            "romanizacion": "i jepumeun gagyeoge bihaeseo pumjiri joayo",
+            "traduccion": "Este producto tiene buena calidad para su precio.",
+            "nota": "품질 es la calidad; 가격에 비해서 significa en relación con el precio.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "같은 옷인데 백화점이 인터넷에 비해서 훨씬 비싸요.",
+            "romanizacion": "gateun osinde baekhwajeomi inteonese bihaeseo hwolssin bissayo",
+            "traduccion": "Es la misma ropa, pero en los grandes almacenes es mucho más cara que en internet.",
+            "nota": "훨씬 refuerza la diferencia y 같은 옷인데 aporta el contraste.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "온라인 몰이 매장에 비해서 배송이 느려요.",
+            "opciones": [
+              "La tienda en línea tarda más en enviar que la tienda física.",
+              "La tienda en línea envía más rápido que la tienda física.",
+              "Las dos tiendas envían igual."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "배송이 느려요 significa que el envío es lento."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지난달에 비해서 이번 달 지출이 줄었어요.",
+            "opciones": [
+              "Este mes gasté menos que el mes pasado.",
+              "Este mes gasté más que el mes pasado.",
+              "Gasté lo mismo los dos meses."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "줄었어요 significa que disminuyó."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "소비",
+                "romanizacion": "sobi",
+                "espanol": "consumo"
+              },
+              {
+                "id": "p2",
+                "coreano": "할인",
+                "romanizacion": "harin",
+                "espanol": "descuento"
+              },
+              {
+                "id": "p3",
+                "coreano": "지출",
+                "romanizacion": "jichul",
+                "espanol": "gasto"
+              },
+              {
+                "id": "p4",
+                "coreano": "품질",
+                "romanizacion": "pumjil",
+                "espanol": "calidad"
+              }
+            ],
+            "explicacion": "Se reciclan los cuatro ítems nuevos y la regla Comparar con una referencia: -에 비해서."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "지난달___ 비해서 생활비가 많이 올랐어요.",
+            "traduccion": "Comparado con el mes pasado, el costo de vida subió mucho.",
+            "respuesta": "에",
+            "alternativas": ["에"],
+            "explicacion": "La referencia lleva 에: 지난달에 비해서."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "La tienda en línea tiene precios más baratos que la tienda física.",
+            "coreano": "온라인 몰이 매장에 비해서 가격이 싸요.",
+            "romanizacion": "onrain molli maejange bihaeseo gagyeogi ssayo",
+            "pista": "매장 + 에 비해서; 싸다, barato."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Comparar con una referencia: -에 비해서",
+            "reglaFormula": "sustantivo + 에 비해서 = comparado con",
+            "contexto": "Comparar la calidad de un producto con su precio",
+            "palabras": ["이 제품은", "가격에 비해서", "품질이", "좋아요"],
+            "oracionCorrecta": "이 제품은 가격에 비해서 품질이 좋아요.",
+            "explicacion": "La referencia va con 에: 가격에 비해서."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "이 제품은 가격이 비해서 품질이 좋아요.",
+            "traduccion": "Este producto tiene buena calidad para su precio.",
+            "reglaNombre": "Comparar con una referencia: -에 비해서",
+            "reglaFormula": "sustantivo + 에 비해서 = comparado con",
+            "correccion": "이 제품은 가격에 비해서 품질이 좋아요.",
+            "explicacion": "La partícula de la referencia es 에, no 이: 가격에 비해서."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Dónde conviene comprar",
+            "texto": "요즘은 같은 물건도 가게마다 가격이 달라요. 온라인 몰은 매장에 비해서 가격이 싸요. 그렇지만 배송이 느리고 교환이 어려워요. 지난달에 비해서 이번 달 지출이 적어서 저는 매장에서 샀어요. 매장에서는 물건을 직접 보고 살 수 있어요. 가격은 비싸지만 품질을 확인할 수 있어요. 직원에게 물어보면 환불 방법도 알 수 있어요. 같은 옷인데 백화점이 인터넷에 비해서 훨씬 비싸서 저는 인터넷으로 주문했어요. 다음에는 배송이 빠른 가게를 골라 볼 거예요.",
+            "traduccion": "Hoy en día el mismo producto tiene precios distintos en cada tienda. La tienda en línea es más barata que la tienda física. Sin embargo, el envío es lento y el cambio es difícil. Este mes gasté menos que el mes pasado, así que compré en la tienda física. En la tienda se puede ver el producto directamente antes de comprar. El precio es más caro, pero se puede comprobar la calidad. Si le pregunta al empleado, también puede saber cómo pedir el reembolso. Es la misma ropa y en los grandes almacenes es mucho más cara que en internet, así que hice el pedido en línea. La próxima vez elegiré una tienda con envío rápido.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué ventaja tiene la tienda en línea según el texto?",
+                "opciones": [
+                  "El precio es más barato que en la tienda física",
+                  "El envío es más rápido",
+                  "El cambio es más fácil"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 온라인 몰은 매장에 비해서 가격이 싸요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué compró en la tienda física?",
+                "opciones": [
+                  "Porque este mes gastó menos que el mes pasado",
+                  "Porque el precio era más barato",
+                  "Porque no tenía internet"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 지난달에 비해서 이번 달 지출이 적어서 매장에서 샀어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué hizo al final?",
+                "opciones": [
+                  "Hizo el pedido en línea",
+                  "Compró en los grandes almacenes",
+                  "Devolvió la ropa"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 인터넷으로 주문했어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지난달에 비해서 생활비가 많이 올랐어요.",
+            "romanizacion": "jinandare bihaeseo saenghwalbiga mani ollasseoyo",
+            "traduccion": "Comparado con el mes pasado, el costo de vida subió mucho."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Comparar con una referencia: -에 비해서 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 온라인 몰이 매장에 비해서 가격이 싸요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La tienda en línea tiene precios más baratos que la tienda física.",
+                  "La tienda física tiene precios más baratos que la tienda en línea.",
+                  "Las dos tienen el mismo precio."
+                ],
+                "respuesta": "La tienda en línea tiene precios más baratos que la tienda física.",
+                "explicacion": "-에 비해서 compara con la referencia 매장."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 지난달___ 비해서 생활비가 많이 올랐어요",
+                "tipo": "escribir",
+                "respuesta": "에",
+                "explicacion": "La referencia lleva 에."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 제품은 가격에 비해서 품질이 좋아요.",
+                  "이 제품은 가격이 비해서 품질이 좋아요.",
+                  "이 제품은 가격에 비해요 품질이 좋아요."
+                ],
+                "respuesta": "이 제품은 가격에 비해서 품질이 좋아요.",
+                "explicacion": "La referencia se marca con 에 비해서."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Es la misma ropa, pero en los grandes almacenes es mucho más cara que en internet.",
+                "tipo": "escribir",
+                "respuesta": "같은 옷인데 백화점이 인터넷에 비해서 훨씬 비싸요.",
+                "explicacion": "백화점이 인터넷에 비해서 훨씬 비싸요."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 지난달에 비해서 이번 달 지출이 줄었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Este mes gasté menos que el mes pasado.",
+                  "Este mes gasté más que el mes pasado.",
+                  "Gasté lo mismo los dos meses."
+                ],
+                "respuesta": "Este mes gasté menos que el mes pasado.",
+                "explicacion": "줄었어요 indica disminución."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 수리 기사님에게 보일러를 고치게 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hice que el técnico reparara la caldera.",
+                  "El técnico reparó la caldera sin ayuda.",
+                  "La caldera se reparó sola."
+                ],
+                "respuesta": "Hice que el técnico reparara la caldera.",
+                "explicacion": "Repaso de -게 하다: causativa."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-consumo-2-cambios-y-garantias",
+      "titulo": "Cambios y garantías",
+      "dificultad": 4,
+      "orden": 2,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-concesion-neundedo",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아직 새것인데도 교환이 안 돼요.",
+            "romanizacion": "ajik saegeosindedo gyohwani an dwaeyo",
+            "traduccion": "Aunque todavía está nuevo, no permiten el cambio.",
+            "nota": "Con sustantivo se usa 인데도: 새것인데도.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "영수증을 가지고 갔는데도 직원이 거절했어요.",
+            "romanizacion": "yeongsujeungeul gajigo ganneundeodo jigwoni geoyeolhaesseoyo",
+            "traduccion": "Aunque llevé el recibo, el empleado se negó.",
+            "nota": "가지고 가다 es llevar; 거절하다, rechazar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "보증 기간이 지났는데도 무료로 고쳐 줬어요.",
+            "romanizacion": "bojeung gigani jinanneundeodo muryoro gochyeo jwosseoyo",
+            "traduccion": "Aunque el periodo de garantía había pasado, lo repararon gratis.",
+            "nota": "보증 기간 es el periodo de garantía; 지나다, pasar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "가격이 비싼데도 이 제품을 사는 사람이 많아요.",
+            "romanizacion": "gagyeogi bissandeodo i jepumeul saneun sarami manayo",
+            "traduccion": "Aunque es caro, mucha gente compra este producto.",
+            "nota": "Con adjetivo se usa -(으)ㄴ데도: 비싼데도.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "포장을 뜯었는데도 환불해 줬어요.",
+            "opciones": [
+              "Aunque abrí el paquete, me dieron el reembolso.",
+              "No me dieron el reembolso porque abrí el paquete.",
+              "El paquete llegó cerrado."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-는데도 concede el hecho y presenta el resultado contrario."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "설명서를 읽었는데도 사용법을 모르겠어요.",
+            "opciones": [
+              "Aunque leí el manual, no entiendo cómo usarlo.",
+              "Leí el manual y ya sé usarlo.",
+              "No leí el manual."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "La terminación -는데도 mantiene el contraste."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "환불",
+                "romanizacion": "hwanbul",
+                "espanol": "reembolso"
+              },
+              {
+                "id": "p2",
+                "coreano": "교환",
+                "romanizacion": "gyohwan",
+                "espanol": "cambio"
+              },
+              {
+                "id": "p3",
+                "coreano": "영수증",
+                "romanizacion": "yeongsujeung",
+                "espanol": "recibo"
+              },
+              {
+                "id": "p4",
+                "coreano": "보증서",
+                "romanizacion": "bojeungseo",
+                "espanol": "certificado de garantía"
+              }
+            ],
+            "explicacion": "Se reciclan los cuatro ítems nuevos y la regla Aunque, a pesar de: -는데도."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "아직 새것___ 교환이 안 돼요.",
+            "traduccion": "Aunque todavía está nuevo, no permiten el cambio.",
+            "respuesta": "인데도",
+            "alternativas": ["인데도"],
+            "explicacion": "Con sustantivo se usa 인데도: 새것인데도."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Aunque llevé el recibo, el empleado se negó.",
+            "coreano": "영수증을 가지고 갔는데도 직원이 거절했어요.",
+            "romanizacion": "yeongsujeungeul gajigo ganneundeodo jigwoni geoyeolhaesseoyo",
+            "pista": "가지고 가다 + -았는데도."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Aunque, a pesar de: -는데도",
+            "reglaFormula": "verbo + -는데도 = aunque",
+            "contexto": "Reclamar en una tienda aunque se llevó el recibo",
+            "palabras": ["영수증을", "가지고 갔는데도", "직원이", "거절했어요"],
+            "oracionCorrecta": "영수증을 가지고 갔는데도 직원이 거절했어요.",
+            "explicacion": "El hecho concedido va antes de -는데도."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "아직 새것는데도 교환이 안 돼요.",
+            "traduccion": "Aunque todavía está nuevo, no permiten el cambio.",
+            "reglaNombre": "Aunque, a pesar de: -는데도",
+            "reglaFormula": "sustantivo + 인데도 = aunque",
+            "correccion": "아직 새것인데도 교환이 안 돼요.",
+            "explicacion": "Con sustantivo se usa 인데도, no -는데도."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una reclamación en la tienda",
+            "texto": "지난주에 온라인으로 가방을 샀어요. 그런데 가방에 작은 흠이 있었어요. 그래서 매장에 가지고 갔어요. 영수증을 가지고 갔는데도 직원이 처음에는 교환을 거절했어요. 포장을 뜯었기 때문이에요. 하지만 보증서를 보여 줬는데도 직원은 계속 거절했어요. 그래서 고객 센터에 전화했어요. 상담원은 친절했고 바로 환불을 도와줬어요. 가격이 비싼데도 서비스가 좋아서 다음에도 이 매장에서 사고 싶어요. 아직 새것인데도 교환이 안 된다는 규칙은 조금 이상해요.",
+            "traduccion": "La semana pasada compré un bolso en línea. Pero el bolso tenía un pequeño defecto. Así que lo llevé a la tienda. Aunque llevé el recibo, el empleado al principio se negó a cambiarlo. Fue porque había abierto el paquete. Pero aunque le mostré el certificado de garantía, el empleado siguió negándose. Por eso llamé al centro de atención al cliente. La asesora fue amable y ayudó con el reembolso de inmediato. Aunque es caro, el servicio es bueno, así que la próxima vez también quiero comprar en esta tienda. La regla de que no se permite el cambio aunque esté nuevo es un poco extraña.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué problema tenía el bolso?",
+                "opciones": ["Tenía un pequeño defecto", "Era de otra talla", "No llegó"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 가방에 작은 흠이 있었어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué se negó el empleado al principio?",
+                "opciones": [
+                  "Porque el paquete estaba abierto",
+                  "Porque no había recibo",
+                  "Porque el bolso era usado"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 포장을 뜯었기 때문이에요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cómo se resolvió la reclamación?",
+                "opciones": [
+                  "Llamó al centro de atención y le ayudaron con el reembolso",
+                  "Compró otro bolso",
+                  "No se resolvió"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 고객 센터에 전화했고 상담원이 환불을 도와줬어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "보증 기간이 지났는데도 무료로 고쳐 줬어요.",
+            "romanizacion": "bojeung gigani jinanneundeodo muryoro gochyeo jwosseoyo",
+            "traduccion": "Aunque el periodo de garantía había pasado, lo repararon gratis."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Aunque, a pesar de: -는데도 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 아직 새것인데도 교환이 안 돼요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque todavía está nuevo, no permiten el cambio.",
+                  "Como está nuevo, permiten el cambio.",
+                  "El producto ya no está nuevo."
+                ],
+                "respuesta": "Aunque todavía está nuevo, no permiten el cambio.",
+                "explicacion": "인데도 concede el hecho y presenta el resultado contrario."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 아직 새것___ 교환이 안 돼요",
+                "tipo": "escribir",
+                "respuesta": "인데도",
+                "explicacion": "Con sustantivo se usa 인데도."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "영수증을 가지고 갔는데도 직원이 거절했어요.",
+                  "영수증을 가지고 가는데도 직원이 거절했어요.",
+                  "영수증을 가지고 갔는데도가 직원이 거절했어요."
+                ],
+                "respuesta": "영수증을 가지고 갔는데도 직원이 거절했어요.",
+                "explicacion": "El pasado va antes de -는데도: 갔는데도."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Aunque el periodo de garantía había pasado, lo repararon gratis.",
+                "tipo": "escribir",
+                "respuesta": "보증 기간이 지났는데도 무료로 고쳐 줬어요.",
+                "explicacion": "지나다 + -았는데도."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 가격이 비싼데도 이 제품을 사는 사람이 많아요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque es caro, mucha gente compra este producto.",
+                  "Como es caro, poca gente lo compra.",
+                  "El producto es barato y todos lo compran."
+                ],
+                "respuesta": "Aunque es caro, mucha gente compra este producto.",
+                "explicacion": "Con adjetivo se usa -(으)ㄴ데도."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 온라인 몰이 매장에 비해서 가격이 싸요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La tienda en línea tiene precios más baratos que la tienda física.",
+                  "La tienda física es más barata.",
+                  "Las dos cuestan lo mismo."
+                ],
+                "respuesta": "La tienda en línea tiene precios más baratos que la tienda física.",
+                "explicacion": "Repaso de -에 비해서."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "b2-consumo-3-presupuesto",
+      "titulo": "El presupuesto del mes",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-suposicion-eul-tende",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 신발은 조금 작을 텐데 큰 사이즈로 바꿔 주세요.",
+            "romanizacion": "i sinbareun jogeum jageul tende keun saijeuro bakkwo juseyo",
+            "traduccion": "Estos zapatos le quedarán un poco pequeños, así que cámbielos por una talla más.",
+            "nota": "작을 텐데 expresa una suposición sobre el futuro.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "예산이 빠듯할 텐데 괜찮겠어요?",
+            "romanizacion": "yesani ppadeuthal tende gwaenchangesseoyo",
+            "traduccion": "El presupuesto estará ajustado, ¿está seguro de que está bien?",
+            "nota": "빠듯하다 es estar ajustado, justo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지금 사면 비쌀 텐데 다음 주 세일을 기다려요.",
+            "romanizacion": "jigeum samyeon bissal tende daeum ju seireul gidaryeoyo",
+            "traduccion": "Si compra ahora será caro, así que espere la rebaja de la próxima semana.",
+            "nota": "세일 es la rebaja; 기다리다, esperar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "고객님도 바쁘실 텐데 먼저 연락 주셔서 감사합니다.",
+            "romanizacion": "gogaengnimdo bappeusil tende meonjeo yeollak jusyeoseo gamsahamnida",
+            "traduccion": "Seguro que usted también está ocupado, gracias por contactarnos primero.",
+            "nota": "텐데 suaviza la frase y prepara el agradecimiento.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "배송이 늦을 텐데 다른 가게에서 살까요?",
+            "opciones": [
+              "El envío va a tardar, ¿compro en otra tienda?",
+              "El envío llegó rápido, así que compro aquí.",
+              "El envío ya terminó."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-(으)ㄹ 텐데 presenta una suposición sobre lo que va a pasar."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이번 달에 돈을 많이 썼을 텐데 괜찮아요?",
+            "opciones": [
+              "Habrás gastado mucho este mes, ¿estás bien?",
+              "Gastaste poco este mes, ¿estás bien?",
+              "No gastaste nada este mes."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "썼을 텐데 supone un hecho pasado probable."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "예산",
+                "romanizacion": "yesan",
+                "espanol": "presupuesto"
+              },
+              {
+                "id": "p2",
+                "coreano": "저축",
+                "romanizacion": "jeochuk",
+                "espanol": "ahorro"
+              },
+              {
+                "id": "p3",
+                "coreano": "할부",
+                "romanizacion": "halbu",
+                "espanol": "pago en cuotas"
+              },
+              {
+                "id": "p4",
+                "coreano": "목표",
+                "romanizacion": "mokpyo",
+                "espanol": "meta"
+              }
+            ],
+            "explicacion": "Se reciclan los cuatro ítems nuevos y la regla Suposición con matiz: -(으)ㄹ 텐데."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "예산이 빠듯___ 괜찮겠어요?",
+            "traduccion": "El presupuesto estará ajustado, ¿está seguro de que está bien?",
+            "respuesta": "할 텐데",
+            "alternativas": ["할 텐데"],
+            "explicacion": "빠듯하다 + -(으)ㄹ 텐데: 빠듯할 텐데."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Estos zapatos le quedarán un poco pequeños, así que cámbielos por una talla más.",
+            "coreano": "이 신발은 조금 작을 텐데 큰 사이즈로 바꿔 주세요.",
+            "romanizacion": "i sinbareun jogeum jageul tende keun saijeuro bakkwo juseyo",
+            "pista": "작다 + -(으)ㄹ 텐데; 바꿔 주세요, cámbielo."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Suposición con matiz: -(으)ㄹ 텐데",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ 텐데 = supongo que, aunque",
+            "contexto": "Aconsejar esperar la rebaja porque ahora es caro",
+            "palabras": ["지금 사면", "비쌀 텐데", "다음 주", "세일을 기다려요"],
+            "oracionCorrecta": "지금 사면 비쌀 텐데 다음 주 세일을 기다려요.",
+            "explicacion": "비싸다 + -(으)ㄹ 텐데: 비쌀 텐데."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "이 신발은 조금 작은 텐데 큰 사이즈로 바꿔 주세요.",
+            "traduccion": "Estos zapatos le quedarán un poco pequeños, así que cámbielos por una talla más.",
+            "reglaNombre": "Suposición con matiz: -(으)ㄹ 텐데",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ 텐데 = supongo que, aunque",
+            "correccion": "이 신발은 조금 작을 텐데 큰 사이즈로 바꿔 주세요.",
+            "explicacion": "La suposición futura usa -(으)ㄹ 텐데, no -(으)ㄴ 텐데."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El presupuesto del mes",
+            "texto": "저는 매달 예산을 세워요. 이번 달에는 옷과 신발을 사려고 했어요. 그런데 지난달에 비해서 지출이 많아서 예산이 빠듯해요. 친구가 새 신발을 추천해 줬는데 가격이 비쌀 텐데 지금 사면 후회할 것 같아요. 다음 주에 세일을 하면 그때 살 거예요. 오늘은 매장에서 신발을 신어 봤어요. 발이 조금 아플 텐데 큰 사이즈가 더 편할 것 같아요. 직원에게 물어보니 교환은 일주일 안에 가능하다고 했어요. 저는 계획을 세우고 천천히 사는 것이 좋아요.",
+            "traduccion": "Cada mes hago un presupuesto. Este mes pensaba comprar ropa y zapatos. Pero gasté más que el mes pasado, así que el presupuesto está ajustado. Una amiga me recomendó unos zapatos nuevos, y como el precio va a ser caro, creo que me arrepentiría si los compro ahora. Si hay rebaja la próxima semana, los compraré entonces. Hoy me probé los zapatos en la tienda. Probablemente me dolerá un poco el pie, así que creo que una talla más será más cómoda. Le pregunté al empleado y me dijo que el cambio es posible dentro de una semana. A mí me gusta hacer un plan y comprar con calma.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Por qué está ajustado el presupuesto?",
+                "opciones": [
+                  "Porque gastó más que el mes pasado",
+                  "Porque no trabajó este mes",
+                  "Porque ahorró mucho"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 지난달에 비해서 지출이 많아서 예산이 빠듯해요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Cuándo piensa comprar los zapatos?",
+                "opciones": [
+                  "Cuando haya rebaja la próxima semana",
+                  "Hoy mismo",
+                  "El mes que viene"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 다음 주에 세일을 하면 그때 살 거예요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué dijo el empleado?",
+                "opciones": [
+                  "Que el cambio es posible dentro de una semana",
+                  "Que no hay cambios",
+                  "Que la tienda cierra"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 교환은 일주일 안에 가능하다고 했어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "예산이 빠듯할 텐데 괜찮겠어요?",
+            "romanizacion": "yesani ppadeuthal tende gwaenchangesseoyo",
+            "traduccion": "El presupuesto estará ajustado, ¿está seguro de que está bien?"
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Suposición con matiz: -(으)ㄹ 텐데 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 이 신발은 조금 작을 텐데 큰 사이즈로 바꿔 주세요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Estos zapatos le quedarán un poco pequeños, así que cámbielos por una talla más.",
+                  "Estos zapatos son grandes, así que lléveselos.",
+                  "Estos zapatos son perfectos."
+                ],
+                "respuesta": "Estos zapatos le quedarán un poco pequeños, así que cámbielos por una talla más.",
+                "explicacion": "작을 텐데 presenta la suposición antes del consejo."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 예산이 빠듯___ 괜찮겠어요",
+                "tipo": "escribir",
+                "respuesta": "할 텐데",
+                "explicacion": "빠듯하다 + -(으)ㄹ 텐데."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "지금 사면 비쌀 텐데 다음 주 세일을 기다려요.",
+                  "지금 사면 비싼 텐데 다음 주 세일을 기다려요.",
+                  "지금 사면 비쌀 텐데가 다음 주 세일을 기다려요."
+                ],
+                "respuesta": "지금 사면 비쌀 텐데 다음 주 세일을 기다려요.",
+                "explicacion": "La suposición futura usa -(으)ㄹ 텐데."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Seguro que usted también está ocupado, gracias por contactarnos primero.",
+                "tipo": "escribir",
+                "respuesta": "고객님도 바쁘실 텐데 먼저 연락 주셔서 감사합니다.",
+                "explicacion": "바쁘시다 + -(으)ㄹ 텐데: 바쁘실 텐데."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 배송이 늦을 텐데 다른 가게에서 살까요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El envío va a tardar, ¿compro en otra tienda?",
+                  "El envío es rápido, compro aquí.",
+                  "No hay envío."
+                ],
+                "respuesta": "El envío va a tardar, ¿compro en otra tienda?",
+                "explicacion": "-(으)ㄹ 텐데 anticipa lo que probablemente ocurra."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 아직 새것인데도 교환이 안 돼요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aunque todavía está nuevo, no permiten el cambio.",
+                  "Como está nuevo, lo cambian.",
+                  "El producto es usado."
+                ],
+                "respuesta": "Aunque todavía está nuevo, no permiten el cambio.",
+                "explicacion": "Repaso de -는데도."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

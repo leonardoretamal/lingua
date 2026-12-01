@@ -71,36 +71,52 @@
       "orden": 8
     },
     {
-      "slug": "experiencias",
-      "titulo": "Unidad 9: Experiencias",
-      "descripcion": "Valorar experiencias y contar lo que dicen los demás, en la línea de Sejong 4B.",
+      "slug": "consumo-y-compras",
+      "titulo": "Unidad 9: Consumo y compras",
+      "descripcion": "Comparar precios, reclamar y cuidar el presupuesto, en la línea de Sejong 4B.",
       "cefrLevel": "B2",
       "topikLevel": 4,
       "orden": 9
     },
     {
-      "slug": "cocina",
-      "titulo": "Unidad 10: Cocina",
-      "descripcion": "Hablar de recetas, descubrimientos y hábitos, en la línea de Sejong 4B.",
+      "slug": "sociedad-y-medio-ambiente",
+      "titulo": "Unidad 10: Sociedad y medio ambiente",
+      "descripcion": "Hablar de reciclaje, problemas del barrio y respeto hacia las personas mayores, en la línea de Sejong 4B.",
       "cefrLevel": "B2",
       "topikLevel": 4,
       "orden": 10
     },
     {
-      "slug": "cine-y-moda",
-      "titulo": "Unidad 11: Cine, dramas y moda",
-      "descripcion": "Opinar sobre cultura y describir con matices, en la línea de Sejong 4B.",
+      "slug": "experiencias",
+      "titulo": "Unidad 11: Experiencias",
+      "descripcion": "Valorar experiencias y contar lo que dicen los demás, en la línea de Sejong 4B.",
       "cefrLevel": "B2",
       "topikLevel": 4,
       "orden": 11
     },
     {
-      "slug": "personalidad",
-      "titulo": "Unidad 12: Personalidad y opiniones",
-      "descripcion": "Justificar opiniones y sumar argumentos, en la línea de Sejong 4B.",
+      "slug": "cocina",
+      "titulo": "Unidad 12: Cocina",
+      "descripcion": "Hablar de recetas, descubrimientos y hábitos, en la línea de Sejong 4B.",
       "cefrLevel": "B2",
       "topikLevel": 4,
       "orden": 12
+    },
+    {
+      "slug": "cine-y-moda",
+      "titulo": "Unidad 13: Cine, dramas y moda",
+      "descripcion": "Opinar sobre cultura y describir con matices, en la línea de Sejong 4B.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 13
+    },
+    {
+      "slug": "personalidad",
+      "titulo": "Unidad 14: Personalidad y opiniones",
+      "descripcion": "Justificar opiniones y sumar argumentos, en la línea de Sejong 4B.",
+      "cefrLevel": "B2",
+      "topikLevel": 4,
+      "orden": 14
     },
     {
       "slug": "prueba-nivel-b2",

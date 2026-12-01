@@ -1,0 +1,32 @@
+{
+  "cursoSlug": "coreano-b2",
+  "unidadSlug": "consumo-y-compras",
+  "lecciones": [
+    {
+      "slug": "consumo-y-compras-chat",
+      "titulo": "Chat: Consumo y compras",
+      "dificultad": 3,
+      "orden": 4,
+      "tipo": "chat",
+      "intencion": "fluidez",
+      "duracionMinutos": 6,
+      "ejercicios": [
+        {
+          "tipo": "conversacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "tema": "Consumo y compras",
+            "situacion": "Llamas a una tienda para reclamar por un producto con un defecto. Explica qué compraste, compara precios y pide el cambio o el reembolso.",
+            "apertura": {
+              "coreano": "여보세요, 지난주에 산 가방에 문제가 있어서 전화했어요.",
+              "romanizacion": "yeoboseyo, jinanjue san gabange munjega isseoseo jeonhwaheosseoyo",
+              "traduccion": "Hola, llamo porque el bolso que compré la semana pasada tiene un problema."
+            },
+            "minimoIntercambios": 3
+          }
+        }
+      ]
+    }
+  ]
+}

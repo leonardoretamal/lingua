@@ -9,7 +9,7 @@
       "orden": 1,
       "tipo": "estandar",
       "intencion": "produccion",
-      "duracionMinutos": 7,
+      "duracionMinutos": 8,
       "reglaSlug": "b1-deseo-asseumyeon",
       "ejercicios": [
         {
@@ -61,8 +61,20 @@
           }
         },
         {
-          "tipo": "escuchar-elegir",
+          "tipo": "presentacion",
           "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "마당에 나무를 한 그루 심었어요.",
+            "romanizacion": "mangade namureul han geuru simyeosseoyo",
+            "traduccion": "Planté un árbol en el patio.",
+            "nota": "그루 es el contador de árboles: 한 그루, 두 그루.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 6,
           "formality": "formal",
           "payload": {
             "coreano": "큰 집에 살았으면 좋겠어요.",
@@ -77,7 +89,7 @@
         },
         {
           "tipo": "leer-elegir",
-          "orden": 6,
+          "orden": 7,
           "formality": "formal",
           "payload": {
             "coreano": "집이 조용했으면 좋겠어요.",
@@ -92,7 +104,7 @@
         },
         {
           "tipo": "emparejar",
-          "orden": 7,
+          "orden": 8,
           "formality": "formal",
           "payload": {
             "pares": [
@@ -126,7 +138,7 @@
         },
         {
           "tipo": "completar-hueco",
-          "orden": 8,
+          "orden": 9,
           "formality": "formal",
           "payload": {
             "oracionConHueco": "큰 집에 ___ 좋겠어요.",
@@ -137,7 +149,7 @@
         },
         {
           "tipo": "escribir-coreano",
-          "orden": 9,
+          "orden": 10,
           "formality": "formal",
           "payload": {
             "espanol": "Ojalá la casa fuera tranquila.",
@@ -149,7 +161,7 @@
         },
         {
           "tipo": "construir-oracion",
-          "orden": 10,
+          "orden": 11,
           "formality": "formal",
           "payload": {
             "reglaNombre": "Desear: -았으면/었으면 좋겠다",
@@ -162,7 +174,7 @@
         },
         {
           "tipo": "detectar-error",
-          "orden": 11,
+          "orden": 12,
           "formality": "formal",
           "payload": {
             "oracionConError": "날씨가 따뜻해지었어요.",
@@ -175,7 +187,7 @@
         },
         {
           "tipo": "lectura",
-          "orden": 12,
+          "orden": 13,
           "formality": "formal",
           "payload": {
             "titulo": "La casa de mis sueños",
@@ -206,13 +218,20 @@
                 "opciones": ["Tomar café por la mañana", "Leer por la noche", "Cocinar con amigos"],
                 "indiceCorrecto": 0,
                 "explicacion": "Dice 발코니에서는 아침에 커피를 마시고 싶어요."
+              },
+              {
+                "id": "r4",
+                "enunciado": "¿Cuántos árboles quiere plantar en el jardín?",
+                "opciones": ["Uno", "Dos", "Ninguno"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 작은 나무도 한 그루 심고 싶어요."
               }
             ]
           }
         },
         {
           "tipo": "pronunciar",
-          "orden": 13,
+          "orden": 14,
           "formality": "formal",
           "payload": {
             "coreano": "큰 집에 살았으면 좋겠어요",
@@ -222,7 +241,7 @@
         },
         {
           "tipo": "test-mixto",
-          "orden": 14,
+          "orden": 15,
           "formality": "formal",
           "payload": {
             "instrucciones": "Repasa -았으면/었으면 좋겠다 y el reciclaje de -아/어지다.",

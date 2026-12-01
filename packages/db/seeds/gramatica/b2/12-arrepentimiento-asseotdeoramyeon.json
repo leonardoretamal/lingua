@@ -1,0 +1,50 @@
+{
+  "slug": "b2-arrepentimiento-asseotdeoramyeon",
+  "nombre": "Arrepentimiento: -았/었더라면",
+  "cefrLevel": "B2",
+  "formula": "verbo + -았/었더라면 = si hubiera (hecho)",
+  "orden": 12,
+  "ejemplos": [
+    {
+      "coreano": "일찍 갔더라면 만났을 거예요.",
+      "romanizacion": "iljjik gatdeoramyeon mannasseul geoyeyo",
+      "traduccion": "Si hubiera ido temprano, lo habría visto."
+    },
+    {
+      "coreano": "공부했더라면 합격했을 텐데요.",
+      "romanizacion": "gongbuhaetdeoramyeon hapgyeokhaesseul tendeyo",
+      "traduccion": "Si hubiera estudiado, habría aprobado."
+    },
+    {
+      "coreano": "더 일찍 시작했더라면 좋았을 거예요.",
+      "romanizacion": "deo iljjik sijakhaetdeoramyeon joasseul geoyeyo",
+      "traduccion": "Si hubiéramos empezado antes, habría sido mejor."
+    }
+  ],
+  "excepciones": [
+    "Expresa un pasado hipotético que ya no se puede cambiar.",
+    "Se combina con -(으)ㄹ 텐데 o -(으)ㄹ 거예요.",
+    "A diferencia de -았으면, tiene un matiz de arrepentimiento."
+  ],
+  "comparacionEs": "Es el si hubiera... del español, con arrepentimiento por lo que no fue.",
+  "comparacionEn": "It is the counterfactual past: if I had done, expressing regret.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "그때 말했더라면 달라졌을 거예요.",
+      "romanizacion": "geuttae malhaetdeoramyeon dallajyeosseul geoyeyo",
+      "traduccion": "Si lo hubiera dicho entonces, habría cambiado."
+    },
+    {
+      "coreano": "그때 열심히 공부했더라면 합격했을 거예요.",
+      "romanizacion": "geuttae yeolsimhi gongbuhaetdeoramyeon hapgyeokhaesseul geoyeyo",
+      "traduccion": "Si hubiera estudiado con esfuerzo entonces, habría aprobado."
+    },
+    {
+      "coreano": "일찍 출발했더라면 늦지 않았을 텐데.",
+      "romanizacion": "iljjik chulbalhaetdeoramyeon neutji anasseul tende",
+      "traduccion": "Si hubiera salido temprano, no habría llegado tarde."
+    }
+  ],
+  "etimologia": "Combina el pasado -았/었더라 con la condición -면 para crear el hipotético irreal.",
+  "comparacionZh": "El chino usa 如果当时...就好了 (rúguǒ dāngshí...jiù hǎo le) para el arrepentimiento. El coreano usa -았/었더라면 en el mismo sentido contrafactual."
+}

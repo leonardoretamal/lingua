@@ -1,0 +1,50 @@
+{
+  "slug": "b2-aunque-myeonseodo",
+  "nombre": "Aunque: -(으)면서도",
+  "cefrLevel": "B2",
+  "formula": "verbo o adjetivo + -(으)면서도 = aunque, a pesar de que",
+  "orden": 31,
+  "ejemplos": [
+    {
+      "coreano": "알면서도 모르는 척했어요.",
+      "romanizacion": "almyeonseodo moreuneun cheokhaesseoyo",
+      "traduccion": "Aunque lo sabía, fingí no saberlo."
+    },
+    {
+      "coreano": "비싸면서도 잘 팔려요.",
+      "romanizacion": "bissamyeonseodo jal pallyeoyo",
+      "traduccion": "Aunque es caro, se vende bien."
+    },
+    {
+      "coreano": "힘들면서도 계속했어요.",
+      "romanizacion": "himdeumyeonseodo gyesokhaesseoyo",
+      "traduccion": "Aunque era difícil, seguí."
+    }
+  ],
+  "excepciones": [
+    "Combina simultaneidad y concesión: hace y a la vez no hace.",
+    "Solo se usa con verbos o adjetivos, no con sustantivos.",
+    "Marca una contradicción entre lo que se siente y lo que se hace."
+  ],
+  "comparacionEs": "Es el aunque con matiz de contradicción interna del español.",
+  "comparacionEn": "It means even though, with a nuance of internal contradiction.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "싫으면서도 참았어요.",
+      "romanizacion": "sireumyeonseodo chamasseoyo",
+      "traduccion": "Aunque no me gustaba, lo aguanté."
+    },
+    {
+      "coreano": "위험한 줄 알면서도 도전했어요.",
+      "romanizacion": "wiheomhan jul almyeonseodo dojeonhaesseoyo",
+      "traduccion": "Aunque sabía que era peligroso, lo intenté."
+    },
+    {
+      "coreano": "피곤하면서도 일을 계속했어요.",
+      "romanizacion": "pigonhamyeonseodo ireul gyesokhaesseoyo",
+      "traduccion": "Aunque estaba cansado, seguí trabajando."
+    }
+  ],
+  "etimologia": "Añade 도 (también/incluso) a -면서 para reforzar la concesión.",
+  "comparacionZh": "El chino usa 虽然...却 (suīrán...què) para la contradicción interna. El coreano usa -(으)면서도 con ese mismo matiz."
+}

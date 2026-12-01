@@ -2126,11 +2126,11 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     rol: 'Una persona nativa coreana en la situación descrita',
     objetivo: 'Preparar un discurso emotivo para una graduación',
     apertura: {
-      coreano: '내일 연설을 해야 하는데 실수할까 봐 너무 떨려. 어떻게 준비하면 좋을까?',
+      coreano: '내일 연설을 해야 하는데 실수할 것 같아서 너무 떨려. 어떻게 준비하면 좋을까?',
       romanizacion:
-        'naeil yeonseoreul haeya haneunde silsuhalkkwa bwa neomu tteollyeo. eotteoke junbihamyeon joeulkka?',
+        'naeil yeonseoreul haeya haneunde silsuhal geot gataseo neomu tteollyeo. eotteoke junbihamyeon joeulkka?',
       traduccion:
-        'Mañana tengo que dar el discurso y tiemblo por miedo a equivocarme. ¿Cómo debería prepararme?',
+        'Mañana tengo que dar el discurso y tiemblo porque siento que me voy a equivocar. ¿Cómo debería prepararme?',
     },
     turnos: 5,
     rubrica: [
@@ -2762,6 +2762,83 @@ const ESCENARIOS: Record<string, EscenarioRoleplay> = {
     turnos: 5,
     rubrica: [
       'Cumple el objetivo: La visita al museo',
+      'Usa el registro adecuado a la situación',
+      'Responde con frases propias del nivel',
+      'Mantiene la conversación y pide aclaraciones si hace falta',
+    ],
+  },
+  'consumo-y-compras-chat': {
+    leccionSlug: 'consumo-y-compras-chat',
+    nivel: 'B2',
+    unidad: 'Unidad 9: Consumo y compras',
+    rol: 'Una persona nativa coreana en la situación descrita',
+    objetivo: 'Consumo y compras',
+    apertura: {
+      coreano: '여보세요, 지난주에 산 가방에 문제가 있어서 전화했어요.',
+      romanizacion: 'yeoboseyo, jinanjue san gabange munjega isseoseo jeonhwaheosseoyo',
+      traduccion: 'Hola, llamo porque el bolso que compré la semana pasada tiene un problema.',
+    },
+    turnos: 6,
+    rubrica: [
+      'Cumple el objetivo: Consumo y compras',
+      'Usa el registro adecuado a la situación',
+      'Responde con frases propias del nivel',
+      'Mantiene la conversación y pide aclaraciones si hace falta',
+    ],
+  },
+  'consumo-y-compras-llamada': {
+    leccionSlug: 'consumo-y-compras-llamada',
+    nivel: 'B2',
+    unidad: 'Unidad 9: Consumo y compras',
+    rol: 'Una persona nativa coreana en la situación descrita',
+    objetivo: 'Reclamación de compra',
+    apertura: {
+      coreano: '고객님, 문의하신 교환 건으로 연락드렸어요.',
+      romanizacion: 'gogaengnim, munuihasin gyohwan geoneuro yeollakdeuryeosseoyo',
+      traduccion: 'Estimado cliente, lo llamo por el cambio que consultó.',
+    },
+    turnos: 5,
+    rubrica: [
+      'Cumple el objetivo: Reclamación de compra',
+      'Usa el registro adecuado a la situación',
+      'Responde con frases propias del nivel',
+      'Mantiene la conversación y pide aclaraciones si hace falta',
+    ],
+  },
+  'sociedad-y-medio-ambiente-chat': {
+    leccionSlug: 'sociedad-y-medio-ambiente-chat',
+    nivel: 'B2',
+    unidad: 'Unidad 10: Sociedad y medio ambiente',
+    rol: 'Una persona nativa coreana en la situación descrita',
+    objetivo: 'Sociedad y medio ambiente',
+    apertura: {
+      coreano: '우리 아파트 분리수거가 요즘 잘 안 되는 것 같아요.',
+      romanizacion: 'uri apateu bunrisugeoga yojeum jal an doeneun geot gatayo',
+      traduccion:
+        'Parece que últimamente la separación de basura no se hace bien en nuestro edificio.',
+    },
+    turnos: 6,
+    rubrica: [
+      'Cumple el objetivo: Sociedad y medio ambiente',
+      'Usa el registro adecuado a la situación',
+      'Responde con frases propias del nivel',
+      'Mantiene la conversación y pide aclaraciones si hace falta',
+    ],
+  },
+  'sociedad-y-medio-ambiente-llamada': {
+    leccionSlug: 'sociedad-y-medio-ambiente-llamada',
+    nivel: 'B2',
+    unidad: 'Unidad 10: Sociedad y medio ambiente',
+    rol: 'Una persona nativa coreana en la situación descrita',
+    objetivo: 'Medio ambiente en la comunidad',
+    apertura: {
+      coreano: '안녕하세요, 다음 달 환경 행사 때문에 연락드렸어요.',
+      romanizacion: 'annyeonghaseyo, daeum dal hwangyeong haengsa ttaemune yeollakdeuryeosseoyo',
+      traduccion: 'Hola, lo llamo por el evento ambiental del mes que viene.',
+    },
+    turnos: 5,
+    rubrica: [
+      'Cumple el objetivo: Medio ambiente en la comunidad',
       'Usa el registro adecuado a la situación',
       'Responde con frases propias del nivel',
       'Mantiene la conversación y pide aclaraciones si hace falta',

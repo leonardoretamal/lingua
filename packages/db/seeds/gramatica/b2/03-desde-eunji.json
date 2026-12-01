@@ -1,0 +1,50 @@
+{
+  "slug": "b2-desde-eunji",
+  "nombre": "Desde que: -(으)ㄴ 지",
+  "cefrLevel": "B2",
+  "formula": "verbo + -(으)ㄴ 지 + tiempo = hace (tiempo) desde que...",
+  "orden": 3,
+  "ejemplos": [
+    {
+      "coreano": "한국어를 배운 지 일 년 됐어요.",
+      "romanizacion": "hangugeoreul baeun ji il nyeon dwaesseoyo",
+      "traduccion": "Hace un año que aprendo coreano."
+    },
+    {
+      "coreano": "여기에서 산 지 두 달 됐어요.",
+      "romanizacion": "yeogieseo san ji du dal dwaesseoyo",
+      "traduccion": "Hace dos meses que vivo aquí."
+    },
+    {
+      "coreano": "한국에 온 지 얼마나 됐어요?",
+      "romanizacion": "hanguge on ji eolmana dwaesseoyo",
+      "traduccion": "¿Cuánto tiempo hace que llegó a Corea?"
+    }
+  ],
+  "excepciones": [
+    "El verbo va en pasado antes de 지, aunque la acción continúe.",
+    "Se usa con 되다 para medir el tiempo transcurrido.",
+    "No confundir con -(으)ㄴ 적이 있다, que es la experiencia."
+  ],
+  "comparacionEs": "Equivale a hace X tiempo que... del español, con el verbo en pasado.",
+  "comparacionEn": "It expresses how long it has been since an action started.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 회사에서 일한 지 삼 년 됐어요.",
+      "romanizacion": "i hoesaseo ilhan ji sam nyeon dwaesseoyo",
+      "traduccion": "Hace tres años que trabajo en esta empresa."
+    },
+    {
+      "coreano": "운동을 시작한 지 두 달 됐어요.",
+      "romanizacion": "undongeul sijakhan ji du dal dwaesseoyo",
+      "traduccion": "Hace dos meses que empecé a hacer ejercicio."
+    },
+    {
+      "coreano": "이사한 지 한 달밖에 안 됐어요.",
+      "romanizacion": "isahan ji han dalbakke an dwaesseoyo",
+      "traduccion": "Hace apenas un mes que me mudé."
+    }
+  ],
+  "etimologia": "지 viene de la idea de tiempo transcurrido; -(으)ㄴ 지 marca el punto de partida.",
+  "comparacionZh": "El chino dice 已经...了 con el tiempo (已经三年了). El coreano usa -(으)ㄴ 지 + tiempo + 되다, con el verbo en pasado."
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "b2-concesion-neundedo",
+  "nombre": "Aunque, a pesar de: -는데도",
+  "cefrLevel": "B2",
+  "formula": "verbo + -는데도 · adjetivo + -(으)ㄴ데도 · sustantivo + 인데도 = aunque, a pesar de que",
+  "orden": 21,
+  "ejemplos": [
+    {
+      "coreano": "아직 새것인데도 교환이 안 돼요.",
+      "romanizacion": "ajik saegeosindedo gyohwani an dwaeyo",
+      "traduccion": "Aunque todavía está nuevo, no permiten el cambio."
+    },
+    {
+      "coreano": "영수증을 가지고 갔는데도 직원이 거절했어요.",
+      "romanizacion": "yeongsujeungeul gajigo ganneundeodo jigwoni geoyeolhaesseoyo",
+      "traduccion": "Aunque llevé el recibo, el empleado se negó."
+    },
+    {
+      "coreano": "보증 기간이 지났는데도 무료로 고쳐 줬어요.",
+      "romanizacion": "bojeung gigani jinanneundeodo muryoro gochyeo jwosseoyo",
+      "traduccion": "Aunque el periodo de garantía había pasado, lo repararon gratis."
+    },
+    {
+      "coreano": "가격이 비싼데도 이 제품을 사는 사람이 많아요.",
+      "romanizacion": "gagyeogi bissandeodo i jepumeul saneun sarami manayo",
+      "traduccion": "Aunque es caro, mucha gente compra este producto."
+    }
+  ],
+  "excepciones": [
+    "Con adjetivo se usa -(으)ㄴ데도: 비싼데도, 조용한데도.",
+    "Con sustantivo se usa 인데도: 새것인데도, 학생인데도.",
+    "Con pasado la terminación va antes: 갔는데도.",
+    "No se usa en oraciones imperativas ni de sugerencia.",
+    "En registro escrito formal equivale a -음에도 불구하고."
+  ],
+  "comparacionEs": "Es un aunque que acepta el hecho y presenta el resultado contrario: a pesar de eso.",
+  "comparacionEn": "It is even though or despite: the fact is granted and the opposite result follows.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "설명서를 읽었는데도 사용법을 모르겠어요.",
+      "romanizacion": "seolmyeongseoreul ireonneundeodo sayongbeobeul moreugesseoyo",
+      "traduccion": "Aunque leí el manual, no entiendo cómo usarlo."
+    },
+    {
+      "coreano": "직원에게 여러 번 말했는데도 답이 없었어요.",
+      "romanizacion": "jigwonege yeoreo beon malhaenneundeodo dabi eopseosseoyo",
+      "traduccion": "Aunque le hablé varias veces al empleado, no hubo respuesta."
+    },
+    {
+      "coreano": "그 제품은 광고가 많은데도 품질이 좋지 않아요.",
+      "romanizacion": "geu jepumeun gwanggoro manneundeodo pumjiri jochi anayo",
+      "traduccion": "Aunque ese producto tiene mucha publicidad, su calidad no es buena."
+    }
+  ],
+  "etimologia": "-는데 (fondo) + 도 (también, incluso): incluso con ese fondo, el resultado es otro.",
+  "comparacionZh": "El chino usa 虽然...却. El coreano concede con -는데도 y presenta el resultado contrario."
+}
