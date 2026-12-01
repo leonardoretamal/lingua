@@ -4,23 +4,23 @@
   "lecciones": [
     {
       "slug": "b2-decisiones-1-para-lograrlo",
-      "titulo": "Para lograrlo",
+      "titulo": "Mientras me preparo",
       "dificultad": 4,
       "orden": 1,
       "tipo": "estandar",
       "intencion": "produccion",
       "duracionMinutos": 7,
-      "reglaSlug": "b2-proposito-gi-wihae",
+      "reglaSlug": "b2-simultaneidad-myeonseo",
       "ejercicios": [
         {
           "tipo": "presentacion",
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "한국어 시험에 합격하기 위해서 매일 공부해요.",
-            "romanizacion": "hangugeo siheome hapgyeokhagi wihaeseo maeil gongbuhaeyo",
-            "traduccion": "Para aprobar el examen de coreano, estudio todos los días.",
-            "nota": "-기 위해서 expresa el propósito de una acción.",
+            "coreano": "한국어 시험을 준비하면서 매일 단어를 외워요.",
+            "romanizacion": "hangugeo siheomeul junbihamyeonseo maeil daneoreul oeweoyo",
+            "traduccion": "Mientras preparo el examen de coreano, memorizo vocabulario todos los días.",
+            "nota": "-(으)면서 une dos acciones de la misma persona que ocurren a la vez.",
             "formalidad": "formal"
           }
         },
@@ -29,10 +29,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "건강을 위해서 아침마다 운동을 해요.",
-            "romanizacion": "geongangeul wihaeseo achimmada undongeul haeyo",
-            "traduccion": "Para la salud, hago ejercicio todas las mañanas.",
-            "nota": "Con sustantivos se usa 을/를 위해서.",
+            "coreano": "퇴근 후에는 드라마를 보면서 듣기 연습을 해요.",
+            "romanizacion": "toegeun hueneun deuramareul bomyeonseo deutgi yeonseubeul haeyo",
+            "traduccion": "Después del trabajo practico la escucha mientras veo dramas.",
+            "nota": "보다 + -면서: 보면서, mientras veo.",
             "formalidad": "formal"
           }
         },
@@ -41,10 +41,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "목표를 이루기 위해서는 꾸준한 노력이 필요해요.",
-            "romanizacion": "mokpyoreul irugi wihaeseoneun kkujunhan noryeogi piryohaeyo",
-            "traduccion": "Para alcanzar la meta hace falta un esfuerzo constante.",
-            "nota": "목표 es la meta; 꾸준하다, constante.",
+            "coreano": "음악을 들으면서 공부하면 집중이 잘 돼요.",
+            "romanizacion": "eumageul deureumyeonseo gongbuhamyeon jipjungi jal dwaeyo",
+            "traduccion": "Si estudio mientras escucho música, me concentro bien.",
+            "nota": "듣다 + -으면서: 들으면서. La condición con -면 es de B1.",
             "formalidad": "formal"
           }
         },
@@ -53,14 +53,14 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "더 좋은 기회를 얻기 위해서 이사했어요.",
+            "coreano": "지하철을 기다리면서 단어를 외워요.",
             "opciones": [
-              "Me mudé para conseguir una mejor oportunidad.",
-              "Me mudé por casualidad.",
-              "No me mudé."
+              "Memorizo vocabulario mientras espero el metro.",
+              "Memorizo vocabulario después de tomar el metro.",
+              "No espero el metro."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "얻기 위해서 expresa el propósito de la mudanza."
+            "explicacion": "기다리다 + -(으)면서: dos acciones simultáneas."
           }
         },
         {
@@ -68,14 +68,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "습관을 바꾸기 위해서 작은 것부터 시작했어요.",
+            "coreano": "친구와 이야기하면서 공부 계획을 세웠어요.",
             "opciones": [
-              "Empecé por cosas pequeñas para cambiar el hábito.",
-              "Cambié todos mis hábitos de golpe.",
-              "No cambié ningún hábito."
+              "Hice el plan de estudio conversando con una amiga.",
+              "Hice el plan de estudio sin hablar con nadie.",
+              "No hice ningún plan."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "바꾸기 위해서 indica el propósito del cambio."
+            "explicacion": "이야기하다 + -(으)면서: hablar y planear a la vez."
           }
         },
         {
@@ -109,7 +109,7 @@
                 "espanol": "logro"
               }
             ],
-            "explicacion": "Se reciclan los siete ítems nuevos y la regla Propósito: -기 위해서."
+            "explicacion": "Se reciclan los siete ítems nuevos y la regla Dos acciones a la vez: -(으)면서."
           }
         },
         {
@@ -117,11 +117,11 @@
           "orden": 7,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "한국어 시험에 합격하___ 위해서 매일 공부해요.",
-            "traduccion": "Para aprobar el examen de coreano, estudio todos los días.",
-            "respuesta": "기",
-            "alternativas": ["기"],
-            "explicacion": "합격하다 + -기 위해서: 합격하기 위해서."
+            "oracionConHueco": "한국어 시험을 준비___ 매일 단어를 외워요.",
+            "traduccion": "Mientras preparo el examen de coreano, memorizo vocabulario todos los días.",
+            "respuesta": "하면서",
+            "alternativas": ["하면서"],
+            "explicacion": "준비하다 + -(으)면서: 준비하면서."
           }
         },
         {
@@ -129,10 +129,10 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "traduccion": "Trabajo con constancia para alcanzar mi meta.",
-            "palabras": ["목표를", "이루기 위해서", "꾸준히", "노력해요"],
-            "oracionCorrecta": "목표를 이루기 위해서 꾸준히 노력해요.",
-            "explicacion": "El propósito va antes de la acción principal."
+            "traduccion": "Practico la escucha mientras veo dramas.",
+            "palabras": ["드라마를", "보면서", "듣기", "연습을", "해요"],
+            "oracionCorrecta": "드라마를 보면서 듣기 연습을 해요.",
+            "explicacion": "La acción simultánea va antes de la principal."
           }
         },
         {
@@ -140,12 +140,12 @@
           "orden": 9,
           "formality": "formal",
           "payload": {
-            "reglaNombre": "Propósito: -기 위해서",
-            "reglaFormula": "verbo + -기 위해서 · sustantivo + 을/를 위해서 = para, con el fin de",
-            "contexto": "Decir que haces ejercicio para la salud",
-            "palabras": ["건강을", "위해서", "아침마다", "운동해요"],
-            "oracionCorrecta": "건강을 위해서 아침마다 운동해요.",
-            "explicacion": "Con un sustantivo se usa 을/를 위해서."
+            "reglaNombre": "Dos acciones a la vez: -(으)면서",
+            "reglaFormula": "verbo + -(으)면서 = mientras hace... y a la vez...",
+            "contexto": "Decir que memorizas vocabulario mientras esperas el metro",
+            "palabras": ["지하철을", "기다리면서", "단어를", "외워요"],
+            "oracionCorrecta": "지하철을 기다리면서 단어를 외워요.",
+            "explicacion": "기다리다 + -(으)면서."
           }
         },
         {
@@ -153,12 +153,12 @@
           "orden": 10,
           "formality": "formal",
           "payload": {
-            "oracionConError": "합격하러 위해서 공부해요.",
-            "traduccion": "Estudio para aprobar.",
-            "reglaNombre": "Propósito: -기 위해서",
-            "reglaFormula": "verbo + -기 위해서 · sustantivo + 을/를 위해서 = para, con el fin de",
-            "correccion": "합격하기 위해서 공부해요.",
-            "explicacion": "-러 no se combina con 위해서; la forma correcta es -기 위해서."
+            "oracionConError": "드라마를 보으면서 공부해요.",
+            "traduccion": "Estudio mientras veo dramas.",
+            "reglaNombre": "Dos acciones a la vez: -(으)면서",
+            "reglaFormula": "verbo + -(으)면서 = mientras hace... y a la vez...",
+            "correccion": "드라마를 보면서 공부해요.",
+            "explicacion": "보다 termina en vocal y toma -면서, no -으면서."
           }
         },
         {
@@ -166,10 +166,10 @@
           "orden": 11,
           "formality": "formal",
           "payload": {
-            "espanol": "Para alcanzar mi meta, necesito un esfuerzo constante.",
-            "coreano": "목표를 이루기 위해서 꾸준한 노력이 필요해요.",
-            "romanizacion": "mokpyoreul irugi wihaeseo kkujunhan noryeogi piryohaeyo",
-            "pista": "이루다 + -기 위해서; 필요하다."
+            "espanol": "Mientras preparo el examen de coreano, memorizo vocabulario todos los días.",
+            "coreano": "한국어 시험을 준비하면서 매일 단어를 외워요.",
+            "romanizacion": "hangugeo siheomeul junbihamyeonseo maeil daneoreul oeweoyo",
+            "pista": "준비하다 + -(으)면서."
           }
         },
         {
@@ -177,9 +177,9 @@
           "orden": 12,
           "formality": "formal",
           "payload": {
-            "coreano": "건강을 위해서 아침마다 운동해요.",
-            "romanizacion": "geongangeul wihaeseo achimmada undonghaeyo",
-            "traduccion": "Para la salud, hago ejercicio todas las mañanas."
+            "coreano": "퇴근 후에는 드라마를 보면서 듣기 연습을 해요.",
+            "romanizacion": "toegeun hueneun deuramareul bomyeonseo deutgi yeonseubeul haeyo",
+            "traduccion": "Después del trabajo practico la escucha mientras veo dramas."
           }
         },
         {
@@ -188,8 +188,8 @@
           "formality": "formal",
           "payload": {
             "titulo": "Un hábito que cambió todo",
-            "texto": "작년에 한국어 시험에 떨어졌어요. 그래서 올해는 꼭 합격하기 위해서 공부 방법을 바꾸었어요. 매일 아침 삼십 분씩 단어를 외우기로 했어요. 퇴근 후에는 드라마를 보면서 듣기 연습을 해요. 주말에는 친구와 한국어로만 대화하려고 노력해요. 처음에는 힘들었지만 한 달 뒤부터 성과가 보였어요. 목표를 이루기 위해서는 꾸준함이 가장 중요하다는 것을 배웠어요. 올해는 포기하지 않을 거예요. 시험 전날에는 일찍 자고 컨디션을 관리했어요. 시험장에서는 긴장했지만 평소처럼 차분하게 문제를 읽었어요. 결과를 기다리는 동안에도 매일 조금씩 공부를 계속했어요. 합격 여부보다 꾸준히 해 온 시간이 더 값졌어요. 결과가 나오면 가족과 함께 축하하고 싶어요.",
-            "traduccion": "El año pasado reprobé el examen de coreano. Por eso este año, para aprobar sin falta, cambié mi método de estudio. Decidí memorizar vocabulario treinta minutos cada mañana. Después del trabajo practico la escucha viendo dramas. Los fines de semana me esfuerzo por conversar solo en coreano con una amiga. Al principio fue difícil, pero desde el segundo mes empecé a ver resultados. Aprendí que para alcanzar una meta lo más importante es la constancia. Este año no me rendiré. La noche antes del examen dormí temprano y cuidé mi estado. En la sala de examen estaba nervioso, pero leí las preguntas con calma como siempre. Mientras esperaba el resultado, seguí estudiando un poco cada día. Más que aprobar, valoré el tiempo que había dedicado con constancia. Cuando salga el resultado, quiero celebrarlo con mi familia.",
+            "texto": "작년에 한국어 시험에 떨어졌어요. 그래서 올해는 공부 방법을 바꾸었어요. 매일 아침 삼십 분씩 단어를 외우면서 지하철에서도 복습해요. 퇴근 후에는 드라마를 보면서 듣기 연습을 해요. 주말에는 친구와 한국어로만 대화하면서 말하기를 연습해요. 처음에는 힘들었지만 한 달 뒤부터 성과가 보였어요. 목표를 이루려면 꾸준함이 가장 중요하다는 것을 배웠어요. 올해는 포기하지 않을 거예요. 시험 전날에는 일찍 자고 컨디션을 관리했어요. 시험장에서는 긴장했지만 평소처럼 차분하게 문제를 읽었어요. 결과를 기다리는 동안에도 매일 조금씩 공부를 계속했어요. 합격 여부보다 꾸준히 해 온 시간이 더 값졌어요. 결과가 나오면 가족과 함께 축하하고 싶어요.",
+            "traduccion": "El año pasado reprobé el examen de coreano. Por eso este año cambié mi método de estudio. Memorizo vocabulario treinta minutos cada mañana y también repaso en el metro. Después del trabajo practico la escucha mientras veo dramas. Los fines de semana practico el habla conversando solo en coreano con una amiga. Al principio fue difícil, pero desde el segundo mes empecé a ver resultados. Aprendí que para alcanzar una meta lo más importante es la constancia. Este año no me rendiré. La noche antes del examen dormí temprano y cuidé mi estado. En la sala de examen estaba nervioso, pero leí las preguntas con calma como siempre. Mientras esperaba el resultado, seguí estudiando un poco cada día. Más que aprobar, valoré el tiempo que había dedicado con constancia. Cuando salga el resultado, quiero celebrarlo con mi familia.",
             "preguntas": [
               {
                 "id": "r1",
@@ -207,7 +207,7 @@
                   "Sale a correr"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 퇴근 후에는 드라마를 보면서 듣기 연습을 해요."
+                "explicacion": "Dice 드라마를 보면서 듣기 연습을 해요."
               },
               {
                 "id": "r3",
@@ -228,69 +228,69 @@
           "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa Propósito: -기 위해서 y la regla anterior del curso.",
+            "instrucciones": "Repasa Dos acciones a la vez: -(으)면서 y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 한국어 시험에 합격하기 위해서 매일 공부해요?",
+                "enunciado": "¿Qué significa 한국어 시험을 준비하면서 매일 단어를 외워요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Para aprobar el examen de coreano, estudio todos los días.",
-                  "Aprobé el examen de coreano y dejé de estudiar.",
-                  "Estudio coreano solo los fines de semana."
+                  "Mientras preparo el examen de coreano, memorizo vocabulario todos los días.",
+                  "Preparo el examen de coreano y después memorizo vocabulario.",
+                  "No memorizo vocabulario."
                 ],
-                "respuesta": "Para aprobar el examen de coreano, estudio todos los días.",
-                "explicacion": "-기 위해서 expresa el propósito."
+                "respuesta": "Mientras preparo el examen de coreano, memorizo vocabulario todos los días.",
+                "explicacion": "-(으)면서 une dos acciones simultáneas."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 한국어 시험에 합격하___ 위해서 매일 공부해요",
+                "enunciado": "Completa: 한국어 시험을 준비___ 매일 단어를 외워요",
                 "tipo": "escribir",
-                "respuesta": "기",
-                "explicacion": "합격하다 + -기 위해서."
+                "respuesta": "하면서",
+                "explicacion": "준비하다 + -(으)면서."
               },
               {
                 "id": "q3",
                 "enunciado": "Elige la frase correcta",
                 "tipo": "elegir",
                 "opciones": [
-                  "건강을 위해서 아침마다 운동해요.",
-                  "건강을 위해 해서 아침마다 운동해요.",
-                  "건강을 위하서 아침마다 운동해요."
+                  "드라마를 보면서 공부해요.",
+                  "드라마를 보으면서 공부해요.",
+                  "드라마를 보면서가 공부해요."
                 ],
-                "respuesta": "건강을 위해서 아침마다 운동해요.",
-                "explicacion": "La forma fija con sustantivo es 을/를 위해서."
+                "respuesta": "드라마를 보면서 공부해요.",
+                "explicacion": "보다 toma -면서 en el mismo tiempo."
               },
               {
                 "id": "q4",
-                "enunciado": "Escribe: Para alcanzar mi meta, necesito un esfuerzo constante.",
+                "enunciado": "Escribe: Practico la escucha mientras veo dramas.",
                 "tipo": "escribir",
-                "respuesta": "목표를 이루기 위해서 꾸준한 노력이 필요해요.",
-                "explicacion": "이루다 + -기 위해서."
+                "respuesta": "드라마를 보면서 듣기 연습을 해요.",
+                "explicacion": "보다 + -면서."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 더 좋은 기회를 얻기 위해서 이사했어요?",
+                "enunciado": "¿Qué significa 지하철을 기다리면서 단어를 외워요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Me mudé para conseguir una mejor oportunidad.",
-                  "Me mudé porque perdí una oportunidad.",
-                  "No me mudé porque no había oportunidades."
+                  "Memorizo vocabulario mientras espero el metro.",
+                  "Memorizo vocabulario antes de esperar el metro.",
+                  "No tomo el metro."
                 ],
-                "respuesta": "Me mudé para conseguir una mejor oportunidad.",
-                "explicacion": "얻기 위해서 indica el propósito."
+                "respuesta": "Memorizo vocabulario mientras espero el metro.",
+                "explicacion": "기다리면서 presenta la acción simultánea."
               },
               {
                 "id": "q6",
-                "enunciado": "Repaso de la regla anterior: ¿qué significa 제가 먼저 갈 테니까 따라오세요?",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 음악을 작게 틀어 주세요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como yo iré primero, sígame.",
-                  "Vaya usted primero, yo me quedo.",
-                  "No vaya, por favor."
+                  "Ponga la música baja.",
+                  "Ponga la música muy alta.",
+                  "Apague la música."
                 ],
-                "respuesta": "Como yo iré primero, sígame.",
-                "explicacion": "Repaso de -(으)ㄹ 테니까: base de una petición."
+                "respuesta": "Ponga la música baja.",
+                "explicacion": "Repaso de -게: modo de la acción."
               }
             ]
           }
@@ -581,15 +581,15 @@
               },
               {
                 "id": "q6",
-                "enunciado": "Repaso de la regla anterior: ¿qué significa 건강을 위해서 아침마다 운동해요?",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 드라마를 보면서 듣기 연습을 해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Para la salud, hago ejercicio todas las mañanas.",
-                  "Hago ejercicio porque estoy enfermo.",
-                  "No hago ejercicio por la mañana."
+                  "Practico la escucha mientras veo dramas.",
+                  "Veo dramas y después practico la escucha.",
+                  "No veo dramas."
                 ],
-                "respuesta": "Para la salud, hago ejercicio todas las mañanas.",
-                "explicacion": "Repaso de -기 위해서: propósito."
+                "respuesta": "Practico la escucha mientras veo dramas.",
+                "explicacion": "Repaso de -(으)면서: acciones simultáneas."
               }
             ]
           }
@@ -613,51 +613,46 @@
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 한국어 시험에 합격하기 위해서 매일 공부해요?",
+                "enunciado": "¿Qué significa 한국어 시험을 준비하면서 매일 단어를 외워요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Para aprobar el examen de coreano, estudio todos los días.",
-                  "Aprobé el examen de coreano y dejé de estudiar.",
-                  "Estudio coreano solo los fines de semana."
+                  "Mientras preparo el examen de coreano, memorizo vocabulario todos los días.",
+                  "Preparo el examen y después memorizo vocabulario.",
+                  "No memorizo vocabulario."
                 ],
-                "respuesta": "Para aprobar el examen de coreano, estudio todos los días.",
-                "explicacion": "-기 위해서 expresa el propósito."
+                "respuesta": "Mientras preparo el examen de coreano, memorizo vocabulario todos los días.",
+                "explicacion": "-(으)면서 une dos acciones simultáneas."
               },
               {
                 "id": "q2",
-                "enunciado": "Elige la frase correcta",
-                "tipo": "elegir",
-                "opciones": [
-                  "건강을 위해서 아침마다 운동해요.",
-                  "건강을 위해 해서 아침마다 운동해요.",
-                  "건강을 위하서 아침마다 운동해요."
-                ],
-                "respuesta": "건강을 위해서 아침마다 운동해요.",
-                "explicacion": "La forma fija con sustantivo es 을/를 위해서."
+                "enunciado": "Completa: 드라마를 보___ 듣기 연습을 해요",
+                "tipo": "escribir",
+                "respuesta": "면서",
+                "explicacion": "보다 + -면서."
               },
               {
                 "id": "q3",
-                "enunciado": "¿Qué significa 더 좋은 기회를 얻기 위해서 이사했어요?",
+                "enunciado": "¿Qué significa 지하철을 기다리면서 단어를 외워요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Me mudé para conseguir una mejor oportunidad.",
-                  "Me mudé porque perdí una oportunidad.",
-                  "No me mudé porque no había oportunidades."
+                  "Memorizo vocabulario mientras espero el metro.",
+                  "Memorizo vocabulario antes de esperar el metro.",
+                  "No tomo el metro."
                 ],
-                "respuesta": "Me mudé para conseguir una mejor oportunidad.",
-                "explicacion": "얻기 위해서 indica el propósito."
+                "respuesta": "Memorizo vocabulario mientras espero el metro.",
+                "explicacion": "기다리면서 presenta la acción simultánea."
               },
               {
                 "id": "q4",
-                "enunciado": "Repaso de la regla anterior: ¿qué significa 제가 먼저 갈 테니까 따라오세요?",
+                "enunciado": "Repaso de la unidad 3: ¿qué significa 음악을 작게 틀어 주세요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como yo iré primero, sígame.",
-                  "Vaya usted primero, yo me quedo.",
-                  "No vaya, por favor."
+                  "Ponga la música baja.",
+                  "Ponga la música muy alta.",
+                  "Apague la música."
                 ],
-                "respuesta": "Como yo iré primero, sígame.",
-                "explicacion": "Repaso de -(으)ㄹ 테니까: base de una petición."
+                "respuesta": "Ponga la música baja.",
+                "explicacion": "Repaso de -게: modo."
               },
               {
                 "id": "q5",
@@ -685,15 +680,15 @@
               },
               {
                 "id": "q7",
-                "enunciado": "Repaso de la regla anterior: ¿qué significa 건강을 위해서 아침마다 운동해요?",
+                "enunciado": "Repaso de la unidad 3: ¿qué significa 친구와 이야기하면서 공부 계획을 세웠어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Para la salud, hago ejercicio todas las mañanas.",
-                  "Hago ejercicio porque estoy enfermo.",
-                  "No hago ejercicio por la mañana."
+                  "Hice el plan de estudio conversando con una amiga.",
+                  "Hice el plan de estudio sin hablar con nadie.",
+                  "No hice ningún plan."
                 ],
-                "respuesta": "Para la salud, hago ejercicio todas las mañanas.",
-                "explicacion": "Repaso de -기 위해서: propósito."
+                "respuesta": "Hice el plan de estudio conversando con una amiga.",
+                "explicacion": "Repaso de -(으)면서."
               }
             ]
           }

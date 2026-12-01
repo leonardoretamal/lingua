@@ -42,9 +42,8 @@ const TIPOS_EJERCICIO = new Set([
   'true-false',
 ])
 
-// El alfabeto se enseña en /alfabeto y no dentro de una lección del curso, así
-// que esa regla queda sin lección a propósito y no cuenta como huérfana.
-const REGLAS_FUERA_DEL_CURSO = new Map([['a0', new Set(['sistema-hangul'])]])
+// Ninguna regla queda fuera del curso: toda regla de gramática debe estar
+// enlazada por al menos una lección, también en A0.
 
 let fallos = 0
 
@@ -197,9 +196,7 @@ for (const nivel of NIVELES) {
 
   comprobar(total > 0, `lecciones ${nivel}: hay lecciones sembradas`)
 
-  const huerfanas = [...reglas.keys()].filter(
-    (slug) => !reglasEnlazadas.has(slug) && !REGLAS_FUERA_DEL_CURSO.get(nivel)?.has(slug),
-  )
+  const huerfanas = [...reglas.keys()].filter((slug) => !reglasEnlazadas.has(slug))
 
   for (const slug of huerfanas) {
     console.log(`       regla sin lección: ${slug}`)

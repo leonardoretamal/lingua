@@ -1,0 +1,50 @@
+{
+  "slug": "c1-cuanto-mas-lsurok",
+  "nombre": "Cuanto más: -(으)ㄹ수록",
+  "cefrLevel": "C1",
+  "formula": "verbo o adjetivo + -(으)ㄹ수록 = cuanto más, a medida que",
+  "orden": 15,
+  "ejemplos": [
+    {
+      "coreano": "공부할수록 재미있어요.",
+      "romanizacion": "gongbuhalsurok jaemiisseoyo",
+      "traduccion": "Cuanto más estudio, más divertido es."
+    },
+    {
+      "coreano": "비쌀수록 좋은 것 같아요.",
+      "romanizacion": "bissalsurok joeun geot gatayo",
+      "traduccion": "Cuanto más caro, parece mejor."
+    },
+    {
+      "coreano": "시간이 지날수록 보고 싶어요.",
+      "romanizacion": "sigani jinalsurok bogo sipeoyo",
+      "traduccion": "A medida que pasa el tiempo, más quiero verlo."
+    }
+  ],
+  "excepciones": [
+    "Suele combinarse con -(으)면: 많으면 많을수록.",
+    "Con vocal -ㄹ수록 y con consonante -을수록.",
+    "Marca que la intensidad crece junto con la acción."
+  ],
+  "comparacionEs": "Es el cuanto más... más del español.",
+  "comparacionEn": "It is the more... the more pattern.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "생각할수록 어려워요.",
+      "romanizacion": "saenggakhalsurok eoryeowoyo",
+      "traduccion": "Cuanto más lo pienso, más difícil es."
+    },
+    {
+      "coreano": "배울수록 어려워져요.",
+      "romanizacion": "baeulsurok eoryeowojyeoyo",
+      "traduccion": "Cuanto más aprendo, más difícil se vuelve."
+    },
+    {
+      "coreano": "사람이 많을수록 좋아요.",
+      "romanizacion": "sarami manheulsurok joayo",
+      "traduccion": "Cuantas más personas, mejor."
+    }
+  ],
+  "etimologia": "수록 significa a medida que; refuerza la correlación entre dos cambios.",
+  "comparacionZh": "El chino usa 越...越... (yuè...yuè...). El coreano usa -(으)ㄹ수록, a menudo seguido de otra cláusula."
+}

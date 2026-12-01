@@ -1,0 +1,50 @@
+{
+  "slug": "b2-escrito-muneoche",
+  "nombre": "Registro escrito: 문어체",
+  "cefrLevel": "B2",
+  "formula": "texto formal con terminaciones -다 / -한다 y conectores escritos",
+  "orden": 32,
+  "ejemplos": [
+    {
+      "coreano": "한국은 빠르게 발전하고 있다.",
+      "romanizacion": "hangugeun ppareuge baljeonhago itda",
+      "traduccion": "Corea se está desarrollando rápidamente."
+    },
+    {
+      "coreano": "이 문제는 매우 중요하다.",
+      "romanizacion": "i munjeneun maeu jungyohada",
+      "traduccion": "Este tema es muy importante."
+    },
+    {
+      "coreano": "연구 결과에 따르면 효과가 있다.",
+      "romanizacion": "yeongu gyeolgwae ttareumyeon hyogwaga itda",
+      "traduccion": "Según los resultados de la investigación, tiene efecto."
+    }
+  ],
+  "excepciones": [
+    "No usa 요 ni 합니다; usa -다/-한다.",
+    "Aparece en noticias, informes, libros y ensayos.",
+    "En conversación se usa el registro hablado (해요체)."
+  ],
+  "comparacionEs": "Es el registro del texto escrito del español, neutro y sin marcas de cortesía oral.",
+  "comparacionEn": "It is the formal written register, equivalent to the plain written style.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "최근 인구가 감소하고 있다.",
+      "romanizacion": "choegeun inguga gamsohago itda",
+      "traduccion": "Últimamente la población está disminuyendo."
+    },
+    {
+      "coreano": "그는 매일 아침 산책을 한다.",
+      "romanizacion": "geuneun maeil achim sanchaegeul handa",
+      "traduccion": "El camina todas las mañanas (registro escrito)."
+    },
+    {
+      "coreano": "이 문제는 신중히 검토할 필요가 있다.",
+      "romanizacion": "i munjeneun sinjunghi geomtohal piryoga itda",
+      "traduccion": "Este asunto necesita una revisión cuidadosa (registro escrito)."
+    }
+  ],
+  "etimologia": "문어체 viene de 문어 (lengua escrita) y 체 (estilo): el estilo propio de lo escrito.",
+  "comparacionZh": "El chino escrito usa 了, 的 y 而 sin marcas de cortesía oral. El coreano 문어체 usa terminaciones -다/-한다 y conectores escritos, sin 요."
+}

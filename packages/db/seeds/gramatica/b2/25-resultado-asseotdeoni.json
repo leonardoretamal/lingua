@@ -1,0 +1,57 @@
+{
+  "slug": "b2-resultado-asseotdeoni",
+  "nombre": "Resultado de una acción pasada: -았/었더니",
+  "cefrLevel": "B2",
+  "formula": "verbo + -았/었더니 = al hacer..., resultó que / y como hice eso...",
+  "orden": 25,
+  "ejemplos": [
+    {
+      "coreano": "아침에 일찍 일어났더니 시간이 넉넉했어요.",
+      "romanizacion": "achime iljjik ireonasseotdeoni sigani neokneokhaesseoyo",
+      "traduccion": "Me levanté temprano y resultó que tuve tiempo de sobra."
+    },
+    {
+      "coreano": "친구에게 물어봤더니 바로 알려 줬어요.",
+      "romanizacion": "chinguege mureobwasseotdeoni baro allyeo jwosseoyo",
+      "traduccion": "Le pregunté a mi amigo y resultó que me lo dijo enseguida."
+    },
+    {
+      "coreano": "그 책을 읽었더니 이해가 잘 됐어요.",
+      "romanizacion": "geu chaegeul ireosseotdeoni ihaega jal dwaesseoyo",
+      "traduccion": "Leí ese libro y resultó que lo entendí bien."
+    },
+    {
+      "coreano": "준비를 미리 했더니 마음이 편했어요.",
+      "romanizacion": "junbireul miri haesseotdeoni maeumi pyeonhaesseoyo",
+      "traduccion": "Lo preparé con antelación y resultó que me quedé tranquilo."
+    }
+  ],
+  "excepciones": [
+    "La primera acción la hace normalmente quien habla.",
+    "La segunda parte cuenta el resultado o el descubrimiento de esa acción.",
+    "La segunda parte no puede ser una orden ni una propuesta.",
+    "Se diferencia de -다더니: aquí no se repite lo que dijo otra persona, sino lo que el hablante hizo y comprobó.",
+    "Se usa con acciones terminadas; no se combina con el futuro."
+  ],
+  "comparacionEs": "Equivale a hice X y resultó que Y: el resultado se descubre después de actuar.",
+  "comparacionEn": "It links a completed action to the result the speaker discovered, close to when I did X, it turned out that Y.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "표를 미리 예매했더니 자리가 좋았어요.",
+      "romanizacion": "pyoreul miri yemaehaesseotdeoni jariga joasseoyo",
+      "traduccion": "Reservé la entrada con antelación y resultó que el asiento era bueno."
+    },
+    {
+      "coreano": "약을 먹었더니 금방 나았어요.",
+      "romanizacion": "yageul meogeosseotdeoni geumbang naasseoyo",
+      "traduccion": "Tomé la medicina y resultó que me curé rápido."
+    },
+    {
+      "coreano": "창문을 열었더니 바람이 시원했어요.",
+      "romanizacion": "changmuneul yeoreosseotdeoni barami siwonhaesseoyo",
+      "traduccion": "Abrí la ventana y resultó que el viento era fresco."
+    }
+  ],
+  "etimologia": "Combina -았/었- (pasado) con -더니 (resultado observado después): hice algo y comprobé lo que pasó.",
+  "comparacionZh": "El chino usa 做了...结果... para la acción seguida del resultado; el coreano lo marca con -았/었더니."
+}

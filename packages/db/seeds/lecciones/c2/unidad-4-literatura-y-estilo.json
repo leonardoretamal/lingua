@@ -133,6 +133,17 @@
           "orden": 8
         },
         {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "그가 여기 있다면 좋___.",
+            "traduccion": "Ojalá estuviera él aquí.",
+            "respuesta": "으련만",
+            "explicacion": "-(으)련만 expresa un deseo contrariado: ojalá, pero no.",
+            "alternativas": ["으련만"]
+          },
+          "orden": 9
+        },
+        {
           "tipo": "construir-oracion",
           "payload": {
             "reglaNombre": "Futuro literario",
@@ -142,7 +153,7 @@
             "oracionCorrecta": "세월이 흘러도 이 기억은 남으리라.",
             "explicacion": "남다 + -(으)리라 da 남으리라."
           },
-          "orden": 9
+          "orden": 10
         },
         {
           "tipo": "detectar-error",
@@ -154,7 +165,7 @@
             "correccion": "그날이 오리라.",
             "explicacion": "오다 termina en vocal, así que se une directamente -리라."
           },
-          "orden": 10
+          "orden": 11
         },
         {
           "tipo": "escribir-coreano",
@@ -165,7 +176,7 @@
             "pista": "돌아오다 + -(으)리라.",
             "explicacion": "El futuro literario subraya la promesa."
           },
-          "orden": 11
+          "orden": 12
         },
         {
           "tipo": "pronunciar",
@@ -174,7 +185,7 @@
             "romanizacion": "sewori heulleodo urineun seororeul itji aneumira.",
             "traduccion": "Aunque pase el tiempo, no nos olvidaremos."
           },
-          "orden": 12
+          "orden": 13
         },
         {
           "tipo": "dictado",
@@ -183,13 +194,13 @@
             "romanizacion": "gieogeun heuryeojyeodo munjangeun nameurira.",
             "traduccion": "Aunque los recuerdos se desvanezcan, las frases permanecerán."
           },
-          "orden": 13
+          "orden": 14
         },
         {
           "tipo": "lectura",
           "payload": {
             "titulo": "El caqui del patio",
-            "texto": "할머니는 내게 늘 같은 말을 하셨다. \"네가 커서 이 마을로 돌아오리라.\" 나는 그 말을 믿지 않았다. 도시의 불빛이 더 밝아 보였고, 마을의 저녁은 너무 조용했다.\n\n십 년 뒤, 나는 정말로 돌아왔다. 원해서가 아니라 일이 없어서였다. 할머니는 이미 세상을 떠나셨고, 집은 비어 있었다. 마당의 감나무만 그대로였다. 나는 문 앞에 서서 오래도록 아무 말도 하지 못했다.\n\n이웃들은 나를 반갑게 맞아 주었다. 그러나 그들의 눈에는 궁금증이 섞여 있었다. 도시에서 무엇을 했는지, 왜 돌아왔는지, 언제 다시 떠날 것인지. 나는 웃으며 대답을 흐렸다. 대답할 말이 없었기 때문이다.\n\n그 밤, 나는 마당에 앉아 별을 보았다. 도시에서는 잊고 있던 소리가 들렸다. 바람이 감나무 잎을 건드리는 소리, 멀리서 개가 짖는 소리, 누군가 부엌에서 물을 따르는 소리. 그 소리들이 나를 천천히 깨웠다.\n\n나는 그날 밤 조용히 맹세했다. 다음에 떠나더라도, 이번에는 돌아올 길을 잊지 않으리라. 물론 그 맹세가 얼마나 오래갈지는 나도 알지 못했다. 사람은 늘 그런 약속을 하면서 산다.\n\n다음 날 아침, 나는 마을을 천천히 걸었다. 십 년 전과 달라진 것도 많았다. 작은 가게가 문을 닫았고, 학교는 더 조용해졌다. 그러나 사람들은 여전히 같은 자리에서 아침을 먹고, 같은 이야기를 나누었다. 그 익숙함이 낯설게 느껴졌다.",
+            "texto": "할머니는 내게 늘 같은 말을 하셨다. \"네가 커서 이 마을로 돌아오리라.\" 나는 그 말을 믿지 않았다. 도시의 불빛이 더 밝아 보였고, 마을의 저녁은 너무 조용했다.\n\n십 년 뒤, 나는 정말로 돌아왔다. 원해서가 아니라 일이 없어서였다. 할머니는 이미 세상을 떠나셨고, 집은 비어 있었다. 마당의 감나무만 그대로였다. 나는 문 앞에 서서 오래도록 아무 말도 하지 못했다.\n\n이웃들은 나를 반갑게 맞아 주었다. 그러나 그들의 눈에는 궁금증이 섞여 있었다. 도시에서 무엇을 했는지, 왜 돌아왔는지, 언제 다시 떠날 것인지. 나는 웃으면서 대답을 흐렸다. 대답할 말이 없었기 때문이다.\n\n그 밤, 나는 마당에 앉아 별을 보았다. 도시에서는 잊고 있던 소리가 들렸다. 바람이 감나무 잎을 건드리는 소리, 멀리서 개가 짖는 소리, 누군가 부엌에서 물을 따르는 소리. 그 소리들이 나를 천천히 깨웠다.\n\n나는 그날 밤 조용히 맹세했다. 다음에 떠나더라도, 이번에는 돌아올 길을 잊지 않으리라. 물론 그 맹세가 얼마나 오래갈지는 나도 알지 못했다. 사람은 늘 그런 약속을 하면서 산다.\n\n다음 날 아침, 나는 마을을 천천히 걸었다. 십 년 전과 달라진 것도 많았다. 작은 가게가 문을 닫았고, 학교는 더 조용해졌다. 그러나 사람들은 여전히 같은 자리에서 아침을 먹고, 같은 이야기를 나누었다. 그 익숙함이 낯설게 느껴졌다.",
             "traduccion": "Mi abuela siempre me decía lo mismo: \"Cuando crezcas, volverás a este pueblo\". Yo no la creía. Las luces de la ciudad parecían más brillantes y las tardes del pueblo, demasiado silenciosas.\n\nDiez años después, volví de verdad. No porque quisiera, sino porque no tenía trabajo. La abuela ya había fallecido y la casa estaba vacía. Solo el caqui del patio seguía igual. Me quedé frente a la puerta mucho tiempo sin poder decir nada.\n\nLos vecinos me recibieron con alegría. Sin embargo, en sus ojos había curiosidad. Qué había hecho en la ciudad, por qué había vuelto, cuándo me iría otra vez. Sonreí y esquivé las respuestas. No tenía nada que decir.\n\nEsa noche me senté en el patio a mirar las estrellas. Escuché sonidos que había olvidado en la ciudad. El viento que rozaba las hojas del caqui, un perro que ladraba a lo lejos, alguien que servía agua en la cocina. Esos sonidos me despertaron poco a poco.\n\nAquella noche hice una promesa en silencio. Aunque me fuera otra vez, esta vez no olvidaría el camino de vuelta. Claro que yo tampoco sabía cuánto duraría esa promesa. La gente vive haciendo promesas así.\n\nA la mañana siguiente caminé despacio por el pueblo. Muchas cosas habían cambiado en diez años. Una tienda pequeña había cerrado y la escuela estaba más silenciosa. Sin embargo, la gente seguía desayunando en el mismo lugar y contando las mismas historias. Esa familiaridad me resultó extraña.",
             "preguntas": [
               {
@@ -219,7 +230,7 @@
               }
             ]
           },
-          "orden": 14
+          "orden": 15
         },
         {
           "tipo": "test-mixto",
@@ -273,7 +284,7 @@
               }
             ]
           },
-          "orden": 15
+          "orden": 16
         }
       ]
     },

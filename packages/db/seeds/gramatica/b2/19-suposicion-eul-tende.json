@@ -1,0 +1,57 @@
+{
+  "slug": "b2-suposicion-eul-tende",
+  "nombre": "Suposición con matiz: -(으)ㄹ 텐데",
+  "cefrLevel": "B2",
+  "formula": "verbo o adjetivo + -(으)ㄹ 텐데(요) = supongo que, debería ser, aunque se espera que",
+  "orden": 19,
+  "ejemplos": [
+    {
+      "coreano": "이 신발은 조금 작을 텐데 큰 사이즈로 바꿔 주세요.",
+      "romanizacion": "i sinbareun jogeum jageul tende keun saijeuro bakkwo juseyo",
+      "traduccion": "Estos zapatos le quedarán un poco pequeños, así que cámbielos por una talla más."
+    },
+    {
+      "coreano": "예산이 빠듯할 텐데 괜찮겠어요?",
+      "romanizacion": "yesani ppadeuthal tende gwaenchangesseoyo",
+      "traduccion": "El presupuesto estará ajustado, ¿está seguro de que está bien?"
+    },
+    {
+      "coreano": "지금 사면 비쌀 텐데 다음 주 세일을 기다려요.",
+      "romanizacion": "jigeum samyeon bissal tende daeum ju seireul gidaryeoyo",
+      "traduccion": "Si compra ahora será caro, así que espere la rebaja de la próxima semana."
+    },
+    {
+      "coreano": "고객님도 바쁘실 텐데 먼저 연락 주셔서 감사합니다.",
+      "romanizacion": "gogaengnimdo bappeusil tende meonjeo yeollak jusyeoseo gamsahamnida",
+      "traduccion": "Seguro que usted también está ocupado, gracias por contactarnos primero."
+    }
+  ],
+  "excepciones": [
+    "Expresa una suposición del hablante, no un hecho comprobado.",
+    "Con vocal se une -ㄹ 텐데 y con consonante -을 텐데.",
+    "La negación es -지 않을 텐데.",
+    "텐데요 suaviza la afirmación; 텐데 sin 요 deja la frase abierta para que el otro responda.",
+    "Para el pasado comprobado se usa -았/었을 텐데."
+  ],
+  "comparacionEs": "Se acerca a deber de suposición o a supongo que, con un pero suave detrás: debería ser así, aunque.",
+  "comparacionEn": "It is an assumption with a soft but: it should be, though.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "내일은 비가 올 텐데 우산을 챙기세요.",
+      "romanizacion": "naeireun biga ol tende usaneul chaenggiseyo",
+      "traduccion": "Mañana probablemente llueva, así que lleve paraguas."
+    },
+    {
+      "coreano": "그 가게는 지금쯤 문을 닫았을 텐데 내일 가요.",
+      "romanizacion": "geu gageneun jigeumjjeum muneul dadasseul tende naeil gayo",
+      "traduccion": "A esta hora la tienda ya habrá cerrado, así que vamos mañana."
+    },
+    {
+      "coreano": "조금만 기다리면 세일할 텐데 지금 살 필요가 없어요.",
+      "romanizacion": "jogeumman gidarimyeon seilhal tende jigeum sal piryoga eopseoyo",
+      "traduccion": "Si espera un poco habrá rebaja, así que no hace falta comprar ahora."
+    }
+  ],
+  "etimologia": "Combina el futuro -(으)ㄹ con 터 (situación prevista) y -ㄴ데 (fondo con contraste).",
+  "comparacionZh": "El chino usa 应该...吧 con un 可是 implícito. El coreano lo hace con -(으)ㄹ 텐데."
+}

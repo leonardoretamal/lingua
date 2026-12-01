@@ -1,0 +1,51 @@
+{
+  "slug": "c1-adicion-deodaga",
+  "nombre": "Además de que: -는 데다가",
+  "cefrLevel": "C1",
+  "formula": "verbo + -는 데다가 · adjetivo + -(으)ㄴ 데다가 = además de que, y encima",
+  "orden": 20,
+  "ejemplos": [
+    {
+      "coreano": "값이 비싼 데다가 맛도 별로였습니다.",
+      "romanizacion": "gapssi bissan dedaga matdo byeolloyeotseumnida",
+      "traduccion": "Además de caro, no sabía muy bien."
+    },
+    {
+      "coreano": "비가 오는 데다가 바람도 불었습니다.",
+      "romanizacion": "biga oneun dedaga baramdo bureotseumnida",
+      "traduccion": "Además de que llovía, también soplaba viento."
+    },
+    {
+      "coreano": "그는 경험이 많은 데다가 성실합니다.",
+      "romanizacion": "geuneun gyeongheomi manheun dedaga seongsilhamnida",
+      "traduccion": "Además de tener experiencia, es diligente."
+    }
+  ],
+  "excepciones": [
+    "La segunda parte refuerza la primera: suma una razón en la misma dirección.",
+    "Con verbo en presente se usa -는 데다가; con adjetivo, -(으)ㄴ 데다가.",
+    "Con sustantivo se usa N인 데다가: 학생인 데다가 회사원입니다.",
+    "No se usa con imperativo ni propositivo, y no admite pasado en la primera parte cuando el hecho sigue vigente."
+  ],
+  "comparacionEs": "Es el además de que o y encima del español, que acumula argumentos.",
+  "comparacionEn": "It stacks a second reason on top of the first: on top of being..., also...",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "자료가 부족한 데다가 시간도 없었습니다.",
+      "romanizacion": "jaryoga bujokhan dedaga sigando eopseotseumnida",
+      "traduccion": "Además de que faltaban datos, tampoco había tiempo."
+    },
+    {
+      "coreano": "글이 긴 데다가 표현도 어려워서 읽기 힘들었습니다.",
+      "romanizacion": "geuri gin dedaga pyohyeondo eoryeowoseo ilgi himdeureotseumnida",
+      "traduccion": "Además de largo, el texto tenía expresiones difíciles, así que costaba leerlo."
+    },
+    {
+      "coreano": "값이 오르는 데다가 품질도 나빠졌습니다.",
+      "romanizacion": "gapssi oreuneun dedaga pumjildo nappajyeotseumnida",
+      "traduccion": "Además de que el precio sube, la calidad empeoró."
+    }
+  ],
+  "etimologia": "데 es un sustantivo que significa lugar o situación; 데다가 añade otra circunstancia a la misma situación.",
+  "comparacionZh": "El chino usa 不但...而且 (bùdàn...érqiě) o 又...又. El coreano añade la segunda razón con -는 데다가."
+}

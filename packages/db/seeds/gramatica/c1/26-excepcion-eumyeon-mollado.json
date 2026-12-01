@@ -1,0 +1,52 @@
+{
+  "slug": "c1-excepcion-eumyeon-mollado",
+  "nombre": "Solo si: -(으)면 몰라도",
+  "cefrLevel": "C1",
+  "formula": "verbo o adjetivo + -(으)면 몰라도 = solo si..., quizá; de lo contrario no",
+  "orden": 26,
+  "ejemplos": [
+    {
+      "coreano": "값이 아주 싸면 몰라도 이 품질로는 사지 않습니다.",
+      "romanizacion": "gapsi aju ssamyeon mollado i pumjilloneun saji anseumnida",
+      "traduccion": "Si fuera muy barato quizá, pero con esta calidad no lo compro."
+    },
+    {
+      "coreano": "직접 써 보면 몰라도 설명만으로는 알 수 없습니다.",
+      "romanizacion": "jikjeop sseo bomyeon mollado seolmyeongmaneuroneun al su eopseumnida",
+      "traduccion": "Si lo probara uno mismo quizá, pero solo con la explicación no se puede saber."
+    },
+    {
+      "coreano": "가까우면 몰라도 이렇게 멀면 자주 가지 않습니다.",
+      "romanizacion": "gakkaumyeon mollado ireoke meolmyeon jaju gaji anseumnida",
+      "traduccion": "Si estuviera cerca quizá, pero así de lejos no voy seguido."
+    }
+  ],
+  "excepciones": [
+    "La primera parte es la única condición aceptable; la segunda presenta el rechazo.",
+    "La segunda oración suele llevar negación o una objeción: 않습니다, 어렵습니다.",
+    "Con sustantivo se usa (이)면 몰라도: 학생이면 몰라도.",
+    "En habla se oye -면 몰라도; el matiz es cortés pero deja claro el rechazo.",
+    "No equivale a -(으)면 안 되다, que prohíbe una acción."
+  ],
+  "comparacionEs": "Se traduce como solo si... quizá; el español también usa a no ser que.",
+  "comparacionEn": "It means unless that condition holds, the answer is no.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "디자인이 특별하면 몰라도 가격이 이렇게 높으면 팔리지 않습니다.",
+      "romanizacion": "dijaini teukbyeolhamyeon mollado gagyeogi ireoke nopeumyeon palliji anseumnida",
+      "traduccion": "Si el diseño fuera especial quizá, pero con un precio tan alto no se vende."
+    },
+    {
+      "coreano": "작은 물건이면 몰라도 이만큼 큰 물건은 들고 갈 수 없습니다.",
+      "romanizacion": "jageun mulgeonimyeon mollado imankeum keun mulgeoneun deulgo gal su eopseumnida",
+      "traduccion": "Si fuera un objeto pequeño quizá, pero uno tan grande no se puede llevar."
+    },
+    {
+      "coreano": "전문가가 고치면 몰라도 직접 고치는 것은 어렵습니다.",
+      "romanizacion": "jeonmungaga gochimyeon mollado jikjeop gochineun geoseun eoryeopseumnida",
+      "traduccion": "Si lo arreglara un experto quizá, pero arreglarlo uno mismo es difícil."
+    }
+  ],
+  "etimologia": "-면 marca la condición (A2) y 몰라도 viene de 모르다: no sé si sería así.",
+  "comparacionZh": "El chino usa 除非...否则 (chúfēi...fǒuzé) para la única condición aceptable."
+}

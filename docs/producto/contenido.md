@@ -48,15 +48,17 @@ Cuando la IA corrige un error, la corrección también se escucha con la voz del
 
 ## Progresión de niveles
 
-| Nivel | TOPIK | Unidades estimadas | Lecciones por unidad |
-| ----- | ----- | ------------------ | -------------------- |
-| A0    | -     | 8                  | 3 a 8                |
-| A1    | 1     | 8 a 10             | 5 a 7                |
-| A2    | 2     | 8 a 10             | 5 a 7                |
-| B1    | 3     | 10 a 12            | 5 a 7                |
-| B2    | 4     | 10 a 12            | 5 a 7                |
-| C1    | 5     | 12 a 15            | 6 a 8                |
-| C2    | 6     | 12 a 15            | 6 a 8                |
+| Nivel | TOPIK | Unidades estimadas | Lecciones por unidad (referencia, sin tope) |
+| ----- | ----- | ------------------ | ------------------------------------------- |
+| A0    | -     | 8                  | 3 a 8                                       |
+| A1    | 1     | 8 a 10             | 5 a 7                                       |
+| A2    | 2     | 8 a 10             | 5 a 7                                       |
+| B1    | 3     | 10 a 12            | 5 a 7                                       |
+| B2    | 4     | 10 a 12            | 5 a 7                                       |
+| C1    | 5     | 12 a 15            | 6 a 8                                       |
+| C2    | 6     | 12 a 15            | 6 a 8                                       |
+
+No hay tope de lecciones por unidad ni de ejercicios por lección. La columna de lecciones es una referencia para planificar, no un límite: una unidad puede tener más lecciones si el tema lo pide, y agregar lecciones para cubrir gramática, destrezas o práctica siempre es válido. Lo que no se negocia es que el nivel cubra su currículo completo; si una unidad necesita diez lecciones para cubrir sus formas y sus destrezas, se hacen diez.
 
 Los niveles son datos, no código. Toda la arquitectura (base de datos, XP, repaso, UI) escala hasta C2 sin refactor.
 

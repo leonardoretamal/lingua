@@ -161,6 +161,18 @@
           "orden": 10
         },
         {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "어르신, 이리 오게.",
+            "traduccion": "Señor, venga aquí.",
+            "reglaNombre": "Niveles de habla clásicos",
+            "reglaFormula": "하게체 para un inferior cercano; a un mayor, 하오체 o 하십시오체",
+            "correccion": "어르신, 이리 오시오.",
+            "explicacion": "하게체 (-게) no se usa con un mayor: corresponde 하오체 (-오)."
+          },
+          "orden": 11
+        },
+        {
           "tipo": "escribir-coreano",
           "payload": {
             "espanol": "Le preguntaré a la profesora y le informaré el resultado.",
@@ -169,7 +181,7 @@
             "pista": "여쭙다 y 아뢰다 comparten el eje de respeto.",
             "explicacion": "Preguntar y informar a un superior exige verbos propios."
           },
-          "orden": 11
+          "orden": 12
         },
         {
           "tipo": "pronunciar",
@@ -178,7 +190,7 @@
             "romanizacion": "budi neogeureoi boa jusiopseo.",
             "traduccion": "Por favor, mírelo con indulgencia."
           },
-          "orden": 12
+          "orden": 13
         },
         {
           "tipo": "dictado",
@@ -187,7 +199,7 @@
             "romanizacion": "areusinkkeseo jinjireul deusigo daekkeuro doragasyeotda.",
             "traduccion": "El mayor comió y regresó a su casa."
           },
-          "orden": 13
+          "orden": 14
         },
         {
           "tipo": "lectura",
@@ -223,7 +235,7 @@
               }
             ]
           },
-          "orden": 14
+          "orden": 15
         },
         {
           "tipo": "test-mixto",
@@ -277,7 +289,7 @@
               }
             ]
           },
-          "orden": 15
+          "orden": 16
         }
       ]
     },

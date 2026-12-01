@@ -585,10 +585,305 @@
       ]
     },
     {
+      "slug": "c1-ocio-3-hasta-el-extremo",
+      "titulo": "El ocio que llega al extremo",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-inclusion-gikkaji",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "요즘 사람들은 취미로 그림을 그리기까지 합니다.",
+            "romanizacion": "yojeum saramdeureun chwimiro geurimeul geurigikkaji hamnida",
+            "traduccion": "Hoy la gente incluso llega a pintar como afición.",
+            "nota": "Registro formal. -기까지 presenta el hecho como un extremo que va más allá de lo esperado.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람들은 책을 읽고 감상을 쓰기까지 합니다.",
+            "romanizacion": "saramdeureun chaegeul ilgo gamssangeul sseugikkaji hamnida",
+            "traduccion": "La gente no solo lee libros: incluso escribe sus impresiones.",
+            "nota": "El sujeto de las dos acciones es el mismo; -고 une leer y escribir.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아이들은 영상을 보고 따라 하기까지 합니다.",
+            "romanizacion": "aideureun yeongsangeul bogo ttara hagikkaji hamnida",
+            "traduccion": "Los niños ven videos e incluso los imitan.",
+            "nota": "Con 하다 se escribe 따라 하기까지, con espacio entre las dos palabras.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "요즘은 집에서 커피를 직접 만들기까지 합니다.",
+            "opciones": [
+              "Hoy incluso llegan a preparar el café en casa.",
+              "Hoy solo compran café en la calle.",
+              "Nadie toma café en casa."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "만들다 + -기까지 하다: el hecho es un extremo."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 모임은 매달 책을 출판하기까지 했습니다.",
+            "romanizacion": "geu moimeun maedal chaegeul chulpanhagikkaji haetseumnida",
+            "opciones": [
+              "Ese grupo incluso llegó a publicar un libro cada mes.",
+              "Ese grupo dejó de leer libros.",
+              "Ese grupo solo vende libros usados."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "출판하다 + -기까지 했다: el pasado marca el extremo alcanzado."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "취미",
+                "romanizacion": "chwimi",
+                "espanol": "afición"
+              },
+              {
+                "id": "p2",
+                "coreano": "감상",
+                "romanizacion": "gamssang",
+                "espanol": "impresión, comentario"
+              },
+              {
+                "id": "p3",
+                "coreano": "출판하다",
+                "romanizacion": "chulpanhada",
+                "espanol": "publicar"
+              },
+              {
+                "id": "p4",
+                "coreano": "따라 하다",
+                "romanizacion": "ttara hada",
+                "espanol": "imitar"
+              }
+            ],
+            "explicacion": "Vocabulario del ocio que llega a convertirse en producción."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "사람들은 책을 읽고 감상을 쓰___ 합니다.",
+            "traduccion": "La gente no solo lee libros: incluso escribe sus impresiones.",
+            "respuesta": "기까지",
+            "alternativas": ["기까지"],
+            "explicacion": "쓰다 + -기까지 하다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Hoy incluso llegan a preparar el café en casa.",
+            "coreano": "요즘은 집에서 커피를 직접 만들기까지 합니다.",
+            "romanizacion": "yojeumeun jibeseo keopireul jikjeop mandeulgikkaji hamnida",
+            "pista": "만들다 + -기까지 하다.",
+            "explicacion": "El verbo se nominaliza con -기 y 까지 marca el extremo."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Incluso llegar a: -기까지 하다",
+            "reglaFormula": "verbo + -기까지 하다 = incluso llegar a hacer, hasta el punto de",
+            "contexto": "Comentas cómo cambió el ocio en una revista cultural.",
+            "palabras": ["아이들은", "영상을", "보고", "따라", "하기까지", "합니다."],
+            "oracionCorrecta": "아이들은 영상을 보고 따라 하기까지 합니다.",
+            "explicacion": "La primera acción se une con -고 y el extremo se cierra con -기까지 합니다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "그는 취미로 그림을 그리까지 했습니다.",
+            "traduccion": "Él incluso llegó a pintar como afición.",
+            "reglaNombre": "Incluso llegar a: -기까지 하다",
+            "reglaFormula": "verbo + -기까지 하다 = incluso llegar a hacer, hasta el punto de",
+            "correccion": "그는 취미로 그림을 그리기까지 했습니다.",
+            "explicacion": "La forma correcta es -기까지, con 기; 그리까지 no existe."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El ocio que se vuelve oficio",
+            "texto": "요즘 사람들은 여가 시간에 무언가를 만들기까지 합니다. 책을 읽는 데서 멈추지 않고 감상을 쓰고, 영상을 보고 따라 하면서 새로운 기술을 배웁니다. 어떤 사람은 취미로 그림을 그리기까지 합니다. 주말마다 만든 작품을 모아 작은 전시회도 엽니다. 이런 변화에는 이유가 있습니다. 사람들은 소비만 하는 시간보다 직접 만드는 시간을 더 가치 있게 생각합니다. 물론 모든 취미가 직업이 되는 것은 아닙니다. 그러나 만들고 기록하는 과정에서 자신만의 속도를 찾는 사람이 많습니다. 도서관과 공방에서도 비슷한 풍경을 볼 수 있습니다. 사람들은 조용히 앉아 글을 쓰고, 손으로 물건을 만듭니다. 여가의 목적이 단순히 쉬는 것은 아닙니다. 무언가를 남기고 싶은 마음이 오늘의 취미를 바꾸고 있습니다. 중요한 것은 결과가 아니라 꾸준히 해 보는 일입니다. 작은 시도가 쌓이면 하루의 모습도 달라집니다.",
+            "traduccion": "Hoy la gente, en su tiempo libre, incluso llega a hacer cosas. No se detiene en leer un libro: escribe sus impresiones y, al ver videos y repetirlos, aprende nuevas habilidades. Algunas personas incluso llegan a pintar como afición. Cada fin de semana reúnen lo que hicieron y abren una pequeña exposición. Este cambio tiene una razón. La gente valora más el tiempo de crear con sus manos que el de solo consumir. Claro que no toda afición se vuelve profesión. Sin embargo, muchas personas encuentran su propio ritmo en el proceso de hacer y registrar. En bibliotecas y talleres se ve un paisaje parecido. La gente se sienta en silencio a escribir y hace objetos con las manos. Eso significa que el propósito del ocio no es solo descansar. El deseo de dejar algo está cambiando las aficiones de hoy. Lo importante no es el resultado, sino intentarlo con constancia. Cuando los pequeños intentos se acumulan, también cambia el día.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué hacen hoy algunas personas en su tiempo libre?",
+                "opciones": [
+                  "Crear cosas e incluso exponerlas",
+                  "Solo ver televisión",
+                  "No tener tiempo libre"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 만들기까지 합니다 y 작은 전시회를 열기도 합니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué valora más la gente según el texto?",
+                "opciones": [
+                  "El tiempo de crear con sus manos",
+                  "El tiempo de solo consumir",
+                  "El precio de los objetos"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 직접 만드는 시간을 더 가치 있게 생각합니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué es lo importante para el autor?",
+                "opciones": [
+                  "Intentarlo con constancia",
+                  "Ganar dinero con la afición",
+                  "Terminar rápido"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 꾸준히 해 보는 일입니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사람들은 책을 읽고 감상을 쓰기까지 합니다.",
+            "romanizacion": "saramdeureun chaegeul ilgo gamssangeul sseugikkaji hamnida",
+            "traduccion": "La gente no solo lee libros: incluso escribe sus impresiones."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "요즘 사람들은 취미로 그림을 그리기까지 합니다.",
+            "romanizacion": "yojeum saramdeureun chwimiro geurimeul geurigikkaji hamnida",
+            "traduccion": "Hoy la gente incluso llega a pintar como afición."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Ese grupo incluso llegó a publicar un libro cada mes.",
+            "palabras": ["그", "모임은", "매달", "책을", "출판하기까지", "했습니다."],
+            "oracionCorrecta": "그 모임은 매달 책을 출판하기까지 했습니다.",
+            "explicacion": "El extremo se marca con -기까지 y el pasado cierra la oración."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba -기까지 하다 y recicla la deducción de la lección anterior.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 주말마다 공원에 사람이 많은가 봐요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Por lo visto hay mucha gente en el parque cada fin de semana.",
+                  "No puede ser que haya gente en el parque.",
+                  "El parque está cerrado los fines de semana."
+                ],
+                "respuesta": "Por lo visto hay mucha gente en el parque cada fin de semana.",
+                "explicacion": "Reciclaje: -(으)ㄴ가 보다."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 사람들은 책을 읽고 감상을 쓰___ 합니다.",
+                "tipo": "escribir",
+                "respuesta": "기까지",
+                "explicacion": "쓰다 + -기까지 하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Hoy incluso llegan a preparar el café en casa en coreano.",
+                "tipo": "escribir",
+                "respuesta": "요즘은 집에서 커피를 직접 만들기까지 합니다.",
+                "explicacion": "만들다 + -기까지 하다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "아이들은 영상을 보고 따라 하기까지 합니다.",
+                  "아이들은 영상을 보고 따라 하기를 합니다.",
+                  "아이들은 영상을 보고 따라 하기까지 합니까 합니다."
+                ],
+                "respuesta": "아이들은 영상을 보고 따라 하기까지 합니다.",
+                "explicacion": "La forma fija es -기까지 하다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa publicar?",
+                "tipo": "elegir",
+                "opciones": ["출판하다", "감상", "취미"],
+                "respuesta": "출판하다",
+                "explicacion": "출판하다 es publicar; 감상 es la impresión y 취미 la afición."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "cambios-en-el-ocio-prueba",
       "titulo": "Prueba de la unidad: Cambios en el ocio",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -650,6 +945,13 @@
                 "opciones": ["줄을 서다", "붐비다", "쉬다"],
                 "respuesta": "줄을 서다",
                 "explicacion": "줄을 서다 es hacer fila; 붐비다 es estar lleno."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Completa: 사람들은 책을 읽고 감상을 쓰___ 합니다.",
+                "tipo": "escribir",
+                "respuesta": "기까지",
+                "explicacion": "El extremo se marca con -기까지 하다."
               }
             ]
           }

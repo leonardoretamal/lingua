@@ -1,0 +1,52 @@
+{
+  "slug": "c1-fama-giro-yumyeonghada",
+  "nombre": "Famoso por: -기로 유명하다",
+  "cefrLevel": "C1",
+  "formula": "verbo o adjetivo + -기로 유명하다 = ser famoso por",
+  "orden": 11,
+  "ejemplos": [
+    {
+      "coreano": "이 도시는 오래된 골목이 많기로 유명합니다.",
+      "romanizacion": "i dosineun oraedoen golmogi mankgiro yumyeonghamnida",
+      "traduccion": "Esta ciudad es famosa por tener muchos callejones antiguos."
+    },
+    {
+      "coreano": "그 시장은 값이 싸기로 유명합니다.",
+      "romanizacion": "geu sijangeun gapsi ssagiro yumyeonghamnida",
+      "traduccion": "Ese mercado es famoso por ser barato."
+    },
+    {
+      "coreano": "이 건물은 설계가 아름답기로 유명합니다.",
+      "romanizacion": "i geonmureun seolgyega areumdapgiro yumyeonghamnida",
+      "traduccion": "Este edificio es famoso por su diseño hermoso."
+    }
+  ],
+  "excepciones": [
+    "Se añade a la raíz del verbo o del adjetivo: 싸다 → 싸기로 유명하다.",
+    "No lleva 하다: 유명하다 ya es el predicado de la oración.",
+    "Con sustantivo se usa N으로 유명하다: 이 도시는 한옥으로 유명합니다.",
+    "También existe -기로 알려져 있다, que es más neutro y menos valorativo.",
+    "No confundir con -기로 하다 (A2), que expresa una decisión."
+  ],
+  "comparacionEs": "Es ser famoso por o conocido por; el español cambia la preposición según el rasgo.",
+  "comparacionEn": "It means is famous for doing or being something.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 지역은 공원이 넓기로 유명합니다.",
+      "romanizacion": "i jiyeogeun gongwoni neolpgiro yumyeonghamnida",
+      "traduccion": "Esta zona es famosa por sus parques amplios."
+    },
+    {
+      "coreano": "그 식당은 줄이 길기로 유명합니다.",
+      "romanizacion": "geu sikdangeun juri gilgiro yumyeonghamnida",
+      "traduccion": "Ese restaurante es famoso por sus largas filas."
+    },
+    {
+      "coreano": "이 도시는 걸어 다니기 편하기로 유명합니다.",
+      "romanizacion": "i dosineun georeo danigi pyeonhagiro yumyeonghamnida",
+      "traduccion": "Esta ciudad es famosa por ser cómoda para caminar."
+    }
+  ],
+  "etimologia": "-기 nominaliza el hecho y -로 marca el criterio: famoso por ese hecho.",
+  "comparacionZh": "El chino usa 以...闻名 (yǐ...wénmíng), con la misma estructura de criterio."
+}

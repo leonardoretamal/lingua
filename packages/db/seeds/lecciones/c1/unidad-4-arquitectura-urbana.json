@@ -593,10 +593,305 @@
       ]
     },
     {
+      "slug": "c1-ciudad-3-famosa-por",
+      "titulo": "La ciudad famosa por sus callejones",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-fama-giro-yumyeonghada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 도시는 오래된 골목이 많기로 유명합니다.",
+            "romanizacion": "i dosineun oraedoen golmogi mankgiro yumyeonghamnida",
+            "traduccion": "Esta ciudad es famosa por tener muchos callejones antiguos.",
+            "nota": "Registro formal. -기로 유명하다 presenta el rasgo que da fama al lugar.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 시장은 값이 싸기로 유명합니다.",
+            "romanizacion": "geu sijangeun gapsi ssagiro yumyeonghamnida",
+            "traduccion": "Ese mercado es famoso por ser barato.",
+            "nota": "El adjetivo también toma -기로: 싸다 → 싸기로.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 건물은 설계가 아름답기로 유명합니다.",
+            "romanizacion": "i geonmureun seolgyega areumdapgiro yumyeonghamnida",
+            "traduccion": "Este edificio es famoso por su diseño hermoso.",
+            "nota": "No se añade 하다: 유명하다 ya es el predicado.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 지역은 공원이 넓기로 유명합니다.",
+            "opciones": [
+              "Esta zona es famosa por sus parques amplios.",
+              "Esta zona no tiene parques.",
+              "Los parques de esta zona son pequeños."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "넓다 + -기로 유명하다."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 식당은 줄이 길기로 유명합니다.",
+            "romanizacion": "geu sikdangeun juri gilgiro yumyeonghamnida",
+            "opciones": [
+              "Ese restaurante es famoso por sus largas filas.",
+              "Ese restaurante nunca tiene clientes.",
+              "Ese restaurante cerró por las filas."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "길다 + -기로 유명하다."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "유명하다",
+                "romanizacion": "yumyeonghada",
+                "espanol": "ser famoso"
+              },
+              {
+                "id": "p2",
+                "coreano": "설계",
+                "romanizacion": "seolgye",
+                "espanol": "diseño"
+              },
+              {
+                "id": "p3",
+                "coreano": "관광객",
+                "romanizacion": "gwangwanggaek",
+                "espanol": "turista"
+              },
+              {
+                "id": "p4",
+                "coreano": "줄이 길다",
+                "romanizacion": "juri gilda",
+                "espanol": "hacer mucha fila"
+              }
+            ],
+            "explicacion": "Vocabulario para presentar un lugar conocido por un rasgo."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "이 도시는 오래된 골목이 많___ 유명합니다.",
+            "traduccion": "Esta ciudad es famosa por tener muchos callejones antiguos.",
+            "respuesta": "기로",
+            "alternativas": ["기로"],
+            "explicacion": "많다 + -기로 유명하다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Este edificio es famoso por su diseño hermoso.",
+            "coreano": "이 건물은 설계가 아름답기로 유명합니다.",
+            "romanizacion": "i geonmureun seolgyega areumdapgiro yumyeonghamnida",
+            "pista": "아름답다 + -기로 유명하다.",
+            "explicacion": "El adjetivo se nominaliza con -기 y -로 marca el criterio."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Famoso por: -기로 유명하다",
+            "reglaFormula": "verbo o adjetivo + -기로 유명하다 = ser famoso por",
+            "contexto": "Presentas un barrio en una guía de arquitectura.",
+            "palabras": ["그", "시장은", "값이", "싸기로", "유명합니다."],
+            "oracionCorrecta": "그 시장은 값이 싸기로 유명합니다.",
+            "explicacion": "El rasgo se nominaliza con -기로 y el predicado cierra con 유명합니다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "이 도시는 오래된 골목이 많으로 유명합니다.",
+            "traduccion": "Esta ciudad es famosa por tener muchos callejones antiguos.",
+            "reglaNombre": "Famoso por: -기로 유명하다",
+            "reglaFormula": "verbo o adjetivo + -기로 유명하다 = ser famoso por",
+            "correccion": "이 도시는 오래된 골목이 많기로 유명합니다.",
+            "explicacion": "La forma es -기로 유명하다; 으로 solo se une a sustantivos."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La ciudad de los callejones",
+            "texto": "이 도시는 오래된 골목이 많기로 유명합니다. 골목마다 작은 가게와 오래된 집이 이어져 있습니다. 그래서 사진을 찍으러 오는 관광객이 일 년 내내 끊이지 않습니다. 그러나 유명해지면서 문제도 생겼습니다. 임대료가 오르는 가운데 오래 산 주민들이 하나둘 떠났습니다. 시는 골목을 보존하기로 했습니다. 새 건물을 짓지 않고 낡은 집을 고쳐 주민 공간으로 바꾸었습니다. 이 결정은 쉽지 않았습니다. 개발을 원하는 사람과 보존을 원하는 사람이 오랫동안 의견을 나누었습니다. 지금 이곳은 조용한 골목과 작은 공방이 함께 있는 곳으로 다시 유명해졌습니다. 관광객은 사진만 찍고 떠나지 않습니다. 가게 주인과 이야기를 나누고 차를 마십니다. 도시의 매력은 높은 건물이 아니라 사람이 남긴 시간에 있습니다.",
+            "traduccion": "Esta ciudad es famosa por tener muchos callejones antiguos. En cada callejón se encadenan pequeñas tiendas y casas viejas. Por eso los turistas que vienen a fotografiar no paran en todo el año. Sin embargo, al hacerse famosa también surgieron problemas. Mientras subían los alquileres, los vecinos de toda la vida se fueron uno a uno. El ayuntamiento decidió conservar los callejones. Sin construir edificios nuevos, arregló las casas viejas y las convirtió en espacios para los vecinos. Esta decisión no fue fácil. Quienes querían desarrollo y quienes querían conservación conversaron durante mucho tiempo. Hoy este lugar volvió a ser famoso por sus callejones tranquilos y sus pequeños talleres. Los turistas ya no solo toman fotos y se van. Conversan con los dueños de las tiendas y toman té. El atractivo de una ciudad no está en los edificios altos, sino en el tiempo que dejó su gente.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Por qué vienen turistas todo el año?",
+                "opciones": [
+                  "Por los callejones antiguos y sus tiendas",
+                  "Por los edificios altos",
+                  "Por la estación de metro nueva"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 오래된 골목이 많기로 유명합니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué problema apareció al hacerse famosa?",
+                "opciones": [
+                  "Subieron los alquileres y se fueron los vecinos",
+                  "Se cerraron todos los callejones",
+                  "Dejaron de venir turistas"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 임대료가 오르는 가운데 주민들이 떠났습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué decidió hacer el ayuntamiento?",
+                "opciones": [
+                  "Conservar el barrio y arreglar las casas",
+                  "Derribar todo el barrio",
+                  "Construir un centro comercial"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 골목을 보존하기로 했습니다 y 낡은 집을 고쳐 주민 공간으로 바꾸었습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 도시는 오래된 골목이 많기로 유명합니다.",
+            "romanizacion": "i dosineun oraedoen golmogi mankgiro yumyeonghamnida",
+            "traduccion": "Esta ciudad es famosa por tener muchos callejones antiguos."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 시장은 값이 싸기로 유명합니다.",
+            "romanizacion": "geu sijangeun gapsi ssagiro yumyeonghamnida",
+            "traduccion": "Ese mercado es famoso por ser barato."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Ese restaurante es famoso por sus largas filas.",
+            "palabras": ["그", "식당은", "줄이", "길기로", "유명합니다."],
+            "oracionCorrecta": "그 식당은 줄이 길기로 유명합니다.",
+            "explicacion": "El rasgo se marca con -기로 y el predicado cierra con 유명합니다."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba -기로 유명하다 y recicla el contraste de la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 고층 빌딩은 공간을 효율적으로 쓰는 반면에 햇빛을 가립니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Los rascacielos usan bien el espacio, mientras que bloquean la luz solar.",
+                  "Los rascacielos no usan bien el espacio y tampoco dan sombra.",
+                  "Los rascacielos solo aportan luz solar."
+                ],
+                "respuesta": "Los rascacielos usan bien el espacio, mientras que bloquean la luz solar.",
+                "explicacion": "Reciclaje: -는 반면에."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 이 도시는 오래된 골목이 많___ 유명합니다.",
+                "tipo": "escribir",
+                "respuesta": "기로",
+                "explicacion": "많다 + -기로 유명하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Ese mercado es famoso por ser barato en coreano.",
+                "tipo": "escribir",
+                "respuesta": "그 시장은 값이 싸기로 유명합니다.",
+                "explicacion": "싸다 + -기로 유명하다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 건물은 설계가 아름답기로 유명합니다.",
+                  "이 건물은 설계가 아름다으로 유명합니다.",
+                  "이 건물은 설계가 아름답으로 유명합니다."
+                ],
+                "respuesta": "이 건물은 설계가 아름답기로 유명합니다.",
+                "explicacion": "El adjetivo toma -기로, no -으로."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa diseño?",
+                "tipo": "elegir",
+                "opciones": ["설계", "관광객", "골목"],
+                "respuesta": "설계",
+                "explicacion": "설계 es diseño; 관광객 es turista."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "arquitectura-urbana-prueba",
       "titulo": "Prueba de la unidad: Arquitectura urbana",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -658,6 +953,13 @@
                 "opciones": ["상권", "공사", "재개발"],
                 "respuesta": "상권",
                 "explicacion": "상권 es zona comercial; 공사 es obras."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Completa: 이 도시는 오래된 골목이 많___ 유명합니다.",
+                "tipo": "escribir",
+                "respuesta": "기로",
+                "explicacion": "El rasgo se marca con -기로 유명하다."
               }
             ]
           }

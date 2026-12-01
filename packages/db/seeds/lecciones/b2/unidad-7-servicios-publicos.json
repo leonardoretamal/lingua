@@ -203,7 +203,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Un trámite en la oficina",
-            "texto": "어제 주민센터에 가서 주소 변경 신청을 했어요. 홈페이지 안내에 쓰인 대로 서류를 미리 준비했어요. 창구에 도착하는 대로 번호표를 뽑았어요. 제 순서가 되었을 때 직원이 천천히 설명해 주었어요. 안내해 주는 대로 신청서를 작성했더니 오래 걸리지 않았어요. 서류가 부족할 뻔했지만 미리 확인해서 괜찮았어요. 접수증을 받아서 마음이 편해졌어요. 다음에도 미리 확인하는 습관을 지켜야겠어요. 직원은 제가 준비한 서류를 하나씩 확인했어요. 주소가 바뀐 날짜도 다시 물어보셨어요. 모든 절차가 끝난 뒤에 접수번호를 알려 주셨어요. 다음부터는 홈페이지에서 미리 확인하는 방법도 알려 주셨어요. 이제는 서류를 폴더에 정리하려고 해요.",
+            "texto": "어제 주민센터에 가서 주소 변경 신청을 했어요. 홈페이지 안내에 쓰인 대로 서류를 미리 준비했어요. 창구에 도착하는 대로 번호표를 뽑았어요. 제 순서가 되었을 때 직원이 천천히 설명해 주었어요. 안내해 주는 대로 신청서를 작성했는데 오래 걸리지 않았어요. 서류가 부족할 뻔했지만 미리 확인해서 괜찮았어요. 접수증을 받아서 마음이 편해졌어요. 다음에도 미리 확인하는 습관을 지켜야겠어요. 직원은 제가 준비한 서류를 하나씩 확인했어요. 주소가 바뀐 날짜도 다시 물어보셨어요. 모든 절차가 끝난 뒤에 접수번호를 알려 주셨어요. 다음부터는 홈페이지에서 미리 확인하는 방법도 알려 주셨어요. 이제는 서류를 폴더에 정리하려고 해요.",
             "traduccion": "Ayer fui al centro comunitario a solicitar el cambio de dirección. Preparé los documentos tal como indicaba el aviso de la página web. En cuanto llegué a la ventanilla, me dijeron que sacara un número y lo hice de inmediato. Cuando llegó mi turno, el empleado me explicó con calma. Rellené el formulario tal como me indicaron y no tardé mucho. Casi me faltaron documentos, pero los había revisado antes y todo estaba bien. Al recibir el comprobante me sentí tranquilo. La próxima vez también debo mantener el hábito de revisar con antelación. El empleado revisó uno por uno los documentos que había preparado. También volvió a preguntar la fecha del cambio de dirección. Cuando terminó todo el procedimiento, me dio el número de recepción. Me aconsejó que la próxima vez lo confirmara antes en la página web. Ahora pienso guardar los documentos ordenados en una carpeta.",
             "preguntas": [
               {
@@ -498,7 +498,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "Un día complicado",
-            "texto": "어제는 아침부터 일이 꼬였어요. 지하철이 고장 나는 통에 삼십 분이나 기다렸어요. 겨우 도착했더니 회사 근처에서 교통사고가 나서 길이 막혔어요. 사람이 많이 몰리는 통에 엘리베이터도 오래 기다려야 했어요. 회의는 이미 시작했고 제 자료는 아직 준비가 덜 됐어요. 그런데 팀장님이 오늘은 늦어도 괜찮다고 해 주셨어요. 오후에는 시스템 고장으로 업무를 잠시 멈추기도 했어요. 힘든 하루였지만 동료들이 많이 도와줬어요. 점심시간에는 동료가 커피를 사 주었어요. 오후 회의는 짧게 끝났고 자료도 다시 정리할 수 있었어요. 퇴근길에는 지하철이 다시 정상으로 돌아왔어요. 힘들었지만 주변 사람들 덕분에 하루를 잘 마무리했어요.",
+            "texto": "어제는 아침부터 일이 꼬였어요. 지하철이 고장 나는 통에 삼십 분이나 기다렸어요. 겨우 도착했는데 회사 근처에서 교통사고가 나서 길이 막혔어요. 사람이 많이 몰리는 통에 엘리베이터도 오래 기다려야 했어요. 회의는 이미 시작했고 제 자료는 아직 준비가 덜 됐어요. 그런데 팀장님이 오늘은 늦어도 괜찮다고 해 주셨어요. 오후에는 시스템 고장으로 업무를 잠시 멈추기도 했어요. 힘든 하루였지만 동료들이 많이 도와줬어요. 점심시간에는 동료가 커피를 사 주었어요. 오후 회의는 짧게 끝났고 자료도 다시 정리할 수 있었어요. 퇴근길에는 지하철이 다시 정상으로 돌아왔어요. 힘들었지만 주변 사람들 덕분에 하루를 잘 마무리했어요.",
             "traduccion": "Ayer todo salió mal desde la mañana. Por culpa de que el metro se averió, esperé treinta minutos. Cuando por fin llegué, hubo un accidente cerca de la oficina y el tráfico se congestionó. Por culpa de que se acumuló mucha gente, también tuve que esperar mucho el ascensor. La reunión ya había empezado y mis materiales todavía no estaban listos. Sin embargo, el jefe me dijo que hoy no importaba llegar tarde. Por la tarde, una avería del sistema hizo que el trabajo se suspendiera un rato. Fue un día difícil, pero mis compañeros me ayudaron mucho. A la hora del almuerzo un compañero me invitó un café. La reunión de la tarde terminó pronto y pude ordenar los materiales otra vez. Al volver a casa, el metro ya funcionaba con normalidad. Fue un día duro, pero gracias a las personas de alrededor lo terminé bien.",
             "preguntas": [
               {

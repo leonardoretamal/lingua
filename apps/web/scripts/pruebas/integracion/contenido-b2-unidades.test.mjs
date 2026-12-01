@@ -219,15 +219,30 @@ comprobar(
   'cada unidad de coreano-b2 tiene al menos un archivo de lecciones',
 )
 
-describir('Regla b2-suposicion-eul-tende')
+describir('Reglas de gramática de B2')
 
-const reglaTende = leerArchivoDeGramatica('b2', '22-suposicion-eul-tende.json')
+// Las reglas se leen por slug desde el mapa de gramatica/b2 y no por nombre de
+// archivo: cada reorden del nivel renombra los archivos y el test debe seguir
+// comprobando lo mismo sin cambiar.
+const reglasDeB2 = reglasDeGramatica('b2')
+const ordenesDeB2 = [...reglasDeB2.values()].map((regla) => regla.orden).sort((a, b) => a - b)
+
+comprobarIgual(reglasDeB2.size, 33, 'B2 tiene 33 reglas de gramática')
+comprobarIgual(
+  ordenesDeB2,
+  Array.from({ length: 33 }, (_, indice) => indice),
+  'las 33 reglas de B2 tienen orden contiguo de 0 a 32',
+)
+comprobar(
+  [...reglasDeB2.values()].every((regla) => regla.cefrLevel === 'B2'),
+  'todas las reglas de gramática de B2 declaran cefrLevel B2',
+)
+
+const reglaTende = reglasDeB2.get('b2-suposicion-eul-tende')
 
 comprobar(
-  reglaTende.slug === 'b2-suposicion-eul-tende' &&
-    reglaTende.cefrLevel === 'B2' &&
-    reglaTende.orden === 22,
-  'la regla b2-suposicion-eul-tende existe, es de B2 y tiene orden 22',
+  reglaTende?.cefrLevel === 'B2' && reglaTende?.orden === 19,
+  'la regla b2-suposicion-eul-tende existe, es de B2 y tiene orden 19',
 )
 
 const leccionesQueEnsenanTende = reglasEnlazadas('b2').get('b2-suposicion-eul-tende') ?? []
@@ -279,15 +294,14 @@ if (leccionTende) {
 describir('Reglas nuevas de las unidades 9 y 10')
 
 const REGLAS_NUEVAS = [
-  ['b2-comparacion-e-bihaeseo', 20],
-  ['b2-concesion-neundedo', 21],
-  ['b2-suposicion-eul-tende', 22],
-  ['b2-tendencia-pyeonida', 23],
-  ['b2-pregunta-indirecta-neunji', 24],
-  ['b2-honorifico-kkeseo', 25],
+  ['b2-comparacion-e-bihaeseo', 17],
+  ['b2-concesion-neundedo', 18],
+  ['b2-suposicion-eul-tende', 19],
+  ['b2-tendencia-pyeonida', 20],
+  ['b2-pregunta-indirecta-neunji', 21],
+  ['b2-honorifico-kkeseo', 22],
 ]
 const enlacesDeB2 = reglasEnlazadas('b2')
-const reglasDeB2 = reglasDeGramatica('b2')
 
 for (const [slug, orden] of REGLAS_NUEVAS) {
   const enlaces = enlacesDeB2.get(slug) ?? []

@@ -6,7 +6,7 @@
       "slug": "donde-vivir-chat",
       "titulo": "Chat: Vivir donde se puede descansar",
       "dificultad": 4,
-      "orden": 3,
+      "orden": 4,
       "tipo": "chat",
       "intencion": "fluidez",
       "duracionMinutos": 6,

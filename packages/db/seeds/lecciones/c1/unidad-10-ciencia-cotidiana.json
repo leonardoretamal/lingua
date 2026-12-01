@@ -589,10 +589,325 @@
       ]
     },
     {
+      "slug": "c1-ciencia-3-datos-en-dos-direcciones",
+      "titulo": "Un estudio que se lee en dos direcciones",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-segun-ddamyeon",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "연구 결과에 따르면 충분히 잔 사람은 집중하는 반면에 잠이 부족한 사람은 실수가 많습니다.",
+            "romanizacion": "yeongu gyeolgwae ttareumyeon chungbunhi jan sarameun jipjunghaneun banmyeone jami bujokan sarameun silsuga manseumnida",
+            "traduccion": "Según los resultados del estudio, quien duerme lo suficiente se concentra, mientras que quien duerme poco comete más errores.",
+            "nota": "Combina -에 따르면 (unidad 8) con -는 반면에 (unidad 4): la fuente abre y el contraste cierra.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "조사 결과를 토대로 보면 수면 시간이 일정한 사람이 더 건강합니다.",
+            "romanizacion": "josa gyeolgwareul todaero bomyeon sumyeon sigani iljeonghan sarami deo geonganghamnida",
+            "traduccion": "Si se mira con base en los resultados de la encuesta, quien tiene un horario de sueño constante es más sano.",
+            "nota": "Recicla -을 토대로 de la lección anterior de la unidad.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "많은 사람이 관심을 보이는 가운데 새 연구가 발표되었습니다.",
+            "romanizacion": "maneun sarami gwansimeul boineun gadeunde sae yeonguga balpyodoeeotseumnida",
+            "traduccion": "Mientras mucha gente mostraba interés, se publicó un nuevo estudio.",
+            "nota": "Recicla -는 가운데 de la unidad 3 para situar el hecho.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "전문가에 따르면 이 습관은 건강에 도움이 되는 반면에 시간이 많이 듭니다.",
+            "opciones": [
+              "Según los expertos, este hábito ayuda a la salud, mientras que consume mucho tiempo.",
+              "Según los expertos, este hábito no sirve para nada.",
+              "Los expertos no hablaron de este hábito."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "La fuente se marca con 에 따르면 y el contraste con -는 반면에."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "자료를 토대로 결론을 내리면 아직 이릅니다.",
+            "romanizacion": "jaryoreul todaero gyeolloneul naerimyeon ajik ireumnida",
+            "opciones": [
+              "Si se saca una conclusión con base en los datos, todavía es pronto.",
+              "Los datos ya permiten concluir.",
+              "No hay datos disponibles."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "토대로 + -(으)면: condición sobre la base de los datos."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "연구",
+                "romanizacion": "yeongu",
+                "espanol": "estudio, investigación"
+              },
+              {
+                "id": "p2",
+                "coreano": "결과",
+                "romanizacion": "gyeolgwa",
+                "espanol": "resultado"
+              },
+              {
+                "id": "p3",
+                "coreano": "근거",
+                "romanizacion": "geungeo",
+                "espanol": "fundamento, base"
+              },
+              {
+                "id": "p4",
+                "coreano": "발표되다",
+                "romanizacion": "balpyodoeda",
+                "espanol": "ser publicado, presentado"
+              }
+            ],
+            "explicacion": "Vocabulario para comentar un estudio y sus fuentes."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "연구 결과___ 따르면 잠이 부족한 사람은 실수가 많습니다.",
+            "traduccion": "Según los resultados del estudio, quien duerme poco comete más errores.",
+            "respuesta": "에",
+            "alternativas": ["에"],
+            "explicacion": "La fuente se marca con 에 따르면."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Según los resultados del estudio, dormir bien ayuda a concentrarse.",
+            "coreano": "연구 결과에 따르면 잠을 잘 자는 것이 집중에 도움이 됩니다.",
+            "romanizacion": "yeongu gyeolgwae ttareumyeon jameul jal janeun geosi jipjunge doumi doemnida",
+            "pista": "Sustantivo + 에 따르면.",
+            "explicacion": "La fuente abre la oración y el efecto se presenta al final."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Citar una fuente: -에 따르면",
+            "reglaFormula": "sustantivo + 에 따르면 = según",
+            "contexto": "Resumes un estudio para el boletín de la escuela.",
+            "palabras": [
+              "조사",
+              "결과를",
+              "토대로",
+              "보면",
+              "수면",
+              "시간이",
+              "일정한",
+              "사람이",
+              "더",
+              "건강합니다."
+            ],
+            "oracionCorrecta": "조사 결과를 토대로 보면 수면 시간이 일정한 사람이 더 건강합니다.",
+            "explicacion": "La base de los datos se marca con -을 토대로 y la conclusión cierra la oración."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "연구 결과를 따르면 잠이 부족한 사람은 실수가 많습니다.",
+            "traduccion": "Según los resultados del estudio, quien duerme poco comete más errores.",
+            "reglaNombre": "Citar una fuente: -에 따르면",
+            "reglaFormula": "sustantivo + 에 따르면 = según",
+            "correccion": "연구 결과에 따르면 잠이 부족한 사람은 실수가 많습니다.",
+            "explicacion": "La fuente se marca con 에 따르면, no con 를 따르면."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El estudio que cambió el consejo",
+            "texto": "한 연구팀이 학생들의 수면 습관을 조사했습니다. 연구 결과에 따르면 충분히 잔 학생은 수업에 집중하는 반면에 잠이 부족한 학생은 실수가 많았습니다. 많은 사람이 관심을 보이는 가운데 결과가 발표되었습니다. 그러나 연구팀은 이 결과만을 토대로 단정하지 않았습니다. 조사에 참여한 학생의 수가 충분하지 않았기 때문입니다. 팀은 더 많은 학생을 만나 같은 질문을 다시 했습니다. 두 번째 조사 결과를 토대로 보면 수면 시간이 일정한 학생이 더 건강했습니다. 잠을 오래 자는 것보다 매일 같은 시간에 자는 것이 중요했습니다. 이번 연구는 작은 습관 하나가 하루 전체를 바꾼다는 것을 보여 줍니다. 좋은 결론은 서두르지 않습니다. 자료를 충분히 모으고 여러 번 확인할 때 믿을 수 있습니다.",
+            "traduccion": "Un equipo de investigación encuestó los hábitos de sueño de los estudiantes. Según los resultados del estudio, los estudiantes que dormían lo suficiente se concentraban en clase, mientras que los que dormían poco cometían más errores. Mientras mucha gente mostraba interés, se publicaron los resultados. Sin embargo, el equipo no sacó una conclusión definitiva solo con base en ese resultado. Porque el número de estudiantes que participaron no era suficiente. El equipo conoció a más estudiantes e hizo de nuevo las mismas preguntas. Si se mira con base en los resultados de la segunda encuesta, los estudiantes con un horario de sueño constante eran más sanos. Más que dormir muchas horas, importaba dormir a la misma hora cada día. Este estudio muestra que un pequeño hábito cambia todo el día. Una buena conclusión no se apresura. Se puede creer en ella cuando se reúnen suficientes datos y se comprueban varias veces.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué diferencia encontró el primer estudio?",
+                "opciones": [
+                  "Los que duermen bien se concentran y los que no se equivocan más",
+                  "Todos los estudiantes dormían igual",
+                  "Nadie se concentraba en clase"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 충분히 잔 학생은 집중하는 반면에 잠이 부족한 학생은 실수가 많았습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué el equipo no sacó una conclusión definitiva?",
+                "opciones": [
+                  "Porque el número de participantes no era suficiente",
+                  "Porque no había ningún dato",
+                  "Porque los estudiantes no respondieron"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 조사에 참여한 학생의 수가 충분하지 않았기 때문입니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué resultó más importante en el segundo estudio?",
+                "opciones": [
+                  "Dormir siempre a la misma hora",
+                  "Dormir muchas horas seguidas",
+                  "Estudiar de noche"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 매일 같은 시간에 자는 것이 중요했습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "연구 결과에 따르면 잠을 잘 자는 것이 집중에 도움이 됩니다.",
+            "romanizacion": "yeongu gyeolgwae ttareumyeon jameul jal janeun geosi jipjunge doumi doemnida",
+            "traduccion": "Según los resultados del estudio, dormir bien ayuda a concentrarse."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "많은 사람이 관심을 보이는 가운데 새 연구가 발표되었습니다.",
+            "romanizacion": "maneun sarami gwansimeul boineun gadeunde sae yeonguga balpyodoeeotseumnida",
+            "traduccion": "Mientras mucha gente mostraba interés, se publicó un nuevo estudio."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Según los resultados de la encuesta, quien duerme poco comete más errores.",
+            "palabras": [
+              "조사",
+              "결과에",
+              "따르면",
+              "잠이",
+              "부족한",
+              "사람은",
+              "실수가",
+              "많습니다."
+            ],
+            "oracionCorrecta": "조사 결과에 따르면 잠이 부족한 사람은 실수가 많습니다.",
+            "explicacion": "La fuente se marca con 에 따르면 y el hecho se presenta al final."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba la cita de fuentes y recicla la base de datos de la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 조사 결과를 토대로 보고서를 작성했습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Redacté el informe con base en los resultados de la encuesta.",
+                  "Redacté el informe sin datos.",
+                  "La encuesta se hizo después del informe."
+                ],
+                "respuesta": "Redacté el informe con base en los resultados de la encuesta.",
+                "explicacion": "Reciclaje: -을 토대로."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 연구 결과___ 따르면 잠이 부족한 사람은 실수가 많습니다.",
+                "tipo": "escribir",
+                "respuesta": "에",
+                "explicacion": "La fuente se marca con 에 따르면."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Según los resultados del estudio, dormir bien ayuda a concentrarse en coreano.",
+                "tipo": "escribir",
+                "respuesta": "연구 결과에 따르면 잠을 잘 자는 것이 집중에 도움이 됩니다.",
+                "explicacion": "Sustantivo + 에 따르면."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "전문가에 따르면 이 습관은 건강에 도움이 되는 반면에 시간이 많이 듭니다.",
+                  "전문가를 따르면 이 습관은 건강에 도움이 되는 반면에 시간이 많이 듭니다.",
+                  "전문가에 따르면 이 습관은 건강에 도움이 되는 반면 시간이 많이 듭니다."
+                ],
+                "respuesta": "전문가에 따르면 이 습관은 건강에 도움이 되는 반면에 시간이 많이 듭니다.",
+                "explicacion": "La fuente va con 에 따르면 y el contraste cierra con -는 반면에."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa resultado?",
+                "tipo": "elegir",
+                "opciones": ["결과", "연구", "근거"],
+                "respuesta": "결과",
+                "explicacion": "결과 es resultado; 연구 es estudio."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "ciencia-cotidiana-prueba",
       "titulo": "Prueba de la unidad: Ciencia cotidiana",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -654,6 +969,13 @@
                 "opciones": ["보고서", "조사", "결론"],
                 "respuesta": "보고서",
                 "explicacion": "보고서 es informe; 조사 es encuesta."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Completa: 연구 결과___ 따르면 잠이 부족한 사람은 실수가 많습니다.",
+                "tipo": "escribir",
+                "respuesta": "에",
+                "explicacion": "La fuente se marca con 에 따르면."
               }
             ]
           }

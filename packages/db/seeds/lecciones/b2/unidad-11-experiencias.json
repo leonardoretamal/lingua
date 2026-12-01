@@ -597,10 +597,305 @@
       ]
     },
     {
+      "slug": "b2-experiencias-3-resulto-que",
+      "titulo": "Resultó que",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-resultado-asseotdeoni",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아침 일찍 출발했더니 길이 막히지 않았어요.",
+            "romanizacion": "achim iljjik chulbalhaesseotdeoni giri makiji anasseoyo",
+            "traduccion": "Salí temprano en la mañana y resultó que no había tráfico.",
+            "nota": "-았/었더니 une una acción pasada con el resultado que se descubre después.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "표를 미리 예매했더니 자리가 좋았어요.",
+            "romanizacion": "pyoreul miri yemaehaesseotdeoni jariga joasseoyo",
+            "traduccion": "Reservé la entrada con antelación y resultó que el asiento era bueno.",
+            "nota": "예매하다 es reservar una entrada; el pasado va antes de -더니.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "친구에게 물어봤더니 맛있는 식당을 알려 줬어요.",
+            "romanizacion": "chinguege mureobwasseotdeoni masinneun sikdangeul allyeo jwosseoyo",
+            "traduccion": "Le pregunté a una amiga y resultó que me recomendó un restaurante rico.",
+            "nota": "물어보다 + -았더니: después de preguntar llegó la respuesta.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "창문을 열었더니 바람이 시원했어요.",
+            "opciones": [
+              "Abrí la ventana y resultó que el viento era fresco.",
+              "Cerré la ventana porque hacía frío.",
+              "No había ninguna ventana."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-았/었더니 presenta lo que se comprobó tras la acción."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "약을 먹었더니 금방 나았어요.",
+            "opciones": [
+              "Tomé la medicina y resultó que me curé rápido.",
+              "No tomé la medicina y sigo enfermo.",
+              "La medicina no existe."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "먹다 + -었더니: 먹었더니."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "출발",
+                "romanizacion": "chulbal",
+                "espanol": "salida"
+              },
+              {
+                "id": "p2",
+                "coreano": "예매",
+                "romanizacion": "yemae",
+                "espanol": "reserva de entradas"
+              },
+              {
+                "id": "p3",
+                "coreano": "바람",
+                "romanizacion": "baram",
+                "espanol": "viento"
+              },
+              {
+                "id": "p4",
+                "coreano": "약",
+                "romanizacion": "yak",
+                "espanol": "medicina"
+              }
+            ],
+            "explicacion": "Se reciclan los ítems nuevos y la regla Resultado de una acción pasada: -았/었더니."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "표를 미리 예매___ 자리가 좋았어요.",
+            "traduccion": "Reservé la entrada con antelación y resultó que el asiento era bueno.",
+            "respuesta": "했더니",
+            "alternativas": ["했더니"],
+            "explicacion": "예매하다 + -았더니: 예매했더니."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Abrí la ventana y resultó que el viento era fresco.",
+            "palabras": ["창문을", "열었더니", "바람이", "시원했어요"],
+            "oracionCorrecta": "창문을 열었더니 바람이 시원했어요.",
+            "explicacion": "El resultado va después de la acción pasada."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Resultado de una acción pasada: -았/었더니",
+            "reglaFormula": "verbo + -았/었더니 = al hacer..., resultó que",
+            "contexto": "Decir que tomaste la medicina y te curaste rápido",
+            "palabras": ["약을", "먹었더니", "금방", "나았어요"],
+            "oracionCorrecta": "약을 먹었더니 금방 나았어요.",
+            "explicacion": "먹다 + -었더니: 먹었더니."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "창문을 열더니 바람이 시원했어요.",
+            "traduccion": "Abrí la ventana y resultó que el viento era fresco.",
+            "reglaNombre": "Resultado de una acción pasada: -았/었더니",
+            "reglaFormula": "verbo + -았/었더니 = al hacer..., resultó que",
+            "correccion": "창문을 열었더니 바람이 시원했어요.",
+            "explicacion": "-았/었더니 conserva el pasado antes de 더니: 열었더니, no 열더니."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Le pregunté a una amiga y resultó que me recomendó un restaurante rico.",
+            "coreano": "친구에게 물어봤더니 맛있는 식당을 알려 줬어요.",
+            "romanizacion": "chinguege mureobwasseotdeoni masinneun sikdangeul allyeo jwosseoyo",
+            "pista": "물어보다 + -았더니."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아침 일찍 출발했더니 길이 막히지 않았어요.",
+            "romanizacion": "achim iljjik chulbalhaesseotdeoni giri makiji anasseoyo",
+            "traduccion": "Salí temprano en la mañana y resultó que no había tráfico."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un viaje bien preparado",
+            "texto": "지난주에 부산으로 여행을 갔어요. 아침 일찍 출발했더니 길이 막히지 않았어요. 여행 전에 표를 미리 예매했더니 자리가 좋았어요. 부산에 도착해서 친구에게 물어봤더니 맛있는 식당을 알려 줬어요. 그 식당은 소문난 곳이라서 줄이 길었어요. 한 시간을 기다렸더니 음식이 정말 맛있었어요. 식사 후에 바다로 갔더니 날씨가 맑고 바람이 시원했어요. 사진을 많이 찍었더니 배터리가 거의 없었어요. 그래도 좋은 추억이 생겼어요. 다음에도 미리 준비하면 여행이 더 편할 거예요.",
+            "traduccion": "La semana pasada viajé a Busan. Salí temprano en la mañana y resultó que no había tráfico. Antes del viaje reservé la entrada con antelación y resultó que el asiento era bueno. Cuando llegué a Busan le pregunté a una amiga y resultó que me recomendó un restaurante rico. Ese restaurante era famoso, así que la fila era larga. Esperé una hora y resultó que la comida era realmente deliciosa. Después de comer fui al mar y resultó que el tiempo estaba despejado y el viento era fresco. Saqué muchas fotos y resultó que la batería estaba casi agotada. Aun así, me quedé con un buen recuerdo. La próxima vez, si preparo todo con antelación, el viaje será más cómodo.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Cómo estaba el tráfico al salir temprano?",
+                "opciones": ["No había tráfico", "Había mucho tráfico", "No salió temprano"],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 길이 막히지 않았어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué pasó al reservar la entrada con antelación?",
+                "opciones": [
+                  "Consiguió un buen asiento",
+                  "No quedaban entradas",
+                  "Perdió la reserva"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 자리가 좋았어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cómo era el tiempo junto al mar?",
+                "opciones": [
+                  "Estaba despejado y con viento fresco",
+                  "Llovía mucho",
+                  "Hacía mucho calor"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 날씨가 맑고 바람이 시원했어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Resultado de una acción pasada: -았/었더니 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 표를 미리 예매했더니 자리가 좋았어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Reservé la entrada con antelación y resultó que el asiento era bueno.",
+                  "No reservé la entrada y el asiento era malo.",
+                  "Compré el asiento sin reservar."
+                ],
+                "respuesta": "Reservé la entrada con antelación y resultó que el asiento era bueno.",
+                "explicacion": "-았/었더니 une la acción pasada con su resultado."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 표를 미리 예매___ 자리가 좋았어요",
+                "tipo": "escribir",
+                "respuesta": "했더니",
+                "explicacion": "예매하다 + -았더니."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la frase correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "창문을 열었더니 바람이 시원했어요.",
+                  "창문을 열더니 바람이 시원했어요.",
+                  "창문을 열었더니가 바람이 시원했어요."
+                ],
+                "respuesta": "창문을 열었더니 바람이 시원했어요.",
+                "explicacion": "El pasado de la primera acción se conserva: 열었더니."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Abrí la ventana y resultó que el viento era fresco.",
+                "tipo": "escribir",
+                "respuesta": "창문을 열었더니 바람이 시원했어요.",
+                "explicacion": "열다 + -았더니: 열었더니."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué significa 친구에게 물어봤더니 맛있는 식당을 알려 줬어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Le pregunté a una amiga y resultó que me recomendó un restaurante rico.",
+                  "Le pregunté a una amiga y ella no sabía nada.",
+                  "No le pregunté a nadie."
+                ],
+                "respuesta": "Le pregunté a una amiga y resultó que me recomendó un restaurante rico.",
+                "explicacion": "물어봤더니 presenta el resultado de preguntar."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 맛있다더니 정말 줄이 길었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Decían que era delicioso, y de verdad la fila era larga.",
+                  "Decían que era delicioso, pero no había fila.",
+                  "No me gustó y no había fila."
+                ],
+                "respuesta": "Decían que era delicioso, y de verdad la fila era larga.",
+                "explicacion": "Repaso de -다더니: contraste con lo que se decía."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "experiencias-prueba",
       "titulo": "Prueba de la unidad: Experiencias",
       "dificultad": 4,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,
@@ -694,6 +989,18 @@
                 ],
                 "respuesta": "Vale la pena ver esta exposición.",
                 "explicacion": "Repaso de -(으)ㄹ 만하다: merecimiento."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Qué significa 아침 일찍 출발했더니 길이 막히지 않았어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Salí temprano en la mañana y resultó que no había tráfico.",
+                  "Salí tarde y había mucho tráfico.",
+                  "No salí de casa."
+                ],
+                "respuesta": "Salí temprano en la mañana y resultó que no había tráfico.",
+                "explicacion": "-았/었더니 une la acción pasada con el resultado."
               }
             ]
           }

@@ -1,0 +1,56 @@
+{
+  "slug": "b2-tendencia-pyeonida",
+  "nombre": "Tendencia: -는 편이다",
+  "cefrLevel": "B2",
+  "formula": "verbo + -는 편이다 · adjetivo + -(으)ㄴ 편이다 = tiende a, suele ser, más bien",
+  "orden": 20,
+  "ejemplos": [
+    {
+      "coreano": "한국 사람들은 분리수거를 잘하는 편이에요.",
+      "romanizacion": "hanguk saramdeureun bunrisugeoreul jalhaneun pyeonieyo",
+      "traduccion": "Los coreanos suelen separar bien la basura."
+    },
+    {
+      "coreano": "이 동네는 조용한 편이에요.",
+      "romanizacion": "i dongneneun joyonghan pyeonieyo",
+      "traduccion": "Este barrio es más bien tranquilo."
+    },
+    {
+      "coreano": "저는 아침을 거르는 편이에요.",
+      "romanizacion": "jeoneun achimeul georeuneun pyeonieyo",
+      "traduccion": "Yo suelo salir sin desayunar."
+    },
+    {
+      "coreano": "요즘 날씨가 선선한 편이에요.",
+      "romanizacion": "yojeum nalssiga seonseonhan pyeonieyo",
+      "traduccion": "Últimamente el clima es más bien fresco."
+    }
+  ],
+  "excepciones": [
+    "Con verbo se usa -는 편이다; con adjetivo, -(으)ㄴ 편이다.",
+    "Presenta una inclinación, no una regla absoluta; no se usa con cifras exactas.",
+    "La negación es -는 편이 아니다.",
+    "Se refuerza con 비교적 o 대체로: 비교적 조용한 편이에요."
+  ],
+  "comparacionEs": "Equivale a suele, tiende a o más bien: describe una tendencia, no un hecho absoluto.",
+  "comparacionEn": "It is tends to or is rather: a tendency, not an absolute.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "우리 회사는 종이를 아끼는 편이에요.",
+      "romanizacion": "uri hoesaneun jongireul akkineun pyeonieyo",
+      "traduccion": "En mi empresa se suele ahorrar papel."
+    },
+    {
+      "coreano": "이 도시는 대중교통이 편리한 편이에요.",
+      "romanizacion": "i dosineun daejunggyotongi pyeonrihan pyeonieyo",
+      "traduccion": "En esta ciudad el transporte público es más bien cómodo."
+    },
+    {
+      "coreano": "그 식당은 가격이 비싼 편이 아니라 적당해요.",
+      "romanizacion": "geu sikdangeun gagyeogi bissan pyeoni anira jeokdanghaeyo",
+      "traduccion": "Ese restaurante no es caro, sino que tiene un precio adecuado."
+    }
+  ],
+  "etimologia": "편 viene del chino 便 (lado): el lado hacia el que se inclina algo.",
+  "comparacionZh": "El chino usa 比较 o 算是. El coreano marca la tendencia con -는 편이다."
+}

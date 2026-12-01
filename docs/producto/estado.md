@@ -58,21 +58,22 @@ Estado al 22/09/2026. Lo que falta para cerrar el MVP y las fases 8 a 11. Cada p
 - [ ] Verificar en producción el nivel A0, el panel multinivel y el repaso adaptativo tras el próximo deploy (la migración 0008 y el contenido ya están aplicados en la base compartida; falta el deploy del código).
 - [ ] Prueba manual con micrófono real de los ejercicios de voz (pronunciar y dictado, y la lección de voz); la verificación se hizo con el audio sintético de Chrome.
 - [x] Desactivar el razonamiento de Nemotron para que no supere los 8 s y no caiga siempre a Gemini (ejecutado el 21/09/2026 con `chat_template_kwargs.enable_thinking = false`).
+- [x] Margen de NVIDIA en la conversación: el 01/12/2026 el timeout de `TIMEOUTS_PROVEEDORES_CONVERSACION` subió de 8 a 12 segundos, porque con la máquina cargada se midieron picos por encima de 8 s. Una prueba unitaria fija el valor y el orden de proveedores.
 - [ ] Compartir el link del MVP y pedir feedback real (FASE 7).
 - [ ] Registro con verificación por correo pedido por la primera usuaria; está anotado en "Feedback de la usuaria" y queda fuera del alcance de las fases 8 a 11.
 - [x] Reescribir las 11 lecciones de B1 que repetían contenido de A1 y A2, retirar las reglas duplicadas y resolver las 3 reglas huérfanas: hecho el 30/11/2026 con 11 reglas nuevas de Sejong 3A y 3B; B1 queda con 26 reglas y ninguna huérfana.
 - [x] Enseñar los temas restantes de Sejong 3A en B1: hecho el 30/11/2026 con las reglas 29 a 39; `-는 중이다` y `-(으)ㄴ 지 되다` no se reenseñaron porque duplican A1 y A2.
 - [x] Mover la pasiva y la causativa a B2: hecho el 30/11/2026 con `b2-pasiva-doeada` y `b2-causativa-sikida` y su lección en las unidades 7 y 8, sin duplicarlas.
-- [x] Regla de `-을 텐데`: hecho el 30/11/2026 como `b2-suposicion-eul-tende`, orden 22 de B2, con la lección `b2-consumo-3-presupuesto` y un ítem en la prueba de nivel.
+- [x] Regla de `-을 텐데`: hecho el 30/11/2026 como `b2-suposicion-eul-tende`, orden 19 de B2, con la lección `b2-consumo-3-presupuesto` y un ítem en la prueba de nivel.
 - [x] Unidad nueva de consumo o compras y otra de medio ambiente o sociedad en B2: hechas el 30/11/2026 como unidades 9 y 10, con tres lecciones estándar, chat y llamada cada una, y seis reglas nuevas.
-- [x] Auditoría de C1 y C2 contra TOPIK 5 y 6 y Sejong 5A a 6B: hecha el 30/11/2026 y documentada en `docs/auditoria-c1-c2.md`; C1 queda con 30 reglas y C2 con 29, sin huérfanas.
+- [x] Auditoría de C1 y C2 contra TOPIK 5 y 6 y Sejong 5A a 6B: hecha el 30/11/2026 y documentada en `docs/auditoria-c1-c2.md`; tras el cierre del 01/12/2026, C1 y C2 quedan con 33 reglas cada uno y sin huérfanas.
 - [x] Contadores de duración en B1: hechos el 30/11/2026 dentro de `b1-vacaciones-1-durante-cuanto`, con `두 시간`, `일주일` y `삼 개월`. `그루` se enseña en `b1-casa-1-como-quisiera`.
 - [ ] `그루` en la pestaña Números: se enseñó en la lección de B1, pero la pestaña sigue sin ese contador.
 - [x] Ordinales `첫째`, `둘째` y `셋째`: hechos el 30/11/2026 en `b1-habitos-1-todos-los-dias`.
 - [ ] Números por encima de 99 dentro del curso: la pestaña los muestra, pero ninguna lección los enseña.
 - [ ] Pendientes menores de B1: `-든지` y compañía como vocabulario, dictado en la unidad 1 y adelantar `-다고 해` de la unidad 12 a la 2. `께서` ya tiene regla propia en B2 (`b2-honorifico-kkeseo`).
-- [ ] Pendientes menores de B2: convertir en repaso las reglas repetidas (-면서, -(으)ㄴ 지 y -는데), documentar `-때마다`, `-았/었던` y `-게 하다`, revisar `삼십 분이나` y declarar la prueba de nivel como escrita o agregarle un ítem oral. La renumeración de reglas quedó hecha con las 35 reglas nuevas.
-- [ ] La prueba de nivel B1 evalúa las 11 reglas recientes y una lectura, pero no cubre las 26 reglas en una sola convocatoria; rotar la muestra o ampliarla cuando el contrato admita más preguntas.
+- [ ] Pendientes menores de B2: convertir en repaso las reglas repetidas (-면서, -(으)ㄴ 지 y -는데), documentar `-때마다`, `-았/었던` y `-게 하다`, revisar `삼십 분이나` y declarar la prueba de nivel como escrita o agregarle un ítem oral. La renumeración quedó hecha: 33 reglas con `orden` de 0 a 32 tras el cierre del 01/12/2026.
+- [ ] La prueba de nivel B1 sumó el bloque 6 y queda con 27 ítems, pero no cubre las 26 reglas en una sola convocatoria; rotar la muestra o ampliarla cuando el contrato admita más preguntas.
 
 ## Feedback de la usuaria (MVP)
 
@@ -194,3 +195,14 @@ Formato de cada ronda:
 - [x] Cifras tras la corrida: B1 con 63 lecciones, 413 ejercicios y 26 reglas; B2 con 75, 528 y 35; C1 con 68, 507 y 30; C2 con 66, 473 y 29. Ningún nivel de B1 a C2 tiene reglas huérfanas. El repositorio queda en 235 archivos de contenido, 430 lecciones, 2.936 ejercicios y 182 reglas.
 - [x] Verificación real: `validar:contenido` valida 7 niveles, 235 archivos, 430 lecciones y 2.936 ejercicios; las validaciones por nivel de C1, C2 y B1,B2 están en verde, `pnpm --filter @lingua/db typecheck` en 0 y `prettier --check` limpio en los archivos tocados. Las suites de pruebas de la app las ejecuta la unidad de pruebas de la misma corrida.
 - [ ] Pendientes: limpieza en la base de `c1-conector-myeo` con `deleted_at`, tercera lección estándar en las cinco unidades de C1 y las siete de C2 que siguen con cinco, cobertura restante de TOPIK 6, nombres de archivo de las reglas de C2, `그루` en la pestaña Números, números por encima de 99 en el curso y la prueba final de A0 a C2.
+
+### 01/12/2026 - Cierre de la segunda tanda de la auditoría de C1 y C2
+
+- [x] Reglas que duplicaban otro nivel: se retiraron `c1-concesion-neundedo` (duplicaba `b2-concesion-neundedo`), `b2-intencion-lkkahada`, `b2-proposito-gi-wihae` y `b2-suposicion-temnikka` (duplicaban las reglas de B1). La lección de cada una se reescribió para practicar la regla que la sustituye y la prueba de nivel de B2 perdió sus tres ítems.
+- [x] C1 sumó cuatro 문형 de Sejong 5B con lección propia: `-기까지 하다`, `-는 가운데`, `-기로 유명하다` y `-(으)면 몰라도`, en las unidades 1, 3, 4 y 9. Las 12 unidades de C1 quedan con 6 lecciones y las 33 reglas tienen órdenes contiguos de 0 a 32.
+- [x] C2 sumó cuatro reglas de TOPIK 6 con su lección (`-느니`, `-(으)ㄹ망정`, `-는 둥 마는 둥` y `-(으)ㄹ 나위가 없다`) y ejercicios propios para los ocho patrones que solo aparecían en la pestaña de gramática. Queda con 33 reglas y una prueba de nivel de 42 ítems.
+- [x] B2 sumó `-았/었더니` como `b2-resultado-asseotdeoni`, con la lección `b2-experiencias-3-resulto-que` en la unidad 11, y la prueba de nivel de B1 sumó el bloque 6 con cinco preguntas.
+- [x] El campo `apertura` salió de `roleplay.json` y de `EscenarioRoleplay` porque no se leía en runtime. `a0-vocales-1-basicas` enlaza `sistema-hangul`, que era la única regla de A0 sin lección.
+- [x] Rendimiento: el timeout de NVIDIA en `TIMEOUTS_PROVEEDORES_CONVERSACION` subió de 8 a 12 segundos, porque con la máquina cargada se vieron picos por encima de 8 s. Una prueba unitaria fija ese valor y el orden de proveedores.
+- [x] Cifras finales: A0 con 34 lecciones, 253 ejercicios y 10 reglas; A1 con 62, 378 y 27; A2 con 62, 384 y 25; B1 con 63, 414 y 26; B2 con 76, 542 y 33; C1 con 73, 582 y 33; C2 con 70, 536 y 33. En total, 235 archivos, 440 lecciones, 3.089 ejercicios y 187 reglas, sin huérfanas en ningún nivel. `validar:contenido` valida los siete niveles.
+- [ ] Pendientes: limpieza en la base con `deleted_at` de las cinco reglas retiradas, tercera lección estándar en las tres unidades de C2 que siguen con cinco, cobertura restante de TOPIK 6, nombres de archivo de las reglas de C2, `그루` en la pestaña Números, números por encima de 99 en el curso y la prueba final de A0 a C2.

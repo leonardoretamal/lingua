@@ -10,7 +10,7 @@
       "tipo": "estandar",
       "intencion": "vocabulario",
       "duracionMinutos": 5,
-      "reglaSlug": "vocales-hangul",
+      "reglaSlug": "sistema-hangul",
       "ejercicios": [
         {
           "tipo": "presentacion",

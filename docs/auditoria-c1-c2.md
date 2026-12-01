@@ -1,8 +1,8 @@
 # Auditoría de contenido de C1 y C2
 
-Fecha: 2026-11-30
+Fecha: 2026-11-30, con una segunda tanda de cierre el 2026-12-01
 Rama: `feat/auditoria-c1-c2`
-Alcance: niveles C1 (TOPIK 5, línea del Instituto Rey Sejong 5A y 5B) y C2 (TOPIK 6, línea avanzada de Sejong 6A y 6B) de Lingua, más los pendientes que quedaron decididos en la auditoría de B1 y B2: dos unidades nuevas de B2, la regla de `-을 텐데` y los menores de B1 y B2.
+Alcance: niveles C1 (TOPIK 5, línea del Instituto Rey Sejong 5A y 5B) y C2 (TOPIK 6, línea avanzada de Sejong 6A y 6B) de Lingua, más los pendientes que quedaron decididos en la auditoría de B1 y B2: dos unidades nuevas de B2, la regla de `-을 텐데` y los menores de B1 y B2. La segunda tanda cerró además las reglas que duplicaban otro nivel, los 문형 de 5B que seguían como P2, los cuatro patrones de TOPIK 6 que solo se veían en la pestaña de gramática y la prueba de nivel de B1.
 
 Límites del alcance:
 
@@ -12,9 +12,87 @@ Límites del alcance:
 - No se ejecutó el seed ni se escribió en ninguna base de datos. Los conteos son de los JSON versionados.
 - La prueba final de todo el curso, de A0 a C2, sigue pendiente: esta corrida cierra los niveles y los pendientes, no la verificación integral del curso completo.
 
+## 0. Segunda tanda de cierre (2026-12-01)
+
+La primera tanda cerró los niveles y los pendientes que ya tenían decisión. La segunda, sobre la misma rama, cerró lo que quedaba abierto: las reglas que duplicaban otro nivel, los 문형 de 5B que estaban documentados como P2, los patrones de TOPIK 6 que se veían en `/gramatica` sin ejercicios propios, la prueba de nivel de B1, el campo `apertura` del roleplay y la regla de A0 que no tenía lección.
+
+Cifras finales, contadas el 01/12/2026 sobre los JSON versionados con un script de inventario y confirmadas con `validar:contenido`:
+
+| Nivel | Archivos | Lecciones | Ejercicios | Reglas | Huérfanas |
+| ----- | -------- | --------- | ---------- | ------ | --------- |
+| A0    | 9        | 34        | 253        | 10     | 0         |
+| A1    | 35       | 62        | 378        | 27     | 0         |
+| A2    | 37       | 62        | 384        | 25     | 0         |
+| B1    | 37       | 63        | 414        | 26     | 0         |
+| B2    | 43       | 76        | 542        | 33     | 0         |
+| C1    | 37       | 73        | 582        | 33     | 0         |
+| C2    | 37       | 70        | 536        | 33     | 0         |
+| Total | 235      | 440       | 3.089      | 187    | 0         |
+
+Cómo se movió cada nivel respecto del cierre de la primera tanda:
+
+- A0 no cambia sus cifras. La lección `a0-vocales-1-basicas` pasó de la regla `vocales-hangul` a `sistema-hangul`, que era la única sin lección enlazada, y A0 queda sin huérfanas.
+- B1 no cambia sus 63 lecciones ni sus 26 reglas. Suma un ejercicio en la prueba de nivel, que pasa de 8 a 9 ejercicios y de 22 a 27 ítems, y de 413 a 414 ejercicios.
+- B2 suma una lección estándar de 14 ejercicios en la unidad 11, retira tres reglas que duplicaban B1 y agrega una: 35 a 33 reglas, 75 a 76 lecciones y 528 a 542 ejercicios.
+- C1 suma cinco lecciones estándar de 15 ejercicios, retira `c1-concesion-neundedo` y agrega cuatro reglas de 5B: 30 a 33 reglas, 68 a 73 lecciones y 507 a 582 ejercicios. Los 33 órdenes quedan contiguos de 0 a 32.
+- C2 agrega cuatro reglas con su lección y ejercicios propios para ocho patrones que solo estaban en la pestaña: 29 a 33 reglas, 66 a 70 lecciones y 473 a 536 ejercicios. Los 33 órdenes quedan contiguos de 0 a 32.
+
+### 0.1 Reglas retiradas por duplicar otro nivel
+
+Criterio: una fórmula vive en el nivel más bajo que la enseña. B1 y B2 comparten TOPIK 3 y 4, y C1 y C2 comparten TOPIK 5 y 6, así que repetirla más arriba solo infla la pestaña de gramática y obliga a practicar dos veces lo mismo.
+
+| Regla retirada           | Nivel | Duplicaba                   | Lección que la usaba                  | Qué quedó en su lugar                               |
+| ------------------------ | ----- | --------------------------- | ------------------------------------- | --------------------------------------------------- |
+| `c1-concesion-neundedo`  | C1    | `b2-concesion-neundedo`     | `c1-economia-3-a-pesar-de-las-cifras` | `c1-concesion-eum-edo` (-음에도 불구하고, orden 18) |
+| `b2-intencion-lkkahada`  | B2    | `b1-intencion-eulkkahada`   | `b2-invitaciones-1-pienso-invitar`    | `b2-llegar-a-ge-doeda` (-게 되다, orden 4)          |
+| `b2-proposito-gi-wihae`  | B2    | `b1-proposito-gi-wihaeseo`  | `b2-decisiones-1-para-lograrlo`       | `b2-simultaneidad-myeonseo` (-(으)면서, orden 0)    |
+| `b2-suposicion-temnikka` | B2    | `b1-compromiso-eul-tenikka` | `b2-invitaciones-2-yo-lo-preparo`     | `b2-modo-ge` (-게, orden 1)                         |
+
+Las tres reglas de B2 son de TOPIK 3 y B1 ya las enseñaba con su propia lección. La de C1 es de TOPIK 4 y B2 ya la enseñaba. En los cuatro casos se reescribieron los ejercicios de la lección afectada para que practique la regla que la sustituye, sin cambiar el tema ni el objetivo comunicativo. Ninguna lección se perdió: B2 conserva sus 76 y C1 sus 73. La prueba de nivel de B2 quitó los tres ítems de las reglas retiradas y pasa de 43 a 40 ítems evaluables.
+
+### 0.2 Reglas nuevas de C1
+
+Cuatro 문형 de Sejong 5B que la sección 6 había dejado como P2 y que ahora entran con lección propia:
+
+| Orden | Slug                           | Forma          | Lección                         | Unidad |
+| ----- | ------------------------------ | -------------- | ------------------------------- | ------ |
+| 2     | `c1-inclusion-gikkaji`         | -기까지 하다   | `c1-ocio-3-hasta-el-extremo`    | 1      |
+| 8     | `c1-circunstancia-ganeunde`    | -는 가운데     | `c1-vivir-3-en-medio-del-ruido` | 3      |
+| 11    | `c1-fama-giro-yumyeonghada`    | -기로 유명하다 | `c1-ciudad-3-famosa-por`        | 4      |
+| 26    | `c1-excepcion-eumyeon-mollado` | -(으)면 몰라도 | `c1-objetos-3-solo-si-fuera`    | 9      |
+
+Cada lección tiene 15 ejercicios con las seis fases cubiertas por los tipos existentes y una pregunta nueva en la prueba de la unidad. La prueba de nivel cambió `u11c` (que evaluaba la regla retirada) por `u1c`, `u3c`, `u4c` y `u9c`, y pasa de 36 a 39 ítems.
+
+### 0.3 Reglas nuevas de C2 y ejercicios de los patrones
+
+Cuatro reglas de TOPIK 6, cada una con su lección de 14 ejercicios:
+
+| Orden | Slug                        | Forma               | Lección                                | Unidad |
+| ----- | --------------------------- | ------------------- | -------------------------------------- | ------ |
+| 2     | `c2-preferencia-neuni`      | -느니               | `c2-periodistico-3-antes-que-publicar` | 1      |
+| 7     | `c2-concesion-eulmangjeong` | -(으)ㄹ망정         | `c2-politica-3-aunque-sea`             | 3      |
+| 21    | `c2-actitud-a-medias`       | -는 둥 마는 둥      | `c2-medios-3-a-medias`                 | 8      |
+| 26    | `c2-suficiencia-nawi`       | -(으)ㄹ 나위가 없다 | `c2-traduccion-3-sin-necesidad`        | 10     |
+
+Los ocho patrones que la sección 7 había ampliado dentro de reglas existentes ya tienen ejercicios propios, repartidos en las unidades donde se enseñan: `-기 십상이다` y `-기 나름이다` en la unidad 2, `-(으)ㄹ 대로` en la 4, `-(으)련만` y 하게체 y 하오체 en la 7, `-(으)ㄴ/는 격이다` en la 10, `-조차` y `-마저` en la 11 y `-(으)ㄹ 따름이다` en la 12. Son siete ejercicios y un ítem de la prueba de nivel, que pasa de 38 a 42 ítems.
+
+### 0.4 `-았/었더니` en B2 y la prueba de nivel de B1
+
+`-았/었더니` entra como `b2-resultado-asseotdeoni`, orden 25, con la lección `b2-experiencias-3-resulto-que` en la unidad 11 y 14 ejercicios. Presenta una acción pasada seguida del resultado que se descubre después y no existía en ningún nivel; su lección cierra la unidad de experiencias, que antes tenía dos lecciones estándar.
+
+La prueba de nivel de B1 sumó el bloque 6, con cinco preguntas de las unidades 1, 6, 7, 8 y 11 (`이/가 아니다`, `말고`, `-(으)ㄴ`, `-(으)면 안 되다` y `-기 때문에`). La duración pasa de 6 a 7 minutos y la prueba queda con 9 ejercicios y 27 ítems. B1 no cambia su inventario de reglas: 26.
+
+### 0.5 El campo `apertura` del roleplay
+
+`apertura` salió de `packages/db/seeds/roleplay.json` y de la interfaz `EscenarioRoleplay` en `packages/db/src/roleplay.ts`. El dato no se leía en runtime: la frase de apertura que usa la app vive en el `payload` del ejercicio de chat o de llamada, y `apps/web/lib/chat-leccion.ts` y `apps/web/lib/llamada-leccion.ts` la leen de ahí. Era un duplicado que había que mantener en dos lugares y que ya no coincidía con el ejercicio. El contenido de las lecciones no cambió.
+
+### 0.6 La regla de A0 y el hangul
+
+`sistema-hangul` era la única regla de A0 sin lección enlazada. `a0-vocales-1-basicas` ahora la enlaza en lugar de `vocales-hangul`, que sigue enseñándose en `a0-vocales-2-verticales-horizontales` y `a0-vocales-3-leer-con-vocales`. A0 queda con sus 10 reglas y sin huérfanas, y el curso completo queda con cero reglas sin uso de A0 a C2.
+
 ## 1. Alcance y método
 
-Se revisaron los 37 archivos de `packages/db/seeds/lecciones/c1/`, los 37 de `packages/db/seeds/lecciones/c2/`, las 30 reglas de `packages/db/seeds/gramatica/c1/`, las 29 de `packages/db/seeds/gramatica/c2/` y los cursos `packages/db/seeds/cursos/coreano-c1.json` y `coreano-c2.json`. En B1 y B2 se tocaron solo los archivos de las unidades afectadas por los pendientes decididos.
+Se revisaron los 37 archivos de `packages/db/seeds/lecciones/c1/`, los 37 de `packages/db/seeds/lecciones/c2/`, las 30 reglas de `packages/db/seeds/gramatica/c1/`, las 29 de `packages/db/seeds/gramatica/c2/` y los cursos `packages/db/seeds/cursos/coreano-c1.json` y `coreano-c2.json`. En B1 y B2 se tocaron solo los archivos de las unidades afectadas por los pendientes decididos. La segunda tanda llevó C1 a 33 reglas y C2 a 33, y sumó las cinco lecciones de C1 y las cuatro de C2 que se detallan en la sección 0.
 
 | Nivel | Momento | Archivos | Lecciones | Ejercicios | Reglas | Reglas huérfanas          |
 | ----- | ------- | -------- | --------- | ---------- | ------ | ------------------------- |
@@ -99,11 +177,11 @@ Convenciones de `docs/auditoria-b1-b2.md`: Sí (presente y con base enseñada), 
 | 10 Ciencia cotidiana        | Sí (2 reglas)                                  | Sí (ciencia, datos)       | Parcial (한 번)               | No                     | Sí (4)  | Sí (4)              | Sí (6)    | Sí (4) | Sí (3)                                     |
 | 11 Economía y sociedad      | Sí (3 reglas)                                  | Sí (economía, trabajo)    | Sí (이 퍼센트, 삼 년)         | Sí (삼십만 원)         | Sí (6)  | Sí (6)              | Sí (9)    | Sí (5) | Sí (4)                                     |
 | 12 Cultura y patrimonio     | Sí (3 reglas, una se practica dos veces)       | Sí (patrimonio, informes) | Sí (십구 세기, 백 년)         | No                     | Sí (6)  | Sí (6)              | Sí (9)    | Sí (5) | Sí (4)                                     |
-| Prueba de nivel C1          | Sí (evalúa las 30 reglas del nivel)            | Parcial                   | Parcial (십 년)               | No                     | No      | Sí (1, con 4 ítems) | No        | No     | Sí (4 de test mixto y 1 de detectar error) |
+| Prueba de nivel C1          | Sí (evalúa las 33 reglas del nivel)            | Parcial                   | Parcial (십 년)               | No                     | No      | Sí (1, con 4 ítems) | No        | No     | Sí (4 de test mixto y 1 de detectar error) |
 
 Lectura de la matriz:
 
-- Gramática: las 12 unidades tienen al menos dos reglas propias y ninguna usa una forma de un nivel posterior. Las siete unidades ampliadas quedan con tres reglas cada una.
+- Gramática: las 12 unidades tienen tres reglas propias y ninguna usa una forma de un nivel posterior. Las siete unidades ampliadas en la primera tanda y las cinco de la segunda comparten esa base de tres reglas.
 - Escucha: todas las unidades tienen escuchar-elegir y dictado. La prueba de nivel no evalúa escucha, igual que en B2 (pendiente heredado).
 - Lectura: todas las unidades tienen lectura larga con tres preguntas y leer-elegir.
 - Escritura: todas las unidades tienen escribir-coreano, construir-oración y completar-hueco; el dictado cubre la ortografía.
@@ -111,7 +189,7 @@ Lectura de la matriz:
 - Números: el nivel sigue siendo débil. Antes de esta corrida no había una sola fecha, hora ni precio con cifra en C1; el barrido solo encontró años sueltos (십 년, 삼 년, 백 년) y el 1990년대 de la unidad 8. Se agregaron 십오일 오후 세 시 en la unidad 5, 이 퍼센트 y 삼십만 원 en la unidad 11 y 십구 세기 en la unidad 12, con notas a `/numeros#fechas`, `/numeros#la-hora` y `/numeros#numeros-grandes`. Sigue en Parcial y queda como P2.
 - Dinero y contadores: solo la unidad 11 tiene un precio. Los contadores aparecen de forma incidental (곳, 개, 번, 가지) y no se enseñan como contenido en C1.
 
-Densidad de tipos al cierre: presentacion 93, test-mixto 47, escuchar-elegir 32, detectar-error 32, lectura 32, leer-elegir 31, emparejar 31, completar-hueco 31, escribir-coreano 31, construir-oracion 31, pronunciar 31, ordenar-palabras 31, dictado 30, conversacion 12 y llamada 12. Los 15 tipos permitidos están en uso.
+Densidad de tipos al cierre: presentacion 108, test-mixto 52, escuchar-elegir 37, detectar-error 37, lectura 37, leer-elegir 36, emparejar 36, completar-hueco 36, escribir-coreano 36, construir-oracion 36, pronunciar 36, ordenar-palabras 36, dictado 35, conversacion 12 y llamada 12. Los 15 tipos permitidos están en uso.
 
 ## 4. Matriz de C2 por unidad y destreza
 
@@ -129,7 +207,7 @@ Densidad de tipos al cierre: presentacion 93, test-mixto 47, escuchar-elegir 32,
 | 10 Traducción y registro        | Sí (negociación, 셈이다, 격이다)               | Sí (contrato, matiz)          | Sí (15%, 8%, 세 시간)                   | Parcial (원가, 운송비, sin cifras en won) | Sí (2)  | Sí (2)  | Sí (4)                     | Sí (2) | Sí (2)                   |
 | 11 Ironía y matices             | Sí (énfasis, 척하다, 고 말다)                  | Sí (ironía, pretexto)         | Parcial (하루, 한 번)                   | No                                        | Sí (2)  | Sí (2)  | Sí (4)                     | Sí (2) | Sí (2)                   |
 | 12 Cultura profunda             | Sí (actos de habla, 뿐이다, ceremonial)        | Sí (valores, ceremonia)       | Parcial (세 가지, 1년, 세 배)           | No                                        | Sí (2)  | Sí (2)  | Sí (4)                     | Sí (2) | Sí (2)                   |
-| Prueba de nivel C2              | Sí (29 reglas en esta convocatoria)            | Sí                            | Parcial (6개월, 세 시간)                | No                                        | Sí (1)  | Sí (1)  | Sí (10 ítems de escritura) | Sí (1) | Sí (4 bloques, 33 ítems) |
+| Prueba de nivel C2              | Sí (33 reglas en esta convocatoria)            | Sí                            | Parcial (6개월, 세 시간)                | No                                        | Sí (1)  | Sí (1)  | Sí (10 ítems de escritura) | Sí (1) | Sí (4 bloques, 42 ítems) |
 
 Lectura de la matriz:
 
@@ -181,7 +259,7 @@ Reglas nuevas de B2, con su orden final:
 | 24    | `b2-pregunta-indirecta-neunji` | Pregunta indirecta: -는지                    | `b2-sociedad-2-problemas`          |
 | 25    | `b2-honorifico-kkeseo`         | Sujeto y destinatario honoríficos: 께서 y 께 | `b2-sociedad-3-vecinos`            |
 
-Las reglas 0 a 19 y 26 a 34 son las que ya existían. Las 35 quedaron con `orden` contiguo de 0 a 34 y con el prefijo numérico del archivo igual a su `orden`.
+Las reglas 0 a 19 y 26 a 34 son las que ya existían. En la primera tanda las 35 quedaron con `orden` contiguo de 0 a 34 y con el prefijo numérico del archivo igual a su `orden`. Tras la segunda tanda quedan 33 reglas con `orden` de 0 a 32, porque salieron las tres que duplicaban B1 (sección 0.1).
 
 La regla de `-을 텐데` cierra el pendiente B2-P1-9: ya no queda como forma sin regla en ningún nivel. Se eligió la unidad 9 porque el matiz de suposición más consejo encaja con presupuesto, talla y envase, y porque la unidad 10 puede reutilizarla como repaso. La prueba de nivel B2 sumó un sexto bloque de 6 preguntas con las reglas nuevas, entre ellas `-을 텐데`, y queda con 7 ejercicios y 43 ítems evaluables.
 
@@ -196,7 +274,7 @@ Menores de B1 y B2 que se cerraron:
 | Ordinales 첫째, 둘째, 셋째                  | `b1/unidad-9-habitos-y-salud.json`, lección `b1-habitos-1-todos-los-dias`: presentación, completar-hueco y nota                                                                                 |
 | `-기는`                                     | `b1/unidad-4-tareas-de-casa.json`: pregunta de test sobre el matiz de contraste; la variante ya estaba en `b1-dificultad-gi`                                                                    |
 | `께서`                                      | Regla `b2-honorifico-kkeseo` y lección `b2-sociedad-3-vecinos`                                                                                                                                  |
-| Renumeración de las reglas de B2            | 35 reglas con `orden` de 0 a 34 y archivo alineado                                                                                                                                              |
+| Renumeración de las reglas de B2            | 35 reglas con `orden` de 0 a 34 y archivo alineado en la primera tanda; 33 de 0 a 32 tras retirar los tres duplicados                                                                           |
 
 ## 6. Huecos priorizados de C1
 
@@ -217,13 +295,13 @@ Menores de B1 y B2 que se cerraron:
 
 ### P1, huecos de nivel
 
-| ID      | Hueco                                                                                                                       | Evidencia                                               | Corrección aplicada                                                                                                                                        |
-| ------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| C1-P1-1 | Las unidades 1 a 10 siguen los temas de Sejong 5B, pero el nivel no enseñaba ninguno de sus 문형 objetivo                   | Índice de 5B frente a `packages/db/seeds/gramatica/c1/` | Se integraron cuatro: `-는데도` en la unidad 11, `-다가는` en la 8, `-는 데다가` en la 7 y `-지 않고서는` en la 5. El resto queda documentado como P2      |
-| C1-P1-2 | Cada unidad tenía 2 lecciones estándar y 5 en total, por debajo del rango de 6 a 8 que declara `docs/producto/contenido.md` | Inventario inicial por unidad                           | Siete unidades pasan a 6 lecciones (2, 5, 6, 7, 8, 11 y 12). Las cinco restantes siguen en 5, igual que el promedio real de B1 y B2                        |
-| C1-P1-3 | La prueba de nivel no evaluaba ninguna de las reglas nuevas                                                                 | `unidad-13-prueba-nivel-c1.json`                        | Se agregaron 7 ítems: u2c, u5c, u6c, u7c, u8c, u11c y u12c. La prueba queda con 6 ejercicios y 36 ítems evaluables                                         |
-| C1-P1-4 | `-는 만큼` se usaba en dos lecturas antes de existir como contenido enseñado                                                | Ver C1-P0-10                                            | Resuelto con la lección de la unidad 2                                                                                                                     |
-| C1-P1-5 | La prueba de nivel cubría 23 de las 27 reglas y repetía `c1-registro-formal` en dos ítems                                   | `unidad-13-prueba-nivel-c1.json`                        | Se amplió con las cuatro reglas nuevas y las tres huérfanas enseñadas. Queda con 6 ejercicios, 36 ítems y las 30 reglas evaluadas en una sola convocatoria |
+| ID      | Hueco                                                                                                                                                   | Evidencia                                               | Corrección aplicada                                                                                                                                                                                                                                              |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1-P1-1 | Las unidades 1 a 10 siguen los temas de Sejong 5B, pero el nivel no enseñaba ninguno de sus 문형 objetivo                                               | Índice de 5B frente a `packages/db/seeds/gramatica/c1/` | Se integraron cuatro: `-는데도` en la unidad 11, `-다가는` en la 8, `-는 데다가` en la 7 y `-지 않고서는` en la 5. En la segunda tanda `-는데도` se retiró por duplicar B2 y entraron `-기까지`, `-는 가운데`, `-기로 유명하다` y `-(으)면 몰라도` (sección 0.2) |
+| C1-P1-2 | Cada unidad tenía 2 lecciones estándar y 5 en total, y el rango de 6 a 8 de `docs/producto/contenido.md` es una referencia de planificación, no un tope | Inventario inicial por unidad                           | Siete unidades pasan a 6 lecciones (2, 5, 6, 7, 8, 11 y 12) porque la lección extra cubre formas de Sejong 5B y práctica real, no por el conteo. Las cinco restantes siguen en 5, igual que el promedio real de B1 y B2                                          |
+| C1-P1-3 | La prueba de nivel no evaluaba ninguna de las reglas nuevas                                                                                             | `unidad-13-prueba-nivel-c1.json`                        | Se agregaron 7 ítems: u2c, u5c, u6c, u7c, u8c, u11c y u12c. La prueba queda con 6 ejercicios y 36 ítems evaluables                                                                                                                                               |
+| C1-P1-4 | `-는 만큼` se usaba en dos lecturas antes de existir como contenido enseñado                                                                            | Ver C1-P0-10                                            | Resuelto con la lección de la unidad 2                                                                                                                                                                                                                           |
+| C1-P1-5 | La prueba de nivel cubría 23 de las 27 reglas y repetía `c1-registro-formal` en dos ítems                                                               | `unidad-13-prueba-nivel-c1.json`                        | Se amplió con las cuatro reglas nuevas y las tres huérfanas enseñadas. Queda con 6 ejercicios y las reglas evaluadas en una sola convocatoria; tras la segunda tanda son 39 ítems y 33 reglas                                                                    |
 
 ### P2, integrados en esta corrida
 
@@ -272,21 +350,21 @@ Menores de B1 y B2 que se cerraron:
 | C2-P1-7  | El `orden` de las 29 reglas no seguía el orden de enseñanza: la unidad 1 enseñaba las reglas con orden 11 y 2, y la unidad 9 empezaba con la regla 0 | `gramatica/c2/` completo                                                                                                                                | Renumeradas de 0 a 28 en orden de unidad y de lección, sin huecos                                                                                                                                                                              |
 | C2-P1-8  | Las unidades 4, 6, 7, 11 y 12 tenían una regla propia sin lección, y la 11 además tenía la regla de la prueba sin enseñanza                          | Ver C2-P0-1 y C2-P0-2                                                                                                                                   | Cinco lecciones nuevas y renumeración de chat (4), llamada (5) y prueba (6) en esas unidades                                                                                                                                                   |
 | C2-P1-9  | Cobertura parcial de TOPIK 6: faltaban patrones del nivel que no estaban en ninguna regla                                                            | Lista de TOPIK 6 y cruce con `gramatica/a0` a `c1`                                                                                                      | Se integraron 8 patrones en reglas existentes: -조차 y -마저 en la regla 08, -기 십상이다 y -기 나름이다 en la 25, -(으)ㄹ 따름이다 en la 27, -(으)ㄴ/는 격이다 en la 23, -(으)ㄹ 대로 en la 03, -(으)련만 en la 04 y 하게체 y 하오체 en la 13 |
-| C2-P1-10 | La prueba de nivel no cubría todas las reglas ni las cuatro destrezas                                                                                | `unidad-13-prueba-nivel-c2.json` en HEAD                                                                                                                | Quedó con 7 ejercicios y 38 ítems: lectura propia, escucha, cuatro bloques escritos y pronunciación. En esta convocatoria evalúa las 29 reglas                                                                                                 |
+| C2-P1-10 | La prueba de nivel no cubría todas las reglas ni las cuatro destrezas                                                                                | `unidad-13-prueba-nivel-c2.json` en HEAD                                                                                                                | Quedó con 7 ejercicios: lectura propia, escucha, cuatro bloques escritos y pronunciación. Tras la segunda tanda son 42 ítems y las 33 reglas                                                                                                   |
 
 ### P2
 
-| ID      | Hueco                                                                                                                                                                                                                                                                           | Evidencia                                               | Propuesta                                                                                                      |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| C2-P2-1 | Los nombres de archivo de `gramatica/c2` no coinciden con el `orden` nuevo: por ejemplo, `01-literario-hayeo.json` tiene orden 16                                                                                                                                               | `gramatica/c2/01-literario-hayeo.json:6`                | Renombrar los 29 archivos en una tarea aparte, sin cambiar slugs ni contenido                                  |
-| C2-P2-2 | Hay léxico que aparece antes de la unidad que lo presenta como regla: 정작 en las unidades 1 y 5 (regla en la 11), 유보 y 접점 en la unidad 3 (regla en la 10) y 여지 en la unidad 3                                                                                            | Lecturas de las unidades 1, 3, 5 y 10                   | Es vocabulario, no gramática; se deja como input rico y se revisa al reescribir esas unidades                  |
-| C2-P2-3 | Siete unidades siguen con 5 lecciones (2 estándar, chat, llamada y prueba), por debajo de las 6 a 8 que pide `docs/producto/contenido.md` para C2                                                                                                                               | `cursos/coreano-c2.json`                                | Agregar una tercera lección estándar por unidad en una corrida de contenido                                    |
-| C2-P2-4 | Los patrones agregados a las reglas (조차 y 마저, 십상, 나름, 따름, 격, 대로, 련만, 하게 y 하오) se ven en la pestaña de gramática, pero no tienen ejercicios propios                                                                                                           | Reglas 03, 04, 08, 13, 23, 25 y 27                      | Llevarlos a ejercicios cuando se agregue la tercera lección de cada unidad                                     |
-| C2-P2-5 | Falta cobertura de varios patrones de TOPIK 6: -을망정 y -을지언정, -느니, -기로서니, -나위 없다, -는 둥 마는 둥, -기 무섭게, -을/를 불사하고, -에 즈음하여, -을 요량이다, -는 터이다, -을 법도 하다, -기에 다름 아니다, -(으)ㅁ을 금치 못하다, -을/를 뒤로하고 y -을 것도 없이 | `koreangrammarmap.com/topik-6` frente a `gramatica/c2/` | Tres lecciones futuras: concesión y límite, causa y consecuencia formal, y niveles de habla y registro solemne |
-| C2-P2-6 | C2 no tiene `ordenar-palabras` y usa 13 de los 15 tipos permitidos                                                                                                                                                                                                              | Los 18 archivos de lecciones estándar                   | Agregar ordenar-palabras en la próxima lección nueva de cada unidad                                            |
-| C2-P2-7 | C2 no practica fechas completas ni precios con cifras; solo recicla 6개월, 지난해 y 다음 달                                                                                                                                                                                     | Matriz de la sección 4                                  | No es hueco de TOPIK 6; si se quiere reforzar, una nota a `/numeros#fechas` y un ejercicio de reserva          |
-| C2-P2-8 | Las romanizaciones nuevas no se revisaron con un hablante nativo ni con un diccionario palabra por palabra                                                                                                                                                                      | Lecciones nuevas y reglas ampliadas                     | Revisión de pronunciación en una tarea de audio                                                                |
-| C2-P2-9 | No se verificó en navegador: la pestaña de gramática, el orden nuevo y las lecciones nuevas quedan para el probador                                                                                                                                                             | Esta unidad es de contenido y no abrió la app           | Verificación visual y de audio en la siguiente ronda                                                           |
+| ID      | Hueco                                                                                                                                                                                                                                                                       | Evidencia                                               | Propuesta                                                                                                                                                                       |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C2-P2-1 | Los nombres de archivo de `gramatica/c2` no coinciden con el `orden` nuevo: por ejemplo, `11-cambio-registro.json` tiene orden 0                                                                                                                                            | `gramatica/c2/11-cambio-registro.json:6`                | Renombrar los 33 archivos en una tarea aparte, sin cambiar slugs ni contenido                                                                                                   |
+| C2-P2-2 | Hay léxico que aparece antes de la unidad que lo presenta como regla: 정작 en las unidades 1 y 5 (regla en la 11), 유보 y 접점 en la unidad 3 (regla en la 10) y 여지 en la unidad 3                                                                                        | Lecturas de las unidades 1, 3, 5 y 10                   | Es vocabulario, no gramática; se deja como input rico y se revisa al reescribir esas unidades                                                                                   |
+| C2-P2-3 | Tres unidades siguen con 5 lecciones (2 estándar, chat, llamada y prueba); el rango de 6 a 8 de `docs/producto/contenido.md` es una referencia de planificación y no un tope, así que no hay nada roto: ciencia y tecnología, idiomas y expresiones, e historia y tradición | `cursos/coreano-c2.json`                                | Agregar una tercera lección estándar solo cuando cubra formas o práctica que falten, nunca para alcanzar un conteo                                                              |
+| C2-P2-4 | Los ocho patrones que solo se veían en la pestaña (조차 y 마저, 십상, 나름, 따름, 격, 대로, 련만, 하게 y 하오) ya tienen ejercicios propios desde el 01/12/2026, repartidos en las unidades 2, 4, 7, 10, 11 y 12                                                            | Reglas 03, 04, 08, 13, 23, 25 y 27                      | Cerrado en la segunda tanda                                                                                                                                                     |
+| C2-P2-5 | Falta cobertura de varios patrones de TOPIK 6: -을지언정, -기로서니, -기 무섭게, -을/를 불사하고, -에 즈음하여, -을 요량이다, -는 터이다, -을 법도 하다, -기에 다름 아니다, -(으)ㅁ을 금치 못하다, -을/를 뒤로하고 y -을 것도 없이                                          | `koreangrammarmap.com/topik-6` frente a `gramatica/c2/` | Tres lecciones futuras: concesión y límite, causa y consecuencia formal, y niveles de habla y registro solemne. `-을망정`, `-느니`, `-나위 없다` y `-는 둥 마는 둥` ya entraron |
+| C2-P2-6 | C2 no tiene `ordenar-palabras` y usa 14 de los 15 tipos permitidos                                                                                                                                                                                                          | Los 22 archivos de lecciones estándar                   | Agregar ordenar-palabras en la próxima lección nueva de cada unidad                                                                                                             |
+| C2-P2-7 | C2 no practica fechas completas ni precios con cifras; solo recicla 6개월, 지난해 y 다음 달                                                                                                                                                                                 | Matriz de la sección 4                                  | No es hueco de TOPIK 6; si se quiere reforzar, una nota a `/numeros#fechas` y un ejercicio de reserva                                                                           |
+| C2-P2-8 | Las romanizaciones nuevas no se revisaron con un hablante nativo ni con un diccionario palabra por palabra                                                                                                                                                                  | Lecciones nuevas y reglas ampliadas                     | Revisión de pronunciación en una tarea de audio                                                                                                                                 |
+| C2-P2-9 | No se verificó en navegador: la pestaña de gramática, el orden nuevo y las lecciones nuevas quedan para el probador                                                                                                                                                         | Esta unidad es de contenido y no abrió la app           | Verificación visual y de audio en la siguiente ronda                                                                                                                            |
 
 ## 8. Decisiones sobre las reglas huérfanas
 
@@ -312,6 +390,8 @@ C2:
 | `c2-terminar-go-malda`   | Se conserva y se enseña | Es TOPIK 6 y la prueba de nivel ya la evaluaba. Solo estaba enlazada a la prueba, no a una lección                                                   | `c2-matices-3-termino-pasando`, unidad 11, orden 3       |
 
 Consecuencia: C1 y C2 quedan sin reglas sin uso. En C1 los 30 órdenes quedaron contiguos de 0 a 29 y en C2 de 0 a 28, ambos en orden de enseñanza. Al cerrar, el cruce de `reglaSlug` contra los archivos de `gramatica` devuelve cero huérfanas en B1, B2, C1 y C2.
+
+Segunda tanda: el mismo criterio se aplicó a las reglas que duplicaban otro nivel. `c1-concesion-neundedo` se retiró porque `b2-concesion-neundedo` ya la enseñaba en B2, que es su nivel por TOPIK 4, y `b2-intencion-lkkahada`, `b2-proposito-gi-wihae` y `b2-suposicion-temnikka` se retiraron porque B1 ya enseña `-(으)ㄹ까 하다`, `-기 위해서` y `-(으)ㄹ 테니까`. El detalle de las sustituciones está en la sección 0.1. Con eso, C1 queda con 33 reglas y órdenes contiguos de 0 a 32, y B2 con 33 y órdenes de 0 a 32; C2 sumó cuatro reglas y también queda de 0 a 32. El cruce vuelve a dar cero huérfanas en los siete niveles.
 
 ## 9. Cadena de prerrequisitos
 
@@ -347,20 +427,31 @@ C2:
 - Cinco lecciones estándar nuevas de 14 ejercicios: `c2-literatura-3-voz-sostenida` (unidad 4), `c2-academico-3-hilo-tematico` (unidad 6), `c2-honorificos-3-haye` (unidad 7), `c2-matices-3-termino-pasando` (unidad 11) y `c2-cultura-3-palabras-de-ceremonia` (unidad 12), con la renumeración de chat, llamada y prueba de unidad en cada una.
 - Renumeración de las 29 reglas de 0 a 28 y ajuste del `orden` de chat, llamada y prueba en las unidades tocadas.
 - Seis formas no enseñadas sustituidas en las lecturas: 뿐이다, `-자마자`, `-는데도`, `대신(에)`, `-ㄹ 겨를이 없다` y `-잖아요`.
-- Prueba de nivel rehecha con lectura propia, escucha, cuatro bloques escritos y pronunciación: 38 ítems y las 29 reglas evaluadas.
+- Prueba de nivel rehecha con lectura propia, escucha, cuatro bloques escritos y pronunciación: 38 ítems y las 29 reglas evaluadas en la primera tanda; 42 ítems y las 33 reglas tras la segunda.
 - Ocho patrones de TOPIK 6 ampliados dentro de reglas existentes: `-조차` y `-마저`, `-기 십상이다`, `-기 나름이다`, `-(으)ㄹ 따름이다`, `-(으)ㄴ/는 격이다`, `-(으)ㄹ 대로`, `-(으)련만` y 하게체 y 하오체.
 
 B1 y B2:
 
 - Unidades 9 y 10 de B2 con tres lecciones estándar cada una, más chat y llamada, sin prueba de unidad.
-- Seis reglas nuevas de B2 y reorden de sus 35 reglas.
+- Seis reglas nuevas de B2 y reorden de sus 35 reglas, que en la segunda tanda quedaron en 33.
 - Regla de `-을 텐데` con su lección y su ítem en la prueba de nivel.
 - Contadores de duración, `그루`, ordinales y refuerzo de `-기는` en B1, y `께서` como regla de B2.
 - Bloques nuevos en las pruebas de nivel de B1 (5 preguntas) y B2 (6 preguntas).
 
+Segunda tanda:
+
+- Cinco lecciones estándar de C1 en las unidades 1, 3, 4, 9 y 10, con sus cuatro reglas de 5B y la pregunta nueva en la prueba de cada unidad. La prueba de nivel cambió un ítem y sumó cuatro.
+- Retiro de `c1-concesion-neundedo` y de las tres reglas de B2 que duplicaban B1, con la lección de cada una reescrita y el ítem correspondiente fuera de la prueba de nivel de B2.
+- Cuatro lecciones estándar de C2 en las unidades 1, 3, 8 y 10 con sus cuatro reglas de TOPIK 6, más ejercicios propios para los ocho patrones que solo estaban en la pestaña de gramática, y la prueba de nivel de C2 de 38 a 42 ítems.
+- `-았/었더니` como `b2-resultado-asseotdeoni` con su lección en la unidad 11 de B2.
+- Bloque 6 de la prueba de nivel de B1, con cinco preguntas, y la duración de 6 a 7 minutos.
+- `a0-vocales-1-basicas` enlaza `sistema-hangul`, que era la única regla sin lección de A0.
+- El campo `apertura` fuera de `roleplay.json` y de `EscenarioRoleplay`, porque la apertura vive en el `payload` del ejercicio.
+- Reordenadas las 33 reglas de C1, las 33 de B2 y las 33 de C2 en orden de enseñanza, con el prefijo numérico del archivo alineado.
+
 ## 11. Verificación real al cerrar
 
-Salida real de los comandos, por unidad:
+Salida real de los comandos de la primera tanda, por unidad:
 
 ```
 $ pnpm --filter @lingua/db validar:contenido -- --nivel C1
@@ -373,46 +464,57 @@ $ pnpm --filter @lingua/db validar:contenido -- --nivel B1,B2
 Validación correcta: 2 nivel(es), 80 archivo(s), 138 lección(es) y 941 ejercicio(s) revisados.
 ```
 
-Al cerrar el documento se corrió la validación completa y el árbol del repositorio quedó así:
+Reparto por nivel al cerrar la primera tanda, contado sobre los JSON versionados: A0 con 34 lecciones 253 ejercicios y 10 reglas, A1 con 62 y 378 y 27, A2 con 62 y 384 y 25, B1 con 63 y 413 y 26, B2 con 75 y 528 y 35, C1 con 68 y 507 y 30 y C2 con 66 y 473 y 29. En total, 182 reglas y 235 archivos de contenido.
+
+Salida real de la segunda tanda:
 
 ```
+$ pnpm --filter @lingua/db validar:contenido -- --nivel C1
+Validación correcta: 1 nivel(es), 37 archivo(s), 73 lección(es) y 582 ejercicio(s) revisados.
+
+$ pnpm --filter @lingua/db validar:contenido -- --nivel C2
+Validación correcta: 1 nivel(es), 37 archivo(s), 70 lección(es) y 536 ejercicio(s) revisados.
+
+$ pnpm --filter @lingua/db validar:contenido -- --nivel B1,B2
+Validación correcta: 2 nivel(es), 80 archivo(s), 139 lección(es) y 956 ejercicio(s) revisados.
+
 $ pnpm --filter @lingua/db validar:contenido
-Validación correcta: 7 nivel(es), 235 archivo(s), 430 lección(es) y 2936 ejercicio(s) revisados.
+Validación correcta: 7 nivel(es), 235 archivo(s), 440 lección(es) y 3089 ejercicio(s) revisados.
 ```
 
-Reparto por nivel al cerrar, contado sobre los JSON versionados: A0 con 34 lecciones 253 ejercicios y 10 reglas, A1 con 62 y 378 y 27, A2 con 62 y 384 y 25, B1 con 63 y 413 y 26, B2 con 75 y 528 y 35, C1 con 68 y 507 y 30 y C2 con 66 y 473 y 29. En total, 182 reglas y 235 archivos de contenido.
+Reparto final por nivel: A0 con 34 lecciones, 253 ejercicios y 10 reglas; A1 con 62, 378 y 27; A2 con 62, 384 y 25; B1 con 63, 414 y 26; B2 con 76, 542 y 33; C1 con 73, 582 y 33; y C2 con 70, 536 y 33. En total, 440 lecciones, 3.089 ejercicios y 187 reglas, sin huérfanas en ningún nivel.
 
 Otras comprobaciones reales:
 
+- `pnpm --filter @lingua/web test:unitario` queda en 433 comprobaciones, incluidas las cinco de la cascada de conversación que fijan el orden de proveedores y el margen de 12 segundos de NVIDIA.
+- `pnpm --filter @lingua/web typecheck` termina sin errores.
 - `pnpm --filter @lingua/db typecheck` en 0 en cada unidad.
-- Las 30 reglas de C1 y las 29 de C2 pasan `esquemaReglaContenido` con un script temporal: "Reglas C1 válidas: 30" y "29 reglas C2 válidas".
-- `prettier --check` sobre los archivos de lecciones, gramática y cursos de B1, B2, C1 y C2: "All matched files use Prettier code style!".
-- Órdenes de regla contiguos de 0 a 29 en C1, de 0 a 28 en C2 y de 0 a 34 en B2; órdenes de lección de 1 a n, sin huecos ni repetidos, en cada unidad tocada.
-- Cero reglas sin uso en B1, B2, C1 y C2 al cruzar `reglaSlug` con los archivos de `gramatica`.
-- `pnpm --filter @lingua/web test:seeds`, `test:integracion` y `test:niveles` quedaron en verde en la unidad de B1 y B2. La suite de pruebas y la verificación de contenido de C1 y C2 las ejecuta otra unidad de la misma corrida; este documento no declara resultados que no vio.
+- Las reglas de C1, C2, B1 y B2 pasan `esquemaReglaContenido` con el validador de contenido.
+- `prettier --check` sobre los archivos de lecciones, gramática y cursos tocados: "All matched files use Prettier code style!".
+- Órdenes de regla contiguos de 0 a 32 en B2, C1 y C2; órdenes de lección de 1 a n, sin huecos ni repetidos, en cada unidad tocada.
+- Cero reglas sin uso en los siete niveles al cruzar `reglaSlug` con los archivos de `gramatica`.
 
 ## 12. Pendientes y lo que quedó fuera de alcance
 
-| Pendiente                                                            | Motivo                                                                                                                                                               | Propuesta                                                                                                                                                |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Limpieza de `c1-conector-myeo` en la base compartida                 | El seed hace upsert y no borra; la regla retirada seguirá visible en `/gramatica` hasta marcarla                                                                     | `UPDATE grammar_rules SET deleted_at = now() WHERE slug = 'c1-conector-myeo';`, igual que con las reglas retiradas de B1, B2 y C1 en la corrida anterior |
-| Cinco unidades de C1 con 5 lecciones (1, 3, 4, 9 y 10)               | El rango declarado es de 6 a 8, pero escribir cinco lecciones más excede una auditoría                                                                               | Corrida de contenido por unidad                                                                                                                          |
-| 문형 de 5B que no entró y la decisión sobre `-는 척하다`             | Necesita lección propia y una decisión de producto sobre si vive en C1 o C2                                                                                          | Decidir con la persona y luego integrar                                                                                                                  |
-| Números, fechas, horas, dinero y contadores en C1 y C2               | Una pestaña de consulta no sustituye una lección                                                                                                                     | Lección de datos y cifras en la unidad 11 de C1, y nota a `/numeros#fechas` en C2                                                                        |
-| La prueba de nivel de C1 no evalúa escucha ni habla                  | El contrato actual de la prueba es escrito                                                                                                                           | Añadir un ítem oral o declarar la prueba como escrita                                                                                                    |
-| Tercera lección estándar en las 7 unidades de C2 que siguen con 5    | Excede el alcance de una auditoría de corrección y contenido                                                                                                         | Corrida de contenido, empezando por las unidades 1, 2, 3 y 5                                                                                             |
-| Cobertura restante de TOPIK 6                                        | Los patrones que faltan son periféricos o arcaicos y cada uno exige una lección con ejercicios                                                                       | Tres lecciones: concesión y límite, causa y consecuencia formal, y niveles de habla y registro solemne                                                   |
-| Nombres de archivo de las reglas de C2                               | Renombrar 29 archivos agrega ruido al diff y no cambia el comportamiento                                                                                             | Tarea aparte, solo renombrado, sin tocar slugs                                                                                                           |
-| Ejercicios propios para los 8 patrones de TOPIK 6 agregados a reglas | Se ven en la pestaña de gramática, pero no se practican                                                                                                              | Incluirlos en la tercera lección de cada unidad                                                                                                          |
-| `그루` en la pestaña `/numeros`                                      | Se enseñó en la lección de B1, pero la pestaña sigue sin el contador                                                                                                 | Agregarlo al bloque de duraciones y frecuencia o al de contadores                                                                                        |
-| Números por encima de 99 dentro del curso                            | La pestaña los muestra, pero ninguna lección los enseña; los ordinales ya entraron en B1                                                                             | Lección de números grandes en B1                                                                                                                         |
-| Pendientes menores de B1 y B2 que no eran de esta corrida            | `-든지` y compañía como vocabulario, dictado de la unidad 1 de B1, posición de `-다고 해`, reglas repetidas de B2, `-때마다`, `-았/었던`, `-게 하다` y `삼십 분이나` | Atenderlos al reescribir las unidades o al revisar el nivel                                                                                              |
-| Prueba final de todo el curso, de A0 a C2                            | Esta corrida cierra los niveles y sus pendientes, no la verificación integral                                                                                        | Corrida aparte con `validar:contenido`, las pruebas de cada nivel, la cadena completa de prerrequisitos y la reverificación de A0 a B2                   |
+| Pendiente                                                         | Motivo                                                                                                                                                    | Propuesta                                                                                                                                                                              |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Limpieza en la base compartida de las cinco reglas retiradas      | El seed hace upsert y no borra; las reglas retiradas seguirán visibles en `/gramatica` hasta marcarlas con `deleted_at`                                   | `UPDATE grammar_rules SET deleted_at = now() WHERE slug IN ('c1-conector-myeo', 'c1-concesion-neundedo', 'b2-intencion-lkkahada', 'b2-proposito-gi-wihae', 'b2-suposicion-temnikka');` |
+| 문형 de 5B que no entró y la decisión sobre `-는 척하다`          | Necesita lección propia y una decisión de producto sobre si vive en C1 o C2; `-을뿐더러` e `이라든가` duplican o componen formas ya enseñadas             | Decidir con la persona y luego integrar                                                                                                                                                |
+| Números, fechas, horas, dinero y contadores en C1 y C2            | Una pestaña de consulta no sustituye una lección                                                                                                          | Lección de datos y cifras en la unidad 11 de C1, y nota a `/numeros#fechas` en C2                                                                                                      |
+| La prueba de nivel de C1 no evalúa escucha ni habla               | El contrato actual de la prueba es escrito                                                                                                                | Añadir un ítem oral o declarar la prueba como escrita                                                                                                                                  |
+| Tercera lección estándar en las 3 unidades de C2 que siguen con 5 | Excede el alcance de una auditoría de corrección y contenido; quedan ciencia y tecnología, idiomas y expresiones, e historia y tradición                  | Corrida de contenido por unidad                                                                                                                                                        |
+| Cobertura restante de TOPIK 6                                     | Entraron `-느니`, `-(으)ㄹ망정`, `-는 둥 마는 둥` y `-(으)ㄹ 나위가 없다`; los patrones que faltan son periféricos o arcaicos y cada uno exige su lección | Tres lecciones: concesión y límite, causa y consecuencia formal, y niveles de habla y registro solemne                                                                                 |
+| Nombres de archivo de las reglas de C2                            | Los 33 archivos siguen sin coincidir con su `orden`: por ejemplo, `11-cambio-registro.json` tiene orden 0                                                 | Tarea aparte, solo renombrado, sin tocar slugs                                                                                                                                         |
+| `그루` en la pestaña `/numeros`                                   | Se enseñó en la lección de B1, pero la pestaña sigue sin el contador                                                                                      | Agregarlo al bloque de duraciones y frecuencia o al de contadores                                                                                                                      |
+| Números por encima de 99 dentro del curso                         | La pestaña los muestra, pero ninguna lección los enseña; los ordinales ya entraron en B1                                                                  | Lección de números grandes en B1                                                                                                                                                       |
+| Pendientes menores de B1 y B2 que no eran de esta corrida         | `-든지` y compañía como vocabulario, dictado de la unidad 1 de B1, posición de `-다고 해`, `-때마다`, `-았/었던`, `-게 하다` y `삼십 분이나`              | Atenderlos al reescribir las unidades o al revisar el nivel                                                                                                                            |
+| Prueba final de todo el curso, de A0 a C2                         | Esta corrida cierra los niveles y sus pendientes, no la verificación integral                                                                             | Corrida aparte con `validar:contenido`, las pruebas de cada nivel, la cadena completa de prerrequisitos y la reverificación de A0 a B2                                                 |
 
 ## 13. Riesgos y lo que no se pudo verificar
 
-- El seed hace upsert y nunca borra. `c1-conector-myeo` seguirá existiendo en la base compartida si ya estaba sembrada, y la app la mostrará en `/gramatica` hasta aplicar el soft delete. No se ejecutó ninguna sentencia.
-- Las 22 reglas renumeradas de C1 y las 29 de C2 cambian su `orden` en la base en el próximo seed, pero no su slug ni su contenido. Ninguna asociación con lecciones depende del orden.
+- El seed hace upsert y nunca borra. Las cinco reglas retiradas (`c1-conector-myeo`, `c1-concesion-neundedo`, `b2-intencion-lkkahada`, `b2-proposito-gi-wihae` y `b2-suposicion-temnikka`) seguirán existiendo en la base compartida si ya estaban sembradas, y la app las mostrará en `/gramatica` hasta aplicar el soft delete. No se ejecutó ninguna sentencia.
+- B2 perdió tres reglas que ya no se enseñan en el nivel, pero sus lecciones siguen existiendo con otro contenido. Quien tenga progreso en ellas conserva la lección; lo que cambia es la regla que enlazan.
+- Las 22 reglas renumeradas de C1, las 33 de B2 y las 33 de C2 cambian su `orden` en la base en el próximo seed, pero no su slug ni su contenido. Ninguna asociación con lecciones depende del orden.
 - La regla `c1-formal-neun-ba` y su lección están en la unidad 12, la última del nivel. Es el lugar correcto por registro, pero deja `-는 바` disponible solo al final.
 - El validador Zod revisa esquema, órdenes, duración y reciclaje de vocabulario, no la secuencia gramatical. El barrido de formas no enseñadas fue manual y puede quedar algún uso no marcado, sobre todo en composiciones poco frecuentes.
 - Las sustituciones en las lecturas reducen la riqueza del input, aunque cumplen la regla de no usar gramática no enseñada. Cuando se impartan esas reglas, conviene reintroducir las formas originales.
@@ -421,4 +523,5 @@ Otras comprobaciones reales:
 - No se verificó nada en el navegador: `/gramatica` con el orden nuevo, las lecciones nuevas y el audio quedan para el probador. Esta corrida es de contenido y no abrió la app.
 - No se ejecutó el seed ni se comprobó el estado de siembra de la base compartida. Los conteos son de los JSON versionados, no de las tablas.
 - En B1 el `orden` de las reglas va de 0 a 39 con 26 reglas, porque las 14 reglas retiradas en la cobertura dejaron huecos. No afecta la progresión ni el enlace con lecciones, pero `/gramatica` muestra el nivel con números salteados si algún día se ordena por ese campo sin compactarlo.
-- La prueba de nivel de C2 declara 15 minutos para 38 ítems de nivel avanzado; es un valor declarado y no se midió con una persona real.
+- El margen de 12 segundos de NVIDIA en la conversación se fijó con las mediciones del informe de la corrida (1,6 s con razonamiento apagado, 2,9 s con JSON y 22,7 s con razonamiento encendido, más picos por encima de 8 s con la máquina cargada). No se midió en un dispositivo de la persona con la app en producción.
+- La prueba de nivel de C2 declara 15 minutos para 42 ítems de nivel avanzado; es un valor declarado y no se midió con una persona real.

@@ -84,7 +84,7 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Primer bloque: simultaneidad, modo, tiempo, cambios, intención y propósito.",
+            "instrucciones": "Primer bloque: simultaneidad, modo, tiempo y cambios.",
             "preguntas": [
               {
                 "id": "b1q1",
@@ -123,32 +123,6 @@
                 "tipo": "escribir",
                 "respuesta": "하게",
                 "explicacion": "지원하다 + -게 되다."
-              },
-              {
-                "id": "b1q5",
-                "enunciado": "¿Qué significa 이번 주말에 친구들을 초대할까 해요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Estoy pensando invitar a mis amigos este fin de semana.",
-                  "Ya invité a mis amigos el fin de semana pasado.",
-                  "No quiero invitar a nadie."
-                ],
-                "respuesta": "Estoy pensando invitar a mis amigos este fin de semana.",
-                "explicacion": "-(으)ㄹ까 하다 expresa un plan flexible."
-              },
-              {
-                "id": "b1q6",
-                "enunciado": "Completa: 제가 재료를 준비할 테___ 걱정하지 마세요",
-                "tipo": "escribir",
-                "respuesta": "니까",
-                "explicacion": "La forma fija es -ㄹ 테니까."
-              },
-              {
-                "id": "b1q7",
-                "enunciado": "Escribe: Estudio para aprobar el examen de coreano.",
-                "tipo": "escribir",
-                "respuesta": "한국어 시험에 합격하기 위해서 공부해요.",
-                "explicacion": "합격하다 + -기 위해서."
               }
             ]
           }

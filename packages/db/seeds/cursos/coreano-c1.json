@@ -9,7 +9,7 @@
     {
       "slug": "cambios-en-el-ocio",
       "titulo": "Unidad 1: Cambios en el ocio",
-      "descripcion": "Analizar cómo cambia el tiempo libre en la sociedad moderna.",
+      "descripcion": "Analizar cómo cambia el tiempo libre en la sociedad moderna y llevar el ocio hasta el extremo con -기까지 하다.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 1
@@ -25,7 +25,7 @@
     {
       "slug": "donde-vivir",
       "titulo": "Unidad 3: Dónde vivir",
-      "descripcion": "Comparar lugares para vivir y sus condiciones.",
+      "descripcion": "Comparar lugares para vivir y sus condiciones, y describir el entorno con -는 가운데.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 3
@@ -33,7 +33,7 @@
     {
       "slug": "arquitectura-urbana",
       "titulo": "Unidad 4: Arquitectura urbana",
-      "descripcion": "Describir edificios y el espacio de la ciudad.",
+      "descripcion": "Describir edificios y el espacio de la ciudad, y presentar lo que da fama a un lugar con -기로 유명하다.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 4
@@ -73,7 +73,7 @@
     {
       "slug": "objetos-practicos",
       "titulo": "Unidad 9: Objetos prácticos",
-      "descripcion": "Explicar inventos y objetos de la vida diaria.",
+      "descripcion": "Explicar inventos y objetos de la vida diaria, y aceptar una sola condición con -(으)면 몰라도.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 9
@@ -81,7 +81,7 @@
     {
       "slug": "ciencia-cotidiana",
       "titulo": "Unidad 10: Ciencia cotidiana",
-      "descripcion": "Explicar fenómenos científicos con lenguaje claro.",
+      "descripcion": "Explicar fenómenos científicos con lenguaje claro y leer un estudio con -에 따르면, -는 반면 y -을 토대로.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 10
@@ -89,7 +89,7 @@
     {
       "slug": "economia-y-sociedad",
       "titulo": "Unidad 11: Economía y sociedad",
-      "descripcion": "Comentar temas económicos y sociales actuales y contrastar cifras con -는데도.",
+      "descripcion": "Comentar temas económicos y sociales actuales y contrastar cifras con -음에도 불구하고.",
       "cefrLevel": "C1",
       "topikLevel": 5,
       "orden": 11

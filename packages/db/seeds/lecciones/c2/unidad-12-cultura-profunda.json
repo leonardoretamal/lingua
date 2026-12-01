@@ -489,13 +489,24 @@
           "orden": 11
         },
         {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "No nos queda otra que esperar.",
+            "coreano": "우리는 기다릴 따름이다.",
+            "romanizacion": "urineun gidaril ttareumida.",
+            "pista": "기다리다 + -(으)ㄹ 따름이다.",
+            "explicacion": "따름이다 presenta una única reacción posible y suena más culto que 뿐이다."
+          },
+          "orden": 12
+        },
+        {
           "tipo": "pronunciar",
           "payload": {
             "coreano": "한낱 소문일 뿐이라고 말하기에는 증거가 너무 많다.",
             "romanizacion": "hannat somunil ppunirago malhagieneun jeunggeoga neomu manta.",
             "traduccion": "Hay demasiadas pruebas para decir que no es más que un rumor."
           },
-          "orden": 12
+          "orden": 13
         },
         {
           "tipo": "dictado",
@@ -504,7 +515,7 @@
             "romanizacion": "i seonggwaneun kkeuchi anira sijagil ppunida.",
             "traduccion": "Este logro no es el final, sino solo el comienzo."
           },
-          "orden": 13
+          "orden": 14
         },
         {
           "tipo": "lectura",
@@ -548,7 +559,7 @@
               }
             ]
           },
-          "orden": 14
+          "orden": 15
         },
         {
           "tipo": "test-mixto",
@@ -613,7 +624,7 @@
               }
             ]
           },
-          "orden": 15
+          "orden": 16
         }
       ]
     },

@@ -1,0 +1,50 @@
+{
+  "slug": "c1-grado-jeongdo",
+  "nombre": "Hasta el grado de: -(으)ㄹ 정도로",
+  "cefrLevel": "C1",
+  "formula": "verbo o adjetivo + -(으)ㄹ 정도로 = hasta el punto de, tanto que",
+  "orden": 13,
+  "ejemplos": [
+    {
+      "coreano": "눈물이 날 정도로 웃었어요.",
+      "romanizacion": "nunmuri nal jeongdoro useosseoyo",
+      "traduccion": "Me reí hasta el punto de llorar."
+    },
+    {
+      "coreano": "잊을 수 없을 정도로 아름다웠어요.",
+      "romanizacion": "ijeul su eopseul jeongdoro areumdawosseoyo",
+      "traduccion": "Era tan hermosa que no se puede olvidar."
+    },
+    {
+      "coreano": "일이 많아서 밥 먹을 정도로 바빠요.",
+      "romanizacion": "iri manhaseo bap meogeul jeongdoro bappayo",
+      "traduccion": "Tengo tanto trabajo que apenas tengo tiempo para comer."
+    }
+  ],
+  "excepciones": [
+    "Con vocal -ㄹ 정도로 y con consonante -을 정도로.",
+    "Expresa que la acción llega a un límite notable.",
+    "정도 significa grado o medida."
+  ],
+  "comparacionEs": "Es el hasta el punto de o tanto que del español.",
+  "comparacionEn": "It means to the extent that, so much that.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "말할 수 없을 정도로 기뻤어요.",
+      "romanizacion": "malhal su eopseul jeongdoro gippeosseoyo",
+      "traduccion": "Estaba tan feliz que no puedo explicarlo."
+    },
+    {
+      "coreano": "눈물이 날 정도로 아팠어요.",
+      "romanizacion": "nunmuri nal jeongdoro apasseoyo",
+      "traduccion": "Dolió hasta el punto de hacerme llorar."
+    },
+    {
+      "coreano": "밤을 새울 정도로 바빴어요.",
+      "romanizacion": "bameul saeul jeongdoro bappeosseoyo",
+      "traduccion": "Estuve tan ocupado que pasé la noche en vela."
+    }
+  ],
+  "etimologia": "정도 es el grado; con -(으)ㄹ marca el punto que alcanza la situación.",
+  "comparacionZh": "El chino usa 到...的程度 (dào...de chéngdù). El coreano usa -(으)ㄹ 정도로 para el mismo grado."
+}

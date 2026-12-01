@@ -601,10 +601,293 @@
       ]
     },
     {
+      "slug": "c2-politica-3-aunque-sea",
+      "titulo": "Aunque sea, no",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c2-concesion-eulmangjeong",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "패배할망정 거짓말은 하지 않겠다.",
+            "romanizacion": "paebaehalmangjeong geojinmareun haji anketda.",
+            "traduccion": "Aunque pierda, no mentiré.",
+            "nota": "-(으)ㄹ망정 acepta un costo y niega con firmeza lo que sigue.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "비판을 받을망정 편견에는 굴하지 않겠다.",
+            "romanizacion": "bipaneul badeulmangjeong pyeongyeoneneun gulhaji anketda.",
+            "traduccion": "Aunque reciba críticas, no cederé ante el prejuicio.",
+            "nota": "El hablante elige perder algo antes que traicionar un principio.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "늦어질망정 서두르지는 않겠다.",
+            "romanizacion": "neujeojilmangjeong seodureuji-neun anketda.",
+            "traduccion": "Aunque se retrase, no voy a apurarme.",
+            "nota": "La segunda parte siempre va en negativo.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "가난할망정 부정한 돈은 받지 않겠다.",
+            "opciones": [
+              "Aunque sea pobre, no aceptaré dinero sucio.",
+              "Aceptará dinero sucio porque es pobre.",
+              "Ya recibió el dinero."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-을망정 concede la pobreza y niega la aceptación del dinero.",
+            "romanizacion": "gananhalmangjeong bujeonghan doneun batji anketda."
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "오해를 받을망정 침묵하지는 않겠다.",
+            "opciones": [
+              "Aunque me malinterpreten, no callaré.",
+              "Callará para evitar malentendidos.",
+              "Nadie lo malinterpreta."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-ㄹ망정 subraya que se acepta el costo, no la renuncia.",
+            "romanizacion": "ohaereul badeulmangjeong chimmukhaji-neun anketda."
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "패배",
+                "romanizacion": "paebae",
+                "espanol": "derrota"
+              },
+              {
+                "id": "p2",
+                "coreano": "편견",
+                "romanizacion": "pyeongyeon",
+                "espanol": "prejuicio"
+              },
+              {
+                "id": "p3",
+                "coreano": "원칙",
+                "romanizacion": "wonchik",
+                "espanol": "principio"
+              },
+              {
+                "id": "p4",
+                "coreano": "신뢰",
+                "romanizacion": "sinnoe",
+                "espanol": "confianza"
+              },
+              {
+                "id": "p5",
+                "coreano": "기준",
+                "romanizacion": "gijun",
+                "espanol": "criterio"
+              }
+            ],
+            "explicacion": "Léxico del debate público y de los límites personales."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "패배할___ 거짓말은 하지 않겠다.",
+            "traduccion": "Aunque pierda, no mentiré.",
+            "respuesta": "망정",
+            "explicacion": "Con vocal, -(으)ㄹ망정 se escribe -ㄹ망정.",
+            "alternativas": ["망정"]
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Aunque sea: -(으)ㄹ망정",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ망정 + negación",
+            "contexto": "Escribe: aunque reciba críticas, no cederé ante el prejuicio.",
+            "palabras": ["비판을", "받을망정", "편견에는", "굴하지", "않겠다"],
+            "oracionCorrecta": "비판을 받을망정 편견에는 굴하지 않겠다.",
+            "explicacion": "La negación cierra la frase: no se cede."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "패배할망정 거짓말을 하겠다.",
+            "traduccion": "Aunque pierda, mentiré.",
+            "reglaNombre": "Aunque sea: -(으)ㄹ망정",
+            "reglaFormula": "-(으)ㄹ망정 exige una negación después",
+            "correccion": "패배할망정 거짓말은 하지 않겠다.",
+            "explicacion": "La regla no acepta lo que sigue: lo niega."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "Aunque sea pobre, no aceptaré dinero sucio.",
+            "coreano": "가난할망정 부정한 돈은 받지 않겠다.",
+            "romanizacion": "gananhalmangjeong bujeonghan doneun batji anketda.",
+            "pista": "가난하다 + -ㄹ망정.",
+            "explicacion": "El costo se concede; la conducta se niega."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "비판을 받을망정 편견에는 굴하지 않겠다.",
+            "romanizacion": "bipaneul badeulmangjeong pyeongyeoneneun gulhaji anketda.",
+            "traduccion": "Aunque reciba críticas, no cederé ante el prejuicio."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "지키기 어려울수록 원칙은 더 필요하다.",
+            "romanizacion": "jikigi eoryeoulsurok wonchigeun deo piryohada.",
+            "traduccion": "Los principios hacen más falta cuanto más difícil es respetarlos."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "lectura",
+          "payload": {
+            "titulo": "La alianza que no se firmó",
+            "texto": "시의회 선거를 앞두고 두 단체가 연대를 제안했다. 한 단체는 여론 조사에서 앞서 있었고, 다른 단체는 조직력이 강했다. 조건은 간단했다. 상대 후보에 대한 의혹을 함께 확산하자는 것이었다.\n\n후보는 제안을 받아들일 수 있었다. 이기기만 하면 되었기 때문이다. 그러나 그는 거절했다. 이길망정 확인되지 않은 의혹으로 이기지는 않겠다고 말했다. 참모들은 아쉬워했지만, 그의 설명은 분명했다. 한 번 얻은 권력도 신뢰를 잃으면 오래가지 않는다.\n\n선거 결과는 근소한 차이로 패배였다. 그러나 몇 달 뒤, 상대 진영의 의혹이 사실이 아닌 것으로 드러났다. 확산에 참여한 단체들은 신뢰를 잃었다. 반면에 그는 다음 선거에서 더 많은 표를 받았다.\n\n원칙을 지키는 일은 늘 손해처럼 보인다. 그러나 긴 시간으로 보면 다르다. 사람들은 말이 아니라 행동을 기억한다.",
+            "traduccion": "Antes de las elecciones municipales, dos organizaciones propusieron una alianza. Una iba adelante en las encuestas y la otra tenía una estructura fuerte. La condición era simple: difundir juntas las sospechas sobre el candidato rival.\n\nEl candidato podía aceptar. Bastaba con ganar. Sin embargo, rechazó la propuesta. Dijo que, aunque perdiera, no ganaría con sospechas sin confirmar. Sus asesores lo lamentaron, pero su explicación era clara. Un poder obtenido una vez tampoco dura si se pierde la confianza.\n\nEl resultado fue una derrota por un margen estrecho. Sin embargo, unos meses después se supo que las sospechas del bando rival no eran ciertas. Las organizaciones que participaron en la difusión perdieron credibilidad. En cambio, él recibió más votos en la siguiente elección.\n\nRespetar los principios siempre parece una pérdida. Pero mirado a largo plazo es distinto. La gente recuerda los actos, no las palabras.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué condición ponía la alianza?",
+                "opciones": [
+                  "Difundir sospechas sobre el rival",
+                  "Repartir el presupuesto municipal",
+                  "Cambiar de candidato"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 의혹을 함께 확산하자는 것이었다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué rechazó el candidato la propuesta?",
+                "opciones": [
+                  "Porque no quería ganar con sospechas sin confirmar",
+                  "Porque no tenía tiempo para la campaña",
+                  "Porque ya había ganado la elección"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 확인되지 않은 의혹으로 이기지는 않겠다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué ocurrió meses después?",
+                "opciones": [
+                  "Las sospechas resultaron falsas",
+                  "El candidato ganó la elección",
+                  "La alianza se firmó al final"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 의혹이 사실이 아닌 것으로 드러났다."
+              }
+            ]
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ망정 y el léxico de la responsabilidad pública.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué expresa -(으)ㄹ망정?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Aceptar un costo y negar lo demás",
+                  "Aceptar todo sin condiciones",
+                  "Negar el pasado"
+                ],
+                "respuesta": "Aceptar un costo y negar lo demás",
+                "explicacion": "Se concede el costo y se niega la segunda parte."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 패배할___ 거짓말은 하지 않겠다.",
+                "tipo": "escribir",
+                "respuesta": "망정",
+                "explicacion": "Con vocal se usa -ㄹ망정."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 편견?",
+                "tipo": "elegir",
+                "opciones": ["Prejuicio", "Principio", "Confianza"],
+                "respuesta": "Prejuicio",
+                "explicacion": "편견 es el juicio previo sin fundamento."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Aunque reciba críticas, no cederé ante el prejuicio.",
+                "tipo": "escribir",
+                "respuesta": "비판을 받을망정 편견에는 굴하지 않겠다.",
+                "explicacion": "굴하다 significa ceder ante algo."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Cómo va la segunda parte de -(으)ㄹ망정?",
+                "tipo": "elegir",
+                "opciones": ["En negativo", "En imperativo", "En pregunta"],
+                "respuesta": "En negativo",
+                "explicacion": "La regla anticipa una negación."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Aunque se retrase, no voy a apurarme.",
+                "tipo": "escribir",
+                "respuesta": "늦어질망정 서두르지는 않겠다.",
+                "explicacion": "El costo se acepta; la prisa se rechaza."
+              }
+            ]
+          },
+          "orden": 14
+        }
+      ]
+    },
+    {
       "slug": "politica-y-sociedad-prueba",
       "titulo": "Prueba de la unidad: Política y sociedad",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -666,6 +949,14 @@
                 "opciones": ["Punto de encuentro", "Ruptura total", "Silencio"],
                 "respuesta": "Punto de encuentro",
                 "explicacion": "Es el punto donde las posturas pueden coincidir."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué exige -(으)ㄹ망정 después?",
+                "tipo": "elegir",
+                "opciones": ["Una negación", "Una orden", "Una pregunta"],
+                "respuesta": "Una negación",
+                "explicacion": "La regla concede el costo y niega lo que sigue."
               }
             ]
           }

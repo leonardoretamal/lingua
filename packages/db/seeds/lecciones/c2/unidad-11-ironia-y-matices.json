@@ -159,6 +159,17 @@
           "orden": 8
         },
         {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "그는 자기 몫___ 챙기지 못했다.",
+            "traduccion": "Ni siquiera pudo cuidar su propia parte.",
+            "respuesta": "조차",
+            "explicacion": "-조차 añade incluso con matiz negativo.",
+            "alternativas": ["조차", "마저"]
+          },
+          "orden": 9
+        },
+        {
           "tipo": "construir-oracion",
           "payload": {
             "reglaNombre": "Énfasis",
@@ -168,7 +179,7 @@
             "oracionCorrecta": "그 침묵이야말로 모든 것을 말해 주었다.",
             "explicacion": "El énfasis señala el elemento decisivo."
           },
-          "orden": 9
+          "orden": 10
         },
         {
           "tipo": "detectar-error",
@@ -180,7 +191,7 @@
             "correccion": "하물며 어른인 우리가 모르는 척할 수 있겠는가.",
             "explicacion": "La pregunta retórica cierra el argumento con más fuerza."
           },
-          "orden": 10
+          "orden": 11
         },
         {
           "tipo": "escribir-coreano",
@@ -191,7 +202,7 @@
             "pista": "말이 아니라 + (이)야말로.",
             "explicacion": "El contraste refuerza el foco."
           },
-          "orden": 11
+          "orden": 12
         },
         {
           "tipo": "pronunciar",
@@ -200,7 +211,7 @@
             "romanizacion": "jeongjak jung-yohan geoseun mari anira haengdong-ida.",
             "traduccion": "Lo verdaderamente importante no son las palabras, sino los actos."
           },
-          "orden": 12
+          "orden": 13
         },
         {
           "tipo": "dictado",
@@ -209,7 +220,7 @@
             "romanizacion": "hamulmyeo eoreunin uriga moreuneun cheokhal su itgetneun-ga.",
             "traduccion": "Mucho menos podemos fingir que no sabemos nosotros, que somos adultos."
           },
-          "orden": 13
+          "orden": 14
         },
         {
           "tipo": "lectura",
@@ -253,7 +264,7 @@
               }
             ]
           },
-          "orden": 14
+          "orden": 15
         },
         {
           "tipo": "test-mixto",
@@ -311,7 +322,7 @@
               }
             ]
           },
-          "orden": 15
+          "orden": 16
         }
       ]
     },

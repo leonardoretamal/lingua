@@ -6,7 +6,7 @@
       "slug": "registro-periodistico-chat",
       "titulo": "Chat: La sala de redacción",
       "dificultad": 4,
-      "orden": 3,
+      "orden": 4,
       "tipo": "chat",
       "intencion": "fluidez",
       "duracionMinutos": 6,

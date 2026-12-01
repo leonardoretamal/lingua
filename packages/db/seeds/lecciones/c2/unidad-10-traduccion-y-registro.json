@@ -432,6 +432,17 @@
           "orden": 8
         },
         {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "그 결정은 사실상 포기한 ___이다.",
+            "traduccion": "Esa decisión equivale, en la práctica, a una renuncia.",
+            "respuesta": "격",
+            "explicacion": "-(으)ㄴ/는 격이다 es la variante formal de 셈이다.",
+            "alternativas": ["격"]
+          },
+          "orden": 9
+        },
+        {
           "tipo": "construir-oracion",
           "payload": {
             "reglaNombre": "Equivale a",
@@ -441,7 +452,7 @@
             "oracionCorrecta": "답을 하지 않으면 거절한 셈이다.",
             "explicacion": "La condición se lee como equivalencia."
           },
-          "orden": 9
+          "orden": 10
         },
         {
           "tipo": "detectar-error",
@@ -453,7 +464,7 @@
             "correccion": "답을 하지 않으면 거절한 셈이다.",
             "explicacion": "셈이다 es una cópula nominal, no un verbo transitivo."
           },
-          "orden": 10
+          "orden": 11
         },
         {
           "tipo": "escribir-coreano",
@@ -464,7 +475,7 @@
             "pista": "마찬가지 + -(으)ㄴ 셈이다.",
             "explicacion": "Dos pérdidas y ganancias se anulan en el balance."
           },
-          "orden": 11
+          "orden": 12
         },
         {
           "tipo": "pronunciar",
@@ -473,7 +484,7 @@
             "romanizacion": "sasilsang gateun mareul du beon han semida.",
             "traduccion": "En la práctica, equivale a haber dicho lo mismo dos veces."
           },
-          "orden": 12
+          "orden": 13
         },
         {
           "tipo": "dictado",
@@ -482,7 +493,7 @@
             "romanizacion": "sutjaro ttajimyeon jaga boyeodo yeonghyangeun jakji anta.",
             "traduccion": "Aunque en cifras parezca pequeño, el impacto no es pequeño."
           },
-          "orden": 13
+          "orden": 14
         },
         {
           "tipo": "lectura",
@@ -522,7 +533,7 @@
               }
             ]
           },
-          "orden": 14
+          "orden": 15
         },
         {
           "tipo": "test-mixto",
@@ -587,7 +598,290 @@
               }
             ]
           },
-          "orden": 15
+          "orden": 16
+        }
+      ]
+    },
+    {
+      "slug": "c2-traduccion-3-sin-necesidad",
+      "titulo": "No hace falta decir más",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c2-suficiencia-nawi",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 번역은 더 설명할 나위가 없다.",
+            "romanizacion": "geu beonyeogeun deo seolmyeonghal nawiga eopda.",
+            "traduccion": "Esa traducción no necesita más explicación.",
+            "nota": "-(으)ㄹ 나위가 없다 niega la necesidad de seguir.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "원문의 어조가 살아 있으니 손댈 나위가 없다.",
+            "romanizacion": "wonmunui eojoga sara isseuni sondael nawiga eopda.",
+            "traduccion": "El tono del original está vivo, así que no hay nada que retocar.",
+            "nota": "También se usa 나위도 없다 para reforzar.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "더 말할 나위 없이 좋은 번역이다.",
+            "romanizacion": "deo malhal nawieopsi joeun beonyeogida.",
+            "traduccion": "Es una buena traducción, no hace falta decir más.",
+            "nota": "Como adverbio se dice 더 말할 나위 없이.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "이 정도면 비교할 나위도 없다.",
+            "opciones": [
+              "A este nivel, ni siquiera hay lugar para comparar.",
+              "Hay que comparar con cuidado.",
+              "La comparación es obligatoria."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "나위도 없다 refuerza la negación.",
+            "romanizacion": "i jeongdomyeon bigyohal nawido eopda."
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "그 문장은 의심할 나위가 없다.",
+            "opciones": [
+              "Esa frase no deja lugar a dudas.",
+              "Esa frase debe corregirse.",
+              "La frase está vacía."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "의심할 나위가 없다: no hay lugar para dudar.",
+            "romanizacion": "geu munjangeun uisimhal nawiga eopda."
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "번역",
+                "romanizacion": "beonyeok",
+                "espanol": "traducción"
+              },
+              {
+                "id": "p2",
+                "coreano": "어조",
+                "romanizacion": "eojo",
+                "espanol": "tono"
+              },
+              {
+                "id": "p3",
+                "coreano": "원문",
+                "romanizacion": "wonmun",
+                "espanol": "texto original"
+              },
+              {
+                "id": "p4",
+                "coreano": "검토",
+                "romanizacion": "geomto",
+                "espanol": "revisión"
+              },
+              {
+                "id": "p5",
+                "coreano": "표현",
+                "romanizacion": "pyohyeon",
+                "espanol": "expresión"
+              }
+            ],
+            "explicacion": "Vocabulario de la revisión de una traducción."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "그 번역은 더 설명할 ___가 없다.",
+            "traduccion": "Esa traducción no necesita más explicación.",
+            "respuesta": "나위",
+            "explicacion": "La fórmula es -(으)ㄹ 나위가 없다.",
+            "alternativas": ["나위"]
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "No hace falta: -(으)ㄹ 나위가 없다",
+            "reglaFormula": "verbo + -(으)ㄹ 나위(가) 없다",
+            "contexto": "Escribe: el tono del original está vivo, así que no hay nada que retocar.",
+            "palabras": ["원문의", "어조가", "살아", "있으니", "손댈", "나위가", "없다"],
+            "oracionCorrecta": "원문의 어조가 살아 있으니 손댈 나위가 없다.",
+            "explicacion": "손대다 significa tocar o retocar un texto."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "그 번역은 더 설명할 나위를 없다.",
+            "traduccion": "Esa traducción no necesita más explicación.",
+            "reglaNombre": "No hace falta: -(으)ㄹ 나위가 없다",
+            "reglaFormula": "나위가 없다, con la partícula 가",
+            "correccion": "그 번역은 더 설명할 나위가 없다.",
+            "explicacion": "La partícula es 가: 나위가 없다."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "Es una buena traducción, no hace falta decir más.",
+            "coreano": "더 말할 나위 없이 좋은 번역이다.",
+            "romanizacion": "deo malhal nawieopsi joeun beonyeogida.",
+            "pista": "더 말할 나위 없이 + adjetivo.",
+            "explicacion": "La forma adverbial cierra la evaluación."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "원문의 어조가 살아 있으니 손댈 나위가 없다.",
+            "romanizacion": "wonmunui eojoga sara isseuni sondael nawiga eopda.",
+            "traduccion": "El tono del original está vivo, así que no hay nada que retocar."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "좋은 번역은 설명이 필요 없다.",
+            "romanizacion": "joeun beonyeogeun seolmyeongi piryo eopda.",
+            "traduccion": "Una buena traducción no necesita explicación."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "lectura",
+          "payload": {
+            "titulo": "La traducción que no se toca",
+            "texto": "한 출판사에서 오래된 소설의 새 번역을 준비했다. 편집자는 번역가에게 원문의 어조를 살려 달라고 부탁했다. 번역가는 석 달 동안 문장을 다듬었다. 인물의 말투와 시대의 분위기를 함께 옮기려고 노력했다.\n\n초고가 나왔을 때, 편집자는 몇 군데만 표시했다. 고칠 곳이 거의 없었다. 인물의 거리는 그대로였고, 유머도 살아 있었다. 편집자는 말했다. \"이 정도면 더 설명할 나위가 없습니다.\"\n\n번역가는 쉽게 믿지 않았다. 그래서 원문과 번역을 나란히 놓고 소리 내어 읽었다. 리듬이 맞지 않는 문장은 다시 고쳤다. 세 번의 검토 끝에, 두 사람은 원고를 넘겼다.\n\n책이 나온 뒤 독자들의 반응은 조용했지만 깊었다. 어떤 독자는 오래된 문장이 지금도 자연스럽다고 썼다. 번역은 보이지 않을수록 좋다는 말이 있다. 그러나 보이지 않는 번역에도 많은 검토가 숨어 있다.",
+            "traduccion": "Una editorial preparaba una nueva traducción de una novela antigua. El editor pidió al traductor que conservara el tono del original. El traductor pulió las frases durante tres meses. Se esforzó por trasladar a la vez la manera de hablar de los personajes y el ambiente de la época.\n\nCuando llegó el primer borrador, el editor marcó solo unos pocos puntos. Casi no había nada que corregir. La distancia entre los personajes seguía igual y el humor estaba vivo. El editor dijo: \"A este nivel, no hace falta más explicación\".\n\nEl traductor no lo creyó con facilidad. Por eso puso el original y la traducción uno al lado del otro y los leyó en voz alta. Volvió a corregir las frases cuyo ritmo no encajaba. Tras tres revisiones, los dos entregaron el manuscrito.\n\nCuando salió el libro, la reacción de los lectores fue silenciosa pero profunda. Un lector escribió que las frases antiguas todavía suenan naturales. Se dice que una traducción es mejor cuanto menos se ve. Sin embargo, tras una traducción invisible hay mucha revisión.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué pidió el editor al traductor?",
+                "opciones": [
+                  "Conservar el tono del original",
+                  "Acortar la novela",
+                  "Cambiar el final"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 원문의 어조를 살려 달라고 부탁했다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hizo el traductor con el primer borrador?",
+                "opciones": [
+                  "Lo comparó con el original y lo leyó en voz alta",
+                  "Lo entregó sin revisarlo",
+                  "Lo reescribió por completo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 원문과 번역을 나란히 놓고 소리 내어 읽었다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué dice el cierre sobre la traducción invisible?",
+                "opciones": [
+                  "Que detrás hay mucha revisión",
+                  "Que no necesita revisión",
+                  "Que se hace en un día"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 보이지 않는 번역에도 많은 검토가 숨어 있다."
+              }
+            ]
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Repasa -(으)ㄹ 나위가 없다 y el léxico de la revisión.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 더 설명할 나위가 없다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No hace falta explicar más",
+                  "Hay que explicar otra vez",
+                  "Falta información"
+                ],
+                "respuesta": "No hace falta explicar más",
+                "explicacion": "La regla niega la necesidad de seguir."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그 번역은 더 설명할 ___가 없다.",
+                "tipo": "escribir",
+                "respuesta": "나위",
+                "explicacion": "La fórmula es -(으)ㄹ 나위가 없다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué significa 검토?",
+                "tipo": "elegir",
+                "opciones": ["Revisión", "Publicación", "Venta"],
+                "respuesta": "Revisión",
+                "explicacion": "검토 es el examen detenido de un texto."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: El tono del original está vivo, así que no hay nada que retocar.",
+                "tipo": "escribir",
+                "respuesta": "원문의 어조가 살아 있으니 손댈 나위가 없다.",
+                "explicacion": "손댈 나위가 없다: no hay nada que tocar."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Con qué partícula se construye la regla?",
+                "tipo": "elegir",
+                "opciones": ["나위가 없다", "나위를 없다", "나위에 없다"],
+                "respuesta": "나위가 없다",
+                "explicacion": "La partícula es 가."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Es una buena traducción, no hace falta decir más.",
+                "tipo": "escribir",
+                "respuesta": "더 말할 나위 없이 좋은 번역이다.",
+                "explicacion": "La forma adverbial es 더 말할 나위 없이."
+              }
+            ]
+          },
+          "orden": 14
         }
       ]
     },
@@ -595,7 +889,7 @@
       "slug": "traduccion-y-registro-prueba",
       "titulo": "Prueba de la unidad: Traducción y registro",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -657,6 +951,14 @@
                 "opciones": ["Calcular o analizar", "Olvidar", "Correr"],
                 "respuesta": "Calcular o analizar",
                 "explicacion": "Se usa para examinar un asunto."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué significa 나위가 없다?",
+                "tipo": "elegir",
+                "opciones": ["Que no hace falta", "Que es imposible", "Que es obligatorio"],
+                "respuesta": "Que no hace falta",
+                "explicacion": "Niega la necesidad de seguir."
               }
             ]
           }

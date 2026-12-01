@@ -145,6 +145,21 @@
                 "tipo": "escribir",
                 "respuesta": "데가",
                 "explicacion": "La regla -는 데가 있다 suaviza una crítica: 위험한 데가 있다."
+              },
+              {
+                "id": "b1q9",
+                "enunciado": "Escribe: Antes que repetir lo que dicen otros, lo verificaré yo mismo.",
+                "tipo": "escribir",
+                "respuesta": "남의 말을 옮기느니 직접 확인하겠다.",
+                "explicacion": "-느니 descarta la primera opción."
+              },
+              {
+                "id": "b1q10",
+                "enunciado": "Completa el sentido: 패배할망정 거짓말은 ___.",
+                "tipo": "elegir",
+                "opciones": ["하지 않겠다", "하겠다", "못 했다"],
+                "respuesta": "하지 않겠다",
+                "explicacion": "-(으)ㄹ망정 exige una negación después."
               }
             ]
           },
@@ -220,6 +235,13 @@
                 ],
                 "respuesta": "Terminar haciendo algo, a veces con pesar",
                 "explicacion": "Cierra el nivel con la regla de la prueba."
+              },
+              {
+                "id": "b2q9",
+                "enunciado": "Escribe: la nota hizo como que verificaba los hechos.",
+                "tipo": "escribir",
+                "respuesta": "그 기사는 사실을 확인하는 둥 마는 둥 했다.",
+                "explicacion": "-는 둥 마는 둥 señala una acción sin compromiso."
               }
             ]
           },
@@ -295,6 +317,18 @@
                 ],
                 "respuesta": "Deja la decisión al otro",
                 "explicacion": "Es una petición indirecta y cortés."
+              },
+              {
+                "id": "b3q9",
+                "enunciado": "¿Qué significa 더 말할 나위가 없다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "No hace falta decir más",
+                  "Hay que explicar todo",
+                  "Es imposible hablar"
+                ],
+                "respuesta": "No hace falta decir más",
+                "explicacion": "-(으)ㄹ 나위가 없다 niega la necesidad de seguir."
               }
             ]
           },

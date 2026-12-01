@@ -1,0 +1,50 @@
+{
+  "slug": "b2-a-juzgar-gie",
+  "nombre": "A juzgar por: -기에",
+  "cefrLevel": "B2",
+  "formula": "verbo o adjetivo + -기에 = a juzgar por, porque (formal)",
+  "orden": 30,
+  "ejemplos": [
+    {
+      "coreano": "날씨가 좋기에 산책했어요.",
+      "romanizacion": "nalssiga jokie sanchaeghaesseoyo",
+      "traduccion": "Como el clima estaba bueno, caminé."
+    },
+    {
+      "coreano": "사람이 많기에 일찍 갔어요.",
+      "romanizacion": "sarami mankie iljjik gasseoyo",
+      "traduccion": "Como había mucha gente, fui temprano."
+    },
+    {
+      "coreano": "비가 오기에 우산을 챙겼어요.",
+      "romanizacion": "biga ogie usaneul chaenggyeosseoyo",
+      "traduccion": "Como llovía, llevé paraguas."
+    }
+  ],
+  "excepciones": [
+    "Es una causa más formal y objetiva que -(으)니까.",
+    "No lleva 요 en la primera cláusula.",
+    "Aparece mucho en textos escritos y noticias."
+  ],
+  "comparacionEs": "Es el a juzgar por o como del español en registro formal.",
+  "comparacionEn": "It gives a formal cause or basis: seeing that, because.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "반응이 좋기에 계속하기로 했어요.",
+      "romanizacion": "baneungi jokie gyesokhagiro haesseoyo",
+      "traduccion": "Como la reacción fue buena, decidí continuar."
+    },
+    {
+      "coreano": "날씨가 좋기에 산책을 나갔어요.",
+      "romanizacion": "nalssiga jokie sanchaegeul nagasseoyo",
+      "traduccion": "Como el clima estaba bueno, salí a caminar."
+    },
+    {
+      "coreano": "사람이 많기에 줄을 섰어요.",
+      "romanizacion": "sarami mankie jureul seosseoyo",
+      "traduccion": "Como había mucha gente, me puse en la fila."
+    }
+  ],
+  "etimologia": "-기에 es la forma escrita de la causa, derivada de la nominalización -기.",
+  "comparacionZh": "El chino usa 看...的样子 (kàn...de yàngzi) o 因为 para la base. El coreano usa -기에 en registro formal como causa o juicio."
+}

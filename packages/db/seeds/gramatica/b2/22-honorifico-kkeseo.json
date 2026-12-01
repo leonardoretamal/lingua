@@ -1,0 +1,57 @@
+{
+  "slug": "b2-honorifico-kkeseo",
+  "nombre": "Sujeto y destinatario honoríficos: 께서 y 께",
+  "cefrLevel": "B2",
+  "formula": "sujeto respetado + 께서 + verbo con -(으)시- · destinatario respetado + 께",
+  "orden": 22,
+  "ejemplos": [
+    {
+      "coreano": "동네 어르신께서 청소를 하셨어요.",
+      "romanizacion": "dongne eoreusinkkeseo cheongsoleul hasyeosseoyo",
+      "traduccion": "La persona mayor del barrio hizo la limpieza."
+    },
+    {
+      "coreano": "선생님께서 학생들에게 환경을 가르치세요.",
+      "romanizacion": "seonsaengnimkkeseo haksaengdeurege hwangyeongeul gareuchiseyo",
+      "traduccion": "El profesor enseña medio ambiente a los estudiantes."
+    },
+    {
+      "coreano": "부모님께 선물을 드렸어요.",
+      "romanizacion": "bumonimkke seonmureul deuryeosseoyo",
+      "traduccion": "Les di un regalo a mis padres."
+    },
+    {
+      "coreano": "이웃 어른께 인사를 드렸어요.",
+      "romanizacion": "iut eoreunkke insareul deuryeosseoyo",
+      "traduccion": "Saludé a la persona mayor del vecindario."
+    }
+  ],
+  "excepciones": [
+    "께서 sustituye a 이/가 y 께서는 a 은/는 cuando el sujeto merece respeto.",
+    "께 sustituye a 에게 para el destinatario respetado: 부모님께, 선생님께.",
+    "El verbo del sujeto respetado debe llevar -(으)시-; sin el honorífico la frase queda incoherente.",
+    "Nunca se usa con uno mismo ni con personas de la misma edad en trato cercano.",
+    "La regla de A1 cubre -시-; esta regla se ocupa de las partículas 께서 y 께."
+  ],
+  "comparacionEs": "El español marca el respeto con usted y don o señor; el coreano cambia la partícula y agrega -시- al verbo.",
+  "comparacionEn": "English uses titles and polite pronouns; Korean marks the respected subject with 께서 and the verb with -시-.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "어르신께서 먼저 인사를 하셨어요.",
+      "romanizacion": "eoreusinkkeseo meonjeo insareul hasyeosseoyo",
+      "traduccion": "La persona mayor saludó primero."
+    },
+    {
+      "coreano": "사장님께서 회의에 오세요.",
+      "romanizacion": "sajangnimkkeseo hoeuie oseyo",
+      "traduccion": "El jefe viene a la reunión."
+    },
+    {
+      "coreano": "할아버지께서 텃밭을 가꾸세요.",
+      "romanizacion": "harabeojikkeseo teotbateul gakkuseyo",
+      "traduccion": "El abuelo cuida su huerto."
+    }
+  ],
+  "etimologia": "께 es la forma honorífica de 에게; 께서 añade el valor de sujeto.",
+  "comparacionZh": "El chino usa 您 y títulos. El coreano cambia la partícula a 께서 y agrega -시- al verbo."
+}

@@ -581,10 +581,314 @@
       ]
     },
     {
+      "slug": "c1-objetos-3-solo-si-fuera",
+      "titulo": "El objeto que solo compraría en un caso",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-excepcion-eumyeon-mollado",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "값이 아주 싸면 몰라도 이 품질로는 사지 않습니다.",
+            "romanizacion": "gapsi aju ssamyeon mollado i pumjilloneun saji anseumnida",
+            "traduccion": "Si fuera muy barato quizá, pero con esta calidad no lo compro.",
+            "nota": "Registro formal. La primera parte es la única condición aceptable; la segunda rechaza el resto.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "직접 써 보면 몰라도 설명만으로는 알 수 없습니다.",
+            "romanizacion": "jikjeop sseo bomyeon mollado seolmyeongmaneuroneun al su eopseumnida",
+            "traduccion": "Si lo probara uno mismo quizá, pero solo con la explicación no se puede saber.",
+            "nota": "La segunda parte suele llevar negación: 알 수 없습니다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "가까우면 몰라도 이렇게 멀면 자주 가지 않습니다.",
+            "romanizacion": "gakkaumyeon mollado ireoke meolmyeon jaju gaji anseumnida",
+            "traduccion": "Si estuviera cerca quizá, pero así de lejos no voy seguido.",
+            "nota": "Se repite la condición: primero la aceptable y luego la real.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "작은 물건이면 몰라도 이만큼 큰 물건은 들고 갈 수 없습니다.",
+            "opciones": [
+              "Si fuera un objeto pequeño quizá, pero uno tan grande no se puede llevar.",
+              "El objeto grande es fácil de llevar.",
+              "Todos los objetos pequeños se venden."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "Sustantivo + (이)면 몰라도."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "디자인이 특별하면 몰라도 가격이 이렇게 높으면 팔리지 않습니다.",
+            "romanizacion": "dijaini teukbyeolhamyeon mollado gagyeogi ireoke nopeumyeon palliji anseumnida",
+            "opciones": [
+              "Si el diseño fuera especial quizá, pero con un precio tan alto no se vende.",
+              "Se vende bien aunque sea caro.",
+              "El diseño no importa para vender."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "특별하다 + -면 몰라도: la condición aceptable abre la oración."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "품질",
+                "romanizacion": "pumjil",
+                "espanol": "calidad"
+              },
+              {
+                "id": "p2",
+                "coreano": "설명",
+                "romanizacion": "seolmyeong",
+                "espanol": "explicación"
+              },
+              {
+                "id": "p3",
+                "coreano": "디자인",
+                "romanizacion": "dijain",
+                "espanol": "diseño"
+              },
+              {
+                "id": "p4",
+                "coreano": "들고 가다",
+                "romanizacion": "deulgo gada",
+                "espanol": "llevar en la mano"
+              }
+            ],
+            "explicacion": "Vocabulario para evaluar un objeto antes de comprarlo."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "값이 아주 싸___ 몰라도 이 품질로는 사지 않습니다.",
+            "traduccion": "Si fuera muy barato quizá, pero con esta calidad no lo compro.",
+            "respuesta": "면",
+            "alternativas": ["면"],
+            "explicacion": "싸다 + -(으)면 몰라도."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Si lo probara uno mismo quizá, pero solo con la explicación no se puede saber.",
+            "coreano": "직접 써 보면 몰라도 설명만으로는 알 수 없습니다.",
+            "romanizacion": "jikjeop sseo bomyeon mollado seolmyeongmaneuroneun al su eopseumnida",
+            "pista": "쓰다 + -아 보면 몰라도.",
+            "explicacion": "La condición aceptable se marca con -면 몰라도."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Solo si: -(으)면 몰라도",
+            "reglaFormula": "verbo o adjetivo + -(으)면 몰라도 = solo si..., quizá; de lo contrario no",
+            "contexto": "Comparas dos objetos en una tienda y explicas por qué no compras uno.",
+            "palabras": ["가까우면", "몰라도", "이렇게", "멀면", "자주", "가지", "않습니다."],
+            "oracionCorrecta": "가까우면 몰라도 이렇게 멀면 자주 가지 않습니다.",
+            "explicacion": "La condición aceptable y la condición real se oponen en la misma oración."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "값이 아주 싸면 몰라 이 품질로는 사지 않습니다.",
+            "traduccion": "Si fuera muy barato quizá, pero con esta calidad no lo compro.",
+            "reglaNombre": "Solo si: -(으)면 몰라도",
+            "reglaFormula": "verbo o adjetivo + -(으)면 몰라도 = solo si..., quizá; de lo contrario no",
+            "correccion": "값이 아주 싸면 몰라도 이 품질로는 사지 않습니다.",
+            "explicacion": "La forma fija es -면 몰라도, con 도."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El objeto que solo compraría en un caso",
+            "texto": "지난달에 작은 전기난로를 사려고 가게에 갔습니다. 인터넷에서는 평가가 좋았습니다. 그러나 직접 만져 보니 생각보다 가벼웠습니다. 직원은 설명을 아주 자세히 해 주었습니다. 그래도 설명만으로는 알 수 없습니다. 직접 써 보면 몰라도 이 가벼운 무게로는 오래 쓰기 어려울 것 같았습니다. 값이 아주 싸면 몰라도 이 가격이면 다른 제품을 고르는 것이 좋습니다. 결국 저는 그 제품을 사지 않았습니다. 그리고 집에 있는 오래된 난로를 다시 꺼냈습니다. 새것이 항상 좋은 것은 아닙니다. 손에 익은 물건의 편리함도 큽니다. 물건을 고를 때는 광고보다 직접 써 본 경험이 중요합니다. 작은 물건이면 몰라도 오래 쓰는 물건은 천천히 결정해야 합니다.",
+            "traduccion": "El mes pasado fui a una tienda a comprar un pequeño calentador eléctrico. En internet las evaluaciones eran buenas. Sin embargo, al tocarlo me pareció más liviano de lo que pensaba. El empleado me dio una explicación muy detallada. Aun así, solo con la explicación no se puede saber. Si lo probara uno mismo quizá, pero con este peso liviano me pareció difícil que durara mucho. Si fuera muy barato quizá, pero con este precio conviene elegir otro producto. Al final no compré ese producto. Y volví a sacar el calentador viejo que tenía en casa. Lo nuevo no siempre es mejor. La comodidad de un objeto que ya conocemos también es grande. Al elegir un objeto importa más la experiencia de probarlo que la publicidad. Si fuera un objeto pequeño quizá, pero los objetos que se usan mucho tiempo hay que decidirlos despacio.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Por qué no compró el calentador?",
+                "opciones": [
+                  "Porque al tocarlo le pareció demasiado liviano",
+                  "Porque era muy caro",
+                  "Porque no había en la tienda"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 직접 만져 보니 생각보다 가벼웠습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hizo al final?",
+                "opciones": [
+                  "Volvió a usar su calentador viejo",
+                  "Compró otro modelo más caro",
+                  "Devolvió el producto"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 집에 있는 오래된 난로를 다시 꺼냈습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué recomienda el texto?",
+                "opciones": [
+                  "Probar los objetos antes de decidir",
+                  "Comprar siempre lo más barato",
+                  "Confiar solo en la publicidad"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 광고보다 직접 써 본 경험이 중요합니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "값이 아주 싸면 몰라도 이 품질로는 사지 않습니다.",
+            "romanizacion": "gapsi aju ssamyeon mollado i pumjilloneun saji anseumnida",
+            "traduccion": "Si fuera muy barato quizá, pero con esta calidad no lo compro."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "직접 써 보면 몰라도 설명만으로는 알 수 없습니다.",
+            "romanizacion": "jikjeop sseo bomyeon mollado seolmyeongmaneuroneun al su eopseumnida",
+            "traduccion": "Si lo probara uno mismo quizá, pero solo con la explicación no se puede saber."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Si el diseño fuera especial quizá, pero con un precio tan alto no se vende.",
+            "palabras": [
+              "디자인이",
+              "특별하면",
+              "몰라도",
+              "가격이",
+              "이렇게",
+              "높으면",
+              "팔리지",
+              "않습니다."
+            ],
+            "oracionCorrecta": "디자인이 특별하면 몰라도 가격이 이렇게 높으면 팔리지 않습니다.",
+            "explicacion": "La condición aceptable y el rechazo se encadenan con -면."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba -(으)면 몰라도 y recicla el momento aproximado de la unidad.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 해가 질 무렵 시장에 도착했습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Llegué al mercado alrededor del atardecer.",
+                  "Llegué antes del amanecer.",
+                  "No llegué al mercado."
+                ],
+                "respuesta": "Llegué al mercado alrededor del atardecer.",
+                "explicacion": "Reciclaje: -(으)ㄹ 무렵."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 값이 아주 싸___ 몰라도 이 품질로는 사지 않습니다.",
+                "tipo": "escribir",
+                "respuesta": "면",
+                "explicacion": "싸다 + -(으)면 몰라도."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Si estuviera cerca quizá, pero así de lejos no voy seguido en coreano.",
+                "tipo": "escribir",
+                "respuesta": "가까우면 몰라도 이렇게 멀면 자주 가지 않습니다.",
+                "explicacion": "La condición aceptable se marca con -면 몰라도."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "작은 물건이면 몰라도 이만큼 큰 물건은 들고 갈 수 없습니다.",
+                  "작은 물건면 몰라도 이만큼 큰 물건은 들고 갈 수 없습니다.",
+                  "작은 물건이면 몰라 이만큼 큰 물건은 들고 갈 수 없습니다."
+                ],
+                "respuesta": "작은 물건이면 몰라도 이만큼 큰 물건은 들고 갈 수 없습니다.",
+                "explicacion": "Sustantivo con 받침 + 이면 몰라도."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa calidad?",
+                "tipo": "elegir",
+                "opciones": ["품질", "설명", "디자인"],
+                "respuesta": "품질",
+                "explicacion": "품질 es calidad; 설명 es explicación."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "objetos-practicos-prueba",
       "titulo": "Prueba de la unidad: Objetos prácticos",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -646,6 +950,18 @@
                 "opciones": ["장마", "진로", "무렵"],
                 "respuesta": "장마",
                 "explicacion": "장마 es la temporada de lluvias; 진로 es rumbo profesional."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 값이 아주 싸면 몰라도 이 품질로는 사지 않습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si fuera muy barato quizá, pero con esta calidad no lo compro.",
+                  "Compro siempre lo más barato.",
+                  "La calidad es lo único que importa."
+                ],
+                "respuesta": "Si fuera muy barato quizá, pero con esta calidad no lo compro.",
+                "explicacion": "-(으)면 몰라도 acepta solo esa condición y rechaza el resto."
               }
             ]
           }

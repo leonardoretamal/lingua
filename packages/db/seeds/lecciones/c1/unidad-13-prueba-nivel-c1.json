@@ -82,6 +82,25 @@
                 "tipo": "escribir",
                 "respuesta": "만큼",
                 "explicacion": "El hecho cumplido se cierra con -(으)ㄴ 만큼."
+              },
+              {
+                "id": "u1c",
+                "enunciado": "Completa: 아이들은 영상을 보고 따라 하___ 합니다.",
+                "tipo": "escribir",
+                "respuesta": "기까지",
+                "explicacion": "El extremo se marca con -기까지 하다."
+              },
+              {
+                "id": "u3c",
+                "enunciado": "¿Qué significa 공사가 계속되는 가운데 주민들은 이사를 고민합니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mientras continúan las obras, los vecinos piensan en mudarse.",
+                  "Las obras terminaron y los vecinos se quedaron.",
+                  "Los vecinos no saben que hay obras."
+                ],
+                "respuesta": "Mientras continúan las obras, los vecinos piensan en mudarse.",
+                "explicacion": "Verbo + -는 가운데 describe la circunstancia del hecho principal."
               }
             ]
           }
@@ -168,6 +187,13 @@
                 ],
                 "respuesta": "De niño solía jugar en este callejón.",
                 "explicacion": "-곤 하다 describe un hábito repetido en el pasado."
+              },
+              {
+                "id": "u4c",
+                "enunciado": "Completa: 그 시장은 값이 싸___ 유명합니다.",
+                "tipo": "escribir",
+                "respuesta": "기로",
+                "explicacion": "El rasgo que da fama se marca con -기로 유명하다."
               }
             ]
           }
@@ -254,6 +280,18 @@
                 ],
                 "respuesta": "그 말을 계속 쓰다가는 오해를 받을 수 있습니다.",
                 "explicacion": "La forma fija de la advertencia es -다가는."
+              },
+              {
+                "id": "u9c",
+                "enunciado": "¿Qué significa 직접 써 보면 몰라도 설명만으로는 알 수 없습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si lo probara uno mismo quizá, pero solo con la explicación no se puede saber.",
+                  "La explicación basta para saberlo.",
+                  "No hace falta probar nada."
+                ],
+                "respuesta": "Si lo probara uno mismo quizá, pero solo con la explicación no se puede saber.",
+                "explicacion": "-(으)면 몰라도 acepta solo esa condición y rechaza el resto."
               }
             ]
           }
@@ -321,13 +359,6 @@
                 "tipo": "escribir",
                 "respuesta": "으므로",
                 "explicacion": "Causa formal con -(으)므로."
-              },
-              {
-                "id": "u11c",
-                "enunciado": "Completa: 경제가 성장했___ 생활은 나아지지 않았습니다.",
-                "tipo": "escribir",
-                "respuesta": "는데도",
-                "explicacion": "El resultado contradice lo esperado: -는데도."
               },
               {
                 "id": "u12c",

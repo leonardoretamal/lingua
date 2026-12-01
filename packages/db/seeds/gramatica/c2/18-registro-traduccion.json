@@ -3,7 +3,7 @@
   "nombre": "Elección de registro al traducir",
   "cefrLevel": "C2",
   "formula": "elegir 한다체, 해요체 o 합니다체 según el texto y el destinatario",
-  "orden": 15,
+  "orden": 17,
   "ejemplos": [
     {
       "coreano": "본 안내문은 참고용입니다. (formal escrito)",

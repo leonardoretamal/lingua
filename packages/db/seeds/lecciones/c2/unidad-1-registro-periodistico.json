@@ -178,8 +178,8 @@
         {
           "tipo": "pronunciar",
           "payload": {
-            "coreano": "관계자는 논란을 일축하며 잠정적 결론이라고 말했다.",
-            "romanizacion": "gwangyejaneun nonnaneul ilchukhamyeo jamjeongjeok gyeollonirago malhaetda.",
+            "coreano": "관계자는 논란을 일축하고 잠정적 결론이라고 말했다.",
+            "romanizacion": "gwangyejaneun nonnaneul ilchukhago jamjeongjeok gyeollonirago malhaetda.",
             "traduccion": "Un responsable descartó la polémica y dijo que era una conclusión provisional."
           },
           "orden": 12
@@ -603,10 +603,289 @@
       ]
     },
     {
+      "slug": "c2-periodistico-3-antes-que-publicar",
+      "titulo": "Antes que publicar, verificar",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c2-preferencia-neuni",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "확인되지 않은 소문을 보도하느니 침묵하는 편이 낫다.",
+            "romanizacion": "hwagin doeji aneun somuneul bodohaneuni chimmukhaneun pyeoni natda.",
+            "traduccion": "Antes que publicar un rumor sin confirmar, es mejor guardar silencio.",
+            "nota": "-느니 presenta la opción que se descarta; la preferida va después.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "남의 말을 그대로 옮기느니 직접 확인하겠다.",
+            "romanizacion": "namui mareul geudaero omgineuni jikjeop hwaginhagetda.",
+            "traduccion": "Antes que repetir lo que dicen otros, lo verificaré yo mismo.",
+            "nota": "El verbo de -느니 no lleva tiempo verbal.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "빨리 보도하느니 정확하게 보도하는 편이 낫다.",
+            "romanizacion": "ppalli bodohaneuni jeonghwakhage bodohaneun pyeoni natda.",
+            "traduccion": "Antes que publicar rápido, es mejor publicar con exactitud.",
+            "nota": "En la prensa, la preferencia por descarte justifica una decisión editorial.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "추측으로 빈칸을 채우느니 빈칸을 남기겠다.",
+            "opciones": [
+              "Antes que rellenar el hueco con conjeturas, lo dejaré vacío.",
+              "Rellenaré el hueco con cualquier dato.",
+              "El hueco no existe."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-느니 rechaza la primera opción.",
+            "romanizacion": "chucheukeuro binkaneul chaeuneuni binkaneul namgigetda."
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "늦게 알리느니 정확하게 알리겠다.",
+            "opciones": [
+              "Antes que informar tarde, informaré con exactitud.",
+              "No informaré nunca.",
+              "Informaré sin comprobar."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "La opción preferida cierra la frase.",
+            "romanizacion": "neutge allineuni jeonghwakhage alligetda."
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "확인",
+                "romanizacion": "hwagin",
+                "espanol": "verificación"
+              },
+              {
+                "id": "p2",
+                "coreano": "소문",
+                "romanizacion": "somun",
+                "espanol": "rumor"
+              },
+              {
+                "id": "p3",
+                "coreano": "침묵",
+                "romanizacion": "chimmuk",
+                "espanol": "silencio"
+              },
+              {
+                "id": "p4",
+                "coreano": "편집국",
+                "romanizacion": "pyeonjipguk",
+                "espanol": "mesa de edición"
+              },
+              {
+                "id": "p5",
+                "coreano": "보도",
+                "romanizacion": "bodo",
+                "espanol": "reportaje"
+              }
+            ],
+            "explicacion": "Léxico de la verificación y de la decisión editorial."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "소문을 퍼뜨리___ 침묵하는 편이 낫다.",
+            "traduccion": "Antes que difundir un rumor, es mejor guardar silencio.",
+            "respuesta": "느니",
+            "explicacion": "El verbo 퍼뜨리다 toma -느니: 퍼뜨리느니.",
+            "alternativas": ["느니"]
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Antes que: -느니",
+            "reglaFormula": "verbo + -느니 + opción preferida (-는 편이 낫다, -겠다)",
+            "contexto": "Escribe: antes que repetir lo que dicen otros, lo verificaré yo mismo.",
+            "palabras": ["남의", "말을", "옮기느니", "직접", "확인하겠다"],
+            "oracionCorrecta": "남의 말을 옮기느니 직접 확인하겠다.",
+            "explicacion": "La opción descartada va primero, sin tiempo verbal."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "늦게 보도했느니 정확하게 보도하는 편이 낫다.",
+            "traduccion": "Antes que publicar tarde, es mejor publicar con exactitud.",
+            "reglaNombre": "Antes que: -느니",
+            "reglaFormula": "-느니, no -었느니",
+            "correccion": "늦게 보도하느니 정확하게 보도하는 편이 낫다.",
+            "explicacion": "El verbo de -느니 no se conjuga en pasado."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "Antes que rellenar el hueco con conjeturas, es mejor dejarlo vacío.",
+            "coreano": "추측으로 빈칸을 채우느니 빈칸을 남기는 편이 낫다.",
+            "romanizacion": "chucheukeuro binkaneul chaeuneuni binkaneul namgineun pyeoni natda.",
+            "pista": "채우다 + -느니.",
+            "explicacion": "La segunda parte repite la idea con -는 편이 낫다."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "확인되지 않은 소문을 보도하느니 침묵하는 편이 낫다.",
+            "romanizacion": "hwagin doeji aneun somuneul bodohaneuni chimmukhaneun pyeoni natda.",
+            "traduccion": "Antes que publicar un rumor sin confirmar, es mejor guardar silencio."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "정확하지 않은 보도는 독자를 속이는 일이다.",
+            "romanizacion": "jeonghwakhaji aneun bodoneun dokjareul sogineun irida.",
+            "traduccion": "Una cobertura inexacta es engañar al lector."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "lectura",
+          "payload": {
+            "titulo": "La nota que no salió",
+            "texto": "편집국 회의에서 한 기자가 속보를 제안했다. 목격자의 말만 있는 사안이었지만, 다른 매체가 먼저 보도할 것 같았다. 편집장은 잠시 화면을 보다가 물었다. \"확인된 내용이 어디까지입니까?\"\n\n기자는 목격자 한 명의 진술만 있다고 답했다. 편집장은 고개를 저었다. 빨리 보도하느니 정확하게 보도하는 편이 낫다는 판단이었다. 속보를 놓치면 조회 수는 줄겠지만, 틀린 기사를 내면 신뢰를 잃는다. 신뢰는 한 번 잃으면 되찾기 어렵다.\n\n기자는 전화를 걸어 추가 취재를 시작했다. 두 시간 뒤, 그는 사실이 처음 들은 것과 다르다는 것을 알게 되었다. 목격자는 다른 사건을 보고 있었다. 만약 그대로 보도했다면, 편집국은 하루 만에 정정 기사를 내야 했을 것이다.\n\n다음 날, 매체는 다른 각도에서 기사를 냈다. 속보는 아니었지만, 확인된 내용만 담았다. 독자들은 댓글로 신뢰를 표시했다. 늦은 보도가 늘 나쁜 것은 아니다. 확인이 빠진 보도는 늘 위험하다.",
+            "traduccion": "En la reunión de la mesa de edición, un periodista propuso una noticia de última hora. El asunto solo tenía la palabra de un testigo, pero parecía que otro medio lo publicaría primero. El editor miró la pantalla un momento y preguntó: \"¿Hasta dónde llega lo confirmado?\".\n\nEl periodista respondió que solo tenía el testimonio de un testigo. El editor negó con la cabeza. Su criterio era que, antes que publicar rápido, es mejor publicar con exactitud. Si se pierde la primicia bajan las visitas, pero una nota equivocada hace perder la confianza. La confianza, una vez perdida, es difícil de recuperar.\n\nEl periodista llamó y empezó a reportear más. Dos horas después descubrió que el hecho era distinto de lo que había oído. El testigo había visto otro incidente. Si lo hubiera publicado tal cual, la mesa de edición habría tenido que emitir una corrección al día siguiente.\n\nAl día siguiente, el medio publicó la nota desde otro ángulo. No era una primicia, pero solo contenía lo confirmado. Los lectores expresaron su confianza en los comentarios. Una publicación tardía no siempre es mala. Una cobertura sin verificación siempre es riesgosa.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué propuso el periodista en la reunión?",
+                "opciones": [
+                  "Una noticia de última hora",
+                  "Cerrar la sección de economía",
+                  "Cambiar al editor"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto abre con 속보를 제안했다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué el editor prefirió esperar?",
+                "opciones": [
+                  "Porque prefería publicar con exactitud",
+                  "Porque no le interesaba el tema",
+                  "Porque no había testigos"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 빨리 보도하느니 정확하게 보도하는 편이 낫다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué descubrió el periodista dos horas después?",
+                "opciones": [
+                  "Que el testigo había visto otro incidente",
+                  "Que la noticia era falsa por completo",
+                  "Que no existía ningún testigo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 목격자는 다른 사건을 보고 있었다."
+              }
+            ]
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Repasa -느니 y el léxico de la verificación.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 보도하느니?",
+                "tipo": "elegir",
+                "opciones": ["Antes que publicar", "Después de publicar", "Sin publicar"],
+                "respuesta": "Antes que publicar",
+                "explicacion": "-느니 descarta la primera opción."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 소문을 퍼뜨리___ 침묵하는 편이 낫다.",
+                "tipo": "escribir",
+                "respuesta": "느니",
+                "explicacion": "El verbo de -느니 va en forma base."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué palabra significa rumor?",
+                "tipo": "elegir",
+                "opciones": ["소문", "보도", "침묵"],
+                "respuesta": "소문",
+                "explicacion": "소문 es el rumor que todavía no se confirma."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Antes que difundir un rumor, es mejor guardar silencio.",
+                "tipo": "escribir",
+                "respuesta": "소문을 퍼뜨리느니 침묵하는 편이 낫다.",
+                "explicacion": "La segunda parte cierra con -는 편이 낫다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué forma verbal lleva -느니?",
+                "tipo": "elegir",
+                "opciones": ["Un verbo sin tiempo", "Un sustantivo", "Un adverbio"],
+                "respuesta": "Un verbo sin tiempo",
+                "explicacion": "No se dice -었느니: el verbo queda en forma base."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Antes que informar tarde, es mejor informar con exactitud.",
+                "tipo": "escribir",
+                "respuesta": "늦게 알리느니 정확하게 알리는 편이 낫다.",
+                "explicacion": "Se descarta lo primero y se prefiere lo segundo."
+              }
+            ]
+          },
+          "orden": 14
+        }
+      ]
+    },
+    {
       "slug": "registro-periodistico-prueba",
       "titulo": "Prueba de la unidad: Registro periodístico",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,
@@ -692,6 +971,14 @@
                 ],
                 "respuesta": "La opinión pública sigue fría",
                 "explicacion": "Recicla 여론 de la lección anterior."
+              },
+              {
+                "id": "q8",
+                "enunciado": "¿Qué significa 보도하느니?",
+                "tipo": "elegir",
+                "opciones": ["Antes que publicar", "Después de publicar", "Sin publicar"],
+                "respuesta": "Antes que publicar",
+                "explicacion": "-느니 descarta la primera opción."
               }
             ]
           }
