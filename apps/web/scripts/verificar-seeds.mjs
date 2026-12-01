@@ -1,6 +1,6 @@
-// Integridad de los seeds de A0, A1, A2, B1 y B2 sin dependencias nuevas:
-// cursos, gramática y lecciones cruzan entre sí (unidades, reglas y slugs).
-// Se ejecuta con la eliminación de tipos de Node:
+// Integridad de los seeds de A0 a C2 sin dependencias nuevas: cursos, gramática
+// y lecciones cruzan entre sí (unidades, reglas, slugs, órdenes y pruebas de
+// nivel). Se ejecuta con la eliminación de tipos de Node:
 //
 //   pnpm --filter @lingua/web test:seeds
 
@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const SEMILLAS = join(RAIZ, 'packages', 'db', 'seeds')
+
+const NIVELES = ['a0', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2']
 
 const TIPOS_LECCION = new Set([
   'estandar',
@@ -40,6 +42,10 @@ const TIPOS_EJERCICIO = new Set([
   'true-false',
 ])
 
+// El alfabeto se enseña en /alfabeto y no dentro de una lección del curso, así
+// que esa regla queda sin lección a propósito y no cuenta como huérfana.
+const REGLAS_FUERA_DEL_CURSO = new Map([['a0', new Set(['sistema-hangul'])]])
+
 let fallos = 0
 
 function comprobar(condicion, mensaje) {
@@ -55,7 +61,18 @@ function leerJson(ruta) {
   return JSON.parse(readFileSync(ruta, 'utf8'))
 }
 
-for (const nivel of ['a0', 'a1', 'a2', 'b1', 'b2']) {
+// Ítems evaluables: cada pregunta de un test o de una lectura cuenta uno y cada
+// ejercicio de producción cuenta uno. Contar solo ejercicios no mide cuánto se
+// evalúa en una prueba de nivel.
+function itemsEvaluables(leccion) {
+  return leccion.ejercicios.reduce((total, ejercicio) => {
+    const preguntas = ejercicio.payload?.preguntas
+
+    return total + (Array.isArray(preguntas) ? preguntas.length : 1)
+  }, 0)
+}
+
+for (const nivel of NIVELES) {
   const esperado = nivel.toUpperCase()
   const curso = leerJson(join(SEMILLAS, 'cursos', `coreano-${nivel}.json`))
   const etiqueta = `curso coreano-${nivel}`
@@ -112,13 +129,16 @@ for (const nivel of ['a0', 'a1', 'a2', 'b1', 'b2']) {
   comprobar(reglas.size > 0, `gramática ${nivel}: hay reglas sembradas`)
 
   const slugs = new Set()
+  const reglasEnlazadas = new Set()
+  const leccionesDelNivel = []
+  const ordenesPorUnidad = new Map()
   let total = 0
-  let pruebas = 0
 
   for (const archivo of readdirSync(join(SEMILLAS, 'lecciones', nivel)).filter((nombre) =>
     nombre.endsWith('.json'),
   )) {
     const contenido = leerJson(join(SEMILLAS, 'lecciones', nivel, archivo))
+    const ordenesDeLaUnidad = ordenesPorUnidad.get(contenido.unidadSlug) ?? []
 
     comprobar(
       contenido.cursoSlug === curso.slug,
@@ -142,11 +162,11 @@ for (const nivel of ['a0', 'a1', 'a2', 'b1', 'b2']) {
         `lección ${leccion.slug}: dificultad entre 1 y 5`,
       )
 
-      if (leccion.tipo === 'prueba-nivel') {
-        pruebas += 1
-      }
+      leccionesDelNivel.push({ archivo, unidadSlug: contenido.unidadSlug, leccion })
+      ordenesDeLaUnidad.push(leccion.orden)
 
       if (leccion.reglaSlug && leccion.tipo !== 'chat' && leccion.tipo !== 'llamada') {
+        reglasEnlazadas.add(leccion.reglaSlug)
         comprobar(
           reglas.has(leccion.reglaSlug),
           `lección ${leccion.slug}: la regla ${leccion.reglaSlug} existe`,
@@ -171,10 +191,73 @@ for (const nivel of ['a0', 'a1', 'a2', 'b1', 'b2']) {
         }
       }
     }
+
+    ordenesPorUnidad.set(contenido.unidadSlug, ordenesDeLaUnidad)
   }
 
   comprobar(total > 0, `lecciones ${nivel}: hay lecciones sembradas`)
-  comprobar(pruebas === 1, `lecciones ${nivel}: hay una prueba de nivel`)
+
+  const huerfanas = [...reglas.keys()].filter(
+    (slug) => !reglasEnlazadas.has(slug) && !REGLAS_FUERA_DEL_CURSO.get(nivel)?.has(slug),
+  )
+
+  for (const slug of huerfanas) {
+    console.log(`       regla sin lección: ${slug}`)
+  }
+
+  comprobar(
+    huerfanas.length === 0,
+    `gramática ${nivel}: cada regla tiene una lección que la enlaza (${reglas.size} reglas)`,
+  )
+
+  const unidadesSinLecciones = [...unidades.keys()].filter((slug) => !ordenesPorUnidad.has(slug))
+
+  for (const slug of unidadesSinLecciones) {
+    console.log(`       unidad sin lecciones: ${slug}`)
+  }
+
+  comprobar(unidadesSinLecciones.length === 0, `${etiqueta}: cada unidad declarada tiene lecciones`)
+
+  const unidadesNoContiguas = []
+
+  for (const [slug, valores] of ordenesPorUnidad) {
+    const ordenados = [...valores].sort((a, b) => a - b)
+    const esperados = ordenados.map((_, indice) => indice + 1)
+
+    if (JSON.stringify(ordenados) !== JSON.stringify(esperados)) {
+      unidadesNoContiguas.push(`${slug} (${ordenados.join(', ')})`)
+    }
+  }
+
+  for (const caso of unidadesNoContiguas) {
+    console.log(`       orden de lecciones no contiguo: ${caso}`)
+  }
+
+  comprobar(
+    unidadesNoContiguas.length === 0,
+    `lecciones ${nivel}: el orden de una unidad es 1..N aunque reparta sus lecciones en varios archivos`,
+  )
+
+  const pruebas = leccionesDelNivel.filter(({ leccion }) => leccion.tipo === 'prueba-nivel')
+
+  comprobar(pruebas.length === 1, `lecciones ${nivel}: hay una prueba de nivel`)
+
+  if (pruebas.length === 1) {
+    const prueba = pruebas[0].leccion
+    const items = itemsEvaluables(prueba)
+    const unidadDeLaPrueba = unidades.get(pruebas[0].unidadSlug)
+
+    comprobar(
+      prueba.ejercicios.length >= 3,
+      `prueba de nivel ${nivel}: trae al menos tres ejercicios (tiene ${prueba.ejercicios.length})`,
+    )
+    comprobar(items >= 10, `prueba de nivel ${nivel}: evalúa al menos diez ítems (tiene ${items})`)
+    comprobar(
+      unidadDeLaPrueba?.orden === ordenMaximo,
+      `prueba de nivel ${nivel}: vive en la última unidad del curso (${pruebas[0].unidadSlug})`,
+    )
+  }
+
   console.log(`OK    nivel ${esperado}: ${total} lecciones y ${reglas.size} reglas cruzadas`)
 }
 
