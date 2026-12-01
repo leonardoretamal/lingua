@@ -17,7 +17,7 @@
     {
       "slug": "gustos-y-aficiones",
       "titulo": "Unidad 2: Gustos y aficiones",
-      "descripcion": "Expresar lo que te gusta hacer y las cosas que eliges, en la línea de Sejong 3A.",
+      "descripcion": "Preparar algo de antemano y matizar lo que te gusta, en la línea de Sejong 3A.",
       "cefrLevel": "B1",
       "topikLevel": 3,
       "orden": 2
@@ -25,7 +25,7 @@
     {
       "slug": "celebraciones",
       "titulo": "Unidad 3: Celebraciones",
-      "descripcion": "Felicitar, dar razones y agradecer, en la línea de Sejong 3A.",
+      "descripcion": "Contar lo que viviste en una celebración y recomendar regalos, en la línea de Sejong 3A.",
       "cefrLevel": "B1",
       "topikLevel": 3,
       "orden": 3
@@ -33,7 +33,7 @@
     {
       "slug": "tareas-de-casa",
       "titulo": "Unidad 4: Tareas de casa",
-      "descripcion": "Hablar de lo que estás haciendo, de lo que cuesta y de lo que hay que hacer, en la línea de Sejong 3A.",
+      "descripcion": "Hablar del propósito de las tareas de casa y de lo que cuesta hacerlas, en la línea de Sejong 3A.",
       "cefrLevel": "B1",
       "topikLevel": 3,
       "orden": 4
@@ -41,7 +41,7 @@
     {
       "slug": "planes-de-vacaciones",
       "titulo": "Unidad 5: Planes de vacaciones",
-      "descripcion": "Hablar de la duración y de lo que decides hacer, en la línea de Sejong 3A.",
+      "descripcion": "Aprovechar una ocasión y hablar de los planes que cambian, en la línea de Sejong 3A y 3B.",
       "cefrLevel": "B1",
       "topikLevel": 3,
       "orden": 5
@@ -73,7 +73,7 @@
     {
       "slug": "habitos-y-salud",
       "titulo": "Unidad 9: Hábitos y salud",
-      "descripcion": "Hablar de la frecuencia y de lo que haces antes de algo, en la línea de Sejong 3A.",
+      "descripcion": "Expresar el propósito y el grado de una acción, y hablar de intenciones todavía sin decidir, en la línea de Sejong 3A.",
       "cefrLevel": "B1",
       "topikLevel": 3,
       "orden": 9
@@ -81,7 +81,7 @@
     {
       "slug": "objetos-y-clima",
       "titulo": "Unidad 10: Objetos y clima",
-      "descripcion": "Describir objetos y estados, y hablar de planes y cambios del clima, en la línea de Sejong 3A.",
+      "descripcion": "Describir objetos y estados, condicionar un plan y hablar de los cambios del clima, en la línea de Sejong 3A.",
       "cefrLevel": "B1",
       "topikLevel": 3,
       "orden": 10
@@ -97,7 +97,7 @@
     {
       "slug": "favores-y-situaciones",
       "titulo": "Unidad 12: Favores y situaciones",
-      "descripcion": "Pedir favores y explicar la situación con naturalidad, en la línea de Sejong 3B.",
+      "descripcion": "Pedir favores, encargarte de algo y contar lo que dijo otra persona, en la línea de Sejong 3B.",
       "cefrLevel": "B1",
       "topikLevel": 3,
       "orden": 12

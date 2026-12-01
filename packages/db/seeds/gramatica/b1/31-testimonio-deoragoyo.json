@@ -1,0 +1,56 @@
+{
+  "slug": "b1-testimonio-deoragoyo",
+  "nombre": "Testimonio: -더라고요",
+  "cefrLevel": "B1",
+  "formula": "verbo o adjetivo + -더라고요 = resulta que..., vi que... (algo que experimenté)",
+  "orden": 31,
+  "ejemplos": [
+    {
+      "coreano": "친구 생일 파티에 사람이 많더라고요.",
+      "romanizacion": "chingu saengil patie sarami mandeoragoyo",
+      "traduccion": "En la fiesta de cumpleaños de mi amigo había mucha gente."
+    },
+    {
+      "coreano": "케이크가 생각보다 맛있더라고요.",
+      "romanizacion": "keikeuga saenggakboda masitdeoragoyo",
+      "traduccion": "El pastel estaba más rico de lo que pensaba."
+    },
+    {
+      "coreano": "선물을 받고 친구가 아주 기뻐하더라고요.",
+      "romanizacion": "seonmureul batgo chinguga aju gippeohadeoragoyo",
+      "traduccion": "Al recibir el regalo, mi amigo se alegró mucho."
+    },
+    {
+      "coreano": "축하 노래를 같이 부르니까 아주 재미있더라고요.",
+      "romanizacion": "chukha noraereul gachi bureunikka aju jaemiitdeoragoyo",
+      "traduccion": "Como cantamos juntos la canción de felicitación, fue muy divertido."
+    }
+  ],
+  "excepciones": [
+    "No se usa con uno mismo como sujeto: 저는 가더라고요 no se dice.",
+    "Con adjetivos no lleva 은 ni 는: 많더라고요, 맛있더라고요.",
+    "Ya marca lo que el hablante vivió en el pasado, así que no hace falta añadir 았 ni 었: 가더라고요 basta.",
+    "En el habla informal se acorta a -더라."
+  ],
+  "comparacionEs": "Equivale a resulta que... o vi que..., cuando cuentas algo que viviste y te sorprendió. El español no tiene una forma fija y usa verbos como ver, notar o resultar.",
+  "comparacionEn": "It reports something the speaker directly experienced, often with surprise: I saw that..., it turned out that....",
+  "comparacionZh": "El chino usa 我发现 (wǒ fāxiàn) o 原来 (yuánlái). El coreano añade -더라고요 al verbo o adjetivo para marcar la experiencia directa.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "시장에 갔는데 물건이 아주 싸더라고요.",
+      "romanizacion": "sijange gasseonneunde mulgeoni aju ssadeoragoyo",
+      "traduccion": "Fui al mercado y resulta que las cosas eran muy baratas."
+    },
+    {
+      "coreano": "그 식당은 사람이 많더라고요.",
+      "romanizacion": "geu sikdangeun sarami mandeoragoyo",
+      "traduccion": "Ese restaurante tenía mucha gente."
+    },
+    {
+      "coreano": "어제는 날씨가 춥더라고요.",
+      "romanizacion": "eojeneun nalssiga chupdeoragoyo",
+      "traduccion": "Ayer hacía frío."
+    }
+  ],
+  "etimologia": "-더- marca lo que el hablante observó en el pasado y -고요 suaviza la frase al contarlo."
+}

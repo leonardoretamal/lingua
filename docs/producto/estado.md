@@ -5,7 +5,7 @@ Se extrajo de `AGENTS.md` el 01/11/2026 para que el índice quede liviano. Las r
 
 ## Estado actual
 
-Última actualización: 30/11/2026 (auditoría de B1 y B2).
+Última actualización: 30/11/2026 (cobertura de B1, pasiva y causativa en B2 y pruebas de seeds y config).
 
 - FASE 0 commiteada en 8f62495, FASE 1 en f4c5070, FASE 2 en 1f81e3a, FASE 3 en 2d38586, FASE 4 en fc9fc54, FASE 5 en 851faaf, FASE 6 en 21c9306, FASE 8 en 70dd67a, FASE 9 en 9ba7617 y FASE 10 en d27274e (FASE 7 con deploy hecho y verificación pendiente). El agente no ejecuta commit ni push de forma autónoma; al commitear cada fase, registrar el hash en esta sección. Los commits de FASE 8, 9 y 10 se hicieron con autorización explícita de la persona responsable, sin push, para acumular fases antes de gastar un deploy de Vercel.
 - FASE 1 incluye: proyecto Supabase conectado, esquema Drizzle completo (20 tablas, más ai_cache en FASE 4), migración 0000 aplicada, seed de banderas, Better Auth con pantallas de inicio de sesión y registro, middleware de rutas, Error Boundary global, withErrorHandler, Toast, DialogoConfirmacion y helper isFeatureEnabled.
@@ -60,16 +60,17 @@ Estado al 22/09/2026. Lo que falta para cerrar el MVP y las fases 8 a 11. Cada p
 - [x] Desactivar el razonamiento de Nemotron para que no supere los 8 s y no caiga siempre a Gemini (ejecutado el 21/09/2026 con `chat_template_kwargs.enable_thinking = false`).
 - [ ] Compartir el link del MVP y pedir feedback real (FASE 7).
 - [ ] Registro con verificación por correo pedido por la primera usuaria; está anotado en "Feedback de la usuaria" y queda fuera del alcance de las fases 8 a 11.
-- [ ] Reescribir las 11 lecciones de B1 que repiten contenido de A1 y A2, y archivar o reutilizar las 3 reglas huérfanas (`b1-futuro-gess`, `b1-suposicion-geot-gatda` y `b1-alternativa-geona`), con autorización de producto.
-- [ ] Enseñar los 11 temas restantes de Sejong 3A en B1: -도록, -더라고요, -(으)ㄹ 테니까, -려면, -려다가, -기 위해서, -는 중이다, -기는 하지만, 대신에, -아/어 두다 y -ㄹ까 하다.
-- [ ] Decidir si la pasiva y la causativa se mueven a B2 o se duplican como repaso; hoy viven en C1 y B2 no las enseña.
+- [x] Reescribir las 11 lecciones de B1 que repetían contenido de A1 y A2, retirar las reglas duplicadas y resolver las 3 reglas huérfanas: hecho el 30/11/2026 con 11 reglas nuevas de Sejong 3A y 3B; B1 queda con 26 reglas y ninguna huérfana.
+- [x] Enseñar los temas restantes de Sejong 3A en B1: hecho el 30/11/2026 con las reglas 29 a 39; `-는 중이다` y `-(으)ㄴ 지 되다` no se reenseñaron porque duplican A1 y A2.
+- [x] Mover la pasiva y la causativa a B2: hecho el 30/11/2026 con `b2-pasiva-doeada` y `b2-causativa-sikida` y su lección en las unidades 7 y 8, sin duplicarlas.
 - [ ] Regla de `-을 텐데`: es contenido de TOPIK 4, no existe en ningún nivel de Lingua y su uso se retiró de B2.
 - [ ] Unidad nueva de consumo o compras y otra de medio ambiente o sociedad en B2, temas de Sejong 4B y TOPIK 4.
+- [ ] Auditoría de C1 y C2 contra TOPIK 5 y 6 y Sejong 5A a 6B; C1 tiene 4 reglas huérfanas preexistentes (`c1-formal-neun-ba`, `c1-habito-gon-hada`, `c1-conector-myeo` y `c1-comparacion-mankeum`).
 - [ ] Lección de contadores de duración y frecuencia en B1 (시간, 번, 년 y 개월) y `그루` en la pestaña Números.
 - [ ] Ordinales y números por encima de 99 dentro del curso, no solo en la pestaña Números.
-- [ ] P2 de B1: 께서 sin regla, -든지 y compañía como vocabulario, dictado en la unidad 1 y adelantar -다고 해 de la unidad 12 a la 2.
-- [ ] P2 de B2: renumerar las reglas según el orden de enseñanza, convertir en repaso las reglas repetidas (-면서, -(으)ㄴ 지 y -는데), documentar -때마다, -았/었던 y -게 하다, revisar 삼십 분이나 y declarar la prueba de nivel como escrita o agregarle un ítem oral.
-- [ ] La prueba de nivel B1 muestrea 15 de 26 reglas; rotar la muestra por convocatoria o ampliarla cuando el contrato admita más preguntas.
+- [ ] Pendientes menores de B1: 께서 sin regla, -든지 y compañía como vocabulario, dictado en la unidad 1 y adelantar -다고 해 de la unidad 12 a la 2.
+- [ ] Pendientes menores de B2: renumerar las 29 reglas según el orden de enseñanza, convertir en repaso las reglas repetidas (-면서, -(으)ㄴ 지 y -는데), documentar -때마다, -았/었던 y -게 하다, revisar 삼십 분이나 y declarar la prueba de nivel como escrita o agregarle un ítem oral.
+- [ ] La prueba de nivel B1 evalúa las 11 reglas recientes y una lectura, pero no cubre las 26 reglas en una sola convocatoria; rotar la muestra o ampliarla cuando el contrato admita más preguntas.
 
 ## Feedback de la usuaria (MVP)
 
@@ -166,4 +167,15 @@ Formato de cada ronda:
 - [x] `/numeros` ampliada con los bloques de duraciones y frecuencia (`/numeros#duraciones`), fechas y días (`/numeros#fechas`) y números grandes (`/numeros#numeros-grandes`), más la corrección de la composición sino-coreana en `packages/config/src/numeros.ts` (일 de la unidad y enlace de consonantes).
 - [x] Pruebas nuevas: `numeros-sino`, `numeros-fechas`, `numeros-cantidades` y `contenido-b1-b2`, más las preguntas nuevas en las pruebas de unidad de B2 y en las de nivel de B1 y B2. `test:unitario` queda en 426 comprobaciones y `test:integracion` en 202, en verde.
 - [x] Cifras tras la corrida: B1 con 63 lecciones, 407 ejercicios y 29 reglas (3 huérfanas); B2 con 63 lecciones, 408 ejercicios y 27 reglas, sin huérfanas; A2 con 62 lecciones, 384 ejercicios y 25 reglas. `validar:contenido -- --nivel B1,B2` valida 74 archivos, 126 lecciones y 815 ejercicios.
-- [ ] Pendientes abiertos: reescritura de las 11 lecciones duplicadas de B1, pasiva y causativa en B2, regla de `-을 텐데`, unidades de consumo y de sociedad, contadores de duración en B1 y los P2 de ambos niveles.
+- [ ] Pendientes abiertos: reescritura de las 11 lecciones duplicadas de B1, pasiva y causativa en B2, regla de `-을 텐데`, unidades de consumo y de sociedad, contadores de duración en B1 y los P2 de ambos niveles. Los dos primeros se cerraron en la ronda siguiente.
+
+### 30/11/2026 - Cobertura de B1, pasiva y causativa en B2 y pruebas de seeds y config
+
+- [x] B1: se reescribieron 11 lecciones estándar de las unidades 2, 3, 4, 5, 9, 10 y 12 con 11 reglas propias de Sejong 3A y 3B: `-아/어 두다`, `-기는 하지만`, `-더라고요`, `-라고 추천하다`, `-기 위해서`, `-는 김에`, `-려다가`, `-도록`, `-(으)ㄹ까 하다`, `-(으)려면` y `-(으)ㄹ 테니까`, con sus archivos 29 a 39 en `gramatica/b1`.
+- [x] Se retiraron 11 reglas que duplicaban A1 o A2 y las 3 huérfanas; B1 queda con 63 lecciones, 407 ejercicios y 26 reglas sin huérfanas. Las pruebas de unidad, el chat, la llamada y la prueba de nivel se ajustaron al contenido nuevo.
+- [x] B2: la pasiva y la causativa se movieron desde C1 como `b2-pasiva-doeada` (orden 27) y `b2-causativa-sikida` (orden 28), con lección nueva en las unidades 7 y 8 y preguntas en la prueba de nivel. B2 queda con 65 lecciones, 439 ejercicios y 29 reglas sin huérfanas.
+- [x] C1: `c1-cultura-2-pasiva` se reemplazó por `c1-cultura-2-informe-restauracion`, que practica registro formal, y se ajustaron la prueba de nivel y la de la unidad 12. C1 queda con 61 lecciones, 402 ejercicios y 27 reglas, con 4 huérfanas preexistentes que se abordan en su auditoría.
+- [x] `test:seeds` cubre ahora A0, A1, A2, B1 y B2, y `packages/config` estrenó 56 casos propios para la composición de números con script `test`.
+- [x] Verificación real: `validar:contenido` valida 7 niveles, 229 archivos, 408 lecciones y 2.662 ejercicios; `test:seeds` pasa con 1.987 comprobaciones, `test:unitario` con 428, `test:integracion` con 200, `test:niveles` con 13 y `@lingua/config` con 56.
+- [x] El seed idempotente se ejecutó para B1, B2 y C1 y las reglas retiradas y la lección de C1 se marcaron con `deleted_at` en la base compartida, sin borrar filas.
+- [ ] Pendientes: regla de `-을 텐데`, unidades de consumo y de sociedad y medio ambiente, auditoría de C1 y C2 con sus 4 huérfanas, contadores de duración en B1, `그루`, ordinales y los pendientes menores de B1 y B2.

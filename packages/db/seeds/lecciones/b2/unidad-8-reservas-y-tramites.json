@@ -648,10 +648,321 @@
       ]
     },
     {
+      "slug": "b2-reservas-3-hacer-que-otro",
+      "titulo": "Hacer que otro lo resuelva",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-causativa-sikida",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "수리 기사님에게 보일러를 고치게 했어요.",
+            "romanizacion": "suri gisanimege boilleoreul gochige haesseoyo",
+            "traduccion": "Hice que el técnico reparara la caldera.",
+            "nota": "-게 하다 marca que el sujeto hace actuar a otra persona. Quien actúa puede llevar 에게 o 을/를.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "직원에게 예약을 다시 확인하게 했어요.",
+            "romanizacion": "jigwonege yeyageul dasi hwaginhage haesseoyo",
+            "traduccion": "Hice que el empleado confirmara la reserva otra vez.",
+            "nota": "La acción causada se conjuga antes de -게 하다: 확인하다 → 확인하게 하다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "아이에게 접수증을 직접 받게 했어요.",
+            "romanizacion": "aiege jeopsujeungeul jikjeop batge haesseoyo",
+            "traduccion": "Hice que el niño recibiera el comprobante él mismo.",
+            "nota": "받다 → 받게 하다. El niño es quien actúa, no quien causa.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "수리 기사님이 저를 밖에서 기다리게 했어요.",
+            "opciones": [
+              "El técnico me hizo esperar afuera.",
+              "Yo hice esperar al técnico afuera.",
+              "El técnico esperó conmigo adentro."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "El sujeto de -게 하다 es quien causa; 저를 es quien espera."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 회사는 작년에 서비스를 크게 발전시켰어요.",
+            "opciones": [
+              "Esa empresa desarrolló mucho el servicio el año pasado.",
+              "Esa empresa cerró el servicio el año pasado.",
+              "Los clientes desarrollaron el servicio."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-시키다 se une a 발전하다: 발전시키다."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "관리인에게 문을 고치게 했어요.",
+            "opciones": [
+              "Hice que el conserje arreglara la puerta.",
+              "El conserje me pidió arreglar la puerta.",
+              "La puerta se arregló sola."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "관리인 es el conserje; 고치게 했어요, hice arreglar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "기사",
+                "romanizacion": "gisa",
+                "espanol": "técnico"
+              },
+              {
+                "id": "p2",
+                "coreano": "예약금",
+                "romanizacion": "yeyakgeum",
+                "espanol": "depósito de reserva"
+              },
+              {
+                "id": "p3",
+                "coreano": "확인하다",
+                "romanizacion": "hwagin-hada",
+                "espanol": "confirmar"
+              },
+              {
+                "id": "p4",
+                "coreano": "발전시키다",
+                "romanizacion": "baljeonsikida",
+                "espanol": "desarrollar"
+              }
+            ],
+            "explicacion": "Se reciclan los términos del encargo y la regla Hacer que otro haga: 사동."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "수리 기사님에게 보일러를 고치___ 했어요.",
+            "traduccion": "Hice que el técnico reparara la caldera.",
+            "respuesta": "게",
+            "alternativas": ["게"],
+            "explicacion": "고치다 + -게 하다."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Hice que el empleado confirmara la reserva otra vez.",
+            "palabras": ["직원에게", "예약을", "다시", "확인하게", "했어요"],
+            "oracionCorrecta": "직원에게 예약을 다시 확인하게 했어요.",
+            "explicacion": "La persona causada va con 에게 y la acción con -게 하다."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Hacer que otro haga: 사동",
+            "reglaFormula": "verbo + -게 하다 · -시키다 · -이/-히/-리/-기/-우 = hacer que otro haga",
+            "contexto": "Decir que hiciste que el técnico reparara la caldera",
+            "palabras": ["수리", "기사님에게", "보일러를", "고치게", "했어요"],
+            "oracionCorrecta": "수리 기사님에게 보일러를 고치게 했어요.",
+            "explicacion": "El causante lleva 에게 y la acción, -게 하다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "수리 기사님에게 보일러를 고치게 시켰어요.",
+            "traduccion": "Hice que el técnico reparara la caldera.",
+            "reglaNombre": "Hacer que otro haga: 사동",
+            "reglaFormula": "verbo + -게 하다 · -시키다 · -이/-히/-리/-기/-우 = hacer que otro haga",
+            "correccion": "수리 기사님에게 보일러를 고치게 했어요.",
+            "explicacion": "No se combinan -게 하다 y -시키다: basta una de las dos formas."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Hice que el niño recibiera el comprobante él mismo.",
+            "coreano": "아이에게 접수증을 직접 받게 했어요.",
+            "romanizacion": "aiege jeopsujeungeul jikjeop batge haesseoyo",
+            "pista": "받다 + -게 하다: 받게 했어요.",
+            "explicacion": "El niño es quien actúa; el sujeto de la frase es quien lo hace actuar."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "수리 기사님이 저를 밖에서 기다리게 했어요.",
+            "romanizacion": "suri gisanimi jeoreul bakkeseo gidarige haesseoyo",
+            "traduccion": "El técnico me hizo esperar afuera."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Una reparación con encargo",
+            "texto": "지난달에 세탁기를 고쳐야 했어요. 그래서 관리사무소에 수리를 신청했어요. 직원이 기사님에게 연락해서 방문 날짜를 정하게 했어요. 기사님이 오셨지만 필요한 부품이 없었어요. 그래서 저는 기사님에게 부품을 먼저 주문하게 했어요. 일주일 뒤에 기사님이 다시 왔어요. 이번에는 세탁기를 바로 고쳐 주셨어요. 저는 기사님에게 영수증을 꼭 달라고 했어요. 수리비는 생각보다 비쌌어요. 그래서 관리사무소에 다시 계산해 달라고 했어요. 직원이 회사에 연락해서 금액을 조정하게 했어요. 결국 수리비가 조금 내려갔어요. 이번 일로 다른 사람에게 부탁하는 방법을 배웠어요. 관리사무소는 앞으로 서비스를 더 발전시키려고 해요. 다음에는 부품을 먼저 확인하게 할 거예요.",
+            "traduccion": "El mes pasado tuve que reparar la lavadora. Así que solicité la reparación en la oficina de administración. El empleado contactó al técnico e hizo que fijara la fecha de la visita. El técnico vino, pero faltaba la pieza necesaria. Así que le hice pedir la pieza primero. Una semana después el técnico volvió. Esta vez arregló la lavadora enseguida. Le pedí al técnico que me diera el recibo sin falta. La reparación costó más de lo esperado. Por eso pedí a la oficina que volviera a calcular el monto. El empleado contactó a la empresa e hizo que ajustaran el importe. Al final la reparación bajó un poco. Con este asunto aprendí a pedir ayuda a otras personas. La oficina de administración quiere mejorar aún más el servicio en el futuro. La próxima vez haré que revisen primero la pieza.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué hizo el empleado de la administración?",
+                "opciones": [
+                  "Hizo que el técnico fijara la fecha de la visita",
+                  "Reparó la lavadora él mismo",
+                  "Canceló la reparación"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 방문 날짜를 정하게 했어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué no se reparó la primera vez?",
+                "opciones": [
+                  "Porque faltaba la pieza necesaria",
+                  "Porque la lavadora era nueva",
+                  "Porque el técnico llegó tarde"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 필요한 부품이 없었어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué logró al final con el costo?",
+                "opciones": [
+                  "Que ajustaran el importe",
+                  "Que subiera el precio",
+                  "Que no hubiera recibo"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 금액을 조정하게 했어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Hacer que otro haga: 사동 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 수리 기사님에게 보일러를 고치게 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hice que el técnico reparara la caldera.",
+                  "El técnico reparó la caldera sin ayuda.",
+                  "La caldera se reparó sola."
+                ],
+                "respuesta": "Hice que el técnico reparara la caldera.",
+                "explicacion": "-게 하다 indica que el sujeto hace actuar al técnico."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 보일러를 고치___ 했어요",
+                "tipo": "escribir",
+                "respuesta": "게",
+                "explicacion": "고치다 + -게 하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la oración correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "수리 기사님에게 보일러를 고치게 했어요.",
+                  "수리 기사님에게 보일러를 고치게 시켰어요.",
+                  "수리 기사님에게 보일러가 고치게 했어요."
+                ],
+                "respuesta": "수리 기사님에게 보일러를 고치게 했어요.",
+                "explicacion": "No se suman -게 하다 y -시키다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Hice que el empleado confirmara la reserva otra vez.",
+                "tipo": "escribir",
+                "respuesta": "직원에게 예약을 다시 확인하게 했어요.",
+                "explicacion": "확인하다 + -게 하다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 고객으로서 환불을 요구할 권리가 있어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Como cliente, tengo derecho a exigir un reembolso.",
+                  "Como cliente, no puedo pedir un reembolso.",
+                  "El cliente ya recibió el reembolso."
+                ],
+                "respuesta": "Como cliente, tengo derecho a exigir un reembolso.",
+                "explicacion": "Repaso de (으)로서: el rol desde el que se actúa."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué palabra significa técnico?",
+                "tipo": "elegir",
+                "opciones": ["기사", "접수증", "예약금"],
+                "respuesta": "기사",
+                "explicacion": "기사 es el técnico; 접수증, el comprobante."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "reservas-y-tramites-prueba",
       "titulo": "Prueba de la unidad: Reservas y trámites",
       "dificultad": 4,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,
@@ -736,15 +1047,15 @@
               },
               {
                 "id": "q7",
-                "enunciado": "Repaso de la regla anterior: ¿qué significa 아시다시피 주말에는 예약이 꼭 필요해요?",
+                "enunciado": "¿Qué significa 수리 기사님에게 보일러를 고치게 했어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como usted sabe, los fines de semana la reserva es imprescindible.",
-                  "No hace falta reservar los fines de semana.",
-                  "Usted no sabe si hace falta reservar."
+                  "Hice que el técnico reparara la caldera.",
+                  "El técnico reparó la caldera sin ayuda.",
+                  "La caldera se reparó sola."
                 ],
-                "respuesta": "Como usted sabe, los fines de semana la reserva es imprescindible.",
-                "explicacion": "Repaso de -다시피: conocimiento compartido."
+                "respuesta": "Hice que el técnico reparara la caldera.",
+                "explicacion": "-게 하다 indica que el sujeto hace actuar a otra persona."
               }
             ]
           }

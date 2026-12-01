@@ -10,17 +10,17 @@
       "tipo": "estandar",
       "intencion": "produccion",
       "duracionMinutos": 7,
-      "reglaSlug": "b1-causa-eunikka",
+      "reglaSlug": "b1-testimonio-deoragoyo",
       "ejercicios": [
         {
           "tipo": "presentacion",
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "내일은 친구 생일이니까 파티를 해요.",
-            "romanizacion": "naeireun chingu saengirinikka patireul haeyo",
-            "traduccion": "Mañana es el cumpleaños de un amigo, así que hacemos una fiesta.",
-            "nota": "이다 + -(으)니까 = 이니까. Recuerda: 제 취미는 사진 찍는 것이에요.",
+            "coreano": "친구 생일 파티에 사람이 많더라고요.",
+            "romanizacion": "chingu saengil patie sarami mandeoragoyo",
+            "traduccion": "En la fiesta de cumpleaños de mi amigo había mucha gente.",
+            "nota": "많다 + -더라고요: cuentas algo que viste.",
             "formalidad": "formal"
           }
         },
@@ -29,10 +29,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "비가 오니까 우산을 가져가세요.",
-            "romanizacion": "biga onikka usaneul gajigaseyo",
-            "traduccion": "Como llueve, lleve un paraguas.",
-            "nota": "오다 + -니까 = 오니까.",
+            "coreano": "케이크가 생각보다 맛있더라고요.",
+            "romanizacion": "keikeuga saenggakboda masitdeoragoyo",
+            "traduccion": "El pastel estaba más rico de lo que pensaba.",
+            "nota": "Con adjetivos no se añade 은: 맛있더라고요.",
             "formalidad": "formal"
           }
         },
@@ -41,10 +41,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "시간이 없으니까 택시를 타요.",
-            "romanizacion": "sigani eopseunikka taeksireul tayo",
-            "traduccion": "Como no hay tiempo, tomamos un taxi.",
-            "nota": "없다 + -으니까 = 없으니까.",
+            "coreano": "선물을 받고 친구가 아주 기뻐하더라고요.",
+            "romanizacion": "seonmureul batgo chinguga aju gippeohadeoragoyo",
+            "traduccion": "Al recibir el regalo, mi amigo se alegró mucho.",
+            "nota": "Cuenta la reacción que la persona observó en la fiesta.",
             "formalidad": "formal"
           }
         },
@@ -53,10 +53,10 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "축하하니까 기분이 좋아요.",
-            "romanizacion": "chukhahanikka gibuni joayo",
-            "traduccion": "Como me felicitan, me siento bien.",
-            "nota": "축하하다 + -니까 = 축하하니까.",
+            "coreano": "축하 노래를 같이 부르니까 아주 재미있더라고요.",
+            "romanizacion": "chukha noraereul gachi bureunikka aju jaemiitdeoragoyo",
+            "traduccion": "Como cantamos juntos la canción de felicitación, fue muy divertido.",
+            "nota": "Recuerda: 커피를 만들어 두었어요, de la unidad anterior.",
             "formalidad": "formal"
           }
         },
@@ -65,14 +65,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "비가 오니까 우산을 가져가세요.",
+            "coreano": "친구 생일 파티에 사람이 많더라고요.",
             "opciones": [
-              "Como llueve, lleve un paraguas.",
-              "Como hace sol, lleve gafas.",
-              "Como nieva, quédese en casa."
+              "En la fiesta de cumpleaños de mi amigo había mucha gente.",
+              "En la fiesta de cumpleaños de mi amigo habrá mucha gente.",
+              "Mi amigo no invitó a nadie a su fiesta."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "오니까 da la razón."
+            "explicacion": "-더라고요 cuenta lo que el hablante experimentó."
           }
         },
         {
@@ -80,14 +80,14 @@
           "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "시간이 없으니까 택시를 타요.",
+            "coreano": "케이크가 생각보다 맛있더라고요.",
             "opciones": [
-              "Como no hay tiempo, tomamos un taxi.",
-              "Como hay tiempo, caminamos.",
-              "Como no hay taxi, esperamos."
+              "El pastel estaba más rico de lo que pensaba.",
+              "El pastel estaba menos rico de lo que pensaba.",
+              "El pastel era muy caro."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "없으니까 = como no hay."
+            "explicacion": "맛있더라고요 = estaba rico, según lo que probé."
           }
         },
         {
@@ -104,24 +104,24 @@
               },
               {
                 "id": "p2",
-                "coreano": "축하하다",
-                "romanizacion": "chukhahada",
-                "espanol": "felicitar"
-              },
-              {
-                "id": "p3",
-                "coreano": "파티",
-                "romanizacion": "pati",
-                "espanol": "fiesta"
-              },
-              {
-                "id": "p4",
                 "coreano": "케이크",
                 "romanizacion": "keikeu",
                 "espanol": "pastel"
+              },
+              {
+                "id": "p3",
+                "coreano": "선물",
+                "romanizacion": "seonmul",
+                "espanol": "regalo"
+              },
+              {
+                "id": "p4",
+                "coreano": "파티",
+                "romanizacion": "pati",
+                "espanol": "fiesta"
               }
             ],
-            "explicacion": "Vocabulario para organizar una celebración."
+            "explicacion": "Vocabulario para contar una celebración."
           }
         },
         {
@@ -129,10 +129,10 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "시간이 ___ 택시를 타요.",
-            "traduccion": "Como no hay tiempo, tomamos un taxi.",
-            "respuesta": "없으니까",
-            "explicacion": "없다 + -으니까 = 없으니까."
+            "oracionConHueco": "케이크가 생각보다 맛있___.",
+            "traduccion": "El pastel estaba más rico de lo que pensaba.",
+            "respuesta": "더라고요",
+            "explicacion": "맛있다 + -더라고요."
           }
         },
         {
@@ -140,11 +140,11 @@
           "orden": 9,
           "formality": "formal",
           "payload": {
-            "espanol": "Como es su cumpleaños, le doy un regalo.",
-            "coreano": "친구 생일이니까 선물을 줘요.",
-            "romanizacion": "chingu saengirinikka seonmureul jwoyo",
-            "pista": "생일 + 이니까.",
-            "explicacion": "이다 + -(으)니까 = 이니까."
+            "espanol": "En la fiesta había mucha gente.",
+            "coreano": "파티에 사람이 많더라고요.",
+            "romanizacion": "patie sarami mandeoragoyo",
+            "pista": "많다 + -더라고요.",
+            "explicacion": "-더라고요 presenta lo que se vio."
           }
         },
         {
@@ -152,12 +152,12 @@
           "orden": 10,
           "formality": "formal",
           "payload": {
-            "reglaNombre": "Dar una razón: -(으)니까",
-            "reglaFormula": "verbo o adjetivo + -(으)니까 = porque, como (razón)",
-            "contexto": "Da una razón para celebrar.",
-            "palabras": ["내일은", "친구", "생일이니까", "파티를", "해요"],
-            "oracionCorrecta": "내일은 친구 생일이니까 파티를 해요",
-            "explicacion": "La razón va antes de -(으)니까."
+            "reglaNombre": "Testimonio: -더라고요",
+            "reglaFormula": "verbo o adjetivo + -더라고요 = resulta que..., vi que...",
+            "contexto": "Cuenta algo que viste en una fiesta.",
+            "palabras": ["친구", "생일", "파티에", "사람이", "많더라고요"],
+            "oracionCorrecta": "친구 생일 파티에 사람이 많더라고요",
+            "explicacion": "많다 + -더라고요."
           }
         },
         {
@@ -165,12 +165,12 @@
           "orden": 11,
           "formality": "formal",
           "payload": {
-            "oracionConError": "제 취미는 사진을 찍은 것이에요.",
-            "traduccion": "Mi pasatiempo es tomar fotos.",
-            "reglaNombre": "Convertir el verbo en sustantivo: -는 것",
-            "reglaFormula": "verbo + -는 것 = el hecho de hacer / lo que hago",
-            "correccion": "제 취미는 사진을 찍는 것이에요.",
-            "explicacion": "Para un hecho habitual se usa -는 것, no el modificador pasado -은."
+            "oracionConError": "등산은 좋기는 힘들어요.",
+            "traduccion": "El senderismo es bueno, pero es duro.",
+            "reglaNombre": "Concesión: -기는 하지만",
+            "reglaFormula": "verbo o adjetivo + -기는 하지만 = es cierto que..., pero...",
+            "correccion": "등산은 좋기는 하지만 힘들어요.",
+            "explicacion": "La concesión completa lleva 하지만."
           }
         },
         {
@@ -179,37 +179,29 @@
           "formality": "formal",
           "payload": {
             "titulo": "La fiesta de cumpleaños",
-            "texto": "오늘은 제 친구 소라의 생일이에요. 소라는 한국어를 배우는 것을 좋아하니까 우리는 한국 음식으로 파티를 하기로 했어요. 제가 김치와 불고기를 만들고 다른 친구는 케이크를 사 왔어요. 파티는 저녁 일곱 시에 시작해요. 소라가 오기 전에 우리는 방을 꾸며요. 시간이 없으니까 큰 장식은 하지 않아요. 그래서 사진을 많이 찍어서 벽에 붙여요. 소라는 깜짝 파티를 좋아하니까 문을 닫고 불을 껐어요. 소라가 문을 열면 우리는 같이 노래를 부를 거예요. 소라가 기뻐하면 우리도 기분이 좋을 거예요.",
-            "traduccion": "Hoy es el cumpleaños de mi amiga Sora. Como a Sora le gusta aprender coreano, decidimos hacer una fiesta con comida coreana. Yo preparo kimchi y bulgogi y otra amiga trajo un pastel. La fiesta empieza a las siete de la noche. Hasta que llegue Sora, decoramos la habitación. Como no hay tiempo, no hacemos decoraciones grandes. En cambio, sacamos muchas fotos y las pegamos en la pared. Como a Sora le gustan las fiestas sorpresa, cerramos la puerta y dejamos las luces apagadas. Cuando Sora abra la puerta, cantaremos juntos. Si Sora se alegra, nosotros también nos sentiremos bien.",
+            "texto": "지난주에 제 친구 소라의 생일 파티가 있었어요. 저는 케이크를 사서 파티에 갔어요. 파티에 사람이 아주 많더라고요. 소라는 새 옷을 입고 있었어요. 옷이 아주 예쁘더라고요. 우리는 같이 축하 노래를 불렀어요. 노래를 부르니까 소라가 아주 좋아하더라고요. 저는 그 모습이 참 좋더라고요. 파티가 끝난 후에 우리는 사진을 많이 찍었어요.",
+            "traduccion": "La semana pasada fue la fiesta de cumpleaños de mi amiga Sora. Compré un pastel y fui a la fiesta. En la fiesta había mucha gente. Sora llevaba ropa nueva. La ropa era muy bonita. Cantamos juntos la canción de felicitación. Como cantamos, a Sora le gustó mucho. Esa escena me gustó de verdad. Después de que terminó la fiesta, tomamos muchas fotos.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Por qué hacen una fiesta con comida coreana?",
-                "opciones": [
-                  "Porque a Sora le gusta aprender coreano",
-                  "Porque es el cumpleaños de la madre de Sora",
-                  "Porque hoy es un día festivo"
-                ],
+                "enunciado": "¿Cómo estaba la fiesta?",
+                "opciones": ["Con mucha gente", "Vacía", "En un restaurante"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 소라는 한국어를 배우는 것을 좋아하니까."
+                "explicacion": "Dice 파티에 사람이 아주 많더라고요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué hace la persona que habla?",
-                "opciones": ["Prepara kimchi y bulgogi", "Compra el pastel", "Canta una canción"],
+                "enunciado": "¿Cómo era la ropa de Sora?",
+                "opciones": ["Nueva y bonita", "Vieja y fea", "Negra y grande"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 제가 김치와 불고기를 만들고."
+                "explicacion": "Dice 새 옷을 입고 있었어요 y 옷이 아주 예쁘더라고요."
               },
               {
                 "id": "r3",
-                "enunciado": "¿Por qué no hacen decoraciones grandes?",
-                "opciones": [
-                  "Porque no hay tiempo",
-                  "Porque no tienen dinero",
-                  "Porque a Sora no le gustan"
-                ],
+                "enunciado": "¿Cómo reaccionó Sora cuando cantaron?",
+                "opciones": ["Le gustó mucho", "Se fue de la fiesta", "Apagó la música"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 시간이 없으니까 큰 장식은 하지 않아요."
+                "explicacion": "Dice 노래를 부르니까 소라가 아주 좋아하더라고요."
               }
             ]
           }
@@ -219,9 +211,9 @@
           "orden": 13,
           "formality": "formal",
           "payload": {
-            "coreano": "비가 오니까 우산을 가져가세요",
-            "romanizacion": "biga onikka usaneul gajigaseyo",
-            "traduccion": "Como llueve, lleve un paraguas."
+            "coreano": "친구 생일 파티에 사람이 많더라고요",
+            "romanizacion": "chingu saengil patie sarami mandeoragoyo",
+            "traduccion": "En la fiesta de cumpleaños de mi amigo había mucha gente."
           }
         },
         {
@@ -229,64 +221,64 @@
           "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa la causa con -(으)니까 y el reciclaje de -는 것.",
+            "instrucciones": "Repasa -더라고요 y el reciclaje de -기는 하지만.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 비가 오니까 우산을 가져가세요?",
+                "enunciado": "¿Qué significa 친구 생일 파티에 사람이 많더라고요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como llueve, lleve un paraguas.",
-                  "Como hace sol, lleve sombrero.",
-                  "No llueve, así que salga."
+                  "En la fiesta de cumpleaños de mi amigo había mucha gente.",
+                  "En la fiesta de cumpleaños de mi amigo habrá mucha gente.",
+                  "Mi amigo no invitó a nadie a su fiesta."
                 ],
-                "respuesta": "Como llueve, lleve un paraguas.",
-                "explicacion": "오니까 expresa la razón."
+                "respuesta": "En la fiesta de cumpleaños de mi amigo había mucha gente.",
+                "explicacion": "-더라고요 cuenta lo que se experimentó."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa en coreano: 시간이 ___ 택시를 타요",
+                "enunciado": "Completa en coreano: 케이크가 생각보다 맛있___",
                 "tipo": "escribir",
-                "respuesta": "없으니까",
-                "explicacion": "없다 + -으니까."
+                "respuesta": "더라고요",
+                "explicacion": "맛있다 + -더라고요."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe en coreano: Como es su cumpleaños, le doy un regalo.",
+                "enunciado": "Escribe en coreano: En la fiesta había mucha gente.",
                 "tipo": "escribir",
-                "respuesta": "친구 생일이니까 선물을 줘요.",
-                "explicacion": "생일 + 이니까."
+                "respuesta": "파티에 사람이 많더라고요.",
+                "explicacion": "많다 + -더라고요."
               },
               {
                 "id": "q4",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "비가 오니까 우산을 가져가세요.",
-                  "비가 오으니까 우산을 가져가세요.",
-                  "비가 오어니까 우산을 가져가세요."
+                  "친구 생일 파티에 사람이 많더라고요.",
+                  "친구 생일 파티에 사람이 많으더라고요.",
+                  "친구 생일 파티에 사람이 많는더라고요."
                 ],
-                "respuesta": "비가 오니까 우산을 가져가세요.",
-                "explicacion": "오다 termina en vocal: 오니까."
+                "respuesta": "친구 생일 파티에 사람이 많더라고요.",
+                "explicacion": "Con adjetivos no se añade 은 ni 는."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 축하하니까 기분이 좋아요?",
+                "enunciado": "¿Qué significa 케이크가 생각보다 맛있더라고요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como me felicitan, me siento bien.",
-                  "Como no me felicitan, estoy triste.",
-                  "Quiero felicitarte."
+                  "El pastel estaba más rico de lo que pensaba.",
+                  "El pastel estaba menos rico de lo que pensaba.",
+                  "El pastel era muy caro."
                 ],
-                "respuesta": "Como me felicitan, me siento bien.",
-                "explicacion": "축하하다 + -니까."
+                "respuesta": "El pastel estaba más rico de lo que pensaba.",
+                "explicacion": "-더라고요 se apoya en la experiencia directa."
               },
               {
                 "id": "q6",
-                "enunciado": "Escribe en coreano: Mi pasatiempo es tomar fotos.",
+                "enunciado": "Escribe en coreano: Esta película es entretenida, pero es un poco larga.",
                 "tipo": "escribir",
-                "respuesta": "제 취미는 사진 찍는 것이에요.",
-                "explicacion": "Reciclaje de -는 것."
+                "respuesta": "이 영화는 재미있기는 하지만 조금 길어요.",
+                "explicacion": "Reciclaje de -기는 하지만."
               }
             ]
           }
@@ -301,17 +293,17 @@
       "tipo": "estandar",
       "intencion": "produccion",
       "duracionMinutos": 7,
-      "reglaSlug": "b1-destinatario-ege",
+      "reglaSlug": "b1-recomendacion-rago-chucheonhada",
       "ejercicios": [
         {
           "tipo": "presentacion",
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "친구에게 선물을 줬어요.",
-            "romanizacion": "chinguege seonmureul jwosseoyo",
-            "traduccion": "Le di un regalo a un amigo.",
-            "nota": "에게 marca el destinatario de la acción.",
+            "coreano": "친구에게 꽃을 사라고 추천했어요.",
+            "romanizacion": "chinguege kkocheul sarago chucheonhaesseoyo",
+            "traduccion": "Le recomendé a mi amigo comprar flores.",
+            "nota": "사다 + -라고: 사라고. El verbo recomendado cierra con -라고.",
             "formalidad": "formal"
           }
         },
@@ -320,10 +312,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "부모님께 꽃을 드렸어요.",
-            "romanizacion": "bumonimkke kkocheul deuryeosseoyo",
-            "traduccion": "Les di flores a mis padres.",
-            "nota": "께 es la forma respetuosa de 에게.",
+            "coreano": "동생에게 운동화를 사라고 추천했어요.",
+            "romanizacion": "dongsaengege undonghwareul sarago chucheonhaesseoyo",
+            "traduccion": "Le recomendé a mi hermano menor comprar zapatillas.",
+            "nota": "La persona que recibe la recomendación lleva 에게.",
             "formalidad": "formal"
           }
         },
@@ -332,10 +324,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "선생님한테 편지를 썼어요.",
-            "romanizacion": "seonsaengnimhante pyeonjireul sseosseoyo",
-            "traduccion": "Le escribí una carta al profesor.",
-            "nota": "한테 se usa mucho en el habla cotidiana.",
+            "coreano": "친구가 저에게 이 책을 읽으라고 추천했어요.",
+            "romanizacion": "chinguga jeoege i chaegeul ilgeurago chucheonhaesseoyo",
+            "traduccion": "Mi amigo me recomendó leer este libro.",
+            "nota": "읽다 termina en consonante: 읽으라고.",
             "formalidad": "formal"
           }
         },
@@ -344,10 +336,10 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "누구에게 사진을 보냈어요?",
-            "romanizacion": "nuguege sajineul bonaesseoyo",
-            "traduccion": "¿A quién le enviaste la foto?",
-            "nota": "Recuerda: 시간이 없으니까 택시를 타요.",
+            "coreano": "이 식당을 추천해요.",
+            "romanizacion": "i sikdangeul chucheonhaeyo",
+            "traduccion": "Recomiendo este restaurante.",
+            "nota": "Para recomendar una cosa, sin verbo, va N을/를 추천하다.",
             "formalidad": "formal"
           }
         },
@@ -356,14 +348,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "친구에게 선물을 줬어요.",
+            "coreano": "친구에게 꽃을 사라고 추천했어요.",
             "opciones": [
-              "Le di un regalo a un amigo.",
-              "Recibí un regalo de un amigo.",
-              "Compré un regalo con un amigo."
+              "Le recomendé a mi amigo comprar flores.",
+              "Le regalé flores a mi amigo.",
+              "Mi amigo me recomendó comprar flores."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "에게 indica el destinatario."
+            "explicacion": "추천했어요 = recomendé."
           }
         },
         {
@@ -371,14 +363,14 @@
           "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "부모님께 꽃을 드렸어요.",
+            "coreano": "이 식당을 추천해요.",
             "opciones": [
-              "Les di flores a mis padres.",
-              "Recibí flores de mis padres.",
-              "Compré flores para mí."
+              "Recomiendo este restaurante.",
+              "No me gusta este restaurante.",
+              "Este restaurante es caro."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "께 es honorífico y 드리다 es dar con respeto."
+            "explicacion": "Con un sustantivo no hace falta el verbo recomendado."
           }
         },
         {
@@ -389,30 +381,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "부모님",
-                "romanizacion": "bumonim",
-                "espanol": "padres"
+                "coreano": "선물",
+                "romanizacion": "seonmul",
+                "espanol": "regalo"
               },
               {
                 "id": "p2",
-                "coreano": "선생님",
-                "romanizacion": "seonsaengnim",
-                "espanol": "profesor"
-              },
-              {
-                "id": "p3",
                 "coreano": "꽃",
                 "romanizacion": "kkot",
                 "espanol": "flores"
               },
               {
+                "id": "p3",
+                "coreano": "책",
+                "romanizacion": "chaek",
+                "espanol": "libro"
+              },
+              {
                 "id": "p4",
-                "coreano": "편지",
-                "romanizacion": "pyeonji",
-                "espanol": "carta"
+                "coreano": "식당",
+                "romanizacion": "sikdang",
+                "espanol": "restaurante"
               }
             ],
-            "explicacion": "Vocabulario para hablar de regalos y destinatarios."
+            "explicacion": "Cosas que se pueden recomendar o regalar."
           }
         },
         {
@@ -420,10 +412,10 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "친구___ 선물을 줬어요.",
-            "traduccion": "Le di un regalo a un amigo.",
-            "respuesta": "에게",
-            "explicacion": "에게 marca a quién se da el regalo."
+            "oracionConHueco": "친구에게 꽃을 사___ 추천했어요.",
+            "traduccion": "Le recomendé a mi amigo comprar flores.",
+            "respuesta": "라고",
+            "explicacion": "사다 termina en vocal: 사라고."
           }
         },
         {
@@ -431,11 +423,11 @@
           "orden": 9,
           "formality": "formal",
           "payload": {
-            "espanol": "Le di flores a mi madre.",
-            "coreano": "어머니께 꽃을 드렸어요.",
-            "romanizacion": "eomeonikke kkocheul deuryeosseoyo",
-            "pista": "어머니 + 께 + 드리다.",
-            "explicacion": "Con personas mayores se usa 께 y el verbo 드리다."
+            "espanol": "Le recomendé a mi amigo leer este libro.",
+            "coreano": "친구에게 이 책을 읽으라고 추천했어요.",
+            "romanizacion": "chinguege i chaegeul ilgeurago chucheonhaesseoyo",
+            "pista": "읽다 + -으라고.",
+            "explicacion": "Tras consonante se usa -으라고."
           }
         },
         {
@@ -443,12 +435,12 @@
           "orden": 10,
           "formality": "formal",
           "payload": {
-            "reglaNombre": "A quién va dirigido: 에게/한테",
-            "reglaFormula": "persona + 에게 / 한테 / 께 = a (alguien)",
-            "contexto": "Di a quién le diste el regalo.",
-            "palabras": ["친구에게", "선물을", "줬어요"],
-            "oracionCorrecta": "친구에게 선물을 줬어요",
-            "explicacion": "El destinatario lleva 에게."
+            "reglaNombre": "Recomendar algo a alguien: -라고 추천하다",
+            "reglaFormula": "persona + 에게 + verbo + -(으)라고 추천하다",
+            "contexto": "Recomienda un regalo a un amigo.",
+            "palabras": ["친구에게", "꽃을", "사라고", "추천했어요"],
+            "oracionCorrecta": "친구에게 꽃을 사라고 추천했어요",
+            "explicacion": "사다 + -라고 추천하다."
           }
         },
         {
@@ -456,12 +448,12 @@
           "orden": 11,
           "formality": "formal",
           "payload": {
-            "oracionConError": "비가 오으니까 우산을 가져가세요.",
-            "traduccion": "Como llueve, lleve un paraguas.",
-            "reglaNombre": "Dar una razón: -(으)니까",
-            "reglaFormula": "verbo o adjetivo + -(으)니까 = porque, como (razón)",
-            "correccion": "비가 오니까 우산을 가져가세요.",
-            "explicacion": "오다 termina en vocal: 오니까, sin 으."
+            "oracionConError": "케이크가 생각보다 맛있으더라고요.",
+            "traduccion": "El pastel estaba más rico de lo que pensaba.",
+            "reglaNombre": "Testimonio: -더라고요",
+            "reglaFormula": "verbo o adjetivo + -더라고요 = resulta que..., vi que...",
+            "correccion": "케이크가 생각보다 맛있더라고요.",
+            "explicacion": "Con adjetivos no se añade 으 antes de 더라고요."
           }
         },
         {
@@ -469,34 +461,34 @@
           "orden": 12,
           "formality": "formal",
           "payload": {
-            "titulo": "Un regalo con intención",
-            "texto": "지난주는 제 어머니의 생신이었어요. 그래서 저는 부모님께 작은 선물을 준비했어요. 어머니는 꽃을 좋아하시니까 꽃집에서 예쁜 꽃을 샀어요. 아버지께는 편지를 썼어요. 편지에는 제가 어릴 때부터 기억에 남는 일을 적었어요. 동생에게도 선물을 하나 줬어요. 동생은 운동을 좋아하니까 운동화를 사 줬어요. 저녁에는 가족이 모두 모여서 같이 식사를 했어요. 어머니께서 꽃을 보시고 아주 기뻐하셨어요. 선물은 비싸지 않았지만 마음을 담았기 때문에 값진 선물이 되었어요. 가족이 함께 모이면 항상 즐거워요.",
-            "traduccion": "La semana pasada fue el cumpleaños de mi madre. Por eso preparé un pequeño regalo para mis padres. Como a mi madre le gustan las flores, compré flores bonitas en una floristería. A mi padre le escribí una carta. En la carta escribí un recuerdo de cuando era niño. También le di un regalo a mi hermano menor. Como le gusta hacer ejercicio, le compré zapatillas deportivas. Por la noche toda la familia se reunió y cenamos juntos. Mi madre vio las flores y se alegró mucho. El regalo no fue caro, pero como lo hice con el corazón, se volvió un regalo valioso. Cuando la familia se reúne, siempre es agradable.",
+            "titulo": "Un regalo con recomendación",
+            "texto": "제 친구 민호는 어머니 생신 선물을 준비하고 있었어요. 민호는 선물을 정하지 못해서 저에게 물어봤어요. 저는 민호에게 꽃을 사라고 추천했어요. 그리고 편지도 같이 쓰라고 추천했어요. 민호는 꽃집에서 예쁜 꽃을 샀어요. 생신 날에 민호의 어머니는 꽃을 보고 아주 기뻐하셨어요. 민호도 아주 좋아했어요. 저는 다음에도 친구에게 좋은 선물을 추천하고 싶어요.",
+            "traduccion": "Mi amigo Minho estaba preparando un regalo para el cumpleaños de su madre. Minho no podía decidir el regalo, así que me preguntó. Le recomendé comprar flores. También le recomendé escribir una carta. Minho compró flores bonitas en la floristería. El día del cumpleaños, la madre de Minho vio las flores y se alegró mucho. Minho también se puso muy contento. La próxima vez también quiero recomendar un buen regalo a un amigo.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué le regaló a su madre?",
-                "opciones": ["Flores", "Zapatillas", "Un libro"],
+                "enunciado": "¿Para quién era el regalo?",
+                "opciones": [
+                  "Para la madre de Minho",
+                  "Para el cumpleaños de Minho",
+                  "Para la profesora"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 꽃집에서 예쁜 꽃을 샀어요."
+                "explicacion": "Dice 어머니 생신 선물을 준비하고 있었어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué le regaló a su hermano menor?",
-                "opciones": ["Zapatillas deportivas", "Una carta", "Flores"],
+                "enunciado": "¿Qué le recomendó comprar?",
+                "opciones": ["Flores", "Zapatillas", "Un libro"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 운동화를 사 줬어요."
+                "explicacion": "Dice 꽃을 사라고 추천했어요."
               },
               {
                 "id": "r3",
-                "enunciado": "¿Por qué el regalo fue valioso?",
-                "opciones": [
-                  "Porque lo hizo con el corazón",
-                  "Porque era muy caro",
-                  "Porque lo compró en el extranjero"
-                ],
+                "enunciado": "¿Cómo reaccionó la madre?",
+                "opciones": ["Se alegró mucho", "Se enojó", "No vio el regalo"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 마음을 담았기 때문에 값진 선물이 되었어요."
+                "explicacion": "Dice 꽃을 보고 아주 기뻐하셨어요."
               }
             ]
           }
@@ -506,9 +498,9 @@
           "orden": 13,
           "formality": "formal",
           "payload": {
-            "coreano": "친구에게 선물을 줬어요",
-            "romanizacion": "chinguege seonmureul jwosseoyo",
-            "traduccion": "Le di un regalo a un amigo."
+            "coreano": "친구에게 꽃을 사라고 추천했어요",
+            "romanizacion": "chinguege kkocheul sarago chucheonhaesseoyo",
+            "traduccion": "Le recomendé a mi amigo comprar flores."
           }
         },
         {
@@ -516,64 +508,64 @@
           "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa 에게, 한테 y 께, y el reciclaje de -(으)니까.",
+            "instrucciones": "Repasa -라고 추천하다 y el reciclaje de -더라고요.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 친구에게 선물을 줬어요?",
+                "enunciado": "¿Qué significa 친구에게 꽃을 사라고 추천했어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Le di un regalo a un amigo.",
-                  "Recibí un regalo de un amigo.",
-                  "Compré un regalo para mí."
+                  "Le recomendé a mi amigo comprar flores.",
+                  "Le regalé flores a mi amigo.",
+                  "Mi amigo me recomendó comprar flores."
                 ],
-                "respuesta": "Le di un regalo a un amigo.",
-                "explicacion": "에게 marca el destinatario."
+                "respuesta": "Le recomendé a mi amigo comprar flores.",
+                "explicacion": "에게 marca a quién se recomienda."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa en coreano: 친구___ 선물을 줬어요",
+                "enunciado": "Completa en coreano: 친구에게 꽃을 사___ 추천했어요",
                 "tipo": "escribir",
-                "respuesta": "에게",
-                "explicacion": "에게 marca a quién se da."
+                "respuesta": "라고",
+                "explicacion": "사다 + -라고."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe en coreano: Le di flores a mi madre.",
+                "enunciado": "Escribe en coreano: Le recomendé a mi amigo leer este libro.",
                 "tipo": "escribir",
-                "respuesta": "어머니께 꽃을 드렸어요.",
-                "explicacion": "Con respeto: 께 + 드리다."
+                "respuesta": "친구에게 이 책을 읽으라고 추천했어요.",
+                "explicacion": "읽다 + -으라고."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la forma respetuosa correcta.",
+                "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "부모님께 꽃을 드렸어요.",
-                  "부모님에게 꽃을 줬어요.",
-                  "부모님한테 꽃을 줬어요."
+                  "친구에게 이 책을 읽으라고 추천했어요.",
+                  "친구에게 이 책을 읽라고 추천했어요.",
+                  "친구에게 이 책을 읽어라고 추천했어요."
                 ],
-                "respuesta": "부모님께 꽃을 드렸어요.",
-                "explicacion": "Con los padres se usa 께 y 드리다."
+                "respuesta": "친구에게 이 책을 읽으라고 추천했어요.",
+                "explicacion": "Tras consonante va -으라고."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 선생님한테 편지를 썼어요?",
+                "enunciado": "¿Qué significa 이 식당을 추천해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Le escribí una carta al profesor.",
-                  "El profesor me escribió una carta.",
-                  "Escribí una carta sobre el profesor."
+                  "Recomiendo este restaurante.",
+                  "No me gusta este restaurante.",
+                  "Este restaurante es caro."
                 ],
-                "respuesta": "Le escribí una carta al profesor.",
-                "explicacion": "한테 marca el destinatario."
+                "respuesta": "Recomiendo este restaurante.",
+                "explicacion": "Con un sustantivo, 추천하다 va directo."
               },
               {
                 "id": "q6",
-                "enunciado": "Escribe en coreano: Como llueve, lleve un paraguas.",
+                "enunciado": "Escribe en coreano: En la fiesta había mucha gente.",
                 "tipo": "escribir",
-                "respuesta": "비가 오니까 우산을 가져가세요.",
-                "explicacion": "Reciclaje de -(으)니까."
+                "respuesta": "파티에 사람이 많더라고요.",
+                "explicacion": "Reciclaje de -더라고요."
               }
             ]
           }
@@ -597,75 +589,75 @@
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 비가 오니까 우산을 가져가세요?",
+                "enunciado": "¿Qué significa 파티에 사람이 많더라고요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como llueve, lleve un paraguas.",
-                  "Como hace sol, lleve sombrero.",
-                  "No llueve, así que salga."
+                  "En la fiesta había mucha gente.",
+                  "En la fiesta habrá mucha gente.",
+                  "La fiesta era pequeña."
                 ],
-                "respuesta": "Como llueve, lleve un paraguas.",
-                "explicacion": "오니까 expresa la razón."
+                "respuesta": "En la fiesta había mucha gente.",
+                "explicacion": "많더라고요 cuenta lo que se vio."
               },
               {
                 "id": "q2",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "비가 오니까 우산을 가져가세요.",
-                  "비가 오으니까 우산을 가져가세요.",
-                  "비가 오어니까 우산을 가져가세요."
+                  "친구 생일 파티에 사람이 많더라고요.",
+                  "친구 생일 파티에 사람이 많으더라고요.",
+                  "친구 생일 파티에 사람이 많는더라고요."
                 ],
-                "respuesta": "비가 오니까 우산을 가져가세요.",
-                "explicacion": "오다 termina en vocal: 오니까."
+                "respuesta": "친구 생일 파티에 사람이 많더라고요.",
+                "explicacion": "Con adjetivos no se añade 은 ni 는."
               },
               {
                 "id": "q3",
-                "enunciado": "¿Qué significa 축하하니까 기분이 좋아요?",
+                "enunciado": "¿Qué significa 케이크가 생각보다 맛있더라고요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como me felicitan, me siento bien.",
-                  "Como no me felicitan, estoy triste.",
-                  "Quiero felicitarte."
+                  "El pastel estaba más rico de lo que pensaba.",
+                  "El pastel estaba menos rico de lo que pensaba.",
+                  "El pastel era muy caro."
                 ],
-                "respuesta": "Como me felicitan, me siento bien.",
-                "explicacion": "축하하다 + -니까."
+                "respuesta": "El pastel estaba más rico de lo que pensaba.",
+                "explicacion": "맛있더라고요 se apoya en la experiencia."
               },
               {
                 "id": "q4",
-                "enunciado": "¿Qué significa 친구에게 선물을 줬어요?",
+                "enunciado": "¿Qué significa 친구에게 꽃을 사라고 추천했어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Le di un regalo a un amigo.",
-                  "Recibí un regalo de un amigo.",
-                  "Compré un regalo para mí."
+                  "Le recomendé a mi amigo comprar flores.",
+                  "Le regalé flores a mi amigo.",
+                  "Mi amigo me recomendó comprar flores."
                 ],
-                "respuesta": "Le di un regalo a un amigo.",
-                "explicacion": "에게 marca el destinatario."
+                "respuesta": "Le recomendé a mi amigo comprar flores.",
+                "explicacion": "에게 marca a quién se recomienda."
               },
               {
                 "id": "q5",
-                "enunciado": "Elige la forma respetuosa correcta.",
+                "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "부모님께 꽃을 드렸어요.",
-                  "부모님에게 꽃을 줬어요.",
-                  "부모님한테 꽃을 줬어요."
+                  "친구에게 이 책을 읽으라고 추천했어요.",
+                  "친구에게 이 책을 읽라고 추천했어요.",
+                  "친구에게 이 책을 읽어라고 추천했어요."
                 ],
-                "respuesta": "부모님께 꽃을 드렸어요.",
-                "explicacion": "Con los padres se usa 께 y 드리다."
+                "respuesta": "친구에게 이 책을 읽으라고 추천했어요.",
+                "explicacion": "Tras consonante va -으라고."
               },
               {
                 "id": "q6",
-                "enunciado": "¿Qué significa 선생님한테 편지를 썼어요?",
+                "enunciado": "¿Qué significa 이 식당을 추천해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Le escribí una carta al profesor.",
-                  "El profesor me escribió una carta.",
-                  "Escribí una carta sobre el profesor."
+                  "Recomiendo este restaurante.",
+                  "No me gusta este restaurante.",
+                  "Este restaurante es caro."
                 ],
-                "respuesta": "Le escribí una carta al profesor.",
-                "explicacion": "한테 marca el destinatario."
+                "respuesta": "Recomiendo este restaurante.",
+                "explicacion": "Con un sustantivo, 추천하다 va directo."
               }
             ]
           }

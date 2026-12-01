@@ -130,9 +130,9 @@ Antes llamada "Escalado". La persona responsable pidió foco en coreano y trabaj
 - [x] Nivel A0 "Introducción" (23/09/2026): la Unidad 0 de alfabeto salió de A1 a un curso propio (`coreano-a0`, migración 0008 con el valor `A0` en el enum `nivel_cefr`), con 8 unidades, 24 lecciones de hangul, una lección de gramática y su prueba de nivel, y 10 reglas propias (`seeds/cursos/coreano-a0.json`, `seeds/lecciones/a0/`, `seeds/gramatica/a0/`). A1 quedó sin el alfabeto (11 unidades, 27 lecciones) y las pruebas de A0, A1 y A2 cubren todo el nivel y van al final.
 - [x] Panel multinivel y repaso adaptativo (23/09/2026): `obtenerMapaNiveles` muestra de A0 a C2 con sus unidades y lecciones (futuros como "Próximamente"), plegables y con el nivel actual destacado; el rediseño usa nodos circulares, cabecera de unidad con progreso y tokens del sistema, sin dependencias nuevas. En repaso, al fallar un ejercicio la IA diagnostica el error y el ejercicio se reencola hasta acertarlo (máximo 3 intentos).
 - [x] Fase 2: todo B1 y B2
-  - [x] B1 Sejong 3A + 3B (12 unidades y prueba, 25 lecciones, 28 reglas)
-  - [x] B2 Sejong 4A + 4B (12 unidades y prueba, 25 lecciones, 27 reglas)
-  - Auditoría de B1 y B2 del 30/11/2026: huecos, fuentes, matrices y pendientes en `docs/auditoria-b1-b2.md`.
+  - [x] B1 Sejong 3A + 3B (12 unidades y prueba, 26 lecciones estándar, 26 reglas y ninguna huérfana)
+  - [x] B2 Sejong 4A + 4B (12 unidades y prueba, 28 lecciones estándar, 29 reglas y ninguna huérfana, con la pasiva y la causativa que llegaron desde C1)
+  - Auditoría de B1 y B2 del 30/11/2026: huecos, fuentes, matrices y pendientes en `docs/auditoria-b1-b2.md`. La segunda parte de la corrida reescribió las 11 lecciones de B1 que repetían A1 o A2 y movió la pasiva y la causativa a B2.
 - [x] Fase 3: todo C1 y C2
   - [x] C1 Sejong 5A + 5B (12 unidades y prueba, 25 lecciones, 29 reglas)
   - [x] C2 Sejong 6A + 6B (12 unidades y prueba, 25 lecciones, 29 reglas, enfoque mixto gramática y cultura)

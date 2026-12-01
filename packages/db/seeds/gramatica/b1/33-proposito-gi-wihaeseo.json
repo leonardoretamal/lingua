@@ -1,0 +1,56 @@
+{
+  "slug": "b1-proposito-gi-wihaeseo",
+  "nombre": "Propósito: -기 위해서",
+  "cefrLevel": "B1",
+  "formula": "verbo + -기 위해서 / sustantivo + 을/를 위해서 = con el fin de, para",
+  "orden": 33,
+  "ejemplos": [
+    {
+      "coreano": "저녁을 만들기 위해서 재료를 사요.",
+      "romanizacion": "jeonyeogeul mandeulgi wihaeseo jaeryoreul sayo",
+      "traduccion": "Compro ingredientes para hacer la cena."
+    },
+    {
+      "coreano": "방을 청소하기 위해서 창문을 열었어요.",
+      "romanizacion": "bangeul cheongsohagi wihaeseo changmuneul yeoreosseoyo",
+      "traduccion": "Abrí la ventana para limpiar la habitación."
+    },
+    {
+      "coreano": "건강을 위해서 매일 운동을 해요.",
+      "romanizacion": "geongangeul wihaeseo maeil undongeul haeyo",
+      "traduccion": "Hago ejercicio todos los días por la salud."
+    },
+    {
+      "coreano": "빨래를 하기 위해서 비누를 샀어요.",
+      "romanizacion": "ppallaehagi wihaeseo binureul sasseoyo",
+      "traduccion": "Compré jabón para lavar la ropa."
+    }
+  ],
+  "excepciones": [
+    "Con verbos va -기 위해서; con sustantivos va 을/를 위해서: 건강을 위해서.",
+    "위해서 se puede acortar a 위해, sobre todo por escrito.",
+    "El sujeto de las dos partes debe ser el mismo: yo hago algo para yo lograr algo.",
+    "No se usa después de 위해서 una orden directa; para eso hay otras estructuras."
+  ],
+  "comparacionEs": "Equivale a para o con el fin de. El español usa el infinitivo y el coreano nominaliza con -기 antes de añadir 위해서.",
+  "comparacionEn": "It expresses purpose: in order to, for the sake of. The verb is nominalized with -gi before wihaeseo.",
+  "comparacionZh": "El chino usa 为了 (wèile) delante del verbo o del sustantivo. El coreano coloca -기 위해서 detrás del verbo.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "한국어를 배우기 위해서 한국에 왔어요.",
+      "romanizacion": "hangugeoreul baeugi wihaeseo hanguge wasseoyo",
+      "traduccion": "Vine a Corea para aprender coreano."
+    },
+    {
+      "coreano": "가족을 위해서 열심히 일해요.",
+      "romanizacion": "gajogeul wihaeseo yeolsimhi ilhaeyo",
+      "traduccion": "Trabajo duro por mi familia."
+    },
+    {
+      "coreano": "시험을 준비하기 위해서 도서관에 갔어요.",
+      "romanizacion": "siheomeul junbihagi wihaeseo doseogwane gasseoyo",
+      "traduccion": "Fui a la biblioteca para preparar el examen."
+    }
+  ],
+  "etimologia": "위하다 significa procurar o buscar el bien de algo; -기 위해서 presenta la acción como el fin que se busca."
+}

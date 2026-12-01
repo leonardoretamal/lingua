@@ -4,23 +4,23 @@
   "lecciones": [
     {
       "slug": "b1-gustos-1-cafe-o-te",
-      "titulo": "Una cosa u otra",
+      "titulo": "Todo listo para la visita",
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
       "intencion": "produccion",
       "duracionMinutos": 7,
-      "reglaSlug": "b1-opcion-ina",
+      "reglaSlug": "b1-preparacion-ah-eo-duda",
       "ejercicios": [
         {
           "tipo": "presentacion",
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "커피나 차를 마셔요.",
-            "romanizacion": "keopina chareul masyeoyo",
-            "traduccion": "Bebo café o té.",
-            "nota": "커피 termina en vocal: 나. La regla es (이)나.",
+            "coreano": "친구가 오기 전에 커피를 미리 만들어 두었어요.",
+            "romanizacion": "chinguga ogi jeone keopireul miri mandeureo dueosseoyo",
+            "traduccion": "Dejé el café preparado antes de que llegara mi amigo.",
+            "nota": "만들다 + -어 두다: la acción se hace antes y el resultado queda listo.",
             "formalidad": "formal"
           }
         },
@@ -29,10 +29,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "빵이나 밥을 먹어요.",
-            "romanizacion": "ppangina babeul meogeoyo",
-            "traduccion": "Como pan o arroz.",
-            "nota": "빵 termina en consonante: 이나.",
+            "coreano": "물을 끓여 두세요.",
+            "romanizacion": "mureul kkeuryeo duseyo",
+            "traduccion": "Hierva el agua y déjela lista.",
+            "nota": "끓이다 + -어 두다 = 끓여 두다. La forma 두세요 sirve para pedir que algo quede listo.",
             "formalidad": "formal"
           }
         },
@@ -41,10 +41,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "주말에는 영화나 음악을 즐겨요.",
-            "romanizacion": "jumareneun yeonghwana eumageul jeulgyeoyo",
-            "traduccion": "Los fines de semana disfruto de películas o música.",
-            "nota": "Con sustantivos, (이)나 une dos opciones.",
+            "coreano": "차를 준비해 두었어요.",
+            "romanizacion": "chareul junbihae dueosseoyo",
+            "traduccion": "Dejé el té preparado.",
+            "nota": "준비하다 + -아/어 두다 = 준비해 두다.",
             "formalidad": "formal"
           }
         },
@@ -53,10 +53,10 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "뭐든지 좋아요.",
-            "romanizacion": "mwodeunji joayo",
-            "traduccion": "Cualquier cosa está bien.",
-            "nota": "Expresión útil cuando no eliges una sola opción. Recuerda: 저는 의사가 아니에요.",
+            "coreano": "케이크도 사 두었어요.",
+            "romanizacion": "keikeudo sa dueosseoyo",
+            "traduccion": "También compré el pastel y lo dejé listo.",
+            "nota": "사다 + -아 두다 = 사 두다. Aquí 두다 indica que ya está comprado.",
             "formalidad": "formal"
           }
         },
@@ -65,14 +65,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 아침에 커피나 차를 마셔요.",
+            "coreano": "친구가 오기 전에 커피를 미리 만들어 두었어요.",
             "opciones": [
-              "Por la mañana bebo café o té.",
-              "Por la mañana bebo solo café.",
-              "Por la mañana no bebo nada."
+              "Dejé el café preparado antes de que llegara mi amigo.",
+              "Tomé café con mi amigo.",
+              "Voy a hacer café cuando llegue mi amigo."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "커피나 차 = café o té."
+            "explicacion": "만들어 두었어요 = lo dejé hecho de antemano."
           }
         },
         {
@@ -80,14 +80,10 @@
           "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "우리 집에서는 빵이나 밥을 먹어요.",
-            "opciones": [
-              "En mi casa comemos pan o arroz.",
-              "En mi casa comemos solo pan.",
-              "En mi casa no comemos arroz."
-            ],
+            "coreano": "물을 끓여 두세요.",
+            "opciones": ["Hierva el agua y déjela lista.", "Beba el agua ahora.", "Tire el agua."],
             "indiceCorrecto": 0,
-            "explicacion": "빵이나 밥 = pan o arroz."
+            "explicacion": "끓여 두세요 = hiérvala y déjela preparada."
           }
         },
         {
@@ -110,18 +106,18 @@
               },
               {
                 "id": "p3",
-                "coreano": "주스",
-                "romanizacion": "juseu",
-                "espanol": "jugo"
+                "coreano": "케이크",
+                "romanizacion": "keikeu",
+                "espanol": "pastel"
               },
               {
                 "id": "p4",
-                "coreano": "산책",
-                "romanizacion": "sanchaek",
-                "espanol": "paseo"
+                "coreano": "물",
+                "romanizacion": "mul",
+                "espanol": "agua"
               }
             ],
-            "explicacion": "(이)나 elige entre dos sustantivos y también sirve para enumerar opciones."
+            "explicacion": "Lo que se deja preparado para una visita."
           }
         },
         {
@@ -129,10 +125,10 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "아침에는 빵___ 계란을 먹어요.",
-            "traduccion": "Por la mañana como pan o huevos.",
-            "respuesta": "이나",
-            "explicacion": "빵 termina en consonante: 이나."
+            "oracionConHueco": "차를 미리 준비해 ___.",
+            "traduccion": "Dejé el té preparado de antemano.",
+            "respuesta": "두었어요",
+            "explicacion": "준비하다 + -아/어 두다 = 준비해 두었어요."
           }
         },
         {
@@ -140,11 +136,11 @@
           "orden": 9,
           "formality": "formal",
           "payload": {
-            "espanol": "Bebo café o té.",
-            "coreano": "저는 커피나 차를 마셔요.",
-            "romanizacion": "jeoneun keopina chareul masyeoyo",
-            "pista": "커피 termina en vocal: 나.",
-            "explicacion": "La opción entre sustantivos usa (이)나."
+            "espanol": "Dejé el café preparado.",
+            "coreano": "커피를 만들어 두었어요.",
+            "romanizacion": "keopireul mandeureo dueosseoyo",
+            "pista": "만들다 + -어 두다.",
+            "explicacion": "-아/어 두다 deja el resultado listo."
           }
         },
         {
@@ -152,12 +148,12 @@
           "orden": 10,
           "formality": "formal",
           "payload": {
-            "reglaNombre": "Opción entre sustantivos: (이)나",
-            "reglaFormula": "sustantivo + (이)나 = o (entre dos opciones)",
-            "contexto": "Di qué haces el sábado.",
-            "palabras": ["토요일에는", "영화나", "음악을", "즐겨요"],
-            "oracionCorrecta": "토요일에는 영화나 음악을 즐겨요",
-            "explicacion": "영화나 음악 = películas o música."
+            "reglaNombre": "Dejar algo preparado: -아/어 두다",
+            "reglaFormula": "verbo + -아/어 두다 = hacer algo de antemano y dejarlo listo",
+            "contexto": "Di qué dejaste preparado antes de que llegara tu amigo.",
+            "palabras": ["친구가", "오기", "전에", "커피를", "만들어", "두었어요"],
+            "oracionCorrecta": "친구가 오기 전에 커피를 만들어 두었어요",
+            "explicacion": "만들다 + -어 두다."
           }
         },
         {
@@ -165,12 +161,12 @@
           "orden": 11,
           "formality": "formal",
           "payload": {
-            "oracionConError": "저는 학생이 아니예요.",
-            "traduccion": "No soy estudiante.",
-            "reglaNombre": "No ser: N이/가 아니다",
-            "reglaFormula": "sustantivo + 이/가 + 아니다 = no soy / no es / no son",
-            "correccion": "저는 학생이 아니에요.",
-            "explicacion": "아니다 se conjuga 아니에요, no 아니예요."
+            "oracionConError": "커피를 만들 두었어요.",
+            "traduccion": "Dejé el café preparado.",
+            "reglaNombre": "Dejar algo preparado: -아/어 두다",
+            "reglaFormula": "verbo + -아/어 두다 = hacer algo de antemano y dejarlo listo",
+            "correccion": "커피를 만들어 두었어요.",
+            "explicacion": "Antes de 두다 el verbo va conjugado con -아/어, no en forma base."
           }
         },
         {
@@ -178,34 +174,30 @@
           "orden": 12,
           "formality": "formal",
           "payload": {
-            "titulo": "Un fin de semana entre amigos",
-            "texto": "저는 지민이에요. 주말에는 친구와 자주 만나요. 우리는 커피나 차를 마시면서 이야기를 해요. 날씨가 좋으면 공원에서 산책을 하거나 자전거를 타요. 비가 오면 집에서 영화나 드라마를 봐요. 저는 혼자 있는 것도 좋아하지만 친구와 함께 있는 것을 더 좋아해요. 우리는 서로 다른 취미를 가지고 있어요. 저는 사진 찍는 것을 좋아하고 친구는 그림 그리는 것을 좋아해요. 그래도 함께 있으면 무엇을 해도 재미있어요. 다음 주말에는 미술관이나 영화관에 가려고 해요.",
-            "traduccion": "Soy Jimin. Los fines de semana me reúno a menudo con una amiga. Bebemos café o té mientras conversamos. Si hace buen tiempo, paseamos por el parque o montamos en bicicleta. Si llueve, vemos una película o una serie en casa. También me gusta estar solo, pero me gusta más estar con mi amiga. Tenemos pasatiempos distintos. A mí me gusta tomar fotos y a ella le gusta dibujar. Aun así, cuando estamos juntos cualquier cosa es divertida. El próximo fin de semana vamos a ir a un museo de arte o al cine.",
+            "titulo": "Una visita a la hora del té",
+            "texto": "오늘 저녁에 친구들이 우리 집에 와요. 그래서 저는 아침부터 준비했어요. 먼저 커피를 만들어 두었어요. 차도 준비해 두었어요. 친구들이 케이크를 좋아해서 케이크도 미리 사 두었어요. 물을 많이 끓여 두었어요. 친구들이 오기 전에 음악도 틀어 두었어요. 방도 정리해 두었어요. 이제 친구들을 기다려요. 친구들과 같이 커피를 마시면서 이야기를 하려고 해요.",
+            "traduccion": "Esta noche mis amigos vienen a mi casa. Por eso preparé todo desde la mañana. Primero dejé el café hecho. También dejé el té preparado. Como a mis amigos les gusta el pastel, también lo compré de antemano. Dejé mucha agua hervida. Antes de que llegaran mis amigos, también dejé la música puesta. Dejé la habitación ordenada. Ahora espero a mis amigos. Pienso tomar café y conversar con ellos.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué beben Jimin y su amiga?",
-                "opciones": ["Café o té", "Solo agua", "Leche"],
+                "enunciado": "¿Qué dejó preparado la persona?",
+                "opciones": ["Café y té", "Solo agua", "Nada"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 커피나 차를 마시면서 이야기를 해요."
+                "explicacion": "Dice 커피를 만들어 두었어요 y 차도 준비해 두었어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué hacen si llueve?",
-                "opciones": [
-                  "Ven una película o una serie en casa",
-                  "Van al parque",
-                  "Montan en bicicleta"
-                ],
+                "enunciado": "¿Qué compró de antemano?",
+                "opciones": ["Un pastel", "Flores", "Música"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 비가 오면 집에서 영화나 드라마를 봐요."
+                "explicacion": "Dice 케이크도 미리 사 두었어요."
               },
               {
                 "id": "r3",
-                "enunciado": "¿Adónde quieren ir el próximo fin de semana?",
-                "opciones": ["A un museo de arte o al cine", "A la escuela", "Al trabajo"],
+                "enunciado": "¿Qué hará con sus amigos?",
+                "opciones": ["Tomar café y conversar", "Ver una película", "Salir al parque"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 미술관이나 영화관에 가려고 해요."
+                "explicacion": "Dice 커피를 마시면서 이야기를 하려고 해요."
               }
             ]
           }
@@ -215,9 +207,9 @@
           "orden": 13,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 커피나 차를 마셔요",
-            "romanizacion": "jeoneun keopina chareul masyeoyo",
-            "traduccion": "Bebo café o té."
+            "coreano": "친구가 오기 전에 커피를 만들어 두었어요",
+            "romanizacion": "chinguga ogi jeone keopireul mandeureo dueosseoyo",
+            "traduccion": "Dejé el café preparado antes de que llegara mi amigo."
           }
         },
         {
@@ -225,56 +217,60 @@
           "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa la opción entre sustantivos con (이)나.",
+            "instrucciones": "Repasa -아/어 두다 y el vocabulario de la visita.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 커피나 차를 마셔요?",
+                "enunciado": "¿Qué significa 친구가 오기 전에 커피를 만들어 두었어요?",
                 "tipo": "elegir",
-                "opciones": ["Bebo café o té.", "Bebo solo café.", "No bebo té."],
-                "respuesta": "Bebo café o té.",
-                "explicacion": "(이)나 une dos opciones."
+                "opciones": [
+                  "Dejé el café preparado antes de que llegara mi amigo.",
+                  "Tomé café con mi amigo.",
+                  "Voy a hacer café cuando llegue mi amigo."
+                ],
+                "respuesta": "Dejé el café preparado antes de que llegara mi amigo.",
+                "explicacion": "만들어 두었어요 = lo dejé hecho."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa en coreano: 아침에는 빵___ 계란을 먹어요",
+                "enunciado": "Completa en coreano: 차를 미리 준비해 ___",
                 "tipo": "escribir",
-                "respuesta": "이나",
-                "explicacion": "빵 termina en consonante."
+                "respuesta": "두었어요",
+                "explicacion": "준비하다 + -아/어 두다."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe en coreano: Bebo café o té.",
+                "enunciado": "Escribe en coreano: Dejé el café preparado.",
                 "tipo": "escribir",
-                "respuesta": "저는 커피나 차를 마셔요.",
-                "explicacion": "커피 + 나."
+                "respuesta": "커피를 만들어 두었어요.",
+                "explicacion": "만들다 + -어 두다."
               },
               {
                 "id": "q4",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
-                "opciones": ["커피나 차를 마셔요.", "커피이나 차를 마셔요.", "커피가 차를 마셔요."],
-                "respuesta": "커피나 차를 마셔요.",
-                "explicacion": "커피 termina en vocal: 나."
+                "opciones": ["물을 끓여 두세요.", "물을 끓으 두세요.", "물을 끓기 두세요."],
+                "respuesta": "물을 끓여 두세요.",
+                "explicacion": "끓이다 + -어 두다 = 끓여 두다."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 주말에는 영화나 음악을 즐겨요?",
+                "enunciado": "¿Qué significa 물을 끓여 두세요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Los fines de semana disfruto de películas o música.",
-                  "Los fines de semana trabajo.",
-                  "Solo veo películas."
+                  "Hierva el agua y déjela lista.",
+                  "Beba el agua ahora.",
+                  "Tire el agua."
                 ],
-                "respuesta": "Los fines de semana disfruto de películas o música.",
-                "explicacion": "영화나 음악 = películas o música."
+                "respuesta": "Hierva el agua y déjela lista.",
+                "explicacion": "두세요 pide dejar algo preparado."
               },
               {
                 "id": "q6",
-                "enunciado": "Escribe en coreano: Como pan o arroz.",
+                "enunciado": "Escribe en coreano: También compré el pastel y lo dejé listo.",
                 "tipo": "escribir",
-                "respuesta": "저는 빵이나 밥을 먹어요.",
-                "explicacion": "빵 + 이나."
+                "respuesta": "케이크도 사 두었어요.",
+                "explicacion": "사다 + -아 두다."
               }
             ]
           }
@@ -289,17 +285,17 @@
       "tipo": "estandar",
       "intencion": "produccion",
       "duracionMinutos": 7,
-      "reglaSlug": "b1-nominalizador-neun-geot",
+      "reglaSlug": "b1-concesion-gineun-hajiman",
       "ejercicios": [
         {
           "tipo": "presentacion",
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "제 취미는 사진 찍는 것이에요.",
-            "romanizacion": "je chwimineun sajin jjingneun geosieyo",
-            "traduccion": "Mi pasatiempo es tomar fotos.",
-            "nota": "찍다 + -는 것 = el hecho de tomar fotos.",
+            "coreano": "등산은 좋기는 하지만 힘들어요.",
+            "romanizacion": "deungsaneun jogineun hajiman himdeureoyo",
+            "traduccion": "El senderismo es bueno, pero es duro.",
+            "nota": "Primero se reconoce lo bueno y después se pone el pero.",
             "formalidad": "formal"
           }
         },
@@ -308,10 +304,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 등산하는 것을 좋아해요.",
-            "romanizacion": "jeoneun deungsanhaneun geoseul joahaeyo",
-            "traduccion": "Me gusta hacer senderismo.",
-            "nota": "-는 것 recibe partículas como cualquier sustantivo.",
+            "coreano": "저는 요리를 좋아하기는 하지만 잘하지는 못해요.",
+            "romanizacion": "jeoneun yorireul joahagineun hajiman jalhajineun motaeyo",
+            "traduccion": "Me gusta cocinar, pero no lo hago bien.",
+            "nota": "El verbo 좋아하다 también acepta -기는 하지만.",
             "formalidad": "formal"
           }
         },
@@ -320,10 +316,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "요리하는 것은 어렵지 않아요.",
-            "romanizacion": "yorihaneun geoseun eoryeopji anayo",
-            "traduccion": "Cocinar no es difícil.",
-            "nota": "것은 se puede abreviar a 건 en el habla.",
+            "coreano": "이 영화는 재미있기는 하지만 조금 길어요.",
+            "romanizacion": "i yeonghwaneun jaemiitgineun hajiman jogeum gireoyo",
+            "traduccion": "Esta película es entretenida, pero es un poco larga.",
+            "nota": "Con adjetivos se une igual: 재미있기는 하지만.",
             "formalidad": "formal"
           }
         },
@@ -332,10 +328,10 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "혼자 있는 것도 좋아요.",
-            "romanizacion": "honja inneun geotdo joayo",
-            "traduccion": "También me gusta estar solo.",
-            "nota": "Recuerda: 커피나 차를 마셔요.",
+            "coreano": "사진을 찍기는 하지만 자주 찍지는 않아요.",
+            "romanizacion": "sajineul jjikgineun hajiman jaju jjikjineun anayo",
+            "traduccion": "Tomo fotos, pero no las tomo con frecuencia.",
+            "nota": "La segunda parte se puede negar con -지는 않다.",
             "formalidad": "formal"
           }
         },
@@ -344,14 +340,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "제 취미는 그림 그리는 것이에요.",
+            "coreano": "등산은 좋기는 하지만 힘들어요.",
             "opciones": [
-              "Mi pasatiempo es dibujar.",
-              "Mi pasatiempo es cantar.",
-              "Mi pasatiempo es cocinar."
+              "El senderismo es bueno, pero es duro.",
+              "El senderismo es duro, pero es bueno.",
+              "El senderismo no es bueno ni duro."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "그림 그리다 es dibujar."
+            "explicacion": "-기는 하지만 reconoce lo primero antes del pero."
           }
         },
         {
@@ -359,10 +355,14 @@
           "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 수영하는 것을 좋아해요.",
-            "opciones": ["Me gusta nadar.", "No me gusta nadar.", "Estoy nadando ahora."],
+            "coreano": "저는 요리를 좋아하기는 하지만 잘하지는 못해요.",
+            "opciones": [
+              "Me gusta cocinar, pero no lo hago bien.",
+              "No me gusta cocinar y tampoco lo hago bien.",
+              "Cocino bien y me gusta."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "수영하는 것 = el hecho de nadar."
+            "explicacion": "좋아하기는 하지만 = me gusta, es cierto, pero."
           }
         },
         {
@@ -385,18 +385,18 @@
               },
               {
                 "id": "p3",
-                "coreano": "사진 찍기",
-                "romanizacion": "sajin jjikgi",
-                "espanol": "tomar fotos"
+                "coreano": "요리",
+                "romanizacion": "yori",
+                "espanol": "cocina"
               },
               {
                 "id": "p4",
-                "coreano": "독서",
-                "romanizacion": "dokseo",
-                "espanol": "lectura"
+                "coreano": "수영",
+                "romanizacion": "suyeong",
+                "espanol": "natación"
               }
             ],
-            "explicacion": "-는 것 convierte la acción en un sustantivo."
+            "explicacion": "Pasatiempos que se pueden valorar con -기는 하지만."
           }
         },
         {
@@ -404,10 +404,10 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "제 취미는 사진 ___ 것이에요.",
-            "traduccion": "Mi pasatiempo es tomar fotos.",
-            "respuesta": "찍는",
-            "explicacion": "찍다 + -는 것: 찍는 것."
+            "oracionConHueco": "등산은 좋___ 힘들어요.",
+            "traduccion": "El senderismo es bueno, pero es duro.",
+            "respuesta": "기는 하지만",
+            "explicacion": "La estructura completa es -기는 하지만."
           }
         },
         {
@@ -415,11 +415,11 @@
           "orden": 9,
           "formality": "formal",
           "payload": {
-            "espanol": "Me gusta nadar.",
-            "coreano": "저는 수영하는 것을 좋아해요.",
-            "romanizacion": "jeoneun suyeonghaneun geoseul joahaeyo",
-            "pista": "수영하다 + -는 것.",
-            "explicacion": "La acción nominalizada lleva 을/를 como objeto."
+            "espanol": "Esta película es entretenida, pero es un poco larga.",
+            "coreano": "이 영화는 재미있기는 하지만 조금 길어요.",
+            "romanizacion": "i yeonghwaneun jaemiitgineun hajiman jogeum gireoyo",
+            "pista": "재미있다 + -기는 하지만.",
+            "explicacion": "-기는 하지만 sirve con verbos y adjetivos."
           }
         },
         {
@@ -427,12 +427,12 @@
           "orden": 10,
           "formality": "formal",
           "payload": {
-            "reglaNombre": "Convertir el verbo en sustantivo: -는 것",
-            "reglaFormula": "verbo + -는 것 = el hecho de hacer / lo que hago",
-            "contexto": "Habla de tu pasatiempo.",
-            "palabras": ["제", "취미는", "등산하는", "것이에요"],
-            "oracionCorrecta": "제 취미는 등산하는 것이에요",
-            "explicacion": "등산하다 + -는 것."
+            "reglaNombre": "Concesión: -기는 하지만",
+            "reglaFormula": "verbo o adjetivo + -기는 하지만 = es cierto que..., pero...",
+            "contexto": "Di qué te gusta de un pasatiempo y qué no.",
+            "palabras": ["등산은", "좋기는", "하지만", "힘들어요"],
+            "oracionCorrecta": "등산은 좋기는 하지만 힘들어요",
+            "explicacion": "좋다 + -기는 하지만."
           }
         },
         {
@@ -440,12 +440,12 @@
           "orden": 11,
           "formality": "formal",
           "payload": {
-            "oracionConError": "커피이나 차를 마셔요.",
-            "traduccion": "Bebo café o té.",
-            "reglaNombre": "Opción entre sustantivos: (이)나",
-            "reglaFormula": "sustantivo + (이)나 = o (entre dos opciones)",
-            "correccion": "커피나 차를 마셔요.",
-            "explicacion": "커피 termina en vocal: 나, no 이나."
+            "oracionConError": "차를 준비하 두었어요.",
+            "traduccion": "Dejé el té preparado.",
+            "reglaNombre": "Dejar algo preparado: -아/어 두다",
+            "reglaFormula": "verbo + -아/어 두다 = hacer algo de antemano y dejarlo listo",
+            "correccion": "차를 준비해 두었어요.",
+            "explicacion": "Antes de 두다 el verbo va conjugado con -아/어."
           }
         },
         {
@@ -454,33 +454,37 @@
           "formality": "formal",
           "payload": {
             "titulo": "Cada quien con su pasatiempo",
-            "texto": "제 이름은 수진이에요. 저는 주말마다 등산하는 것을 좋아해요. 산에 오르면 마음이 편해지고 새로운 풍경을 볼 수 있어요. 제 친구 민호는 사진 찍는 것을 좋아해요. 그래서 우리는 자주 같이 산에 가요. 저는 산을 오르고 민호는 사진을 찍어요. 집에 돌아오면 우리는 함께 사진을 보면서 이야기를 해요. 요리하는 것도 제 취미예요. 일요일 저녁에는 친구들을 초대해서 간단한 음식을 만들어 줘요. 혼자 요리할 때는 조용하지만 같이 먹을 때는 더 즐거워요. 다음 달에는 요리 수업을 들을 거예요.",
-            "traduccion": "Me llamo Sujin. Cada fin de semana me gusta hacer senderismo. Cuando subo a la montaña me siento tranquila y puedo ver paisajes nuevos. A mi amigo Minho le gusta tomar fotos. Por eso subimos juntos a la montaña a menudo. Yo subo y Minho hace fotos. Cuando volvemos a casa, miramos las fotos y conversamos. Cocinar también es mi pasatiempo. Los domingos por la noche invito a mis amigos y preparo comida sencilla. Cuando cocino sola hay silencio, pero cuando comemos juntos es más divertido. El próximo mes voy a tomar un curso de cocina.",
+            "texto": "제 취미는 사진을 찍는 것이에요. 사진을 찍기는 하지만 잘하지는 못해요. 그래도 사진을 보는 것을 좋아해요. 제 친구는 등산을 좋아해요. 등산은 좋기는 하지만 저에게는 조금 힘들어요. 그래서 저는 공원에서 산책을 해요. 오늘도 친구는 산에 오르고 저는 공원에서 사진을 찍어 두었어요. 우리는 취미가 다르기는 하지만 함께 있으면 즐거워요. 저녁에는 그 사진을 보면서 이야기를 하려고 해요.",
+            "traduccion": "Mi pasatiempo es tomar fotos. Tomo fotos, pero no las tomo bien. Aun así, me gusta verlas. A mi amigo le gusta el senderismo. El senderismo es bueno, pero para mí es un poco duro. Por eso paseo por el parque. Hoy también mi amigo subió a la montaña y yo dejé las fotos tomadas en el parque. Tenemos pasatiempos distintos, pero cuando estamos juntos lo pasamos bien. Por la tarde pienso mirar esas fotos y conversar.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué le gusta hacer a Sujin los fines de semana?",
-                "opciones": ["Hacer senderismo", "Ver películas", "Dormir todo el día"],
+                "enunciado": "¿Cuál es el pasatiempo de la persona que habla?",
+                "opciones": ["Tomar fotos", "Hacer senderismo", "Nadar"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 주말마다 등산하는 것을 좋아해요."
+                "explicacion": "Dice 제 취미는 사진을 찍는 것이에요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué le gusta hacer a Minho?",
-                "opciones": ["Tomar fotos", "Cocinar", "Cantar"],
+                "enunciado": "¿Por qué prefiere pasear por el parque?",
+                "opciones": [
+                  "Porque el senderismo le cuesta",
+                  "Porque no tiene tiempo",
+                  "Porque su amigo no quiere subir"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 민호는 사진 찍는 것을 좋아해요."
+                "explicacion": "Dice 등산은 좋기는 하지만 저에게는 조금 힘들어요."
               },
               {
                 "id": "r3",
-                "enunciado": "¿Qué hará Sujin el próximo mes?",
+                "enunciado": "¿Qué hicieron hoy?",
                 "opciones": [
-                  "Un curso de cocina",
-                  "Un viaje al extranjero",
-                  "Una clase de fotografía"
+                  "El amigo subió a la montaña y la persona dejó fotos tomadas",
+                  "Los dos subieron a la montaña",
+                  "Los dos tomaron fotos"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 요리 수업을 들을 거예요."
+                "explicacion": "Dice 친구는 산에 오르고 저는 공원에서 사진을 찍어 두었어요."
               }
             ]
           }
@@ -490,9 +494,9 @@
           "orden": 13,
           "formality": "formal",
           "payload": {
-            "coreano": "제 취미는 사진 찍는 것이에요",
-            "romanizacion": "je chwimineun sajin jjingneun geosieyo",
-            "traduccion": "Mi pasatiempo es tomar fotos."
+            "coreano": "등산은 좋기는 하지만 힘들어요",
+            "romanizacion": "deungsaneun jogineun hajiman himdeureoyo",
+            "traduccion": "El senderismo es bueno, pero es duro."
           }
         },
         {
@@ -500,60 +504,64 @@
           "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -는 것 y el reciclaje de (이)나.",
+            "instrucciones": "Repasa -기는 하지만 y el reciclaje de -아/어 두다.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 사진 찍는 것이에요?",
+                "enunciado": "¿Qué significa 등산은 좋기는 하지만 힘들어요?",
                 "tipo": "elegir",
-                "opciones": ["Es tomar fotos.", "Es una foto.", "Es una cámara."],
-                "respuesta": "Es tomar fotos.",
-                "explicacion": "-는 것 nominaliza la acción."
+                "opciones": [
+                  "El senderismo es bueno, pero es duro.",
+                  "El senderismo es duro, pero es bueno.",
+                  "El senderismo no es bueno ni duro."
+                ],
+                "respuesta": "El senderismo es bueno, pero es duro.",
+                "explicacion": "-기는 하지만 reconoce lo primero."
               },
               {
                 "id": "q2",
-                "enunciado": "Escribe en coreano: Me gusta nadar.",
+                "enunciado": "Completa en coreano: 등산은 좋___ 힘들어요",
                 "tipo": "escribir",
-                "respuesta": "저는 수영하는 것을 좋아해요.",
-                "explicacion": "수영하다 + -는 것."
+                "respuesta": "기는 하지만",
+                "explicacion": "La estructura completa es -기는 하지만."
               },
               {
                 "id": "q3",
-                "enunciado": "Completa en coreano: 제 취미는 사진 ___ 것이에요",
+                "enunciado": "Escribe en coreano: Me gusta cocinar, pero no lo hago bien.",
                 "tipo": "escribir",
-                "respuesta": "찍는",
-                "explicacion": "찍다 + -는."
+                "respuesta": "저는 요리를 좋아하기는 하지만 잘하지는 못해요.",
+                "explicacion": "좋아하다 + -기는 하지만."
               },
               {
                 "id": "q4",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "제 취미는 등산하는 것이에요.",
-                  "제 취미는 등산한 것이에요.",
-                  "제 취미는 등산할 것이에요."
+                  "이 영화는 재미있기는 하지만 조금 길어요.",
+                  "이 영화는 재미있지만기는 조금 길어요.",
+                  "이 영화는 재미있어기는 하지만 조금 길어요."
                 ],
-                "respuesta": "제 취미는 등산하는 것이에요.",
-                "explicacion": "Para un pasatiempo habitual se usa -는 것."
+                "respuesta": "이 영화는 재미있기는 하지만 조금 길어요.",
+                "explicacion": "La terminación se une a la raíz sin cambiar."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 혼자 있는 것도 좋아요?",
+                "enunciado": "¿Qué significa 사진을 찍기는 하지만 자주 찍지는 않아요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "También me gusta estar solo.",
-                  "No me gusta estar solo.",
-                  "Estoy solo ahora."
+                  "Tomo fotos, pero no las tomo con frecuencia.",
+                  "Tomo fotos todos los días.",
+                  "No tomo fotos nunca."
                 ],
-                "respuesta": "También me gusta estar solo.",
-                "explicacion": "있는 것 = el hecho de estar."
+                "respuesta": "Tomo fotos, pero no las tomo con frecuencia.",
+                "explicacion": "La segunda parte lleva -지는 않다."
               },
               {
                 "id": "q6",
-                "enunciado": "Escribe en coreano: Bebo café o té.",
+                "enunciado": "Escribe en coreano: Dejé el té preparado.",
                 "tipo": "escribir",
-                "respuesta": "저는 커피나 차를 마셔요.",
-                "explicacion": "커피 + 나."
+                "respuesta": "차를 준비해 두었어요.",
+                "explicacion": "Reciclaje de -아/어 두다."
               }
             ]
           }
@@ -577,51 +585,70 @@
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 커피나 차를 마셔요?",
+                "enunciado": "¿Qué significa 커피를 만들어 두었어요?",
                 "tipo": "elegir",
-                "opciones": ["Bebo café o té.", "Bebo solo café.", "No bebo té."],
-                "respuesta": "Bebo café o té.",
-                "explicacion": "(이)나 une dos opciones."
+                "opciones": [
+                  "Dejé el café preparado.",
+                  "Estoy tomando café.",
+                  "Voy a comprar café."
+                ],
+                "respuesta": "Dejé el café preparado.",
+                "explicacion": "만들어 두었어요 = lo dejé hecho de antemano."
               },
               {
                 "id": "q2",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
-                "opciones": ["커피나 차를 마셔요.", "커피이나 차를 마셔요.", "커피가 차를 마셔요."],
-                "respuesta": "커피나 차를 마셔요.",
-                "explicacion": "커피 termina en vocal: 나."
+                "opciones": [
+                  "차를 미리 준비해 두었어요.",
+                  "차를 미리 준비하 두었어요.",
+                  "차를 미리 준비하기 두었어요."
+                ],
+                "respuesta": "차를 미리 준비해 두었어요.",
+                "explicacion": "준비하다 + -아/어 두다."
               },
               {
                 "id": "q3",
-                "enunciado": "¿Qué significa 주말에는 영화나 음악을 즐겨요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Los fines de semana disfruto de películas o música.",
-                  "Los fines de semana trabajo.",
-                  "Solo veo películas."
-                ],
-                "respuesta": "Los fines de semana disfruto de películas o música.",
-                "explicacion": "영화나 음악 = películas o música."
+                "enunciado": "Completa en coreano: 물을 끓여 ___",
+                "tipo": "escribir",
+                "respuesta": "두세요",
+                "explicacion": "끓이다 + -어 두세요: déjela lista."
               },
               {
                 "id": "q4",
-                "enunciado": "¿Qué significa 사진 찍는 것이에요?",
+                "enunciado": "¿Qué significa 등산은 좋기는 하지만 힘들어요?",
                 "tipo": "elegir",
-                "opciones": ["Es tomar fotos.", "Es una foto.", "Es una cámara."],
-                "respuesta": "Es tomar fotos.",
-                "explicacion": "-는 것 nominaliza la acción."
+                "opciones": [
+                  "El senderismo es bueno, pero es duro.",
+                  "El senderismo es duro, pero es bueno.",
+                  "El senderismo no es bueno ni duro."
+                ],
+                "respuesta": "El senderismo es bueno, pero es duro.",
+                "explicacion": "-기는 하지만 reconoce lo primero."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 혼자 있는 것도 좋아요?",
+                "enunciado": "Elige la forma correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "También me gusta estar solo.",
-                  "No me gusta estar solo.",
-                  "Estoy solo ahora."
+                  "저는 요리를 좋아하기는 하지만 잘하지는 못해요.",
+                  "저는 요리를 좋아하지만기는 잘하지는 못해요.",
+                  "저는 요리를 좋아하기는 했지만 잘하지는 못해요."
                 ],
-                "respuesta": "También me gusta estar solo.",
-                "explicacion": "있는 것 = el hecho de estar."
+                "respuesta": "저는 요리를 좋아하기는 하지만 잘하지는 못해요.",
+                "explicacion": "La estructura es -기는 하지만."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué significa 이 영화는 재미있기는 하지만 조금 길어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Esta película es entretenida, pero es un poco larga.",
+                  "Esta película es larga, pero entretenida.",
+                  "Esta película no es entretenida."
+                ],
+                "respuesta": "Esta película es entretenida, pero es un poco larga.",
+                "explicacion": "재미있기는 하지만 = es entretenida, pero."
               }
             ]
           }

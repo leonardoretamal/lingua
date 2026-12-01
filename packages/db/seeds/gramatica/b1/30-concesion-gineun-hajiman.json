@@ -1,0 +1,51 @@
+{
+  "slug": "b1-concesion-gineun-hajiman",
+  "nombre": "Concesión: -기는 하지만",
+  "cefrLevel": "B1",
+  "formula": "verbo o adjetivo + -기는 하지만 = es cierto que..., pero...",
+  "orden": 30,
+  "ejemplos": [
+    {
+      "coreano": "등산은 좋기는 하지만 힘들어요.",
+      "romanizacion": "deungsaneun jogineun hajiman himdeureoyo",
+      "traduccion": "El senderismo es bueno, pero es duro."
+    },
+    {
+      "coreano": "저는 요리를 좋아하기는 하지만 잘하지는 못해요.",
+      "romanizacion": "jeoneun yorireul joahagineun hajiman jalhajineun motaeyo",
+      "traduccion": "Me gusta cocinar, pero no lo hago bien."
+    },
+    {
+      "coreano": "이 영화는 재미있기는 하지만 조금 길어요.",
+      "romanizacion": "i yeonghwaneun jaemiitgineun hajiman jogeum gireoyo",
+      "traduccion": "Esta película es entretenida, pero es un poco larga."
+    }
+  ],
+  "excepciones": [
+    "Primero se reconoce lo bueno y después se pone el pero: 좋기는 하지만, 재미있기는 하지만.",
+    "El tiempo verbal se marca en la primera parte si hace falta: 좋았기는 하지만.",
+    "No confundir con -지만 de A2: -기는 하지만 añade el matiz de que la primera parte también es cierta.",
+    "Con 있다 y 없다 se une igual: 있기는 하지만, 없기는 하지만."
+  ],
+  "comparacionEs": "Equivale a es cierto que..., pero... o sí, pero.... El español suele decir ya sé que..., pero.",
+  "comparacionEn": "It concedes a point before contrasting it: it is good, but it is hard.",
+  "comparacionZh": "El chino usa 虽然...但是... (suīrán...dànshì). El coreano marca la concesión con -기는 하지만 en el primer verbo o adjetivo.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "이 가방은 예쁘기는 하지만 너무 비싸요.",
+      "romanizacion": "i gabangeun yeppeugineun hajiman neomu bissayo",
+      "traduccion": "Este bolso es bonito, pero es demasiado caro."
+    },
+    {
+      "coreano": "한국어를 배우기는 하지만 아직 어려워요.",
+      "romanizacion": "hangugeoreul baeugineun hajiman ajik eoryeowoyo",
+      "traduccion": "Estoy aprendiendo coreano, pero todavía es difícil."
+    },
+    {
+      "coreano": "집이 작기는 하지만 아주 편해요.",
+      "romanizacion": "jibi jakgineun hajiman aju pyeonhaeyo",
+      "traduccion": "La casa es pequeña, pero es muy cómoda."
+    }
+  ],
+  "etimologia": "-기는 nominaliza la afirmación y 하지만 la contrasta: en cuanto a que es bueno, lo es, pero hay un pero."
+}

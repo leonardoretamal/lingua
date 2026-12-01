@@ -10,17 +10,17 @@
       "tipo": "estandar",
       "intencion": "produccion",
       "duracionMinutos": 7,
-      "reglaSlug": "b1-progresivo-go-itda",
+      "reglaSlug": "b1-proposito-gi-wihaeseo",
       "ejercicios": [
         {
           "tipo": "presentacion",
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "지금 청소하고 있어요.",
-            "romanizacion": "jigeum cheongsohago isseoyo",
-            "traduccion": "Ahora estoy limpiando.",
-            "nota": "-고 있다 describe una acción en curso.",
+            "coreano": "저녁을 만들기 위해서 재료를 사요.",
+            "romanizacion": "jeonyeogeul mandeulgi wihaeseo jaeryoreul sayo",
+            "traduccion": "Compro ingredientes para hacer la cena.",
+            "nota": "만들다 + -기 위해서: el fin va antes de la acción.",
             "formalidad": "formal"
           }
         },
@@ -29,10 +29,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "동생은 빨래하고 있어요.",
-            "romanizacion": "dongsaengeun ppallaehago isseoyo",
-            "traduccion": "Mi hermano está lavando la ropa.",
-            "nota": "빨래하다 + -고 있다.",
+            "coreano": "방을 청소하기 위해서 창문을 열었어요.",
+            "romanizacion": "bangeul cheongsohagi wihaeseo changmuneul yeoreosseoyo",
+            "traduccion": "Abrí la ventana para limpiar la habitación.",
+            "nota": "청소하다 + -기 위해서 = 청소하기 위해서.",
             "formalidad": "formal"
           }
         },
@@ -41,10 +41,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "저는 저녁을 요리하고 있어요.",
-            "romanizacion": "jeoneun jeonyeogeul yorihago isseoyo",
-            "traduccion": "Estoy cocinando la cena.",
-            "nota": "요리하다 + -고 있다.",
+            "coreano": "건강을 위해서 매일 운동을 해요.",
+            "romanizacion": "geongangeul wihaeseo maeil undongeul haeyo",
+            "traduccion": "Hago ejercicio todos los días por la salud.",
+            "nota": "Con un sustantivo va 을/를 위해서: 건강을 위해서.",
             "formalidad": "formal"
           }
         },
@@ -53,10 +53,10 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "쓰레기를 버리고 있어요.",
-            "romanizacion": "sseuregireul beorigo isseoyo",
-            "traduccion": "Estoy tirando la basura.",
-            "nota": "Recuerda: 친구에게 선물을 줬어요.",
+            "coreano": "빨래를 하기 위해서 비누를 샀어요.",
+            "romanizacion": "ppallaehagi wihaeseo binureul sasseoyo",
+            "traduccion": "Compré jabón para lavar la ropa.",
+            "nota": "El sujeto de las dos partes es la misma persona.",
             "formalidad": "formal"
           }
         },
@@ -65,10 +65,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "지금 청소하고 있어요.",
-            "opciones": ["Ahora estoy limpiando.", "Ya limpié.", "Voy a limpiar."],
+            "coreano": "저녁을 만들기 위해서 재료를 사요.",
+            "opciones": [
+              "Compro ingredientes para hacer la cena.",
+              "Compro la cena ya hecha.",
+              "Hago la cena para comprar ingredientes."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "-고 있다 indica acción en curso."
+            "explicacion": "만들기 위해서 marca el propósito."
           }
         },
         {
@@ -76,14 +80,14 @@
           "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "동생은 빨래하고 있어요.",
+            "coreano": "건강을 위해서 매일 운동을 해요.",
             "opciones": [
-              "Mi hermano está lavando la ropa.",
-              "Mi hermano lavó la ropa.",
-              "Mi hermano va a lavar la ropa."
+              "Hago ejercicio todos los días por la salud.",
+              "Hago ejercicio una vez al mes.",
+              "La salud me impide hacer ejercicio."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "빨래하고 있어요 = está lavando."
+            "explicacion": "Con sustantivos, 을/를 위해서."
           }
         },
         {
@@ -94,30 +98,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "청소하다",
-                "romanizacion": "cheongsohada",
-                "espanol": "limpiar"
+                "coreano": "청소",
+                "romanizacion": "cheongso",
+                "espanol": "limpieza"
               },
               {
                 "id": "p2",
-                "coreano": "빨래하다",
-                "romanizacion": "ppallaehada",
-                "espanol": "lavar la ropa"
+                "coreano": "빨래",
+                "romanizacion": "ppallae",
+                "espanol": "colada"
               },
               {
                 "id": "p3",
-                "coreano": "설거지하다",
-                "romanizacion": "seolgeojihada",
+                "coreano": "설거지",
+                "romanizacion": "seolgeoji",
                 "espanol": "lavar los platos"
               },
               {
                 "id": "p4",
-                "coreano": "정리하다",
-                "romanizacion": "jeongnihada",
-                "espanol": "ordenar"
+                "coreano": "요리",
+                "romanizacion": "yori",
+                "espanol": "cocina"
               }
             ],
-            "explicacion": "Tareas de la casa con -고 있다."
+            "explicacion": "Tareas de la casa que se hacen con un propósito."
           }
         },
         {
@@ -125,10 +129,10 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "지금 방을 ___ 있어요.",
-            "traduccion": "Ahora estoy ordenando la habitación.",
-            "respuesta": "정리하고",
-            "explicacion": "정리하다 + -고 있다 = 정리하고 있다."
+            "oracionConHueco": "방을 청소하___ 창문을 열었어요.",
+            "traduccion": "Abrí la ventana para limpiar la habitación.",
+            "respuesta": "기 위해서",
+            "explicacion": "청소하다 + -기 위해서."
           }
         },
         {
@@ -136,11 +140,11 @@
           "orden": 9,
           "formality": "formal",
           "payload": {
-            "espanol": "Estoy lavando los platos.",
-            "coreano": "저는 설거지하고 있어요.",
-            "romanizacion": "jeoneun seolgeojihago isseoyo",
-            "pista": "설거지하다 + -고 있다.",
-            "explicacion": "-고 있다 se une a la raíz del verbo."
+            "espanol": "Compro ingredientes para hacer la cena.",
+            "coreano": "저녁을 만들기 위해서 재료를 사요.",
+            "romanizacion": "jeonyeogeul mandeulgi wihaeseo jaeryoreul sayo",
+            "pista": "만들다 + -기 위해서.",
+            "explicacion": "El propósito se marca con -기 위해서."
           }
         },
         {
@@ -148,12 +152,12 @@
           "orden": 10,
           "formality": "formal",
           "payload": {
-            "reglaNombre": "Acción en curso: -고 있다",
-            "reglaFormula": "verbo + -고 있다 = estar haciendo algo ahora",
-            "contexto": "Di qué estás haciendo ahora.",
-            "palabras": ["지금", "청소하고", "있어요"],
-            "oracionCorrecta": "지금 청소하고 있어요",
-            "explicacion": "청소하다 + -고 있다."
+            "reglaNombre": "Propósito: -기 위해서",
+            "reglaFormula": "verbo + -기 위해서 / sustantivo + 을/를 위해서",
+            "contexto": "Di para qué haces ejercicio.",
+            "palabras": ["건강을", "위해서", "매일", "운동을", "해요"],
+            "oracionCorrecta": "건강을 위해서 매일 운동을 해요",
+            "explicacion": "Con un sustantivo se usa 을/를 위해서."
           }
         },
         {
@@ -161,12 +165,12 @@
           "orden": 11,
           "formality": "formal",
           "payload": {
-            "oracionConError": "친구에게서 선물을 줬어요.",
-            "traduccion": "Le di un regalo a un amigo.",
-            "reglaNombre": "A quién va dirigido: 에게/한테",
-            "reglaFormula": "persona + 에게 / 한테 / 께 = a (alguien)",
-            "correccion": "친구에게 선물을 줬어요.",
-            "explicacion": "에게서 marca el origen, no el destinatario."
+            "oracionConError": "친구에게 꽃을 사 추천했어요.",
+            "traduccion": "Le recomendé a mi amigo comprar flores.",
+            "reglaNombre": "Recomendar algo a alguien: -라고 추천하다",
+            "reglaFormula": "persona + 에게 + verbo + -(으)라고 추천하다",
+            "correccion": "친구에게 꽃을 사라고 추천했어요.",
+            "explicacion": "El verbo recomendado necesita -라고 antes de 추천하다."
           }
         },
         {
@@ -175,29 +179,37 @@
           "formality": "formal",
           "payload": {
             "titulo": "La casa compartida",
-            "texto": "저는 대학생이고 두 친구와 함께 집을 쓰고 있어요. 우리 집은 작지만 아주 편해요. 오늘은 토요일이라서 모두 집에 있어요. 지금 저는 방을 정리하고 있어요. 제 친구 민수는 부엌에서 설거지하고 있어요. 또 다른 친구 지영은 빨래하고 있어요. 우리는 집안일을 함께 나누니까 힘들지 않아요. 청소는 토요일마다 하고 빨래는 주말에 해요. 일이 끝나면 우리는 같이 점심을 먹어요. 오늘은 민수가 김치찌개를 만들고 있어요. 집이 깨끗해지면 기분이 아주 좋아요.",
-            "traduccion": "Soy estudiante universitaria y comparto casa con dos amigos. Nuestra casa es pequeña, pero muy cómoda. Hoy es sábado, así que todos estamos en casa. Ahora estoy ordenando mi habitación. Mi amigo Minsu está lavando los platos en la cocina. Mi otra amiga Jiyoung está lavando la ropa. Como compartimos las tareas, no es duro. Limpiamos cada sábado y lavamos la ropa el fin de semana. Cuando terminamos, almorzamos juntos. Hoy Minsu está preparando kimchi jjigae. Cuando la casa queda limpia, me siento muy bien.",
+            "texto": "우리 집은 토요일마다 같이 청소를 해요. 청소를 빨리 끝내기 위해서 아침 일찍 시작해요. 저는 방을 정리하기 위해서 아침부터 일했어요. 동생은 빨래를 하기 위해서 아침에 일찍 일어났어요. 어머니는 저녁을 만들기 위해서 시장에 가셨어요. 우리는 가족을 위해서 집안일을 나누어서 해요. 일을 다 끝내면 우리는 같이 영화를 봐요. 집이 깨끗하면 기분이 좋아요.",
+            "traduccion": "En nuestra casa limpiamos juntos cada sábado. Para terminar rápido la limpieza, empezamos temprano. Yo trabajé desde la mañana para ordenar mi habitación. Mi hermano menor se levantó temprano para lavar la ropa. Mi madre fue al mercado para hacer la cena. Repartimos las tareas por la familia. Cuando terminamos todo, vemos una película juntos. Cuando la casa está limpia, me siento bien.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cuántas personas viven en la casa?",
-                "opciones": ["Tres", "Dos", "Cuatro"],
+                "enunciado": "¿Por qué empiezan temprano?",
+                "opciones": [
+                  "Para terminar rápido la limpieza",
+                  "Para ver una película",
+                  "Para ir al mercado"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 두 친구와 함께 집을 쓰고 있어요."
+                "explicacion": "Dice 청소를 빨리 끝내기 위해서 아침 일찍 시작해요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué está haciendo Minsu?",
-                "opciones": ["Lavando los platos", "Ordenando su habitación", "Lavando la ropa"],
+                "enunciado": "¿Qué hizo la persona desde la mañana?",
+                "opciones": [
+                  "Trabajar para ordenar su habitación",
+                  "Ver una película",
+                  "Ir al mercado"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 민수는 부엌에서 설거지하고 있어요."
+                "explicacion": "Dice 방을 정리하기 위해서 아침부터 일했어요."
               },
               {
                 "id": "r3",
-                "enunciado": "¿Qué cocina Minsu hoy?",
-                "opciones": ["Kimchi jjigae", "Bulgogi", "Pastel"],
+                "enunciado": "¿Qué hacen cuando terminan las tareas?",
+                "opciones": ["Ven una película juntos", "Salen al mercado", "Duermen"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 민수가 김치찌개를 만들고 있어요."
+                "explicacion": "Dice 일을 다 끝내면 우리는 같이 영화를 봐요."
               }
             ]
           }
@@ -207,9 +219,9 @@
           "orden": 13,
           "formality": "formal",
           "payload": {
-            "coreano": "지금 청소하고 있어요",
-            "romanizacion": "jigeum cheongsohago isseoyo",
-            "traduccion": "Ahora estoy limpiando."
+            "coreano": "저녁을 만들기 위해서 재료를 사요",
+            "romanizacion": "jeonyeogeul mandeulgi wihaeseo jaeryoreul sayo",
+            "traduccion": "Compro ingredientes para hacer la cena."
           }
         },
         {
@@ -217,60 +229,64 @@
           "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -고 있다 y el reciclaje de 에게.",
+            "instrucciones": "Repasa -기 위해서 y el vocabulario de las tareas de casa.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 지금 청소하고 있어요?",
+                "enunciado": "¿Qué significa 저녁을 만들기 위해서 재료를 사요?",
                 "tipo": "elegir",
-                "opciones": ["Ahora estoy limpiando.", "Ya limpié.", "Voy a limpiar."],
-                "respuesta": "Ahora estoy limpiando.",
-                "explicacion": "-고 있다 indica acción en curso."
+                "opciones": [
+                  "Compro ingredientes para hacer la cena.",
+                  "Compro la cena ya hecha.",
+                  "Hago la cena para comprar ingredientes."
+                ],
+                "respuesta": "Compro ingredientes para hacer la cena.",
+                "explicacion": "만들기 위해서 marca el propósito."
               },
               {
                 "id": "q2",
-                "enunciado": "Escribe en coreano: Estoy lavando los platos.",
+                "enunciado": "Completa en coreano: 방을 청소하___ 창문을 열었어요",
                 "tipo": "escribir",
-                "respuesta": "저는 설거지하고 있어요.",
-                "explicacion": "설거지하다 + -고 있다."
+                "respuesta": "기 위해서",
+                "explicacion": "청소하다 + -기 위해서."
               },
               {
                 "id": "q3",
-                "enunciado": "Completa en coreano: 지금 방을 ___ 있어요",
+                "enunciado": "Escribe en coreano: Hago ejercicio todos los días por la salud.",
                 "tipo": "escribir",
-                "respuesta": "정리하고",
-                "explicacion": "정리하다 + -고 있다."
+                "respuesta": "건강을 위해서 매일 운동을 해요.",
+                "explicacion": "Con sustantivos va 을/를 위해서."
               },
               {
                 "id": "q4",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "지금 청소하고 있어요.",
-                  "지금 청소해 있어요.",
-                  "지금 청소하 하고 있어요."
+                  "건강을 위해서 매일 운동을 해요.",
+                  "건강을 위해사 매일 운동을 해요.",
+                  "건강이 위해서 매일 운동을 해요."
                 ],
-                "respuesta": "지금 청소하고 있어요.",
-                "explicacion": "-고 있다 se une a la raíz limpia."
+                "respuesta": "건강을 위해서 매일 운동을 해요.",
+                "explicacion": "La forma fija es 위해서."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 동생은 빨래하고 있어요?",
+                "enunciado": "¿Qué significa 빨래를 하기 위해서 비누를 샀어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Mi hermano está lavando la ropa.",
-                  "Mi hermano lavó la ropa.",
-                  "Mi hermano va a lavar la ropa."
+                  "Compré jabón para lavar la ropa.",
+                  "Lavé la ropa con jabón.",
+                  "Compré ropa para lavar el jabón."
                 ],
-                "respuesta": "Mi hermano está lavando la ropa.",
-                "explicacion": "빨래하고 있어요 = está lavando."
+                "respuesta": "Compré jabón para lavar la ropa.",
+                "explicacion": "하기 위해서 expresa el fin."
               },
               {
                 "id": "q6",
-                "enunciado": "Escribe en coreano: Le di un regalo a un amigo.",
+                "enunciado": "Escribe en coreano: Le recomendé a mi amigo comprar flores.",
                 "tipo": "escribir",
-                "respuesta": "친구에게 선물을 줬어요.",
-                "explicacion": "Reciclaje de 에게."
+                "respuesta": "친구에게 꽃을 사라고 추천했어요.",
+                "explicacion": "Reciclaje de -라고 추천하다."
               }
             ]
           }
@@ -331,7 +347,7 @@
             "coreano": "같이 하면 힘들지 않아요.",
             "romanizacion": "gachi hamyeon himdeulji anayo",
             "traduccion": "Si lo hacemos juntos, no es duro.",
-            "nota": "Recuerda: 지금 청소하고 있어요.",
+            "nota": "Recuerda: 저녁을 만들기 위해서 재료를 사요.",
             "formalidad": "formal"
           }
         },
@@ -436,12 +452,12 @@
           "orden": 11,
           "formality": "formal",
           "payload": {
-            "oracionConError": "지금 청소해 있어요.",
-            "traduccion": "Ahora estoy limpiando.",
-            "reglaNombre": "Acción en curso: -고 있다",
-            "reglaFormula": "verbo + -고 있다 = estar haciendo algo ahora",
-            "correccion": "지금 청소하고 있어요.",
-            "explicacion": "-고 있다 se une a la raíz del verbo: 청소하 + 고 있다."
+            "oracionConError": "저녁을 만드는 위해서 재료를 사요.",
+            "traduccion": "Compro ingredientes para hacer la cena.",
+            "reglaNombre": "Propósito: -기 위해서",
+            "reglaFormula": "verbo + -기 위해서 / sustantivo + 을/를 위해서",
+            "correccion": "저녁을 만들기 위해서 재료를 사요.",
+            "explicacion": "Después de la raíz del verbo va -기 위해서, no -는 위해서."
           }
         },
         {
@@ -492,7 +508,7 @@
           "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -기가 con adjetivos y el reciclaje de -고 있다.",
+            "instrucciones": "Repasa -기가 con adjetivos y el reciclaje de -기 위해서.",
             "preguntas": [
               {
                 "id": "q1",
@@ -542,10 +558,10 @@
               },
               {
                 "id": "q6",
-                "enunciado": "Escribe en coreano: Ahora estoy limpiando.",
+                "enunciado": "Escribe en coreano: Compro ingredientes para hacer la cena.",
                 "tipo": "escribir",
-                "respuesta": "지금 청소하고 있어요.",
-                "explicacion": "Reciclaje de -고 있다."
+                "respuesta": "저녁을 만들기 위해서 재료를 사요.",
+                "explicacion": "Reciclaje de -기 위해서."
               }
             ]
           }
@@ -569,35 +585,34 @@
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 지금 청소하고 있어요?",
+                "enunciado": "¿Qué significa 저녁을 만들기 위해서 재료를 사요?",
                 "tipo": "elegir",
-                "opciones": ["Ahora estoy limpiando.", "Ya limpié.", "Voy a limpiar."],
-                "respuesta": "Ahora estoy limpiando.",
-                "explicacion": "-고 있다 indica acción en curso."
+                "opciones": [
+                  "Compro ingredientes para hacer la cena.",
+                  "Compro la cena ya hecha.",
+                  "Hago la cena para comprar ingredientes."
+                ],
+                "respuesta": "Compro ingredientes para hacer la cena.",
+                "explicacion": "만들기 위해서 marca el propósito."
               },
               {
                 "id": "q2",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "지금 청소하고 있어요.",
-                  "지금 청소해 있어요.",
-                  "지금 청소하 하고 있어요."
+                  "건강을 위해서 매일 운동을 해요.",
+                  "건강을 위해사 매일 운동을 해요.",
+                  "건강이 위해서 매일 운동을 해요."
                 ],
-                "respuesta": "지금 청소하고 있어요.",
-                "explicacion": "-고 있다 se une a la raíz limpia."
+                "respuesta": "건강을 위해서 매일 운동을 해요.",
+                "explicacion": "La forma fija es 위해서."
               },
               {
                 "id": "q3",
-                "enunciado": "¿Qué significa 동생은 빨래하고 있어요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Mi hermano está lavando la ropa.",
-                  "Mi hermano lavó la ropa.",
-                  "Mi hermano va a lavar la ropa."
-                ],
-                "respuesta": "Mi hermano está lavando la ropa.",
-                "explicacion": "빨래하고 있어요 = está lavando."
+                "enunciado": "Completa en coreano: 방을 청소하___ 창문을 열었어요",
+                "tipo": "escribir",
+                "respuesta": "기 위해서",
+                "explicacion": "청소하다 + -기 위해서."
               },
               {
                 "id": "q4",

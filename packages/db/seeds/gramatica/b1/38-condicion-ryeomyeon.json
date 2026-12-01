@@ -1,0 +1,51 @@
+{
+  "slug": "b1-condicion-ryeomyeon",
+  "nombre": "Condición de un plan: -(으)려면",
+  "cefrLevel": "B1",
+  "formula": "verbo + -(으)려면 = si se quiere, para (hacer algo)",
+  "orden": 38,
+  "ejemplos": [
+    {
+      "coreano": "한국어를 잘하려면 매일 연습해야 해요.",
+      "romanizacion": "hangugeoreul jalharyeomyeon maeil yeonseuphaeya haeyo",
+      "traduccion": "Si quieres hablar bien coreano, tienes que practicar todos los días."
+    },
+    {
+      "coreano": "여행을 가려면 표를 미리 사야 해요.",
+      "romanizacion": "yeohaengeul garyeomyeon pyoreul miri sayah haeyo",
+      "traduccion": "Si quieres viajar, tienes que comprar el billete con antelación."
+    },
+    {
+      "coreano": "내일 일찍 일어나려면 오늘 일찍 자야 해요.",
+      "romanizacion": "naeil iljjik ireonaryeomyeon oneul iljjik jayah haeyo",
+      "traduccion": "Si quieres levantarte temprano mañana, tienes que acostarte temprano hoy."
+    }
+  ],
+  "excepciones": [
+    "Es la contracción de -려고 하면.",
+    "Con 받침 se usa -으려면: 먹으려면. Sin 받침, -려면: 가려면.",
+    "La raíz que termina en ㄹ la pierde: 살다 → 살려면.",
+    "La oración principal suele llevar -아/어야 하다, -(으)세요 o -는 게 좋다."
+  ],
+  "comparacionEs": "Equivale a si quieres o para del español cuando la segunda parte explica qué hay que hacer.",
+  "comparacionEn": "It means if you want to or in order to, usually followed by an obligation.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "표를 사려면 줄을 서야 해요.",
+      "romanizacion": "pyoreul saryeomyeon jureul seoya haeyo",
+      "traduccion": "Para comprar la entrada hay que hacer fila."
+    },
+    {
+      "coreano": "건강을 지키려면 규칙적으로 움직여야 해요.",
+      "romanizacion": "geongangeul jikiryemyeon gyuchikjeogeuro umjigyeoya haeyo",
+      "traduccion": "Para cuidar la salud hay que moverse con regularidad."
+    },
+    {
+      "coreano": "늦지 않으려면 지금 출발해야 해요.",
+      "romanizacion": "neutji aneuryeomyeon jigeum chulbalhaeya haeyo",
+      "traduccion": "Para no llegar tarde hay que salir ahora."
+    }
+  ],
+  "etimologia": "려면 une la intención -려고 con la condición -면: si se pretende algo, entonces.",
+  "comparacionZh": "El chino usa 要想 (yào xiǎng) o 如果 (rúguǒ) más la obligación. El coreano concentra la condición y la intención en -려면."
+}
