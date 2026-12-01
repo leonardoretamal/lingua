@@ -385,6 +385,54 @@
               }
             ]
           }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Quinto bloque: cambios con la pasiva y encargos con la causativa.",
+            "preguntas": [
+              {
+                "id": "b5q1",
+                "enunciado": "¿Qué significa 보일러가 어제 다 고쳐졌어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La caldera quedó reparada ayer.",
+                  "La caldera se rompió ayer.",
+                  "El técnico compró una caldera ayer."
+                ],
+                "respuesta": "La caldera quedó reparada ayer.",
+                "explicacion": "고치다 + -어지다: 고쳐지다, pasiva centrada en el resultado."
+              },
+              {
+                "id": "b5q2",
+                "enunciado": "Completa: 신청서는 창구에서 접수___",
+                "tipo": "escribir",
+                "respuesta": "됩니다",
+                "explicacion": "접수하다 + -되다: 접수되다."
+              },
+              {
+                "id": "b5q3",
+                "enunciado": "¿Qué significa 수리 기사님에게 보일러를 고치게 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Hice que el técnico reparara la caldera.",
+                  "El técnico reparó la caldera sin ayuda.",
+                  "La caldera se reparó sola."
+                ],
+                "respuesta": "Hice que el técnico reparara la caldera.",
+                "explicacion": "-게 하다 presenta al sujeto como quien hace actuar a otro."
+              },
+              {
+                "id": "b5q4",
+                "enunciado": "Escribe: Hice que el empleado confirmara la reserva otra vez.",
+                "tipo": "escribir",
+                "respuesta": "직원에게 예약을 다시 확인하게 했어요.",
+                "explicacion": "확인하다 + -게 하다."
+              }
+            ]
+          }
         }
       ]
     }

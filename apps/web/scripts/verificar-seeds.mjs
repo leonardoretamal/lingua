@@ -1,5 +1,5 @@
-// Integridad de los seeds de A0 y A2 sin dependencias nuevas: cursos,
-// gramática y lecciones cruzan entre sí (unidades, reglas y slugs).
+// Integridad de los seeds de A0, A1, A2, B1 y B2 sin dependencias nuevas:
+// cursos, gramática y lecciones cruzan entre sí (unidades, reglas y slugs).
 // Se ejecuta con la eliminación de tipos de Node:
 //
 //   pnpm --filter @lingua/web test:seeds
@@ -55,7 +55,7 @@ function leerJson(ruta) {
   return JSON.parse(readFileSync(ruta, 'utf8'))
 }
 
-for (const nivel of ['a0', 'a2']) {
+for (const nivel of ['a0', 'a1', 'a2', 'b1', 'b2']) {
   const esperado = nivel.toUpperCase()
   const curso = leerJson(join(SEMILLAS, 'cursos', `coreano-${nivel}.json`))
   const etiqueta = `curso coreano-${nivel}`
@@ -99,6 +99,7 @@ for (const nivel of ['a0', 'a2']) {
     comprobar(
       Array.isArray(regla.ejemplos) &&
         regla.ejemplos.length >= 3 &&
+        regla.ejemplos.length <= 5 &&
         regla.ejemplos.every((ejemplo) => ejemplo.coreano && ejemplo.traduccion),
       `gramática ${nivel}/${regla.slug}: trae 3 a 5 ejemplos con traducción`,
     )

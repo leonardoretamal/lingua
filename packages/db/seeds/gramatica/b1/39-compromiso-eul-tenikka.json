@@ -1,0 +1,51 @@
+{
+  "slug": "b1-compromiso-eul-tenikka",
+  "nombre": "Compromiso o suposición: -(으)ㄹ 테니까",
+  "cefrLevel": "B1",
+  "formula": "verbo o adjetivo + -(으)ㄹ 테니까 = yo me encargo, así que / supongo que, así que",
+  "orden": 39,
+  "ejemplos": [
+    {
+      "coreano": "제가 표를 살 테니까 먼저 들어가세요.",
+      "romanizacion": "jega pyoreul sal tenikka meonjeo deureogaseyo",
+      "traduccion": "Yo compro las entradas, así que entre primero."
+    },
+    {
+      "coreano": "제가 짐을 들 테니까 문을 열어 주세요.",
+      "romanizacion": "jega jimeul deul tenikka muneul yeoreo juseyo",
+      "traduccion": "Yo llevo el equipaje, así que ábrame la puerta."
+    },
+    {
+      "coreano": "내일은 바쁠 테니까 오늘 만나요.",
+      "romanizacion": "naeireun bappeul tenikka oneul mannayo",
+      "traduccion": "Mañana estaré ocupado, así que nos vemos hoy."
+    }
+  ],
+  "excepciones": [
+    "Se escribe con espacio: -(으)ㄹ 테니까, no -ㄹ테니까.",
+    "En primera persona expresa compromiso; en segunda o tercera, suposición.",
+    "En habla informal se acorta a -(으)ㄹ 테니.",
+    "No es una causa simple: añade la intención o la suposición de quien habla."
+  ],
+  "comparacionEs": "Es el yo me encargo de o el supongo que, así que del español: prepara al otro para lo que va a pasar.",
+  "comparacionEn": "It combines intention or supposition with because, often to reassure the listener.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "제가 먼저 가서 기다릴 테니까 천천히 오세요.",
+      "romanizacion": "jega meonjeo gaseo gidaril tenikka cheoncheonhi oseyo",
+      "traduccion": "Yo voy primero y espero, así que venga sin prisa."
+    },
+    {
+      "coreano": "길이 막힐 테니까 지하철을 타세요.",
+      "romanizacion": "giri makil tenikka jihacheoreul taseyo",
+      "traduccion": "Habrá tráfico, así que tome el metro."
+    },
+    {
+      "coreano": "친구가 좋아할 테니까 선물을 준비해요.",
+      "romanizacion": "chinguga joahal tenikka seonmureul junbihaeyo",
+      "traduccion": "Al amigo le va a gustar, así que preparo un regalo."
+    }
+  ],
+  "etimologia": "터 es un sustantivo dependiente que expresa intención o suposición; con 이다 da 터이다 y de ahí -(으)ㄹ 테니까.",
+  "comparacionZh": "El chino usa 我来...吧 para ofrecerse y 会...所以 para suponer. El coreano reúne las dos ideas en -(으)ㄹ 테니까."
+}

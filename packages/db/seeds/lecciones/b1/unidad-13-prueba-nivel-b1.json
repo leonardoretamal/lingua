@@ -10,343 +10,221 @@
       "tipo": "prueba-nivel",
       "intencion": "prueba",
       "duracionMinutos": 6,
-      "reglaSlug": "b1-contexto-neunde",
+      "reglaSlug": "b1-compromiso-eul-tenikka",
       "ejercicios": [
         {
-          "tipo": "lectura",
           "orden": 1,
           "formality": "formal",
+          "tipo": "lectura",
           "payload": {
-            "titulo": "Un mes de estudio",
-            "texto": "저는 한국어를 배우는 학생이에요. 저는 매일 아침에 한국어를 공부해요. 수업에 가기 전에 단어를 외우고 자기 전에 일기를 써요. 지난달에는 친구와 같이 제주도에 여행을 갔어요. 우리는 일주일 동안 머물렀는데 날씨가 아주 좋았어요. 제가 찍은 사진을 보면 그때가 생각나요. 요즘은 취미로 한국 요리를 배우고 있어요. 요리하기가 조금 힘들지만 아주 재미있어요. 다음 달에는 한국 친구를 집에 초대하기로 했어요. 그 친구에게 한국 음식을 만들어 주고 싶어요. 앞으로도 꾸준히 공부해서 좋은 결과를 만들고 싶어요.",
-            "traduccion": "Soy estudiante de coreano. Estudio coreano todas las mañanas. Antes de ir a clase memorizo vocabulario y antes de dormir escribo un diario. El mes pasado viajé a Jeju con una amiga. Nos quedamos una semana y el clima fue muy bueno. Cuando veo las fotos que tomé, recuerdo esos días. Últimamente estoy aprendiendo cocina coreana como pasatiempo. Cocinar es un poco duro, pero es muy divertido. El próximo mes decidí invitar a casa a un amigo coreano. Quiero prepararle comida coreana. En el futuro quiero seguir estudiando y lograr buenos resultados.",
+            "titulo": "Un año de coreano",
+            "texto": "저는 한국어를 공부해요. 수업에 가는 김에 도서관에도 들러요. 도서관에서 책을 빌려 두었어요. 말하기는 아직 어렵기는 하지만 매일 연습하고 있어요. 한국 친구가 이 책을 읽어 보라고 추천해 주었어요. 그래서 요즘은 이 책을 읽어요. 잘 읽으려면 모르는 단어를 먼저 찾아야 해요. 잊어버리지 않도록 공책에 써요. 내일은 친구에게 책 이야기를 해 줄까 해요. 친구도 재미있어할 테니까 같이 읽자고 할 거예요.",
+            "traduccion": "Estudio coreano. Aprovechando que voy a clase, también paso por la biblioteca. Dejé un libro sacado de la biblioteca. Hablar todavía es difícil, pero practico todos los días. Un amigo coreano me recomendó que leyera este libro. Por eso estos días leo ese libro. Para leer bien hay que buscar primero las palabras que no conozco. Las escribo en un cuaderno para no olvidarlas. Mañana estoy pensando en contarle a mi amigo la historia del libro. Como a él también le va a interesar, voy a proponerle leerlo juntos.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Qué hace antes de ir a clase?",
-                "opciones": ["Memoriza vocabulario", "Cocina comida coreana", "Escribe un diario"],
+                "enunciado": "¿Qué hace la persona aprovechando que va a clase?",
+                "opciones": ["Pasa por la biblioteca", "Va al cine", "Compra un café"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 수업에 가기 전에 단어를 외우고."
+                "explicacion": "Dice 수업에 가는 김에 도서관에도 들러요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Cuánto tiempo estuvo en Jeju?",
-                "opciones": ["Una semana", "Un mes", "Tres días"],
+                "enunciado": "¿Qué le recomendó su amigo coreano?",
+                "opciones": [
+                  "Que leyera este libro",
+                  "Que viera una película",
+                  "Que escribiera un diario"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 일주일 동안 머물렀는데."
+                "explicacion": "Dice 이 책을 읽어 보라고 추천해 주었어요."
               },
               {
                 "id": "r3",
-                "enunciado": "¿Qué decidió hacer el próximo mes?",
+                "enunciado": "¿Qué hace para no olvidar las palabras?",
                 "opciones": [
-                  "Invitar a un amigo coreano a su casa",
-                  "Viajar a Jeju otra vez",
-                  "Empezar un curso de fotografía"
+                  "Las escribe en un cuaderno",
+                  "Las repite en voz alta",
+                  "Las busca otra vez cada día"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 한국 친구를 집에 초대하기로 했어요."
+                "explicacion": "Dice 잊어버리지 않도록 공책에 써요."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
           "orden": 2,
           "formality": "formal",
+          "tipo": "test-mixto",
           "payload": {
-            "instrucciones": "Bloque 1: unidades 1 a 4. Elige o escribe la respuesta correcta.",
+            "instrucciones": "Bloque 1: unidades 2 y 3. Elige o escribe la respuesta correcta.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 회사원?",
-                "tipo": "elegir",
-                "opciones": ["Empleado de empresa", "Enfermera", "Cocinero"],
-                "respuesta": "Empleado de empresa",
-                "explicacion": "Unidad 1: 회사원 es empleado de empresa."
+                "enunciado": "Completa en coreano: 손님을 위해서 차를 준비해 ___",
+                "tipo": "escribir",
+                "respuesta": "두었어요",
+                "explicacion": "Unidad 2: -아/어 두다 deja algo preparado de antemano."
               },
               {
                 "id": "q2",
-                "enunciado": "Escribe en coreano: Mi trabajo es ayudar a las personas.",
-                "tipo": "escribir",
-                "respuesta": "저는 사람을 돕는 일을 해요.",
-                "explicacion": "Unidad 1: verbo + -는 일."
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 가방은 예쁘기는 하지만 너무 비싸요.",
+                  "이 가방은 예쁘기는 하지만고 너무 비싸요.",
+                  "이 가방은 예쁘기 하지만 너무 비싸요."
+                ],
+                "respuesta": "이 가방은 예쁘기는 하지만 너무 비싸요.",
+                "explicacion": "Unidad 2: -기는 하지만 concede y luego contrasta."
               },
               {
                 "id": "q3",
-                "enunciado": "¿Qué significa 저는 의사가 아니에요?",
+                "enunciado": "¿Qué significa 어제 그 식당에 가 봤는데 음식이 아주 맛있더라고요?",
                 "tipo": "elegir",
-                "opciones": ["No soy médico.", "Soy médico.", "No soy enfermera."],
-                "respuesta": "No soy médico.",
-                "explicacion": "Unidad 1: N이/가 아니다."
+                "opciones": [
+                  "Ayer fui a ese restaurante y comprobé que la comida estaba muy rica.",
+                  "Ayer me dijeron que la comida de ese restaurante es rica.",
+                  "Ayer cociné en ese restaurante."
+                ],
+                "respuesta": "Ayer fui a ese restaurante y comprobé que la comida estaba muy rica.",
+                "explicacion": "Unidad 3: -더라고요 cuenta algo que el hablante experimentó."
               },
               {
                 "id": "q4",
-                "enunciado": "Escribe en coreano: Bebo café o té.",
+                "enunciado": "Escribe en coreano: Le recomendé a mi amiga que leyera este libro.",
                 "tipo": "escribir",
-                "respuesta": "저는 커피나 차를 마셔요.",
-                "explicacion": "Unidad 2: (이)나."
-              },
-              {
-                "id": "q5",
-                "enunciado": "¿Qué significa 사진 찍는 것이에요?",
-                "tipo": "elegir",
-                "opciones": ["Es tomar fotos.", "Es una foto.", "Es una cámara."],
-                "respuesta": "Es tomar fotos.",
-                "explicacion": "Unidad 2: -는 것."
-              },
-              {
-                "id": "q6",
-                "enunciado": "Escribe en coreano: Como llueve, lleve un paraguas.",
-                "tipo": "escribir",
-                "respuesta": "비가 오니까 우산을 가져가세요.",
-                "explicacion": "Unidad 3: -(으)니까."
-              },
-              {
-                "id": "q7",
-                "enunciado": "¿Qué significa 지금 청소하고 있어요?",
-                "tipo": "elegir",
-                "opciones": ["Ahora estoy limpiando.", "Ya limpié.", "Voy a limpiar."],
-                "respuesta": "Ahora estoy limpiando.",
-                "explicacion": "Unidad 4: -고 있다."
+                "respuesta": "친구에게 이 책을 읽어 보라고 추천했어요.",
+                "explicacion": "Unidad 3: -라고 추천하다 recomienda una acción."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
           "orden": 3,
           "formality": "formal",
+          "tipo": "test-mixto",
           "payload": {
-            "instrucciones": "Bloque 2: unidades 5 a 8. Elige o escribe la respuesta correcta.",
+            "instrucciones": "Bloque 2: unidades 4 y 5. Elige o escribe la respuesta correcta.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "Completa en coreano: 두 시간 ___ 기다렸어요",
+                "enunciado": "Completa en coreano: 한국에서 일하___ 한국어를 배워요",
                 "tipo": "escribir",
-                "respuesta": "동안",
-                "explicacion": "Unidad 5: 동안 marca duración."
+                "respuesta": "기 위해서",
+                "explicacion": "Unidad 4: -기 위해서 expresa el fin."
               },
               {
                 "id": "q2",
-                "enunciado": "¿Qué significa 내일 떠나기로 했어요?",
-                "tipo": "elegir",
-                "opciones": ["Decidimos salir mañana.", "Salimos ayer.", "No queremos salir."],
-                "respuesta": "Decidimos salir mañana.",
-                "explicacion": "Unidad 5: -기로 하다."
+                "enunciado": "Completa en coreano: 시장에 가___ 과일도 샀어요",
+                "tipo": "escribir",
+                "respuesta": "는 김에",
+                "explicacion": "Unidad 5: -는 김에 aprovecha una acción para hacer otra."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe en coreano: Deme té, no café.",
-                "tipo": "escribir",
-                "respuesta": "커피 말고 차를 주세요.",
-                "explicacion": "Unidad 6: 말고."
-              },
-              {
-                "id": "q4",
-                "enunciado": "¿Qué significa 문이 열려 있어요?",
+                "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "La puerta está abierta.",
-                  "La puerta se abre ahora.",
-                  "La puerta está cerrada."
+                  "나가려다가 비가 와서 집에 있었어요.",
+                  "나가려다가서 비가 와서 집에 있었어요.",
+                  "나가으려다가 비가 와서 집에 있었어요."
                 ],
-                "respuesta": "La puerta está abierta.",
-                "explicacion": "Unidad 6: -아/어 있다."
-              },
-              {
-                "id": "q5",
-                "enunciado": "Escribe en coreano: Puedo reservar por internet.",
-                "tipo": "escribir",
-                "respuesta": "인터넷으로 예약할 수 있어요.",
-                "explicacion": "Unidad 7: -(으)ㄹ 수 있다."
-              },
-              {
-                "id": "q6",
-                "enunciado": "¿Qué significa 어제 본 영화?",
-                "tipo": "elegir",
-                "opciones": [
-                  "La película que vi ayer",
-                  "La película que veré mañana",
-                  "La película de la tienda"
-                ],
-                "respuesta": "La película que vi ayer",
-                "explicacion": "Unidad 7: modificador -(으)ㄴ."
-              },
-              {
-                "id": "q7",
-                "enunciado": "Completa en coreano: 도서관에서 큰 소리로 ___ 안 돼요",
-                "tipo": "escribir",
-                "respuesta": "말하면",
-                "explicacion": "Unidad 8: -(으)면 안 되다."
-              },
-              {
-                "id": "q8",
-                "enunciado": "¿Qué significa 여기 앉아도 돼요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Puede sentarse aquí.",
-                  "No puede sentarse aquí.",
-                  "Aquí no hay asientos."
-                ],
-                "respuesta": "Puede sentarse aquí.",
-                "explicacion": "Unidad 8: -아도/어도 되다."
+                "respuesta": "나가려다가 비가 와서 집에 있었어요.",
+                "explicacion": "Unidad 5: -려다가 intenta y cambia de idea."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
           "orden": 4,
           "formality": "formal",
+          "tipo": "test-mixto",
           "payload": {
-            "instrucciones": "Bloque 3: unidades 9 a 12. Elige o escribe la respuesta correcta.",
+            "instrucciones": "Bloque 3: unidades 9 y 10. Elige o escribe la respuesta correcta.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "Completa en coreano: 주말___ 친구를 만나요",
+                "enunciado": "Completa en coreano: 잊어버리지 ___ 메모해요",
                 "tipo": "escribir",
-                "respuesta": "마다",
-                "explicacion": "Unidad 9: 마다."
+                "respuesta": "않도록",
+                "explicacion": "Unidad 9: la negación de -도록 es -지 않도록."
               },
               {
                 "id": "q2",
-                "enunciado": "¿Qué significa 자기 전에 책을 읽어요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Antes de dormir, leo un libro.",
-                  "Después de dormir, leo un libro.",
-                  "No leo libros."
-                ],
-                "respuesta": "Antes de dormir, leo un libro.",
-                "explicacion": "Unidad 9: -기 전에."
+                "enunciado": "Escribe en coreano: Estoy pensando en ir de excursión este fin de semana.",
+                "tipo": "escribir",
+                "respuesta": "주말에 등산을 갈까 해요.",
+                "explicacion": "Unidad 9: -(으)ㄹ까 하다 deja la intención abierta."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe en coreano: Descansaré en casa este fin de semana.",
-                "tipo": "escribir",
-                "respuesta": "주말에는 집에서 쉴 거예요.",
-                "explicacion": "Unidad 10: -(으)ㄹ 거예요."
-              },
-              {
-                "id": "q4",
-                "enunciado": "¿Qué significa 날씨가 따뜻해졌어요?",
+                "enunciado": "¿Qué significa 여행을 가려면 표를 미리 사야 해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "El clima se volvió cálido.",
-                  "El clima siempre es cálido.",
-                  "El clima fue cálido ayer."
+                  "Si quieres viajar, tienes que comprar el billete con antelación.",
+                  "Si compras el billete, no puedes viajar.",
+                  "El viaje ya terminó."
                 ],
-                "respuesta": "El clima se volvió cálido.",
-                "explicacion": "Unidad 10: -아/어지다."
-              },
+                "respuesta": "Si quieres viajar, tienes que comprar el billete con antelación.",
+                "explicacion": "Unidad 10: -(으)려면 presenta la condición de un plan."
+              }
+            ]
+          }
+        },
+        {
+          "orden": 5,
+          "formality": "formal",
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Bloque 4: unidad 12. Elige o escribe la respuesta correcta.",
+            "preguntas": [
               {
-                "id": "q5",
-                "enunciado": "Escribe en coreano: Me gustaría vivir en una casa grande.",
-                "tipo": "escribir",
-                "respuesta": "큰 집에 살았으면 좋겠어요.",
-                "explicacion": "Unidad 11: -았으면 좋겠다."
-              },
-              {
-                "id": "q6",
-                "enunciado": "¿Qué significa 가족이 보고 싶기 때문에 자주 전화해요?",
+                "id": "q1",
+                "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "Como extraño a mi familia, llamo a menudo.",
-                  "Como no extraño a mi familia, no llamo.",
-                  "Mi familia me llama siempre."
+                  "제가 표를 살 테니까 먼저 들어가세요.",
+                  "제가 표를 살테니가 먼저 들어가세요.",
+                  "제가 표를 사을 테니까 먼저 들어가세요."
                 ],
-                "respuesta": "Como extraño a mi familia, llamo a menudo.",
-                "explicacion": "Unidad 11: -기 때문에."
+                "respuesta": "제가 표를 살 테니까 먼저 들어가세요.",
+                "explicacion": "Unidad 12: -(으)ㄹ 테니까 lleva espacio y 까."
               },
               {
-                "id": "q7",
+                "id": "q2",
                 "enunciado": "Completa en coreano: 이거 좀 ___ 줄래요?",
                 "tipo": "escribir",
                 "respuesta": "도와",
-                "explicacion": "Unidad 12: -아/어 줄래요."
-              },
-              {
-                "id": "q8",
-                "enunciado": "¿Qué significa 지금 바쁜데 조금만 기다려 주세요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Estoy ocupado ahora, así que espere un momento.",
-                  "Estoy libre ahora, así que venga.",
-                  "No estoy ocupado."
-                ],
-                "respuesta": "Estoy ocupado ahora, así que espere un momento.",
-                "explicacion": "Unidad 12: -는데."
+                "explicacion": "Unidad 12: 돕다 + -아 줄래요 = 도와줄래요."
               }
             ]
           }
         },
         {
-          "tipo": "test-mixto",
-          "orden": 5,
-          "formality": "formal",
-          "payload": {
-            "instrucciones": "Bloque 4: las reglas nuevas de las unidades 10 y 12.",
-            "preguntas": [
-              {
-                "id": "q1",
-                "enunciado": "¿Qué significa 친구가 내일 온다고 했어요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Mi amigo dijo que viene mañana.",
-                  "Mi amigo vino ayer.",
-                  "Mi amigo preguntó si vengo mañana."
-                ],
-                "respuesta": "Mi amigo dijo que viene mañana.",
-                "explicacion": "Unidad 12: estilo indirecto con -다고 하다."
-              },
-              {
-                "id": "q2",
-                "enunciado": "Completa en coreano: 친구가 같이 가___ 했어요.",
-                "tipo": "escribir",
-                "respuesta": "자고",
-                "explicacion": "Unidad 12: -자고 하다 para proponer."
-              },
-              {
-                "id": "q3",
-                "enunciado": "¿Qué significa 와, 춥네요?",
-                "tipo": "elegir",
-                "opciones": ["Vaya, hace frío.", "No hace frío.", "Va a hacer frío mañana."],
-                "respuesta": "Vaya, hace frío.",
-                "explicacion": "Unidad 10: -네요 marca lo que acabas de notar."
-              },
-              {
-                "id": "q4",
-                "enunciado": "Escribe en coreano: Mi amigo dijo que está ocupado.",
-                "tipo": "escribir",
-                "respuesta": "친구가 바쁘다고 했어요.",
-                "explicacion": "Unidad 12: 바쁘다 + -다고 했어요."
-              }
-            ]
-          }
-        },
-        {
-          "tipo": "escribir-coreano",
           "orden": 6,
           "formality": "formal",
+          "tipo": "escribir-coreano",
           "payload": {
-            "espanol": "Escribe una oración sobre lo que harás el próximo fin de semana.",
-            "coreano": "다음 주말에는 친구와 여행할 거예요.",
-            "romanizacion": "daeum jumareneun chinguwa yeohaenghal geoyeyo",
-            "pista": "Usa -(으)ㄹ 거예요.",
-            "explicacion": "Produccion escrita con el futuro de plan."
+            "espanol": "Escribe una oración sobre lo que hay que hacer para hablar bien coreano.",
+            "coreano": "한국어를 잘하려면 매일 연습해야 해요.",
+            "romanizacion": "hangugeoreul jalharyeomyeon maeil yeonseuphaeya haeyo",
+            "pista": "Usa -(으)려면.",
+            "explicacion": "Producción escrita con la condición de un plan."
           }
         },
         {
-          "tipo": "detectar-error",
           "orden": 7,
           "formality": "formal",
+          "tipo": "detectar-error",
           "payload": {
-            "oracionConError": "지금 바쁘은데 조금만 기다려 주세요.",
-            "traduccion": "Estoy ocupado ahora, así que espere un momento.",
-            "reglaNombre": "Dar contexto: -는데/(으)ㄴ데",
-            "reglaFormula": "verbo + -는데 · adjetivo + -(으)ㄴ데 = y, pero, como contexto",
-            "correccion": "지금 바쁜데 조금만 기다려 주세요.",
-            "explicacion": "바쁘다 toma -ㄴ데: 바쁜데, no 바쁘은데."
+            "oracionConError": "제가 준비할 테니가 걱정하지 마세요.",
+            "traduccion": "Yo lo preparo, así que no se preocupe.",
+            "reglaNombre": "Compromiso o suposición: -(으)ㄹ 테니까",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ 테니까 = yo me encargo, así que",
+            "correccion": "제가 준비할 테니까 걱정하지 마세요.",
+            "explicacion": "La forma correcta es 테니까, no 테니가."
           }
         }
       ]

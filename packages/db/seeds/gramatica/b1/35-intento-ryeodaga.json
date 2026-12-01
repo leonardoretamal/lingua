@@ -1,0 +1,56 @@
+{
+  "slug": "b1-intento-ryeodaga",
+  "nombre": "Intención que cambia: -려다가",
+  "cefrLevel": "B1",
+  "formula": "verbo + -(으)려다가 = iba a hacer algo, pero... (cambié de idea)",
+  "orden": 35,
+  "ejemplos": [
+    {
+      "coreano": "비행기로 가려다가 배로 갔어요.",
+      "romanizacion": "bihaenggiro garyeodaga baero gasseoyo",
+      "traduccion": "Iba a ir en avión, pero fui en barco."
+    },
+    {
+      "coreano": "아침에 일찍 일어나려다가 늦게 일어났어요.",
+      "romanizacion": "achime iljjik ireonaryeodaga neutge ireonasseoyo",
+      "traduccion": "Iba a levantarme temprano, pero me levanté tarde."
+    },
+    {
+      "coreano": "친구에게 전화하려다가 문자를 보냈어요.",
+      "romanizacion": "chinguege jeonhwaharyeodaga munjareul bonaesseoyo",
+      "traduccion": "Iba a llamar a mi amigo, pero le envié un mensaje."
+    },
+    {
+      "coreano": "호텔을 예약하려다가 친구 집에서 묵었어요.",
+      "romanizacion": "hotereul yeyakharyeodaga chingu jibeseo mugeosseoyo",
+      "traduccion": "Iba a reservar un hotel, pero me quedé en casa de un amigo."
+    }
+  ],
+  "excepciones": [
+    "Tras vocal va -려다가 y tras consonante -으려다가: 가려다가, 먹으려다가.",
+    "La primera acción no se cumple; la segunda la reemplaza.",
+    "Se puede separar en -려고 하다가, con el mismo sentido.",
+    "No confundir con -(으)려고 하다 de A2, que solo anuncia la intención."
+  ],
+  "comparacionEs": "Equivale a iba a hacer algo, pero al final no. El español usa ir a en imperfecto más pero y el coreano lo marca con -려다가.",
+  "comparacionEn": "It marks an intention that was interrupted or changed: I was going to..., but instead....",
+  "comparacionZh": "El chino usa 本来想...但是... (běnlái xiǎng...dànshì...). El coreano marca el cambio con -(으)려다가.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "우산을 사려다가 그냥 집에 있었어요.",
+      "romanizacion": "usaneul saryeodaga geunyang jibe isseosseoyo",
+      "traduccion": "Iba a comprar un paraguas, pero me quedé en casa."
+    },
+    {
+      "coreano": "책을 읽으려다가 잠이 들었어요.",
+      "romanizacion": "chaegeul ilgeuryeodaga jami deureosseoyo",
+      "traduccion": "Iba a leer un libro, pero me quedé dormido."
+    },
+    {
+      "coreano": "전화를 받으려다가 놓쳤어요.",
+      "romanizacion": "jeonhwareul badeuryeodaga nochyeosseoyo",
+      "traduccion": "Iba a contestar el teléfono, pero lo perdí."
+    }
+  ],
+  "etimologia": "-려 marca la intención y 다가 enlaza con la acción que finalmente ocurrió."
+}

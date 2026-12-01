@@ -1,0 +1,56 @@
+{
+  "slug": "b1-recomendacion-rago-chucheonhada",
+  "nombre": "Recomendar algo a alguien: -라고 추천하다",
+  "cefrLevel": "B1",
+  "formula": "persona + 에게 + verbo + -(으)라고 추천하다 = recomendarle a alguien que haga algo",
+  "orden": 32,
+  "ejemplos": [
+    {
+      "coreano": "친구에게 꽃을 사라고 추천했어요.",
+      "romanizacion": "chinguege kkocheul sarago chucheonhaesseoyo",
+      "traduccion": "Le recomendé a mi amigo comprar flores."
+    },
+    {
+      "coreano": "동생에게 운동화를 사라고 추천했어요.",
+      "romanizacion": "dongsaengege undonghwareul sarago chucheonhaesseoyo",
+      "traduccion": "Le recomendé a mi hermano menor comprar zapatillas."
+    },
+    {
+      "coreano": "친구가 저에게 이 책을 읽으라고 추천했어요.",
+      "romanizacion": "chinguga jeoege i chaegeul ilgeurago chucheonhaesseoyo",
+      "traduccion": "Mi amigo me recomendó leer este libro."
+    },
+    {
+      "coreano": "이 식당을 추천해요.",
+      "romanizacion": "i sikdangeul chucheonhaeyo",
+      "traduccion": "Recomiendo este restaurante."
+    }
+  ],
+  "excepciones": [
+    "Tras vocal va -라고 y tras consonante -으라고: 사라고, 읽으라고.",
+    "La persona que recibe la recomendación lleva 에게 o 한테.",
+    "Para recomendar una cosa, sin verbo, se usa N을/를 추천하다: 이 책을 추천해요.",
+    "El verbo 추천하다 puede cambiarse por 권하다 con el mismo patrón."
+  ],
+  "comparacionEs": "Equivale a recomendarle a alguien que haga algo. El español usa una oración con que y el coreano cierra el verbo recomendado con -라고.",
+  "comparacionEn": "It means to recommend that someone do something: the recommended action takes -(eu)rago before chucheonhada.",
+  "comparacionZh": "El chino usa 建议 (jiànyì) o 推荐 (tuījiàn) más el verbo. El coreano pone -(으)라고 en el verbo recomendado y cierra con 추천하다.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "의사가 저에게 물을 많이 마시라고 추천했어요.",
+      "romanizacion": "uisaga jeoege mureul mani masirago chucheonhaesseoyo",
+      "traduccion": "El médico me recomendó beber mucha agua."
+    },
+    {
+      "coreano": "선생님이 학생들에게 이 책을 읽으라고 추천했어요.",
+      "romanizacion": "seonsaengnimi haksaengdeurege i chaegeul ilgeurago chucheonhaesseoyo",
+      "traduccion": "El profesor les recomendó a los estudiantes leer este libro."
+    },
+    {
+      "coreano": "친구에게 여행을 가라고 추천했어요.",
+      "romanizacion": "chinguege yeohaengeul garago chucheonhaesseoyo",
+      "traduccion": "Le recomendé a mi amigo hacer un viaje."
+    }
+  ],
+  "etimologia": "-라고 introduce lo recomendado, la misma terminación que usa el estilo indirecto para las órdenes; 추천하다 aporta la recomendación."
+}

@@ -279,288 +279,288 @@
     },
     {
       "slug": "b1-favores-2-la-situacion",
-      "titulo": "Explicar sin excusas",
+      "titulo": "Yo me encargo",
       "dificultad": 3,
       "orden": 2,
       "tipo": "estandar",
       "intencion": "produccion",
       "duracionMinutos": 7,
-      "reglaSlug": "b1-contexto-neunde",
+      "reglaSlug": "b1-compromiso-eul-tenikka",
       "ejercicios": [
         {
-          "tipo": "presentacion",
           "orden": 1,
           "formality": "formal",
+          "tipo": "presentacion",
           "payload": {
-            "coreano": "지금 바쁜데 조금만 기다려 주세요.",
-            "romanizacion": "jigeum bappeunde jogeumman gidaryeo juseyo",
-            "traduccion": "Estoy ocupado ahora, así que espere un momento.",
-            "nota": "바쁘다 + -ㄴ데 = doy contexto.",
+            "coreano": "제가 표를 살 테니까 먼저 들어가세요.",
+            "romanizacion": "jega pyoreul sal tenikka meonjeo deureogaseyo",
+            "traduccion": "Yo compro las entradas, así que entre primero.",
+            "nota": "사다 + -(으)ㄹ 테니까 = 살 테니까. El espacio antes de 테니까 se mantiene.",
             "formalidad": "formal"
           }
         },
         {
-          "tipo": "presentacion",
           "orden": 2,
           "formality": "formal",
+          "tipo": "presentacion",
           "payload": {
-            "coreano": "버스가 늦는데 먼저 가세요.",
-            "romanizacion": "beoseuga neunneunde meonjeo gaseyo",
-            "traduccion": "El autobús llega tarde, así que vaya primero.",
-            "nota": "늦다 + -는데.",
+            "coreano": "제가 짐을 들 테니까 문을 열어 주세요.",
+            "romanizacion": "jega jimeul deul tenikka muneul yeoreo juseyo",
+            "traduccion": "Yo llevo el equipaje, así que ábrame la puerta.",
+            "nota": "들다 + -ㄹ 테니까 = 들 테니까.",
             "formalidad": "formal"
           }
         },
         {
-          "tipo": "presentacion",
           "orden": 3,
           "formality": "formal",
+          "tipo": "presentacion",
           "payload": {
-            "coreano": "어제는 아팠는데 오늘은 괜찮아요.",
-            "romanizacion": "eojeneun apanneunde oneureun gwaenchanayo",
-            "traduccion": "Ayer estaba enfermo, pero hoy estoy bien.",
-            "nota": "아프다 + -았는데.",
+            "coreano": "내일은 바쁠 테니까 오늘 만나요.",
+            "romanizacion": "naeireun bappeul tenikka oneul mannayo",
+            "traduccion": "Mañana estaré ocupado, así que nos vemos hoy.",
+            "nota": "Con adjetivos también se usa: 바쁘다 → 바쁠 테니까.",
             "formalidad": "formal"
           }
         },
         {
-          "tipo": "presentacion",
           "orden": 4,
           "formality": "formal",
+          "tipo": "presentacion",
           "payload": {
-            "coreano": "갑자기 일이 생겼는데 약속을 못 지켰어요.",
-            "romanizacion": "gapjagi iri saenggyeonneunde yaksogeul mot jikyeosseoyo",
-            "traduccion": "Surgió algo de repente, así que no pude cumplir la cita.",
-            "nota": "Recuerda: 이거 좀 도와줄래요?",
+            "coreano": "버스가 늦을 테니까 택시를 타세요.",
+            "romanizacion": "beoseuga neujeul tenikka taeksireul taseyo",
+            "traduccion": "El autobús llegará tarde, así que tome un taxi.",
+            "nota": "En tercera persona expresa una suposición.",
             "formalidad": "formal"
           }
         },
         {
-          "tipo": "escuchar-elegir",
           "orden": 5,
           "formality": "formal",
+          "tipo": "escuchar-elegir",
           "payload": {
-            "coreano": "지금 바쁜데 조금만 기다려 주세요.",
+            "coreano": "제가 표를 살 테니까 먼저 들어가세요.",
             "opciones": [
-              "Estoy ocupado ahora, así que espere un momento.",
-              "Estoy libre ahora, así que venga.",
-              "No estoy ocupado."
+              "Yo compro las entradas, así que entre primero.",
+              "Yo compré las entradas ayer.",
+              "Usted compra las entradas, yo entro."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-는데 da contexto y suaviza la petición."
+            "explicacion": "살 테니까 = yo me encargo de comprar."
           }
         },
         {
-          "tipo": "leer-elegir",
           "orden": 6,
           "formality": "formal",
+          "tipo": "leer-elegir",
           "payload": {
-            "coreano": "어제는 아팠는데 오늘은 괜찮아요.",
+            "coreano": "제가 짐을 들 테니까 문을 열어 주세요.",
             "opciones": [
-              "Ayer estaba enfermo, pero hoy estoy bien.",
-              "Ayer y hoy estoy enfermo.",
-              "Nunca estoy enfermo."
+              "Yo llevo el equipaje, así que ábrame la puerta.",
+              "Yo abro la puerta y usted lleva el equipaje.",
+              "No hay equipaje."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "-는데 puede marcar contraste."
+            "explicacion": "들 테니까 = yo me encargo de llevar."
           }
         },
         {
-          "tipo": "emparejar",
           "orden": 7,
           "formality": "formal",
+          "tipo": "emparejar",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "상황",
-                "romanizacion": "sanghwang",
-                "espanol": "situación"
+                "coreano": "짐",
+                "romanizacion": "jim",
+                "espanol": "equipaje"
               },
               {
                 "id": "p2",
-                "coreano": "늦다",
-                "romanizacion": "neutda",
-                "espanol": "llegar tarde"
+                "coreano": "표",
+                "romanizacion": "pyo",
+                "espanol": "billete, entrada"
               },
               {
                 "id": "p3",
-                "coreano": "바쁘다",
-                "romanizacion": "bappeuda",
-                "espanol": "estar ocupado"
+                "coreano": "문",
+                "romanizacion": "mun",
+                "espanol": "puerta"
               },
               {
                 "id": "p4",
-                "coreano": "약속",
-                "romanizacion": "yaksok",
-                "espanol": "cita, promesa"
+                "coreano": "준비하다",
+                "romanizacion": "junbihada",
+                "espanol": "preparar"
               }
             ],
-            "explicacion": "Vocabulario para explicar una situación."
+            "explicacion": "Vocabulario para repartir un favor."
           }
         },
         {
-          "tipo": "completar-hueco",
           "orden": 8,
           "formality": "formal",
+          "tipo": "completar-hueco",
           "payload": {
-            "oracionConHueco": "지금 ___ 조금만 기다려 주세요.",
-            "traduccion": "Estoy ocupado ahora, así que espere un momento.",
-            "respuesta": "바쁜데",
-            "explicacion": "바쁘다 + -ㄴ데 = 바쁜데."
+            "oracionConHueco": "제가 표를 ___ 먼저 들어가세요.",
+            "traduccion": "Yo compro las entradas, así que entre primero.",
+            "respuesta": "살 테니까",
+            "explicacion": "사다 + -(으)ㄹ 테니까."
           }
         },
         {
-          "tipo": "escribir-coreano",
           "orden": 9,
           "formality": "formal",
+          "tipo": "escribir-coreano",
           "payload": {
-            "espanol": "Estoy ocupado ahora, así que espera un momento.",
-            "coreano": "지금 바쁜데 조금만 기다려 주세요.",
-            "romanizacion": "jigeum bappeunde jogeumman gidaryeo juseyo",
-            "pista": "바쁘다 + -ㄴ데.",
-            "explicacion": "-는데 presenta la situación antes de la petición."
+            "espanol": "Yo llevo el equipaje, así que abre la puerta.",
+            "coreano": "제가 짐을 들 테니까 문을 열어 주세요.",
+            "romanizacion": "jega jimeul deul tenikka muneul yeoreo juseyo",
+            "pista": "들다 + -ㄹ 테니까.",
+            "explicacion": "El compromiso va en la primera parte."
           }
         },
         {
-          "tipo": "construir-oracion",
           "orden": 10,
           "formality": "formal",
+          "tipo": "construir-oracion",
           "payload": {
-            "reglaNombre": "Dar contexto: -는데/(으)ㄴ데",
-            "reglaFormula": "verbo + -는데 · adjetivo + -(으)ㄴ데 = y, pero, como contexto",
-            "contexto": "Explica que el autobús llega tarde.",
-            "palabras": ["버스가", "늦는데", "먼저", "가세요"],
-            "oracionCorrecta": "버스가 늦는데 먼저 가세요",
-            "explicacion": "늦다 + -는데."
+            "reglaNombre": "Compromiso o suposición: -(으)ㄹ 테니까",
+            "reglaFormula": "verbo o adjetivo + -(으)ㄹ 테니까 = yo me encargo, así que / supongo que, así que",
+            "contexto": "Ofrécete a comprar las entradas y pide que entren primero.",
+            "palabras": ["제가", "표를", "살", "테니까", "먼저", "들어가세요"],
+            "oracionCorrecta": "제가 표를 살 테니까 먼저 들어가세요",
+            "explicacion": "사다 + -ㄹ 테니까."
           }
         },
         {
-          "tipo": "detectar-error",
           "orden": 11,
           "formality": "formal",
+          "tipo": "detectar-error",
           "payload": {
-            "oracionConError": "창문을 열어 줄레요?",
-            "traduccion": "¿Me abres la ventana?",
+            "oracionConError": "이 상자를 좀 옮기어 줄래요?",
+            "traduccion": "¿Me ayudas a mover esta caja?",
             "reglaNombre": "Pedir un favor: -아/어 줄래요",
             "reglaFormula": "verbo + -아/어 줄래요? = ¿me haces el favor de...?",
-            "correccion": "창문을 열어 줄래요?",
-            "explicacion": "La forma correcta es 줄래요, con ㅐ."
+            "correccion": "이 상자를 좀 옮겨 줄래요?",
+            "explicacion": "옮기다 + -어 줄래요 = 옮겨 줄래요."
           }
         },
         {
-          "tipo": "lectura",
           "orden": 12,
           "formality": "formal",
+          "tipo": "lectura",
           "payload": {
-            "titulo": "Una llegada tarde",
-            "texto": "오늘 저는 친구와 약속이 있었어요. 그런데 갑자기 회사에 일이 생겼어요. 일이 많아서 약속 시간에 늦을 것 같았어요. 그래서 친구에게 전화를 했어요. 지금 바쁜데 '조금 늦을 것 같아요'라고 말했어요. 친구는 '괜찮아요'라고 했어요. 버스가 늦는데 택시를 타는 것이 더 빠를 것 같았어요. 길이 막혀서 결국 삼십 분 늦게 도착했어요. 친구는 화내지 않고 웃으면서 '기다렸어요'라고 했어요. 다음에는 시간을 더 넉넉하게 잡기로 했어요. 다음부터는 더 일찍 출발하려고 해요.",
-            "traduccion": "Hoy tenía una cita con un amigo. Pero de repente surgió trabajo en la oficina. Había mucho trabajo, así que parecía que llegaría tarde a la cita. Por eso llamé a mi amigo. Le dije que estaba ocupado y que llegaría un poco tarde. Mi amigo dijo que no había problema. Como el autobús llegaba tarde, pensé que tomar un taxi sería más rápido. El tráfico estaba congestionado, así que al final llegué treinta minutos tarde. Mi amigo no se enojó y me dijo sonriendo que me había esperado. La próxima vez decidimos calcular más tiempo. A partir de ahora intentaré salir más temprano.",
+            "titulo": "La fiesta de cumpleaños",
+            "texto": "내일은 친구 생일이에요. 저는 친구 생일 파티를 준비할 거예요. 케이크를 만들려면 재료가 필요해요. 그래서 오늘 시장에 갈까 해요. 제가 케이크를 만들 테니까 친구들은 음료수를 준비하세요. 잊어버리지 않도록 메모를 했어요. 파티는 저녁 일곱 시에 시작할 거예요. 늦지 않도록 일찍 출발하세요. 친구가 좋아할 테니까 재미있을 거예요.",
+            "traduccion": "Mañana es el cumpleaños de una amiga. Voy a preparar una fiesta de cumpleaños. Para hacer el pastel necesito ingredientes. Por eso hoy estoy pensando en ir al mercado. Yo hago el pastel, así que ustedes preparen las bebidas. Escribí una nota para no olvidar nada. La fiesta empieza a las siete de la tarde. Salgan temprano para no llegar tarde. A mi amiga le va a gustar, así que será divertido.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Por qué llegó tarde?",
+                "enunciado": "¿Qué va a preparar?",
                 "opciones": [
-                  "Porque surgió trabajo de repente",
-                  "Porque se quedó dormido",
-                  "Porque perdió el teléfono"
+                  "Una fiesta de cumpleaños",
+                  "Una cena de trabajo",
+                  "Un viaje sorpresa"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 갑자기 회사에 일이 생겼어요."
+                "explicacion": "Dice 저는 친구 생일 파티를 준비할 거예요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué hizo antes de salir?",
-                "opciones": ["Llamó a su amigo", "Canceló la cita", "Fue a comer"],
+                "enunciado": "¿Qué deben preparar los amigos?",
+                "opciones": ["Las bebidas", "El pastel", "Las invitaciones"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 그래서 친구에게 전화를 했어요."
+                "explicacion": "Dice 친구들은 음료수를 준비하세요."
               },
               {
                 "id": "r3",
-                "enunciado": "¿Cómo reaccionó el amigo?",
+                "enunciado": "¿A qué hora empieza la fiesta?",
                 "opciones": [
-                  "No se enojó y lo esperó sonriendo",
-                  "Se enojó y se fue",
-                  "No contestó el teléfono"
+                  "A las siete de la tarde",
+                  "A las siete de la mañana",
+                  "A las once de la noche"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 친구는 화내지 않고 웃으면서 '기다렸어요'라고 했어요."
+                "explicacion": "Dice 파티는 저녁 일곱 시에 시작할 거예요."
               }
             ]
           }
         },
         {
-          "tipo": "dictado",
           "orden": 13,
           "formality": "formal",
+          "tipo": "dictado",
           "payload": {
-            "coreano": "지금 바쁜데 조금만 기다려 주세요",
-            "romanizacion": "jigeum bappeunde jogeumman gidaryeo juseyo",
-            "traduccion": "Estoy ocupado ahora, así que espere un momento."
+            "coreano": "제가 표를 살 테니까 먼저 들어가세요",
+            "romanizacion": "jega pyoreul sal tenikka meonjeo deureogaseyo",
+            "traduccion": "Yo compro las entradas, así que entre primero."
           }
         },
         {
-          "tipo": "test-mixto",
           "orden": 14,
           "formality": "formal",
+          "tipo": "test-mixto",
           "payload": {
-            "instrucciones": "Repasa -는데/-(으)ㄴ데 y el reciclaje de -아/어 줄래요.",
+            "instrucciones": "Repasa -(으)ㄹ 테니까 y el reciclaje de -아/어 줄래요.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 지금 바쁜데 조금만 기다려 주세요?",
+                "enunciado": "¿Qué significa 제가 표를 살 테니까 먼저 들어가세요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Estoy ocupado ahora, así que espere un momento.",
-                  "Estoy libre ahora, así que venga.",
-                  "No estoy ocupado."
+                  "Yo compro las entradas, así que entre primero.",
+                  "Yo compré las entradas ayer.",
+                  "Usted compra las entradas, yo entro."
                 ],
-                "respuesta": "Estoy ocupado ahora, así que espere un momento.",
-                "explicacion": "-는데 da contexto."
+                "respuesta": "Yo compro las entradas, así que entre primero.",
+                "explicacion": "살 테니까 = yo me encargo de comprar."
               },
               {
                 "id": "q2",
-                "enunciado": "Escribe en coreano: Estoy ocupado ahora, así que espera un momento.",
+                "enunciado": "Escribe en coreano: Yo llevo el equipaje, así que abre la puerta.",
                 "tipo": "escribir",
-                "respuesta": "지금 바쁜데 조금만 기다려 주세요.",
-                "explicacion": "바쁘다 + -ㄴ데."
+                "respuesta": "제가 짐을 들 테니까 문을 열어 주세요.",
+                "explicacion": "들다 + -ㄹ 테니까."
               },
               {
                 "id": "q3",
-                "enunciado": "Completa en coreano: 지금 ___ 조금만 기다려 주세요",
+                "enunciado": "Completa en coreano: 내일은 ___ 오늘 만나요",
                 "tipo": "escribir",
-                "respuesta": "바쁜데",
-                "explicacion": "바쁘다 + -ㄴ데."
+                "respuesta": "바쁠 테니까",
+                "explicacion": "바쁘다 + -ㄹ 테니까."
               },
               {
                 "id": "q4",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "버스가 늦는데 먼저 가세요.",
-                  "버스가 늦은데 먼저 가세요.",
-                  "버스가 늦어는데 먼저 가세요."
+                  "제가 준비할 테니까 걱정하지 마세요.",
+                  "제가 준비할테니가 걱정하지 마세요.",
+                  "제가 준비하을 테니까 걱정하지 마세요."
                 ],
-                "respuesta": "버스가 늦는데 먼저 가세요.",
-                "explicacion": "늦다 + -는데."
+                "respuesta": "제가 준비할 테니까 걱정하지 마세요.",
+                "explicacion": "Se escribe con espacio y con 까: 테니까."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 어제는 아팠는데 오늘은 괜찮아요?",
+                "enunciado": "¿Qué significa 버스가 늦을 테니까 택시를 타세요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Ayer estaba enfermo, pero hoy estoy bien.",
-                  "Ayer y hoy estoy enfermo.",
-                  "Nunca estoy enfermo."
+                  "El autobús llegará tarde, así que tome un taxi.",
+                  "El autobús llegó tarde ayer.",
+                  "El taxi llegará tarde."
                 ],
-                "respuesta": "Ayer estaba enfermo, pero hoy estoy bien.",
-                "explicacion": "-는데 marca contraste."
+                "respuesta": "El autobús llegará tarde, así que tome un taxi.",
+                "explicacion": "늦을 테니까 = supongo que llegará tarde."
               },
               {
                 "id": "q6",
-                "enunciado": "Escribe en coreano: ¿Puedes abrir la ventana?",
+                "enunciado": "Escribe en coreano: ¿Me ayudas con esto?",
                 "tipo": "escribir",
-                "respuesta": "창문을 열어 줄래요?",
+                "respuesta": "이거 좀 도와줄래요?",
                 "explicacion": "Reciclaje de -아/어 줄래요."
               }
             ]
@@ -866,8 +866,9 @@
       "duracionMinutos": 5,
       "ejercicios": [
         {
-          "tipo": "test-mixto",
           "orden": 1,
+          "formality": "formal",
+          "tipo": "test-mixto",
           "payload": {
             "instrucciones": "Demuestra lo aprendido en la unidad.",
             "preguntas": [
@@ -901,27 +902,22 @@
               },
               {
                 "id": "q4",
-                "enunciado": "¿Qué significa 지금 바쁜데 조금만 기다려 주세요?",
+                "enunciado": "¿Qué significa 제가 표를 살 테니까 먼저 들어가세요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Estoy ocupado ahora, así que espere un momento.",
-                  "Estoy libre ahora, así que venga.",
-                  "No estoy ocupado."
+                  "Yo compro las entradas, así que entre primero.",
+                  "Yo compré las entradas ayer.",
+                  "Usted compra las entradas, yo entro."
                 ],
-                "respuesta": "Estoy ocupado ahora, así que espere un momento.",
-                "explicacion": "-는데 da contexto."
+                "respuesta": "Yo compro las entradas, así que entre primero.",
+                "explicacion": "살 테니까 = yo me encargo de comprar."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 어제는 아팠는데 오늘은 괜찮아요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Ayer estaba enfermo, pero hoy estoy bien.",
-                  "Ayer y hoy estoy enfermo.",
-                  "Nunca estoy enfermo."
-                ],
-                "respuesta": "Ayer estaba enfermo, pero hoy estoy bien.",
-                "explicacion": "-는데 marca contraste."
+                "enunciado": "Completa en coreano: 내일은 ___ 오늘 만나요",
+                "tipo": "escribir",
+                "respuesta": "바쁠 테니까",
+                "explicacion": "바쁘다 + -ㄹ 테니까."
               }
             ]
           }

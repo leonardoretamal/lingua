@@ -316,24 +316,24 @@
       ]
     },
     {
-      "slug": "c1-cultura-2-pasiva",
-      "titulo": "Lo que fue construido y lo que se conserva",
+      "slug": "c1-cultura-2-informe-restauracion",
+      "titulo": "El informe de la restauración",
       "dificultad": 5,
       "orden": 2,
       "tipo": "estandar",
       "intencion": "produccion",
       "duracionMinutos": 8,
-      "reglaSlug": "c1-pasiva-doeada",
+      "reglaSlug": "c1-registro-formal",
       "ejercicios": [
         {
           "tipo": "presentacion",
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "이 건물은 1920년에 지어졌습니다.",
-            "romanizacion": "i geonmureun 1920nyeone jieojyeotseumnida",
-            "traduccion": "Este edificio fue construido en 1920.",
-            "nota": "Registro formal. 지어지다 es la pasiva de 짓다; el foco está en el edificio, no en el constructor.",
+            "coreano": "이 보고서는 복원 과정을 기록하며 앞으로의 계획을 제시합니다.",
+            "romanizacion": "i bogoseoneun bogwon gwajeongeul girokhahamyeo apeuroui gyehoekeul jesihamnida",
+            "traduccion": "Este informe registra el proceso de restauración y presenta los planes futuros.",
+            "nota": "-(으)며 enlaza dos verbos en registro escrito; suena más formal que -고.",
             "formalidad": "formal"
           }
         },
@@ -342,10 +342,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "전통 음식은 지역 주민에 의해 보존됩니다.",
-            "romanizacion": "jeontong eumsigeun jiyeok jumine uihae bojondoemnida",
-            "traduccion": "La comida tradicional se conserva gracias a los vecinos.",
-            "nota": "에 의해 introduce el agente en registro escrito; en conversación se usa -한테/에.",
+            "coreano": "예산이 한정되어 있으므로 공사를 단계적으로 진행합니다.",
+            "romanizacion": "yesani hanjeongdoeeo isseumeuro gongsareul dangyejeogeuro jinhaenghamnida",
+            "traduccion": "Como el presupuesto es limitado, la obra avanza por etapas.",
+            "nota": "-(으)므로 expresa causa formal; en conversación se prefiere -아서/어서.",
             "formalidad": "formal"
           }
         },
@@ -354,10 +354,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "그 이야기는 오랫동안 전해졌습니다.",
-            "romanizacion": "geu iyagineun oraetdongan jeonhaejyeotseumnida",
-            "traduccion": "Esa historia se transmitió durante mucho tiempo.",
-            "nota": "La pasiva no siempre necesita agente; aquí importa el hecho de transmitirse.",
+            "coreano": "우리는 이 건물을 원래 모습에 가깝게 되살리고자 노력하고 있습니다.",
+            "romanizacion": "urineun i geonmureul wollae moseube gakkapge doesalligoja noryeokhago itseumnida",
+            "traduccion": "Nos esforzamos por revivir este edificio lo más cerca posible de su aspecto original.",
+            "nota": "-고자 expresa intención en registro formal escrito.",
             "formalidad": "formal"
           }
         },
@@ -366,186 +366,194 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "이 탑은 천 년 전에 세워졌습니다.",
+            "coreano": "조사 결과는 다음 장에서 자세히 설명하며 사진 자료도 함께 제시합니다.",
             "opciones": [
-              "Esta pagoda fue erigida hace mil años.",
-              "Esta pagoda será construida mañana.",
-              "Nadie sabe qué es una pagoda."
+              "Los resultados se explican en detalle en el capítulo siguiente y también se presentan fotografías.",
+              "Los resultados se explican en el primer capítulo sin fotografías.",
+              "El informe no incluye resultados."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "세워지다 es la pasiva de 세우다."
+            "explicacion": "-(으)며 suma una segunda acción del mismo sujeto."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "기록이 남아 있으므로 다음 세대도 이 결정을 이해할 수 있습니다.",
+            "opciones": [
+              "Como quedan registros, la próxima generación también puede entender esta decisión.",
+              "Aunque no hay registros, la decisión se entiende.",
+              "La próxima generación no sabrá nada."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-(으)므로 presenta la causa en registro formal."
           }
         },
         {
           "tipo": "leer-elegir",
-          "orden": 5,
+          "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "옛 노래는 입에서 입으로 전해졌습니다.",
-            "romanizacion": "ok norae neun ibeseo ibeuro jeonhaejyeotseumnida",
+            "coreano": "주민의 의견을 듣고자 공청회를 열었습니다.",
             "opciones": [
-              "La canción antigua se transmitió de boca en boca.",
-              "La canción antigua se perdió.",
-              "La canción antigua fue escrita ayer."
+              "Celebramos una audiencia pública para escuchar la opinión de los vecinos.",
+              "Los vecinos abrieron la audiencia sin avisar.",
+              "No se escuchó a ningún vecino."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "전해지다 describe la transmisión sin agente explícito."
+            "explicacion": "-고자 introduce la intención de la acción."
           }
         },
         {
           "tipo": "emparejar",
-          "orden": 6,
+          "orden": 7,
           "formality": "formal",
           "payload": {
             "pares": [
               {
                 "id": "p1",
-                "coreano": "건물",
-                "romanizacion": "geonmul",
-                "espanol": "edificio"
+                "coreano": "복원",
+                "romanizacion": "bogwon",
+                "espanol": "restauración"
               },
               {
                 "id": "p2",
-                "coreano": "보존되다",
-                "romanizacion": "bojondoeda",
-                "espanol": "conservarse"
+                "coreano": "보고서",
+                "romanizacion": "bogoseo",
+                "espanol": "informe"
               },
               {
                 "id": "p3",
-                "coreano": "전해지다",
-                "romanizacion": "jeonhaejida",
-                "espanol": "transmitirse"
+                "coreano": "예산",
+                "romanizacion": "yesan",
+                "espanol": "presupuesto"
               },
               {
                 "id": "p4",
-                "coreano": "세워지다",
-                "romanizacion": "sewojida",
-                "espanol": "erigirse"
+                "coreano": "보존하다",
+                "romanizacion": "bojonhada",
+                "espanol": "conservar"
               }
             ],
-            "explicacion": "Verbos pasivos frecuentes en textos sobre patrimonio."
+            "explicacion": "Léxico de un informe de restauración."
           }
         },
         {
           "tipo": "completar-hueco",
-          "orden": 7,
-          "formality": "formal",
-          "payload": {
-            "oracionConHueco": "이 건물은 1920년에 ___습니다.",
-            "traduccion": "Este edificio fue construido en 1920.",
-            "respuesta": "지어졌",
-            "alternativas": ["지어졌"],
-            "explicacion": "짓다 + -어지다: 지어지다."
-          }
-        },
-        {
-          "tipo": "escribir-coreano",
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "espanol": "Esa historia se transmitió durante mucho tiempo.",
-            "coreano": "그 이야기는 오랫동안 전해졌습니다.",
-            "romanizacion": "geu iyagineun oraetdongan jeonhaejyeotseumnida",
-            "pista": "전하다 + -해지다.",
-            "explicacion": "전해지다 es la forma pasiva de 전하다."
-          }
-        },
-        {
-          "tipo": "construir-oracion",
-          "orden": 9,
-          "formality": "formal",
-          "payload": {
-            "reglaNombre": "Voz pasiva: 피동",
-            "reglaFormula": "verbo + -이/-히/-리/-기 (pasiva) = ser (hecho) por otro",
-            "contexto": "Describes un edificio histórico en una audioguía.",
-            "palabras": ["이", "건물은", "1920년에", "지어졌습니다."],
-            "oracionCorrecta": "이 건물은 1920년에 지어졌습니다.",
-            "explicacion": "La pasiva 지어지다 centra la atención en el edificio."
-          }
-        },
-        {
-          "tipo": "detectar-error",
-          "orden": 10,
-          "formality": "formal",
-          "payload": {
-            "oracionConError": "이 건물은 1920년에 지었졌습니다.",
-            "traduccion": "Este edificio fue construido en 1920.",
-            "reglaNombre": "Voz pasiva: 피동",
-            "reglaFormula": "verbo + -이/-히/-리/-기 (pasiva) = ser (hecho) por otro",
-            "correccion": "이 건물은 1920년에 지어졌습니다.",
-            "explicacion": "La pasiva de 짓다 es 지어지다, no 지었지다."
-          }
-        },
-        {
-          "tipo": "lectura",
-          "orden": 11,
-          "formality": "formal",
-          "payload": {
-            "titulo": "La casa que se conserva",
-            "texto": "이 마을에는 백 년 된 한옥이 있습니다. 집은 처음에 한 가문의 사랑채로 지어졌습니다. 한국 전쟁 중에도 크게 무너지지 않았습니다. 이후 여러 사람의 손을 거치며 조금씩 고쳐졌습니다. 지금은 마을 공동의 공간으로 사용됩니다. 오래된 나무는 전문가에 의해 관리되며, 기와는 전통 방식으로 다시 만들어진다. 집 안에는 옛 생활 도구가 전시되어 있습니다. 이 도구들은 주민들에게 기증되었습니다. 방문객은 안내를 통해 집의 역사를 들을 수 있습니다. 문화유산은 이렇게 많은 사람의 손에 의해 보존됩니다. 한 사람의 노력만으로는 오래 유지되기 어렵습니다. 주민들은 자원봉사로 집을 청소하고 안내를 맡습니다. 시는 수리 비용의 일부를 지원합니다. 기업도 문을 고치는 데 필요한 자재를 보냈습니다. 여러 사람의 도움이 모여 집은 다시 살아났습니다. 그러나 유지에는 계속 관심이 필요합니다. 한 번 고친 것으로 끝나지 않습니다. 문화유산은 보존하는 사람들의 꾸준한 손길 속에서 오래 남습니다. 오늘의 작은 관심이 내일의 큰 유산을 지킵니다.",
-            "traduccion": "En este pueblo hay una casa hanok de cien años. La casa fue construida al principio como pabellón de una familia. Ni siquiera durante la guerra de Corea se derrumbó por completo. Después, al pasar por las manos de varias personas, fue reparada poco a poco. Ahora se usa como espacio común del pueblo. La madera antigua es cuidada por expertos y las tejas se rehacen con métodos tradicionales. Dentro de la casa se exhiben utensilios antiguos de la vida diaria. Estos objetos fueron donados por los vecinos. Los visitantes pueden escuchar la historia de la casa mediante una visita guiada. El patrimonio cultural se conserva así gracias a las manos de muchas personas. Es difícil que se mantenga mucho tiempo solo con el esfuerzo de una persona. Los vecinos limpian la casa y hacen de guías como voluntarios. El ayuntamiento aporta parte del costo de la reparación. Una empresa también envió los materiales necesarios para arreglar la puerta. Con la ayuda de muchas personas, la casa volvió a la vida. Sin embargo, para mantenerla hace falta interés constante. No termina con repararla una vez. El patrimonio cultural permanece mucho tiempo gracias a las manos constantes de quienes lo conservan. El pequeño interés de hoy protege el gran patrimonio de mañana.",
-            "preguntas": [
-              {
-                "id": "r1",
-                "enunciado": "¿Para qué se construyó originalmente la casa?",
-                "opciones": [
-                  "Como pabellón de una familia",
-                  "Como escuela",
-                  "Como estación de tren"
-                ],
-                "indiceCorrecto": 0,
-                "explicacion": "Dice 한 가문의 사랑채로 지어졌습니다."
-              },
-              {
-                "id": "r2",
-                "enunciado": "¿Quién cuida la madera antigua?",
-                "opciones": ["Expertos", "Los turistas", "Los niños"],
-                "indiceCorrecto": 0,
-                "explicacion": "Menciona 전문가에 의해 관리되며."
-              },
-              {
-                "id": "r3",
-                "enunciado": "¿Qué concluye el texto sobre la conservación?",
-                "opciones": [
-                  "Que depende de muchas manos",
-                  "Que basta una sola persona",
-                  "Que no es posible"
-                ],
-                "indiceCorrecto": 0,
-                "explicacion": "Cierra con 많은 사람의 손에 의해 보존됩니다."
-              }
-            ]
-          }
-        },
-        {
-          "tipo": "pronunciar",
-          "orden": 12,
-          "formality": "formal",
-          "payload": {
-            "coreano": "문화유산은 많은 사람의 손에 의해 보존됩니다.",
-            "romanizacion": "munhwayusaneun maneun saramui sone uihae bojondoemnida",
-            "traduccion": "El patrimonio cultural se conserva gracias a las manos de muchas personas."
-          }
-        },
-        {
-          "tipo": "dictado",
-          "orden": 13,
-          "formality": "formal",
-          "payload": {
-            "coreano": "그 이야기는 오랫동안 전해졌습니다.",
-            "romanizacion": "geu iyagineun oraetdongan jeonhaejyeotseumnida",
-            "traduccion": "Esa historia se transmitió durante mucho tiempo."
+            "oracionConHueco": "예산이 한정되어 있___ 공사를 단계적으로 진행합니다.",
+            "traduccion": "Como el presupuesto es limitado, la obra avanza por etapas.",
+            "respuesta": "으므로",
+            "alternativas": ["으므로"],
+            "explicacion": "한정되어 있다 + -(으)므로: causa formal."
           }
         },
         {
           "tipo": "ordenar-palabras",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Nos esforzamos por revivir este edificio.",
+            "palabras": ["우리는", "이", "건물을", "되살리고자", "노력하고", "있습니다"],
+            "oracionCorrecta": "우리는 이 건물을 되살리고자 노력하고 있습니다.",
+            "explicacion": "-고자 expresa la intención formal."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Registro formal avanzado",
+            "reglaFormula": "terminaciones -(으)며, -으며, 하고자, -(으)므로 en texto formal",
+            "contexto": "Escribir en un informe que el proyecto registra el proceso y presenta el plan",
+            "palabras": ["이", "사업은", "과정을", "기록하며", "계획을", "제시합니다"],
+            "oracionCorrecta": "이 사업은 과정을 기록하며 계획을 제시합니다.",
+            "explicacion": "-(으)며 une dos verbos del mismo sujeto."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "이 사업은 과정을 기록하고며 계획을 제시합니다.",
+            "traduccion": "Este proyecto registra el proceso y presenta el plan.",
+            "reglaNombre": "Registro formal avanzado",
+            "reglaFormula": "terminaciones -(으)며, -으며, 하고자, -(으)므로 en texto formal",
+            "correccion": "이 사업은 과정을 기록하며 계획을 제시합니다.",
+            "explicacion": "La terminación formal es -(으)며, no -고며."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Como el presupuesto es limitado, la obra avanza por etapas.",
+            "coreano": "예산이 한정되어 있으므로 공사를 단계적으로 진행합니다.",
+            "romanizacion": "yesani hanjeongdoeeo isseumeuro gongsareul dangyejeogeuro jinhaenghamnida",
+            "pista": "한정되어 있다 + -(으)므로.",
+            "explicacion": "Causa formal con -(으)므로."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "우리는 이 건물을 원래 모습에 가깝게 되살리고자 노력하고 있습니다.",
+            "romanizacion": "urineun i geonmureul wollae moseube gakkapge doesalligoja noryeokhago itseumnida",
+            "traduccion": "Nos esforzamos por revivir este edificio lo más cerca posible de su aspecto original."
+          }
+        },
+        {
+          "tipo": "lectura",
           "orden": 14,
           "formality": "formal",
           "payload": {
-            "traduccion": "Esta pagoda fue erigida hace mil años.",
-            "palabras": ["이", "탑은", "천", "년", "전에", "세워졌습니다."],
-            "oracionCorrecta": "이 탑은 천 년 전에 세워졌습니다.",
-            "explicacion": "La pasiva 세워지다 centra el hecho en la pagoda."
+            "titulo": "Una restauración que se explica",
+            "texto": "이 보고서는 오래된 시장 건물의 복원 과정을 기록한 것입니다. 건물은 오래되었지만 구조가 튼튼해서 보존할 가치가 충분했습니다. 조사 결과에 따르면, 이 건물은 지역 주민에게 중요한 장소였습니다. 다만 일부 상인은 복원을 반대하고 철거를 원했습니다. 의견이 갈렸으므로 시는 공청회를 열었습니다. 주민의 의견을 듣고자 여러 차례 만남을 가졌습니다. 처음에는 갈등이 클 것 같았습니다. 그러나 대화를 거듭할수록 서로의 입장을 이해하게 되었습니다. 전문가들은 안전을 토대로 공사 순서를 정했습니다. 예산이 한정되어 있으므로 모든 공사를 한 번에 하지는 않았습니다. 지붕과 기둥을 먼저 손보았으며, 내부 공사는 다음 해로 미뤘습니다. 복원은 건물을 그대로 두는 일이 아니라 다시 쓰이게 하는 일입니다. 주민들은 이 공간에서 작은 시장과 전시를 함께 열고자 합니다. 기록이 남아 있으므로 앞으로의 결정도 투명하게 이어질 수 있습니다. 이 사업은 개발과 보존을 함께 생각하는 좋은 예가 될 것입니다.",
+            "traduccion": "Este informe registra el proceso de restauración de un antiguo edificio de mercado. Aunque el edificio es viejo, su estructura es sólida, así que valía la pena conservarlo. Según los resultados de la investigación, este edificio era un lugar importante para los vecinos. Sin embargo, algunos comerciantes se oponían a la restauración y querían la demolición. Como las opiniones estaban divididas, el ayuntamiento celebró una audiencia pública. Para escuchar la opinión de los vecinos hubo varias reuniones. Al principio parecía que el conflicto sería grande. Pero a medida que se repetían las conversaciones, ambas partes llegaron a comprender la postura del otro. Los expertos fijaron el orden de la obra con base en la seguridad. Como el presupuesto es limitado, no se hizo toda la obra a la vez. Primero se atendieron el techo y las columnas, y la obra interior se aplazó para el año siguiente. Restaurar no es dejar el edificio tal como está, sino hacer que vuelva a usarse. Los vecinos quieren abrir en este espacio un pequeño mercado y exposiciones. Como quedan registros, las decisiones futuras también podrán tomarse con transparencia. Este proyecto será un buen ejemplo de pensar el desarrollo y la conservación al mismo tiempo.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué mostró la investigación sobre el edificio?",
+                "opciones": [
+                  "Que era un lugar importante para los vecinos",
+                  "Que no tenía ningún valor",
+                  "Que era peligroso y estaba vacío"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 지역 주민에게 중요한 장소였습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué la obra avanzó por etapas?",
+                "opciones": [
+                  "Porque el presupuesto era limitado",
+                  "Porque no había expertos",
+                  "Porque los vecinos se mudaron"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 예산이 한정되어 있으므로 모든 공사를 한 번에 하지는 않았습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué quieren hacer los vecinos en el espacio?",
+                "opciones": [
+                  "Abrir un pequeño mercado y exposiciones",
+                  "Vender el edificio a una empresa",
+                  "Convertirlo en un aparcamiento"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 작은 시장과 전시를 함께 열고자 합니다."
+              }
+            ]
           }
         },
         {
@@ -553,53 +561,65 @@
           "orden": 15,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Practica la voz pasiva y recicla el registro formal de la lección anterior.",
+            "instrucciones": "Repasa el registro formal avanzado y la regla anterior del curso.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 이 유산은 후손에게 전해지며 지역의 정체성을 보여 줍니다?",
+                "enunciado": "¿Qué significa 이 보고서는 복원 과정을 기록하며 앞으로의 계획을 제시합니다?",
                 "tipo": "elegir",
                 "opciones": [
-                  "El patrimonio se transmite a los descendientes y muestra la identidad regional.",
-                  "El patrimonio se perdió y ya no muestra nada.",
-                  "Los descendientes construyeron el patrimonio ayer."
+                  "Este informe registra el proceso de restauración y presenta los planes futuros.",
+                  "El informe omite el proceso y no presenta ningún plan.",
+                  "El informe solo incluye fotografías antiguas."
                 ],
-                "respuesta": "El patrimonio se transmite a los descendientes y muestra la identidad regional.",
-                "explicacion": "Reciclaje: registro formal con -(으)며."
+                "respuesta": "Este informe registra el proceso de restauración y presenta los planes futuros.",
+                "explicacion": "-(으)며 une los dos verbos del informe."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa: 이 탑은 천 년 전에 ___.",
+                "enunciado": "Completa: 예산이 한정되어 있___ 공사를 단계적으로 진행합니다",
                 "tipo": "escribir",
-                "respuesta": "세워졌습니다",
-                "explicacion": "세우다 + -어지다 en pasado formal."
+                "respuesta": "으므로",
+                "explicacion": "Causa formal con -(으)므로."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe Esta casa fue construida en 1920 en coreano.",
-                "tipo": "escribir",
-                "respuesta": "이 집은 1920년에 지어졌습니다.",
-                "explicacion": "짓다 + -어지다."
+                "enunciado": "Elige la oración correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "이 사업은 과정을 기록하며 계획을 제시합니다.",
+                  "이 사업은 과정을 기록하고며 계획을 제시합니다.",
+                  "이 사업은 과정을 기록하며서 계획을 제시합니다."
+                ],
+                "respuesta": "이 사업은 과정을 기록하며 계획을 제시합니다.",
+                "explicacion": "Para unir dos predicados se usa -(으)며; -(으)므로 sería causa."
               },
               {
                 "id": "q4",
-                "enunciado": "Elige la oración correcta.",
-                "tipo": "elegir",
-                "opciones": [
-                  "옛 노래는 입에서 입으로 전해졌습니다.",
-                  "옛 노래는 입에서 입으로 전해었습니다.",
-                  "옛 노래는 입에서 입으로 전해졌어습니다."
-                ],
-                "respuesta": "옛 노래는 입에서 입으로 전해졌습니다.",
-                "explicacion": "La pasiva de 전하다 es 전해지다."
+                "enunciado": "Escribe: Nos esforzamos por revivir este edificio.",
+                "tipo": "escribir",
+                "respuesta": "우리는 이 건물을 되살리고자 노력하고 있습니다.",
+                "explicacion": "Intención formal con -고자."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué palabra significa conservarse?",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 경제가 좋아지기는 했습니다?",
                 "tipo": "elegir",
-                "opciones": ["보존되다", "전해지다", "세워지다"],
-                "respuesta": "보존되다",
-                "explicacion": "보존되다 es conservarse; 전해지다 es transmitirse."
+                "opciones": [
+                  "Sí, la economía mejoró, aunque con matices.",
+                  "La economía no mejoró nada.",
+                  "La economía empeoró."
+                ],
+                "respuesta": "Sí, la economía mejoró, aunque con matices.",
+                "explicacion": "Repaso de -기는 하다: concede una parte y deja espacio a la objeción."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué palabra significa presupuesto?",
+                "tipo": "elegir",
+                "opciones": ["예산", "보고서", "복원"],
+                "respuesta": "예산",
+                "explicacion": "예산 es el presupuesto; 보고서, el informe."
               }
             ]
           }
@@ -667,11 +687,10 @@
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué palabra significa conservarse?",
-                "tipo": "elegir",
-                "opciones": ["보존되다", "전해지다", "세워지다"],
-                "respuesta": "보존되다",
-                "explicacion": "보존되다 es conservarse; 전해지다 es transmitirse."
+                "enunciado": "Completa: 예산이 한정되어 있___ 공사를 단계적으로 진행합니다.",
+                "tipo": "escribir",
+                "respuesta": "으므로",
+                "explicacion": "Causa formal con -(으)므로."
               }
             ]
           }

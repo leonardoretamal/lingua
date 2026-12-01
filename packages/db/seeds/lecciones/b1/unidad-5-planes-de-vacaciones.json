@@ -4,23 +4,23 @@
   "lecciones": [
     {
       "slug": "b1-vacaciones-1-durante-cuanto",
-      "titulo": "Cuánto tiempo en el viaje",
+      "titulo": "Aprovechar el viaje",
       "dificultad": 3,
       "orden": 1,
       "tipo": "estandar",
       "intencion": "produccion",
       "duracionMinutos": 7,
-      "reglaSlug": "b1-duracion-dongan",
+      "reglaSlug": "b1-aprovechar-neum-gimye",
       "ejercicios": [
         {
           "tipo": "presentacion",
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "일주일 동안 여행했어요.",
-            "romanizacion": "iljuil dongan yeohaenghaesseoyo",
-            "traduccion": "Viajé durante una semana.",
-            "nota": "periodo + 동안 = durante ese periodo.",
+            "coreano": "부산에 가는 김에 친구를 만나려고 해요.",
+            "romanizacion": "busane ganeun gime chingureul mannaryeogo haeyo",
+            "traduccion": "Aprovechando que voy a Busan, pienso ver a un amigo.",
+            "nota": "가다 + -는 김에: la segunda acción se hace de paso.",
             "formalidad": "formal"
           }
         },
@@ -29,10 +29,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "휴가 동안 집에서 쉬었어요.",
-            "romanizacion": "hyuga dongan jibeseo swieosseoyo",
-            "traduccion": "Durante las vacaciones descansé en casa.",
-            "nota": "동안 se une directamente al periodo.",
+            "coreano": "시장에 가는 김에 과일을 샀어요.",
+            "romanizacion": "sijange ganeun gime gwareureul sasseoyo",
+            "traduccion": "Aprovechando que fui al mercado, compré fruta.",
+            "nota": "Las dos acciones tienen el mismo sujeto.",
             "formalidad": "formal"
           }
         },
@@ -41,10 +41,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "두 시간 동안 공부했어요.",
-            "romanizacion": "du sigan dongan gongbuhaesseoyo",
-            "traduccion": "Estudié durante dos horas.",
-            "nota": "También se usa con horas y minutos. 두 es el número nativo dos: repasa los nativos y los contadores en la pestaña Números.",
+            "coreano": "호텔을 예약하는 김에 근처 식당도 찾아봤어요.",
+            "romanizacion": "hotereul yeyakhaneun gime geuncheo sikdangdo chajabwasseoyo",
+            "traduccion": "Aprovechando que reservaba el hotel, también busqué restaurantes cerca.",
+            "nota": "Con 하다: 예약하다 + -는 김에 = 예약하는 김에.",
             "formalidad": "formal"
           }
         },
@@ -53,10 +53,10 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "방학 동안 한국어를 배웠어요.",
-            "romanizacion": "banghak dongan hangugeoreul baewosseoyo",
-            "traduccion": "Durante las vacaciones escolares aprendí coreano.",
-            "nota": "Recuerda: 청소하기가 힘들어요.",
+            "coreano": "여행 가는 김에 선물도 샀어요.",
+            "romanizacion": "yeohaeng ganeun gime seonmuldo sasseoyo",
+            "traduccion": "Aprovechando el viaje, también compré un regalo.",
+            "nota": "Recuerda: 커피를 만들어 두었어요, de la unidad anterior.",
             "formalidad": "formal"
           }
         },
@@ -65,14 +65,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "일주일 동안 여행했어요.",
+            "coreano": "부산에 가는 김에 친구를 만나려고 해요.",
             "opciones": [
-              "Viajé durante una semana.",
-              "Viajé hace una semana.",
-              "Viajaré en una semana."
+              "Aprovechando que voy a Busan, pienso ver a un amigo.",
+              "Voy a Busan para no ver a mi amigo.",
+              "Mi amigo viene a Busan primero."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "동안 marca la duración."
+            "explicacion": "-는 김에 aprovecha la primera acción."
           }
         },
         {
@@ -80,14 +80,14 @@
           "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "두 시간 동안 공부했어요.",
+            "coreano": "시장에 가는 김에 과일을 샀어요.",
             "opciones": [
-              "Estudié durante dos horas.",
-              "Estudié hace dos horas.",
-              "Estudiaré en dos horas."
+              "Aprovechando que fui al mercado, compré fruta.",
+              "Fui al mercado y no compré nada.",
+              "Compré fruta y luego fui al mercado por separado."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "동안 indica cuánto duró la acción."
+            "explicacion": "가는 김에 une las dos acciones en una sola salida."
           }
         },
         {
@@ -104,24 +104,24 @@
               },
               {
                 "id": "p2",
-                "coreano": "휴가",
-                "romanizacion": "hyuga",
-                "espanol": "vacaciones"
+                "coreano": "시장",
+                "romanizacion": "sijang",
+                "espanol": "mercado"
               },
               {
                 "id": "p3",
-                "coreano": "일주일",
-                "romanizacion": "iljuil",
-                "espanol": "una semana"
+                "coreano": "과일",
+                "romanizacion": "gwail",
+                "espanol": "fruta"
               },
               {
                 "id": "p4",
-                "coreano": "방학",
-                "romanizacion": "banghak",
-                "espanol": "vacaciones escolares"
+                "coreano": "선물",
+                "romanizacion": "seonmul",
+                "espanol": "regalo"
               }
             ],
-            "explicacion": "Periodos que se combinan con 동안."
+            "explicacion": "Lugares y cosas de un viaje con paradas de paso."
           }
         },
         {
@@ -129,10 +129,10 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "두 시간 ___ 기다렸어요.",
-            "traduccion": "Esperé durante dos horas.",
-            "respuesta": "동안",
-            "explicacion": "El periodo va antes de 동안."
+            "oracionConHueco": "부산에 가___ 친구를 만나려고 해요.",
+            "traduccion": "Aprovechando que voy a Busan, pienso ver a un amigo.",
+            "respuesta": "는 김에",
+            "explicacion": "가다 + -는 김에 = 가는 김에."
           }
         },
         {
@@ -140,11 +140,11 @@
           "orden": 9,
           "formality": "formal",
           "payload": {
-            "espanol": "Me quedé en Corea durante un mes.",
-            "coreano": "한국에서 한 달 동안 머물렀어요.",
-            "romanizacion": "hangugeseo han dal dongan meomulleosseoyo",
-            "pista": "한 달 + 동안.",
-            "explicacion": "머무르다 = quedarse, alojarse."
+            "espanol": "Aprovechando que voy a Busan, pienso ver a un amigo.",
+            "coreano": "부산에 가는 김에 친구를 만나려고 해요.",
+            "romanizacion": "busane ganeun gime chingureul mannaryeogo haeyo",
+            "pista": "가다 + -는 김에.",
+            "explicacion": "La ocasión va antes de 김에."
           }
         },
         {
@@ -152,12 +152,12 @@
           "orden": 10,
           "formality": "formal",
           "payload": {
-            "reglaNombre": "Duración: 동안",
-            "reglaFormula": "periodo + 동안 = durante (ese periodo)",
-            "contexto": "Di cuánto tiempo viajaste.",
-            "palabras": ["저는", "일주일", "동안", "여행했어요"],
-            "oracionCorrecta": "저는 일주일 동안 여행했어요",
-            "explicacion": "일주일 동안 = durante una semana."
+            "reglaNombre": "Aprovechar la ocasión: -는 김에",
+            "reglaFormula": "verbo + -는 김에 = aprovechando que..., ya que estás...",
+            "contexto": "Di qué piensas hacer aprovechando el viaje a Busan.",
+            "palabras": ["부산에", "가는", "김에", "친구를", "만나려고", "해요"],
+            "oracionCorrecta": "부산에 가는 김에 친구를 만나려고 해요",
+            "explicacion": "가다 + -는 김에."
           }
         },
         {
@@ -165,12 +165,12 @@
           "orden": 11,
           "formality": "formal",
           "payload": {
-            "oracionConError": "청소하기를 힘들어요.",
-            "traduccion": "Limpiar es duro.",
-            "reglaNombre": "Lo que cuesta o gusta hacer: -기가",
-            "reglaFormula": "verbo + -기가 + 싫다 / 힘들다 / 쉽다 / 어렵다",
-            "correccion": "청소하기가 힘들어요.",
-            "explicacion": "La estructura fija es -기가 힘들다."
+            "oracionConError": "친구를 만나기 위해사 부산에 가요.",
+            "traduccion": "Voy a Busan para ver a un amigo.",
+            "reglaNombre": "Propósito: -기 위해서",
+            "reglaFormula": "verbo + -기 위해서 / sustantivo + 을/를 위해서",
+            "correccion": "친구를 만나기 위해서 부산에 가요.",
+            "explicacion": "La forma fija es 위해서, no 위해사."
           }
         },
         {
@@ -178,38 +178,34 @@
           "orden": 12,
           "formality": "formal",
           "payload": {
-            "titulo": "Una semana en Busan",
-            "texto": "지난여름에 저는 일주일 동안 부산에 다녀왔어요. 처음에는 친구와 같이 가려고 했지만 친구가 갑자기 바빠졌어요. 그래서 저는 혼자 여행했어요. 부산에 도착한 날에는 비가 와서 호텔에서 두 시간 동안 쉬었어요. 다음 날부터는 날씨가 좋아져서 바다를 구경하고 맛있는 음식을 먹었어요. 오전에는 해변을 산책하고 오후에는 시장을 구경했어요. 여행 동안 매일 사진을 찍었어요. 혼자였지만 새로운 사람들을 만나서 이야기할 수 있었어요. 일주일은 짧았지만 아주 좋은 추억이 되었어요.",
-            "traduccion": "El verano pasado fui a Busan durante una semana. Al principio quería ir con una amiga, pero ella se ocupó de repente. Por eso viajé sola. El día que llegué a Busan llovió, así que descansé dos horas en el hotel. Desde el día siguiente mejoró el tiempo, así que recorrí el mar y comí comida deliciosa. Por la mañana paseé por la playa y por la tarde visité el mercado. Durante el viaje tomé fotos todos los días. Estaba sola, pero pude conocer y conversar con gente nueva. La semana fue corta, pero se convirtió en un recuerdo muy bueno.",
+            "titulo": "Paradas de paso",
+            "texto": "다음 주에 저는 부산에 가요. 부산에 가는 김에 오래된 친구를 만나려고 해요. 친구가 사는 동네에 가는 김에 예쁜 카페도 찾아봤어요. 시장에 가는 김에 부모님 선물도 사 두었어요. 호텔을 예약하는 김에 근처 식당도 알아봤어요. 여행 가는 김에 사진도 많이 찍으려고 해요. 친구를 만나는 김에 같이 바다를 보고 싶어요. 여행은 짧지만 아주 즐거울 거예요.",
+            "traduccion": "La próxima semana voy a Busan. Aprovechando que voy a Busan, pienso ver a un viejo amigo. Aprovechando que voy al barrio donde vive mi amigo, también busqué una cafetería bonita. Aprovechando que voy al mercado, también dejé comprado un regalo para mis padres. Aprovechando que reservo el hotel, también me informé sobre restaurantes cerca. Aprovechando el viaje, también pienso tomar muchas fotos. Ya que veo a mi amigo, quiero ver el mar juntos. El viaje es corto, pero será muy agradable.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Cuánto tiempo estuvo en Busan?",
-                "opciones": ["Una semana", "Un mes", "Dos días"],
+                "enunciado": "¿Adónde va la persona la próxima semana?",
+                "opciones": ["A Busan", "A Jeju", "A Seúl"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 일주일 동안 부산에 다녀왔어요."
+                "explicacion": "Dice 다음 주에 저는 부산에 가요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Qué hizo el primer día?",
-                "opciones": [
-                  "Descansó en el hotel porque llovió",
-                  "Fue a la playa",
-                  "Visitó el mercado"
-                ],
+                "enunciado": "¿Qué hará aprovechando el viaje?",
+                "opciones": ["Ver a un viejo amigo", "Mudarse", "Estudiar coreano"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 비가 와서 호텔에서 두 시간 동안 쉬었어요."
+                "explicacion": "Dice 부산에 가는 김에 오래된 친구를 만나려고 해요."
               },
               {
                 "id": "r3",
-                "enunciado": "¿Cómo se sintió al final?",
+                "enunciado": "¿Qué compró aprovechando la ida al mercado?",
                 "opciones": [
-                  "La semana fue corta pero fue un buen recuerdo",
-                  "Se arrepintió del viaje",
-                  "Quiere olvidar el viaje"
+                  "Un regalo para sus padres",
+                  "Frutas para el viaje",
+                  "Entradas de cine"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 일주일은 짧았지만 아주 좋은 추억이 되었어요."
+                "explicacion": "Dice 시장에 가는 김에 부모님 선물도 사 두었어요."
               }
             ]
           }
@@ -219,9 +215,9 @@
           "orden": 13,
           "formality": "formal",
           "payload": {
-            "coreano": "일주일 동안 여행했어요",
-            "romanizacion": "iljuil dongan yeohaenghaesseoyo",
-            "traduccion": "Viajé durante una semana."
+            "coreano": "부산에 가는 김에 친구를 만나려고 해요",
+            "romanizacion": "busane ganeun gime chingureul mannaryeogo haeyo",
+            "traduccion": "Aprovechando que voy a Busan, pienso ver a un amigo."
           }
         },
         {
@@ -229,64 +225,64 @@
           "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa 동안 y el reciclaje de -기가.",
+            "instrucciones": "Repasa -는 김에 y el reciclaje de -아/어 두다.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 일주일 동안 여행했어요?",
+                "enunciado": "¿Qué significa 부산에 가는 김에 친구를 만나려고 해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Viajé durante una semana.",
-                  "Viajé hace una semana.",
-                  "Viajaré en una semana."
+                  "Aprovechando que voy a Busan, pienso ver a un amigo.",
+                  "Voy a Busan para no ver a mi amigo.",
+                  "Mi amigo viene a Busan primero."
                 ],
-                "respuesta": "Viajé durante una semana.",
-                "explicacion": "동안 marca duración."
+                "respuesta": "Aprovechando que voy a Busan, pienso ver a un amigo.",
+                "explicacion": "-는 김에 aprovecha la primera acción."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa en coreano: 두 시간 ___ 기다렸어요",
+                "enunciado": "Completa en coreano: 부산에 가___ 친구를 만나려고 해요",
                 "tipo": "escribir",
-                "respuesta": "동안",
-                "explicacion": "El periodo va antes de 동안."
+                "respuesta": "는 김에",
+                "explicacion": "가다 + -는 김에."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe en coreano: Me quedé en Corea durante un mes.",
+                "enunciado": "Escribe en coreano: Aprovechando que fui al mercado, compré fruta.",
                 "tipo": "escribir",
-                "respuesta": "한국에서 한 달 동안 머물렀어요.",
-                "explicacion": "한 달 + 동안."
+                "respuesta": "시장에 가는 김에 과일을 샀어요.",
+                "explicacion": "가는 김에 une las dos acciones."
               },
               {
                 "id": "q4",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "일주일 동안 여행했어요.",
-                  "일주일를 동안 여행했어요.",
-                  "일주일이 동안 여행했어요."
+                  "호텔을 예약하는 김에 근처 식당도 찾아봤어요.",
+                  "호텔을 예약은 김에 근처 식당도 찾아봤어요.",
+                  "호텔을 예약하 김에 근처 식당도 찾아봤어요."
                 ],
-                "respuesta": "일주일 동안 여행했어요.",
-                "explicacion": "동안 se une al periodo sin partícula."
+                "respuesta": "호텔을 예약하는 김에 근처 식당도 찾아봤어요.",
+                "explicacion": "El verbo va en -는 antes de 김에."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 휴가 동안 집에서 쉬었어요?",
+                "enunciado": "¿Qué significa 여행 가는 김에 선물도 샀어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Durante las vacaciones descansé en casa.",
-                  "Antes de las vacaciones descansé en casa.",
-                  "Después de las vacaciones descansé en casa."
+                  "Aprovechando el viaje, también compré un regalo.",
+                  "Compré un regalo para el viaje y no fui.",
+                  "Voy a comprar un regalo después del viaje."
                 ],
-                "respuesta": "Durante las vacaciones descansé en casa.",
-                "explicacion": "동안 = durante."
+                "respuesta": "Aprovechando el viaje, también compré un regalo.",
+                "explicacion": "-는 김에 indica la ocasión."
               },
               {
                 "id": "q6",
-                "enunciado": "Escribe en coreano: Limpiar es duro.",
+                "enunciado": "Escribe en coreano: Dejé el café preparado.",
                 "tipo": "escribir",
-                "respuesta": "청소하기가 힘들어요.",
-                "explicacion": "Reciclaje de -기가."
+                "respuesta": "커피를 만들어 두었어요.",
+                "explicacion": "Reciclaje de -아/어 두다."
               }
             ]
           }
@@ -301,17 +297,17 @@
       "tipo": "estandar",
       "intencion": "produccion",
       "duracionMinutos": 7,
-      "reglaSlug": "b1-decision-giro-hada",
+      "reglaSlug": "b1-intento-ryeodaga",
       "ejercicios": [
         {
           "tipo": "presentacion",
           "orden": 1,
           "formality": "formal",
           "payload": {
-            "coreano": "내일 떠나기로 했어요.",
-            "romanizacion": "naeil tteonagiro haesseoyo",
-            "traduccion": "Decidimos salir mañana.",
-            "nota": "-기로 하다 marca una decisión o un acuerdo.",
+            "coreano": "비행기로 가려다가 배로 갔어요.",
+            "romanizacion": "bihaenggiro garyeodaga baero gasseoyo",
+            "traduccion": "Iba a ir en avión, pero fui en barco.",
+            "nota": "La primera acción no se cumple; la segunda la reemplaza.",
             "formalidad": "formal"
           }
         },
@@ -320,10 +316,10 @@
           "orden": 2,
           "formality": "formal",
           "payload": {
-            "coreano": "친구와 같이 가기로 했어요.",
-            "romanizacion": "chinguwa gachi gagiro haesseoyo",
-            "traduccion": "Quedamos en ir juntos.",
-            "nota": "Concuerda con la persona que decide.",
+            "coreano": "아침에 일찍 일어나려다가 늦게 일어났어요.",
+            "romanizacion": "achime iljjik ireonaryeodaga neutge ireonasseoyo",
+            "traduccion": "Iba a levantarme temprano, pero me levanté tarde.",
+            "nota": "일어나다 termina en vocal: 일어나려다가.",
             "formalidad": "formal"
           }
         },
@@ -332,10 +328,10 @@
           "orden": 3,
           "formality": "formal",
           "payload": {
-            "coreano": "숙소를 미리 예약하기로 했어요.",
-            "romanizacion": "suksoreul miri yeyakhagiro haesseoyo",
-            "traduccion": "Decidimos reservar el alojamiento con antelación.",
-            "nota": "예약하다 + -기로 하다.",
+            "coreano": "친구에게 전화하려다가 문자를 보냈어요.",
+            "romanizacion": "chinguege jeonhwaharyeodaga munjareul bonaesseoyo",
+            "traduccion": "Iba a llamar a mi amigo, pero le envié un mensaje.",
+            "nota": "전화하다 + -려다가: 전화하려다가.",
             "formalidad": "formal"
           }
         },
@@ -344,10 +340,10 @@
           "orden": 4,
           "formality": "formal",
           "payload": {
-            "coreano": "다음 주에 만나기로 했어요.",
-            "romanizacion": "daeum jue mannagiro haesseoyo",
-            "traduccion": "Quedamos en vernos la próxima semana.",
-            "nota": "Recuerda: 일주일 동안 여행했어요.",
+            "coreano": "호텔을 예약하려다가 친구 집에서 묵었어요.",
+            "romanizacion": "hotereul yeyakharyeodaga chingu jibeseo mugeosseoyo",
+            "traduccion": "Iba a reservar un hotel, pero me quedé en casa de un amigo.",
+            "nota": "Recuerda: 부산에 가는 김에 친구를 만나려고 해요.",
             "formalidad": "formal"
           }
         },
@@ -356,10 +352,14 @@
           "orden": 5,
           "formality": "formal",
           "payload": {
-            "coreano": "내일 떠나기로 했어요.",
-            "opciones": ["Decidimos salir mañana.", "Salimos ayer.", "No queremos salir."],
+            "coreano": "비행기로 가려다가 배로 갔어요.",
+            "opciones": [
+              "Iba a ir en avión, pero fui en barco.",
+              "Fui en avión y después en barco.",
+              "Voy a ir en barco, no en avión."
+            ],
             "indiceCorrecto": 0,
-            "explicacion": "-기로 하다 expresa una decisión."
+            "explicacion": "-려다가 marca la intención que cambió."
           }
         },
         {
@@ -367,14 +367,14 @@
           "orden": 6,
           "formality": "formal",
           "payload": {
-            "coreano": "숙소를 미리 예약하기로 했어요.",
+            "coreano": "아침에 일찍 일어나려다가 늦게 일어났어요.",
             "opciones": [
-              "Decidimos reservar el alojamiento con antelación.",
-              "Cancelamos la reserva.",
-              "Buscamos un alojamiento ahora."
+              "Iba a levantarme temprano, pero me levanté tarde.",
+              "Me levanté temprano y llegué tarde.",
+              "Voy a levantarme temprano mañana."
             ],
             "indiceCorrecto": 0,
-            "explicacion": "예약하기로 했어요 = decidimos reservar."
+            "explicacion": "일어나려다가 = iba a levantarme, pero."
           }
         },
         {
@@ -385,30 +385,30 @@
             "pares": [
               {
                 "id": "p1",
-                "coreano": "결정하다",
-                "romanizacion": "gyeoljeonghada",
-                "espanol": "decidir"
+                "coreano": "비행기",
+                "romanizacion": "bihaenggi",
+                "espanol": "avión"
               },
               {
                 "id": "p2",
-                "coreano": "약속하다",
-                "romanizacion": "yaksokhada",
-                "espanol": "prometer, quedar"
+                "coreano": "배",
+                "romanizacion": "bae",
+                "espanol": "barco"
               },
               {
                 "id": "p3",
-                "coreano": "항공권",
-                "romanizacion": "hanggonggwon",
-                "espanol": "boleto de avión"
+                "coreano": "호텔",
+                "romanizacion": "hotel",
+                "espanol": "hotel"
               },
               {
                 "id": "p4",
-                "coreano": "숙소",
-                "romanizacion": "sukso",
-                "espanol": "alojamiento"
+                "coreano": "여행",
+                "romanizacion": "yeohaeng",
+                "espanol": "viaje"
               }
             ],
-            "explicacion": "Vocabulario para planear un viaje."
+            "explicacion": "Medios y lugares de un viaje que puede cambiar de plan."
           }
         },
         {
@@ -416,10 +416,10 @@
           "orden": 8,
           "formality": "formal",
           "payload": {
-            "oracionConHueco": "우리는 다음 달에 여행___ 했어요.",
-            "traduccion": "Decidimos viajar el próximo mes.",
-            "respuesta": "가기로",
-            "explicacion": "가다 + -기로 하다 = 가기로 하다."
+            "oracionConHueco": "비행기로 가___ 배로 갔어요.",
+            "traduccion": "Iba a ir en avión, pero fui en barco.",
+            "respuesta": "려다가",
+            "explicacion": "가다 + -려다가 = 가려다가."
           }
         },
         {
@@ -427,11 +427,11 @@
           "orden": 9,
           "formality": "formal",
           "payload": {
-            "espanol": "Decidimos reservar los boletos con antelación.",
-            "coreano": "우리는 항공권을 미리 예약하기로 했어요.",
-            "romanizacion": "urineun hanggonggwoneul miri yeyakhagiro haesseoyo",
-            "pista": "항공권 + 을 + 예약하기로 하다.",
-            "explicacion": "La decisión se marca con -기로 하다."
+            "espanol": "Iba a llamar a mi amigo, pero le envié un mensaje.",
+            "coreano": "친구에게 전화하려다가 문자를 보냈어요.",
+            "romanizacion": "chinguege jeonhwaharyeodaga munjareul bonaesseoyo",
+            "pista": "전화하다 + -려다가.",
+            "explicacion": "La intención inicial no se cumple."
           }
         },
         {
@@ -439,12 +439,12 @@
           "orden": 10,
           "formality": "formal",
           "payload": {
-            "reglaNombre": "Decidir hacer algo: -기로 하다",
-            "reglaFormula": "verbo + -기로 하다 = decidir hacer / quedar en hacer",
-            "contexto": "Di qué decidiste hacer.",
-            "palabras": ["우리는", "내일", "떠나기로", "했어요"],
-            "oracionCorrecta": "우리는 내일 떠나기로 했어요",
-            "explicacion": "떠나다 + -기로 하다."
+            "reglaNombre": "Intención que cambia: -려다가",
+            "reglaFormula": "verbo + -(으)려다가 = iba a hacer algo, pero...",
+            "contexto": "Cuenta cómo cambió el plan del viaje.",
+            "palabras": ["비행기로", "가려다가", "배로", "갔어요"],
+            "oracionCorrecta": "비행기로 가려다가 배로 갔어요",
+            "explicacion": "가다 + -려다가."
           }
         },
         {
@@ -452,12 +452,12 @@
           "orden": 11,
           "formality": "formal",
           "payload": {
-            "oracionConError": "일주일를 동안 여행했어요.",
-            "traduccion": "Viajé durante una semana.",
-            "reglaNombre": "Duración: 동안",
-            "reglaFormula": "periodo + 동안 = durante (ese periodo)",
-            "correccion": "일주일 동안 여행했어요.",
-            "explicacion": "동안 se une directamente al periodo, sin partícula."
+            "oracionConError": "부산에 가기 김에 친구를 만나려고 해요.",
+            "traduccion": "Aprovechando que voy a Busan, pienso ver a un amigo.",
+            "reglaNombre": "Aprovechar la ocasión: -는 김에",
+            "reglaFormula": "verbo + -는 김에 = aprovechando que..., ya que estás...",
+            "correccion": "부산에 가는 김에 친구를 만나려고 해요.",
+            "explicacion": "El verbo va en -는 antes de 김에, no en -기."
           }
         },
         {
@@ -465,34 +465,38 @@
           "orden": 12,
           "formality": "formal",
           "payload": {
-            "titulo": "El plan que cambió",
-            "texto": "우리는 오랫동안 제주도에 가 보고 싶었어요. 그래서 이번 휴가에 제주도에 가기로 했어요. 처음에는 비행기로 가기로 했지만 항공권이 너무 비싸졌어요. 그래서 배로 가기로 결정했어요. 배에서는 두 시간 동안 바다를 볼 수 있어요. 숙소는 바다 근처의 작은 집으로 예약하기로 했어요. 우리는 아침 일찍 일어나서 해변을 산책하기로 했어요. 저녁에는 같이 요리하기로 했어요. 여행 동안 휴대 전화를 많이 보지 않기로도 했어요. 계획은 간단하지만 우리는 아주 기대하고 있어요.",
-            "traduccion": "Durante mucho tiempo quisimos ir a Jeju. Por eso, en estas vacaciones decidimos ir a Jeju. Al principio decidimos ir en avión, pero los boletos se volvieron muy caros. Por eso decidimos ir en barco. En el barco se puede ver el mar durante dos horas. Decidimos reservar una casita cerca del mar como alojamiento. Decidimos levantarnos temprano y pasear por la playa. Por la noche decidimos cocinar juntos. También decidimos no mirar mucho el teléfono durante el viaje. El plan es sencillo, pero tenemos muchas expectativas.",
+            "titulo": "El viaje que cambió de plan",
+            "texto": "지난여름에 저는 친구와 제주도에 가려고 했어요. 처음에는 비행기로 가려다가 표가 너무 비싸서 배로 갔어요. 배에서는 바다를 오랫동안 봤어요. 호텔을 예약하려다가 친구가 좋은 집을 알려 줘서 그 집에서 묵었어요. 아침에는 일찍 일어나려다가 조금 늦게 일어났어요. 그래도 해변에 가서 사진을 많이 찍었어요. 저녁에는 요리를 하려다가 그냥 식당에서 먹었어요. 여행은 짧았지만 아주 즐거웠어요.",
+            "traduccion": "El verano pasado mi amigo y yo pensábamos ir a Jeju. Al principio iba a ir en avión, pero los boletos eran demasiado caros, así que fui en barco. En el barco vi el mar durante mucho tiempo. Iba a reservar un hotel, pero un amigo me recomendó una buena casa y me quedé allí. Por la mañana iba a levantarme temprano, pero me levanté un poco tarde. Aun así, fui a la playa y tomé muchas fotos. Por la noche iba a cocinar, pero comí en un restaurante. El viaje fue corto, pero muy agradable.",
             "preguntas": [
               {
                 "id": "r1",
-                "enunciado": "¿Adónde decidieron ir?",
-                "opciones": ["A Jeju", "A Busan", "A Seúl"],
+                "enunciado": "¿Cómo fueron finalmente a Jeju?",
+                "opciones": ["En barco", "En avión", "En tren"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 제주도에 가기로 했어요."
+                "explicacion": "Dice 비행기로 가려다가 표가 너무 비싸서 배로 갔어요."
               },
               {
                 "id": "r2",
-                "enunciado": "¿Por qué cambiaron el avión por el barco?",
+                "enunciado": "¿Por qué no reservaron el hotel?",
                 "opciones": [
-                  "Porque los boletos se volvieron muy caros",
-                  "Porque perdieron el avión",
-                  "Porque no había aviones"
+                  "Porque un amigo les dio una casa",
+                  "Porque el hotel era barato",
+                  "Porque no había hoteles"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 항공권이 너무 비싸졌어요."
+                "explicacion": "Dice 친구가 좋은 집을 알려 줘서 그 집에서 묵었어요."
               },
               {
                 "id": "r3",
-                "enunciado": "¿Qué decidieron no hacer durante el viaje?",
-                "opciones": ["Mirar mucho el teléfono", "Cocinar juntos", "Pasear por la playa"],
+                "enunciado": "¿Qué pasó con la mañana?",
+                "opciones": [
+                  "Iban a levantarse temprano, pero se levantaron tarde",
+                  "Desayunaron en el hotel",
+                  "No desayunaron"
+                ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 휴대 전화를 많이 보지 않기로도 했어요."
+                "explicacion": "Dice 일찍 일어나려다가 조금 늦게 일어났어요."
               }
             ]
           }
@@ -502,9 +506,9 @@
           "orden": 13,
           "formality": "formal",
           "payload": {
-            "coreano": "내일 떠나기로 했어요",
-            "romanizacion": "naeil tteonagiro haesseoyo",
-            "traduccion": "Decidimos salir mañana."
+            "coreano": "비행기로 가려다가 배로 갔어요",
+            "romanizacion": "bihaenggiro garyeodaga baero gasseoyo",
+            "traduccion": "Iba a ir en avión, pero fui en barco."
           }
         },
         {
@@ -512,60 +516,64 @@
           "orden": 14,
           "formality": "formal",
           "payload": {
-            "instrucciones": "Repasa -기로 하다 y el reciclaje de 동안.",
+            "instrucciones": "Repasa -려다가 y el reciclaje de -는 김에.",
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 내일 떠나기로 했어요?",
+                "enunciado": "¿Qué significa 비행기로 가려다가 배로 갔어요?",
                 "tipo": "elegir",
-                "opciones": ["Decidimos salir mañana.", "Salimos ayer.", "No queremos salir."],
-                "respuesta": "Decidimos salir mañana.",
-                "explicacion": "-기로 하다 marca la decisión."
+                "opciones": [
+                  "Iba a ir en avión, pero fui en barco.",
+                  "Fui en avión y después en barco.",
+                  "Voy a ir en barco, no en avión."
+                ],
+                "respuesta": "Iba a ir en avión, pero fui en barco.",
+                "explicacion": "-려다가 marca el cambio de plan."
               },
               {
                 "id": "q2",
-                "enunciado": "Completa en coreano: 우리는 다음 달에 여행___ 했어요",
+                "enunciado": "Completa en coreano: 비행기로 가___ 배로 갔어요",
                 "tipo": "escribir",
-                "respuesta": "가기로",
-                "explicacion": "가다 + -기로 하다."
+                "respuesta": "려다가",
+                "explicacion": "가다 + -려다가."
               },
               {
                 "id": "q3",
-                "enunciado": "Escribe en coreano: Decidimos reservar los boletos con antelación.",
+                "enunciado": "Escribe en coreano: Iba a llamar a mi amigo, pero le envié un mensaje.",
                 "tipo": "escribir",
-                "respuesta": "우리는 항공권을 미리 예약하기로 했어요.",
-                "explicacion": "예약하다 + -기로 하다."
+                "respuesta": "친구에게 전화하려다가 문자를 보냈어요.",
+                "explicacion": "전화하다 + -려다가."
               },
               {
                 "id": "q4",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "내일 떠나기로 했어요.",
-                  "내일 떠나기를 했어요.",
-                  "내일 떠날기로 했어요."
+                  "호텔을 예약하려다가 친구 집에서 묵었어요.",
+                  "호텔을 예약하러다가 친구 집에서 묵었어요.",
+                  "호텔을 예약으려다가 친구 집에서 묵었어요."
                 ],
-                "respuesta": "내일 떠나기로 했어요.",
-                "explicacion": "La estructura es -기로 하다."
+                "respuesta": "호텔을 예약하려다가 친구 집에서 묵었어요.",
+                "explicacion": "Tras vocal va -려다가."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 숙소를 미리 예약하기로 했어요?",
+                "enunciado": "¿Qué significa 아침에 일찍 일어나려다가 늦게 일어났어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Decidimos reservar el alojamiento con antelación.",
-                  "Decidimos cancelar el alojamiento.",
-                  "El alojamiento es muy caro."
+                  "Iba a levantarme temprano, pero me levanté tarde.",
+                  "Me levanté temprano y llegué tarde.",
+                  "Voy a levantarme temprano mañana."
                 ],
-                "respuesta": "Decidimos reservar el alojamiento con antelación.",
-                "explicacion": "예약하기로 했어요 = decidimos reservar."
+                "respuesta": "Iba a levantarme temprano, pero me levanté tarde.",
+                "explicacion": "일어나려다가 = iba a levantarme, pero."
               },
               {
                 "id": "q6",
-                "enunciado": "Escribe en coreano: Viajé durante una semana.",
+                "enunciado": "Escribe en coreano: Aprovechando que voy a Busan, pienso ver a un amigo.",
                 "tipo": "escribir",
-                "respuesta": "일주일 동안 여행했어요.",
-                "explicacion": "Reciclaje de 동안."
+                "respuesta": "부산에 가는 김에 친구를 만나려고 해요.",
+                "explicacion": "Reciclaje de -는 김에."
               }
             ]
           }
@@ -589,59 +597,70 @@
             "preguntas": [
               {
                 "id": "q1",
-                "enunciado": "¿Qué significa 일주일 동안 여행했어요?",
+                "enunciado": "¿Qué significa 부산에 가는 김에 친구를 만나려고 해요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Viajé durante una semana.",
-                  "Viajé hace una semana.",
-                  "Viajaré en una semana."
+                  "Aprovechando que voy a Busan, pienso ver a un amigo.",
+                  "Voy a Busan para no ver a mi amigo.",
+                  "Mi amigo viene a Busan primero."
                 ],
-                "respuesta": "Viajé durante una semana.",
-                "explicacion": "동안 marca duración."
+                "respuesta": "Aprovechando que voy a Busan, pienso ver a un amigo.",
+                "explicacion": "-는 김에 aprovecha la ocasión."
               },
               {
                 "id": "q2",
                 "enunciado": "Elige la frase correcta.",
                 "tipo": "elegir",
                 "opciones": [
-                  "일주일 동안 여행했어요.",
-                  "일주일를 동안 여행했어요.",
-                  "일주일이 동안 여행했어요."
+                  "시장에 가는 김에 과일을 샀어요.",
+                  "시장에 가은 김에 과일을 샀어요.",
+                  "시장에 가기 김에 과일을 샀어요."
                 ],
-                "respuesta": "일주일 동안 여행했어요.",
-                "explicacion": "동안 se une al periodo sin partícula."
+                "respuesta": "시장에 가는 김에 과일을 샀어요.",
+                "explicacion": "El verbo va en -는 antes de 김에."
               },
               {
                 "id": "q3",
-                "enunciado": "¿Qué significa 휴가 동안 집에서 쉬었어요?",
-                "tipo": "elegir",
-                "opciones": [
-                  "Durante las vacaciones descansé en casa.",
-                  "Antes de las vacaciones descansé en casa.",
-                  "Después de las vacaciones descansé en casa."
-                ],
-                "respuesta": "Durante las vacaciones descansé en casa.",
-                "explicacion": "동안 = durante."
+                "enunciado": "Completa en coreano: 부산에 가___ 친구를 만나려고 해요",
+                "tipo": "escribir",
+                "respuesta": "는 김에",
+                "explicacion": "가다 + -는 김에."
               },
               {
                 "id": "q4",
-                "enunciado": "¿Qué significa 내일 떠나기로 했어요?",
+                "enunciado": "¿Qué significa 비행기로 가려다가 배로 갔어요?",
                 "tipo": "elegir",
-                "opciones": ["Decidimos salir mañana.", "Salimos ayer.", "No queremos salir."],
-                "respuesta": "Decidimos salir mañana.",
-                "explicacion": "-기로 하다 marca la decisión."
+                "opciones": [
+                  "Iba a ir en avión, pero fui en barco.",
+                  "Fui en avión y después en barco.",
+                  "Voy a ir en barco, no en avión."
+                ],
+                "respuesta": "Iba a ir en avión, pero fui en barco.",
+                "explicacion": "-려다가 marca el cambio de plan."
               },
               {
                 "id": "q5",
-                "enunciado": "¿Qué significa 숙소를 미리 예약하기로 했어요?",
+                "enunciado": "¿Qué significa 아침에 일찍 일어나려다가 늦게 일어났어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Decidimos reservar el alojamiento con antelación.",
-                  "Decidimos cancelar el alojamiento.",
-                  "El alojamiento es muy caro."
+                  "Iba a levantarme temprano, pero me levanté tarde.",
+                  "Me levanté temprano y llegué tarde.",
+                  "Voy a levantarme temprano mañana."
                 ],
-                "respuesta": "Decidimos reservar el alojamiento con antelación.",
-                "explicacion": "예약하기로 했어요 = decidimos reservar."
+                "respuesta": "Iba a levantarme temprano, pero me levanté tarde.",
+                "explicacion": "일어나려다가 = iba a levantarme, pero."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Elige la frase correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "친구에게 전화하려다가 문자를 보냈어요.",
+                  "친구에게 전화하러다가 문자를 보냈어요.",
+                  "친구에게 전화하려고 문자를 보냈어요."
+                ],
+                "respuesta": "친구에게 전화하려다가 문자를 보냈어요.",
+                "explicacion": "La intención que cambia usa -려다가."
               }
             ]
           }

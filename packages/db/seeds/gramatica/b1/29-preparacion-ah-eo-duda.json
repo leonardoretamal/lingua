@@ -1,0 +1,56 @@
+{
+  "slug": "b1-preparacion-ah-eo-duda",
+  "nombre": "Dejar algo preparado: -아/어 두다",
+  "cefrLevel": "B1",
+  "formula": "verbo + -아/어 두다 = hacer algo de antemano y dejar el resultado listo",
+  "orden": 29,
+  "ejemplos": [
+    {
+      "coreano": "커피를 미리 만들어 두었어요.",
+      "romanizacion": "keopireul miri mandeureo dueosseoyo",
+      "traduccion": "Dejé el café preparado de antemano."
+    },
+    {
+      "coreano": "물을 끓여 두세요.",
+      "romanizacion": "mureul kkeuryeo duseyo",
+      "traduccion": "Hierva el agua y déjela lista."
+    },
+    {
+      "coreano": "차를 준비해 두었어요.",
+      "romanizacion": "chareul junbihae dueosseoyo",
+      "traduccion": "Dejé el té preparado."
+    },
+    {
+      "coreano": "케이크도 사 두었어요.",
+      "romanizacion": "keikeudo sa dueosseoyo",
+      "traduccion": "También compré el pastel y lo dejé listo."
+    }
+  ],
+  "excepciones": [
+    "Se une a la raíz ya conjugada: 만들어 두다, 준비해 두다, 끓여 두다.",
+    "En el habla la forma pasada se contrae: 두었어요 se dice a menudo 뒀어요.",
+    "Se usa con cosas que quedan listas o guardadas; no con adjetivos ni con verbos de movimiento como 가다.",
+    "Se parece a -아/어 놓다, más coloquial; 두다 insiste en que el resultado queda preparado."
+  ],
+  "comparacionEs": "Equivale a dejar algo hecho o preparado de antemano. El español usa dejar más participio y el coreano añade 두다 al verbo conjugado.",
+  "comparacionEn": "It means to do something in advance and leave the result ready: I made the coffee and left it ready.",
+  "comparacionZh": "El chino usa 提前...好 (tíqián...hǎo). El coreano añade -아/어 두다 al verbo para marcar que el resultado queda listo.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "여행 가기 전에 짐을 싸 두었어요.",
+      "romanizacion": "yeohaeng gagi jeone jimeul ssa dueosseoyo",
+      "traduccion": "Dejé la maleta hecha antes del viaje."
+    },
+    {
+      "coreano": "숙제를 미리 해 두었어요.",
+      "romanizacion": "sukjereul miri hae dueosseoyo",
+      "traduccion": "Dejé la tarea hecha de antemano."
+    },
+    {
+      "coreano": "문을 열어 두세요.",
+      "romanizacion": "muneul yeoreo duseyo",
+      "traduccion": "Deje la puerta abierta."
+    }
+  ],
+  "etimologia": "두다 significa poner o dejar; como auxiliar indica que la acción se hace antes y que su resultado se conserva."
+}

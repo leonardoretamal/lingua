@@ -1,0 +1,51 @@
+{
+  "slug": "b1-intencion-eulkkahada",
+  "nombre": "Intención sin decidir: -(으)ㄹ까 하다",
+  "cefrLevel": "B1",
+  "formula": "verbo + -(으)ㄹ까 하다 = estar pensando en, tener la intención de",
+  "orden": 37,
+  "ejemplos": [
+    {
+      "coreano": "주말에 등산을 갈까 해요.",
+      "romanizacion": "jumare deungsaneul galkka haeyo",
+      "traduccion": "Estoy pensando en ir de excursión este fin de semana."
+    },
+    {
+      "coreano": "요즘 수영을 배울까 해요.",
+      "romanizacion": "yojeum suyeongeul baeulkka haeyo",
+      "traduccion": "Estoy pensando en aprender natación estos días."
+    },
+    {
+      "coreano": "오늘은 일찍 잘까 해요.",
+      "romanizacion": "oneureun iljjik jalkka haeyo",
+      "traduccion": "Estoy pensando en acostarme temprano hoy."
+    }
+  ],
+  "excepciones": [
+    "Con 받침 se usa -을까 하다: 먹을까 해요. Sin 받침, -ㄹ까 하다: 갈까 해요.",
+    "La raíz que termina en ㄹ la pierde: 살다 → 살까 해요.",
+    "Se usa con verbos de acción y en primera persona; con adjetivos no expresa este matiz.",
+    "Es una intención abierta, más débil que un plan ya decidido."
+  ],
+  "comparacionEs": "Es el estar pensando en del español: una intención todavía abierta, más débil que un plan decidido.",
+  "comparacionEn": "It expresses a tentative intention: I am thinking of doing something.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "내년에 한국에 갈까 해요.",
+      "romanizacion": "naenyeone hanguge galkka haeyo",
+      "traduccion": "Estoy pensando en ir a Corea el año que viene."
+    },
+    {
+      "coreano": "친구에게 먼저 물어볼까 해요.",
+      "romanizacion": "chinguege meonjeo mureobolkka haeyo",
+      "traduccion": "Estoy pensando en preguntarle primero a mi amigo."
+    },
+    {
+      "coreano": "아침 운동을 시작할까 해요.",
+      "romanizacion": "achim undongeul sijakhalkka haeyo",
+      "traduccion": "Estoy pensando en empezar a hacer ejercicio por la mañana."
+    }
+  ],
+  "etimologia": "까 es una terminación de conjetura o duda; con 하다 se convierte en una intención que el hablante todavía no fija.",
+  "comparacionZh": "El chino usa 打算 (dǎsuàn) o 想 (xiǎng) para una intención. El coreano añade -까 하다 para dejar claro que la decisión aún no está cerrada."
+}

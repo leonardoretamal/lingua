@@ -604,10 +604,321 @@
       ]
     },
     {
+      "slug": "b2-servicios-3-tramite-registrado",
+      "titulo": "El trámite se registró",
+      "dificultad": 4,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 7,
+      "reglaSlug": "b2-pasiva-doeada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "신청서는 창구에서 접수됩니다.",
+            "romanizacion": "sincheongseoneun changugeseo jeopsudoemnida",
+            "traduccion": "La solicitud se registra en la ventanilla.",
+            "nota": "접수하다 + -되다: el foco está en la solicitud, no en el empleado.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어제 낸 서류가 오늘 아침에 접수되었어요.",
+            "romanizacion": "eoje naen seoryuga oneul achime jeopsudoeeosseoyo",
+            "traduccion": "Los documentos que entregué ayer se registraron esta mañana.",
+            "nota": "-되었어요 marca el hecho completado; no hace falta decir quién lo hizo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사무실 문이 저절로 닫혔어요.",
+            "romanizacion": "samusil muni jeojeollo dathyeosseoyo",
+            "traduccion": "La puerta de la oficina se cerró sola.",
+            "nota": "닫다 + -히: 닫히다. El sufijo -히 es una de las marcas de pasiva.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "보일러가 어제 다 고쳐졌어요.",
+            "opciones": [
+              "La caldera quedó reparada ayer.",
+              "La caldera se rompió ayer.",
+              "El técnico compró una caldera ayer."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "고치다 + -어지다: 고쳐지다; la acción se ve desde el resultado."
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "수리 신청은 홈페이지에서 접수됩니다.",
+            "opciones": [
+              "Las solicitudes de reparación se registran en la página web.",
+              "Las reparaciones se hacen solo en la página web.",
+              "La página web está cerrada por reparaciones."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "접수되다 es la pasiva de 접수하다."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "coreano": "예약이 취소되었어요. 다시 신청해 주세요.",
+            "opciones": [
+              "La reserva fue cancelada. Vuelva a solicitarla.",
+              "La reserva sigue en pie. No haga nada.",
+              "La reserva se pagó dos veces."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "취소되다 es la pasiva de 취소하다."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "신청서",
+                "romanizacion": "sincheongseo",
+                "espanol": "formulario de solicitud"
+              },
+              {
+                "id": "p2",
+                "coreano": "접수",
+                "romanizacion": "jeopsu",
+                "espanol": "recepción, registro"
+              },
+              {
+                "id": "p3",
+                "coreano": "보일러",
+                "romanizacion": "boilleo",
+                "espanol": "caldera"
+              },
+              {
+                "id": "p4",
+                "coreano": "고쳐지다",
+                "romanizacion": "gochyeojida",
+                "espanol": "repararse"
+              }
+            ],
+            "explicacion": "Léxico de un trámite de reparación."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "신청서는 창구에서 접수___.",
+            "traduccion": "La solicitud se registra en la ventanilla.",
+            "respuesta": "됩니다",
+            "alternativas": ["됩니다"],
+            "explicacion": "접수하다 + -되다: 접수되다."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Los documentos se usaron mal, así que los preparé de nuevo.",
+            "palabras": ["서류가", "잘못", "쓰여서", "다시", "준비했어요"],
+            "oracionCorrecta": "서류가 잘못 쓰여서 다시 준비했어요.",
+            "explicacion": "쓰이다 es la pasiva de 쓰다: el documento fue usado, no el que usa."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Voz pasiva: 피동",
+            "reglaFormula": "verbo + -이/-히/-리/-기 · -되다 · -아/어지다 = ser (hecho), pasar a un estado",
+            "contexto": "Decir que la caldera quedó reparada ayer",
+            "palabras": ["보일러가", "어제", "다", "고쳐졌어요"],
+            "oracionCorrecta": "보일러가 어제 다 고쳐졌어요.",
+            "explicacion": "고쳐지다 es la pasiva de 고치다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "보일러가 다 고치졌어요.",
+            "traduccion": "La caldera ya está reparada.",
+            "reglaNombre": "Voz pasiva: 피동",
+            "reglaFormula": "verbo + -이/-히/-리/-기 · -되다 · -아/어지다 = ser (hecho), pasar a un estado",
+            "correccion": "보일러가 다 고쳐졌어요.",
+            "explicacion": "La pasiva de 고치다 es 고쳐지다, no 고치지다."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Los documentos que entregué ayer se registraron esta mañana.",
+            "coreano": "어제 낸 서류가 오늘 아침에 접수되었어요.",
+            "romanizacion": "eoje naen seoryuga oneul achime jeopsudoeeosseoyo",
+            "pista": "접수하다 + -되다: 접수되다.",
+            "explicacion": "El foco está en los documentos, no en quien los recibió."
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "예약이 취소되었어요. 다시 신청해 주세요.",
+            "romanizacion": "yeyagi chwisodoeeosseoyo. dasi sincheonghae juseyo",
+            "traduccion": "La reserva fue cancelada. Vuelva a solicitarla."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "titulo": "El trámite que faltaba",
+            "texto": "지난주에 인터넷 설치를 신청했어요. 그런데 집 주소가 바뀌어서 신청서가 접수되지 않았어요. 직원이 전화로 다시 확인해 주었어요. 저는 새 주소를 적어서 서류를 다시 보냈어요. 다음 날 신청이 접수되었고 설치 날짜도 정해졌어요. 기사님이 오셔서 선을 연결해 주셨어요. 인터넷이 빨리 연결되어서 기분이 좋았어요. 그런데 하루 뒤에 인터넷이 갑자기 끊겼어요. 다시 전화했는데 기사님이 바로 와서 선을 고쳐 주셨어요. 이번에는 문제가 잘 해결되었어요. 직원은 다음부터는 주소를 미리 확인하라고 했어요. 저는 영수증과 접수 번호를 꼭 보관하려고 해요.",
+            "traduccion": "La semana pasada solicité la instalación de internet. Sin embargo, como la dirección de casa había cambiado, la solicitud no se registró. Un empleado lo confirmó de nuevo por teléfono. Escribí la dirección nueva y volví a enviar los documentos. Al día siguiente la solicitud quedó registrada y también se fijó la fecha de instalación. El técnico vino y conectó el cable. Me sentí bien porque internet se conectó rápido. Pero un día después internet se cortó de repente. Llamé otra vez y el técnico vino enseguida a reparar el cable. Esta vez el problema se resolvió bien. El empleado me dijo que la próxima vez confirmara la dirección con antelación. Pienso guardar el recibo y el número de registro.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Por qué no se registró la solicitud?",
+                "opciones": [
+                  "Porque la dirección de casa había cambiado",
+                  "Porque el técnico no vino",
+                  "Porque internet era demasiado caro"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 집 주소가 바뀌어서 신청서가 접수되지 않았어요."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué ocurrió un día después?",
+                "opciones": [
+                  "Internet se cortó de repente",
+                  "Se canceló la instalación",
+                  "Cambió otra vez la dirección"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 하루 뒤에 인터넷이 갑자기 끊겼어요."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué pidió el empleado para la próxima vez?",
+                "opciones": [
+                  "Confirmar la dirección con antelación",
+                  "Pagar dos veces la instalación",
+                  "Llamar solo por la mañana"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 주소를 미리 확인하라고 했어요."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Repasa Voz pasiva: 피동 y la regla anterior del curso.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 신청서는 창구에서 접수됩니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La solicitud se registra en la ventanilla.",
+                  "La solicitud se pierde en la ventanilla.",
+                  "El empleado registra su solicitud en casa."
+                ],
+                "respuesta": "La solicitud se registra en la ventanilla.",
+                "explicacion": "La pasiva con -되다 pone el foco en la solicitud."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 보일러가 어제 다 고쳐___",
+                "tipo": "escribir",
+                "respuesta": "졌어요",
+                "explicacion": "고치다 + -어지다: 고쳐졌어요."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Elige la oración correcta",
+                "tipo": "elegir",
+                "opciones": [
+                  "보일러가 다 고쳐졌어요.",
+                  "보일러가 다 고치졌어요.",
+                  "보일러가 다 고쳐해졌어요."
+                ],
+                "respuesta": "보일러가 다 고쳐졌어요.",
+                "explicacion": "La pasiva de 고치다 es 고쳐지다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: La puerta de la oficina se cerró sola.",
+                "tipo": "escribir",
+                "respuesta": "사무실 문이 저절로 닫혔어요.",
+                "explicacion": "닫다 + -히: 닫혔어요."
+              },
+              {
+                "id": "q5",
+                "enunciado": "Repaso de la regla anterior: ¿qué significa 지하철이 고장 나는 통에 회의에 늦었어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Por culpa de que el metro se averió, llegué tarde a la reunión.",
+                  "El metro funcionó bien y llegué temprano.",
+                  "No hubo reunión ese día."
+                ],
+                "respuesta": "Por culpa de que el metro se averió, llegué tarde a la reunión.",
+                "explicacion": "Repaso de -는 통에: causa negativa."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué palabra significa formulario de solicitud?",
+                "tipo": "elegir",
+                "opciones": ["신청서", "접수", "보일러"],
+                "respuesta": "신청서",
+                "explicacion": "신청서 es el formulario; 접수, el registro."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "servicios-publicos-prueba",
       "titulo": "Prueba de la unidad: Uso de servicios públicos",
       "dificultad": 4,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 6,
@@ -692,15 +1003,15 @@
               },
               {
                 "id": "q7",
-                "enunciado": "Repaso de la regla anterior: ¿qué significa 안내에 쓰인 대로 서류를 준비했어요?",
+                "enunciado": "¿Qué significa 보일러가 어제 다 고쳐졌어요?",
                 "tipo": "elegir",
                 "opciones": [
-                  "Preparé los documentos tal como indicaba el aviso.",
-                  "Preparé los documentos sin leer el aviso.",
-                  "No preparé los documentos."
+                  "La caldera quedó reparada ayer.",
+                  "La caldera se rompió ayer.",
+                  "El técnico compró una caldera ayer."
                 ],
-                "respuesta": "Preparé los documentos tal como indicaba el aviso.",
-                "explicacion": "Repaso de -는 대로: conformidad con lo indicado."
+                "respuesta": "La caldera quedó reparada ayer.",
+                "explicacion": "고쳐지다 es la pasiva de 고치다."
               }
             ]
           }

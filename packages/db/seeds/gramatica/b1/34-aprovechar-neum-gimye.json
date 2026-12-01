@@ -1,0 +1,56 @@
+{
+  "slug": "b1-aprovechar-neum-gimye",
+  "nombre": "Aprovechar la ocasión: -는 김에",
+  "cefrLevel": "B1",
+  "formula": "verbo + -는 김에 = aprovechando que..., ya que estás...",
+  "orden": 34,
+  "ejemplos": [
+    {
+      "coreano": "부산에 가는 김에 친구를 만나려고 해요.",
+      "romanizacion": "busane ganeun gime chingureul mannaryeogo haeyo",
+      "traduccion": "Aprovechando que voy a Busan, pienso ver a un amigo."
+    },
+    {
+      "coreano": "시장에 가는 김에 과일을 샀어요.",
+      "romanizacion": "sijange ganeun gime gwareureul sasseoyo",
+      "traduccion": "Aprovechando que fui al mercado, compré fruta."
+    },
+    {
+      "coreano": "호텔을 예약하는 김에 근처 식당도 찾아봤어요.",
+      "romanizacion": "hotereul yeyakhaneun gime geuncheo sikdangdo chajabwasseoyo",
+      "traduccion": "Aprovechando que reservaba el hotel, también busqué restaurantes cerca."
+    },
+    {
+      "coreano": "여행 가는 김에 선물도 샀어요.",
+      "romanizacion": "yeohaeng ganeun gime seonmuldo sasseoyo",
+      "traduccion": "Aprovechando el viaje, también compré un regalo."
+    }
+  ],
+  "excepciones": [
+    "Se une a la raíz con -는: 가는 김에, 예약하는 김에. En pasado se usa -(으)ㄴ 김에: 간 김에.",
+    "Las dos acciones tienen el mismo sujeto y están relacionadas.",
+    "No confundir con -(으)면서, que indica dos cosas a la vez, ni con -기 위해서, que indica propósito.",
+    "Se oye mucho con 가다 y 오다: 가는 김에, 오는 김에."
+  ],
+  "comparacionEs": "Equivale a aprovechando que... o ya que estás.... El español usa aprovechar o de paso y el coreano añade 김에 al verbo de la primera acción.",
+  "comparacionEn": "It means while one is at it, taking advantage of an occasion: since I am going to Busan, I will see a friend.",
+  "comparacionZh": "El chino usa 顺便 (shùnbiàn) o 既然 (jìrán). El coreano añade -는 김에 al primer verbo.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "은행에 가는 김에 우체국에도 갔어요.",
+      "romanizacion": "eunhaenge ganeun gime uchegukedo gasseoyo",
+      "traduccion": "Aprovechando que fui al banco, también pasé por correos."
+    },
+    {
+      "coreano": "청소하는 김에 창문도 닦았어요.",
+      "romanizacion": "cheongsohaneun gime changmundo dakkasseoyo",
+      "traduccion": "Aprovechando que limpiaba, también limpié las ventanas."
+    },
+    {
+      "coreano": "도서관에 가는 김에 책도 빌렸어요.",
+      "romanizacion": "doseogwane ganeun gime chaekdo billyeosseoyo",
+      "traduccion": "Aprovechando que fui a la biblioteca, también saqué un libro."
+    }
+  ],
+  "etimologia": "김에 significa en la ocasión o aprovechando el momento; unido al verbo indica que la segunda acción se hace de paso."
+}

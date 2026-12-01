@@ -1,6 +1,6 @@
 // Invariantes de contenido de B1 y B2 sobre los JSON reales de los seeds:
-// reglas enlazadas, pruebas de nivel, cobertura de unidades, orden de lecciones
-// y presentaciones completas. No usa base de datos, red ni reloj.
+// reglas enlazadas sin huérfanas, pruebas de nivel, cobertura de unidades,
+// orden de lecciones y presentaciones completas. No usa base de datos, red ni reloj.
 
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -14,21 +14,6 @@ const semillasGramatica = join(raiz, 'packages/db/seeds/gramatica')
 const semillasCursos = join(raiz, 'packages/db/seeds/cursos')
 
 const NIVELES = ['b1', 'b2']
-
-// Reglas del índice que a propósito no tienen lección. Si aparece una huérfana
-// fuera de esta lista, la prueba falla: una regla nueva sin lección o una lección
-// borrada no pueden pasar inadvertidas.
-const REGLAS_SIN_LECCION = new Map([
-  [
-    'b1-futuro-gess',
-    'repite -겠- de a2-suposicion-gess; el índice la muestra como consulta y B1 ya la usa en sus textos',
-  ],
-  [
-    'b1-suposicion-geot-gatda',
-    'repite -것 같다 de a2-parece-geot-gata; queda como consulta del índice',
-  ],
-  ['b1-alternativa-geona', 'repite -거나 de a2-opcion-geona; queda como consulta del índice'],
-])
 
 function leerJsonDe(rutaAbsoluta) {
   return JSON.parse(readFileSync(rutaAbsoluta, 'utf8'))
@@ -119,38 +104,15 @@ for (const nivel of NIVELES) {
   )
 
   const huerfanas = [...slugsDeReglas].filter((slug) => !reglasEnlazadas.has(slug))
-  const noDocumentadas = huerfanas.filter((slug) => !REGLAS_SIN_LECCION.has(slug))
 
   for (const slug of huerfanas) {
-    const motivo = REGLAS_SIN_LECCION.get(slug) ?? 'sin motivo documentado'
-    console.log(`       regla sin lección: ${slug} (${motivo})`)
+    console.log(`       regla sin lección: ${slug}`)
   }
 
   comprobar(
-    noDocumentadas.length === 0,
-    `cada regla de ${nivel} tiene al menos una lección que la enlaza, salvo las ${REGLAS_SIN_LECCION.size} excepciones documentadas`,
+    huerfanas.length === 0,
+    `cada regla de ${nivel} tiene al menos una lección que la enlaza, sin excepciones`,
   )
-
-  const excepcionesFueraDeLugar = [...REGLAS_SIN_LECCION.keys()].filter(
-    (slug) => slug.startsWith(nivel === 'b1' ? 'b1-' : 'b2-') && !slugsDeReglas.has(slug),
-  )
-
-  comprobar(
-    excepcionesFueraDeLugar.length === 0,
-    `las excepciones documentadas de ${nivel} siguen existiendo como regla`,
-  )
-
-  const excepcionesYaEnlazadas = huerfanas.filter((slug) => REGLAS_SIN_LECCION.has(slug))
-
-  for (const slug of excepcionesYaEnlazadas) {
-    console.log(`       excepción documentada: ${slug}`)
-  }
-
-  for (const slug of [...REGLAS_SIN_LECCION.keys()].filter(
-    (candidato) => candidato.startsWith(`${nivel}-`) && !huerfanas.includes(candidato),
-  )) {
-    console.log(`       aviso: la regla ${slug} ya tiene lección; quítala de REGLAS_SIN_LECCION`)
-  }
 
   describir(`Prueba de nivel de ${nivel.toUpperCase()}`)
 

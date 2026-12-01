@@ -1,0 +1,51 @@
+{
+  "slug": "b1-proposito-dorok",
+  "nombre": "Propósito y grado: -도록",
+  "cefrLevel": "B1",
+  "formula": "verbo + -도록 = para que, de modo que, hasta el punto de",
+  "orden": 36,
+  "ejemplos": [
+    {
+      "coreano": "잊어버리지 않도록 메모해요.",
+      "romanizacion": "ijeobeoriji antorok memohaeyo",
+      "traduccion": "Escribo una nota para no olvidarlo."
+    },
+    {
+      "coreano": "건강을 지키도록 매일 운동해요.",
+      "romanizacion": "geongangeul jikidorok maeil undonghaeyo",
+      "traduccion": "Hago ejercicio todos los días para cuidar mi salud."
+    },
+    {
+      "coreano": "늦지 않도록 지금 출발해요.",
+      "romanizacion": "neutji antorok jigeum chulbalhaeyo",
+      "traduccion": "Salgo ahora para no llegar tarde."
+    }
+  ],
+  "excepciones": [
+    "-도록 no lleva tiempo verbal: el tiempo se marca en la oración principal.",
+    "La negación se forma con -지 않도록.",
+    "Con expresiones de grado significa hasta el punto de: 쓰러지도록 일했어요.",
+    "La forma -도록 하다 suaviza una orden o una decisión: 내일은 일찍 오도록 하세요."
+  ],
+  "comparacionEs": "Cubre el para que y el de modo que del español, y también el hasta el punto de cuando la acción llega a un extremo.",
+  "comparacionEn": "It marks purpose (so that) or extent (to the point of).",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "아이도 먹을 수 있도록 음식을 맵지 않게 만들었어요.",
+      "romanizacion": "aido meogeul su itdorok eumsigeul maepji anke mandeureosseoyo",
+      "traduccion": "Preparé la comida poco picante para que el niño también pueda comer."
+    },
+    {
+      "coreano": "배가 아프도록 웃었어요.",
+      "romanizacion": "baega apeudorok useosseoyo",
+      "traduccion": "Me reí hasta que me dolió la barriga."
+    },
+    {
+      "coreano": "잊지 않도록 알람을 맞추세요.",
+      "romanizacion": "itji antorok allameul matchuseyo",
+      "traduccion": "Ponga una alarma para no olvidarlo."
+    }
+  ],
+  "etimologia": "도록 nace de una terminación de finalidad que también expresa el límite al que llega una acción.",
+  "comparacionZh": "El chino usa 为了 (wèile) para el propósito y 以至于 (yǐzhìyú) para el extremo. El coreano cubre ambos con -도록 según el contexto."
+}
