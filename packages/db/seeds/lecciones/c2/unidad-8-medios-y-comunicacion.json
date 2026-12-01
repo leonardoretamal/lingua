@@ -515,7 +515,7 @@
           "tipo": "lectura",
           "payload": {
             "titulo": "El recibo en la hoja de aprobación",
-            "texto": "신입 사원이 첫 결재를 올렸다. 그런데 결재란에 서명 대신 영수증이 붙어 있었다. 선배가 웃으며 말했다. \"이건 결재가 아니라 결제예요.\" 신입 사원은 얼굴이 빨개졌다. 한 글자 차이였지만, 뜻은 전혀 달랐다.\n\n한국어에는 소리가 같거나 비슷한 말이 많다. 보장, 보상, 보증도 그렇다. 보장은 안전을 약속하는 일이고, 보상은 손해를 갚는 일이며, 보증은 책임을 보증하는 일이다. 계약서에서 이 셋을 바꿔 쓰면 큰 문제가 생긴다.\n\n지양과 지향도 자주 헷갈린다. 지양은 피해야 할 것을 피하는 일이고, 지향은 나아가야 할 방향을 향하는 일이다. \"편견을 지향한다\"고 쓰면 뜻이 반대가 된다.\n\n전문가들은 문맥을 먼저 보라고 조언한다. 소리만으로는 구별하기 어렵기 때문이다. 특히 계약, 의료, 행정 문서에서는 한 글자의 실수가 책임 문제로 이어질 수 있다.\n\n물론 일상에서는 실수가 웃음이 되기도 한다. 신입 사원은 그날 이후 결재와 결제를 헷갈리지 않는다. 값비싼 수업이었지만, 잊히지 않는 수업이었다. 선배는 그를 볼 때마다 조용히 웃는다.\n\n결국 언어는 맥락 속에서 살아 있다. 단어 하나를 고를 때, 그 단어가 놓일 자리를 먼저 상상해야 한다. 그것이 실수를 줄이는 가장 확실한 방법이다.",
+            "texto": "신입 사원이 첫 결재를 올렸다. 그런데 결재란에 서명 자리에 영수증이 붙어 있었다. 선배가 웃으며 말했다. \"이건 결재가 아니라 결제예요.\" 신입 사원은 얼굴이 빨개졌다. 한 글자 차이였지만, 뜻은 전혀 달랐다.\n\n한국어에는 소리가 같거나 비슷한 말이 많다. 보장, 보상, 보증도 그렇다. 보장은 안전을 약속하는 일이고, 보상은 손해를 갚는 일이며, 보증은 책임을 보증하는 일이다. 계약서에서 이 셋을 바꿔 쓰면 큰 문제가 생긴다.\n\n지양과 지향도 자주 헷갈린다. 지양은 피해야 할 것을 피하는 일이고, 지향은 나아가야 할 방향을 향하는 일이다. \"편견을 지향한다\"고 쓰면 뜻이 반대가 된다.\n\n전문가들은 문맥을 먼저 보라고 조언한다. 소리만으로는 구별하기 어렵기 때문이다. 특히 계약, 의료, 행정 문서에서는 한 글자의 실수가 책임 문제로 이어질 수 있다.\n\n물론 일상에서는 실수가 웃음이 되기도 한다. 신입 사원은 그날 이후 결재와 결제를 헷갈리지 않는다. 값비싼 수업이었지만, 잊히지 않는 수업이었다. 선배는 그를 볼 때마다 조용히 웃는다.\n\n결국 언어는 맥락 속에서 살아 있다. 단어 하나를 고를 때, 그 단어가 놓일 자리를 먼저 상상해야 한다. 그것이 실수를 줄이는 가장 확실한 방법이다.",
             "traduccion": "El nuevo empleado presentó su primera solicitud de aprobación. Pero en el campo de aprobación, en lugar de una firma, había un recibo pegado. El colega mayor dijo con una sonrisa: \"Esto no es 결재, es 결제\". Al novato se le puso la cara roja. Era una diferencia de una letra, pero el significado era completamente distinto.\n\nEn coreano hay muchas palabras que suenan igual o parecido. 보장, 보상 y 보증 son un ejemplo. 보장 es prometer seguridad; 보상 es reparar un daño, y 보증 es avalar una responsabilidad. Si se intercambian en un contrato, surge un problema serio.\n\n지양 y 지향 también se confunden a menudo. 지양 es evitar lo que debe evitarse; 지향 es orientarse hacia una dirección. Si alguien escribe \"지향한다\" donde corresponde \"지양한다\", el sentido se invierte.\n\nLos expertos aconsejan mirar primero el contexto. Solo con el sonido es difícil distinguirlos. En documentos contractuales, médicos o administrativos, un error de una letra puede convertirse en un problema de responsabilidad.\n\nClaro que en la vida diaria el error también puede volverse una risa. Desde ese día, el novato no vuelve a confundir 결재 con 결제. Fue una lección costosa, pero inolvidable. El colega mayor sonríe en silencio cada vez que lo ve.\n\nAl final, el lenguaje vive en el contexto. Al elegir una palabra, hay que imaginar primero el lugar donde va a colocarse. Esa es la manera más segura de reducir errores.",
             "preguntas": [
               {
@@ -527,7 +527,7 @@
                   "No entregó nada"
                 ],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 결재란에 서명 대신 영수증이 붙어 있었다."
+                "explicacion": "Dice 결재란에 서명 자리에 영수증이 붙어 있었다."
               },
               {
                 "id": "r2",

@@ -33,7 +33,7 @@
     {
       "slug": "literatura-y-estilo",
       "titulo": "Unidad 4: Literatura y estilo",
-      "descripcion": "Reconocer recursos literarios y puntos de vista.",
+      "descripcion": "Reconocer recursos literarios, puntos de vista y sostener una sola voz narrativa.",
       "cefrLevel": "C2",
       "topikLevel": 6,
       "orden": 4
@@ -49,7 +49,7 @@
     {
       "slug": "discurso-academico",
       "titulo": "Unidad 6: Discurso académico",
-      "descripcion": "Escribir con nominalizaciones y estructura argumental.",
+      "descripcion": "Escribir con nominalizaciones, estructura argumental y cadena temática.",
       "cefrLevel": "C2",
       "topikLevel": 6,
       "orden": 6
@@ -57,7 +57,7 @@
     {
       "slug": "registro-formal-honorificos",
       "titulo": "Unidad 7: Registro formal y honoríficos",
-      "descripcion": "Dominar la cortesía formal y los niveles de habla.",
+      "descripcion": "Dominar la cortesía formal, los niveles de habla y las formas 하여 del registro escrito.",
       "cefrLevel": "C2",
       "topikLevel": 6,
       "orden": 7
@@ -89,7 +89,7 @@
     {
       "slug": "ironia-y-matices",
       "titulo": "Unidad 11: Ironía y matices",
-      "descripcion": "Detectar ironía, matices y afirmaciones graduales.",
+      "descripcion": "Detectar ironía, matices, afirmaciones graduales y desenlaces con -고 말다.",
       "cefrLevel": "C2",
       "topikLevel": 6,
       "orden": 11
@@ -97,7 +97,7 @@
     {
       "slug": "cultura-profunda",
       "titulo": "Unidad 12: Cultura profunda",
-      "descripcion": "Interpretar refranes y valores culturales.",
+      "descripcion": "Interpretar refranes, valores culturales y discursos ceremoniales.",
       "cefrLevel": "C2",
       "topikLevel": 6,
       "orden": 12

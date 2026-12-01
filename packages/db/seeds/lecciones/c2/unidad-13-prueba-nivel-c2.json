@@ -9,9 +9,70 @@
       "orden": 1,
       "tipo": "prueba-nivel",
       "intencion": "prueba",
-      "duracionMinutos": 6,
+      "duracionMinutos": 15,
       "reglaSlug": "c2-terminar-go-malda",
       "ejercicios": [
+        {
+          "tipo": "lectura",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La ventana y la sombra",
+            "texto": "번역은 단어를 바꾸는 일이 아니라 관계를 옮기는 일이다. 같은 문장도 누가 누구에게 말하는지에 따라 전혀 다르게 들린다. 예를 들어 상사에게 하는 부탁과 친구에게 하는 부탁은 내용이 같아도 형식이 다르다. 번역가가 이 차이를 무시하면 인물의 거리가 사라지고 만다.\n\n한 편집자는 번역을 유리창에 비유하였다. 유리가 보이지 않을수록 좋은 번역이라고 말한다. 그러나 유리가 완전히 사라지면 바깥이 보이지 않는다. 적당한 두께가 필요하다는 뜻이다.\n\n물론 완벽한 번역은 없다. 모든 선택에는 손실이 따르기 마련이다. 그래도 손실을 의식하는 번역은 독자에게 더 정직하다. 좋은 번역은 원문의 그림자를 남긴다.",
+            "traduccion": "Traducir no es cambiar palabras, sino trasladar relaciones. La misma frase suena completamente distinta según quién se la dice a quién. Por ejemplo, una petición a un superior y una petición a un amigo tienen el mismo contenido, pero distinta forma. Si el traductor ignora esta diferencia, la distancia entre los personajes acaba desapareciendo.\n\nUn editor comparó la traducción con una ventana de vidrio. Dice que cuanto menos se ve el vidrio, mejor es la traducción. Sin embargo, si el vidrio desaparece por completo, no se ve el exterior. Es decir, hace falta un grosor adecuado.\n\nPor supuesto, no existe una traducción perfecta. Toda elección trae consigo una pérdida, es natural. Aun así, una traducción consciente de esa pérdida es más honesta con el lector. Una buena traducción deja la sombra del original.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Con qué compara el editor la traducción?",
+                "opciones": [
+                  "Con una ventana de vidrio",
+                  "Con un espejo roto",
+                  "Con una puerta cerrada"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 번역을 유리창에 비유하였다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué no debe desaparecer del todo el vidrio?",
+                "opciones": [
+                  "Porque entonces no se ve el exterior",
+                  "Porque se rompe con facilidad",
+                  "Porque cuesta más dinero"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 유리가 완전히 사라지면 바깥이 보이지 않는다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué deja una buena traducción según el cierre?",
+                "opciones": [
+                  "La sombra del original",
+                  "La lista de palabras",
+                  "El nombre del autor"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 좋은 번역은 원문의 그림자를 남긴다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 회의 내내 결론을 유보하면서도 접점을 찾으려고 하였다.",
+            "romanizacion": "geuneun hoeui naenae gyeolloneul yubohamyeonseodo jeopjeomeul chajeuryeogo haeyeotda.",
+            "opciones": [
+              "Intentó encontrar un punto de acuerdo sin cerrar la conclusión.",
+              "Cerró la conclusión de inmediato y rechazó el acuerdo.",
+              "No asistió a la reunión."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "유보하다 deja la conclusión abierta y 접점 es el punto de acuerdo."
+          }
+        },
         {
           "tipo": "test-mixto",
           "payload": {
@@ -80,15 +141,14 @@
               },
               {
                 "id": "b1q8",
-                "enunciado": "En la lectura del patinete, ¿qué hará la ciudad el próximo mes?",
-                "tipo": "elegir",
-                "opciones": ["Un periodo de orientación", "Multas inmediatas", "Cerrar las calles"],
-                "respuesta": "Un periodo de orientación",
-                "explicacion": "La ciudad anunció un 계도 기간."
+                "enunciado": "Completa: 그 계획은 다소 위험한 ___ 있습니다.",
+                "tipo": "escribir",
+                "respuesta": "데가",
+                "explicacion": "La regla -는 데가 있다 suaviza una crítica: 위험한 데가 있다."
               }
             ]
           },
-          "orden": 1,
+          "orden": 3,
           "formality": "formal"
         },
         {
@@ -163,7 +223,7 @@
               }
             ]
           },
-          "orden": 2,
+          "orden": 4,
           "formality": "formal"
         },
         {
@@ -238,8 +298,113 @@
               }
             ]
           },
-          "orden": 3,
+          "orden": 5,
           "formality": "formal"
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Bloque 4: cierre del nivel. Reglas de estilo, registro y matiz.",
+            "preguntas": [
+              {
+                "id": "b4q1",
+                "enunciado": "¿Qué se mantiene en un relato para que el estilo no se rompa?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El tiempo y la persona narrativa",
+                  "El número de personajes",
+                  "El título"
+                ],
+                "respuesta": "El tiempo y la persona narrativa",
+                "explicacion": "Es el criterio del estilo literario."
+              },
+              {
+                "id": "b4q2",
+                "enunciado": "Completa: 이 결정은 법에 ___ 보호받는다.",
+                "tipo": "escribir",
+                "respuesta": "의하여",
+                "explicacion": "El registro escrito conserva 의하여."
+              },
+              {
+                "id": "b4q3",
+                "enunciado": "¿Qué fórmula se usa en un discurso fúnebre?",
+                "tipo": "elegir",
+                "opciones": [
+                  "삼가 고인의 명복을 빕니다",
+                  "여러분의 앞날에 행복이 가득하시길 기원합니다",
+                  "이 자리를 빌려 감사의 말씀을 드립니다"
+                ],
+                "respuesta": "삼가 고인의 명복을 빕니다",
+                "explicacion": "Es la fórmula fija del 추모사."
+              },
+              {
+                "id": "b4q4",
+                "enunciado": "Completa: 결국 그는 비밀을 ___.",
+                "tipo": "escribir",
+                "respuesta": "말하고 말았다",
+                "explicacion": "-고 말았다 presenta el desenlace consumado."
+              },
+              {
+                "id": "b4q5",
+                "enunciado": "¿Qué mantiene el tema a lo largo de un párrafo?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La partícula 은/는 y los conectores",
+                  "El cambio de tema en cada frase",
+                  "El uso de 반말"
+                ],
+                "respuesta": "La partícula 은/는 y los conectores",
+                "explicacion": "Es la cadena temática del discurso académico."
+              },
+              {
+                "id": "b4q6",
+                "enunciado": "¿Qué significa -(으)ㄹ 뿐이다?",
+                "tipo": "elegir",
+                "opciones": ["No es más que", "Es obligatorio", "Es imposible"],
+                "respuesta": "No es más que",
+                "explicacion": "Limita el alcance de la acción."
+              },
+              {
+                "id": "b4q7",
+                "enunciado": "¿Qué recurso invierte el orden habitual de la frase?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La inversión estilística (도치)",
+                  "La pasiva impersonal",
+                  "El honorífico"
+                ],
+                "respuesta": "La inversión estilística (도치)",
+                "explicacion": "El predicado abre la frase y el sujeto queda al final."
+              },
+              {
+                "id": "b4q8",
+                "enunciado": "Completa: 직역은 정확하지만 ___ 잃을 수 있다.",
+                "tipo": "escribir",
+                "respuesta": "어조를",
+                "explicacion": "La traducción literal puede perder el tono."
+              },
+              {
+                "id": "b4q9",
+                "enunciado": "¿Qué significa 결재?",
+                "tipo": "elegir",
+                "opciones": ["Aprobar un documento", "Pagar una cuenta", "Enviar un correo"],
+                "respuesta": "Aprobar un documento",
+                "explicacion": "결재 es la aprobación; 결제 es el pago."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "coreano": "번역은 단어를 바꾸는 일이 아니라 관계를 옮기는 일이다.",
+            "romanizacion": "beonyeogeun daneoreul bakkuneun iri anira gwangyereul omgineun irida.",
+            "traduccion": "Traducir no es cambiar palabras, sino trasladar relaciones."
+          }
         }
       ]
     }

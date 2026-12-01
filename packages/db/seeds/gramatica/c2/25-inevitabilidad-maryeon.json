@@ -2,8 +2,8 @@
   "slug": "c2-inevitabilidad-maryeon",
   "nombre": "Es natural que: -기 마련이다",
   "cefrLevel": "C2",
-  "formula": "verbo o adjetivo + -기 마련이다 = es natural que, siempre pasa",
-  "orden": 25,
+  "formula": "verbo o adjetivo + -기 마련이다 = es natural que; -기 십상이다 = es fácil que; -기 나름이다 = depende de",
+  "orden": 2,
   "ejemplos": [
     {
       "coreano": "처음에는 실수하기 마련이다.",
@@ -19,12 +19,24 @@
       "coreano": "사람은 늙기 마련이다.",
       "romanizacion": "sarameun neulgi maryeonida",
       "traduccion": "La gente envejece, es ley de vida."
+    },
+    {
+      "coreano": "요즘 같은 날씨에는 감기에 걸리기 십상이다.",
+      "romanizacion": "yojeum gateun nalssieneun gamgie geolligi sipsangida",
+      "traduccion": "Con un clima como el de estos días, es fácil resfriarse."
+    },
+    {
+      "coreano": "결과는 준비하기 나름이다.",
+      "romanizacion": "gyeolgwaneun junbihagi nareumida",
+      "traduccion": "El resultado depende de cómo se prepare."
     }
   ],
   "excepciones": [
     "Expresa una tendencia o ley natural.",
     "No es una obligación, sino una consecuencia esperable.",
-    "Muy usado en ensayos y consejos."
+    "Muy usado en ensayos y consejos.",
+    "-기 십상이다 señala una consecuencia negativa muy probable.",
+    "-기 나름이다 dice que el resultado depende de la acción, no del azar."
   ],
   "comparacionEs": "Es el es natural que o siempre pasa del español.",
   "comparacionEn": "It expresses inevitability: is bound to, naturally happens.",

@@ -596,10 +596,287 @@
       ]
     },
     {
+      "slug": "c2-academico-3-hilo-tematico",
+      "titulo": "El hilo que no se suelta",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c2-referencia-tematica",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "인구 문제는 심각하다. 이 문제는 경제에도 영향을 준다. 따라서 대책이 필요하다.",
+            "romanizacion": "ingu munjeneun simgakhada. i munjeneun gyeongjedo yeonghyangeul junda. ttaraeseo daechae gi piryohada.",
+            "traduccion": "El problema de población es grave. Este problema también afecta la economía. Por lo tanto, se necesitan medidas.",
+            "nota": "El tema se retoma con 이 문제는 y el conector 따라서 cierra el razonamiento.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "이 정책은 효과가 있다. 다만 예산 문제는 남아 있다. 그래서 시행 속도를 조절해야 한다.",
+            "romanizacion": "i jeongchaegeun hyogwaga itda. daman yesan munjeneun nama itda. geuraeseo sihaeng sokdoreul jojeolhaeya handa.",
+            "traduccion": "Esta política es eficaz. Sin embargo, queda el problema del presupuesto. Por eso hay que regular la velocidad de aplicación.",
+            "nota": "다만 abre una objeción y 그래서 vuelve al tema con una consecuencia.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "좋은 글은 주제를 한 번 정하면 문단마다 같은 말로 이어 간다.",
+            "romanizacion": "joeun geureun jujereul han beon jeonghamyeon mundanmada gateun mallo ieo ganda.",
+            "traduccion": "Un buen texto, una vez fijado el tema, lo continúa con las mismas palabras en cada párrafo.",
+            "nota": "La cadena temática evita saltos y repeticiones innecesarias.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "이 문제는 복잡하다. 그것은 여러 원인이 있기 때문이다.",
+            "romanizacion": "i munjeneun bokjaphada. geugeoseun yeoreo wonini itgi ttaemunida.",
+            "opciones": [
+              "Este problema es complejo. Eso se debe a que tiene varias causas.",
+              "Este problema es sencillo porque tiene una causa.",
+              "Nadie sabe por qué el problema es complejo."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "그것은 retoma el tema y -기 때문이다 explica la causa."
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "그는 성실하다. 그러나 그는 때때로 서두른다.",
+            "romanizacion": "geuneun seongsilhada. geureona geuneun ttaettaero seodureunda.",
+            "opciones": [
+              "Es diligente. Sin embargo, a veces se apura.",
+              "Es diligente y nunca se apura.",
+              "No es diligente, pero se apura."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "El tema se mantiene con 그는 y el conector 그러나 marca el contraste."
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "주제",
+                "romanizacion": "juje",
+                "espanol": "tema"
+              },
+              {
+                "id": "p2",
+                "coreano": "연결어",
+                "romanizacion": "yeongyeoreo",
+                "espanol": "conector"
+              },
+              {
+                "id": "p3",
+                "coreano": "문단",
+                "romanizacion": "mundan",
+                "espanol": "párrafo"
+              },
+              {
+                "id": "p4",
+                "coreano": "근거",
+                "romanizacion": "geungeo",
+                "espanol": "fundamento"
+              }
+            ],
+            "explicacion": "Las piezas que sostienen una cadena temática en un texto académico."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "인구 문제는 심각하다. ___ 경제에도 영향을 준다.",
+            "traduccion": "El problema de población es grave. Eso también afecta la economía.",
+            "respuesta": "이는",
+            "explicacion": "이는 retoma el tema sin repetir el sustantivo completo.",
+            "alternativas": ["이는", "이 문제는"]
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Cadena temática",
+            "reglaFormula": "mantener el tema con 은/는 y conectores",
+            "contexto": "Une la gravedad del problema de población con la necesidad de medidas.",
+            "palabras": ["인구", "문제는", "심각하므로", "대책이", "필요하다"],
+            "oracionCorrecta": "인구 문제는 심각하므로 대책이 필요하다.",
+            "explicacion": "-므로 encadena la causa y la consecuencia en una sola oración."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "인구 문제는 심각하다. 따라서 대책이 필요하지 않다.",
+            "traduccion": "El problema de población es grave. Por lo tanto, no se necesitan medidas.",
+            "reglaNombre": "Cadena temática",
+            "reglaFormula": "el conector debe respetar la relación lógica",
+            "correccion": "인구 문제는 심각하다. 따라서 대책이 필요하다.",
+            "explicacion": "따라서 introduce una consecuencia; la negación rompe la lógica del párrafo."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "El problema de población es grave. Por lo tanto, se necesitan medidas.",
+            "coreano": "인구 문제는 심각하다. 따라서 대책이 필요하다.",
+            "romanizacion": "ingu munjeneun simgakhada. ttaraeseo daechae gi piryohada.",
+            "pista": "Tema con 은/는 y consecuencia con 따라서.",
+            "explicacion": "El párrafo mantiene el tema y cierra con una consecuencia explícita."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "이 정책은 효과가 있지만 예산 문제는 남아 있다.",
+            "romanizacion": "i jeongchaegeun hyogwaga itjiman yesan munjeneun nama itda.",
+            "traduccion": "Esta política es eficaz, pero queda el problema del presupuesto."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "글의 주제는 문단마다 같은 말로 이어져야 한다.",
+            "romanizacion": "geurui jujeneun mundanmada gateun mallo ieojyeoya handa.",
+            "traduccion": "El tema del texto debe continuar con las mismas palabras en cada párrafo."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "lectura",
+          "payload": {
+            "titulo": "El país que envejece",
+            "texto": "한국의 인구 구조는 빠르게 바뀌고 있다. 출생아 수는 줄고, 노인의 비율은 높아진다. 이 변화는 여러 분야에 영향을 준다. 우선 노동 인구가 줄어들어 생산성이 낮아질 수 있다. 또한 의료와 복지에 필요한 예산이 늘어난다.\n\n정부는 이 문제를 해결하기 위해 여러 정책을 준비하였다. 그중 하나는 출산 지원이다. 그러나 지원금만으로 출생률을 높이기는 어렵다. 다만 보육 환경과 주거 조건이 함께 개선되면 효과가 있을 수 있다.\n\n전문가들은 이 문제를 한 가지 정책으로 해결할 수 없다고 말한다. 따라서 장기적인 계획이 필요하다. 즉, 일자리, 주거, 교육을 함께 다루어야 한다. 이 세 가지는 서로 연결되어 있기 때문이다.\n\n결국 인구 문제는 숫자의 문제가 아니다. 이는 사회가 만들고 싶은 삶에 대한 질문이다. 그래서 대책은 통계에서 시작하지만, 사람의 일상에서 완성되어야 한다.",
+            "traduccion": "La estructura de la población de Corea está cambiando con rapidez. El número de nacimientos baja y la proporción de personas mayores sube. Este cambio afecta a varios ámbitos. En primer lugar, la población activa se reduce y la productividad puede bajar. Además, aumenta el presupuesto necesario para la salud y el bienestar.\n\nEl gobierno preparó varias políticas para resolver este problema. Una de ellas es el apoyo a la natalidad. Sin embargo, solo con subsidios es difícil elevar la tasa de natalidad. No obstante, si se mejoran juntos el entorno de cuidado infantil y las condiciones de vivienda, puede haber efecto.\n\nLos expertos dicen que este problema no se resuelve con una sola política. Por lo tanto, se necesita un plan a largo plazo. Es decir, hay que abordar juntos el empleo, la vivienda y la educación. Estos tres aspectos están conectados entre sí.\n\nAl final, el problema de población no es un problema de cifras. Es una pregunta sobre la vida que la sociedad quiere construir. Por eso las medidas empiezan en las estadísticas, pero deben completarse en la vida cotidiana de las personas.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué le ocurre a la población activa según el texto?",
+                "opciones": [
+                  "Se reduce y la productividad puede bajar",
+                  "Aumenta y mejora la productividad",
+                  "No cambia en absoluto"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 노동 인구가 줄어들어 생산성이 낮아질 수 있다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué condición añade el texto al apoyo a la natalidad?",
+                "opciones": [
+                  "Mejorar el cuidado infantil y la vivienda",
+                  "Reducir el presupuesto sanitario",
+                  "Aumentar solo los subsidios"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 보육 환경과 주거 조건이 함께 개선되면 효과가 있을 수 있다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Cómo describe el texto el problema de población al final?",
+                "opciones": [
+                  "Como una pregunta sobre la vida que la sociedad quiere construir",
+                  "Como un problema solo de cifras",
+                  "Como un asunto que se resuelve en un año"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 이는 사회가 만들고 싶은 삶에 대한 질문이다."
+              }
+            ]
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Repasa la cadena temática y los conectores del texto académico.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué mantiene el tema a lo largo de un párrafo?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La partícula 은/는 y los conectores",
+                  "El cambio de tema en cada frase",
+                  "El uso de 반말"
+                ],
+                "respuesta": "La partícula 은/는 y los conectores",
+                "explicacion": "La regla sostiene el tema y enlaza los enunciados."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 인구 문제는 심각하다. ___ 경제에도 영향을 준다.",
+                "tipo": "escribir",
+                "respuesta": "이는",
+                "explicacion": "이는 retoma el tema sin repetirlo completo."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué conector introduce una consecuencia?",
+                "tipo": "elegir",
+                "opciones": ["따라서", "그러나", "다만"],
+                "respuesta": "따라서",
+                "explicacion": "따라서 equivale a por lo tanto."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: El problema de población es grave. Por lo tanto, se necesitan medidas.",
+                "tipo": "escribir",
+                "respuesta": "인구 문제는 심각하다. 따라서 대책이 필요하다.",
+                "explicacion": "Tema mantenido y consecuencia explícita."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué conector añade una objeción parcial?",
+                "tipo": "elegir",
+                "opciones": ["다만", "즉", "따라서"],
+                "respuesta": "다만",
+                "explicacion": "다만 limita lo dicho sin negarlo del todo."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Escribe: Es decir, hay que abordar el empleo y la vivienda.",
+                "tipo": "escribir",
+                "respuesta": "즉, 일자리와 주거를 함께 다루어야 한다.",
+                "explicacion": "즉 reformula y fija la tesis."
+              }
+            ]
+          },
+          "orden": 14
+        }
+      ]
+    },
+    {
       "slug": "discurso-academico-prueba",
       "titulo": "Prueba de la unidad: Discurso académico",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -669,6 +946,18 @@
                 "opciones": ["간과하다", "놓치다", "보하다"],
                 "respuesta": "간과하다",
                 "explicacion": "Implica omitir algo que debía atenderse."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué mantiene el tema a lo largo de un párrafo?",
+                "tipo": "elegir",
+                "opciones": [
+                  "La partícula 은/는 y los conectores",
+                  "El cambio de tema en cada frase",
+                  "El uso de 반말"
+                ],
+                "respuesta": "La partícula 은/는 y los conectores",
+                "explicacion": "La cadena temática se apoya en 은/는 y en los conectores."
               }
             ]
           }

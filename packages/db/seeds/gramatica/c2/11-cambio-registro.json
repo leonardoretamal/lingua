@@ -3,7 +3,7 @@
   "nombre": "Cambio de registro en un texto",
   "cefrLevel": "C2",
   "formula": "alternar 한다체 (escrito) y 해요체 (hablado) según el pasaje",
-  "orden": 11,
+  "orden": 0,
   "ejemplos": [
     {
       "coreano": "한국은 빠르게 변했다. 그러나 사람들은 여전히 정이 많다.",

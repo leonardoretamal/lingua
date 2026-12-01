@@ -576,10 +576,287 @@
       ]
     },
     {
+      "slug": "c2-literatura-3-voz-sostenida",
+      "titulo": "Una sola voz para todo el relato",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c2-estilo-literario",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "나는 그날의 일을 아직도 기억한다. 비가 내렸고, 골목은 조용했다.",
+            "romanizacion": "naneun geunarui ireul ajikdo gieokhanda. biga naeryeotgo, golmogeun joyonghaetda.",
+            "traduccion": "Todavía recuerdo lo de aquel día. Llovía y el callejón estaba en silencio.",
+            "nota": "La primera persona se mantiene de la primera a la última frase del relato.",
+            "formalidad": "formal"
+          },
+          "orden": 1
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 문을 닫았다. 그리고 오래도록 창밖을 바라보았다.",
+            "romanizacion": "geuneun muneul dadatda. geurigo oraedorok changbakkeul baraboatda.",
+            "traduccion": "Él cerró la puerta. Y miró por la ventana durante mucho tiempo.",
+            "nota": "La tercera persona y el pasado sostienen el mismo tono narrativo en las dos frases.",
+            "formalidad": "formal"
+          },
+          "orden": 2
+        },
+        {
+          "tipo": "presentacion",
+          "formality": "formal",
+          "payload": {
+            "coreano": "문체를 바꾸면 같은 장면도 다른 사람의 이야기가 된다.",
+            "romanizacion": "munchereul bakkumyeon gateun jangmyeondo dareun saramui iyagiga doenda.",
+            "traduccion": "Si se cambia el estilo, la misma escena se vuelve la historia de otra persona.",
+            "nota": "El tiempo y la persona narrativa se mantienen en todo el relato.",
+            "formalidad": "formal"
+          },
+          "orden": 3
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "payload": {
+            "coreano": "그녀는 고개를 끄덕였다. 아무 말도 하지 않았다.",
+            "romanizacion": "geunyeoneun gogaereul kkeudeokyeotda. amu maldo haji anasseotda.",
+            "opciones": [
+              "Ella asintió. No dijo nada.",
+              "Ella negó con la cabeza y gritó.",
+              "Ella preguntó y se marchó."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "La escena mantiene el tono contenido: un gesto y ningún diálogo."
+          },
+          "orden": 4
+        },
+        {
+          "tipo": "leer-elegir",
+          "payload": {
+            "coreano": "나는 그를 보았다. 그러나 그는 나를 보지 않았다.",
+            "romanizacion": "naneun geureul boatda. geureona geuneun nareul boji anasseotda.",
+            "opciones": [
+              "Lo vi. Sin embargo, él no me vio.",
+              "Él me vio, pero yo lo evité.",
+              "Ninguno de los dos estaba allí."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "El narrador en primera persona observa; el otro personaje no corresponde a esa mirada."
+          },
+          "orden": 5
+        },
+        {
+          "tipo": "emparejar",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "화자",
+                "romanizacion": "hwaja",
+                "espanol": "narrador"
+              },
+              {
+                "id": "p2",
+                "coreano": "문체",
+                "romanizacion": "munche",
+                "espanol": "estilo"
+              },
+              {
+                "id": "p3",
+                "coreano": "시점",
+                "romanizacion": "sijeom",
+                "espanol": "punto de vista"
+              },
+              {
+                "id": "p4",
+                "coreano": "문단",
+                "romanizacion": "mundan",
+                "espanol": "párrafo"
+              }
+            ],
+            "explicacion": "Vocabulario del análisis literario que se usa en la lectura."
+          },
+          "orden": 6
+        },
+        {
+          "tipo": "completar-hueco",
+          "payload": {
+            "oracionConHueco": "그는 창문을 열었다. 바람이 ___.",
+            "traduccion": "Abrió la ventana. Entró el viento.",
+            "respuesta": "불어왔다",
+            "explicacion": "La narración sigue en pasado y no cambia de voz.",
+            "alternativas": ["불어왔다"]
+          },
+          "orden": 7
+        },
+        {
+          "tipo": "construir-oracion",
+          "payload": {
+            "reglaNombre": "Estilo literario",
+            "reglaFormula": "한다체 narrativo con un solo punto de vista",
+            "contexto": "Escribe en primera persona y en presente una frase sobre el recuerdo del callejón.",
+            "palabras": ["나는", "비", "오는", "골목을", "아직도", "기억한다"],
+            "oracionCorrecta": "나는 비 오는 골목을 아직도 기억한다.",
+            "explicacion": "Una sola persona narrativa y un solo tiempo verbal sostienen el estilo."
+          },
+          "orden": 8
+        },
+        {
+          "tipo": "detectar-error",
+          "payload": {
+            "oracionConError": "나는 문을 열었다. 그러나 그는 웃었어요.",
+            "traduccion": "Abrí la puerta. Sin embargo, él se rio.",
+            "reglaNombre": "Estilo literario",
+            "reglaFormula": "mantener el mismo registro en toda la narración",
+            "correccion": "나는 문을 열었다. 그러나 그는 웃었다.",
+            "explicacion": "Mezclar 해요체 en la narración rompe la coherencia del estilo narrativo."
+          },
+          "orden": 9
+        },
+        {
+          "tipo": "escribir-coreano",
+          "payload": {
+            "espanol": "Ella cerró la puerta y miró por la ventana.",
+            "coreano": "그녀는 문을 닫고 창밖을 바라보았다.",
+            "romanizacion": "geunyeoneun muneul datgo changbakkeul baraboatda.",
+            "pista": "Tercera persona y pasado, como en la presentación.",
+            "explicacion": "La acción se encadena con -고 sin cambiar de persona ni de tiempo."
+          },
+          "orden": 10
+        },
+        {
+          "tipo": "pronunciar",
+          "payload": {
+            "coreano": "그는 아무 말 없이 고개를 끄덕였다.",
+            "romanizacion": "geuneun amu mal eopsi gogaereul kkeudeokyeotda.",
+            "traduccion": "Él asintió sin decir nada."
+          },
+          "orden": 11
+        },
+        {
+          "tipo": "dictado",
+          "payload": {
+            "coreano": "문체가 흔들리면 이야기의 목소리도 흔들린다.",
+            "romanizacion": "munchega heundeullimyeon iyagiui moksorido heundeullinda.",
+            "traduccion": "Si el estilo se tambalea, la voz del relato también se tambalea."
+          },
+          "orden": 12
+        },
+        {
+          "tipo": "lectura",
+          "payload": {
+            "titulo": "La casa del farol",
+            "texto": "나는 열두 살 때 할머니 집에서 한 달을 보냈다. 집은 작았고, 마당에는 오래된 감나무가 있었다. 밤이 되면 할머니는 마당의 작은 등불을 켰다. 나는 그 불빛을 보며 잠이 들었다.\n\n어느 날 밤, 나는 창문을 열고 밖을 보았다. 골목에는 아무도 없었다. 멀리서 개가 짖었고, 바람이 감나무 잎을 흔들었다. 나는 무서웠지만 문을 닫지 않았다. 불빛이 내 쪽으로 오는 것처럼 느껴졌기 때문이다.\n\n다음 날 아침, 할머니는 아무것도 묻지 않았다. 다만 등불이 밤새 켜져 있었다고 말했다. 나는 고개를 끄덕였다. 그때 나는 알았다. 어떤 기억은 설명하지 않아도 마음에 남는다.\n\n지금도 나는 가끔 그 집을 떠올린다. 감나무는 이미 없고, 골목도 많이 바뀌었다. 그러나 등불의 색은 아직도 선명하다. 나는 그 불빛을 잊지 않는다.",
+            "traduccion": "Cuando tenía doce años pasé un mes en la casa de mi abuela. La casa era pequeña y en el patio había un viejo caqui. Cuando llegaba la noche, mi abuela encendía una pequeña lámpara en el patio. Yo me dormía mirando esa luz.\n\nUna noche abrí la ventana y miré afuera. No había nadie en el callejón. A lo lejos ladró un perro y el viento movió las hojas del caqui. Tenía miedo, pero no cerré la puerta. Sentía que la luz venía hacia mí.\n\nA la mañana siguiente, mi abuela no preguntó nada. Solo dijo que la lámpara había estado encendida toda la noche. Yo asentí. Entonces lo supe: hay recuerdos que se quedan en el corazón sin necesidad de explicación.\n\nTodavía hoy recuerdo a veces esa casa. El caqui ya no existe y el callejón ha cambiado mucho. Sin embargo, el color de la lámpara sigue nítido. No olvido esa luz.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Quién narra el relato?",
+                "opciones": [
+                  "La persona que de niña visitó a su abuela",
+                  "La abuela, desde su propia voz",
+                  "Un vecino del callejón"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto mantiene la primera persona desde 나는 열두 살 때 hasta el final."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hacía la abuela al llegar la noche?",
+                "opciones": [
+                  "Encendía una lámpara en el patio",
+                  "Cerraste todas las ventanas",
+                  "Apagaba las luces de la calle"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 할머니는 마당의 작은 등불을 켰다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué decide mantener el narrador al final?",
+                "opciones": ["El recuerdo de la luz", "La casa y el árbol", "El nombre del vecino"],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 나는 그 불빛을 잊지 않는다."
+              }
+            ]
+          },
+          "orden": 13
+        },
+        {
+          "tipo": "test-mixto",
+          "payload": {
+            "instrucciones": "Repasa el estilo literario y la coherencia de la voz narrativa.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué se mantiene para que el estilo no se rompa?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El tiempo y la persona narrativa",
+                  "El número de personajes",
+                  "La longitud de las palabras"
+                ],
+                "respuesta": "El tiempo y la persona narrativa",
+                "explicacion": "La nota de la presentación lo fija: se mantienen en todo el relato."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa la narración: 그는 문을 닫았다. 그리고 창밖을 ___.",
+                "tipo": "escribir",
+                "respuesta": "바라보았다",
+                "explicacion": "El pasado se conserva en la segunda frase."
+              },
+              {
+                "id": "q3",
+                "enunciado": "¿Qué registro sostiene la narración literaria de esta lección?",
+                "tipo": "elegir",
+                "opciones": ["한다체", "해요체", "반말"],
+                "respuesta": "한다체",
+                "explicacion": "El 한다체 narrativo mantiene distancia y solemnidad."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Escribe: Ella asintió sin decir nada.",
+                "tipo": "escribir",
+                "respuesta": "그녀는 아무 말 없이 고개를 끄덕였다.",
+                "explicacion": "Tercera persona y pasado, con la misma voz del relato."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué error rompe el estilo de un relato?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Mezclar 해요체 en la narración",
+                  "Usar el pasado",
+                  "Describir el viento"
+                ],
+                "respuesta": "Mezclar 해요체 en la narración",
+                "explicacion": "Es el error que corrige el ejercicio de detección."
+              },
+              {
+                "id": "q6",
+                "enunciado": "¿Qué palabra del análisis literario significa punto de vista?",
+                "tipo": "escribir",
+                "respuesta": "시점",
+                "explicacion": "시점 es el punto de vista desde el que se narra."
+              }
+            ]
+          },
+          "orden": 14
+        }
+      ]
+    },
+    {
       "slug": "literatura-y-estilo-prueba",
       "titulo": "Prueba de la unidad: Literatura y estilo",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -641,6 +918,18 @@
                 "opciones": ["Elipsis", "Inversión", "Contraste"],
                 "respuesta": "Elipsis",
                 "explicacion": "Se omite un elemento que el contexto recupera."
+              },
+              {
+                "id": "q7",
+                "enunciado": "¿Qué se mantiene en un relato para que el estilo no se rompa?",
+                "tipo": "elegir",
+                "opciones": [
+                  "El tiempo y la persona narrativa",
+                  "El número de personajes",
+                  "El título"
+                ],
+                "respuesta": "El tiempo y la persona narrativa",
+                "explicacion": "La coherencia del tiempo y de la persona sostiene el estilo."
               }
             ]
           }
