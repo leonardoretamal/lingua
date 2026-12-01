@@ -6,7 +6,7 @@
       "slug": "ritos-de-paso-llamada",
       "titulo": "Llamada: El discurso de graduación",
       "dificultad": 5,
-      "orden": 4,
+      "orden": 5,
       "tipo": "llamada",
       "intencion": "fluidez",
       "duracionMinutos": 5,
@@ -19,9 +19,9 @@
             "tema": "Preparar un discurso emotivo para una graduación",
             "situacion": "Tu hermana te llama la noche antes de su graduación. Tiene que dar un discurso y está muy nerviosa.",
             "apertura": {
-              "coreano": "내일 연설을 해야 하는데 실수할까 봐 너무 떨려. 어떻게 준비하면 좋을까?",
-              "romanizacion": "naeil yeonseoreul haeya haneunde silsuhalkkwa bwa neomu tteollyeo. eotteoke junbihamyeon joeulkka?",
-              "traduccion": "Mañana tengo que dar el discurso y tiemblo por miedo a equivocarme. ¿Cómo debería prepararme?"
+              "coreano": "내일 연설을 해야 하는데 실수할 것 같아서 너무 떨려. 어떻게 준비하면 좋을까?",
+              "romanizacion": "naeil yeonseoreul haeya haneunde silsuhal geot gataseo neomu tteollyeo. eotteoke junbihamyeon joeulkka?",
+              "traduccion": "Mañana tengo que dar el discurso y me tiemblan las piernas porque creo que me voy a equivocar. ¿Cómo debería prepararme?"
             },
             "minimoIntercambios": 4
           }

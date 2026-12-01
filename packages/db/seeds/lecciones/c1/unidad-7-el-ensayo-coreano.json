@@ -581,10 +581,305 @@
       ]
     },
     {
+      "slug": "c1-ensayo-3-dos-razones",
+      "titulo": "Dos razones en la misma frase",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-adicion-deodaga",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 글은 긴 데다가 근거도 부족했습니다.",
+            "romanizacion": "geu geureun gin dedaga geungeodo bujokhaetseumnida",
+            "traduccion": "Además de largo, ese texto tenía pocos fundamentos.",
+            "nota": "Registro formal. -는 데다가 suma una segunda razón en la misma dirección.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "자료가 부족한 데다가 시간도 없어서 발표를 미뤘습니다.",
+            "romanizacion": "jaryoga bujokhan dedaga sigando eopseoseo balpyoreul miwotseumnida",
+            "traduccion": "Además de que faltaban datos, no había tiempo, así que pospusimos la presentación.",
+            "nota": "Con adjetivo se usa -(으)ㄴ 데다가: 부족한 데다가.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 경험이 많은 데다가 문장도 정확합니다.",
+            "romanizacion": "geuneun gyeongheomi manheun dedaga munjangdo jeonghwakhamnida",
+            "traduccion": "Además de tener experiencia, escribe con precisión.",
+            "nota": "Las dos partes elogian al mismo sujeto; la regla acumula argumentos.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "값이 비싼 데다가 배송도 느렸습니다.",
+            "opciones": [
+              "Además de caro, el envío fue lento.",
+              "Era barato y el envío fue rápido.",
+              "El precio y el envío no importaban."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "비싼 데다가 presenta la primera queja y 느렸습니다 la refuerza."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "주제가 어려운 데다가 예시도 적어서 이해하기 힘들었습니다.",
+            "romanizacion": "jujega eoryeoun dedaga yesido jeogeoseo ihaehagi himdeureotseumnida",
+            "opciones": [
+              "Además de que el tema era difícil, había pocos ejemplos, así que costaba entender.",
+              "El tema era fácil y tenía muchos ejemplos.",
+              "Los ejemplos eran el único problema."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "어려운 데다가 + 적어서: dos causas que empujan en la misma dirección."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "근거",
+                "romanizacion": "geungeo",
+                "espanol": "fundamento, evidencia"
+              },
+              {
+                "id": "p2",
+                "coreano": "논리",
+                "romanizacion": "nolli",
+                "espanol": "lógica"
+              },
+              {
+                "id": "p3",
+                "coreano": "설득력",
+                "romanizacion": "seoldeungnyeok",
+                "espanol": "poder de convicción"
+              },
+              {
+                "id": "p4",
+                "coreano": "요약",
+                "romanizacion": "yoyak",
+                "espanol": "resumen"
+              }
+            ],
+            "explicacion": "Vocabulario de la argumentación escrita que acompaña a la regla."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "자료가 부족한 ___ 시간도 없었습니다.",
+            "traduccion": "Además de que faltaban datos, tampoco había tiempo.",
+            "respuesta": "데다가",
+            "alternativas": ["데다가"],
+            "explicacion": "부족한 + 데다가 acumula la segunda razón."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Además de que el texto es largo, las expresiones son difíciles.",
+            "coreano": "글이 긴 데다가 표현도 어려워서 읽기 힘들었습니다.",
+            "romanizacion": "geuri gin dedaga pyohyeondo eoryeowoseo ilgi himdeureotseumnida",
+            "pista": "길다 → 긴 데다가; 어렵다 → 어려워서.",
+            "explicacion": "Las dos razones se encadenan antes de la conclusión."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Además de que: -는 데다가",
+            "reglaFormula": "verbo + -는 데다가 · adjetivo + -(으)ㄴ 데다가 = además de que, y encima",
+            "contexto": "En la corrección de un ensayo, señala dos problemas del mismo texto.",
+            "palabras": ["주제가", "어려운", "데다가", "예시도", "적었습니다."],
+            "oracionCorrecta": "주제가 어려운 데다가 예시도 적었습니다.",
+            "explicacion": "El adjetivo 어렵다 toma -(으)ㄴ 데다가 y la segunda parte añade otra debilidad."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "주제가 어렵는 데다가 예시도 적었습니다.",
+            "traduccion": "Además de que el tema era difícil, había pocos ejemplos.",
+            "reglaNombre": "Además de que: -는 데다가",
+            "reglaFormula": "verbo + -는 데다가 · adjetivo + -(으)ㄴ 데다가 = además de que, y encima",
+            "correccion": "주제가 어려운 데다가 예시도 적었습니다.",
+            "explicacion": "어렵다 es adjetivo y pide -(으)ㄴ 데다가, no -는 데다가."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "La reseña que no convenció",
+            "texto": "한 잡지에 실린 서평을 읽었습니다. 서평은 짧았지만 인상적이었습니다. 글쓴이는 소설의 장점을 인정하면서도 한계를 분명하게 지적했습니다. 소설은 문장이 아름다운 데다가 인물의 감정도 세밀하게 그려져 있었습니다. 그러나 이야기가 긴 데다가 중반부의 사건이 반복되어 읽는 사람이 지칠 수 있습니다. 서평은 이 점을 정확히 짚었습니다. 또한 결말이 갑작스러운 데다가 몇몇 인물의 변화가 설명되지 않는다고 지적했습니다. 저는 이 지적에 동의했습니다. 다만 서평의 마지막 부분은 아쉬웠습니다. 근거가 부족한 데다가 지나치게 단정적인 표현이 많았습니다. 좋은 서평은 감정을 앞세우지 않습니다. 작품의 좋은 점과 아쉬운 점을 함께 보여 주고, 판단의 근거를 제시합니다. 저는 이 서평을 읽고 오히려 소설을 직접 읽어 보고 싶어졌습니다. 비판이 분명한 글은 독자의 신뢰를 얻습니다. 다음에는 저도 서평을 써 볼 생각입니다. 쓰기 전에 작품을 두 번 읽고, 인용할 부분을 표시해 두어야겠습니다.",
+            "traduccion": "Leí una reseña publicada en una revista. Era corta pero llamativa. La autora reconocía los méritos de la novela y, al mismo tiempo, señalaba sus límites con claridad. La novela tenía frases hermosas y, además, los sentimientos de los personajes estaban dibujados con detalle. Sin embargo, la historia era larga y, encima, los hechos de la parte media se repetían, así que el lector podía cansarse. La reseña señaló ese punto con precisión. También indicó que el final era repentino y que los cambios de algunos personajes no se explicaban. Estuve de acuerdo con esa observación. Solo el final de la reseña me dejó insatisfecho. Tenía pocos fundamentos y, además, muchas expresiones demasiado categóricas. Una buena reseña no pone por delante la emoción. Muestra lo bueno y lo flojo de la obra y presenta la base del juicio. Después de leer esta reseña, me dieron más ganas de leer la novela directamente. Un texto con crítica clara gana la confianza del lector. La próxima vez yo también pienso escribir una reseña. Antes de escribir, tendré que leer la obra dos veces y marcar las partes que voy a citar.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué dos problemas de la novela menciona la reseña?",
+                "opciones": [
+                  "Que la historia es larga y repite hechos de la parte media",
+                  "Que es corta y tiene pocos personajes",
+                  "Que el final es demasiado feliz"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 이야기가 긴 데다가 중반부의 사건이 반복되어."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué le pareció flojo al narrador de la propia reseña?",
+                "opciones": [
+                  "Que tenía pocos fundamentos y expresiones categóricas",
+                  "Que era demasiado larga",
+                  "Que no mencionaba al autor"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 근거가 부족한 데다가 지나치게 단정적인 표현이 많았습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué decidió hacer el narrador?",
+                "opciones": [
+                  "Leer la novela y escribir su propia reseña",
+                  "Escribir una carta a la revista",
+                  "Dejar de leer novelas"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 다음에는 저도 서평을 써 볼 생각입니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "근거가 부족한 데다가 지나치게 단정적인 표현이 많았습니다.",
+            "romanizacion": "geungeoga bujokhan dedaga jinachige danjeongjeogin pyohyeoni manatseumnida",
+            "traduccion": "Además de que faltaban fundamentos, había muchas expresiones demasiado categóricas."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "주제가 어려운 데다가 예시도 적어서 이해하기 힘들었습니다.",
+            "romanizacion": "jujega eoryeoun dedaga yesido jeogeoseo ihaehagi himdeureotseumnida",
+            "traduccion": "Además de que el tema era difícil, había pocos ejemplos, así que costaba entender."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Además de largo, ese texto tenía pocos fundamentos.",
+            "palabras": ["그", "글은", "긴", "데다가", "근거도", "부족했습니다."],
+            "oracionCorrecta": "그 글은 긴 데다가 근거도 부족했습니다.",
+            "explicacion": "긴 데다가 presenta la primera razón y 근거도 부족했습니다 la segunda."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba -는 데다가 y el vocabulario de la argumentación escrita.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 값이 비싼 데다가 배송도 느렸습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Además de caro, el envío fue lento.",
+                  "Era barato y el envío fue rápido.",
+                  "El precio y el envío no importaban."
+                ],
+                "respuesta": "Además de caro, el envío fue lento.",
+                "explicacion": "La regla acumula dos quejas del mismo asunto."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 자료가 부족한 ___ 시간도 없었습니다.",
+                "tipo": "escribir",
+                "respuesta": "데다가",
+                "explicacion": "Adjetivo en -(으)ㄴ + 데다가."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Además de que el tema era difícil, había pocos ejemplos en coreano.",
+                "tipo": "escribir",
+                "respuesta": "주제가 어려운 데다가 예시도 적었습니다.",
+                "explicacion": "어려운 데다가 + 예시도 적었습니다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "주제가 어려운 데다가 예시도 적었습니다.",
+                  "주제가 어렵는 데다가 예시도 적었습니다.",
+                  "주제가 어려운 데다가서 예시도 적었습니다."
+                ],
+                "respuesta": "주제가 어려운 데다가 예시도 적었습니다.",
+                "explicacion": "El adjetivo toma -(으)ㄴ 데다가."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa fundamento o evidencia?",
+                "tipo": "elegir",
+                "opciones": ["근거", "요약", "논리"],
+                "respuesta": "근거",
+                "explicacion": "근거 es fundamento; 요약 es resumen y 논리 es lógica."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "el-ensayo-coreano-prueba",
       "titulo": "Prueba de la unidad: El ensayo coreano",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -646,6 +941,13 @@
                 "opciones": ["근거", "요약", "주장"],
                 "respuesta": "근거",
                 "explicacion": "근거 es fundamento; 요약 es resumen."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Completa: 자료가 부족한 ___ 시간도 없었습니다.",
+                "tipo": "escribir",
+                "respuesta": "데다가",
+                "explicacion": "Además de que faltaban datos: -(으)ㄴ 데다가."
               }
             ]
           }

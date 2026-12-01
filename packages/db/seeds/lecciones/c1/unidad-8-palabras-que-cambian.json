@@ -44,7 +44,7 @@
             "coreano": "전문가에 따르면 젊은 세대의 어휘가 빠르게 변하고 있습니다.",
             "romanizacion": "jeonmungae ttareumyeon jeolmeun sedaeui eohwiga ppareuge byeonhago itseumnida",
             "traduccion": "Según los expertos, el vocabulario de la generación joven cambia rápido.",
-            "nota": "En conversación se usa -다고 하더라 또는 -래요; 따르면 pertenece al registro escrito.",
+            "nota": "En conversación se prefiere -다고 했어요 o -대요; 따르면 pertenece al registro escrito.",
             "formalidad": "formal"
           }
         },
@@ -178,7 +178,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "La palabra que llegó del chat",
-            "texto": "새로운 단어는 갑자기 생기지 않습니다. 사람들이 자주 쓰는 표현이 쌓이고 쌓여 어느 순간 사전에 오릅니다. 국립국어원에 따르면 최근 십 년 동안 인터넷에서 생긴 신조어 가운데 사전에 실린 것은 그리 많지 않습니다. 그러나 젊은 세대가 쓰는 줄임말은 빠르게 퍼집니다. 전문가에 따르면 이런 말은 감정을 짧게 전달하는 데 효과적입니다. 물론 모든 신조어가 오래 살아남지는 않습니다. 몇 년 뒤에는 아무도 쓰지 않는 말도 많습니다. 그래도 언어는 계속 변합니다. 사전에 따르면 오늘의 신조어가 내일의 표준어가 될 수도 있습니다. 그래서 언어를 관찰할 때는 지금의 유행만 보지 말고 시간의 흐름을 함께 봐야 합니다. 사전은 언어의 규칙을 정하는 곳이 아닙니다. 사람들이 실제로 쓰는 말을 기록하는 곳입니다. 그래서 사전에 없는 말도 오래 쓰이면 언젠가 등재될 수 있습니다. 반대로 사전에 있던 말도 쓰이지 않으면 사라집니다. 언어는 살아 있는 생물과 비슷합니다. 우리가 매일 쓰는 말이 언어의 미래를 만듭니다. 신조어를 무조건 틀렸다고 말하기보다, 왜 생겼는지 살펴보는 태도가 필요합니다.",
+            "texto": "새로운 단어는 갑자기 생기지 않습니다. 사람들이 자주 쓰는 표현이 쌓이고 쌓여 어느 순간 사전에 오릅니다. 국립국어원에 따르면 최근 십 년 동안 인터넷에서 생긴 신조어 가운데 사전에 실린 것은 그리 많지 않습니다. 그러나 젊은 세대가 쓰는 줄임말은 빠르게 퍼집니다. 전문가에 따르면 이런 말은 감정을 짧게 전달하는 데 효과적입니다. 물론 모든 신조어가 오래 살아남지는 않습니다. 몇 년 뒤에는 아무도 쓰지 않는 말도 많습니다. 그래도 언어는 계속 변합니다. 사전에 따르면 오늘의 신조어가 내일의 표준어가 될 수도 있습니다. 그래서 언어를 관찰할 때는 지금의 유행만 보지 말고 시간의 흐름을 함께 봐야 합니다. 사전은 언어의 규칙을 정하는 곳이 아닙니다. 사람들이 실제로 쓰는 말을 기록하는 곳입니다. 그래서 사전에 없는 말도 오래 쓰이면 언젠가 등재될 수 있습니다. 반대로 사전에 있는 말도 쓰이지 않으면 사라집니다. 언어는 살아 있는 생물과 비슷합니다. 우리가 매일 쓰는 말이 언어의 미래를 만듭니다. 신조어를 무조건 틀렸다고 말하기보다, 생겨난 이유를 살펴보는 태도가 필요합니다.",
             "traduccion": "Las palabras nuevas no nacen de repente. Las expresiones que la gente usa con frecuencia se acumulan y, en algún momento, entran en el diccionario. Según el Instituto Nacional de la Lengua Coreana, en los últimos diez años no son tantos los neologismos nacidos en internet que se incorporaron al diccionario. Sin embargo, las abreviaturas que usa la generación joven se extienden rápido. Según los expertos, esas palabras son eficaces para transmitir emociones brevemente. Claro que no todos los neologismos sobreviven mucho tiempo. Dentro de unos años habrá muchas palabras que nadie use. Aun así, la lengua sigue cambiando. Según el diccionario, el neologismo de hoy puede ser la palabra estándar de mañana. Por eso, al observar la lengua, no hay que mirar solo la moda actual, sino también el paso del tiempo. El diccionario no es un lugar que fija las reglas de la lengua. Es un lugar que registra las palabras que la gente usa de verdad. Por eso, una palabra que no está en el diccionario puede entrar algún día si se usa mucho tiempo. En cambio, una palabra que estaba en el diccionario desaparece si deja de usarse. La lengua se parece a un ser vivo. Las palabras que usamos cada día crean el futuro de la lengua. Más que decir que un neologismo está mal sin más, hace falta la actitud de observar por qué nació.",
             "preguntas": [
               {
@@ -603,10 +603,314 @@
       ]
     },
     {
+      "slug": "c1-palabras-3-si-sigues-asi",
+      "titulo": "Si sigues usando esa palabra",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-condicional-daganeun",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그런 줄임말을 계속 쓰다가는 오해를 받을 수 있습니다.",
+            "romanizacion": "geureon jurim mareul gyesok sseudaganeun ohaereul badeul su itseumnida",
+            "traduccion": "Si sigues usando esa abreviatura, pueden malinterpretarte.",
+            "nota": "Registro formal escrito. -다가는 advierte de una consecuencia negativa.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사전을 확인하지 않고 마음대로 쓰다가는 실수를 하게 됩니다.",
+            "romanizacion": "sajeoneul hwagin haji anko maeumdaero sseudaganeun silsureul hage doemnida",
+            "traduccion": "Si sigues usando las palabras a tu antojo sin revisar el diccionario, terminarás cometiendo errores.",
+            "nota": "El verbo va en forma de diccionario antes de -다가는: 쓰다 → 쓰다가는.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "신조어를 무조건 피하다가는 새 세대와 대화하기 어려워집니다.",
+            "romanizacion": "sinjoreul mujogeon pihadaganeun sae sedaewa daehwahagi eoryeowojimnida",
+            "traduccion": "Si evitas sin más los neologismos, se vuelve difícil conversar con la nueva generación.",
+            "nota": "La advertencia puede señalar un costo, no solo un daño directo.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 표현을 아무 데서나 쓰다가는 예의가 없다는 말을 들을 거예요.",
+            "opciones": [
+              "Si usas esa expresión en cualquier lugar, van a decir que no tienes modales.",
+              "Esa expresión es apropiada en cualquier lugar.",
+              "Nadie comenta nada sobre esa expresión."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "쓰다가는 + 들을 거예요: advertencia con consecuencia negativa."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "확인하지 않고 그대로 옮겨 쓰다가는 잘못된 정보를 퍼뜨릴 수 있습니다.",
+            "romanizacion": "hwagin haji anko geudaero omgyeo sseudaganeun jalmotdoen jeongboreul peotteuril su itseumnida",
+            "opciones": [
+              "Si copias sin revisar, puedes difundir información equivocada.",
+              "Copiar sin revisar siempre mejora la información.",
+              "La información no se puede difundir."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "옮겨 쓰다가는 abre la consecuencia negativa de copiar sin verificar."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "줄임말",
+                "romanizacion": "jurimmal",
+                "espanol": "abreviatura, forma acortada"
+              },
+              {
+                "id": "p2",
+                "coreano": "신조어",
+                "romanizacion": "sinjoeo",
+                "espanol": "neologismo"
+              },
+              {
+                "id": "p3",
+                "coreano": "세대",
+                "romanizacion": "sedae",
+                "espanol": "generación"
+              },
+              {
+                "id": "p4",
+                "coreano": "오해",
+                "romanizacion": "ohae",
+                "espanol": "malentendido"
+              }
+            ],
+            "explicacion": "Vocabulario del cambio léxico que acompaña a la regla."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "그런 말을 계속 쓰다___ 오해를 받을 수 있습니다.",
+            "traduccion": "Si sigues usando esa palabra, pueden malinterpretarte.",
+            "respuesta": "가는",
+            "alternativas": ["가는"],
+            "explicacion": "쓰다 + -다가는: 쓰다가는, con contracción de 다가 + 는."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Si sigues usando esa palabra, pueden malinterpretarte.",
+            "coreano": "그 말을 계속 쓰다가는 오해를 받을 수 있습니다.",
+            "romanizacion": "geu mareul gyesok sseudaganeun ohaereul badeul su itseumnida",
+            "pista": "쓰다 + -다가는 + -(으)ㄹ 수 있다.",
+            "explicacion": "La advertencia se abre con 쓰다가는 y cierra con una posibilidad negativa."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Si sigues así: -다가는",
+            "reglaFormula": "verbo + -다가는 = si sigue haciendo esto, va a terminar mal",
+            "contexto": "En un taller de escritura, advierten sobre el uso de palabras sin verificar.",
+            "palabras": ["사전을", "확인하지", "않고", "쓰다가는", "실수를", "하게", "됩니다."],
+            "oracionCorrecta": "사전을 확인하지 않고 쓰다가는 실수를 하게 됩니다.",
+            "explicacion": "El verbo principal 쓰다 toma 다가는 y la consecuencia cierra con 됩니다."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "그 말을 계속 쓰다가가는 오해를 받을 수 있습니다.",
+            "traduccion": "Si sigues usando esa palabra, pueden malinterpretarte.",
+            "reglaNombre": "Si sigues así: -다가는",
+            "reglaFormula": "verbo + -다가는 = si sigue haciendo esto, va a terminar mal",
+            "correccion": "그 말을 계속 쓰다가는 오해를 받을 수 있습니다.",
+            "explicacion": "La terminación es -다가는; no se duplica 가."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Palabras que se usan sin pensar",
+            "texto": "새로운 말이 생기면 사람들은 먼저 재미있어 합니다. 줄임말은 짧고 빠르게 감정을 전달합니다. 그러나 아무 곳에서나 쓰다가는 오해를 받을 수 있습니다. 회의나 인터뷰에서는 같은 말이 무례하게 들리기도 합니다. 그래서 전문가들은 상황에 맞는 말을 고르라고 조언합니다. 사전을 확인하지 않고 그대로 옮겨 쓰다가는 잘못된 정보를 퍼뜨릴 수도 있습니다. 인터넷에는 출처가 분명하지 않은 설명이 많습니다. 한 번 퍼진 잘못된 표현은 고치기 어렵습니다. 반대로 신조어를 무조건 피하다가는 젊은 세대의 이야기를 이해하지 못할 수 있습니다. 언어는 세대 사이를 잇는 도구이기 때문입니다. 중요한 것은 말을 피하는 일이 아니라, 상황에 맞게 쓰는 일입니다. 새말을 배우되 상황을 함께 보아야 합니다. 오늘의 유행어가 내일 사라질 수도 있고, 내일의 표준어가 될 수도 있습니다. 말을 아끼는 태도와 말을 이해하려는 태도가 함께 필요합니다.",
+            "traduccion": "Cuando nace una palabra nueva, la gente primero se divierte. Las abreviaturas transmiten emociones de forma corta y rápida. Sin embargo, si las usas en cualquier lugar, pueden malinterpretarte. En una reunión o una entrevista, la misma palabra puede sonar irrespetuosa. Por eso los expertos aconsejan elegir las palabras según la situación. Si copias algo sin revisar el diccionario, también puedes difundir información equivocada. En internet hay muchas explicaciones sin fuente clara. Una expresión equivocada que se difundió una vez es difícil de corregir. En cambio, si evitas sin más los neologismos, puede que no entiendas lo que dice la generación joven. El lenguaje es una herramienta que conecta a las generaciones. Lo importante no es evitar palabras, sino saber cuándo y cómo usarlas. Hay que aprender las palabras nuevas y mirar también la situación. La palabra de moda de hoy puede desaparecer mañana o convertirse en el estándar de mañana. Hacen falta a la vez la actitud de cuidar las palabras y la de comprenderlas.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué puede pasar si se usa una abreviatura en cualquier lugar?",
+                "opciones": [
+                  "Que la malinterpreten o suene irrespetuosa",
+                  "Que la palabra desaparezca del diccionario",
+                  "Que todos la entiendan mejor"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Dice 아무 곳에서나 쓰다가는 오해를 받을 수 있습니다 y 회의나 인터뷰에서는 같은 말이 무례하게 들리기도 합니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué riesgo tiene copiar sin revisar?",
+                "opciones": [
+                  "Difundir información equivocada",
+                  "Perder el diccionario",
+                  "Escribir demasiado rápido"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 잘못된 정보를 퍼뜨릴 수도 있습니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué es lo importante según el texto?",
+                "opciones": [
+                  "Saber cuándo y cómo usar las palabras",
+                  "Evitar siempre los neologismos",
+                  "Usar solo palabras antiguas"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 상황에 맞게 쓰는 일입니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "사전을 확인하지 않고 마음대로 쓰다가는 실수를 하게 됩니다.",
+            "romanizacion": "sajeoneul hwagin haji anko maeumdaero sseudaganeun silsureul hage doemnida",
+            "traduccion": "Si sigues usando las palabras a tu antojo sin revisar el diccionario, terminarás cometiendo errores."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그 표현을 아무 데서나 쓰다가는 예의가 없다는 말을 들을 거예요.",
+            "romanizacion": "geu pyohyeoneul amu deseona sseudaganeun yeuiga eopdaneun mareul deureul geoyeyo",
+            "traduccion": "Si usas esa expresión en cualquier lugar, van a decir que no tienes modales."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Si sigues usando esa abreviatura, pueden malinterpretarte.",
+            "palabras": [
+              "그런",
+              "줄임말을",
+              "계속",
+              "쓰다가는",
+              "오해를",
+              "받을",
+              "수",
+              "있습니다."
+            ],
+            "oracionCorrecta": "그런 줄임말을 계속 쓰다가는 오해를 받을 수 있습니다.",
+            "explicacion": "쓰다가는 abre la advertencia y 받을 수 있습니다 cierra la consecuencia."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba -다가는 y el vocabulario del cambio léxico.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 그 표현을 아무 데서나 쓰다가는 예의가 없다는 말을 들을 거예요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Si usas esa expresión en cualquier lugar, van a decir que no tienes modales.",
+                  "Esa expresión es apropiada en cualquier lugar.",
+                  "Nadie comenta nada sobre esa expresión."
+                ],
+                "respuesta": "Si usas esa expresión en cualquier lugar, van a decir que no tienes modales.",
+                "explicacion": "La regla advierte de una consecuencia negativa."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 그런 말을 계속 쓰다___ 오해를 받을 수 있습니다.",
+                "tipo": "escribir",
+                "respuesta": "가는",
+                "explicacion": "쓰다 + -다가는 se escribe 쓰다가는."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Si copias sin revisar, puedes difundir información equivocada en coreano.",
+                "tipo": "escribir",
+                "respuesta": "확인하지 않고 그대로 옮겨 쓰다가는 잘못된 정보를 퍼뜨릴 수 있습니다.",
+                "explicacion": "옮겨 쓰다가는 + 퍼뜨릴 수 있습니다."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "그 말을 계속 쓰다가는 오해를 받을 수 있습니다.",
+                  "그 말을 계속 쓰다가가는 오해를 받을 수 있습니다.",
+                  "그 말을 계속 쓰다가서는 오해를 받을 수 있습니다."
+                ],
+                "respuesta": "그 말을 계속 쓰다가는 오해를 받을 수 있습니다.",
+                "explicacion": "La forma fija es -다가는."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa neologismo?",
+                "tipo": "elegir",
+                "opciones": ["신조어", "줄임말", "오해"],
+                "respuesta": "신조어",
+                "explicacion": "신조어 es neologismo; 줄임말 es abreviatura y 오해 es malentendido."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "palabras-que-cambian-prueba",
       "titulo": "Prueba de la unidad: Palabras que nacen y mueren",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -668,6 +972,13 @@
                 "opciones": ["세대", "표현", "발음"],
                 "respuesta": "세대",
                 "explicacion": "세대 es generación; 표현 es expresión."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Completa: 그 말을 계속 쓰다___ 오해를 받을 수 있습니다.",
+                "tipo": "escribir",
+                "respuesta": "가는",
+                "explicacion": "La advertencia se marca con -다가는."
               }
             ]
           }

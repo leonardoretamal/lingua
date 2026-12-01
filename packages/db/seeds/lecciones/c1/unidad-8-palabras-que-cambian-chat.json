@@ -6,7 +6,7 @@
       "slug": "palabras-que-cambian-chat",
       "titulo": "Chat: Palabras que nacen y desaparecen",
       "dificultad": 4,
-      "orden": 3,
+      "orden": 4,
       "tipo": "chat",
       "intencion": "fluidez",
       "duracionMinutos": 6,

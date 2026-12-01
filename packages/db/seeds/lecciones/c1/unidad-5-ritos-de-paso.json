@@ -456,7 +456,7 @@
           "formality": "formal",
           "payload": {
             "titulo": "La graduación de mi hermana",
-            "texto": "지난주에 여동생의 졸업식이 있었습니다. 학교 운동장에는 가족과 친구들이 가득했습니다. 여동생은 긴장한 얼굴로 단상에 올라갔습니다. 대표로 연설을 하기로 했기 때문입니다. 처음에는 목소리가 작았습니다. 그러나 곧 자신감을 찾았습니다. 친구들에게 고맙다고 말할 때는 눈물이 날 정도로 감동적이었습니다. 부모님은 손수건을 꺼내셨습니다. 저도 모르게 박수를 오래 쳤습니다. 식이 끝난 뒤에는 모두가 목이 쉴 정도로 노래했습니다. 집에 돌아오는 길에 여동생은 말했습니다. 오늘만큼은 실수할까 봐 걱정했다고요. 그래도 끝까지 해내서 기쁘다고 했습니다. 연설의 내용은 짧았습니다. 여동생은 선생님과 친구들에게 고맙다고 말했습니다. 힘들 때 함께해 준 사람들을 잊지 않겠다고도 했습니다. 그 말을 들은 친구들은 조용히 울었습니다. 식이 끝난 뒤에는 사진을 찍느라 모두가 오래 운동장에 남아 있었습니다. 부모님은 여동생을 꼭 안아 주셨습니다. 집에 돌아와서도 가족은 그날 이야기를 계속했습니다. 한 사람의 성장을 함께 축하하는 일은 생각보다 큰 힘을 줍니다. 졸업식은 끝이 아니라 새로운 시작입니다.",
+            "texto": "지난주에 여동생의 졸업식이 있었습니다. 학교 운동장에는 가족과 친구들이 가득했습니다. 여동생은 긴장한 얼굴로 단상에 올라갔습니다. 대표로 연설을 하기로 했기 때문입니다. 처음에는 목소리가 작았습니다. 그러나 곧 자신감을 찾았습니다. 친구들에게 고맙다고 말할 때는 눈물이 날 정도로 감동적이었습니다. 부모님은 손수건을 꺼내셨습니다. 저도 모르게 박수를 오래 쳤습니다. 식이 끝난 뒤에는 모두가 목이 쉴 정도로 노래했습니다. 집에 돌아오는 길에 여동생은 말했습니다. 오늘만큼은 실수할 것 같아서 걱정했다고요. 그래도 끝까지 해내서 기쁘다고 했습니다. 연설의 내용은 짧았습니다. 여동생은 선생님과 친구들에게 고맙다고 말했습니다. 힘들 때 함께해 준 사람들을 잊지 않겠다고도 했습니다. 그 말을 들은 친구들은 조용히 울었습니다. 식이 끝난 뒤에는 사진을 찍으면서 모두가 오래 운동장에 남아 있었습니다. 부모님은 여동생을 꼭 안아 주셨습니다. 집에 돌아와서도 가족은 그날 이야기를 계속했습니다. 한 사람의 성장을 함께 축하하는 일은 생각보다 큰 힘을 줍니다. 졸업식은 끝이 아니라 새로운 시작입니다.",
             "traduccion": "La semana pasada fue la graduación de mi hermana menor. El patio de la escuela estaba lleno de familiares y amigos. Mi hermana subió al estrado con el rostro nervioso, porque iba a dar el discurso de representante. Al principio su voz era baja, pero pronto encontró confianza. Cuando agradeció a sus amigos, fue tan conmovedor que daba ganas de llorar. Mis padres sacaron sus pañuelos. Yo también aplaudí largo tiempo sin darme cuenta. Al terminar la ceremonia, todos cantamos hasta quedarnos afónicos. De camino a casa, mi hermana dijo que solo hoy había temido equivocarse. Aun así, se alegraba de haber llegado hasta el final. El discurso fue breve. Mi hermana agradeció a sus maestros y amigos. También dijo que no olvidaría a quienes la acompañaron en los momentos difíciles. Al oírlo, sus amigos lloraron en silencio. Cuando terminó la ceremonia, todos se quedaron mucho tiempo en el patio para tomar fotos. Mis padres abrazaron fuerte a mi hermana. Ya en casa, la familia siguió hablando de ese día. Celebrar juntos el crecimiento de una persona da más fuerza de lo que se cree. La graduación no es un final, sino un nuevo comienzo.",
             "preguntas": [
               {
@@ -486,7 +486,7 @@
                 "enunciado": "¿Qué temía la hermana?",
                 "opciones": ["Equivocarse", "No encontrar el edificio", "Perder el autobús"],
                 "indiceCorrecto": 0,
-                "explicacion": "Dice 실수할까 봐 걱정했다고요."
+                "explicacion": "Dice 실수할 것 같아서 걱정했다고요."
               }
             ]
           }
@@ -581,10 +581,315 @@
       ]
     },
     {
+      "slug": "c1-ritos-3-sin-cumplir-el-requisito",
+      "titulo": "Sin cumplir el requisito",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-requisito-ji-ankoseoneun",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "부모님과 충분히 이야기하지 않고서는 결혼을 결정할 수 없습니다.",
+            "romanizacion": "bumonimgwa chungbunhi iyagihaji ankoseoneun gyeolhoneul gyeoljeonghal su eopseumnida",
+            "traduccion": "Sin hablar lo suficiente con los padres, no se puede decidir el matrimonio.",
+            "nota": "Registro formal. La segunda parte siempre lleva una negación.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "예식장을 미리 예약하지 않고서는 원하는 날짜에 올릴 수 없어요.",
+            "romanizacion": "yesikjangeul miri yeyakhaji ankoseoneun wonhaneun naljjae oreul su eopseoyo",
+            "traduccion": "Sin reservar el salón con anticipación, no se puede celebrar en la fecha que uno quiere.",
+            "nota": "Las fechas y las horas usan números sino-coreanos; repasa /numeros#fechas y /numeros#la-hora.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "서로의 생활 방식을 이해하지 않고서는 오래 함께 살기 어렵습니다.",
+            "romanizacion": "seoroui saenghwal bangsigeul ihaehaji ankoseoneun orae hamkke salgi eoryeopseumnida",
+            "traduccion": "Sin entender la forma de vivir del otro, es difícil vivir juntos mucho tiempo.",
+            "nota": "Con adjetivo predicado se usa 어렵습니다 o 힘듭니다 como negación de la posibilidad.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "가족의 허락을 받지 않고서는 전통 혼례를 올릴 수 없습니다.",
+            "opciones": [
+              "Sin el permiso de la familia, no se puede celebrar la boda tradicional.",
+              "La familia no permite ninguna boda tradicional.",
+              "La boda tradicional se celebra sin la familia."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "받지 않고서는 + 올릴 수 없습니다 marca el requisito absoluto."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "준비를 서두르지 않고서는 좋은 예식을 만들기 어렵습니다.",
+            "romanizacion": "junbireul seodureuji ankoseoneun joeun yesigeul mandeulgi eoryeopseumnida",
+            "opciones": [
+              "Sin apurarse con los preparativos, es difícil lograr una buena ceremonia.",
+              "Apurarse demasiado arruina la ceremonia.",
+              "La ceremonia no necesita preparativos."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "서두르지 않고서는 + 어렵습니다 equivale a sin apurarse, no hay buena ceremonia."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "허락",
+                "romanizacion": "heorak",
+                "espanol": "permiso"
+              },
+              {
+                "id": "p2",
+                "coreano": "예식",
+                "romanizacion": "yesik",
+                "espanol": "ceremonia"
+              },
+              {
+                "id": "p3",
+                "coreano": "서류",
+                "romanizacion": "seoryu",
+                "espanol": "documentos"
+              },
+              {
+                "id": "p4",
+                "coreano": "신청하다",
+                "romanizacion": "sincheonghada",
+                "espanol": "solicitar"
+              }
+            ],
+            "explicacion": "Vocabulario de trámites y ceremonias que acompaña a la regla."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "부모님과 이야기하지 ___ 결혼을 결정할 수 없습니다.",
+            "traduccion": "Sin hablar con los padres, no se puede decidir el matrimonio.",
+            "respuesta": "않고서는",
+            "alternativas": ["않고서는"],
+            "explicacion": "La negación -지 않다 se une a 고서는 y cierra con una segunda negación."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "Sin practicar lo suficiente, no se puede hablar bien en la ceremonia.",
+            "coreano": "충분히 연습하지 않고서는 예식에서 말을 잘할 수 없습니다.",
+            "romanizacion": "chungbunhi yeonseuphaji ankoseoneun sigeseo mareul jalhal su eopseumnida",
+            "pista": "연습하다 + -지 않고서는 + -(으)ㄹ 수 없다.",
+            "explicacion": "Las dos mitades son negativas: no practicar y no poder hablar bien."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Requisito sin excepción: -지 않고서는",
+            "reglaFormula": "verbo + -지 않고서는 + negación = sin hacer algo, no se puede",
+            "contexto": "En la ventanilla explican qué pasa si falta un documento del trámite de matrimonio.",
+            "palabras": ["서류를", "준비하지", "않고서는", "신청할", "수", "없습니다."],
+            "oracionCorrecta": "서류를 준비하지 않고서는 신청할 수 없습니다.",
+            "explicacion": "El requisito se abre con 않고서는 y la conclusión niega la posibilidad."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "서류를 준비하지 않고서 신청할 수 없습니다.",
+            "traduccion": "Sin preparar los documentos, no se puede solicitar.",
+            "reglaNombre": "Requisito sin excepción: -지 않고서는",
+            "reglaFormula": "verbo + -지 않고서는 + negación = sin hacer algo, no se puede",
+            "correccion": "서류를 준비하지 않고서는 신청할 수 없습니다.",
+            "explicacion": "La forma fija es 않고서는; sin 는 la oración queda incompleta."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Un mes antes de la ceremonia",
+            "texto": "지수는 다음 달에 결혼식을 올립니다. 예식은 십오일 오후 세 시에 시작합니다. 처음에는 예식장을 빌리지 않고서는 아무것도 시작할 수 없다고 생각했습니다. 그래서 가장 먼저 날짜를 정하고 예식장을 예약했습니다. 그런데 준비를 하면서 다른 것도 중요하다는 것을 알았습니다. 가족과 충분히 이야기하지 않고서는 예산을 정할 수 없었습니다. 두 사람이 원하는 것이 다르면 목록을 만들지 않고서는 결정이 어려웠습니다. 지수는 부모님과 식사 자리를 만들었습니다. 서로의 생각을 듣지 않고서는 좋은 결정을 내릴 수 없다는 것을 알았기 때문입니다. 예식은 크지 않습니다. 손님은 가족과 가까운 친구만 초대했습니다. 화려하지 않아도 마음이 편한 식을 만들고 싶었습니다. 지수는 요즘 하루에 하나씩 준비 목록을 지웁니다. 작은 일도 미루지 않고서는 마음이 가벼워지지 않는다는 것을 배웠습니다. 결혼은 하루의 행사가 아니라 함께 살아갈 준비라는 생각이 듭니다. 준비 과정에서 서로를 이해하지 않고서는 오래 함께 살기 어렵다는 것도 알게 되었습니다.",
+            "traduccion": "Jisoo celebra su boda el próximo mes. La ceremonia empieza el día quince a las tres de la tarde. Al principio pensaba que sin alquilar el salón no se podía empezar nada. Por eso, primero fijó la fecha y reservó el salón. Sin embargo, mientras preparaba, descubrió que otras cosas también eran importantes. Sin hablar lo suficiente con la familia, no podía fijar el presupuesto. Cuando los dos querían cosas distintas, sin hacer una lista la decisión era difícil. Jisoo organizó una comida con sus padres. Lo hizo porque entendió que sin escuchar las ideas del otro no se puede tomar una buena decisión. La ceremonia no es grande. Invitó solo a la familia y a los amigos cercanos. Aunque no sea vistosa, quería una ceremonia con el corazón tranquilo. Últimamente Jisoo tacha un punto de la lista cada día. Aprendió que, sin dejar de lado ni las cosas pequeñas, la mente no se alivia. Le parece que el matrimonio no es un evento de un día, sino la preparación para vivir juntos. También descubrió que, sin entenderse durante los preparativos, es difícil vivir juntos mucho tiempo.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué hizo Jisoo primero?",
+                "opciones": [
+                  "Fijar la fecha y reservar el salón",
+                  "Comprar los anillos",
+                  "Invitar a todos sus compañeros"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 가장 먼저 날짜를 정하고 예식장을 예약했습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Por qué organizó una comida con sus padres?",
+                "opciones": [
+                  "Para escuchar sus ideas antes de decidir",
+                  "Para pedirles dinero",
+                  "Para presentarles el salón"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 서로의 생각을 듣지 않고서는 좋은 결정을 내릴 수 없다는 것을 알았기 때문입니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿Qué conclusión saca sobre el matrimonio?",
+                "opciones": [
+                  "Que es la preparación para vivir juntos, no un evento de un día",
+                  "Que es solo una ceremonia grande",
+                  "Que no necesita preparativos"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 결혼은 하루의 행사가 아니라 함께 살아갈 준비라는 생각이 듭니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "부모님과 충분히 이야기하지 않고서는 결혼을 결정할 수 없습니다.",
+            "romanizacion": "bumonimgwa chungbunhi iyagihaji ankoseoneun gyeolhoneul gyeoljeonghal su eopseumnida",
+            "traduccion": "Sin hablar lo suficiente con los padres, no se puede decidir el matrimonio."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "준비를 서두르지 않고서는 좋은 예식을 만들기 어렵습니다.",
+            "romanizacion": "junbireul seodureuji ankoseoneun joeun yesigeul mandeulgi eoryeopseumnida",
+            "traduccion": "Sin apurarse con los preparativos, es difícil lograr una buena ceremonia."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Sin entender la forma de vivir del otro, es difícil vivir juntos mucho tiempo.",
+            "palabras": [
+              "서로의",
+              "생활",
+              "방식을",
+              "이해하지",
+              "않고서는",
+              "오래",
+              "함께",
+              "살기",
+              "어렵습니다."
+            ],
+            "oracionCorrecta": "서로의 생활 방식을 이해하지 않고서는 오래 함께 살기 어렵습니다.",
+            "explicacion": "El objeto va antes de 않고서는 y la conclusión cierra con 어렵습니다."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba -지 않고서는 y el vocabulario de ceremonias y trámites.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 가족의 허락을 받지 않고서는 전통 혼례를 올릴 수 없습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Sin el permiso de la familia, no se puede celebrar la boda tradicional.",
+                  "La familia no permite ninguna boda tradicional.",
+                  "La boda tradicional se celebra sin la familia."
+                ],
+                "respuesta": "Sin el permiso de la familia, no se puede celebrar la boda tradicional.",
+                "explicacion": "La regla marca un requisito que no admite excepciones."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 부모님과 이야기하지 ___ 결혼을 결정할 수 없습니다.",
+                "tipo": "escribir",
+                "respuesta": "않고서는",
+                "explicacion": "La forma fija es -지 않고서는."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe Sin preparar los documentos, no se puede solicitar en coreano.",
+                "tipo": "escribir",
+                "respuesta": "서류를 준비하지 않고서는 신청할 수 없습니다.",
+                "explicacion": "Las dos partes de la oración son negativas."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "서류를 준비하지 않고서는 신청할 수 없습니다.",
+                  "서류를 준비하지 않고서 신청할 수 없습니다.",
+                  "서류를 준비하지 않아서는 신청할 수 없습니다."
+                ],
+                "respuesta": "서류를 준비하지 않고서는 신청할 수 없습니다.",
+                "explicacion": "고서는 conserva la 는 final; 않아서는 cambia el sentido."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa permiso?",
+                "tipo": "elegir",
+                "opciones": ["허락", "예식", "서류"],
+                "respuesta": "허락",
+                "explicacion": "허락 es permiso; 예식 es ceremonia y 서류 son documentos."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "ritos-de-paso-prueba",
       "titulo": "Prueba de la unidad: Ritos de paso",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -646,6 +951,13 @@
                 "opciones": ["목이 쉬다", "감동하다", "졸업하다"],
                 "respuesta": "목이 쉬다",
                 "explicacion": "목이 쉬다 es quedarse afónico."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Completa: 예식장을 미리 예약하지 ___ 원하는 날짜에 올릴 수 없어요.",
+                "tipo": "escribir",
+                "respuesta": "않고서는",
+                "explicacion": "El requisito previo se marca con -지 않고서는 y cierra con una negación."
               }
             ]
           }

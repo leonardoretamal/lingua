@@ -589,10 +589,301 @@
       ]
     },
     {
+      "slug": "c1-vida-3-lo-que-solia-hacer",
+      "titulo": "Lo que solía hacer",
+      "dificultad": 5,
+      "orden": 3,
+      "tipo": "estandar",
+      "intencion": "produccion",
+      "duracionMinutos": 8,
+      "reglaSlug": "c1-habito-gon-hada",
+      "ejercicios": [
+        {
+          "tipo": "presentacion",
+          "orden": 1,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어릴 때는 이 골목에서 친구들과 놀곤 했습니다.",
+            "romanizacion": "eoril ttaeneun i golmokeseo chingudeulgwa nolgong haetseumnida",
+            "traduccion": "De niño solía jugar con mis amigos en este callejón.",
+            "nota": "Registro formal escrito. -곤 하다 describe un hábito repetido en el pasado.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 2,
+          "formality": "formal",
+          "payload": {
+            "coreano": "젊었을 때는 결정을 자주 미루곤 했어요.",
+            "romanizacion": "jeolmeosseul ttaeneun gyeoljeongeul jaju mirugon haesseoyo",
+            "traduccion": "Cuando era joven, solía aplazar las decisiones con frecuencia.",
+            "nota": "En conversación cortés se usa 했어요; en informe, 했습니다.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "presentacion",
+          "orden": 3,
+          "formality": "formal",
+          "payload": {
+            "coreano": "지금도 바쁘면 저녁을 거르곤 합니다.",
+            "romanizacion": "jigeumdo bappeumyeon jeonyeogeul georeugon hamnida",
+            "traduccion": "Aun ahora, cuando estoy ocupado, suelo saltarme la cena.",
+            "nota": "En presente marca una costumbre ocasional, no una regla fija.",
+            "formalidad": "formal"
+          }
+        },
+        {
+          "tipo": "escuchar-elegir",
+          "orden": 4,
+          "formality": "formal",
+          "payload": {
+            "coreano": "예전에는 주말마다 가족과 산에 오르곤 했어요.",
+            "opciones": [
+              "Antes solía subir a la montaña con mi familia cada fin de semana.",
+              "Ahora subo a la montaña todos los fines de semana.",
+              "Nunca subí a la montaña con mi familia."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "오르곤 했어요 describe un hábito que se repetía antes."
+          }
+        },
+        {
+          "tipo": "leer-elegir",
+          "orden": 5,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 힘들 때면 어머니께 전화를 하곤 했습니다.",
+            "romanizacion": "geuneun himdeul ttaemyeon eomeonikke jeonhwareul hagon haetseumnida",
+            "opciones": [
+              "Cuando se sentía mal, solía llamar a su madre.",
+              "Llamó a su madre una sola vez.",
+              "Nunca llamaba a su madre."
+            ],
+            "indiceCorrecto": 0,
+            "explicacion": "-곤 했습니다 indica repetición ocasional, no un hecho único."
+          }
+        },
+        {
+          "tipo": "emparejar",
+          "orden": 6,
+          "formality": "formal",
+          "payload": {
+            "pares": [
+              {
+                "id": "p1",
+                "coreano": "어릴 때",
+                "romanizacion": "eoril ttae",
+                "espanol": "de niño, en la infancia"
+              },
+              {
+                "id": "p2",
+                "coreano": "미루다",
+                "romanizacion": "miruda",
+                "espanol": "aplazar"
+              },
+              {
+                "id": "p3",
+                "coreano": "습관",
+                "romanizacion": "seupgwan",
+                "espanol": "hábito"
+              },
+              {
+                "id": "p4",
+                "coreano": "그리워하다",
+                "romanizacion": "geuriwohada",
+                "espanol": "echar de menos"
+              }
+            ],
+            "explicacion": "Vocabulario de la memoria y las costumbres que acompaña a la regla."
+          }
+        },
+        {
+          "tipo": "completar-hueco",
+          "orden": 7,
+          "formality": "formal",
+          "payload": {
+            "oracionConHueco": "젊었을 때는 결정을 자주 ___ 했어요.",
+            "traduccion": "Cuando era joven, solía aplazar las decisiones con frecuencia.",
+            "respuesta": "미루곤",
+            "alternativas": ["미루곤"],
+            "explicacion": "미루다 + -곤 하다: 미루곤 했어요."
+          }
+        },
+        {
+          "tipo": "escribir-coreano",
+          "orden": 8,
+          "formality": "formal",
+          "payload": {
+            "espanol": "De niño solía jugar en este parque.",
+            "coreano": "어릴 때는 이 공원에서 놀곤 했습니다.",
+            "romanizacion": "eoril ttaeneun i gongwoneseo nolgong haetseumnida",
+            "pista": "놀다 + -곤 하다 en pasado.",
+            "explicacion": "놀곤 = 놀다 sin 다 más 곤; el tiempo lo marca 했습니다."
+          }
+        },
+        {
+          "tipo": "construir-oracion",
+          "orden": 9,
+          "formality": "formal",
+          "payload": {
+            "reglaNombre": "Solía, acostumbraba: -곤 하다",
+            "reglaFormula": "verbo + -곤 하다 = solía hacer, solía pasar",
+            "contexto": "En una entrevista sobre la infancia, cuenta una costumbre de los fines de semana.",
+            "palabras": ["예전에는", "주말마다", "가족과", "산에", "오르곤", "했어요."],
+            "oracionCorrecta": "예전에는 주말마다 가족과 산에 오르곤 했어요.",
+            "explicacion": "오르곤 했어요 cierra la costumbre repetida en pasado."
+          }
+        },
+        {
+          "tipo": "detectar-error",
+          "orden": 10,
+          "formality": "formal",
+          "payload": {
+            "oracionConError": "어릴 때는 이 골목에서 놀고곤 했습니다.",
+            "traduccion": "De niño solía jugar en este callejón.",
+            "reglaNombre": "Solía, acostumbraba: -곤 하다",
+            "reglaFormula": "verbo + -곤 하다 = solía hacer, solía pasar",
+            "correccion": "어릴 때는 이 골목에서 놀곤 했습니다.",
+            "explicacion": "-곤 se une directamente a la raíz: 놀곤, no 놀고곤."
+          }
+        },
+        {
+          "tipo": "lectura",
+          "orden": 11,
+          "formality": "formal",
+          "payload": {
+            "titulo": "Las costumbres que quedan",
+            "texto": "할머니는 젊었을 때 새벽에 일어나 빨래를 하곤 했습니다. 아이들이 학교에 가면 혼자 밭에 나가곤 했고, 저녁에는 마당에 앉아 노래를 부르곤 했습니다. 지금은 몸이 불편해서 그런 일을 거의 하지 못합니다. 그래도 이야기를 하실 때면 그 시절을 자주 떠올립니다. 저는 할머니의 이야기를 들으면서 제 습관도 생각했습니다. 저는 힘든 일이 있으면 친구에게 전화를 하곤 합니다. 대답이 없으면 혼자 산책을 하곤 했습니다. 요즘은 그 습관이 조금 바뀌었습니다. 대신 일기를 쓰곤 합니다. 할머니는 후회하는 일이 있느냐고 물으셨습니다. 할머니는 웃으면서 말씀하셨습니다. 바쁘다는 이유로 가족과 밥을 함께하지 못한 것이 가장 아쉽다고 하셨습니다. 그 말을 듣고 저는 이번 주말에는 꼭 가족과 식사하겠다고 생각했습니다. 습관은 작은 선택이 쌓인 결과입니다. 오늘의 습관이 나중에 그리워할 기억이 됩니다.",
+            "traduccion": "Cuando era joven, mi abuela solía levantarse al amanecer y lavar la ropa. Cuando los niños iban a la escuela, solía salir sola al campo y, por la noche, solía sentarse en el patio a cantar. Ahora, como no está bien de salud, casi no puede hacer esas cosas. Aun así, cuando conversa, recuerda con frecuencia esa época. Al escuchar sus historias, yo también pensé en mis hábitos. Cuando tengo algo difícil, suelo llamar a un amigo. Si no contesta, solía salir a caminar solo. Últimamente ese hábito cambió un poco: en su lugar, suelo escribir un diario. Mi abuela me preguntó si tenía algo de lo que arrepentirse. Me dijo sonriendo que lo que más lamenta es que, por estar ocupada, solía no comer junto con la familia. Al oír eso, pensé que este fin de semana sin falta comeré con mi familia. Los hábitos son el resultado de pequeñas decisiones acumuladas. El hábito de hoy se convierte en el recuerdo que echaremos de menos después.",
+            "preguntas": [
+              {
+                "id": "r1",
+                "enunciado": "¿Qué solía hacer la abuela por la noche?",
+                "opciones": [
+                  "Sentarse en el patio a cantar",
+                  "Salir al campo a trabajar",
+                  "Llamar a sus amigos"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "El texto dice 저녁에는 마당에 앉아 노래를 부르곤 했습니다."
+              },
+              {
+                "id": "r2",
+                "enunciado": "¿Qué hace ahora el narrador en lugar de caminar solo?",
+                "opciones": ["Escribir un diario", "Ver televisión", "Dormir más"],
+                "indiceCorrecto": 0,
+                "explicacion": "Menciona 대신 일기를 쓰곤 합니다."
+              },
+              {
+                "id": "r3",
+                "enunciado": "¿De qué se arrepiente la abuela?",
+                "opciones": [
+                  "De no comer con la familia por estar ocupada",
+                  "De haber trabajado en el campo",
+                  "De haber cantado en el patio"
+                ],
+                "indiceCorrecto": 0,
+                "explicacion": "Cierra con 바쁘다는 이유로 가족과 밥을 함께하지 못한 것이 가장 아쉽다고 하셨습니다."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "pronunciar",
+          "orden": 12,
+          "formality": "formal",
+          "payload": {
+            "coreano": "어릴 때는 이 골목에서 친구들과 놀곤 했습니다.",
+            "romanizacion": "eoril ttaeneun i golmokeseo chingudeulgwa nolgong haetseumnida",
+            "traduccion": "De niño solía jugar con mis amigos en este callejón."
+          }
+        },
+        {
+          "tipo": "dictado",
+          "orden": 13,
+          "formality": "formal",
+          "payload": {
+            "coreano": "그는 힘들 때면 어머니께 전화를 하곤 했습니다.",
+            "romanizacion": "geuneun himdeul ttaemyeon eomeonikke jeonhwareul hagon haetseumnida",
+            "traduccion": "Cuando se sentía mal, solía llamar a su madre."
+          }
+        },
+        {
+          "tipo": "ordenar-palabras",
+          "orden": 14,
+          "formality": "formal",
+          "payload": {
+            "traduccion": "Cuando era joven, solía aplazar las decisiones con frecuencia.",
+            "palabras": ["젊었을", "때는", "결정을", "자주", "미루곤", "했어요."],
+            "oracionCorrecta": "젊었을 때는 결정을 자주 미루곤 했어요.",
+            "explicacion": "El marco temporal abre la oración y 미루곤 했어요 cierra el hábito."
+          }
+        },
+        {
+          "tipo": "test-mixto",
+          "orden": 15,
+          "formality": "formal",
+          "payload": {
+            "instrucciones": "Comprueba -곤 하다 y el vocabulario de la memoria y las costumbres.",
+            "preguntas": [
+              {
+                "id": "q1",
+                "enunciado": "¿Qué significa 예전에는 주말마다 가족과 산에 오르곤 했어요?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Antes solía subir a la montaña con mi familia cada fin de semana.",
+                  "Ahora subo a la montaña todos los fines de semana.",
+                  "Nunca subí a la montaña con mi familia."
+                ],
+                "respuesta": "Antes solía subir a la montaña con mi familia cada fin de semana.",
+                "explicacion": "La regla describe una costumbre repetida en el pasado."
+              },
+              {
+                "id": "q2",
+                "enunciado": "Completa: 젊었을 때는 결정을 자주 ___ 했어요.",
+                "tipo": "escribir",
+                "respuesta": "미루곤",
+                "explicacion": "미루다 + -곤 하다."
+              },
+              {
+                "id": "q3",
+                "enunciado": "Escribe De niño solía jugar en este parque en coreano.",
+                "tipo": "escribir",
+                "respuesta": "어릴 때는 이 공원에서 놀곤 했습니다.",
+                "explicacion": "놀곤 했습니다 cierra la costumbre pasada."
+              },
+              {
+                "id": "q4",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "어릴 때는 이 골목에서 놀곤 했습니다.",
+                  "어릴 때는 이 골목에서 놀고곤 했습니다.",
+                  "어릴 때는 이 골목에서 놀곤 합니다."
+                ],
+                "respuesta": "어릴 때는 이 골목에서 놀곤 했습니다.",
+                "explicacion": "곤 se une a la raíz del verbo y el tiempo lo marca 하다."
+              },
+              {
+                "id": "q5",
+                "enunciado": "¿Qué palabra significa echar de menos?",
+                "tipo": "elegir",
+                "opciones": ["그리워하다", "미루다", "거르다"],
+                "respuesta": "그리워하다",
+                "explicacion": "그리워하다 es echar de menos; 미루다 es aplazar y 거르다 es saltarse algo."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "vida-sin-arrepentimientos-prueba",
       "titulo": "Prueba de la unidad: Una vida sin arrepentimientos",
       "dificultad": 5,
-      "orden": 5,
+      "orden": 6,
       "tipo": "prueba-unidad",
       "intencion": "prueba",
       "duracionMinutos": 5,
@@ -654,6 +945,13 @@
                 "opciones": ["대비하다", "걱정하다", "실수하다"],
                 "respuesta": "대비하다",
                 "explicacion": "대비하다 es prepararse para; 걱정하다 es preocuparse."
+              },
+              {
+                "id": "q6",
+                "enunciado": "Completa: 어릴 때는 이 골목에서 친구들과 ___ 했습니다.",
+                "tipo": "escribir",
+                "respuesta": "놀곤",
+                "explicacion": "놀다 + -곤 하다: 놀곤 했습니다."
               }
             ]
           }

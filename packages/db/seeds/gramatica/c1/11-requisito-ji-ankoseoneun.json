@@ -1,0 +1,51 @@
+{
+  "slug": "c1-requisito-ji-ankoseoneun",
+  "nombre": "Requisito sin excepción: -지 않고서는",
+  "cefrLevel": "C1",
+  "formula": "verbo + -지 않고서는 + negación = sin hacer algo, no se puede",
+  "orden": 11,
+  "ejemplos": [
+    {
+      "coreano": "노력하지 않고서는 성공할 수 없습니다.",
+      "romanizacion": "noryeokhaji ankoseoneun seonggonghal su eopseumnida",
+      "traduccion": "Sin esforzarse, no se puede tener éxito."
+    },
+    {
+      "coreano": "서류를 준비하지 않고서는 신청할 수 없어요.",
+      "romanizacion": "seoryureul junbihaji ankoseoneun sincheonghal su eopseoyo",
+      "traduccion": "Sin preparar los documentos, no se puede solicitar."
+    },
+    {
+      "coreano": "서로 이해하지 않고서는 함께 살기 어렵습니다.",
+      "romanizacion": "seoro ihaehaji ankoseoneun hamkke salgi eoryeopseumnida",
+      "traduccion": "Sin entenderse mutuamente, es difícil vivir juntos."
+    }
+  ],
+  "excepciones": [
+    "Siempre cierra con una negación: 없습니다, 못합니다, 어렵습니다 o 불가능합니다.",
+    "Registro escrito y formal; en conversación se prefiere -지 않으면.",
+    "Con sustantivo se usa 없이(는): 서류 없이는 신청할 수 없어요.",
+    "No se usa para condiciones positivas; marca un requisito que no admite atajos."
+  ],
+  "comparacionEs": "Es el sin hacer algo no se puede del español, con el matiz de requisito absoluto.",
+  "comparacionEn": "It means unless you do X, Y cannot happen.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "기록을 남기지 않고서는 다음 세대가 이해할 수 없습니다.",
+      "romanizacion": "girogeul namgiji ankoseoneun daeum sedaega ihaehal su eopseumnida",
+      "traduccion": "Sin dejar registro, la próxima generación no puede entenderlo."
+    },
+    {
+      "coreano": "충분히 논의하지 않고서는 결정을 내릴 수 없습니다.",
+      "romanizacion": "chungbunhi nonuihaji ankoseoneun gyeoljeongeul naeril su eopseumnida",
+      "traduccion": "Sin discutirlo lo suficiente, no se puede tomar una decisión."
+    },
+    {
+      "coreano": "자료를 확인하지 않고서는 단정해서는 안 됩니다.",
+      "romanizacion": "jaryoreul hwagin haji ankoseoneun danjeonghaeseoneun an doemnida",
+      "traduccion": "Sin revisar los datos, no se debe afirmar con certeza."
+    }
+  ],
+  "etimologia": "Une la negación -지 않다 con -고서는, que marca la condición previa que debe cumplirse.",
+  "comparacionZh": "El chino usa 不...就... (bù...jiù...) o 没有...就不能. El coreano coloca la negación en las dos partes."
+}

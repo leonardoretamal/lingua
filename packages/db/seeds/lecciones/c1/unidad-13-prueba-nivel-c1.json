@@ -75,6 +75,13 @@
                 ],
                 "respuesta": "골목길이 조용한 듯해요.",
                 "explicacion": "Adjetivo + -(으)ㄴ 듯하다."
+              },
+              {
+                "id": "u2c",
+                "enunciado": "Completa: 인구가 늘어난 ___ 집도 더 필요합니다.",
+                "tipo": "escribir",
+                "respuesta": "만큼",
+                "explicacion": "El hecho cumplido se cierra con -(으)ㄴ 만큼."
               }
             ]
           }
@@ -142,6 +149,25 @@
                 ],
                 "respuesta": "Practiqué más por miedo a equivocarme.",
                 "explicacion": "-(으)ㄹ까 봐 expresa la preocupación que motiva la acción."
+              },
+              {
+                "id": "u5c",
+                "enunciado": "Completa: 서류를 준비하지 ___ 신청할 수 없습니다.",
+                "tipo": "escribir",
+                "respuesta": "않고서는",
+                "explicacion": "El requisito previo se marca con -지 않고서는."
+              },
+              {
+                "id": "u6c",
+                "enunciado": "¿Qué significa 어릴 때는 이 골목에서 놀곤 했습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "De niño solía jugar en este callejón.",
+                  "Ahora juego en este callejón.",
+                  "Nunca jugué en este callejón."
+                ],
+                "respuesta": "De niño solía jugar en este callejón.",
+                "explicacion": "-곤 하다 describe un hábito repetido en el pasado."
               }
             ]
           }
@@ -209,6 +235,25 @@
                 ],
                 "respuesta": "Llegué al mercado alrededor del atardecer.",
                 "explicacion": "-(으)ㄹ 무렵 indica un momento aproximado."
+              },
+              {
+                "id": "u7c",
+                "enunciado": "Completa: 자료가 부족한 ___ 시간도 없었습니다.",
+                "tipo": "escribir",
+                "respuesta": "데다가",
+                "explicacion": "-는 데다가 acumula una segunda razón."
+              },
+              {
+                "id": "u8c",
+                "enunciado": "Elige la oración correcta.",
+                "tipo": "elegir",
+                "opciones": [
+                  "그 말을 계속 쓰다가는 오해를 받을 수 있습니다.",
+                  "그 말을 계속 쓰다가가는 오해를 받을 수 있습니다.",
+                  "그 말을 계속 쓰다가서는 오해를 받을 수 있습니다."
+                ],
+                "respuesta": "그 말을 계속 쓰다가는 오해를 받을 수 있습니다.",
+                "explicacion": "La forma fija de la advertencia es -다가는."
               }
             ]
           }
@@ -276,6 +321,25 @@
                 "tipo": "escribir",
                 "respuesta": "으므로",
                 "explicacion": "Causa formal con -(으)므로."
+              },
+              {
+                "id": "u11c",
+                "enunciado": "Completa: 경제가 성장했___ 생활은 나아지지 않았습니다.",
+                "tipo": "escribir",
+                "respuesta": "는데도",
+                "explicacion": "El resultado contradice lo esperado: -는데도."
+              },
+              {
+                "id": "u12c",
+                "enunciado": "¿Qué significa 조사한 바에 따르면 이 건물은 오래되었습니다?",
+                "tipo": "elegir",
+                "opciones": [
+                  "Según lo que se investigó, este edificio es antiguo.",
+                  "El edificio se investigó y se demolió.",
+                  "Nadie investigó el edificio."
+                ],
+                "respuesta": "Según lo que se investigó, este edificio es antiguo.",
+                "explicacion": "-는 바 nominaliza el hecho investigado y lo cita."
               }
             ]
           }
