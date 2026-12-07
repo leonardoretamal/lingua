@@ -1,6 +1,16 @@
 # Lingua
 
-App web para aprender idiomas con IA.
+App web para aprender idiomas con IA. El primer idioma es el coreano, de A1 a C2 (TOPIK 1 a 6), pensado para hispanohablantes.
+
+**Demo:** https://lingua-learn-lang.vercel.app
+
+## Funcionalidades
+
+- Lecciones por nivel (A1 a C2), más módulos de alfabeto, gramática y números.
+- Repaso espaciado, retos, rachas, logros y estadísticas de progreso.
+- Diario de práctica con corrección por IA.
+- Conversación por voz con IA y entrenamiento de pronunciación por audio.
+- Instalable como PWA, con modo sin conexión y recordatorios.
 
 ## Índice
 
