@@ -9,4 +9,3 @@ pnpm-lock.yaml
 packages/db/migrations
 next-env.d.ts
 *.tsbuildinfo
-.agents
