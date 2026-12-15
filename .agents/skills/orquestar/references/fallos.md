@@ -1,9 +1,27 @@
 # Fallos conocidos y cómo tratarlos
 
-- Ruflo MCP no responde: continúa solo con `Agent` + `SendMessage` y
+- Ruflo MCP no responde: continúa con las herramientas nativas del arnés (`subagent` en opencode, `task` en omp) y
   declara "sin candado de Ruflo" en el informe.
-- Un líder devuelve algo sin etiqueta: pídele con `SendMessage` que
-  reenvíe el estado con la etiqueta correcta, sin asumir.
+- **Un líder terminó sin etiqueta (o con una que no existe):** no adivines. Lee su mensaje final y su rama
+  (`git log --oneline`, `git status`, `gh pr list --head <rama>`): si el trabajo está commiteado y el informe trae
+  la compuerta, trátalo como el caso más cercano (`PR_ABIERTO` o `LISTO_PARA_PR`) y anótalo; si no se puede
+  reconstruir, lanza un líder de continuación con el traspaso y la orden de cerrar y etiquetar, y declara el
+  incidente. Nunca reanudas por mensaje.
+- **Líder de continuación:** es un turno nuevo sobre la misma rama, con el archivo de traspaso como entrada
+  (`references/tramos-y-traspaso.md`); no hereda contexto ni memoria. Si el traspaso falta o está incompleto, se
+  lo das tú con lo que la rama y el informe dicen.
+- **«Spawns disabled for this agent»** (el líder no pudo lanzar su ronda de cierre): termina con
+  `BLOQUEO_DELEGACION` después de dejar todo lo demás hecho; el orquestador lanza la ronda UNA vez sobre la rama
+  commiteada y, si hay hallazgos, un líder de finalización que los aplica y abre el PR. Revisa que el agente
+  `orq-leader` tenga `spawns` en omp o `permissions: subagent allow` en opencode; la ronda no se salta.
+- **El candado de hooks no avanza:** con `gen-lefthook-lock.py` solo un typecheck/lint/test corre a la vez en la
+  máquina. Si un worktree espera más de ~10 min, mira el dueño (`lsof /tmp/orq-hooks/*.lock`, `ps`), espera una
+  vez más y, si quedó huérfano, borra el archivo de candado exacto de `/tmp/orq-hooks/` y sigue. Nunca
+  `--no-verify`: es esperar turno, no un fallo.
+- **La máquina está saturada** (carga alta, swap al tope, `ENOMEM`, builds que se cortan): no lances otro líder.
+  Corre `~/.claude/skills/orquestar/scripts/puerta-carga.sh --activos <n> --esperar <seg>`; con `PUERTA_CERRADA`, espera o baja el
+  paralelismo, y manda lo pesado por `pesado.sh`. `PUERTA_TIMEOUT` se declara al usuario en una línea; el
+  lanzamiento no se fuerza.
 - Hook de pre-commit/pre-push que falla: `references/hooks-y-entorno.md`, sección 2
   (jamás `--no-verify` ni ninguna otra forma de saltarlo).
 - Copiar `.env` a un worktree: nunca con `cp`/`ls` a mano ni leyéndolo; solo con
@@ -39,7 +57,7 @@
 
 - **No concluir "trabajo perdido" con una sola lectura.** Antes de alarmar por archivos que parecen revertidos,
   verifica con `git diff HEAD` (no solo `git diff`: lo preparado en el índice no sale en el segundo) y compara con
-  el hash o el checkpoint del líder.
+  el hash del último commit del líder.
 - **Instrucciones de producción en un PR:** el orden de despliegue o una consulta SQL de verificación no van en el
   body; van al informe final para quien administra producción (el body lleva una frase neutra).
 - **Herramientas del entorno:** instalar navegadores o librerías del sistema es decisión del usuario; WebKit de

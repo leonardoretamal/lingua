@@ -23,7 +23,7 @@ if [ -n "$rama" ]; then
     echo "Aviso: no se pudo actualizar $remoto/$rama; se usa la referencia local." >&2
   fi
   if git rev-parse --verify --quiet "refs/remotes/$remoto/$rama" >/dev/null; then
-    if archivos=$(git diff --name-only "$remoto/$rama"...HEAD 2>/dev/null); then
+    if archivos=$(git diff --name-only --diff-filter=ACMR "$remoto/$rama"...HEAD 2>/dev/null); then
       usar_base=1
     fi
   fi
@@ -100,7 +100,7 @@ if [ -n "$shellfiles" ]; then
     echo "shellcheck es obligatorio para archivos de shell y no está instalado." >&2
     exit 1
   fi
-  printf '%s\n' "$shellfiles" | tr '\n' '\0' | xargs -0 shellcheck --severity=warning
+  printf '%s\n' "$shellfiles" | grep -v '^$' | tr '\n' '\0' | xargs -0 shellcheck --severity=warning
 fi
 
 if [ -n "$migraciones" ] && [ "$usar_base" -eq 1 ]; then

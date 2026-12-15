@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# compuerta-mecanica.sh: comprobaciones MECANICAS de la compuerta de cierre, antes de dar GO_PR.
+# compuerta-mecanica.sh: comprobaciones MECANICAS de la compuerta de cierre, antes de abrir el PR.
 # Es GENERICO: nada de un proyecto va escrito aqui. Solo LECTURA sobre el repo (git diff, ls-files, log, rev-parse,
 # merge-base; nunca checkout, restore, stash, reset, commit ni push). Sin red, salvo `gh pr list` y `gh pr diff` de solo
 # lectura cuando se pasa --repo (y no --sin-gh). No sustituye la revision humana ni la de los agentes de cierre.
 #
 # Uso:
 #   compuerta-mecanica.sh --checkout <ruta> --base <rama-base> [--lista <archivo-git-add>]
-#       [--textos <carpeta con pr-body.md, pr-title.txt, commit-message.txt, ...>] [--issues <n1,n2,...>]
-#       [--bitacora <ruta-relativa>] [--builds "<dir1 dir2>"] [--voseo-regex <regex>]
+#       [--textos <carpeta con pr-body.md, pr-title.txt, commit-message.txt, ...>]
+#       [--builds "<dir1 dir2>"] [--voseo-regex <regex>]
 #       [--permitir-invisibles <regex-de-rutas>] [--repo <owner/repo>] [--sin-gh]
 #   compuerta-mecanica.sh --selftest        (ejecuta test-compuerta-mecanica.sh, junto a este archivo)
 #
@@ -35,13 +35,16 @@
 #                  el emoji de robot, noreply@anthropic (FALLA, con donde aparece).
 #    8 marcadores  en --textos: PR_NUM PR_BACK PR_FRONT PR_BACKEND PR_FRONTEND, <!--, TODO, XXX, {{ (AVISO; FALLA si
 #                  hay <!-- en pr-body.md, porque la plantilla exige quitar los comentarios de guia).
-#    9 bitacora    con --bitacora y --issues: cada issue N necesita una linea agregada `## #N` (o un encabezado `## `
-#                  que contenga `#N:`) -> FALLA si falta; y la entrada debe traer Fecha, Resuelto por, PR, Que pedia,
-#                  Que se hizo (AVISO si falta alguno).
-#   10 conflictos  marcadores `<<<<<<< ` y `>>>>>>> ` en archivos cambiados, o entradas sin fusionar (FALLA).
-#   11 choques     solo con --repo y sin --sin-gh: PR abiertos (sin dependabot ni la propia rama) que tocan archivos del
+#   9 conflictos  marcadores `<<<<<<< ` y `>>>>>>> ` en archivos cambiados, o entradas sin fusionar (FALLA).
+#   10 choques     solo con --repo y sin --sin-gh: PR abiertos (sin dependabot ni la propia rama) que tocan archivos del
 #                  checkout (AVISO; si gh falla tambien es AVISO). Revisa como maximo los 40 PR mas recientes.
-#   12 nuevos_commits_en_base  commits en la base que HEAD aun no tiene (AVISO con el conteo).
+#   11 nuevos_commits_en_base  commits en la base que HEAD aun no tiene (AVISO con el conteo).
+#   12 fuga_visitante  lineas agregadas de codigo (statusMessage, detail, HTTPException) y de textos de interfaz
+#                  (json/yaml bajo i18n, locales, lang, translations o messages) que nombran una variable de entorno
+#                  (NOMBRE_EN_MAYUSCULAS_CON_GUION_BAJO), `process.env`, `.env`, `config/` o un `.yaml` -> FALLA;
+#                  interpolacion `${`, "not configured/set", restart, localhost:puerto -> AVISO. Los archivos de
+#                  pruebas, docs y scripts se ignoran. --permitir-fuga: regex de LINEAS que se ignoran (un codigo
+#                  de error interno, por ejemplo). Regla: al visitante nunca se le muestra infraestructura.
 #
 # Otras lineas: FALLA git (un comando de lectura fallo), FALLA interno (error del propio script: nunca sale OK),
 # AVISO merge_base (sin ancestro comun), AVISO textos (carpeta vacia, mas de 50 archivos o ilegibles), AVISO sin_leer
@@ -86,8 +89,8 @@ except Exception:
 
 USAGE = (
     "uso: compuerta-mecanica.sh --checkout <ruta> --base <rama-base> [--lista <archivo>] [--textos <carpeta>] "
-    "[--issues <n1,n2>] [--bitacora <ruta-relativa>] [--builds \"<dir1 dir2>\"] [--voseo-regex <regex>] "
-    "[--permitir-invisibles <regex>] [--repo <owner/repo>] [--sin-gh]"
+    "[--builds \"<dir1 dir2>\"] [--voseo-regex <regex>] "
+    "[--permitir-invisibles <regex>] [--permitir-fuga <regex>] [--repo <owner/repo>] [--sin-gh]"
 )
 
 CNT = {"FALLA": 0, "AVISO": 0}
@@ -127,8 +130,8 @@ def lista_corta(items, maxn=8):
 
 
 # ---------- argumentos ----------
-VALUED = ["--checkout", "--base", "--lista", "--textos", "--issues", "--bitacora", "--builds",
-          "--voseo-regex", "--permitir-invisibles", "--repo"]
+VALUED = ["--checkout", "--base", "--lista", "--textos", "--builds",
+          "--voseo-regex", "--permitir-invisibles", "--repo", "--permitir-fuga"]
 
 
 def parse_args(argv):
@@ -353,13 +356,6 @@ def main():
                     textos[os.path.relpath(p, o["textos"]).replace(os.sep, "/")] = t
                 else:
                     textos_omitidos.append(os.path.relpath(p, o["textos"]).replace(os.sep, "/"))
-    issues = []
-    if o["issues"]:
-        for x in re.split(r"[\s,]+", o["issues"].strip()):
-            x = x.lstrip("#")
-            if not x.isdigit() or not x.isascii():
-                uso("--issues solo admite numeros separados por coma")
-            issues.append(int(x))
     try:
         permitir = re.compile(o["permitir_invisibles"]) if o["permitir_invisibles"] else None
         voseo_custom = re.compile(o["voseo_regex"], re.IGNORECASE) if o["voseo_regex"] else None
@@ -371,9 +367,6 @@ def main():
     for b in builds:
         if b.startswith("/") or ".." in b.split("/"):
             uso("--builds solo admite rutas relativas dentro del checkout: " + b)
-    bitacora = norm_ruta(o["bitacora"]) if o["bitacora"] else None
-    if bitacora and (bitacora.startswith("/") or ".." in bitacora.split("/")):
-        uso("--bitacora debe ser una ruta relativa dentro del checkout")
 
     # ---------- cambios ----------
     def excluida(p):
@@ -541,6 +534,59 @@ def main():
         else:
             emit("PASA", "variables", "ningun nombre de variable aparece en los textos del PR")
 
+    # 12 fuga_visitante: nada de infraestructura en lo que puede leer el visitante
+    permitir_fuga = None
+    if o["permitir_fuga"]:
+        try:
+            permitir_fuga = re.compile(o["permitir_fuga"])
+        except re.error as e:
+            uso("regex invalida: %s" % e)
+    es_codigo = re.compile(r"\.(ts|tsx|js|jsx|mjs|cjs|vue|py)$")
+    es_datos = re.compile(r"\.(json|ya?ml)$")
+    es_idioma = re.compile(r"(^|/)(i18n|locales?|lang|translations?|messages)(/|\.|$)", re.IGNORECASE)
+    es_prueba = re.compile(r"(^|/)(tests?|__tests__|e2e|specs?|docs?|scripts)/|\.(spec|test)\.[a-z]+$", re.IGNORECASE)
+    t_env = re.compile(r"(?<![A-Za-z0-9_])[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+(?![A-Za-z0-9_])")
+    t_duro = re.compile(r"process\.env|import\.meta\.env|(?<![A-Za-z0-9])\.env\b|(?<![A-Za-z0-9_.])config/|\.ya?ml\b")
+    t_blando = re.compile(r"\$\{|\bnot (?:configured|set)\b|\bunset\b|\brestart\b|\blocalhost:\d+|127\.0\.0\.1", re.IGNORECASE)
+    fuertes, blandos = [], []
+    for p in sorted(added):
+        if es_prueba.search(p):
+            continue
+        filas = added[p]
+        if es_datos.search(p) and es_idioma.search(p):
+            for n, t in filas:
+                if permitir_fuga and permitir_fuga.search(t):
+                    continue
+                if t_env.search(t) or t_duro.search(t):
+                    fuertes.append("%s:%d (texto de interfaz)" % (p, n))
+                elif t_blando.search(t):
+                    blandos.append("%s:%d (texto de interfaz)" % (p, n))
+        elif es_codigo.search(p):
+            for idx, (n, t) in enumerate(filas):
+                if not re.search(r"statusMessage|status_message|\bdetail\s*[:=]|HTTPException", t):
+                    continue
+                # la cadena puede ir en la linea siguiente (statusMessage:\n  'texto')
+                ventana = t
+                if idx + 1 < len(filas) and filas[idx + 1][0] == n + 1:
+                    ventana += " " + filas[idx + 1][1]
+                if permitir_fuga and permitir_fuga.search(ventana):
+                    continue
+                if t_env.search(ventana) or t_duro.search(ventana):
+                    fuertes.append("%s:%d (mensaje de error)" % (p, n))
+                elif t_blando.search(ventana):
+                    blandos.append("%s:%d (mensaje de error)" % (p, n))
+    if fuertes:
+        emit("FALLA", "fuga_visitante", "%d lineas agregadas que pueden mostrar al visitante un nombre de variable, "
+             "ruta de configuracion o `process.env` (mensaje de error o texto de interfaz; el detalle va al log del "
+             "servidor): %s" % (len(fuertes), lista_corta(fuertes, 10)))
+    if blandos:
+        emit("AVISO", "fuga_visitante", "%d lineas agregadas con interpolacion, 'not configured/set', restart o "
+             "direccion local en un mensaje de error o texto de interfaz; revisar que no lleguen al visitante: %s" % (
+                 len(blandos), lista_corta(blandos, 10)))
+    if not fuertes and not blandos:
+        emit("PASA", "fuga_visitante", "sin nombres de variable, rutas de configuracion ni direcciones en mensajes de "
+             "error o textos de interfaz agregados")
+
     # 6 builds
     if not builds:
         print("OMITE builds: sin --builds")
@@ -603,57 +649,7 @@ def main():
         if not fallas and not avisos:
             emit("PASA", "marcadores", "sin marcadores sin sustituir en %d textos" % len(textos))
 
-    # 9 bitacora
-    if not bitacora or not issues:
-        print("OMITE bitacora: requiere --bitacora y --issues")
-    else:
-        full = os.path.join(top, bitacora)
-        contenido = leer_texto(full)
-        if contenido is None:
-            emit("FALLA", "bitacora", "no se pudo leer %s" % bitacora)
-        else:
-            lineas = contenido.split("\n")
-            agregadas = added.get(bitacora, [])
-            faltan, incompletas = [], []
-            claves = [("Fecha", "fecha"), ("Resuelto por", "resuelto por"), ("PR", None),
-                      ("Que pedia", "que pedia"), ("Que se hizo", "que se hizo")]
-
-            def plano(s):
-                s = unicodedata.normalize("NFD", s)
-                return "".join(c for c in s if not unicodedata.combining(c)).lower()
-
-            for N in issues:
-                p1 = re.compile(r"^##\s+#%d(?!\d)" % N)
-                p2 = re.compile(r"^##\s.*#%d:" % N)
-                at = None
-                for n, t in agregadas:
-                    if p1.match(t) or p2.match(t):
-                        at = n
-                        break
-                if at is None:
-                    faltan.append("#%d" % N)
-                    continue
-                fin = len(lineas)
-                for j in range(at, len(lineas)):
-                    if re.match(r"^#{1,2}\s", lineas[j]):
-                        fin = j
-                        break
-                bloque = plano("\n".join(lineas[at - 1:fin]))
-                sin = []
-                for nom, k in claves:
-                    ok = re.search(r"\bpr\b", bloque) if k is None else (k in bloque)
-                    if not ok:
-                        sin.append(nom)
-                if sin:
-                    incompletas.append("#%d sin %s" % (N, "/".join(sin)))
-            if faltan:
-                emit("FALLA", "bitacora", "sin entrada agregada en %s para: %s" % (bitacora, ", ".join(faltan)))
-            if incompletas:
-                emit("AVISO", "bitacora", "entradas incompletas: %s" % "; ".join(incompletas))
-            if not faltan and not incompletas:
-                emit("PASA", "bitacora", "entradas completas para %s" % ", ".join("#%d" % n for n in issues))
-
-    # 10 conflictos
+    # 9 conflictos
     cf = []
     cre = re.compile(r"^(?:<{7}|>{7})(?: |$)")
     for p in sorted(cambios):
@@ -671,13 +667,13 @@ def main():
     else:
         emit("PASA", "conflictos", "sin marcadores de conflicto en %d archivos cambiados" % len(cambios))
 
-    # 11 choques
+    # 10 choques
     if not o["repo"] or o["sin_gh"]:
         print("OMITE choques: %s" % ("sin --repo" if not o["repo"] else "--sin-gh"))
     else:
         choques(top, o["repo"], cambios)
 
-    # 12 nuevos commits en la base
+    # 11 nuevos commits en la base
     rc, out, _ = git(top, ["log", "--oneline", "HEAD.." + ref])
     nuevos = [l for l in dec(out).split("\n") if l.strip()] if rc == 0 else []
     if nuevos:
@@ -712,7 +708,7 @@ def run_gh(args, limite):
 
 
 # Archivos que dos PR pueden compartir sin que haya choque de CODIGO (se resuelven conservando ambos lados).
-TEXTUAL = re.compile(r"^(?:bitacora\.md|CHANGELOG\.md|.*\.md|docs/.*|(?:.*/)?\.env\.example|.*\.lock|"
+TEXTUAL = re.compile(r"^(?:CHANGELOG\.md|.*\.md|docs/.*|(?:.*/)?\.env\.example|.*\.lock|"
                      r"infrastructure/docker/.*compose.*\.ya?ml|apps/web/i18n/locales/.*\.json)$")
 
 
@@ -760,11 +756,11 @@ def choques(top, repo, cambios):
         elif comunes:
             textuales.append("#%s %s" % (num, lista_corta(comunes, 4)))
     if choca:
-        emit("AVISO", "choques", "CHOQUE_CODIGO con %d PR abiertos (esta unidad espera GO_PR): %s" % (
+        emit("AVISO", "choques", "CHOQUE_CODIGO con %d PR abiertos (el PR de esta unidad lo abre el orquestador): %s" % (
             len(choca), " | ".join(choca)))
     if textuales:
-        emit("PASA", "choques", "%d PR comparten solo archivos textuales (bitacora, docs, compose, .env.example, "
-             "locales o lockfiles; no cuentan para GO_PR_AUTO): %s" % (len(textuales), " | ".join(textuales)))
+        emit("PASA", "choques", "%d PR comparten solo archivos textuales (docs, compose, .env.example, "
+             "locales o lockfiles; no cuentan como choque de codigo): %s" % (len(textuales), " | ".join(textuales)))
     if fallos:
         emit("AVISO", "choques", "no se pudo leer el diff de: %s" % lista_corta(fallos, 5))
     if extra:

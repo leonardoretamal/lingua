@@ -16,6 +16,16 @@
 #       desde el hito anterior de esa unidad y desde el primero. El tramo mas largo de cada unidad (con al
 #       menos dos hitos) se marca 'MAYOR ESPERA'. Ordena por hora (tolera hitos desordenados), ignora las
 #       lineas mal formadas (las cuenta) y tolera el archivo vacio.
+#   hitos.sh etapas <corrida>
+#       Tabla de las ETAPAS ESTANDAR de una corrida, en este orden: lanzamiento, lider_listo,
+#       cierre_listo, verificador_listo, push, pr_abierto. Por unidad (prefijo antes de ':') muestra
+#       los minutos de cada etapa, medidos desde su hito hasta el siguiente hito ESTANDAR de la misma
+#       unidad (si la etapa no se marco, o es la ultima de la unidad, muestra '-'); la fila TOTAL suma
+#       cada columna. Ademas imprime las tres transiciones mas lentas entre etapas consecutivas y el
+#       tiempo de pared (primer a ultimo hito de la corrida). Si una etapa se marca dos veces en una
+#       unidad vale la primera. Los hitos que no son de una etapa estandar no entran en la tabla.
+#       Misma regla que `resumen` para leer el log: ordena por hora, ignora lineas mal formadas, y el
+#       log se busca en $HITOS_DIR/hitos-<corrida>.log.
 #   hitos.sh borrar <corrida>
 #       Borra solo el archivo de esa corrida (ruta exacta). Si no existe, no hace nada (codigo 0).
 #   hitos.sh listar
@@ -27,7 +37,7 @@
 # AAAA-MM-DDTHH:MM:SSZ) reemplaza a `date -u` en `marcar`.
 #
 # Salida: una linea final `RESULTADO: <estado>`. Codigos: 0 todo bien, 2 hay algo que el orquestador debe
-# resolver (corrida inexistente en resumen, fallos del selftest), 4 error de uso.
+# resolver (corrida inexistente en resumen/etapas, fallos del selftest), 4 error de uso.
 
 set -u
 # Locale fija: los rangos [A-Za-z] de las validaciones y el orden de sort no deben depender del entorno.
@@ -45,7 +55,7 @@ fin() { # fin <codigo> <estado>
 }
 
 uso() {
-  echo "uso: hitos.sh marcar <corrida> <evento> [detalle...] | resumen <corrida> | borrar <corrida> | listar | --selftest" >&2
+  echo "uso: hitos.sh marcar <corrida> <evento> [detalle...] | resumen <corrida> | etapas <corrida> | borrar <corrida> | listar | --selftest" >&2
   fin 4 error_de_uso
 }
 
@@ -275,6 +285,130 @@ cmd_listar() {
   fi
   [ "$total" -gt 0 ] || echo "(no hay corridas con hitos en $DIR)"
   fin 0 "ok_${total}_corridas"
+}
+
+cmd_etapas() {
+  [ "$#" -eq 1 ] || uso
+  validar_corrida "$1"
+  requiere_dir
+  requiere awk sort grep
+  local f
+  f="$(archivo_de "$1")"
+  if [ ! -f "$f" ]; then
+    echo "no existe el archivo de hitos de la corrida '$1' ($f)"
+    fin 2 corrida_inexistente
+  fi
+  if [ ! -r "$f" ]; then
+    echo "no puedo leer el archivo de hitos ($f)"
+    fin 2 archivo_ilegible
+  fi
+  local salida
+  salida="$(set -o pipefail; sort -s -t'|' -k1,1 "$f" | awk -v corrida="$1" '
+function epoch(y, m, d, H, M, S,   era, yoe, doy, doe, dias) {
+  if (m <= 2) y -= 1
+  era = int(y / 400)
+  yoe = y - era * 400
+  doy = int((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1
+  doe = yoe * 365 + int(yoe / 4) - int(yoe / 100) + doy
+  dias = era * 146097 + doe - 719468
+  return dias * 86400 + H * 3600 + M * 60 + S
+}
+function minf(s) { return sprintf("%.1f", s / 60) }
+BEGIN {
+  n_et = 6
+  et[1] = "lanzamiento"; et[2] = "lider_listo"; et[3] = "cierre_listo"
+  et[4] = "verificador_listo"; et[5] = "push"; et[6] = "pr_abierto"
+  for (i = 1; i <= n_et; i++) { idx[et[i]] = i; ancho[i] = length(et[i]) + 2 }
+  if (ancho[5] < 7) ancho[5] = 7
+  if (ancho[6] < 12) ancho[6] = 12
+}
+{
+  sub(/\r$/, "")
+  if ($0 !~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z\|[^|]+\|/) { malas++; next }
+  iso = substr($0, 1, 20)
+  resto = substr($0, 22)
+  p = index(resto, "|")
+  ev = substr(resto, 1, p - 1)
+  y = substr(iso, 1, 4) + 0; mo = substr(iso, 6, 2) + 0; d = substr(iso, 9, 2) + 0
+  H = substr(iso, 12, 2) + 0; M = substr(iso, 15, 2) + 0; S = substr(iso, 18, 2) + 0
+  dm = (mo == 2) ? ((y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)) ? 29 : 28) : ((mo == 4 || mo == 6 || mo == 9 || mo == 11) ? 30 : 31)
+  if (y < 1970 || mo < 1 || mo > 12 || d < 1 || d > dm || H > 23 || M > 59 || S > 60) { malas++; next }
+  t = epoch(y, mo, d, H, M, S)
+  c = index(ev, ":")
+  if (c > 0) { u = substr(ev, 1, c - 1); h = substr(ev, c + 1) } else { u = "(general)"; h = ev }
+  if (!(u in conocida)) { conocida[u] = 1; orden[++nuni] = u; nev[u] = 0 }
+  if ((h in idx) && !((u, idx[h]) in visto)) {
+    visto[u, idx[h]] = 1
+    k = ++nev[u]
+    est[u, k] = idx[h]
+    T_est[u, k] = t
+  }
+  total++
+  if (total == 1 || t < tmin) { tmin = t; imin = iso }
+  if (total == 1 || t > tmax) { tmax = t; imax = iso }
+}
+END {
+  if (total == 0) {
+    print "Sin hitos registrados."
+    if (malas > 0) print "Lineas mal formadas ignoradas: " malas
+    print "ESTADO etapas_vacio"
+    exit
+  }
+  print "Corrida: " corrida
+  linea = "Etapas estandar (en orden):"
+  for (i = 1; i <= n_et; i++) linea = linea (i == 1 ? " " : ", ") et[i]
+  print linea
+  print "Minutos por etapa: del hito de la etapa al siguiente hito estandar de la misma unidad."
+  print ""
+  wu = 12
+  for (k = 1; k <= nuni; k++) if (length(orden[k]) + 2 > wu) wu = length(orden[k]) + 2
+  printf "%-*s", wu, "Unidad"
+  for (i = 1; i <= n_et; i++) printf "%*s", ancho[i], et[i]
+  printf "\n"
+  for (k = 1; k <= nuni; k++) {
+    u = orden[k]
+    for (i = 1; i <= n_et; i++) V[u, i] = -1
+    for (j = 1; j < nev[u]; j++) V[u, est[u, j]] = T_est[u, j + 1] - T_est[u, j]
+    printf "%-*s", wu, u
+    for (i = 1; i <= n_et; i++) printf "%*s", ancho[i], (V[u, i] >= 0 ? minf(V[u, i]) : "-")
+    printf "\n"
+  }
+  printf "%-*s", wu, "TOTAL"
+  for (i = 1; i <= n_et; i++) {
+    suma = 0; hay = 0
+    for (k = 1; k <= nuni; k++) if (V[orden[k], i] >= 0) { suma += V[orden[k], i]; hay = 1 }
+    printf "%*s", ancho[i], (hay ? minf(suma) : "-")
+  }
+  printf "\n\n"
+  m = 0
+  for (k = 1; k <= nuni; k++) {
+    u = orden[k]
+    for (j = 1; j < nev[u]; j++) {
+      m++
+      tr_dur[m] = T_est[u, j + 1] - T_est[u, j]
+      tr_u[m] = u; tr_a[m] = est[u, j]; tr_b[m] = est[u, j + 1]
+    }
+  }
+  print "Transiciones mas lentas:"
+  if (m == 0) print "  (no hay transiciones entre etapas)"
+  for (r = 1; r <= 3 && r <= m; r++) {
+    mejor = -1
+    for (q = 1; q <= m; q++) if (!usado[q] && (mejor == -1 || tr_dur[q] > tr_dur[mejor])) mejor = q
+    if (mejor == -1) break
+    usado[mejor] = 1
+    printf "  %d) %s: %s -> %s  %s min\n", r, tr_u[mejor], et[tr_a[mejor]], et[tr_b[mejor]], minf(tr_dur[mejor])
+  }
+  print ""
+  print "Pared: " minf(tmax - tmin) " min de " imin " a " imax
+}')" || {
+    echo "error: fallo al leer u ordenar los hitos (awk o sort)" >&2
+    fin 2 etapas_fallidas
+  }
+  printf '%s\n' "$salida" | grep -v '^ESTADO '
+  if printf '%s\n' "$salida" | grep -q '^ESTADO etapas_vacio'; then
+    fin 0 sin_hitos
+  fi
+  fin 0 etapas_ok
 }
 
 # ---------------------------------------------------------------------------------------------------------
@@ -537,6 +671,7 @@ shift
 case "$comando" in
   marcar) cmd_marcar "$@" ;;
   resumen) cmd_resumen "$@" ;;
+  etapas) cmd_etapas "$@" ;;
   borrar) cmd_borrar "$@" ;;
   listar) cmd_listar "$@" ;;
   --selftest) cmd_selftest ;;

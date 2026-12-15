@@ -57,7 +57,6 @@ El inventario completo, con dependencias, variables y ramas, está en [`docs/age
 - [`DESIGN.md`](DESIGN.md): sistema de diseño, obligatorio antes de tocar UI.
 - [`docs/agentes/`](docs/agentes): reglas de frontend, backend, seguridad, logs, Git, esperas, verificación y lanzamiento.
 - [`docs/producto/`](docs/producto): estado, roadmap, contenido, plataforma y base de datos.
-- [`BITACORA.md`](BITACORA.md): registro de trabajo por issue.
 
 ## Requisitos
 

@@ -11,7 +11,7 @@
 - Toda credencial vive en variables de entorno. `.env` no se versiona.
 - `NEXT_PUBLIC_` solo para valores realmente públicos.
 - Prohibido escribir URLs sensibles, tokens, llaves privadas o endpoints internos en el código fuente.
-- Prohibido volcar valores de variables de entorno en el body de un PR, en un issue, en un comentario o en la bitácora. Se nombran, no se copian.
+- Prohibido volcar valores de variables de entorno en el body de un PR, en un issue o en un comentario. Se nombran, no se copian.
 - Los valores de producción viven solo en el panel de Vercel y los entrega la persona responsable.
 - `.env.example` lleva nombres y descripciones, nunca valores.
 

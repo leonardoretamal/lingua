@@ -17,8 +17,13 @@
 # Existing files in the worktree are kept unless --force is given. Only files
 # that git itself reports as ignored (untracked) are considered, so tracked files
 # and *.example templates are never touched.
+# After copying, if the worktree has lefthook.yml, it generates lefthook-local.yml with
+# gen-lefthook-lock.py (next to this script): heavy hooks still run, they only take a flock turn.
+# A failure there is a warning, never an abort.
 
 set -euo pipefail
+
+AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 SRC="${1:?usage: $0 <main-checkout> <worktree> [--force]}"
 DST="${2:?usage: $0 <main-checkout> <worktree> [--force]}"
@@ -60,6 +65,17 @@ done < <(git -C "$SRC" ls-files -z --others --ignored --exclude-standard -- \
   '.infisical.json' 'CLAUDE.local.md' 'skills-lock.json' \
   '.claude/settings.local.json' \
   'infrastructure/nats/keys/dev/*')
+
+# Order the heavy lefthook commands (typecheck/lint/test/build/tsc/vue-tsc) across worktrees with
+# flock: the hook still runs, it only waits its turn (see gen-lefthook-lock.py). A failure here is
+# a warning, never a reason to leave the worktree half-prepared.
+if [ -f "$DST/lefthook.yml" ] && [ -f "$AQUI/gen-lefthook-lock.py" ]; then
+  if salida_lock="$(python3 -I "$AQUI/gen-lefthook-lock.py" "$DST" 2>&1)"; then
+    printf '%s\n' "$salida_lock"
+  else
+    echo "AVISO lefthook-lock: no pude generar lefthook-local.yml ($salida_lock)" >&2
+  fi
+fi
 
 echo "summary: copied=$copied kept=$kept failed=$failed (contents were not read or printed)"
 [ "$failed" -eq 0 ]

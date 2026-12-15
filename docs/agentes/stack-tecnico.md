@@ -187,7 +187,6 @@ lingua/
 ├── .github/                    Plantillas de PR e issues
 ├── .husky/                     Ganchos pre-commit y pre-push
 ├── AGENTS.md                   Índice maestro
-├── BITACORA.md                 Bitácora del trabajo
 ├── DESIGN.md                   Fuente de verdad visual
 └── turbo.json
 ```

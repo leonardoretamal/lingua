@@ -9,8 +9,8 @@
 #
 # Tracked files are listed with `git ls-files` (so node_modules, build output and vendored trees
 # are never walked). A few well-known files that repos often keep out of git (the index document
-# leonardo-flow.md, .infisical.json) are added when present. Only CONTENT hashes are used and file
-# contents are never printed. The index document and the repo's mandatory docs are STILL read in
+# AGENTS.md, the legacy leonardo-flow.md, .infisical.json) are added when present. Only CONTENT
+# hashes are used and file contents are never printed. The index document and the repo's mandatory docs are STILL read in
 # full on every run: the cache never replaces reading.
 #
 # Output: one line per file ("<sha256-16> <path>") and a last line "HUELLA <sha256> (<n> archivos)".
@@ -42,7 +42,7 @@ if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     'Procfile' 'Makefile' 'justfile' 'nx.json' 'turbo.json')
 fi
 # Commonly untracked but decisive.
-for f in leonardo-flow.md .infisical.json; do add "$f"; done
+for f in AGENTS.md leonardo-flow.md .infisical.json; do add "$f"; done
 for f in "$@"; do add "$f"; done
 
 [ "${#files[@]}" -gt 0 ] || { echo "error: no discovery files found in $REPO" >&2; exit 1; }

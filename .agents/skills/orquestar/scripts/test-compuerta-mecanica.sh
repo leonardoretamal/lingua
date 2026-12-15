@@ -40,7 +40,7 @@ nuevo() {
   git init -q -b main . >/dev/null 2>&1
   mkdir -p src docs
   printf 'uno\ndos\n' > src/a.txt
-  printf '# Bitacora\n' > docs/bitacora.md
+  printf '# Notas\n' > docs/notas.md
   git add -A && git commit -q -m "chore: base"
   git switch -q -c feat
 }
@@ -79,17 +79,14 @@ printf 'src/a.txt\nsrc/nuevo.txt\n' > "$RAIZ/lista1.txt"
 mkdir -p "$RAIZ/textos1"
 printf '## Resumen\nCambio sencillo.\n' > "$RAIZ/textos1/pr-body.md"
 printf 'feat: cambio sencillo (Issue #7)\n' > "$RAIZ/textos1/pr-title.txt"
-printf 'Cierra el hallazgo.\n' >> docs/bitacora.md
-printf '## #7: titulo\n- Fecha: 2026-10-08\n- Resuelto por: alguien\n- PR: #9\n- Que pedia: algo\n- Que se hizo: otra cosa\n' >> docs/bitacora.md
-git add docs/bitacora.md && git commit -q -m "docs: bitacora"
-printf 'docs/bitacora.md\nsrc/a.txt\nsrc/nuevo.txt\n' > "$RAIZ/lista1.txt"
-correr --checkout "$R" --base main --lista "$RAIZ/lista1.txt" --textos "$RAIZ/textos1" --issues 7 \
-  --bitacora docs/bitacora.md --builds "dist build"
+printf 'Cierra el hallazgo.\n' >> docs/notas.md
+git add docs/notas.md && git commit -q -m "docs: notas"
+printf 'docs/notas.md\nsrc/a.txt\nsrc/nuevo.txt\n' > "$RAIZ/lista1.txt"
+correr --checkout "$R" --base main --lista "$RAIZ/lista1.txt" --textos "$RAIZ/textos1" --builds "dist build"
 codigo "todo limpio sale 0" 0
 tiene "todo limpio: RESULTADO: COMPUERTA_OK" '^RESULTADO: COMPUERTA_OK$'
 tiene "todo limpio: resumen sin fallas" '^FALLAS=0 AVISOS=0$'
 tiene "lista igual pasa (con commits ya hechos y archivo nuevo)" '^PASA lista:'
-tiene "bitacora completa pasa" '^PASA bitacora:'
 tiene "sin remoto usa la base local" '== base: main '
 ESTADO_ANTES="$(git status --porcelain; git rev-parse HEAD)"
 correr --checkout "$R" --base main --lista "$RAIZ/lista1.txt" --textos "$RAIZ/textos1"
@@ -101,7 +98,7 @@ printf 'src/a.txt\nsrc/otro.txt\n' > "$RAIZ/lista2.txt"
 correr --checkout "$R" --base main --lista "$RAIZ/lista2.txt"
 codigo "lista distinta sale 2" 2
 tiene "lista distinta: FALLA lista" '^FALLA lista:'
-tiene "lista distinta: reporta faltantes" 'faltantes en la lista \(2\): docs/bitacora.md, src/nuevo.txt'
+tiene "lista distinta: reporta faltantes" 'faltantes en la lista \(2\): docs/notas.md, src/nuevo.txt'
 tiene "lista distinta: reporta sobrantes" 'sobrantes en la lista \(1\): src/otro.txt'
 tiene "lista distinta: RESULTADO: COMPUERTA_FALLA" '^RESULTADO: COMPUERTA_FALLA$'
 
@@ -168,6 +165,34 @@ correr --checkout "$R" --base main --textos "$RAIZ/textos6"
 codigo "variable en el body del PR sale 2" 2
 tiene "variables en textos: FALLA con archivo:linea" '^FALLA variables: .*NUEVA_LLAVE_X en pr-body.md:2'
 
+# ---------- 6b. fuga al visitante ----------
+nuevo
+mkdir -p i18n/locales/en server/routes
+printf '{\n  "body": "Set SOULTECH_DEFAULT_TENANT in config/tenants and restart the server."\n}\n' > i18n/locales/en/errors.json
+printf 'throw createError({\n  statusCode: 502,\n  statusMessage:\n    "X_ENGINE_URL is not set",\n});\n' > server/routes/a.ts
+git add -A && git commit -q -m "feat: fuga"
+correr --checkout "$R" --base main
+codigo "fuga al visitante sale 2" 2
+tiene "fuga: FALLA en el texto de interfaz" '^FALLA fuga_visitante: 2 lineas .*i18n/locales/en/errors.json:2 \(texto de interfaz\)'
+tiene "fuga: FALLA en el mensaje de error de dos lineas" 'server/routes/a.ts:3 \(mensaje de error\)'
+correr --checkout "$R" --base main --permitir-fuga 'SOULTECH_DEFAULT_TENANT|X_ENGINE_URL'
+no_tiene "permitir-fuga ignora las lineas que calzan" '^FALLA fuga_visitante'
+nuevo
+mkdir -p i18n/locales/en server/routes tests
+printf '{\n  "body": "We could not load this page. Try again in a moment."\n}\n' > i18n/locales/en/errors.json
+printf 'throw createError({ statusCode: 502, statusMessage: "Bad Gateway" });\n' > server/routes/a.ts
+printf 'expect(msg).toContain("SOULTECH_FASTIFY_URL");\nstatusMessage: "SOULTECH_X is not set"\n' > tests/a.spec.ts
+git add -A && git commit -q -m "feat: sin fuga"
+correr --checkout "$R" --base main
+tiene "mensajes genericos y pruebas ignoradas: PASA" '^PASA fuga_visitante'
+nuevo
+mkdir -p server/routes
+printf 'throw createError({ statusCode: 502, statusMessage: `fastify unreachable at ${target}` });\n' > server/routes/a.ts
+git add -A && git commit -q -m "feat: interpolacion"
+correr --checkout "$R" --base main
+codigo "interpolacion en statusMessage es AVISO (sale 0)" 0
+tiene "interpolacion: AVISO fuga_visitante" '^AVISO fuga_visitante: 1 lineas .*server/routes/a.ts:1 \(mensaje de error\)'
+
 # ---------- 7. build ----------
 nuevo
 mkdir -p dist && printf 'x\n' > dist/app.js
@@ -196,23 +221,7 @@ correr --checkout "$R" --base main --textos "$RAIZ/textos8"
 codigo "texto que menciona Claude sale 2" 2
 tiene "marcas_ia: FALLA en textos con archivo:linea" 'Claude en textos/pr-body.md:1'
 
-# ---------- 9. bitacora ----------
-nuevo
-commit_cambio
-correr --checkout "$R" --base main --issues 7,8 --bitacora docs/bitacora.md
-codigo "bitacora sin entrada sale 2" 2
-tiene "bitacora sin entrada: FALLA con los issues" '^FALLA bitacora: sin entrada agregada en docs/bitacora.md para: #7, #8'
-printf '## #7: titulo\n- Fecha: hoy\n- Que pedia: algo\n' >> docs/bitacora.md
-git add -A && git commit -q -m "docs: bitacora parcial"
-correr --checkout "$R" --base main --issues 7 --bitacora docs/bitacora.md
-codigo "bitacora incompleta es solo AVISO (sale 0)" 0
-tiene "bitacora incompleta: AVISO con lo que falta" '^AVISO bitacora: .*#7 sin Resuelto por/PR/Que se hizo'
-printf '## #77: otro\n- Fecha: x\n' >> docs/bitacora.md
-git add -A && git commit -q -m "docs: otro"
-correr --checkout "$R" --base main --issues 7,8 --bitacora docs/bitacora.md
-tiene "bitacora: #7 no se confunde con #77" 'para: #8$'
-
-# ---------- 10. marcadores ----------
+# ---------- 9. marcadores ----------
 nuevo
 commit_cambio
 mkdir -p "$RAIZ/textos10"
@@ -226,7 +235,7 @@ correr --checkout "$R" --base main --textos "$RAIZ/textos10"
 codigo "<!-- en pr-body.md sale 2" 2
 tiene "marcadores: FALLA por comentario de guia" '^FALLA marcadores: .*<!-- en pr-body.md:1'
 
-# ---------- 11. conflictos ----------
+# ---------- 10. conflictos ----------
 nuevo
 printf 'uno\n<<<<<<< HEAD\ndos\n=======\ndos b\n>>>>>>> otra\n' > src/a.txt
 git add -A && git commit -q -m "feat: conflicto"
@@ -234,7 +243,7 @@ correr --checkout "$R" --base main
 codigo "marcadores de conflicto sale 2" 2
 tiene "conflictos: FALLA con archivo:linea" '^FALLA conflictos: .*src/a.txt:2'
 
-# ---------- 12. nuevos commits en la base ----------
+# ---------- 11. nuevos commits en la base ----------
 nuevo
 commit_cambio
 git switch -q main && printf 'base avanza\n' > otra.txt && git add -A && git commit -q -m "chore: base avanza" && git switch -q feat
@@ -244,7 +253,7 @@ codigo "base con commits nuevos es solo AVISO (sale 0)" 0
 tiene "nuevos_commits_en_base: AVISO con conteo" '^AVISO nuevos_commits_en_base: main tiene 1 commits'
 tiene "lista usa el merge-base, no cuenta lo que avanzo la base" '^PASA lista:'
 
-# ---------- 13. con remoto: usa origin/<base> ----------
+# ---------- 12. con remoto: usa origin/<base> ----------
 N=$((N + 1))
 git init -q --bare -b main "$RAIZ/remoto.git" >/dev/null 2>&1
 git clone -q "$RAIZ/remoto.git" "$RAIZ/clon" >/dev/null 2>&1
@@ -258,7 +267,7 @@ correr --checkout "$RAIZ/clon" --base main --lista "$RAIZ/lista13.txt"
 codigo "repo con remoto sale 0" 0
 tiene "con remoto usa origin/main" '== base: origin/main '
 
-# ---------- 14. choques con gh falso (sin red) ----------
+# ---------- 13. choques con gh falso (sin red) ----------
 nuevo
 commit_cambio
 BIN="$RAIZ/bin"
@@ -291,7 +300,7 @@ tiene "choques: AVISO cuando gh falla" '^AVISO choques: no se pudo consultar gh'
 SALIDA="$(PATH="$BIN:$PATH" bash "$SCRIPT" --checkout "$R" --base main --repo org/proyecto --sin-gh 2>&1)"; CODIGO=$?
 tiene "--sin-gh omite la comprobacion" '^OMITE choques: --sin-gh'
 
-# ---------- 15. casos adversariales ----------
+# ---------- 14. casos adversariales ----------
 # valores vacios y base que parece opcion: error de uso, nunca una comprobacion saltada en silencio
 nuevo
 commit_cambio
@@ -301,8 +310,6 @@ correr --checkout "$R" --base main --textos ""
 codigo "--textos vacio es error de uso" 4
 correr --checkout "$R" --base --output=/tmp/no-debe-existir
 codigo "--base que empieza con - es error de uso" 4
-correr --checkout "$R" --base main --issues "x"
-codigo "--issues no numerico es error de uso" 4
 # sabes con acento es voseo (FALLA), tambien con la tilde descompuesta
 nuevo
 printf 'uno\ndos\nSab\xc3\xa9s que s\xc3\xad\n' > src/a.txt
@@ -338,11 +345,6 @@ tiene "textos/ del repo no es pisada por --textos" 'textos/pr-body.md:1 \(U\+00A
 mkdir -p "$RAIZ/textos_vacia"
 correr --checkout "$R" --base main --textos "$RAIZ/textos_vacia"
 tiene "--textos sin archivos legibles da AVISO" '^AVISO textos: la carpeta --textos no tiene'
-# --issues separado por espacios
-nuevo
-commit_cambio
-correr --checkout "$R" --base main --issues "7 8" --bitacora docs/bitacora.md
-tiene "--issues acepta espacios como separador" 'para: #7, #8$'
 # lineas de contexto por diff.interHunkContext no desplazan los numeros de linea
 nuevo
 printf 'l1\nl2\nl3\nl4\nl5\nl6\nl7\nl8\n' > src/ctx.txt && git add -A && git commit -q -m "feat: ctx"

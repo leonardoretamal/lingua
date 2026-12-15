@@ -16,7 +16,7 @@ Consecuencia práctica:
 
 ## Documentación
 
-Toda la documentación (`.md`, guías, bitácora, informes) va en español neutro latinoamericano.
+Toda la documentación (`.md`, guías, informes) va en español neutro latinoamericano.
 
 ## Comentarios
 

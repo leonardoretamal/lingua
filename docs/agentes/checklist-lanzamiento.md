@@ -105,5 +105,4 @@ Excluidos por decisión R10 del 01/11/2026, ratificada el 15/12/2026; hay issue 
 
 - [ ] Revisar los logs de Vercel y Sentry durante la primera hora.
 - [ ] Borrar los datos de prueba.
-- [ ] Anotar el despliegue en `BITACORA.md`.
 - [ ] Compartir el enlace y pedir feedback.

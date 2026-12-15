@@ -80,7 +80,7 @@ check "dos issues: ultima linea es RESULTADO: PROMPT_LISTO" test "$(tail -n 1 "$
 check "dos issues: el archivo de salida existe" test -s "$OUT"
 check "dos issues: permisos 600" test "$(stat -c %a "$OUT")" = "600"
 check "dos issues: no quedan campos {{...}} de la plantilla (salvo las llaves literales del issue)" \
-  test "$(grep -c -E '\{\{(nombre_lider|repo|ruta_checkout|rama|rama_base|n_issue|issue_verbatim|reglas_descubiertas|perfil|respuestas_previas|herramienta_navegador|doc_indice|prefijo_secretos|puertos_y_servicios|otros_lideres)\}\}' "$OUT")" -eq 0
+  test "$(grep -c -E '\{\{(nombre_lider|repo|ruta_checkout|rama|rama_base|n_issue|issue_verbatim|reglas_descubiertas|perfil|respuestas_previas|herramienta_navegador|doc_indice|prefijo_secretos|puertos_y_servicios|otros_lideres|tramo|cola)\}\}' "$OUT")" -eq 0
 check "dos issues: las llaves literales del cuerpo del issue se conservan" tiene "$OUT" "{{llaves}}"
 check "dos issues: el issue 4 aparece con su titulo" tiene "$OUT" "Titulo: Primer issue de ejemplo"
 check "dos issues: el issue 30 aparece con su titulo" tiene "$OUT" "Titulo: Segundo issue de ejemplo"
@@ -108,8 +108,8 @@ check "dos issues: el prompt no incluye el preambulo de la plantilla" no_tiene "
 check "dos issues: la rama base se sustituyo" tiene "$OUT" "origin/develop"
 check "dos issues: sale el aviso o ok de rama coincidente" tiene "$T/stdout.txt" "OK: el checkout esta en la rama feat-ejemplo"
 check "dos issues: imprime la linea ENVOLTURA:" tiene "$T/stdout.txt" "ENVOLTURA:"
-check "dos issues: la envoltura menciona team-lead, sonnet y la ruta" \
-  bash -c "grep -A1 -x 'ENVOLTURA:' '$T/stdout.txt' | tail -n 1 | grep -q 'team-lead' && grep -A1 -x 'ENVOLTURA:' '$T/stdout.txt' | tail -n 1 | grep -q 'sonnet' && grep -A1 -x 'ENVOLTURA:' '$T/stdout.txt' | tail -n 1 | grep -qF '$OUT'"
+check "dos issues: la envoltura menciona el rol de lider, MODELO_TICKET y la ruta" \
+  bash -c "grep -A1 -x 'ENVOLTURA:' '$T/stdout.txt' | tail -n 1 | grep -q 'lider de ticket' && grep -A1 -x 'ENVOLTURA:' '$T/stdout.txt' | tail -n 1 | grep -q 'MODELO_TICKET' && grep -A1 -x 'ENVOLTURA:' '$T/stdout.txt' | tail -n 1 | grep -qF '$OUT'"
 check "dos issues: imprime lineas, tamano e issues" \
   bash -c "grep -q '^Lineas del prompt: ' '$T/stdout.txt' && grep -q '^Tamano: .* KB' '$T/stdout.txt' && grep -q '^Issues: 2' '$T/stdout.txt'"
 
@@ -124,6 +124,67 @@ check "un issue: el comando gh issue view lleva el numero" tiene "$T/prompt1.md"
 cp "$T/exp/issue-30.json" "$T/exp/issue-35.json"; cp "$T/exp/timeline-30.json" "$T/exp/timeline-35.json"
 armar "$T/prompt3.md" 4,30,35 --expediente-dir "$T/exp" --sin-gh > "$T/stdout3.txt" 2>&1
 check "tres issues: n_issue con formato '#4, #30 y #35'" tiene "$T/prompt3.md" "#4, #30 y #35"
+
+# ---------- etiquetas de fin de turno y bloques condicionales de la plantilla nueva ----------
+check "etiquetas: nombra las seis etiquetas de fin de turno" \
+  bash -c "for e in PR_ABIERTO LISTO_PARA_PR TRAMO_LISTO ESCALACION BLOQUEO BLOQUEO_DELEGACION; do grep -qF \"\$e\" '$OUT' || exit 1; done"
+check "etiquetas: trae LISTO_PARA_PR y la compuerta mecanica" \
+  bash -c "grep -qF 'LISTO_PARA_PR' '$OUT' && grep -qF 'compuerta-mecanica.sh' '$OUT'"
+check "modelo viejo: sin senales GO_* ni turnos de navegador" \
+  bash -c "! grep -qE 'GO_(PR|INFRA|PLAYWRIGHT)|NAVEGADOR_(PEDIDO|LIBRE)' '$OUT'"
+check "condicionales: no queda ninguna marca <!-- SI/NO --> en el prompt final" \
+  bash -c "! grep -qE '<!-- /?(SI|NO):' '$OUT'"
+check "por defecto: el lider abre el navegador con candado y no es el modo probador" \
+  bash -c "grep -qF 'navegador.lock' '$OUT' && grep -qF 'tú, con el candado del navegador' '$OUT' && ! grep -qF 'NO abras el navegador visible' '$OUT'"
+check "por defecto: el bloque de grupo y el de ayudantes estan presentes" \
+  bash -c "grep -qF 'son un grupo: UNA rama' '$OUT' && grep -qF 'Ayudantes en paralelo (regla H)' '$OUT'"
+check "por defecto: no aparece el bloque de tramo ni el traspaso" \
+  bash -c "! grep -qF 'Tramo de la unidad' '$OUT' && ! grep -qF 'traspaso-<unidad>' '$OUT'"
+
+armar "$T/prompt-probador.md" 4 --expediente-dir "$T/exp" --sin-gh --sin-navegador-propio > "$T/stdout-probador.txt" 2>&1
+check "--sin-navegador-propio: codigo 0" test "$?" -eq 0
+check "--sin-navegador-propio: pide PARA_EL_PROBADOR y prohibe abrir el navegador" \
+  bash -c "grep -qF 'PARA_EL_PROBADOR' '$T/prompt-probador.md' && grep -qF 'NO abras el navegador visible' '$T/prompt-probador.md'"
+check "--sin-navegador-propio: no queda el bloque del navegador propio" \
+  bash -c "! grep -qF 'tú, con el candado del navegador' '$T/prompt-probador.md' && ! grep -qF 'navegador.lock' '$T/prompt-probador.md'"
+
+armar "$T/prompt-sin-ui.md" 4 --expediente-dir "$T/exp" --sin-gh --sin-interfaz > "$T/stdout-sin-ui.txt" 2>&1
+check "--sin-interfaz: codigo 0 y sin seccion de prueba visible" \
+  bash -c "test -s '$T/prompt-sin-ui.md' && ! grep -qE 'Prueba visible en la app|navegador.lock|NO abras el navegador visible' '$T/prompt-sin-ui.md'"
+check "--sin-interfaz: el resto del prompt sigue (expediente y cierre)" \
+  bash -c "grep -qF 'Titulo: Primer issue de ejemplo' '$T/prompt-sin-ui.md' && grep -qF 'Cierre de calidad' '$T/prompt-sin-ui.md'"
+
+armar "$T/prompt-sin-grupo.md" 4,30 --expediente-dir "$T/exp" --sin-gh --sin-grupo > "$T/stdout-sin-grupo.txt" 2>&1
+check "--sin-grupo: quita el texto de grupo y conserva el expediente" \
+  bash -c "! grep -qF 'son un grupo: UNA rama' '$T/prompt-sin-grupo.md' && grep -qF 'Titulo: Segundo issue de ejemplo' '$T/prompt-sin-grupo.md'"
+
+armar "$T/prompt-sin-ayudantes.md" 4 --expediente-dir "$T/exp" --sin-gh --sin-ayudantes > "$T/stdout-sin-ayudantes.txt" 2>&1
+check "--sin-ayudantes: quita la regla H y conserva la implementacion" \
+  bash -c "! grep -qF 'Ayudantes en paralelo (regla H)' '$T/prompt-sin-ayudantes.md' && grep -qF 'Implementa el ticket COMPLETO' '$T/prompt-sin-ayudantes.md'"
+
+armar "$T/prompt-tramo.md" 4,30 --expediente-dir "$T/exp" --sin-gh \
+  --tramo "issues #4 y #30, tramo 1 de 2, traspaso-u1-1.md" > "$T/stdout-tramo.txt" 2>&1
+check "--tramo: codigo 0" test "$?" -eq 0
+check "--tramo: el bloque lleva el texto literal y pide el traspaso siguiente" \
+  bash -c "grep -qF 'Tramo de la unidad: issues #4 y #30, tramo 1 de 2, traspaso-u1-1.md' '$T/prompt-tramo.md' && grep -qF 'escribe el traspaso del siguiente' '$T/prompt-tramo.md'"
+check "--tramo: no queda ningun {{tramo}} sin sustituir" \
+  no_tiene "$T/prompt-tramo.md" "{{tramo}}"
+check "--tramo ninguno: el bloque no aparece" no_tiene "$T/prompt1.md" "Tramo de la unidad"
+
+armar "$T/prompt-cola.md" 4,30 --expediente-dir "$T/exp" --sin-gh \
+  --cola "2 tarjetas; corrida bb-demo; #4 rama feat-a orden 1 unidad U1; #30 rama feat-b orden 2 unidad U2 depende de #4" > "$T/stdout-cola.txt" 2>&1
+check "--cola: codigo 0" test "$?" -eq 0
+check "--cola: el bloque lleva el texto literal y las reglas de la cola" \
+  bash -c "grep -qF 'Cola de tarjetas de la unidad: 2 tarjetas; corrida bb-demo; #4 rama feat-a' '$T/prompt-cola.md' && grep -qF 'PROPIA rama y su PROPIO PR' '$T/prompt-cola.md' && grep -qF 'ESCALACION > BLOQUEO > BLOQUEO_DELEGACION' '$T/prompt-cola.md'"
+check "--cola con interfaz (default): commit local sin push, rama nueva con fetch y sin pasos de QA/Review" \
+  bash -c "grep -qF 'git fetch origin && git switch -c <rama> origin/develop' '$T/prompt-cola.md' && ! grep -qF 'tablero-estado.sh <corrida> <unidad-de-la-tarjeta> QA' '$T/prompt-cola.md'"
+check "--cola: no queda ningun {{cola}} ni otro {{campo}} sin sustituir" \
+  bash -c "! grep -qE '\{\{(cola|tramo|rama_base|n_issue)\}\}' '$T/prompt-cola.md'"
+armar "$T/prompt-cola-sin-ui.md" 4,30 --expediente-dir "$T/exp" --sin-gh --sin-interfaz --cola "2 tarjetas; corrida bb-demo" > "$T/stdout-cola-sin-ui.txt" 2>&1
+check "--cola con --sin-interfaz: empuja, abre su PR y reporta QA y Review por tarjeta" \
+  bash -c "grep -qF 'tablero-estado.sh <corrida> <unidad-de-la-tarjeta> QA' '$T/prompt-cola-sin-ui.md' && ! grep -qF 'git switch -c <rama> origin/' '$T/prompt-cola-sin-ui.md' && ! grep -qE '\{\{cola\}\}' '$T/prompt-cola-sin-ui.md'"
+check "--cola ninguno: el bloque no aparece" no_tiene "$T/prompt1.md" "Cola de tarjetas de la unidad"
+check "--cola ninguno: tampoco las reglas de cola" no_tiene "$T/prompt1.md" "PROPIA rama y su PROPIO PR"
 
 # ---------- rama distinta: solo AVISO ----------
 python3 -I "$SCRIPT" --nombre t-1 --repo acme/widgets --checkout "$T/repo-otra-rama" --rama feat-ejemplo --base develop \
@@ -262,6 +323,29 @@ PATH="$T/bin-sin-gh" "$(command -v python3)" -I "$SCRIPT" --nombre t-1 --repo ac
   --issues 5 --perfil "$T/perfil.md" --reglas "$T/reglas.md" --respuestas "$T/respuestas.md" --doc-indice /x.md --navegador n \
   --prefijo-secretos ninguno --puertos p --otros ninguno --salida "$T/no-debe16.md" > "$T/stdout-g4.txt" 2>&1
 check "gh no instalado y sin --sin-gh: mensaje claro" tiene "$T/stdout-g4.txt" "gh no esta instalado"
+
+# ---------- bloques SOLO-ORQUESTADOR ----------
+mkdir -p "$T/solo-orq"
+cat > "$T/solo-orq/perfil.md" <<'EOF'
+## Seccion del lider
+REGLA-DEL-LIDER-ANTES
+<!-- SOLO-ORQUESTADOR -->
+## Credenciales
+SECRETO-SOLO-ORQUESTADOR
+<!-- /SOLO-ORQUESTADOR -->
+REGLA-DEL-LIDER-ENTRE
+<!-- SOLO-ORQUESTADOR -->
+OTRO-BLOQUE-SOLO-ORQUESTADOR
+<!-- /SOLO-ORQUESTADOR -->
+REGLA-DEL-LIDER-DESPUES
+EOF
+"$(command -v python3)" -I "$SCRIPT" --nombre t-1 --repo acme/widgets --checkout "$T/repo" --rama feat-ejemplo --base develop \
+  --issues 4 --perfil "$T/solo-orq/perfil.md" --reglas "$T/reglas.md" --respuestas "$T/respuestas.md" --doc-indice /x.md --navegador n \
+  --prefijo-secretos ninguno --puertos p --otros ninguno --expediente-dir "$T/exp" --sin-gh --salida "$T/solo-orq/prompt.md" > "$T/solo-orq/stdout.txt" 2>&1
+check "SOLO-ORQUESTADOR: los bloques no viajan al prompt del lider" \
+  bash -c "! grep -q 'SOLO-ORQUESTADOR' '$T/solo-orq/prompt.md' && ! grep -q 'SECRETO-SOLO' '$T/solo-orq/prompt.md' && ! grep -q 'OTRO-BLOQUE' '$T/solo-orq/prompt.md'"
+check "SOLO-ORQUESTADOR: lo que queda entre y alrededor de los bloques se conserva" \
+  bash -c "grep -q 'REGLA-DEL-LIDER-ANTES' '$T/solo-orq/prompt.md' && grep -q 'REGLA-DEL-LIDER-ENTRE' '$T/solo-orq/prompt.md' && grep -q 'REGLA-DEL-LIDER-DESPUES' '$T/solo-orq/prompt.md'"
 
 # ---------- sin tocar los repos ----------
 check "el repo temporal sigue sin cambios (sin archivos nuevos)" test -z "$(git -C "$T/repo" status --porcelain)"

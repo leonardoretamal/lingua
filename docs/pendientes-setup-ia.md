@@ -10,7 +10,6 @@ Este archivo es el **archivo de faltantes** del repositorio. Su ciclo de vida:
 2. No crea ni modifica nada de esa lista por su cuenta.
 3. La persona revisa, decide qué se agrega y lo marca.
 4. Al autorizarlo, el agente lo implementa y marca la casilla con la fecha.
-5. Es complementario a `BITACORA.md`: la bitácora registra lo hecho, este archivo registra lo que falta.
 
 La trazabilidad completa de la guía, punto por punto, está en `docs/agentes/trazabilidad-guia-setup.md`.
 
@@ -47,7 +46,6 @@ Secciones en orden:
 - **D4. Arquitectura.** Se respeta el App Router con API Routes. Arquitectura Hexagonal no aplica y está justificado en `stack-tecnico.md`.
 - **D5. Subagentes de cierre.** Solo `security-auditor` para cambios de autenticación, datos personales o endpoints. El `i18n-checker` no aplica mientras no haya i18n. Las skills de antislop son obligatorias en todo cambio de interfaz.
 - **D6. Archivos de entorno.** Un `.env.example` en la raíz y uno por paquete que consume variables: `apps/web/.env.example` y `packages/db/.env.example`.
-- **Bitácora.** Se renombró a `BITACORA.md` y se completaron sus campos mínimos.
 - **`DESIGN.md`.** Se queda en la raíz como fuente de verdad visual.
 - **CI.** Se eliminó el workflow de GitHub Actions por la regla de costos en proyectos personales privados. Quedan los ganchos locales.
 - **Logger.** Se instaló Pino y se conectó a `apps/web/lib/registro.ts`, con log de inicio y fin en `withErrorHandler`.
@@ -71,7 +69,7 @@ Secciones en orden:
 - **2FA, spam en formularios y exportación de cuenta.** Solo documentados: regla escrita, funcionalidad pendiente.
 - **Rendimiento.** Se implementó la medición local con `pnpm perf` (`lighthouse` y bundle gzip); sin CI.
 - **Auditoría continua de accesibilidad y backups.** Descartados por ahora por decisión de la persona responsable.
-- **Documentación.** Se actualizaron reglas, stack técnico, recomendaciones, checklist y esta bitácora de faltantes.
+- **Documentación.** Se actualizaron reglas, stack técnico, recomendaciones, checklist y este archivo de faltantes.
 
 ---
 
@@ -106,9 +104,6 @@ Que pide: registrar el stack real antes de escribir reglas, con recomendación p
 - [x] Agregar `.github/ISSUE_TEMPLATE/task.yml`.
 - [x] Agregar la sección `Cobertura de tests` a la plantilla de PR.
 - [x] Separar `Variables de entorno` de `Notas de despliegue` en la plantilla de PR.
-- [x] Completar `BITACORA.md` con los campos mínimos y una entrada nueva.
-- [x] Renombrar `bitacora.md` a `BITACORA.md`.
-- [x] Registrar en `AGENTS.md` que la bitácora es obligatoria y dónde vive.
 
 ## Fase 3. `AGENTS.md` como índice (Sección 2)
 
@@ -191,7 +186,6 @@ Pendiente o no aplicable:
 ## Fase 7. Cierre de tarea y validación al cierre (Secciones 8 y 11)
 
 - [x] Ampliar `docs/agentes/reglas-reporte.md` con cobertura, issues, migraciones y resumen no técnico.
-- [x] Escribir la regla de bitácora.
 - [x] Escribir la regla de pruebas de infraestructura antes de cerrar.
 - [x] Escribir la regla de capturas.
 - [x] Escribir la regla de lectura completa del contexto de un issue.
@@ -248,7 +242,7 @@ Excluido por decisión de la persona responsable:
 - [x] Documentar: exclusiones y pendientes en `docs/agentes/checklist-lanzamiento.md` secciones Base de datos, Producto, Legal y privacidad, Rendimiento, Accesibilidad continua y SEO y metadata.
 - [x] Implementar: ganchos condicionales en `.husky/pre-commit` y `.husky/pre-push`; verificado con `sh -n .husky/pre-commit .husky/pre-push` (OK) y prueba en repos temporales con pnpm simulado: docs solo formato, código typecheck/lint/test/build, `.sh` shellcheck y `.env.example` rechaza secreto real.
 - [x] Implementar: medición de rendimiento con `apps/web/scripts/medir-rendimiento.mjs`, scripts `pnpm perf`, `pnpm perf:bundle` y `pnpm perf:lighthouse`, y dependencia `lighthouse`. Resultado: `pnpm perf:bundle` pasa con 343.5 KiB contra 350 KiB; `pnpm perf:lighthouse` en `pnpm dev` da performance 40, LCP 12785 ms y CLS 0.120, no cumple y queda pendiente medir sobre build de producción y optimizar. `pnpm typecheck`, `pnpm lint` y `pnpm test` pasan.
-- [x] Implementar: renombrar `design.md` a `DESIGN.md` actualizando AGENTS.md, README.md, `.github/ISSUE_TEMPLATE/task.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `DESIGN.md`, `BITACORA.md`, `docs/duolingo-benchmark.md`, `docs/agentes/reglas-frontend.md`, `docs/agentes/reglas-ui.md`, `docs/agentes/stack-tecnico.md`, `docs/agentes/trazabilidad-guia-setup.md` y `docs/pendientes-setup-ia.md`; verificado con `git grep "design.md"` (solo quedan las menciones del cambio en este archivo y una ruta de otro repo en `.agents/skills/orquestar/profiles/buybolivia.md`).
+- [x] Implementar: renombrar `design.md` a `DESIGN.md` actualizando AGENTS.md, README.md, `.github/ISSUE_TEMPLATE/task.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `DESIGN.md`, `docs/duolingo-benchmark.md`, `docs/agentes/reglas-frontend.md`, `docs/agentes/reglas-ui.md`, `docs/agentes/stack-tecnico.md`, `docs/agentes/trazabilidad-guia-setup.md` y `docs/pendientes-setup-ia.md`; verificado con `git grep "design.md"` (solo quedan las menciones del cambio en este archivo y una ruta de otro repo en `.agents/skills/orquestar/profiles/buybolivia.md`).
 - [x] Implementar: eliminar `apps/web/e2e`, `apps/web/playwright.config.ts`, scripts `test:e2e*` y dependencia `@playwright/test`; actualizar `README.md`, `docs/agentes/stack-tecnico.md`, `docs/agentes/reglas-verificacion.md`, `docs/agentes/reglas-git.md`, `docs/agentes/reglas-esperas.md`, `docs/agentes/recomendaciones-stack.md` y `.gitignore`; verificado con `git status` y `pnpm test`.
 - [x] Implementar: crear issues #70, #71 y #72 con `gh issue create` y el template del repo.
 - [x] Implementar: actualizar `docs/agentes/trazabilidad-guia-setup.md` con la matriz de la guía de 1733 líneas; cobertura 241 filas agrupadas y 969 puntos literales en rangos.

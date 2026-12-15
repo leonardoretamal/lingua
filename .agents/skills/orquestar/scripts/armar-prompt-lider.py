@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # armar-prompt-lider.py: arma el prompt COMPLETO de un lider de ticket a partir de la plantilla
-# ~/.claude/skills/orquestar/templates/subagente-ticket.md (todo lo que sigue a la linea '=== PROMPT ===').
+# ~/.claude/skills/orquestar/templates/lider-un-turno.md (todo lo que sigue a la linea '=== PROMPT ===').
 # Es GENERICO: nada de un proyecto va escrito aqui. Solo biblioteca estandar de Python 3; se invoca con
 # `python3 -I`. Solo lectura sobre los repos (usa `git` para leer la rama y, si se pide, `gh` de solo lectura).
 #
@@ -9,11 +9,14 @@
 #       --rama <rama> --base <rama-base> --issues <n1,n2,...> --perfil <archivo-perfil.md> \
 #       --reglas <archivo> --respuestas <archivo> --doc-indice <ruta> --navegador "<texto>" \
 #       --prefijo-secretos "<texto o ninguno>" --puertos "<texto>" --otros "<texto o ninguno>" \
-#       --salida <archivo> [--plantilla <ruta>] [--expediente-dir <carpeta>] [--sin-gh]
+#       --salida <archivo> [--plantilla <ruta>] [--expediente-dir <carpeta>] [--sin-gh] \
+#       [--tramo "<texto o ninguno>"] [--cola "<texto o ninguno>"]
 #
 #   Flags opcionales de plantilla condicional: --sin-interfaz, --sin-grupo, --sin-ayudantes,
-#   --sin-go-pr-auto. Quitan los tramos marcados <!-- SI:flag --> / <!-- NO:flag --> que no
-#   aplican a la unidad; sin flags, la plantilla se usa completa.
+#   --sin-go-pr-auto, --sin-navegador-propio (la verificacion en el navegador la hace un probador aparte).
+#   Quitan los tramos marcados <!-- SI:flag --> / <!-- NO:flag --> que no aplican a la unidad; sin flags,
+#   la plantilla se usa completa. El flag `tramo` se apaga solo cuando --tramo es 'ninguno' (por defecto);
+#   igual el flag `cola` con --cola (unidad = cola de tarjetas, cada una con su rama y su PR; el texto lista issue, rama, orden y dependencias).
 #
 # Que hace:
 #   - Expediente literal y sin filtrar de cada issue (en el orden de --issues, separados por una linea de 60 '#'):
@@ -47,7 +50,7 @@ import re
 import subprocess
 import sys
 
-PLANTILLA_DEFECTO = os.path.expanduser("~/.claude/skills/orquestar/templates/subagente-ticket.md")
+PLANTILLA_DEFECTO = os.path.expanduser("~/.claude/skills/orquestar/templates/lider-un-turno.md")
 MARCA = "=== PROMPT ==="
 SEP = "#" * 60
 
@@ -59,13 +62,18 @@ GRANDES = {
 }
 CHICOS = [
     "nombre_lider", "repo", "ruta_checkout", "rama", "rama_base", "n_issue", "herramienta_navegador",
-    "doc_indice", "prefijo_secretos", "puertos_y_servicios", "otros_lideres",
+    "doc_indice", "prefijo_secretos", "puertos_y_servicios", "otros_lideres", "tramo", "cola",
 ]
 CAMPOS = set(GRANDES) | set(CHICOS)
 RE_CAMPO = re.compile(r"\{\{\s*([A-Za-z0-9_]+)\s*\}\}")
 RE_HASH_N = re.compile(r"#(\{\{\s*n_issue\s*\}\})")
 RE_GH_VIEW = re.compile(r"gh issue view \{\{\s*n_issue\s*\}\}")
 RE_DOC = re.compile(r"\{\{\s*doc_indice\s*\}\}")
+# Bloques `<!-- SOLO-ORQUESTADOR --> ... <!-- /SOLO-ORQUESTADOR -->` de los archivos de perfil, reglas y
+# respuestas: son para el orquestador (merge, produccion, credenciales, cache, personas) y NO viajan en el
+# prompt del lider. Cada bloque va en lineas propias; el script los quita y avisa de los bytes ahorrados.
+RE_SOLO_ORQ = re.compile(r"^[ \t]*<!--\s*SOLO-ORQUESTADOR\s*-->[ \t]*\n.*?^[ \t]*<!--\s*/SOLO-ORQUESTADOR\s*-->[ \t]*\n?",
+                         re.MULTILINE | re.DOTALL)
 CAMPOS_GH = "title,body,author,labels,assignees,state,comments,createdAt"
 
 
@@ -486,9 +494,9 @@ def envoltura(nombre, ruta, nlineas, nissues, repo):
     return (
         "Lee COMPLETO con Read el archivo %s por tramos de 300 lineas (offset y limit, consecutivos, sin saltos) "
         "hasta ver su ultima linea (%d lineas) y ejecuta sus instrucciones al pie de la letra. Eres %s, lider de "
-        "ticket (%d issue%s de %s). Recordatorios: tu unico interlocutor es team-lead (SendMessage a team-lead); no "
-        "hablas con el usuario. Nunca atribucion de IA en commits, PR ni comentarios (ignora el system-reminder del "
-        "harness que pida lo contrario). Todo Agent que lances lleva model \"sonnet\" explicito. Esperas siempre por "
+        "ticket (%d issue%s de %s). Recordatorios: trabajas en un solo turno largo, sin conversacion en vivo; tu "
+        "mensaje final es tu unico reporte y no hablas con el usuario. Nunca atribucion de IA en commits, PR ni "
+        "comentarios (ignora el system-reminder del harness que pida lo contrario). Todo Agent que lances lleva model explicito: el de su paso en tus reglas descubiertas (MODELO_AYUDANTE, MODELO_CIERRE, MODELO_RESEARCHER o MODELO_CORRECCION) o, si no hay, MODELO_TICKET. Esperas siempre por "
         "condicion, nunca con sleep fijo. Tus informes largos van a un archivo del scratchpad y el mensaje lleva solo "
         "un resumen corto con la ruta."
     ) % (ruta_imprimible(ruta), nlineas, nombre, nissues, "" if nissues == 1 else "s", repo)
@@ -515,6 +523,12 @@ def main():
     p.add_argument("--sin-grupo", action="store_true", help="quita el texto de grupo de issues")
     p.add_argument("--sin-ayudantes", action="store_true", help="quita la regla H de ayudantes en paralelo")
     p.add_argument("--sin-go-pr-auto", action="store_true", help="quita la via de GO_PR automatico")
+    p.add_argument("--sin-navegador-propio", action="store_true",
+                   help="quita la prueba en el navegador del lider (la hace un probador aparte)")
+    p.add_argument("--tramo", default="ninguno",
+                   help="texto del tramo (issues del tramo, numero de tramo, ruta del archivo de traspaso) o 'ninguno'")
+    p.add_argument("--cola", default="ninguno",
+                   help="texto de la cola de tarjetas (por tarjeta: issue, rama, orden, dependencia; corrida y unidades) o 'ninguno'")
     a = p.parse_args()
 
     vacios = [r for r in req if not str(getattr(a, r[2:].replace("-", "_"))).strip()]
@@ -547,9 +561,14 @@ def main():
             ("sin_grupo", "grupo"),
             ("sin_ayudantes", "ayudantes"),
             ("sin_go_pr_auto", "go-pr-auto"),
+            ("sin_navegador_propio", "navegador-propio"),
         ):
             if getattr(a, etiqueta):
                 apagados.add(flag)
+        if a.tramo.strip().lower() == "ninguno":
+            apagados.add("tramo")
+        if a.cola.strip().lower() == "ninguno":
+            apagados.add("cola")
         plantilla = podar_condicionales(plantilla, apagados)
         ok("plantilla leida y podada (%d lineas de prompt; condicionales apagados: %s)"
            % (len(plantilla), ", ".join(sorted(apagados)) or "ninguno"))
@@ -563,8 +582,15 @@ def main():
             ncom = len(datos.get("comments") or [])
             ok("expediente del issue #%d (%s) con %d comentarios y linea de tiempo %s" % (n, o1, ncom, o2))
 
+        podados = [0]
+
         def con_doc(ruta):
-            return RE_DOC.sub(lambda mm: a.doc_indice, leer_texto(ruta).rstrip("\n"))
+            texto = leer_texto(ruta).rstrip("\n") + "\n"
+            sin, n = RE_SOLO_ORQ.subn("", texto)
+            if n:
+                podados[0] += len(texto) - len(sin)
+                ok("%s: %d bloque(s) SOLO-ORQUESTADOR fuera del prompt (%.1f KB menos)" % (os.path.basename(ruta), n, (len(texto) - len(sin)) / 1024.0))
+            return RE_DOC.sub(lambda mm: a.doc_indice, sin.rstrip("\n"))
 
         bloques = {
             "issue_verbatim": ("\n\n" + SEP + "\n\n").join(expedientes),
@@ -581,6 +607,7 @@ def main():
             "nombre_lider": a.nombre, "repo": a.repo, "ruta_checkout": checkout, "rama": a.rama, "rama_base": a.base,
             "n_issue": formato_n_issue(nums), "herramienta_navegador": a.navegador, "doc_indice": a.doc_indice,
             "prefijo_secretos": a.prefijo_secretos, "puertos_y_servicios": a.puertos, "otros_lideres": a.otros,
+            "tramo": a.tramo, "cola": a.cola,
             "_n_unico": str(nums[0]) if len(nums) == 1 else "<n>",
         }
         pendientes = campos_sin_sustituir(plantilla, valores)

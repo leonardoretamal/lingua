@@ -6,7 +6,6 @@
 - Un merge local, con o sin conflictos, no genera una corrida nueva.
 - Si después del cierre se agrega código nuevo, esa tarea nueva ejecuta su propia validación.
 - Antes de ejecutar se comprueba si ya se corrió para esa tarea.
-- **Se registra en la bitácora qué subagentes corrieron, con qué resultado y en qué momento.**
 
 ## Qué se ejecuta
 

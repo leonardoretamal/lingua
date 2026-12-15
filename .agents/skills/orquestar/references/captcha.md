@@ -1,89 +1,32 @@
 # Captcha y pasos que solo el usuario puede hacer
 
-Regla del usuario (reforzada el 24-sep-2026): cuando un líder se encuentra
-con un captcha (Maildrop u otro), el usuario debe enterarse al instante para
-resolverlo él en la ventana del navegador.
+Cuando quien prueba se encuentra un captcha (Maildrop, Yopmail u otro; mail.tm no lo pide), el usuario debe enterarse al instante para resolverlo él en la ventana del navegador.
 
-## El líder
+## Quien prueba (el líder o el probador)
 
-Se detiene en el acto, no reintenta, no toca esa pestaña, no lo rodea (otro
-buzón, Admin API, otra vía) ni lo resuelve él. Termina su turno con
-`ESCALACION` en ese mismo momento: nada de seguir con otra cosa y avisar
-después. La `ESCALACION` indica la página que muestra el captcha (URL o buzón
-de Maildrop exacto), el paso del flujo en que estaba y qué hará cuando esté
-resuelto. Sigue solo cuando el orquestador manda «captcha resuelto» (plantilla
-del líder, sección 6, párrafo «Captcha (Maildrop, Yopmail u otro)»).
+Se detiene en el acto: no reintenta, no toca esa pestaña, no lo rodea (otro buzón, Admin API, otra vía) ni lo resuelve.
+
+- **Líder:** termina su turno con `ESCALACION` en ese momento (nada de seguir con otra cosa y avisar después), indicando la página que muestra el captcha (URL o buzón de Maildrop exacto), el paso del flujo y qué hará cuando esté resuelto. La continuación la lanza el orquestador con la respuesta en `respuestas_previas`.
+- **Probador:** deja el navegador abierto en la página del captcha, NO libera el candado (el directorio sigue con su nombre en `owner`) y termina su informe con veredicto `DEFECTS` y el primer defecto marcado `BLOQUEO_CAPTCHA` (página, buzón, paso). Nada de cerrar la ventana ni de seguir con las demás páginas.
 
 ## El orquestador
 
-1. **Aviso automático al conceder `GO_PLAYWRIGHT`.** Arma un `Monitor`
-   (sin LLM, solo shell) sobre la carpeta de salida del navegador
-   (la de tu servidor, por ejemplo `~/.cache/playwright-mcp/`) que emita una línea cada
-   vez que un `page-*.yml` nuevo contenga "captcha", con el buzón de
-   Maildrop si aparece. Así te enteras aunque el líder no escale. Un
-   monitor dura como máximo 30 minutos: rearma mientras haya un turno de
-   navegador en curso y detenlo (`TaskStop`) cuando termine la prueba.
+1. **Aviso al recibir la `ESCALACION` o el informe del probador**, en el mismo turno: mensaje al usuario arriba de todo, «Hay un captcha en la ventana de Playwright, en el buzón `<buzón>@maildrop.cc`. Resuélvelo ahí y avísame» (suma `PushNotification` si está disponible), y nada de seguir con esa unidad.
+2. Abre «selector»: «¿Ya resolviste el captcha del buzón `<buzón>` (unidad `<n>`)?» con «Sí, ya lo resolví» y «Todavía no». No asumas que está resuelto.
+3. **«Sí, ya lo resolví»:** lanza la continuación de esa unidad (líder o probador, según quién se detuvo) con «captcha resuelto, sigue desde el correo real» en `respuestas_previas`, y borra el aviso. **«Todavía no»:** no insistas ni repitas el selector en bucle; esa unidad queda en pausa, atiende lo demás y vuelve a preguntar cuando el usuario escriba o no quede otro trabajo. Si tras el sí el captcha reaparece, es uno nuevo: repite el ciclo.
+4. Si otra unidad necesita el navegador y el captcha sigue sin resolverse, el usuario decide: se espera (el candado sigue tomado) o se cierra esa ventana con `browser_close` y el paso queda declarado como no verificado. Nunca se cierra a la fuerza ni se libera el candado por cuenta propia.
+5. Un candado de navegador de más de 25 min sin cambio en `owner` es `ESCALACION` (recurso colgado); al cerrar la corrida se borran los candados huérfanos.
 
-   Con un servidor de navegador por líder hay una carpeta de salida por
-   servidor (`~/.cache/playwright-mcp`, `-2`, `-3`, ...): el monitor las vigila
-   todas y la línea dice de cuál vino, para saber qué ventana y qué líder
-   tienen el captcha.
+**Aviso automático (opcional, no es señal de turno).** Mientras hay una sesión de navegador abierta se puede armar un `Monitor` sin LLM, solo shell, sobre la carpeta de salida del navegador (`~/.cache/playwright-mcp*/`) que emita una línea cada vez que un `page-*.yml` nuevo contenga "captcha", con el buzón si aparece; dura 30 minutos y se rearma mientras la sesión siga. Sirve para enterarse antes de que llegue la `ESCALACION`, no para conceder ni quitar turnos.
 
-   ```bash
-   seen=""
-   for f in $HOME/.cache/playwright-mcp*/page-*.yml; do [ -e "$f" ] && seen="$seen $f"; done
-   while true; do
-     for f in $(ls -t $HOME/.cache/playwright-mcp*/page-*.yml 2>/dev/null | head -8); do
-       case " $seen " in *" $f "*) continue;; esac; seen="$seen $f"
-       if grep -qi "captcha" "$f" 2>/dev/null; then
-         buzon=$(grep -o -m1 "[A-Za-z0-9._-]*@maildrop.cc" "$f")
-         echo "CAPTCHA detectado en $f ${buzon:+(buzon $buzon)}"
-       fi
-     done; sleep 2
-   done
-   ```
-
-2. **Cuando lo detectas (por el monitor o por la `ESCALACION`)**, en el
-   mismo turno:
-   - avísale al usuario en el chat, arriba de todo, qué resolver y dónde:
-     "Hay un captcha en la ventana de Playwright, en el buzón
-     `<buzón>@maildrop.cc`. Resuélvelo ahí y avísame". Suma
-     `PushNotification` si está disponible;
-   - mándale al líder que se detenga y no toque esa pestaña;
-   - abre un selector con `AskUserQuestion`: pregunta "¿Ya resolviste el
-     captcha del buzón `<buzón>` (líder `<nombre>`)?" con las opciones
-     "Sí, ya lo resolví" y "Todavía no". No sigas hasta que responda. No
-     asumas que ya está resuelto.
-3. **Con "Sí, ya lo resolví"**, manda al líder «captcha resuelto, sigue desde
-   el correo real» y apaga el aviso del monitor para ese captcha. Con
-   "Todavía no", no insistas ni repitas el selector en bucle: deja al líder
-   detenido, atiende lo demás de la corrida y vuelve a preguntar cuando el
-   usuario escriba o cuando no quede otro trabajo por hacer. Si tras "Sí" el
-   líder vuelve a ver el captcha, es uno nuevo: repite el ciclo.
-
-Lo mismo aplica a cualquier paso que solo el usuario puede hacer (login
-interactivo, verificación por SMS, aprobación en otra cuenta): aviso arriba de
-todo y selector de confirmación antes de reanudar.
+Lo mismo aplica a cualquier paso que solo el usuario puede hacer (login interactivo, SMS, aprobación en otra cuenta): aviso arriba de todo y selector de confirmación antes de lanzar la continuación.
 
 ## Modo autónomo (solo si el usuario lo pidió explícito)
 
-Si el usuario dijo "toma tú todas las decisiones por <motivo>", NO se abre el
-selector: el orquestador decide solo y lo registra en el informe final
-(`references/modo-autonomo.md`). El líder igual se detiene en el acto y
-escala; lo que cambia es quién responde. Orden de decisiones del orquestador:
+Con "toma tú todas las decisiones por <motivo>" NO se abre el selector: el orquestador decide y lo registra en el informe final (`references/modo-autonomo.md`). Quien prueba igual se detiene y lo declara. Orden de decisiones:
 
-1. Si el repo tiene un buzón de prueba propio sin captcha (Mailpit, consola,
-   sandbox), cambia el líder a ese camino y sigue.
-2. Si no, espera un momento razonable (un solo reintento manual de recarga
-   por el líder, nunca un bucle) por si el captcha era pasajero.
-3. Si persiste, esa verificación queda declarada como "no verificada por
-   captcha" en el informe (paso, buzón, líder y qué falta probar a mano) y el
-   líder continúa con todo lo que no dependa de ese correo. El ticket no se
-   bloquea por esto.
+1. Si el repo tiene un buzón de prueba propio sin captcha (Mailpit, consola, sandbox), cambia la unidad a ese camino y sigue.
+2. Si no, un solo reintento manual de recarga (nunca un bucle) por si el captcha era pasajero.
+3. Si persiste, esa verificación queda declarada como "no verificada por captcha" en el informe (paso, buzón, unidad y qué falta probar a mano) y la unidad continúa con lo que no dependa de ese correo. El ticket no se bloquea por esto.
 
-Límite firme, también en modo autónomo: el captcha es un control de seguridad
-del sitio. Nadie (ni el líder ni el orquestador) lo resuelve con
-herramientas, servicios de terceros o scripts, ni lo esquiva con la API del
-proveedor de correo, otro buzón "para saltarlo" o cualquier otro atajo. Tomar
-la iniciativa significa elegir el camino legítimo alternativo o dejarlo
-declarado como pendiente, no vencer el captcha.
+Límite firme, también en modo autónomo: el captcha es un control de seguridad del sitio. Nadie (ni líder, ni probador, ni orquestador) lo resuelve con herramientas, servicios de terceros o scripts, ni lo esquiva con la API del proveedor de correo, otro buzón "para saltarlo" o cualquier atajo. Iniciativa significa elegir el camino legítimo alternativo o dejarlo declarado como pendiente.

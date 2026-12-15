@@ -42,12 +42,6 @@ Todo trabajo termina con un reporte estructurado, en español neutro y sin emoji
 - Se borran al cierre para no acumular peso en el disco ni en el repositorio.
 - Se reporta qué se borró y qué se conservó.
 
-## Bitácora
-
-- Toda tarea que resuelve un issue deja su entrada en `BITACORA.md` (ver `reglas-conducta.md` y el propio archivo).
-- La entrada lleva número de issue, título, qué pedía, qué se hizo, fecha y autor.
-- El agente documenta y deja el resumen con el enlace al PR o al commit; no cierra el issue.
-
 ## Contexto completo
 
 - Antes de proponer cambios se lee el contexto completo del issue: cuerpo, todos los comentarios, issues y PRs referenciados y lo que estos a su vez citen.

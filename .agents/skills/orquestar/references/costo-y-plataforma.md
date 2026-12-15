@@ -1,74 +1,66 @@
-# Costo y plataforma (Claude Code y opencode + DeepSeek)
+# Costo y plataforma (opencode, omp y cualquier otro TUI)
 
-Regla del usuario (24-sep-2026): el consumo de su cuota manda. Modelo barato
-para TODO, y el modelo pesado solo si es muy crítico o extremadamente
-necesario, con aprobación previa. Esfuerzo `high`, nunca `max` cuando se usa
-DeepSeek en opencode.
+El costo manda y hoy hay un solo modelo: **DeepSeek V4.1 Flash 1017** de `opencode-go`. Claude está deshabilitado desde el 2026-11-28 (no hay suscripción) y ningún modelo de Anthropic se usa en ningún rol ni repo. Este archivo cubre solo lo propio de cada plataforma; peldaños y sintaxis de `model`: `references/modelo-por-familia.md`.
 
 ## 1. Regla común
 
-- **Modelo barato por defecto** en el orquestador y en todo subagente.
-- **Modelo pesado** solo si es muy crítico o extremadamente necesario (una
-  decisión cuyo error sea irreversible o costoso de verdad), y siempre con
-  aprobación previa del usuario, diciendo cuánto más cuesta. "El ticket toca
-  seguridad o pagos" no basta por sí solo.
-- Ningún subagente sube de modelo por su cuenta: termina con `ESCALACION` y
-  espera.
-
-| Plataforma | Barato (por defecto) | Pesado (solo crítico, con aprobación) |
-|---|---|---|
-| Claude Code | Sonnet 5.5 (`model: "sonnet"` explícito en cada `Agent`; el parámetro solo acepta alias, no IDs completos) | Opus 5.5 (2x), Fable 5.1 (5x) |
-| opencode | DeepSeek V4.1 Flash | DeepSeek V4 Pro |
+- `model` explícito en TODA llamada, siempre `opencode-go/deepseek-v4.1-flash` con `low` o `high`.
+- Nunca la variante `max`; `medium` y `xhigh` no existen para este modelo.
+- Un modelo más caro (`deepseek-v4-pro` u otro) solo si el usuario lo pide expresamente en esa corrida, diciendo cuánto más cuesta. «El ticket toca seguridad o pagos» no basta.
+- Ningún subagente sube de modelo ni variante por su cuenta: termina con `ESCALACION` y espera; decide el orquestador.
+- Plataforma que no puede lanzar DeepSeek (Claude Code): se declara el bloqueo y se ofrece opencode u omp; nunca se sustituye en silencio.
 
 ## 2. Detectar la plataforma
 
-- **Claude Code:** tienes las herramientas `Agent`, `SendMessage` y
-  `AskUserQuestion`.
-- **opencode:** no las tienes con esos nombres; tu herramienta para lanzar
-  subagentes es Task. Si dudas de dónde estás, pregunta al usuario.
+Por las herramientas que tienes, nunca por suposición:
+- **Claude Code:** tienes `Agent`, «selector» y el tablero `TaskCreate`/`TaskUpdate`.
+- **opencode:** lanzas subagentes con `subagent` o Task.
+- **omp:** tienes `task` (con `tasks[]`), `ask`, `todo`, `wait` y lees ajustes con `cfg://` (sección 6).
+- **Otro TUI o CLI:** sección 7. Si dudas de dónde estás, pregunta al usuario.
 
 ## 3. Claude Code
 
-- El encabezado de la skill pide Sonnet con esfuerzo `high`, pero solo dura
-  el turno actual. Mira qué modelo eres: si eres Opus o Fable, dilo en una
-  línea (cuesta 2x o 5x en su cuota) y pregunta con `AskUserQuestion` si
-  cambia a Sonnet con `/model` o continúa igual.
-- Nunca omitas `model` en una llamada a `Agent`: hereda el de la sesión.
+No se usa para corridas: sin suscripción y con `model` limitado a alias de Anthropic, no puede lanzar DeepSeek. Si el usuario lo abre igual, dilo en una línea y ofrece correr desde opencode u omp; no cambies el modelo por tu cuenta.
 
-## 4. opencode + DeepSeek
+## 4. opencode (DeepSeek u otra familia)
 
-- **Esfuerzo: `high`, nunca `max`.** `max` consume mucho de la cuota del
-  usuario. Se elige en el picker de variante de opencode; la skill no puede
-  fijarlo, así que al arrancar recuérdaselo al usuario en una línea. El
-  campo `effort` del encabezado es de Claude Code y no aplica aquí.
-- **Modelo:** DeepSeek V4.1 Flash, elegido en el picker (no se pasa `-m`).
-  Verifica el ID real con `opencode models`; el 24-sep-2026 aparecen
-  `opencode/deepseek-v4.1-flash` y `opencode-go/deepseek-v4.1-flash`. El
-  `deepseek-v4-flash-vision-exp` es el modelo viejo. El pesado es
-  `deepseek-v4-pro`: solo crítico y con aprobación.
-- **Arranque (BuyBolivia; otro repo usa su propio lanzador):** `cd ~/dev/buybolivia && bin/lupe-start opencode
-  --no-headroom --fresh --auto`.
-- **Subagentes (documentado por opencode):** un agente primario los lanza
-  con Task, pueden correr en paralelo, y sin modelo propio usan el del
-  primario. No fijes un modelo más caro en ninguno.
-- **Navegador en opencode:** un solo MCP `playwright`, ver `references/navegador.md`.
-- **Agentes de cierre:** el bridge NO importa `.claude/agents/*.md` como
-  subagentes. Para `security-auditor` (siempre) y, solo si el usuario los pidió, `reviewer` y `tester`, lanza un
-  subagente con Task, con la orden de leer con Read el `.md` real
-  (`.claude/agents/v3/security-auditor.md`, `.claude/agents/core/reviewer.md`,
-  `.claude/agents/core/tester.md`) y aplicarlo sobre el diff del ticket. La
-  compuerta de cierre y el `EVIDENCIA_CIERRE` se exigen igual.
-- **Preguntas:** no hay un selector confirmado. Plantea la duda en el chat con
-  opciones y tradeoffs, y espera la respuesta antes de seguir.
-- **Esfuerzo por agente:** opencode documenta `reasoningEffort` en la
-  configuración de un agente. Si el usuario define agentes propios, deben
-  llevar `high`. La skill no toca su configuración.
+- **Modelo y variante:** se verifican con `opencode models --standalone` (sin `--standalone` falla en esta máquina con `ServiceUnavailableError: Location plugins did not finish activating`); no se asume ninguno. DeepSeek V4.1 Flash expone `low`, `high` y `max` (no `medium`); `max` está prohibido. IDs reales: `opencode/deepseek-v4.1-flash` y `opencode-go/deepseek-v4.1-flash`; `deepseek-v4-flash-vision-exp` es el modelo viejo.
+- **Subagentes:** un agente primario los lanza con `subagent` o Task, en paralelo, y aceptan `model` con la forma `proveedor/modelo#variante`. Pásalo siempre explícito, con el peldaño del ticket.
+- **Arranque (BuyBolivia; otro repo usa su propio lanzador):** `cd ~/dev/buybolivia && bin/lupe-start opencode --no-headroom --fresh --auto`.
+- **Navegador:** un solo MCP `playwright`, ver `references/navegador.md`.
+- **Agentes de cierre:** el bridge NO importa `.claude/agents/*.md` como subagentes. Para `security-auditor` (siempre), `i18n-checker` (solo si el repo usa i18n y el diff toca i18n) y, solo si el usuario los pidió, `reviewer` y `tester`, lanza un subagente con Task con la orden de leer con Read el `.md` real (`.claude/agents/v3/security-auditor.md`, `~/.claude/agents/i18n-checker.md`, `.claude/agents/core/reviewer.md`, `.claude/agents/core/tester.md`) y aplicarlo sobre el diff del ticket. La compuerta de cierre y el `EVIDENCIA_CIERRE` se exigen igual.
+- **Preguntas:** `question` (selector nativo). Si no aparece, plantea la duda en el chat con opciones y tradeoffs y espera la respuesta.
 
-## 5. Sin verificar en opencode
+## 5. Continuidad de una unidad en opencode
 
-Continuar un subagente con contexto (equivalente a `SendMessage`), el
-comportamiento de los campos `model` y `effort` del encabezado de la skill,
-y el uso de los MCP de Ruflo desde opencode. Si algo de eso no funciona,
-detente y dilo con el error real; no improvises. Si no puedes continuar un
-subagente, lanza uno nuevo con el contexto mínimo (el estado vive en el
-expediente y en la rama) y avísalo.
+No hay conversación con un subagente: cada uno corre hasta terminar. Para seguir una unidad se lanza un líder de continuación sobre la misma rama, con el archivo de traspaso como entrada (`references/tramos-y-traspaso.md`); nunca se reanuda "por mensaje". Sin verificar en opencode: el efecto real de la variante en el consumo de tokens (con DeepSeek V4.1 Flash la medición es ruidosa) y el uso de los MCP de Ruflo. Si algo falla, detente y dilo con el error real; no improvises.
+
+## 6. omp
+
+- **Subagentes:** `task` con `tasks[]`; cada uno corre hasta terminar y devuelve UN resultado, sin conversación de ida y vuelta. Por eso el líder trabaja todo el flujo en un solo turno hasta `PR_ABIERTO` y lanza sus agentes de cierre con `task`. El tablero es `todo`; las preguntas, `ask`.
+- **Modelo por llamada:** depende del ajuste `task.perCallModel` (`cfg://task/perCallModel`: `off`, `eval`, `on`); léelo antes de lanzar. Con `on` pasa `model` como `proveedor/modelo[:nivel]` con el peldaño del ticket, solo con modelos aprobados (rol configurado, frontmatter del agente o modelo del padre); si se rechaza por modelo no aprobado, reintenta UNA vez con el modelo del padre y declara el cambio. Con `off`, omite `model` (se rechaza si lo pasas): el subagente hereda el del agente configurado; declara en el informe qué modelo real usó (sale del transcript del subagente). Detalle en `references/modelo-por-familia.md`. Cambiar el ajuste exige aprobación del usuario; nunca por tu cuenta.
+- Las skills viven en `~/.omp/agent/skills/` y los scripts se invocan por su ruta real (`~/.claude/skills/orquestar/scripts/`).
+
+## 7. Otro TUI o CLI no listado
+
+Regla portátil: (1) detecta qué herramienta lanza subagentes y si acepta parámetro de modelo; (2) si lo acepta, pásalo siempre explícito con el peldaño del ticket y la sintaxis documentada; si lo rechaza o no existe, omítelo y declara el modelo real que heredó; (3) usa la herramienta de preguntas nativa si existe, si no, plantea la duda en el chat con opciones; (4) sin tablero nativo, texto plano; (5) un subagente que no puede continuarse se relanza con el contexto mínimo (la rama y el traspaso). Todo lo demás (familia, peldaño, guardarraíles, compuerta) no cambia con la plataforma.
+
+## 8. Matriz de piezas por arnés
+
+| Pieza | omp | opencode TUI | Claude Code CLI |
+|---|---|---|---|
+| Agentes `orq-leader` y `orq-verifier` | copia generada por `~/.omp/bin/omp-global-sync.mjs` (no editar a mano) | fuente en `~/.config/opencode/agents/` | fuente en `~/.claude/agents/` |
+| Permiso del líder para lanzar su ronda | `spawns: "*"`; el parche vive en `~/.omp/bin/omp-global-sync.mjs` y lo escribe al copiar el agente | `permissions: - action: subagent, effect: allow` | herramienta de subagentes del líder |
+| Presupuesto de requests | `task.agentSoftRequestBudget` = `{"orq-leader": 1000}` | no existe | no existe |
+| Modelo explícito por llamada | `opencode-go/deepseek-v4.1-flash:low|:high` con `task.perCallModel` en `on` | `opencode-go/deepseek-v4.1-flash#low|#high` | no se usa |
+| Candado de hooks (`gen-lefthook-lock.py`) | sí | sí | sí |
+| Puerta de carga antes de cada lanzamiento (`puerta-carga.sh`) | sí | sí | sí |
+| Navegador visible (Playwright MCP) | uno compartido | uno compartido | uno compartido |
+
+Cambiar de arnés no cambia la skill: los agentes de `~/.config/opencode/agents/` y `~/.claude/agents/` son la fuente y el sync de omp regenera su copia; si editas una copia de omp a mano, el siguiente sync la pisa.
+
+## 9. La máquina
+
+Hechos reales de esta máquina: 6 núcleos, ~9 GB de RAM y 4 GB de swap, fijados en el `.wslconfig` del usuario (`[wsl2] memory=9GB, processors=6, swap=4GB`). **La skill NUNCA edita `.wslconfig`**: la Fase 0 mide RAM y swap reales y, si conviene subir memoria o swap, lo dice en una línea con el número sugerido.
+
+Los topes de paralelismo salen de esos valores, no de números fijos: `puerta-carga.sh` abre con `min(3, núcleos/2, RAM_GB/2.5)` líderes a la vez (mínimo 1) y exige 2,5 GB de MemAvailable, swap usada ≤ 50 % y carga ≤ 1,5 × núcleos; `pesado.sh` da `min(núcleos/2, RAM_GB/3)` turnos pesados, mínimo 1.

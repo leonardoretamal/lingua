@@ -132,7 +132,10 @@ export function clasificar(limpio) {
   const I = (re, nombre) => { for (const m of t.matchAll(re)) info.push(`${nombre}: ${resumen(m[0])}`); };
   B(/\bdrop (table|column|schema|database|extension|sequence|owned|role|user|group|publication|subscription|foreign (table|data wrapper)|materialized view|domain|aggregate|type)\b[^;]*/g, 'DROP de datos o de objeto compartido');
   B(/\bdrop\b[^;]*\bcascade\b/g, 'DROP ... CASCADE');
-  B(/\btruncate\b[^;]*/g, 'TRUNCATE');
+  // En una sentencia GRANT o REVOKE, `truncate` es el nombre de un privilegio, no un vaciado de tabla
+  // (regla de Leonardo, 11-nov-2026: el falso positivo dejaba sin aplicar migraciones de permisos en modo autónomo).
+  // Un TRUNCATE dentro de un bloque DO sigue bloqueando: la sentencia empieza por `do`, no por grant/revoke.
+  if (!/^(grant|revoke)\b/.test(t.trim())) B(/\btruncate\b[^;]*/g, 'TRUNCATE');
   B(/\bdelete from\b[^;]*/g, 'DELETE');
   B(/\bwhen matched then delete\b/g, 'MERGE ... DELETE');
   B(/\balter (role|user)\b[^;]*/g, 'ALTER ROLE');
@@ -545,6 +548,10 @@ async function autoprueba() {
   ok(A('alter table t alter column c type text using c::text;').bloqueantes.length >= 1, 'ALTER COLUMN TYPE');
   ok(A('delete from t where a = 1;').bloqueantes.length >= 1, 'DELETE');
   ok(A('truncate t;').bloqueantes.length >= 1, 'TRUNCATE');
+  ok(A('revoke insert, update, delete, truncate, references, trigger on public.t from anon, authenticated;').bloqueantes.length === 0, 'truncate como privilegio en REVOKE no bloquea');
+  ok(A('grant truncate on public.t to service_role;').bloqueantes.length === 0, 'truncate como privilegio en GRANT no bloquea');
+  ok(A('revoke truncate on public.t from anon; truncate public.t;').bloqueantes.length === 1, 'REVOKE no oculta un TRUNCATE real en otra sentencia');
+  ok(A("do $$ begin revoke truncate on public.t from anon; truncate public.t; end $$;").bloqueantes.length >= 1, 'TRUNCATE dentro de DO sigue bloqueando');
   ok(A('drop table t cascade;').bloqueantes.length >= 1, 'DROP TABLE CASCADE');
   ok(A('drop domain d;').bloqueantes.length >= 1, 'DROP DOMAIN');
   ok(A("do $$ begin execute format('alter table %s drop column %I', 't', 'c'); end $$;").bloqueantes.length >= 1, 'DROP COLUMN dentro de DO');

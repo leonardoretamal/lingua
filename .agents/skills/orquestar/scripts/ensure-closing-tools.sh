@@ -2,8 +2,10 @@
 # Comprueba, y si faltan instala, las herramientas de la compuerta de cierre de
 # /orquestar en el repo donde se orquesta:
 #   - skills  clean-user-facing-text y remove-ai-marks
-#   - agente security-auditor (el unico obligatorio desde el 27-oct-2026) y, solo si
-#     el usuario los pidio en la invocacion, reviewer y tester
+#   - agente security-auditor (el unico obligatorio desde el 27-oct-2026), agente
+#     i18n-checker (desde el 4-nov-2026; corre en la misma ronda solo si el repo usa
+#     i18n y la unidad toca i18n, pero siempre se deja instalado) y, solo si el
+#     usuario los pidio en la invocacion, reviewer y tester
 #   - servicio de remove-ai-marks (~/.local/share/watermarks-remover)
 #
 # Uso: ensure-closing-tools.sh [--check] [--project] [--no-service] [--reviewer] [--tester] [<checkout>]
@@ -19,7 +21,8 @@
 #   el checkout y sus carpetas padre (.claude/skills, .claude/agents), y el usuario
 #   (~/.claude, o $CLAUDE_CONFIG_DIR).
 # Orden de origen para INSTALAR lo que falta:
-#   1. copia curada dentro de esta skill (assets/herramientas-de-cierre)
+#   1. copia curada dentro de esta skill (assets/herramientas-de-cierre, y para
+#      i18n-checker tambien assets/agents)
 #   2. workspace buybolivia   (~/dev/buybolivia/.claude)
 #   3. workspace bridgelatam  (~/dev/bridge-latam-workspace/.claude)
 # Nunca pisa un archivo existente. Por defecto instala a nivel de usuario
@@ -30,13 +33,14 @@ set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUNDLE="$HERE/../assets/herramientas-de-cierre"
+AGENTS_ASSETS="$HERE/../assets/agents"
 CLAUDE_HOME="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 WM_DIR="${WATERMARKS_DIR:-$HOME/.local/share/watermarks-remover}"
 WM_REPO="${WATERMARKS_REPO:-https://github.com/guillaumemeyer/watermarks-remover.git}"
 WM_URL="${WATERMARKS_SERVICE_URL:-http://127.0.0.1:8765}"
 WORKSPACES=("$HOME/dev/buybolivia" "$HOME/dev/bridge-latam-workspace")
 SKILLS=(clean-user-facing-text remove-ai-marks)
-AGENTS=(security-auditor)
+AGENTS=(security-auditor i18n-checker)
 
 CHECK_ONLY=0
 TO_PROJECT=0
@@ -103,6 +107,7 @@ source_skill() { # $1 = nombre -> ruta de la carpeta de la skill
 source_agent() { # $1 = nombre -> ruta del .md
   local s f
   [ -f "$BUNDLE/agents/$1.md" ] && { printf '%s\n' "$BUNDLE/agents/$1.md"; return 0; }
+  [ -f "$AGENTS_ASSETS/$1.md" ] && { printf '%s\n' "$AGENTS_ASSETS/$1.md"; return 0; }
   for s in "${WORKSPACES[@]}"; do
     [ -d "$s/.claude/agents" ] || continue
     f="$(find "$s/.claude/agents" -maxdepth 3 -type f -name "$1.md" 2>/dev/null | head -n 1)"

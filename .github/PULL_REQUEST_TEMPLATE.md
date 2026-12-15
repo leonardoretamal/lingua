@@ -52,7 +52,6 @@
 - [ ] Sin secretos, tokens ni URLs privadas en el código. Las credenciales van por variables de entorno.
 - [ ] Sin datos simulados ni respuestas estáticas para evadir fallas de infraestructura.
 - [ ] Sin scope creep: no agregué funcionalidades, dependencias ni refactorizaciones fuera del alcance.
-- [ ] Documenté el trabajo en `BITACORA.md`.
 
 ## Evidencia (si toca UI)
 

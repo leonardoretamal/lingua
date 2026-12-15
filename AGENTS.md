@@ -70,7 +70,6 @@ El detalle, con dependencias, variables de entorno y ramas, está en `docs/agent
 | `docs/producto/contenido.md`              | Al crear o modificar lecciones y reglas gramaticales                     |
 | `docs/producto/plataforma.md`             | Al tocar IA, banderas o analítica                                        |
 | `docs/producto/base-de-datos.md`          | Al tocar esquema, migraciones o seeds                                    |
-| `BITACORA.md`                             | Al cerrar un issue                                                       |
 
 ## Reglas transversales
 
@@ -108,12 +107,6 @@ Resumen operativo. El texto completo está en los documentos enlazados.
 ## Reporte final
 
 Todo trabajo termina con un reporte estructurado: qué se hizo y por qué, archivos afectados, pruebas ejecutadas, cobertura de las líneas modificadas, pendientes, riesgos, issues, migraciones y un resumen no técnico. Detalle en `docs/agentes/reglas-reporte.md`.
-
-## Bitácora
-
-- Un solo archivo, `BITACORA.md`, en la raíz. No se fragmenta.
-- Una entrada por issue resuelto, al final del archivo, con número de issue, título, qué pedía, qué se hizo, fecha y autor.
-- No contiene reglas ni secretos. El agente documenta y deja el comentario resumen; no cierra el issue.
 
 ## Arquitectura
 
