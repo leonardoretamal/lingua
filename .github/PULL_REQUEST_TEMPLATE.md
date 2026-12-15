@@ -45,7 +45,7 @@
 ## Checklist
 
 - [ ] `pnpm typecheck`, `pnpm lint`, `pnpm test` y `pnpm format:check` pasan (el hook pre-push los corre antes de subir).
-- [ ] Si toca UI, leí `design.md`, apliqué las skills de antislop y usé solo tokens de shadcn y Tailwind (sin HEX ni colores arbitrarios).
+- [ ] Si toca UI, leí `DESIGN.md`, apliqué las skills de antislop y usé solo tokens de shadcn y Tailwind (sin HEX ni colores arbitrarios).
 - [ ] Si es una pantalla nueva, agregué su punto de entrada visible (navbar, botón o tarjeta) y la registré en "Rutas actuales" de `AGENTS.md`.
 - [ ] Si toca backend, validé la entrada con Zod en el punto de entrada y usé `withErrorHandler`.
 - [ ] Si agrega una variable, actualicé el `.env.example` del paquete que la consume.

@@ -14,13 +14,15 @@ pnpm lint
 pnpm test
 ```
 
-Y, si el cambio toca interfaz o el flujo lo amerita, `pnpm build`. El build solo si ningún gancho lo corre.
+Si el cambio toca interfaz o el flujo lo amerita, `pnpm build` solo cuando ningún gancho lo corre; el `pre-push` ya ejecuta build y test.
+
+Si el cambio toca rendimiento o interfaz, se ejecuta `pnpm perf` con la app corriendo en local (`pnpm dev`, nunca contra producción ni hosts remotos): mide el bundle inicial contra el presupuesto de 350 KiB gzip y Lighthouse performance con umbrales LCP 2500 ms, CLS 0.1, INP 200 ms cuando Lighthouse lo entrega y puntaje mínimo 90. Los comandos separados son `pnpm perf:bundle` y `pnpm perf:lighthouse`.
 
 ## Cobertura de tests
 
 - Al terminar cualquier tarea se mide la cobertura de lo tocado y se deja anotada en el reporte y en el body del PR.
 - Comando: `pnpm --filter @lingua/web test:cobertura` (c8 sobre la suite de verificación; reporta `lib/**/*.ts`).
-- Si la tarea tocó componentes, rutas de API o páginas, se dice: la cobertura de `lib` no incluye esas capas y su validación es la prueba en navegador o los E2E.
+- Si la tarea tocó componentes, rutas de API o páginas, se dice: la cobertura de `lib` no incluye esas capas y su validación es la prueba en navegador manual.
 - Un porcentaje bajo no bloquea la entrega, pero se explica qué no se pudo cubrir y por qué.
 
 ## Verificación manual con el MCP de Playwright
@@ -31,10 +33,9 @@ Al terminar cada tarea con interfaz:
 2. Abrir http://localhost:3000 con el MCP de Playwright (`browser_navigate`).
 3. Verificar la consola sin errores (`browser_console_messages`).
 4. Verificar la red sin respuestas 4xx o 5xx inesperadas (`browser_network_requests`).
-5. Correr los E2E de Playwright que existan y cubran el cambio.
-6. Si el cambio toca diseño visual, tomar capturas de escritorio y 390x600 con `browser_take_screenshot` (`scale: "css"` y ruta absoluta en `~/.cache/playwright-mcp`), abrirlas y revisarlas antes de adjuntarlas al reporte.
-7. Borrar las capturas y los `page-*.yml` y `console-*.log` de la sesión.
-8. Actualizar las casillas que correspondan.
+5. Si el cambio toca diseño visual, tomar capturas de escritorio y 390x600 con `browser_take_screenshot` (`scale: "css"` y ruta absoluta en `~/.cache/playwright-mcp`), abrirlas y revisarlas antes de adjuntarlas al reporte.
+6. Borrar las capturas y los `page-*.yml` y `console-*.log` de la sesión.
+7. Actualizar las casillas que correspondan.
 
 Una tarea sin verificación es una tarea no terminada.
 
@@ -44,13 +45,9 @@ Una tarea sin verificación es una tarea no terminada.
 - `browser_snapshot` y `browser_take_screenshot` se reservan para cambios de diseño o para adjuntar evidencia visual.
 - Se reutiliza el mismo usuario de prueba durante toda la sesión de trabajo, en lugar de registrarlo y borrarlo en cada verificación. Se borra una sola vez al cerrar.
 
-## E2E con Playwright
+## E2E retirados
 
-- Comando: `pnpm --filter @lingua/web test:e2e` (excluye los tests marcados `@ia`). Los que usan IA se corren aparte con `pnpm --filter @lingua/web test:e2e:ia`, y `test:e2e:ui` abre el modo interactivo.
-- Cadencia: a demanda, antes de un push importante o de desplegar. No se ejecutan en cada cambio ni en CI.
-- Base: usan el mismo Supabase de producción, con un usuario fijo (`E2E_EMAIL` y `E2E_PASSWORD`, por defecto `usuario-e2e@lingua.test`) que el setup global crea o inicia sesión. El test de registro crea usuarios `e2e-registro-*@yopmail.com`. Esos datos se borran a mano.
-- El `webServer` de Playwright reutiliza el `pnpm dev` si ya está corriendo; en frío la primera corrida tarda más porque Next compila las rutas.
-- Los artefactos (traces, capturas y reporte) van al directorio temporal del sistema, no al repositorio, para no disparar Fast Refresh durante la prueba.
+El 15/12/2026, por decisión de la persona responsable y en línea con la prohibición de E2E en proyectos personales de la guía externa, se eliminaron los specs de `apps/web/e2e`, `apps/web/playwright.config.ts`, los scripts `test:e2e*` y la dependencia `@playwright/test`. La verificación de interfaz se hace con el MCP de Playwright de forma manual. No se vuelven a configurar E2E por CLI en este proyecto personal.
 
 ## MCP de Playwright
 
@@ -61,6 +58,7 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest --output
 ```
 
 - Abre su propio Chromium dentro de WSL y lo muestra como ventana en el escritorio de Windows por WSLg, así la persona ve en vivo lo que hace el agente. Como el navegador corre en WSL, la app se ve directo en http://localhost:3000.
+- **Navegador según el entorno del agente (decisión del 15/12/2026):** si el agente trabaja desde WSL se usa Chromium en WSL (este MCP); si trabaja desde Windows se usa Chrome en Windows; si trabaja desde macOS se usa Chrome en macOS. Nunca se usa el navegador de otro entorno.
 - La ventana no se cierra sola al terminar: el agente no llama a `browser_close` por su cuenta, salvo que la persona lo pida o que la regla de cierre del push lo exija.
 - `--output-dir ~/.cache/playwright-mcp`: los snapshots (`page-*.yml`), los logs de consola (`console-*.log`) y las capturas sin `filename` caen ahí. Un `filename` relativo se resuelve contra la raíz del workspace, así que las capturas con nombre llevan ruta absoluta.
 - Sin hot-reload: hay que reiniciar la sesión tras instalar o cambiar el MCP, y confirmar con `claude mcp list`. Si las herramientas no aparecen, se declara como bloqueo, no se omite la prueba.
@@ -79,3 +77,7 @@ Apenas termina la prueba en pantalla, con las capturas revisadas y la consola li
 El `pre-push` borra `.next` y `.turbo` al terminar, así que el siguiente `pnpm dev` o build arranca en frío y tarda más. Es esperado.
 
 Excepción: que la persona pida dejar la ventana abierta, o que haya un captcha, un login o un paso manual pendiente en esa ventana.
+
+## Capturas y limpieza
+
+Las capturas se toman cuando aportan valor (cambio de diseño, verificación visual específica o pedido de la persona). En la verificación manual de interfaz se revisan antes de adjuntarlas y se borran al cierre de la tarea. Los snapshots siguen el mismo criterio. La ubicación es la carpeta temporal de salida del MCP o una carpeta ignorada por git, nunca dentro del repositorio.

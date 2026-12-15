@@ -16,6 +16,9 @@
     "test": "turbo run test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "perf": "node apps/web/scripts/medir-rendimiento.mjs",
+    "perf:bundle": "node apps/web/scripts/medir-rendimiento.mjs --solo-bundle",
+    "perf:lighthouse": "node apps/web/scripts/medir-rendimiento.mjs --solo-lighthouse",
     "db:generate": "turbo run db:generate",
     "db:migrate": "turbo run db:migrate",
     "db:push": "turbo run db:push",
@@ -29,6 +32,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.25",
     "husky": "^9.1.7",
+    "lighthouse": "^12.8.2",
     "lint-staged": "^17.5.1",
     "prettier": "^3.9.7",
     "turbo": "^2.10.13",
@@ -36,7 +40,7 @@
     "typescript-eslint": "^8.70.0"
   },
   "lint-staged": {
-    "*.{ts,tsx,js,jsx,mjs,cjs,json,md,css,yml,yaml}": [
+    "*.{ts,tsx,js,jsx,mjs,cjs,json,md,css,scss,yml,yaml,html}": [
       "prettier --write"
     ]
   }

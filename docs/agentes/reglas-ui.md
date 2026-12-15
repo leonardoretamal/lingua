@@ -1,6 +1,6 @@
 # Reglas de interfaz y sistema de diseño
 
-`design.md`, en la raíz del repositorio, es la fuente única de verdad del sistema visual: paleta de los tres modos, tokens, tipografía, radios, sombras, animaciones y reglas de contraste. Es de lectura obligatoria antes de escribir, modificar o revisar cualquier UI.
+`DESIGN.md`, en la raíz del repositorio, es la fuente única de verdad del sistema visual: paleta de los tres modos, tokens, tipografía, radios, sombras, animaciones y reglas de contraste. Es de lectura obligatoria antes de escribir, modificar o revisar cualquier UI.
 
 Este documento resume lo que un componente necesita saber y agrega las reglas de uso que no son de paleta.
 
@@ -36,10 +36,9 @@ Definidos en `packages/config/src/languages.ts` como objeto tipado y extensible 
 
 ## Tipografía
 
-- UI general: Inter (@fontsource/inter).
+- UI general y display: Inter (@fontsource/inter). La jerarquía se marca con tamaño, peso y espaciado.
 - Hangul: Noto Sans KR (@fontsource/noto-sans-kr).
-- Display: Fraunces Variable, solo para títulos y cifras grandes.
-- Futuro inglés: Noto Sans JP, solo cuando se agregue el idioma.
+- La serif Fraunces quedó fuera del sistema en `DESIGN.md` y no se reintroduce sin actualizar ese documento.
 - Pila sans: Inter, Noto Sans KR, system-ui. Variable CSS `--font-sans`.
 - En modo oscuro y verde, el hangul se muestra con `font-medium` o `font-semibold`.
 
@@ -64,7 +63,7 @@ Definidos en `packages/config/src/languages.ts` como objeto tipado y extensible 
 
 Los tokens semánticos (background, foreground, card, primary, secondary, muted, accent, destructive, border, input, ring, success, warning, info, chart 1 a 5, sidebar, periwinkle, gold, glass) están definidos en `globals.css` para los tres modos. Los componentes nuevos usan esos tokens, nunca colores literales.
 
-Si falta un color: se propone con justificación, se actualiza `design.md` y `globals.css`, y solo entonces se usa.
+Si falta un color: se propone con justificación, se actualiza `DESIGN.md` y `globals.css`, y solo entonces se usa.
 
 ## Antislop obligatorio
 
@@ -81,6 +80,10 @@ Reglas de uso:
 
 - Se leen por su ruta absoluta al inicio del cambio, no se asume que el modelo las conoce.
 - Si un área no aplica, se declara en una línea ("antislop-ui: no aplica, sin UI").
-- Si una regla de antislop choca con `design.md` o con una regla explícita del repositorio, no se sigue ni se pisa en silencio: se nombra el elemento y la regla, y se escala. Mientras tanto gana lo explícito del repositorio.
-- Antes de dar por cerrado el cambio se revisa el resultado contra las skills y se deja constancia en el reporte.
+- Si una regla de antislop choca con `DESIGN.md` o con una regla explícita del repositorio, no se sigue ni se pisa en silencio: se nombra el elemento y la regla, y se escala. Mientras tanto gana lo explícito del repositorio.
+- Antes de dar por cerrado el cambio se revisa el resultado contra las skills, se pasa el Delivery Gate del core y se deja constancia PASS/FAIL en el reporte con las skills leídas y las áreas que aplican. Un FAIL se corrige antes de entregar.
 - No es un agente ni una ronda aparte: es trabajo de quien escribe el cambio.
+
+## Estilos inline
+
+Prohibidos los estilos inline salvo que sean valores dinámicos calculados en tiempo de ejecución. Todo valor visual fijo viene de los tokens del sistema central; si falta un valor, se agrega al sistema y se referencia.

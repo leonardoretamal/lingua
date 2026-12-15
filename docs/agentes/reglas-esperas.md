@@ -36,7 +36,7 @@ Lo que depende de otra persona o de otro agente no se sondea: se termina el turn
 
 ## Casos frecuentes
 
-- **Suite de pruebas o E2E:** máximo aproximado de 5 minutos. Se lanzan en segundo plano con `timeout 300`, log y consultas cortas. Un proyecto de Playwright por llamada (`--project=chromium`, luego `--project=mobile`). Si no arranca a la primera, se cubre por otra vía y se declara la causa.
+- **Suite de pruebas:** máximo aproximado de 5 minutos. Se lanzan en segundo plano con `timeout 300`, log y consultas cortas. Si no arranca a la primera, se cubre por otra vía y se declara la causa.
 - **Compilación en frío de Next:** se precalienta con un `curl` a la ruta y no cuenta como fallo.
 - **Servicios de desarrollo:** se levantan en segundo plano, una sola vez y compartidos. Antes de levantar se comprueba con `curl` si ya corren.
 - **Comandos largos** (seed, migrate, build, instalación): en segundo plano con log y sin relanzarlos en bucle.

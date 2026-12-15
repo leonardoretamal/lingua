@@ -24,8 +24,11 @@ Se extrajeron de `AGENTS.md` el 01/11/2026 y se completaron con la guía de setu
 ## Dependencias y versiones
 
 - **Prohibición de instalar dependencias sin autorización.** Se priorizan las utilidades ya presentes en el repositorio.
+- **Uso exhaustivo del framework y las librerías.** Antes de proponer o instalar una dependencia se investiga si el framework, lenguaje o librería principal ya resuelve el problema de forma nativa. Solo se permite instalar si el framework o la librería actual no tiene la funcionalidad, si no hay framework ni librería que aborde el problema, si es una necesidad crítica de seguridad, rendimiento o mantenimiento que el stack no cubre, o si la tecnología no está soportada por el framework. Queda prohibido instalar un paquete externo para resolver algo que el stack ya resuelve nativamente.
+- **Buenas prácticas oficiales del framework.** Se sigue la documentación oficial y la versión que usa el repositorio. Si el repositorio usa una práctica distinta a la recomendada por el framework, se respeta y se reporta como deuda técnica si es relevante. Una práctica marcada como deprecada no se usa en código nuevo y se reporta si ya existe. Si hay una práctica o API de una versión más nueva que aplique al caso, se pregunta con selector si se mantiene la versión actual o se actualiza.
 - **Prohibición de modificar archivos de bloqueo.** `pnpm-lock.yaml` y similares solo cambian como consecuencia de una instalación autorizada.
 - **Prohibición de cambiar versiones** de librerías sin autorización.
+- **Linters y formateadores.** Sus archivos de configuración se versionan y se respetan. Prohibido desactivar reglas sin justificación; si se desactiva una regla, se documenta con un comentario en el archivo de configuración.
 - **Herramientas del entorno.** Instalar o actualizar herramientas de la máquina (navegadores, CLI, gestores) requiere autorización, salvo que la persona lo haya pedido.
 
 ## Datos y contenido

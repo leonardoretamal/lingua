@@ -23,7 +23,7 @@ Siempre, sin excepción:
 
 ### 2. Antislop
 
-Obligatorio cuando el cambio toca interfaz, texto de producto o comentarios de código. Se aplica durante el trabajo, no al final, y se revisa el resultado antes de cerrar. Detalle en `reglas-ui.md`.
+Obligatorio cuando el cambio toca interfaz, texto de producto o comentarios de código. Se aplica durante el trabajo, no al final, y se revisa el resultado antes de cerrar con el Delivery Gate del core, dejando constancia PASS/FAIL en el reporte. Detalle en `reglas-ui.md` y `reglas-frontend.md`.
 
 No es un agente ni una ronda aparte: es trabajo de quien escribe el cambio.
 

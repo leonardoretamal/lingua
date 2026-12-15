@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Para trabajo que no es un error ni una funcionalidad nueva.
-        Si la tarea toca UI, recuerda leer `design.md` y cargar las skills de antislop.
+        Si la tarea toca UI, recuerda leer `DESIGN.md` y cargar las skills de antislop.
         No incluyas secretos, tokens ni datos personales.
 
   - type: textarea

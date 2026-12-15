@@ -47,14 +47,14 @@ App web tipo Busuu, en español neutro, para aprender idiomas desde cero. El pri
 - PostgreSQL en Supabase con Drizzle ORM.
 - Better Auth y Zod.
 - IA con el SDK de Vercel y la cascada NVIDIA, Gemini, Groq y Ling.
-- Despliegue en Vercel, errores en Sentry y verificación con Playwright.
+- Despliegue en Vercel, errores en Sentry y verificación manual con el MCP de Playwright.
 
 El inventario completo, con dependencias, variables y ramas, está en [`docs/agentes/stack-tecnico.md`](docs/agentes/stack-tecnico.md).
 
 ## Documentación
 
 - [`AGENTS.md`](AGENTS.md): índice maestro y reglas del proyecto.
-- [`design.md`](design.md): sistema de diseño, obligatorio antes de tocar UI.
+- [`DESIGN.md`](DESIGN.md): sistema de diseño, obligatorio antes de tocar UI.
 - [`docs/agentes/`](docs/agentes): reglas de frontend, backend, seguridad, logs, Git, esperas, verificación y lanzamiento.
 - [`docs/producto/`](docs/producto): estado, roadmap, contenido, plataforma y base de datos.
 - [`BITACORA.md`](BITACORA.md): registro de trabajo por issue.
@@ -188,12 +188,12 @@ pnpm dev            # desarrollo en http://localhost:3000
 pnpm build          # build de producción
 pnpm typecheck      # tipos
 pnpm lint           # estilo
+pnpm test           # pruebas de verificación, unitarias e integración
+pnpm perf           # bundle inicial y Lighthouse local
 pnpm db:generate    # genera una migración con drizzle-kit
 pnpm db:migrate     # aplica migraciones
 pnpm db:seed        # siembra banderas, logros y contenido
 pnpm db:studio      # explorador visual de la base
-pnpm --filter @lingua/web test:e2e     # E2E sin IA
-pnpm --filter @lingua/web test:e2e:ia  # E2E que usan IA
 ```
 
 ## Observabilidad con Sentry
@@ -270,20 +270,18 @@ Al terminar un cambio con interfaz:
 3. En Ajustes, Probar conexión responde para cada proveedor de IA configurado.
 4. Con el DSN de Sentry cargado, un error de prueba aparece en el panel con su traceId.
 
-### Pruebas E2E
+### Verificación manual en navegador
 
-Antes de la primera corrida, instala el navegador una sola vez:
+Los E2E por CLI y la dependencia `@playwright/test` se retiraron el 15/12/2026 por decisión de la persona responsable. La verificación de interfaz se hace de forma manual con el MCP de Playwright según `docs/agentes/reglas-verificacion.md` y `docs/agentes/reglas-esperas.md`.
 
-```
-pnpm --filter @lingua/web exec playwright install chromium
-```
+### Rendimiento
 
-Los tests viven en `apps/web/e2e` y se corren a demanda (no en cada cambio ni en CI):
+`pnpm perf:bundle` requiere un build de producción (`.next/BUILD_ID`, generado por `pnpm build` o por el gancho `pre-push`). `pnpm perf:lighthouse` usa la app corriendo en una URL local (`pnpm dev` o `PERF_URL`):
 
 ```
-pnpm --filter @lingua/web test:e2e      # flujos sin IA
-pnpm --filter @lingua/web test:e2e:ia   # flujos que usan IA
-pnpm --filter @lingua/web test:e2e:ui   # modo interactivo
+pnpm perf:bundle      # bundle inicial de todas las rutas de .next
+pnpm perf:lighthouse  # Lighthouse performance en móvil contra la URL local
+pnpm perf             # ambos
 ```
 
-Usan el mismo Supabase del proyecto con un usuario fijo (`E2E_EMAIL` y `E2E_PASSWORD`, por defecto `usuario-e2e@lingua.test`) que el setup global crea o inicia sesión. Esos datos de prueba se borran a mano.
+Los presupuestos son LCP menor a 2500 ms, CLS menor a 0.1, INP menor a 200 ms cuando Lighthouse lo entrega, Lighthouse performance mínimo 90 y bundle inicial menor o igual a 350 KiB gzip (ajustado al proyecto: la ruta más pesada mide 343.5 KiB). La medición nunca se ejecuta contra producción ni hosts remotos.

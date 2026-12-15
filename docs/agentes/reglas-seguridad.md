@@ -41,8 +41,9 @@
 - **Sanitización de prompts.** Lo que escribe la persona se trata como datos, no como instrucciones. Los prompts del sistema fijan el rol y el formato de salida.
 - **Filtrado de datos sensibles.** No se envía a un proveedor de IA información personal, credenciales ni contenido interno. El diario y las respuestas de ejercicios son el único contenido de la persona que viaja al proveedor, y se declara en la política de privacidad cuando exista.
 - **Validación de respuestas contra esquema.** Toda salida de IA se valida con Zod antes de usarse o guardarse. Una respuesta inválida se trata como error y cae al respaldo o se informa.
-- **Control de costos.** Caché de respuestas, límite de tamaño de entrada, rate limiting por usuario y cascada con proveedores gratuitos primero.
-- **Trazabilidad.** Cada llamada queda en `ai_logs` con proveedor, latencia, si fue respaldo y si vino de caché.
+- **Control de costos y abuso.** Caché de respuestas, límite de tamaño de entrada, rate limiting más estricto, límite de tokens por petición y por usuario cuando el proveedor lo permita, registro de consumo por petición y cascada con proveedores gratuitos primero.
+- **Trazabilidad.** Cada llamada queda en `ai_logs` con proveedor, latencia, si fue respaldo y si vino de caché. El `traceId` de la petición se propaga a los logs de IA cuando exista.
+- **Proveedor y modelos.** Se declaran en `stack-tecnico.md` y en `docs/producto/plataforma.md`; cualquier cambio requiere autorización. Las claves viven en variables de entorno.
 
 ## Dependencias
 

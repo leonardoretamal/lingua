@@ -4,6 +4,8 @@
 
 Lingua usa **español** en todo el repositorio: identificadores de código, nombres de variables, funciones, clases, archivos, carpetas, rutas, tablas, columnas, nombres de campos y mensajes de commit. Es una decisión del 01/11/2026 y una excepción documentada a la regla general de escribir identificadores en inglés.
 
+La guía `setup-para-programar-algo.md` mantiene la prohibición de escribir identificadores y contratos en inglés en su versión de 1733 líneas. El 15/12/2026 la persona responsable ratificó D1 frente a esa regla: Lingua sigue en español y la excepción queda registrada en la matriz de trazabilidad.
+
 Motivo: el repositorio entero está escrito en español desde la FASE 0, con rutas como `/panel` y `/api/progreso`, tablas como `user_progress` y columnas como `titulo`. Cambiar de idioma a mitad de camino produce un repositorio mixto, rompe contratos y contradice la regla de no hacer refactorizaciones no solicitadas.
 
 Consecuencia práctica:

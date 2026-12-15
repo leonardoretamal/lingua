@@ -2,16 +2,34 @@
 
 set -e
 
-pnpm lint-staged
+archivos=$(git diff --cached --name-only --diff-filter=ACM)
 
-# Solo los paquetes afectados desde HEAD: el pre-push sigue revisando todo.
-pnpm exec turbo run typecheck --filter='...[HEAD]'
-pnpm exec turbo run lint --filter='...[HEAD]'
-
-archivos=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|tsx|js|jsx|mjs|cjs|json|md|css|yml|yaml)$' || true)
-
-if [ -n "$archivos" ]; then
-  printf '%s\n' "$archivos" | tr '\n' '\0' | xargs -0 pnpm exec prettier --check
+if [ -z "$archivos" ]; then
+  exit 0
 fi
 
-shellcheck --severity=warning bin/*
+pnpm lint-staged
+
+formateables=$(printf '%s\n' "$archivos" | grep -E '\.(ts|tsx|js|jsx|mjs|cjs|vue|svelte|json|md|css|scss|yml|yaml|html)$' || true)
+if [ -n "$formateables" ]; then
+  printf '%s\n' "$formateables" | tr '\n' '\0' | xargs -0 pnpm exec prettier --check
+fi
+
+codigo=$(printf '%s\n' "$archivos" | grep -E '\.(js|jsx|ts|tsx|mjs|cjs|vue|svelte)$' || true)
+if [ -n "$codigo" ]; then
+  pnpm exec turbo run lint --filter='...[HEAD]'
+fi
+
+tipados=$(printf '%s\n' "$archivos" | grep -E '\.(ts|tsx|vue|svelte)$' || true)
+if [ -n "$tipados" ]; then
+  pnpm exec turbo run typecheck --filter='...[HEAD]'
+fi
+
+shells=$(printf '%s\n' "$archivos" | grep -E '(^|/)bin/[^/]+$|\.sh$' || true)
+if [ -n "$shells" ]; then
+  if ! command -v shellcheck >/dev/null 2>&1; then
+    echo "shellcheck es obligatorio para archivos de shell preparados y no está instalado." >&2
+    exit 1
+  fi
+  printf '%s\n' "$shells" | tr '\n' '\0' | xargs -0 shellcheck --severity=warning
+fi

@@ -1,8 +1,8 @@
 # Pendientes para alinear Lingua con la guía de setup con IA
 
-Origen: `setup-para-programar-algo.md` (documento personal, 1028 líneas, 15 encabezados).
-Análisis: 01/11/2026.
-Estado: **fases aplicadas el 01/11/2026**. Lo que queda abierto son decisiones de producto y verificación en producción, no documentación.
+Origen: `setup-para-programar-algo.md` (documento personal, 1733 líneas, 15 encabezados y 3 bloques sin número; actualizado el 15/12/2026).
+Análisis: 01/11/2026. Actualización: 15/12/2026.
+Estado: **fases aplicadas el 01/11/2026 y actualización del 15/12/2026 aplicada**. Lo que queda abierto son decisiones de producto, algunos puntos solo documentados y verificación en producción, no documentación base pendiente.
 
 Este archivo es el **archivo de faltantes** del repositorio. Su ciclo de vida:
 
@@ -16,9 +16,8 @@ La trazabilidad completa de la guía, punto por punto, está en `docs/agentes/tr
 
 ## Verificación de lectura
 
-- Archivo leído completo: `C:\Users\b0nfire\Downloads\setup-para-programar-algo.md`, 705 líneas, 44.686 bytes.
-- Encabezados de sección: 15.
-- Además hay dos bloques sin encabezado: la introducción (líneas 1 a 7) y `Reglas de trabajo entre nosotros` (líneas 9 a 20, cinco reglas).
+- Archivo leído completo: `C:\Users\b0nfire\Downloads\setup-para-programar-algo.md`, 1733 líneas después de las ediciones autorizadas del 15/12/2026 (1734 antes de quitar una línea en la Sección 0). Contiene 15 encabezados `##` (Secciones 0 a 13 más Tips) y 3 bloques sin encabezado: introducción (líneas 1 a 7), Reglas de trabajo entre nosotros (líneas 9 a 19, cinco reglas) y Tips y recordatorios personales (1718 a 1733).
+- Conteo literal: 946 viñetas `- ` y 23 reglas numeradas después de la edición del Conflicto 3 (eran 947 viñetas antes). Para la matriz se agrupan por bloque temático, con las líneas exactas de cada grupo.
 
 Secciones en orden:
 
@@ -49,11 +48,30 @@ Secciones en orden:
 - **D5. Subagentes de cierre.** Solo `security-auditor` para cambios de autenticación, datos personales o endpoints. El `i18n-checker` no aplica mientras no haya i18n. Las skills de antislop son obligatorias en todo cambio de interfaz.
 - **D6. Archivos de entorno.** Un `.env.example` en la raíz y uno por paquete que consume variables: `apps/web/.env.example` y `packages/db/.env.example`.
 - **Bitácora.** Se renombró a `BITACORA.md` y se completaron sus campos mínimos.
-- **`design.md`.** Se queda en la raíz como fuente de verdad visual.
+- **`DESIGN.md`.** Se queda en la raíz como fuente de verdad visual.
 - **CI.** Se eliminó el workflow de GitHub Actions por la regla de costos en proyectos personales privados. Quedan los ganchos locales.
 - **Logger.** Se instaló Pino y se conectó a `apps/web/lib/registro.ts`, con log de inicio y fin en `withErrorHandler`.
 - **Carpeta de documentos del agente.** `docs/agentes/`.
 - **Contenido de `AGENTS.md`.** Índice, reglas transversales y rutas actuales. El estado, el roadmap y la documentación de producto se movieron a `docs/producto/`.
+
+## Decisiones del 15/12/2026
+
+- **Idioma del código (D1).** Se mantiene español en todo el repositorio frente a la regla de inglés absoluto de la guía nueva.
+- **Verificación por correo (R9).** Se mantiene excluida; issue #70 para decidir si se implementa más adelante.
+- **Base de pruebas (R12).** Se mantiene la base compartida de Supabase con limpieza de datos; se ajustó el documento maestro en las Secciones 0 y 9.
+- **Migraciones.** Se mantiene drizzle-kit manual con camino de vuelta o rollback documentado; no hay auto-migrate al arrancar. Se ajustó el documento maestro en las Secciones 6, 8 y 10.
+- **Ganchos.** Se implementó la activación condicional por tipo de archivo y las validaciones de migraciones y `.env.example` en `.husky/pre-commit` y `.husky/pre-push`.
+- **CI (R1).** Se mantiene sin CI en la nube.
+- **E2E.** Se eliminaron los specs, scripts y la dependencia `@playwright/test`; la verificación de interfaz queda con el MCP de Playwright manual.
+- **API.** Se mantiene la API actual sin versionar; issue #71 para versionado y estilo RESTful.
+- **Navegador.** Se mantiene Chromium en WSL con WSLg desde WSL; se ajustó la redacción de Tips en el documento maestro para usar el navegador del entorno donde corre el agente (Chromium en WSL, Chrome en Windows, Chrome en macOS).
+- **Legal y privacidad (R10).** Se mantiene excluido; issue #72.
+- **`security-auditor`.** Se alinearon `AGENTS.md` y `stack-tecnico.md` a la regla de toda tarea de `reglas-validacion.md` y R2.
+- **`DESIGN.md`.** Se renombró `design.md` a `DESIGN.md` y se actualizaron las referencias.
+- **2FA, spam en formularios y exportación de cuenta.** Solo documentados: regla escrita, funcionalidad pendiente.
+- **Rendimiento.** Se implementó la medición local con `pnpm perf` (`lighthouse` y bundle gzip); sin CI.
+- **Auditoría continua de accesibilidad y backups.** Descartados por ahora por decisión de la persona responsable.
+- **Documentación.** Se actualizaron reglas, stack técnico, recomendaciones, checklist y esta bitácora de faltantes.
 
 ---
 
@@ -81,7 +99,7 @@ Que pide: registrar el stack real antes de escribir reglas, con recomendación p
 ## Fase 2. Documentación base (Sección 1)
 
 - [x] Crear `docs/agentes/` y declararla en `AGENTS.md`.
-- [x] Decidir y anotar que `design.md` se queda en la raíz.
+- [x] Decidir y anotar que `DESIGN.md` se queda en la raíz.
 - [x] Completar `README.md` con stack, documentación, requisitos, puesta en marcha y variables.
 - [x] Quitar `VERCEL_OIDC_TOKEN` de `.env.example` y agregar descripciones por variable.
 - [x] Agregar `apps/web/.env.example` y `packages/db/.env.example`.
@@ -152,7 +170,7 @@ Pendiente o no aplicable:
 - [ ] Restauración del foco y del ítem seleccionado al retroceder. El scroll y los filtros ya se restauran; el foco no.
 - [-] Virtualización: no aplica hoy. Ninguna lista supera cien ítems; la gramática pagina de 9 en 9.
 - [-] Imágenes en WebP o AVIF: no aplica hoy. La interfaz no usa imágenes raster, todo es SVG y tokens.
-- [ ] Medir Lighthouse móvil. No hay herramienta instalada y Playwright no lo mide. Comando sugerido cuando se quiera: `npx lighthouse http://localhost:3000/panel --preset=desktop --only-categories=performance,accessibility,best-practices,seo`.
+- [x] Implementar medición de rendimiento local el 15/12/2026: `pnpm perf:bundle` y `pnpm perf:lighthouse` con `lighthouse` en la raíz y presupuestos en `docs/agentes/reglas-frontend.md`. Resultado de la última corrida local: pendiente de registrar en la matriz y en el informe de la corrida.
 - [ ] Errores de validación debajo de cada input. Hoy los formularios usan toast y el mensaje del campo.
 - [ ] CRUD de usuario y subsecciones de Ajustes (perfil, seguridad, sesiones, privacidad).
 
@@ -209,6 +227,36 @@ Excluido por decisión de la persona responsable:
 - [x] Lighthouse.
 - [x] Robots, sitemap y JSON-LD.
 - [x] Base de prueba separada.
+
+## Actualización del 15/12/2026 (guía de 1733 líneas)
+
+- [x] Documentar: mantener español (D1) en `docs/agentes/reglas-idioma.md` sección Idioma del repositorio y en `docs/agentes/trazabilidad-guia-setup.md` sección Decisiones registradas.
+- [x] Documentar: excepción de base compartida (R12) en `docs/agentes/reglas-backend.md` sección Migraciones, `docs/agentes/stack-tecnico.md` Base de datos e Infraestructura local de pruebas y documento maestro Secciones 0 y 9.
+- [x] Documentar: migración manual con drizzle-kit y rollback documentado en `docs/agentes/reglas-backend.md` sección Migraciones; edición del documento maestro Secciones 6, 8 y 10.
+- [x] Documentar: excepción de CI sin nube (R1) en `docs/agentes/reglas-git.md` sección Integración continua y `docs/agentes/stack-tecnico.md` CI y ganchos.
+- [x] Documentar: API actual sin versionar en `docs/agentes/reglas-backend.md` sección API y CRUD; issue #71.
+- [x] Documentar: legal y privacidad excluidos (R10) en `docs/agentes/checklist-lanzamiento.md` sección Legal y privacidad, `docs/agentes/reglas-frontend.md` sección Lo que no aplica hoy y `docs/agentes/stack-tecnico.md` Cookies, SEO y legal; issue #72.
+- [x] Documentar: verificación por correo excluida (R9) en `docs/agentes/reglas-backend.md` sección Autenticación y sesiones, `docs/agentes/reglas-frontend.md` sección Lo que no aplica hoy y `docs/agentes/checklist-lanzamiento.md` sección Producto; issue #70.
+- [x] Documentar: `security-auditor` en toda tarea alineado en `AGENTS.md` sección Skills y agentes y `docs/agentes/stack-tecnico.md` sección Uso de IA en el desarrollo.
+- [x] Documentar: uso exhaustivo del framework, buenas prácticas oficiales y reglas de linter en `docs/agentes/reglas-conducta.md` sección Dependencias y versiones.
+- [x] Documentar: estado del frontend, navegación, Delivery Gate, presupuestos y exclusiones en `docs/agentes/reglas-frontend.md` secciones Estado, Interacción, Rendimiento, Ajustes y cuenta, Lo que no aplica hoy y Antislop; `docs/agentes/reglas-ui.md` secciones Antislop obligatorio y Estilos inline.
+- [x] Documentar: CRUD de entidades, borrado general, spam, 2FA, cuenta y excepciones en `docs/agentes/reglas-backend.md` secciones API y CRUD, Límites de uso y abuso, Autenticación y sesiones, Cuenta de usuario y Migraciones; `docs/agentes/reglas-seguridad.md` sección Aplicaciones que integran IA.
+- [x] Documentar: ganchos condicionales, auditoría de ganchos, CI futura y push a main en `docs/agentes/reglas-git.md` secciones Activación condicional, Modo Auditoría de ganchos, Integración continua, Si el proyecto deja de ser personal, Duración de pruebas y Push directo a la rama principal.
+- [x] Documentar: E2E retirados y navegador según entorno en `docs/agentes/reglas-verificacion.md` secciones E2E retirados y MCP de Playwright.
+- [x] Documentar: estrategia de renderizado, linters, runtime, infraestructura ampliada, licencia, versionado, integraciones, PWA y dependencias en `docs/agentes/stack-tecnico.md` secciones Estrategia de renderizado, Linters y formateadores, Versión de runtime, Infraestructura ampliada, Licencia y versionado, Integraciones y webhooks, PWA y navegadores y Dependencias declaradas por paquete.
+- [x] Documentar: categorías nuevas y decisiones en `docs/agentes/recomendaciones-stack.md` secciones Estrategia de renderizado, Herramientas para pruebas manuales de API, Linters y formateadores, Infraestructura para tests de integración, Rendimiento y presupuestos, Accesibilidad continua, Backups, Licencia y versionado, Categorías que no aplican y Decisiones del 15/12/2026.
+- [x] Documentar: exclusiones y pendientes en `docs/agentes/checklist-lanzamiento.md` secciones Base de datos, Producto, Legal y privacidad, Rendimiento, Accesibilidad continua y SEO y metadata.
+- [x] Implementar: ganchos condicionales en `.husky/pre-commit` y `.husky/pre-push`; verificado con `sh -n .husky/pre-commit .husky/pre-push` (OK) y prueba en repos temporales con pnpm simulado: docs solo formato, código typecheck/lint/test/build, `.sh` shellcheck y `.env.example` rechaza secreto real.
+- [x] Implementar: medición de rendimiento con `apps/web/scripts/medir-rendimiento.mjs`, scripts `pnpm perf`, `pnpm perf:bundle` y `pnpm perf:lighthouse`, y dependencia `lighthouse`. Resultado: `pnpm perf:bundle` pasa con 343.5 KiB contra 350 KiB; `pnpm perf:lighthouse` en `pnpm dev` da performance 40, LCP 12785 ms y CLS 0.120, no cumple y queda pendiente medir sobre build de producción y optimizar. `pnpm typecheck`, `pnpm lint` y `pnpm test` pasan.
+- [x] Implementar: renombrar `design.md` a `DESIGN.md` actualizando AGENTS.md, README.md, `.github/ISSUE_TEMPLATE/task.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `DESIGN.md`, `BITACORA.md`, `docs/duolingo-benchmark.md`, `docs/agentes/reglas-frontend.md`, `docs/agentes/reglas-ui.md`, `docs/agentes/stack-tecnico.md`, `docs/agentes/trazabilidad-guia-setup.md` y `docs/pendientes-setup-ia.md`; verificado con `git grep "design.md"` (solo quedan las menciones del cambio en este archivo y una ruta de otro repo en `.agents/skills/orquestar/profiles/buybolivia.md`).
+- [x] Implementar: eliminar `apps/web/e2e`, `apps/web/playwright.config.ts`, scripts `test:e2e*` y dependencia `@playwright/test`; actualizar `README.md`, `docs/agentes/stack-tecnico.md`, `docs/agentes/reglas-verificacion.md`, `docs/agentes/reglas-git.md`, `docs/agentes/reglas-esperas.md`, `docs/agentes/recomendaciones-stack.md` y `.gitignore`; verificado con `git status` y `pnpm test`.
+- [x] Implementar: crear issues #70, #71 y #72 con `gh issue create` y el template del repo.
+- [x] Implementar: actualizar `docs/agentes/trazabilidad-guia-setup.md` con la matriz de la guía de 1733 líneas; cobertura 241 filas agrupadas y 969 puntos literales en rangos.
+- [x] Documentar: 2FA TOTP en `docs/agentes/reglas-frontend.md` sección Ajustes y cuenta y `docs/agentes/reglas-backend.md` sección Autenticación y sesiones. Estado: regla escrita, funcionalidad pendiente.
+- [x] Documentar: honeypot, tiempo mínimo y captcha/Turnstile en registro en `docs/agentes/reglas-backend.md` sección Límites de uso y abuso. Estado: regla escrita, funcionalidad pendiente.
+- [x] Documentar: exportación previa de datos y cierre de SEC-003 y SEC-007 en `docs/agentes/reglas-backend.md` sección Cuenta de usuario y `docs/agentes/reglas-seguridad.md`. Estado: regla escrita, funcionalidad pendiente.
+- [x] Documentar: excluir la auditoría continua de accesibilidad (axe-core, Pa11y o Lighthouse) por decisión del usuario el 15/12/2026 en `docs/agentes/checklist-lanzamiento.md` sección Accesibilidad continua (R19).
+- [x] Documentar: excluir la política de backups con retención y restauración probada por decisión del usuario el 15/12/2026 en `docs/agentes/checklist-lanzamiento.md` sección Base de datos y `docs/agentes/stack-tecnico.md` sección Infraestructura ampliada (R19).
 
 ## Lo que sigue abierto (producto, no documentación)
 

@@ -1,5 +1,165 @@
-pnpm typecheck
-pnpm lint
-pnpm build
-pnpm test
+#!/bin/sh
+
+set -e
+
+remoto=""
+rama=""
+usar_base=0
+archivos=""
+
+if upstream=$(git rev-parse --abbrev-ref --symbolic-full-name @{u} 2>/dev/null); then
+  remoto=${upstream%%/*}
+  rama=${upstream#*/}
+elif git show-ref --verify --quiet refs/heads/main; then
+  remoto=origin
+  rama=main
+elif git show-ref --verify --quiet refs/heads/master; then
+  remoto=origin
+  rama=master
+fi
+
+if [ -n "$rama" ]; then
+  if ! git fetch --quiet "$remoto" "$rama" 2>/dev/null; then
+    echo "Aviso: no se pudo actualizar $remoto/$rama; se usa la referencia local." >&2
+  fi
+  if git rev-parse --verify --quiet "refs/remotes/$remoto/$rama" >/dev/null; then
+    if archivos=$(git diff --name-only "$remoto/$rama"...HEAD 2>/dev/null); then
+      usar_base=1
+    fi
+  fi
+fi
+
+if [ "$usar_base" -eq 0 ]; then
+  echo "Aviso: no hay referencia remota de destino; se valida todo el repositorio." >&2
+  archivos=$(git ls-files)
+fi
+
+if [ -z "$archivos" ]; then
+  echo "Sin cambios respecto de la base; no hay nada que validar."
+  exit 0
+fi
+
+docs=""
+codigo=""
+infra=""
+envfiles=""
+migraciones=""
+shellfiles=""
+hooks=""
+
+while IFS= read -r archivo; do
+  [ -z "$archivo" ] && continue
+  case "$archivo" in
+    docs/*|*.md|*.txt|README*|CHANGELOG*|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.avif|*.svg|*.ico)
+      docs="$docs
+$archivo"
+      ;;
+    .env.example|*/.env.example)
+      envfiles="$envfiles
+$archivo"
+      ;;
+    packages/db/migrations/*)
+      migraciones="$migraciones
+$archivo"
+      ;;
+    bin/*|*.sh)
+      shellfiles="$shellfiles
+$archivo"
+      ;;
+    .husky/*|lefthook.yml|lint-staged.config.*)
+      hooks="$hooks
+$archivo"
+      ;;
+    Dockerfile|*/Dockerfile|docker-compose*|*docker-compose*|*.yml|*.yaml|*.tf)
+      infra="$infra
+$archivo"
+      ;;
+    *)
+      codigo="$codigo
+$archivo"
+      ;;
+  esac
+done <<EOF
+$archivos
+EOF
+
+formateables=$(printf '%s\n%s\n' "$docs" "$infra" | grep -E '\.(md|json|yml|yaml|css|scss)$' || true)
+if [ -n "$formateables" ]; then
+  printf '%s\n' "$formateables" | tr '\n' '\0' | xargs -0 pnpm exec prettier --check
+fi
+
+if [ -n "$codigo" ] || [ -n "$hooks" ]; then
+  pnpm typecheck
+  pnpm lint
+  pnpm test
+  pnpm build
+fi
+
+if [ -n "$shellfiles" ]; then
+  if ! command -v shellcheck >/dev/null 2>&1; then
+    echo "shellcheck es obligatorio para archivos de shell y no está instalado." >&2
+    exit 1
+  fi
+  printf '%s\n' "$shellfiles" | tr '\n' '\0' | xargs -0 shellcheck --severity=warning
+fi
+
+if [ -n "$migraciones" ] && [ "$usar_base" -eq 1 ]; then
+  base="$remoto/$rama"
+  modificadas=$(git diff --name-status "$base"...HEAD -- packages/db/migrations | awk '$1 ~ /^[MDR]/ {print $2}' | grep -E '\.sql$' || true)
+  if [ -n "$modificadas" ]; then
+    echo "Migración ya aplicada modificada o eliminada: $modificadas" >&2
+    exit 1
+  fi
+
+  ultima_base=$(git ls-tree -r --name-only "$base" -- packages/db/migrations | grep -E '^packages/db/migrations/[0-9]{4}_.*\.sql$' | sort | tail -n 1 | sed 's#.*/##' | cut -d_ -f1)
+  nuevas=$(git diff --name-only --diff-filter=A "$base"...HEAD -- packages/db/migrations | grep -E '\.sql$' || true)
+  for nueva in $nuevas; do
+    nombre=$(basename "$nueva")
+    if ! printf '%s\n' "$nombre" | grep -Eq '^[0-9]{4}_.*\.sql$'; then
+      echo "Migración con nombre inválido: $nombre (se espera NNNN_descripcion.sql)." >&2
+      exit 1
+    fi
+    numero=${nombre%%_*}
+    if [ -n "$ultima_base" ] && [ "$(expr "$numero" + 0)" -le "$(expr "$ultima_base" + 0)" ]; then
+      echo "La migración nueva $nombre no es posterior a la última migración de la base ($ultima_base)." >&2
+      exit 1
+    fi
+  done
+fi
+
+if [ -n "$envfiles" ]; then
+  while IFS= read -r archivo; do
+    [ -z "$archivo" ] && continue
+    numero_linea=0
+    while IFS= read -r linea || [ -n "$linea" ]; do
+      numero_linea=$((numero_linea + 1))
+      case "$linea" in
+        ""|"#"*)
+          continue
+          ;;
+      esac
+      if ! printf '%s\n' "$linea" | grep -Eq '^[A-Z][A-Z0-9_]*=.*$'; then
+        echo "Formato inválido en $archivo:$numero_linea: $linea" >&2
+        exit 1
+      fi
+      clave=${linea%%=*}
+      valor=${linea#*=}
+      case "$clave" in
+        *SECRET*|*TOKEN*|*PASSWORD*|*PRIVATE*|*API_KEY*|DATABASE_URL|*DSN*)
+          case "$valor" in
+            ""|http://localhost:3000|"<"*">"|your-*|example-*)
+              ;;
+            *)
+              echo "Posible secreto real en $archivo:$numero_linea para $clave." >&2
+              exit 1
+              ;;
+          esac
+          ;;
+      esac
+    done < "$archivo"
+  done <<EOF
+$envfiles
+EOF
+fi
+
 rm -rf apps/web/.next .turbo

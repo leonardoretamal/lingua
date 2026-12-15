@@ -6,7 +6,7 @@ Todo trabajo termina con un reporte estructurado, en español neutro y sin emoji
 
 1. **Qué se hizo y por qué.** Resumen de la decisión y su motivo.
 2. **Archivos afectados** con su ruta exacta y qué cambió en cada uno.
-3. **Pruebas ejecutadas** con el resultado real: typecheck, lint, tests, formato, prueba en navegador y lo que corresponda. Si algo no se corrió, se dice y se explica por qué.
+3. **Pruebas ejecutadas** con el resultado real: typecheck, lint, tests, formato, prueba en navegador, rendimiento con `pnpm perf` cuando toque interfaz o rendimiento, y lo que corresponda. Si algo no se corrió, se dice y se explica por qué.
 4. **Cobertura de las líneas modificadas.** Se mide con `pnpm --filter @lingua/web test:cobertura` y se informa el porcentaje de los archivos tocados y las líneas sin cubrir. Si es baja, se explica el motivo. Si la tarea no toca código (documentación, configuración o contenido), se declara que no aplica.
 5. **Verificación en navegador** cuando el cambio toca interfaz: qué se recorrió, en qué tamaños (escritorio y 390x600), qué capturas se revisaron y qué se borró.
 6. **Pendientes y riesgos detectados.** Con el motivo y qué haría falta para cerrarlos.

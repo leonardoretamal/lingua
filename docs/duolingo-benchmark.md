@@ -49,7 +49,7 @@ Fuente de Lingua: lectura directa del repo. Archivos y datos usados como referen
 
 - `AGENTS.md` (1047 líneas, leído completo): rutas actuales, tipos de ejercicio,
   sistema de IA, metodología pedagógica, SRS, reglas del agente.
-- `design.md` (306 líneas, leído completo): sistema de diseño, sin incidencia en
+- `DESIGN.md` (306 líneas, leído completo): sistema de diseño, sin incidencia en
   este benchmark salvo la regla de idioma y estilo.
 - `packages/config/src/fases.ts`: `FASE_POR_TIPO` (línea 25) y `FASES_LECCION`.
 - `apps/web/components/lecciones/reproductor-leccion.tsx` (1097 líneas): cola de

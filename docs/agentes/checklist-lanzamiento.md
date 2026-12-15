@@ -1,7 +1,7 @@
 # Checklist de lanzamiento
 
 Revisión previa a cada despliegue y al abrir la app a nuevas personas.
-Estado al 01/11/2026: la app está desplegada y en uso personal. Los puntos marcados como pendientes no bloquean el uso actual, pero sí un lanzamiento público.
+Estado al 15/12/2026: la app está desplegada y en uso personal. Los puntos marcados como pendientes no bloquean el uso actual, pero sí un lanzamiento público. Los puntos con `[-]` están excluidos o no aplican por decisión de la persona responsable.
 
 ## Entornos
 
@@ -26,7 +26,7 @@ Estado al 01/11/2026: la app está desplegada y en uso personal. Los puntos marc
 
 - [x] Migraciones aplicadas hasta la 0015.
 - [x] Contenido sembrado (399 lecciones y 2.508 ejercicios al 20/10/2026).
-- [ ] Respaldo restaurable antes de una migración destructiva.
+- [-] Respaldo restaurable antes de una migración destructiva. Política de backups descartada por ahora por decisión de la persona responsable el 15/12/2026 (R19).
 - [ ] Revisar índices de las consultas críticas (progreso, repasos, diario).
 
 ## Servicios externos
@@ -43,7 +43,7 @@ Estado al 01/11/2026: la app está desplegada y en uso personal. Los puntos marc
 - [ ] Verificación manual con micrófono real de los ejercicios de voz.
 - [ ] Recorrido en producción de las fases 9 y 10 (diario, compartir progreso, modo audio y reto).
 - [ ] Prueba del panel multinivel y del repaso adaptativo en producción tras el deploy del código.
-- [ ] Registro con verificación por correo.
+- [-] Registro con verificación por correo. Excluido por decisión R9 del 01/11/2026, ratificada el 15/12/2026; issue de seguimiento.
 
 ## PWA
 
@@ -56,17 +56,20 @@ Estado al 01/11/2026: la app está desplegada y en uso personal. Los puntos marc
 ## SEO y metadata
 
 - [x] Metadata del layout y manifest.
-- [ ] `robots.txt` y `sitemap` si la app deja de ser privada.
+- [-] `robots.txt`, `sitemap` y JSON-LD: no aplican mientras la app sea privada (R8).
 - [ ] Revisar títulos y descripciones de las páginas públicas (`/`, `/iniciar-sesion`, `/registro`).
 - [ ] Verificar `alt` en imágenes y contraste WCAG AA en los tres modos.
 - [ ] Revisar enlaces rotos y la página 404.
 
 ## Legal y privacidad
 
-- [ ] Aviso legal.
-- [ ] Política de privacidad, con qué datos se envían a los proveedores de IA.
-- [ ] Registro de aceptación de términos en el registro.
-- [ ] Política de eliminación de cuenta y exportación de datos.
+Excluidos por decisión R10 del 01/11/2026, ratificada el 15/12/2026; hay issue de seguimiento. No se implementan en el producto actual:
+
+- [-] Aviso legal.
+- [-] Política de privacidad, con qué datos se envían a los proveedores de IA.
+- [-] Registro de aceptación de términos en el registro.
+- [-] Lectura de acuerdos con scroll obligatorio antes de aceptar.
+- [ ] Política de eliminación de cuenta y exportación de datos: regla escrita, funcionalidad pendiente del 15/12/2026 (SEC-003 y SEC-007 quedan en issue).
 
 ## Cookies
 
@@ -82,9 +85,14 @@ Estado al 01/11/2026: la app está desplegada y en uso personal. Los puntos marc
 
 ## Rendimiento
 
-- [ ] Medir Lighthouse móvil en las pantallas principales (Playwright no lo mide, hace falta otra vía).
+- [x] Implementar medición local con `pnpm perf` (`pnpm perf:bundle` y `pnpm perf:lighthouse`) y presupuestos LCP 2500 ms, CLS 0.1, INP 200 ms, bundle 350 KiB gzip y Lighthouse performance 90. Resultado del 15/12/2026: bundle 343.5 KiB (pasa); Lighthouse en dev performance 40, LCP 12785 ms, CLS 0.120 (no cumple; pendiente medir sobre build de producción y optimizar). Ver `docs/agentes/stack-tecnico.md` sección Rendimiento.
+- [ ] Ejecutar y registrar la medición en las pantallas principales sobre una URL local o de producción autorizada; la herramienta nunca corre contra producción por sí sola.
 - [ ] Revisar peso de imágenes y fuentes.
 - [ ] Revisar el tiempo de la primera carga en un dispositivo lento.
+
+## Accesibilidad continua
+
+- [-] Auditoría continua con axe-core, Pa11y o Lighthouse en cada PR o job programado. Descartada por ahora por decisión de la persona responsable el 15/12/2026 (R19); la revisión manual de accesibilidad y contraste sigue vigente.
 
 ## Despliegue
 

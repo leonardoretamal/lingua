@@ -262,7 +262,7 @@ Reglas del modo Verde:
 3. Los colores semánticos son fijos por significado: éxito verde, error rojo, advertencia ámbar, información azul. No se usan para decorar. En el modo verde el error pasa a verde oliva y por eso siempre lleva icono y texto.
 4. No usar rosa en ninguna parte de la paleta.
 5. Prohibido hardcodear HEX o colores arbitrarios en los componentes. Siempre tokens de shadcn, tokens de apoyo o utilidades de Tailwind.
-6. Si falta un color, se propone con justificación, se actualiza `design.md` y `globals.css`, y solo entonces se usa.
+6. Si falta un color, se propone con justificación, se actualiza `DESIGN.md` y `globals.css`, y solo entonces se usa.
 7. Los tokens nuevos de la v2 (`periwinkle`, `gold`, `glass`, `glass-border`, `font-display`, las sombras y las animaciones) se consumen por su utilidad de Tailwind, no por la variable CSS cruda.
 
 ## Color de marca por modo
@@ -362,11 +362,11 @@ Con eso se usan utilidades como `bg-background`, `text-foreground`, `bg-primary`
 
 ## Reglas para el agente
 
-1. Leer `design.md` siempre antes de tocar UI. Es la fuente de verdad y se actualiza antes que los componentes.
+1. Leer `DESIGN.md` siempre antes de tocar UI. Es la fuente de verdad y se actualiza antes que los componentes.
 2. Usar solo tokens de shadcn, tokens de apoyo y utilidades de Tailwind. Nunca HEX ni colores arbitrarios.
 3. Respetar el modo activo y verificar los tres modos; ningún token puede quedar sin contraste en alguno.
 4. Los colores semánticos son fijos por significado.
 5. Los títulos de display usan `font-display`, el cuerpo `font-sans` y el hangul la pila sans con Noto Sans KR.
 6. Para superficies destacadas usar los radios grandes, `bg-glass/70`, `backdrop-blur-md` y una sombra del sistema.
-7. Si se necesita un color nuevo: proponerlo con justificación, actualizar `design.md` y `globals.css` primero, y solo después usarlo.
+7. Si se necesita un color nuevo: proponerlo con justificación, actualizar `DESIGN.md` y `globals.css` primero, y solo después usarlo.
 8. No introducir rosa ni negro o blanco puros, salvo blanco en tarjetas del modo claro.

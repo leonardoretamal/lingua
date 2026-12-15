@@ -6,7 +6,7 @@ Este archivo no debe pasar de 600 líneas. Si una regla nueva es específica de 
 
 ## Lectura obligatoria
 
-1. Antes de escribir, modificar o revisar cualquier UI, leer `design.md`. Es la fuente única de verdad del sistema visual.
+1. Antes de escribir, modificar o revisar cualquier UI, leer `DESIGN.md`. Es la fuente única de verdad del sistema visual.
 2. Leer este índice completo, siempre.
 3. Leer los documentos referenciados que apliquen a la tarea.
 4. **Declaración de lectura:** al inicio de la tarea, declarar en una línea qué documentos se van a leer y por qué. Si se omite uno que parece relacionado, justificar el motivo.
@@ -33,7 +33,7 @@ El detalle, con dependencias, variables de entorno y ramas, está en `docs/agent
 ## Skills y agentes
 
 - Skills de antislop instaladas: `antislop`, `antislop-ui`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile` y `antislop-code`, del repositorio `miqdadbadjuber/anti-slop`. Se cargan en todo cambio que toque interfaz, texto de producto o comentarios de código.
-- Agentes de cierre: `security-auditor` para cambios de autenticación, datos personales o endpoints; `reviewer` y `tester` solo si la tarea lo pide.
+- Agentes de cierre: `security-auditor` en toda tarea, sin excepción; `reviewer` y `tester` solo si la tarea lo pide.
 - El repositorio ya tiene skills propias, así que no se ejecuta `npx autoskill`.
 - Herramientas opcionales del entorno: ruflo, claude-flow, graphify y headroom, solo si la sesión las ofrece.
 
@@ -47,7 +47,7 @@ El detalle, con dependencias, variables de entorno y ramas, está en `docs/agent
 
 | Documento                                 | Cuándo es obligatorio                                                    |
 | ----------------------------------------- | ------------------------------------------------------------------------ |
-| `design.md`                               | Antes de escribir, modificar o revisar cualquier UI                      |
+| `DESIGN.md`                               | Antes de escribir, modificar o revisar cualquier UI                      |
 | `docs/agentes/stack-tecnico.md`           | Al agregar dependencias, variables, servicios o rutas de infraestructura |
 | `docs/agentes/recomendaciones-stack.md`   | Solo si se pide auditar el stack                                         |
 | `docs/agentes/reglas-conducta.md`         | Siempre                                                                  |
@@ -59,7 +59,7 @@ El detalle, con dependencias, variables de entorno y ramas, está en `docs/agent
 | `docs/agentes/reglas-logs.md`             | Al agregar o cambiar registros                                           |
 | `docs/agentes/reglas-git.md`              | Al preparar commits, ramas, ganchos o plantillas                         |
 | `docs/agentes/reglas-validacion.md`       | Al cerrar una tarea con revisión de seguridad o antislop                 |
-| `docs/agentes/reglas-verificacion.md`     | Al probar en navegador, correr E2E o medir cobertura                     |
+| `docs/agentes/reglas-verificacion.md`     | Al probar en navegador, medir rendimiento o medir cobertura              |
 | `docs/agentes/reglas-esperas.md`          | Siempre que haya que esperar un proceso, un servicio o un CI             |
 | `docs/agentes/reglas-reporte.md`          | Al entregar el reporte final                                             |
 | `docs/agentes/checklist-lanzamiento.md`   | Antes de desplegar o de abrir la app a nuevas personas                   |
@@ -102,7 +102,7 @@ Resumen operativo. El texto completo está en los documentos enlazados.
 - Rama única: `main`. Prohibido crear ramas de entorno.
 - El agente puede hacer `git add`, inspeccionar historial y hacer merges locales. No commitea, no pushea y no abre PRs por su cuenta.
 - Al cerrar cada fase se entrega la secuencia exacta de comandos para que la persona los ejecute.
-- Ganchos: `pre-commit` corre lint-staged, el typecheck y el lint solo de lo afectado desde `HEAD`, el formato de los archivos preparados y `shellcheck bin/*`; `pre-push` corre todo (typecheck, lint, build y test). Nunca se saltan.
+- Ganchos: `pre-commit` corre lint-staged y, según el tipo de archivo preparado, formato, lint y typecheck de lo afectado desde `HEAD` más shellcheck si hay shell o archivos de `bin/`; `pre-push` valida según el tipo de archivo cambiado (docs solo formato; código typecheck, lint, test y build) y agrega la validación de migraciones y `.env.example`. Nunca se saltan.
 - Sin CI en la nube en un proyecto personal privado. Detalle en `docs/agentes/reglas-git.md`.
 
 ## Reporte final
@@ -184,7 +184,9 @@ pnpm lint
 pnpm test
 ```
 
-La verificación en navegador, los E2E, la cobertura y el cierre antes del push están en `docs/agentes/reglas-verificacion.md`.
+Cuando el cambio toca rendimiento o interfaz, la medición local se hace con `pnpm perf` (presupuestos y comandos en `docs/agentes/reglas-frontend.md`).
+
+La verificación en navegador, la cobertura, el rendimiento y el cierre antes del push están en `docs/agentes/reglas-verificacion.md`. Los E2E por CLI se retiraron el 15/12/2026 por decisión de la persona responsable.
 
 ## Lo que NO se hace
 
