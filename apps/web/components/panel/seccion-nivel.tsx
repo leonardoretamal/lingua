@@ -1,4 +1,5 @@
 import type { NivelMapa } from '@/lib/panel'
+import { calcularPorcentajeAvance, formatearPorcentaje } from '@/lib/porcentaje-avance'
 import { Badge } from '@lingua/ui/components/badge'
 import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
@@ -51,12 +52,14 @@ function varianteBadge(nivel: NivelMapa) {
 }
 
 export function SeccionNivel({ nivel }: PropsSeccionNivel) {
-  const porcentaje =
-    nivel.leccionesTotales > 0 ? nivel.leccionesCompletadas / nivel.leccionesTotales : 0
-  const porcentajeEntero = Math.round(porcentaje * 100)
+  const porcentajeEntero = calcularPorcentajeAvance(
+    nivel.leccionesCompletadas,
+    nivel.leccionesTotales,
+  )
   const esActual = nivel.estado === 'actual'
   const esCompletado = nivel.estado === 'completado'
   const sinContenido = nivel.esFuturo || nivel.unidades.length === 0
+  const muestraConteo = !sinContenido && nivel.leccionesTotales > 0
 
   return (
     <details open={esActual} className="group">
@@ -69,7 +72,12 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
           )}
         >
           <div className="flex items-center gap-4">
-            <AnilloProgreso valor={porcentajeEntero} tamano={64} grosor={7}>
+            <AnilloProgreso
+              valor={porcentajeEntero}
+              tamano={64}
+              grosor={7}
+              etiqueta={`Avance del nivel ${nivel.nivelCefr}`}
+            >
               <span
                 className={cn(
                   'font-display text-lg leading-none font-semibold',
@@ -90,10 +98,18 @@ export function SeccionNivel({ nivel }: PropsSeccionNivel) {
                   {nivel.esFuturo ? 'Próximamente' : ETIQUETA_ESTADO[nivel.estado]}
                 </Badge>
               </div>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {nivel.esFuturo
-                  ? 'Sin contenido todavía'
-                  : `${nivel.leccionesCompletadas} de ${nivel.leccionesTotales} lecciones`}
+              <p className="mt-1 flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">
+                {muestraConteo ? (
+                  <>
+                    <span>
+                      {nivel.leccionesCompletadas} de {nivel.leccionesTotales} lecciones
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{formatearPorcentaje(porcentajeEntero)}</span>
+                  </>
+                ) : (
+                  'Sin contenido todavía'
+                )}
               </p>
             </div>
             <ChevronDownIcon

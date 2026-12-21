@@ -57,7 +57,7 @@ export const esquemaValorEjercicio: z.ZodType<ValorEjercicio> = z.discriminatedU
 // Los ejercicios locales y los de voz envian `valor` y el servidor recalcula.
 // Los que se corrigen con IA no se pueden recomputar en el servidor, asi que
 // envian `puntaje` y `correcto` (el alcance de la opcion 2 del issue #12).
-export const esquemaResultadoProgreso = z.union([
+const esquemaResultadoProgresoRespondido = z.union([
   z.object({
     ejercicioId: z.uuid(),
     valor: esquemaValorEjercicio,
@@ -69,6 +69,14 @@ export const esquemaResultadoProgreso = z.union([
   }),
 ])
 
+export const esquemaResultadoProgreso = z.union([
+  ...esquemaResultadoProgresoRespondido.options,
+  z.object({
+    ejercicioId: z.uuid(),
+    omitido: z.literal(true),
+  }),
+])
+
 export const esquemaSolicitudProgreso = z.discriminatedUnion('modo', [
   z.object({
     modo: z.literal('leccion'),
@@ -77,7 +85,7 @@ export const esquemaSolicitudProgreso = z.discriminatedUnion('modo', [
   }),
   z.object({
     modo: z.literal('repaso'),
-    resultados: z.array(esquemaResultadoProgreso).min(1).max(50),
+    resultados: z.array(esquemaResultadoProgresoRespondido).min(1).max(50),
   }),
   z.object({
     modo: z.literal('chat'),

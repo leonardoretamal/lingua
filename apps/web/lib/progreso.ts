@@ -46,10 +46,12 @@ import {
   ejerciciosCalificables,
   ordenarParaCandado,
   predecesorasPendientes,
+  permiteOmitidosEnLeccion,
   pruebaNivelAprobada,
   puedeCerrarPorModoLeccion,
-  validarConjuntoCompleto,
+  validarConjuntoConOmitidos,
 } from './progreso-integridad'
+import { mejorPuntaje } from './progreso-puntaje'
 import { calidadDesdePuntaje, calcularSm2, type EstadoSm2 } from './repaso'
 import { fuerzaDesde, palabrasDeEjercicio } from './vocabulario'
 
@@ -73,6 +75,10 @@ function calcularPuntajesPorEjercicio(
   const puntajePorId = new Map<string, number>()
 
   for (const resultado of resultados) {
+    if ('omitido' in resultado) {
+      continue
+    }
+
     const fila = porId.get(resultado.ejercicioId)
 
     if (!fila) {
@@ -344,8 +350,12 @@ async function actualizarTarjetasRepaso(
   usuarioId: string,
   ejercicios: { id: string; difficulty: number }[],
   puntajePorId: Map<string, number>,
+  omitidos: { id: string }[] = [],
 ): Promise<number> {
-  if (ejercicios.length === 0) {
+  const idsOmitidos = new Set(omitidos.map((ejercicio) => ejercicio.id))
+  const ids = [...new Set([...ejercicios.map((ejercicio) => ejercicio.id), ...idsOmitidos])]
+
+  if (ids.length === 0) {
     return 0
   }
 
@@ -353,16 +363,9 @@ async function actualizarTarjetasRepaso(
   const existentes = await tx
     .select()
     .from(reviewCards)
-    .where(
-      and(
-        eq(reviewCards.userId, usuarioId),
-        inArray(
-          reviewCards.exerciseId,
-          ejercicios.map((ejercicio) => ejercicio.id),
-        ),
-      ),
-    )
+    .where(and(eq(reviewCards.userId, usuarioId), inArray(reviewCards.exerciseId, ids)))
   const porEjercicio = new Map(existentes.map((tarjeta) => [tarjeta.exerciseId, tarjeta]))
+  let actualizadas = 0
 
   for (const ejercicio of ejercicios) {
     const calidad = calidadDesdePuntaje(puntajePorId.get(ejercicio.id) ?? 0)
@@ -406,9 +409,30 @@ async function actualizarTarjetasRepaso(
         nextReview: nuevo.nextReview,
       })
     }
+
+    actualizadas += 1
   }
 
-  return ejercicios.length
+  // Un salto no cuenta como fallo ni como acierto, pero deja una tarjeta
+  // nueva para poder practicar el ejercicio despues en el repaso.
+  for (const exerciseId of idsOmitidos) {
+    if (porEjercicio.has(exerciseId)) {
+      continue
+    }
+
+    await tx.insert(reviewCards).values({
+      userId: usuarioId,
+      exerciseId,
+      easeFactor: 2.5,
+      interval: 0,
+      repetitions: 0,
+      failureCount: 0,
+      nextReview: ahora,
+    })
+    actualizadas += 1
+  }
+
+  return actualizadas
 }
 
 // Un ejercicio se considera superado con el mismo umbral con el que se aprueba
@@ -447,7 +471,12 @@ async function actualizarBandejaDeErrores(
   const porEjercicio = new Map(existentes.map((fila) => [fila.exerciseId, fila]))
 
   for (const ejercicio of ejercicios) {
-    const puntaje = puntajePorId.get(ejercicio.id) ?? 0
+    const puntaje = puntajePorId.get(ejercicio.id)
+
+    if (puntaje === undefined) {
+      continue
+    }
+
     const fila = porEjercicio.get(ejercicio.id)
 
     if (puntaje >= UMBRAL_ACIERTO) {
@@ -639,25 +668,37 @@ export async function registrarLeccionCompletada(
         .filter((ejercicio) => ejercicio.tipo === 'presentacion')
         .map((ejercicio) => ejercicio.id),
     )
-    const idsLeccion = calificables.map((ejercicio) => ejercicio.id)
-    const idsEnviados = resultados
+    const resultadosEnviados = resultados.filter(
+      (resultado) => !idsPresentacion.has(resultado.ejercicioId),
+    )
+    const idsRespondidos = resultadosEnviados
+      .filter((resultado) => !('omitido' in resultado))
       .map((resultado) => resultado.ejercicioId)
-      .filter((id) => !idsPresentacion.has(id))
+    const idsOmitidos = resultadosEnviados
+      .filter((resultado) => 'omitido' in resultado)
+      .map((resultado) => resultado.ejercicioId)
 
-    if (!validarConjuntoCompleto(idsLeccion, idsEnviados)) {
+    if (idsOmitidos.length > 0 && !permiteOmitidosEnLeccion(leccion.tipo)) {
       return null
     }
 
-    const puntajePorId = calcularPuntajesPorEjercicio(calificables, resultados)
-    await actualizarFuerzaVocabulario(tx, usuarioId, calificables, puntajePorId, leccion.id)
+    if (!validarConjuntoConOmitidos(calificables, idsRespondidos, idsOmitidos)) {
+      return null
+    }
+
+    const setOmitidos = new Set(idsOmitidos)
+    const respondidos = calificables.filter((ejercicio) => !setOmitidos.has(ejercicio.id))
+    const omitidosCalificables = calificables.filter((ejercicio) => setOmitidos.has(ejercicio.id))
+    const puntajePorId = calcularPuntajesPorEjercicio(calificables, resultadosEnviados)
+    await actualizarFuerzaVocabulario(tx, usuarioId, respondidos, puntajePorId, leccion.id)
 
     const promedio =
-      calificables.length > 0
+      respondidos.length > 0
         ? Math.round(
-            calificables.reduce(
+            respondidos.reduce(
               (suma, ejercicio) => suma + (puntajePorId.get(ejercicio.id) ?? 0),
               0,
-            ) / calificables.length,
+            ) / respondidos.length,
           )
         : 0
 
@@ -678,7 +719,7 @@ export async function registrarLeccionCompletada(
     let xpOtorgado = 0
 
     if (primeraVez) {
-      for (const ejercicio of calificables) {
+      for (const ejercicio of respondidos) {
         xpOtorgado += calcularXpEjercicio(ejercicio.difficulty, puntajePorId.get(ejercicio.id) ?? 0)
       }
 
@@ -696,19 +737,25 @@ export async function registrarLeccionCompletada(
           xp: xpOtorgado,
         })
       }
+    } else if (progresoExistente && promedio > (progresoExistente.score ?? 0)) {
+      await tx
+        .update(userProgress)
+        .set({ score: mejorPuntaje(progresoExistente.score, promedio) })
+        .where(eq(userProgress.id, progresoExistente.id))
     }
 
     const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
     const tarjetasActualizadas = await actualizarTarjetasRepaso(
       tx,
       usuarioId,
-      calificables,
+      respondidos,
       puntajePorId,
+      omitidosCalificables,
     )
     await actualizarBandejaDeErrores(
       tx,
       usuarioId,
-      calificables.map((ejercicio) => ({ id: ejercicio.id, lessonId: leccion.id })),
+      respondidos.map((ejercicio) => ({ id: ejercicio.id, lessonId: leccion.id })),
       puntajePorId,
       leccion.tipo === 'prueba-nivel' || leccion.tipo === 'prueba-unidad' ? 'prueba' : 'leccion',
     )
@@ -814,6 +861,11 @@ export async function registrarChatAprobado(
           xp: xpOtorgado,
         })
       }
+    } else if (progresoExistente && puntaje > (progresoExistente.score ?? 0)) {
+      await tx
+        .update(userProgress)
+        .set({ score: mejorPuntaje(progresoExistente.score, puntaje) })
+        .where(eq(userProgress.id, progresoExistente.id))
     }
 
     const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
@@ -916,6 +968,11 @@ export async function registrarLlamadaAprobada(
           xp: xpOtorgado,
         })
       }
+    } else if (progresoExistente && puntaje > (progresoExistente.score ?? 0)) {
+      await tx
+        .update(userProgress)
+        .set({ score: mejorPuntaje(progresoExistente.score, puntaje) })
+        .where(eq(userProgress.id, progresoExistente.id))
     }
 
     const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
@@ -943,6 +1000,25 @@ export async function registrarRepaso(
 
   return baseDeDatos.transaction(async (tx) => {
     const ahora = new Date()
+    const resultadosRespondidos = resultados.filter((resultado) => !('omitido' in resultado))
+
+    if (resultadosRespondidos.length === 0) {
+      const filaXp = await tx.query.userXp.findFirst({
+        where: (campos, operadores) => operadores.eq(campos.userId, usuarioId),
+      })
+      const totalXp = filaXp?.totalXp ?? 0
+
+      return {
+        xpGanado: 0,
+        xpTotal: totalXp,
+        nivel: calcularNivel(totalXp).nivel,
+        racha: filaXp?.streak ?? 0,
+        congeladaUsada: false,
+        tarjetasActualizadas: 0,
+        logros: [],
+      }
+    }
+
     const filasEjercicios = await tx
       .select({
         id: exercises.id,
@@ -956,11 +1032,11 @@ export async function registrarRepaso(
       .where(
         inArray(
           exercises.id,
-          resultados.map((resultado) => resultado.ejercicioId),
+          resultadosRespondidos.map((resultado) => resultado.ejercicioId),
         ),
       )
 
-    const puntajePorId = calcularPuntajesPorEjercicio(filasEjercicios, resultados)
+    const puntajePorId = calcularPuntajesPorEjercicio(filasEjercicios, resultadosRespondidos)
     await actualizarFuerzaVocabulario(
       tx,
       usuarioId,

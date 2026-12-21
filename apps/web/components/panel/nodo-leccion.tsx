@@ -1,4 +1,5 @@
 import type { NodoLeccion as NodoLeccionDatos } from '@/lib/panel'
+import { esPuntajePerfecto, formatearPuntajePorcentaje } from '@/lib/puntaje-formato'
 import { ETIQUETAS_INTENCION } from '@lingua/types'
 import type { IntencionLeccion } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
@@ -27,6 +28,8 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
   const esPruebaUnidad = leccion.esPruebaUnidad
   const esChat = leccion.esChat
   const esLlamada = leccion.esLlamada
+  const porcentaje = formatearPuntajePorcentaje(leccion.puntaje)
+  const esPerfecto = esPuntajePerfecto(leccion.puntaje)
 
   const circulo = (
     <span
@@ -99,17 +102,36 @@ export function NodoLeccion({ leccion }: PropsNodoLeccion) {
           </Badge>
         ) : null}
       </span>
-      <span className="truncate text-xs text-muted-foreground">
-        {completada
-          ? `Completada${leccion.puntaje !== null ? ` · ${leccion.puntaje} de 100` : ''} · ${leccion.duracionMinutos} min`
-          : actual
+      {completada ? (
+        <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
+          <span className="min-w-0 break-words">
+            {`Completada${porcentaje && !esPerfecto ? ` · ${porcentaje}` : ''} · ${leccion.duracionMinutos} min`}
+          </span>
+          {porcentaje ? (
+            esPerfecto ? (
+              <Badge variant="outline" className="gap-1">
+                <CheckIcon className="text-success" aria-hidden="true" />
+                {porcentaje}
+              </Badge>
+            ) : (
+              <Badge variant="outline" className="gap-1">
+                <RotateCcwIcon aria-hidden="true" />
+                Mejorar
+              </Badge>
+            )
+          ) : null}
+        </span>
+      ) : (
+        <span className="truncate text-xs text-muted-foreground">
+          {actual
             ? esPrueba
               ? `Demuestra lo aprendido en el nivel · ${leccion.duracionMinutos} min`
               : esPruebaUnidad
                 ? `Demuestra lo aprendido en la unidad · ${leccion.duracionMinutos} min`
                 : `Continuar aquí · ${leccion.duracionMinutos} min`
             : `Se desbloquea al avanzar · ${leccion.duracionMinutos} min`}
-      </span>
+        </span>
+      )}
     </span>
   )
 

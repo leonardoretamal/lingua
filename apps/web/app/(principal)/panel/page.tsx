@@ -18,6 +18,7 @@ import Link from 'next/link'
 
 import { MapaRecorridoNiveles } from '@/components/panel/mapa-niveles'
 import { obtenerMapaNiveles, obtenerSugerenciaSesion } from '@/lib/panel'
+import { formatearPorcentaje, resumirAvanceCurso } from '@/lib/porcentaje-avance'
 import { obtenerSesion } from '@/lib/sesion'
 
 export const metadata: Metadata = {
@@ -40,20 +41,14 @@ export default async function PaginaPanel() {
   ])
 
   const nivelesConContenido = mapa.niveles.filter((nivel) => !nivel.esFuturo)
-  const leccionesTotales = nivelesConContenido.reduce(
-    (total, nivel) => total + nivel.leccionesTotales,
-    0,
-  )
-  const leccionesCompletadas = nivelesConContenido.reduce(
-    (total, nivel) => total + nivel.leccionesCompletadas,
-    0,
-  )
-  const porcentaje =
-    leccionesTotales > 0 ? Math.round((leccionesCompletadas / leccionesTotales) * 100) : 0
+  const { leccionesCompletadas, leccionesTotales, porcentaje } = resumirAvanceCurso(mapa.niveles)
   const nivelesCompletados = nivelesConContenido.filter(
     (nivel) => nivel.estado === 'completado',
   ).length
-  const codigoNivelActual = mapa.nivelActual?.nivelCefr ?? 'A0'
+  const todosCompletados =
+    nivelesConContenido.length > 0 &&
+    nivelesConContenido.every((nivel) => nivel.estado === 'completado')
+  const codigoNivelActual = mapa.nivelActual?.nivelCefr ?? (todosCompletados ? 'Completo' : 'A0')
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
@@ -71,14 +66,17 @@ export default async function PaginaPanel() {
             </p>
           </div>
           <div className="flex items-center gap-5 rounded-xl border border-border bg-card p-4 shadow-sm">
-            <AnilloProgreso valor={porcentaje} tamano={104} grosor={9}>
-              <span className="text-2xl leading-none font-semibold">{porcentaje}%</span>
+            <AnilloProgreso valor={porcentaje} tamano={104} grosor={9} etiqueta="Avance del curso">
+              <span className="text-2xl leading-none font-semibold">
+                {formatearPorcentaje(porcentaje)}
+              </span>
               <span className="text-[0.65rem] text-muted-foreground">del curso</span>
             </AnilloProgreso>
             <p className="text-sm text-muted-foreground">
               Llevas <span className="font-medium text-foreground">{leccionesCompletadas}</span> de{' '}
-              <span className="font-medium text-foreground">{leccionesTotales}</span> lecciones.
-              Sigue así y desbloquea el siguiente nivel.
+              <span className="font-medium text-foreground">{leccionesTotales}</span> lecciones (
+              {formatearPorcentaje(porcentaje)} completado). Sigue así y desbloquea el siguiente
+              nivel.
             </p>
           </div>
         </div>

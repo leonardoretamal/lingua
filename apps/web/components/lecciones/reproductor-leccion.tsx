@@ -19,6 +19,7 @@ import type {
 import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
 import { Button } from '@lingua/ui/components/button'
+import { DialogoConfirmacion } from '@lingua/ui/components/dialogo-confirmacion'
 import { EstadoCarga } from '@lingua/ui/components/estado-carga'
 import { EstadoError } from '@lingua/ui/components/estado-error'
 import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
@@ -30,6 +31,7 @@ import {
   CircleXIcon,
   LightbulbIcon,
   MessageSquareWarningIcon,
+  SkipForwardIcon,
   Volume2Icon,
   VolumeXIcon,
   XIcon,
@@ -48,6 +50,8 @@ import {
   esEjercicioTextoGuiado,
   esEjercicioVoz,
 } from '@/lib/correctores'
+import { permiteOmitidosEnLeccion } from '@/lib/progreso-integridad'
+import { construirDetalleErrores } from '@/lib/detalle-errores'
 import {
   refutarCorreccion,
   solicitarCorreccion,
@@ -74,6 +78,7 @@ import {
   sonarError,
 } from '@/lib/sonidos-feedback'
 
+import { DetalleErroresLeccion } from './detalle-errores-leccion'
 import { EjercicioConversacion } from './ejercicio-conversacion'
 import { EjercicioEmparejar } from './ejercicio-emparejar'
 import { EjercicioGramatica } from './ejercicio-gramatica'
@@ -180,6 +185,7 @@ export function ReproductorLeccion({
   const [cargandoDiagnostico, setCargandoDiagnostico] = useState(false)
   const [valor, setValor] = useState<ValorEjercicio | null>(null)
   const [valores, setValores] = useState<(ValorEjercicio | undefined)[]>([])
+  const [omitidos, setOmitidos] = useState<Set<number>>(() => new Set())
   const [resultado, setResultado] = useState<ResultadoEjercicio | null>(null)
   const [resultados, setResultados] = useState<(ResultadoEjercicio | undefined)[]>([])
   const [reinicio, setReinicio] = useState(0)
@@ -274,6 +280,10 @@ export function ReproductorLeccion({
           return []
         }
 
+        if (omitidos.has(posicion) && item.tipo === 'pronunciar') {
+          return [{ ejercicioId: item.id, omitido: true }]
+        }
+
         const resultadoItem = resultados[posicion]
 
         if (!resultadoItem) {
@@ -332,7 +342,7 @@ export function ReproductorLeccion({
     } finally {
       setGuardandoProgreso(false)
     }
-  }, [ejercicios, idsRepaso, leccion, modo, resultados, valores])
+  }, [ejercicios, idsRepaso, leccion, modo, omitidos, resultados, valores])
 
   useEffect(() => {
     if (!completado || guardadoRef.current) {
@@ -429,6 +439,9 @@ export function ReproductorLeccion({
       .map((clave) => ejercicios[Number(clave)])
       .filter((item): item is EjercicioReproducible => item !== undefined)
       .map((item) => NOMBRES_EJERCICIO_REPASO[item.tipo] ?? item.tipo)
+    const erroresLeccion = construirDetalleErrores(ejercicios, resultados, valores).filter(
+      (error) => !idsRepaso.has(error.ejercicioId),
+    )
 
     return (
       <div
@@ -512,6 +525,24 @@ export function ReproductorLeccion({
               <p>{titulosRepasados.join(', ')}</p>
             </div>
           ) : null}
+          {(() => {
+            const omitidosLeccion = [...omitidos].filter(
+              (posicion) => !idsRepaso.has(ejercicios[posicion]?.id ?? ''),
+            ).length
+
+            if (omitidosLeccion === 0) {
+              return null
+            }
+
+            return (
+              <p className="max-w-md text-center text-xs text-muted-foreground">
+                {omitidosLeccion === 1
+                  ? 'Omitiste 1 ejercicio de pronunciación. Puedes practicarlo después en el repaso o en el modo audio.'
+                  : `Omitiste ${omitidosLeccion} ejercicios de pronunciación. Puedes practicarlos después en el repaso o en el modo audio.`}
+              </p>
+            )
+          })()}
+          <DetalleErroresLeccion errores={erroresLeccion} />
           <div className="flex flex-wrap justify-center gap-2">
             {modo === 'leccion' && leccion.siguiente ? (
               <Button
@@ -534,6 +565,7 @@ export function ReproductorLeccion({
                   setCargandoDiagnostico(false)
                   setValor(null)
                   setValores([])
+                  setOmitidos(new Set())
                   setResultado(null)
                   setResultados([])
                   setDetalle(null)
@@ -573,6 +605,24 @@ export function ReproductorLeccion({
 
   const fase = FASE_POR_TIPO[ejercicio.tipo]
   const bloqueado = resultado !== null
+  const hayRespuestaPropia = resultados.some(
+    (item, posicion) => item !== undefined && !idsRepaso.has(ejercicios[posicion]?.id ?? ''),
+  )
+  const haySiguienteCalificable = cola.slice(cursor + 1).some((posicion) => {
+    const item = ejercicios[posicion]
+    return (
+      item !== undefined &&
+      !idsRepaso.has(item.id) &&
+      item.tipo !== 'presentacion' &&
+      !omitidos.has(posicion)
+    )
+  })
+  const puedeSaltar =
+    modo === 'leccion' &&
+    ejercicio.tipo === 'pronunciar' &&
+    permiteOmitidosEnLeccion(leccion.tipo) &&
+    resultado === null
+  const puedeSaltarSinBloquear = hayRespuestaPropia || haySiguienteCalificable
   const puedeRefutar =
     resultado !== null &&
     !resultado.correcto &&
@@ -785,6 +835,32 @@ export function ReproductorLeccion({
     }
 
     if (cursor + 1 >= longitudCola) {
+      setCompletado(true)
+      return
+    }
+
+    setCursor(cursor + 1)
+    limpiarCorreccion()
+  }
+
+  function saltarEjercicio() {
+    if (!ejercicio || ejercicio.tipo !== 'pronunciar' || resultado) {
+      return
+    }
+
+    setOmitidos((actual) => new Set(actual).add(indice))
+    setResultados((actual) => {
+      const copia = [...actual]
+      copia[indice] = undefined
+      return copia
+    })
+    setIntentos((actual) => {
+      const copia = { ...actual }
+      delete copia[indice]
+      return copia
+    })
+
+    if (cursor + 1 >= cola.length) {
       setCompletado(true)
       return
     }
@@ -1380,7 +1456,25 @@ export function ReproductorLeccion({
             <span className="text-xs text-muted-foreground">
               Ejercicio {cursor + 1} de {total}
             </span>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap justify-end gap-2">
+              {puedeSaltar ? (
+                <DialogoConfirmacion
+                  disparador={
+                    <Button
+                      variant="outline"
+                      className="min-h-11 rounded-full"
+                      disabled={!puedeSaltarSinBloquear}
+                    >
+                      <SkipForwardIcon className="size-4" aria-hidden="true" />
+                      Saltar
+                    </Button>
+                  }
+                  titulo="¿Saltar este ejercicio de pronunciación?"
+                  descripcion="No contará como error ni acierto. Podrás practicarlo después en el repaso o en el modo audio."
+                  textoConfirmar="Saltar ejercicio"
+                  onConfirmar={saltarEjercicio}
+                />
+              ) : null}
               {ejercicio.tipo === 'presentacion' ? (
                 <Button className="min-h-11 rounded-full px-6" onClick={continuar}>
                   Continuar

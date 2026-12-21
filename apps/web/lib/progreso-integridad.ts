@@ -65,6 +65,68 @@ export function validarConjuntoCompleto(idsLeccion: string[], idsEnviados: strin
   return true
 }
 
+// Solo los ejercicios de pronunciacion se pueden saltar desde el cliente.
+export function esEjercicioOmitible(tipo: string): boolean {
+  return tipo === 'pronunciar'
+}
+
+// Las pruebas de nivel y de unidad evaluan la leccion completa; el repaso y la
+// revision tampoco aceptan saltos.
+export function permiteOmitidosEnLeccion(tipoLeccion: string): boolean {
+  return tipoLeccion !== 'prueba-nivel' && tipoLeccion !== 'prueba-unidad'
+}
+
+// El conjunto debe cubrir exactamente los ejercicios de la leccion: responder
+// y omitir son excluyentes, no hay repetidos y solo se puede omitir un
+// ejercicio de tipo pronunciar. Al menos uno debe quedar respondido.
+export function validarConjuntoConOmitidos(
+  ejercicios: { id: string; tipo: string }[],
+  idsRespondidos: string[],
+  idsOmitidos: string[],
+): boolean {
+  if (ejercicios.length === 0 || idsRespondidos.length === 0) {
+    return false
+  }
+
+  const tipoPorId = new Map<string, string>()
+
+  for (const ejercicio of ejercicios) {
+    if (tipoPorId.has(ejercicio.id)) {
+      return false
+    }
+
+    tipoPorId.set(ejercicio.id, ejercicio.tipo)
+  }
+
+  const respondidos = new Set<string>()
+
+  for (const id of idsRespondidos) {
+    if (!tipoPorId.has(id) || respondidos.has(id)) {
+      return false
+    }
+
+    respondidos.add(id)
+  }
+
+  const omitidos = new Set<string>()
+
+  for (const id of idsOmitidos) {
+    const tipo = tipoPorId.get(id)
+
+    if (tipo === undefined || omitidos.has(id) || respondidos.has(id)) {
+      return false
+    }
+
+    if (!esEjercicioOmitible(tipo)) {
+      return false
+    }
+
+    omitidos.add(id)
+  }
+
+  return respondidos.size + omitidos.size === tipoPorId.size
+}
+
 // La presentacion es informativa (no se responde ni se aprueba) y el cliente
 // nunca la envia. Se excluye del conjunto exigido y del puntaje para que la
 // validacion de "conjunto completo" no la reclame.

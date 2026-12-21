@@ -16,7 +16,7 @@ Supabase (PostgreSQL) con Drizzle ORM. Sin SQL a mano y sin TypeORM. Las migraci
 - exercises (lessonId, cefrLevel, tipo, formality, payload JSONB).
 - grammar_rules (cefrLevel, slug, name, formula, examples JSONB, exceptions JSONB, comparisonEs, comparisonEn, comparisonZh, advancedExamples JSONB, etymology); los campos de gramática profunda se agregaron el 21/09/2026 con la migración 0007.
 - lesson_grammar (lessonId, grammarRuleId).
-- user_progress (userId, lessonId, completed, score, xp).
+- user_progress (userId, lessonId, completed, score del mejor puntaje aprobado, xp).
 - user_xp (userId, totalXp, level, streak, streakFreezes, streakFreezeMonth, lastPracticeDate, dailyGoalMinutes, deepGrammarMode, reminderEnabled, reminderHour, reminderTimezone, lastReminderSentAt); `streak_freeze_month` se agregó en FASE 9 con la migración 0005.
 - push_subscriptions (userId, endpoint único, p256dh, auth, expirationTime, userAgent), agregada en FASE 8 con la migración 0004.
 - weekly_challenges con índice único (userId, weekStart), agregado en FASE 10 con la migración 0006.

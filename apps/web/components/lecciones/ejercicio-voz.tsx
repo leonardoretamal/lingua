@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import { useTranscripcion } from '@/hooks/use-transcripcion'
 import type { AnalisisPronunciacion } from '@/lib/voz/comparacion'
 import { analizarPronunciacion, elegirMejorTranscripcion } from '@/lib/voz/comparacion'
+import { esGrabando, esProcesando, etiquetaGrabacion } from '@/lib/voz/estado-grabacion'
 
 interface PropsEjercicioVoz {
   modo: 'pronunciar' | 'dictado'
@@ -69,6 +70,7 @@ function DesglosePronunciacion({ analisis }: { analisis: AnalisisPronunciacion }
 
 export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: PropsEjercicioVoz) {
   const transcripcionesRef = useRef<string[]>([])
+  const montadoRef = useRef(true)
 
   // Al reintentar el ejercicio el valor se limpia; también se descartan las
   // transcripciones acumuladas para empezar de cero.
@@ -78,8 +80,20 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
     }
   }, [valor])
 
+  useEffect(() => {
+    montadoRef.current = true
+
+    return () => {
+      montadoRef.current = false
+    }
+  }, [])
+
   const registrarTranscripcion = useCallback(
     (texto: string) => {
+      if (!montadoRef.current) {
+        return
+      }
+
       transcripcionesRef.current = [...transcripcionesRef.current, texto]
       const mejor = elegirMejorTranscripcion(payload.coreano, transcripcionesRef.current)
       onCambio({ tipo: 'voz', transcripcion: mejor })
@@ -97,8 +111,8 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
   )
 
   const { estado, iniciar, detener } = useTranscripcion({ onAutoDetener: alTranscribir })
-  const grabando = estado === 'grabando'
-  const transcribiendo = estado === 'transcribiendo'
+  const grabando = esGrabando(estado)
+  const transcribiendo = esProcesando(estado)
   const mostrarTexto = modo === 'pronunciar' || bloqueado
   const analisis =
     valor && valor.transcripcion.trim().length > 0
@@ -149,23 +163,44 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
           className="size-16"
           autoReproducir={!mostrarTexto}
         />
-        <Button
-          type="button"
-          variant={grabando ? 'destructive' : 'default'}
-          size="lg"
-          disabled={bloqueado || transcribiendo}
-          onClick={() => void alternarGrabacion()}
-          className={cn('h-14 gap-3 rounded-full px-8 text-base', grabando && 'animate-latido')}
-        >
-          {transcribiendo ? (
-            <LoaderCircleIcon className="size-5 animate-spin" />
-          ) : grabando ? (
-            <SquareIcon className="size-5" />
-          ) : (
-            <MicIcon className="size-5" />
-          )}
-          {transcribiendo ? 'Transcribiendo...' : grabando ? 'Detener' : 'Grabar'}
-        </Button>
+        <div className="flex min-h-14 w-full flex-wrap items-center justify-center gap-2 sm:gap-3">
+          {grabando ? (
+            <p
+              key="estado-grabacion"
+              role="status"
+              aria-live="polite"
+              className="flex min-h-11 items-center gap-2 rounded-full border border-destructive/40 bg-destructive/10 px-3 text-sm font-medium text-foreground"
+            >
+              <span
+                className="size-2.5 shrink-0 rounded-full bg-destructive motion-safe:animate-pulse motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+              {etiquetaGrabacion(estado)}
+            </p>
+          ) : null}
+          <Button
+            key="boton-grabacion"
+            type="button"
+            variant={grabando ? 'destructive' : 'default'}
+            size="lg"
+            disabled={bloqueado || transcribiendo}
+            aria-busy={transcribiendo}
+            onClick={() => void alternarGrabacion()}
+            className="h-14 gap-3 rounded-full px-6 text-base sm:px-8"
+          >
+            {transcribiendo ? (
+              <LoaderCircleIcon
+                className="size-5 motion-safe:animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+            ) : grabando ? (
+              <SquareIcon className="size-5" aria-hidden="true" />
+            ) : (
+              <MicIcon className="size-5" aria-hidden="true" />
+            )}
+            {grabando ? 'Detener' : etiquetaGrabacion(estado)}
+          </Button>
+        </div>
       </div>
       {valor ? (
         <p
@@ -177,7 +212,7 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
           Escuchamos: {valor.transcripcion}
         </p>
       ) : null}
-      {analisis && bloqueado ? <DesglosePronunciacion analisis={analisis} /> : null}
+      {analisis && (valor || bloqueado) ? <DesglosePronunciacion analisis={analisis} /> : null}
     </div>
   )
 }

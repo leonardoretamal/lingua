@@ -121,7 +121,7 @@ La estructura completa del monorepo y la decisión de no migrar a Arquitectura H
 - `/panel`: dashboard dentro del grupo (principal), con el layout de la aplicación.
 - `/alfabeto`: pantalla de las 47 letras del hangul con romanización, nota de pronunciación, ejemplo con audio y el motor de voz.
 - `/numeros`: explorador de los 99 números de cada sistema (nativos y sino-coreanos) con pestañas, paginación por decenas en la URL, romanización, traducción y audio; además, los contadores, la hora y los precios.
-- `/estadisticas`: resumen, racha congelada, gráfica de XP de 30 días, logros y botón Compartir mi progreso.
+- `/estadisticas`: resumen, racha congelada, gráfica de XP de 30 días, historial paginado de lecciones completadas con mejor puntaje, logros y botón Compartir mi progreso.
 - `/gramatica`: índice buscable con filtro por nivel CEFR y paginación; las reglas se desbloquean según el nivel alcanzado en el curso (no por el interruptor de gramática profunda) y cada tarjeta y la cabecera explican por qué una regla sigue bloqueada; el modo profundo sigue controlando el badge, los ejemplos avanzados, las comparaciones con inglés y chino y la etimología.
 - `/gramatica/[slug]/repaso`: repaso a pantalla completa de una regla gramatical concreta (hasta 10 ejercicios, los más débiles primero), fuera del layout principal; respeta sesión y el desbloqueo por nivel de /gramatica y cierra con el flujo de repaso.
 - `/diario`: diario en coreano con una frase al día corregida por IA, chat de aclaración persistente por entrada e historial paginado. Queda oculto de toda la interfaz (barra de escritorio y barra móvil) por pedido de la usuaria, así que solo se llega por URL directa.

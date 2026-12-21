@@ -1,4 +1,5 @@
 import type { UnidadMapa } from '@/lib/panel'
+import { calcularPorcentajeAvance, formatearPorcentaje } from '@/lib/porcentaje-avance'
 import { Badge } from '@lingua/ui/components/badge'
 import { TarjetaSuperficie } from '@lingua/ui/components/tarjeta-superficie'
 import { AnilloProgreso } from '@lingua/ui/components/anillo-progreso'
@@ -13,9 +14,9 @@ interface PropsUnidadRecorrido {
 }
 
 export function UnidadRecorrido({ unidad }: PropsUnidadRecorrido) {
-  const porcentaje = unidad.total > 0 ? unidad.completadas / unidad.total : 0
-  const porcentajeEntero = Math.round(porcentaje * 100)
+  const porcentajeEntero = calcularPorcentajeAvance(unidad.completadas, unidad.total)
   const completa = unidad.total > 0 && unidad.completadas === unidad.total
+  const sinLecciones = unidad.total === 0
   const tieneLeccionActual = unidad.lecciones.some((leccion) => leccion.estado === 'actual')
 
   return (
@@ -23,11 +24,18 @@ export function UnidadRecorrido({ unidad }: PropsUnidadRecorrido) {
       <summary className="list-none cursor-pointer [&::-webkit-details-marker]:hidden">
         <TarjetaSuperficie className="rounded-3xl p-4">
           <div className="flex items-center gap-3.5">
-            <AnilloProgreso valor={porcentajeEntero} tamano={56} grosor={6}>
-              <span className="font-display text-sm leading-none font-semibold">
-                {porcentajeEntero}%
-              </span>
-            </AnilloProgreso>
+            {!sinLecciones ? (
+              <AnilloProgreso
+                valor={porcentajeEntero}
+                tamano={56}
+                grosor={6}
+                etiqueta={`Avance de la unidad ${unidad.titulo}`}
+              >
+                <span className="font-display text-sm leading-none font-semibold">
+                  {formatearPorcentaje(porcentajeEntero)}
+                </span>
+              </AnilloProgreso>
+            ) : null}
             <div className="min-w-0 flex-1">
               <h3 className="font-display text-base leading-snug font-semibold tracking-tight">
                 {unidad.titulo}
@@ -37,10 +45,15 @@ export function UnidadRecorrido({ unidad }: PropsUnidadRecorrido) {
                   {unidad.descripcion}
                 </p>
               ) : null}
+              {sinLecciones ? (
+                <p className="mt-0.5 text-xs text-muted-foreground">Sin lecciones todavía</p>
+              ) : null}
             </div>
-            <Badge variant={completa ? 'success' : 'secondary'} className="shrink-0">
-              {unidad.completadas} de {unidad.total}
-            </Badge>
+            {!sinLecciones ? (
+              <Badge variant={completa ? 'success' : 'secondary'} className="shrink-0">
+                {unidad.completadas} de {unidad.total}
+              </Badge>
+            ) : null}
             <ChevronDownIcon
               className="size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180"
               aria-hidden="true"

@@ -1,6 +1,8 @@
 import type { EstadoLeccion, ReglaNodo } from '@/lib/panel'
+import { esPuntajePerfecto, formatearPuntajePorcentaje } from '@/lib/puntaje-formato'
+import { Badge } from '@lingua/ui/components/badge'
 import { cn } from '@lingua/ui/lib/utils'
-import { BookOpenIcon, CheckIcon, LockIcon, PlayIcon } from 'lucide-react'
+import { BookOpenIcon, CheckIcon, LockIcon, PlayIcon, RotateCcwIcon } from 'lucide-react'
 import Link from 'next/link'
 
 interface PropsNodoGramaticaLeccion {
@@ -14,6 +16,8 @@ export function NodoGramaticaLeccion({ regla, slug, estado, puntaje }: PropsNodo
   const bloqueada = estado === 'bloqueada'
   const completada = estado === 'completada'
   const actual = estado === 'actual'
+  const porcentaje = formatearPuntajePorcentaje(puntaje)
+  const esPerfecto = esPuntajePerfecto(puntaje)
 
   const contenido = (
     <>
@@ -42,9 +46,24 @@ export function NodoGramaticaLeccion({ regla, slug, estado, puntaje }: PropsNodo
           Gramática
         </span>
         <span className="truncate text-sm font-medium">{regla.nombre}</span>
-        <span className="line-clamp-2 text-xs text-muted-foreground">
-          {completada && puntaje !== null ? `Completada · ${puntaje} de 100` : regla.formula}
-        </span>
+        {completada && porcentaje ? (
+          <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
+            <span>{esPerfecto ? 'Completada' : `Completada · ${porcentaje}`}</span>
+            {esPerfecto ? (
+              <Badge variant="outline" className="gap-1">
+                <CheckIcon className="text-success" aria-hidden="true" />
+                {porcentaje}
+              </Badge>
+            ) : (
+              <Badge variant="outline" className="gap-1">
+                <RotateCcwIcon aria-hidden="true" />
+                Mejorar
+              </Badge>
+            )}
+          </span>
+        ) : (
+          <span className="line-clamp-2 text-xs text-muted-foreground">{regla.formula}</span>
+        )}
       </span>
     </>
   )
