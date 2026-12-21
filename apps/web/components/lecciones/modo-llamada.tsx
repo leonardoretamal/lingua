@@ -70,6 +70,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const [evaluando, setEvaluando] = useState(false)
   const [veredicto, setVeredicto] = useState<ResultadoLlamadaIa | null>(null)
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
+  const [verificacion, setVerificacion] = useState<string | null>(null)
   const [resumen, setResumen] = useState<ResumenProgreso | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [errorGuardado, setErrorGuardado] = useState(false)
@@ -491,9 +492,10 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       const respuesta = await evaluarLlamada(contexto, historialParaLlamada(mensajes))
       setMetadata(respuesta.metadata)
       setVeredicto(respuesta.resultado)
+      setVerificacion(respuesta.verificacion)
 
       if (respuesta.resultado.aprobado) {
-        await guardarCierre(respuesta.resultado.puntaje)
+        await guardarCierre(respuesta.verificacion)
       }
     } catch (excepcion) {
       // La llamada no se cierra: se puede reintentar la evaluacion.
@@ -568,12 +570,12 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topeAlcanzado, veredicto, cancelada, enviando, mensajes])
 
-  async function guardarCierre(puntaje: number) {
+  async function guardarCierre(verificacionId: string) {
     setGuardando(true)
     setErrorGuardado(false)
 
     try {
-      const guardado = await guardarProgresoLlamada(leccion.slug, puntaje)
+      const guardado = await guardarProgresoLlamada(leccion.slug, verificacionId)
       setResumen(guardado)
 
       for (const logro of guardado.logros) {
@@ -607,6 +609,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
     setTranscripcionPropia(null)
     setVeredicto(null)
     setMetadata(null)
+    setVerificacion(null)
     setResumen(null)
     setErrorGuardado(false)
     setErrorInicio(false)
@@ -837,7 +840,11 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
             <EstadoError
               titulo="No se pudo guardar tu progreso"
               descripcion="Tu puntaje sigue aquí. Reintenta para registrarlo."
-              onReintentar={() => void guardarCierre(veredicto.puntaje)}
+              onReintentar={() => {
+                if (verificacion) {
+                  void guardarCierre(verificacion)
+                }
+              }}
             />
           ) : null}
           <div className="flex flex-wrap gap-2">

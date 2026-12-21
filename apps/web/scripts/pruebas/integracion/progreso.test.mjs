@@ -69,14 +69,30 @@ comprobar(
   esquemaSolicitudProgreso.safeParse({
     modo: 'chat',
     leccionSlug: 'cafe-1',
-    puntaje: 70,
+    verificacionId: '00000000-0000-4000-8000-000000000001',
   }).success,
-  'el cierre de chat con el umbral de 70 pasa el contrato',
+  'el cierre de chat con la verificación del servidor pasa el contrato',
 )
 comprobar(
-  !esquemaSolicitudProgreso.safeParse({ modo: 'chat', leccionSlug: 'cafe-1', puntaje: 101 })
+  !esquemaSolicitudProgreso.safeParse({
+    modo: 'chat',
+    leccionSlug: 'cafe-1',
+    puntaje: 100,
+  }).success,
+  'el cierre de chat ya no acepta un puntaje inventado por el cliente',
+)
+comprobar(
+  !esquemaSolicitudProgreso.safeParse({ modo: 'chat', leccionSlug: 'cafe-1', verificacionId: 'x' })
     .success,
-  'el cierre de chat con puntaje mayor a 100 se rechaza',
+  'el cierre de chat rechaza una verificación que no es UUID',
+)
+comprobar(
+  esquemaSolicitudProgreso.safeParse({
+    modo: 'llamada',
+    leccionSlug: 'cafe-1',
+    verificacionId: '00000000-0000-4000-8000-000000000001',
+  }).success,
+  'el cierre de llamada con la verificación del servidor pasa el contrato',
 )
 
 describir('Recálculo del progreso y cierre')

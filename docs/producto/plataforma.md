@@ -24,6 +24,14 @@ El orden de la cascada se ajusta por endpoint con evidencia de cada corrida:
 - Las tareas que toleran esperar (corrección del diario, explicación, diagnóstico de repaso y refutación) usan el razonamiento alto de NVIDIA con un corte de 25 s; la conversación y la corrección en línea lo mantienen apagado.
 - El reto semanal usa un parser tolerante porque Groq devuelve otro formato, y da 15 s de margen.
 
+### Chat libre (`/api/chat-libre`, 21/12/2026)
+
+- Catálogo verificado el 2026-12-21 en `apps/web/lib/chat-libre/catalogo.ts`: NVIDIA Nemotron 3 Ultra (1.048.576 de contexto y 32.768 de salida), Gemini 3.6 Flash (1.048.576 y 65.536), Groq GPT-OSS 120B (131.072 y 65.536) y Gateway Gemini 2.5 Flash (1.000.000 y 65.535). No se inventan cuotas no publicadas por el proveedor: la cuota de Lingua es la de 50 mensajes diarios por persona en plan gratuito, reiniciada a medianoche en la zona horaria del perfil (`reminder_timezone`).
+- El proveedor preferido se elige en la UI o se guarda en `chat_preferences`; la cascada propia del chat lo intenta primero y recurre a los demás proveedores disponibles en orden, marcando la respuesta como respaldo (`isFallback` y `fallbackReason` con motivos breves `proveedor:motivo`, nunca URLs ni detalles internos). Cada respuesta registra proveedor, modelo, esfuerzo, latencia y tokens en `chat_messages` y `ai_logs`.
+- Esfuerzos: Rápido, Equilibrado y Profundo. NVIDIA mapea `enable_thinking: false`, `reasoning_effort: medium` y `high`; Gemini `thinkingLevel: minimal|medium|high`; Groq `reasoningEffort: low|medium|high` con `structuredOutputs: false`; Gateway solo ofrece Rápido y Profundo.
+- El contexto se arma con el nivel, la unidad y la lección actuales, los temas ya pasados, los errores pendientes y el vocabulario débil, sin adelantar contenido futuro. Se envían como máximo los últimos 20 mensajes activos; cuando la estimación supera el 80 % de la ventana se avisa y, al llenarse, se bloquea el envío y se ofrece "Compactar y seguir en este chat" (resume lo activo, guarda `resumen` y `resumen_hasta` y consume 1 mensaje de cuota; si la conversación ya no existe, devuelve la cuota reservada) o empezar una conversación nueva. La interfaz avisa que los mensajes y el contexto de progreso se envían al proveedor elegido. Las lecturas de mensajes del chat verifican también el dueño y que la conversación no esté borrada.
+- Las sugerencias iniciales son deterministas por contexto; "Más ideas" pide sugerencias a la IA con caché y consume 1 mensaje de cuota. El chat no usa streaming, no otorga XP y las llamadas de chat libre no se sirven desde `ai_cache`.
+
 ### Compatibilidad de proveedores
 
 - En `generateObject`: `providerOptions.google.thinkingConfig.thinkingLevel = minimal`, `groq.structuredOutputs = false` y `groq.reasoningEffort = low`; el tope de salida de conversación es de 1200 tokens para que el razonamiento no trunque el JSON.
@@ -38,7 +46,13 @@ provider: 'nvidia' | 'gemini' | 'groq' | 'ling' | 'deepseek' (histórico)
 isFallback: boolean
 fallbackReason?: string
 latencyMs: number
+effort?: 'rapido' | 'equilibrado' | 'profundo'
+model?: string
+inputTokens?: number
+outputTokens?: number
 ```
+
+`fallbackReason` solo lleva motivos breves (`proveedor:tiempo`, `proveedor:formato`, `proveedor:error`), separados por `; `; el detalle largo con la primera línea del error queda solo en `ai_logs`.
 
 Badges:
 
@@ -66,6 +80,8 @@ Diagnóstico de repaso (`promptDiagnosticoRepaso`, `/api/repaso/diagnostico`): e
 
 Chat y llamada (`/api/chat` y `/api/llamada`): escenario derivado de la lección y la unidad, con 3 intercambios en el chat y 4 o 5 en la llamada, y veredicto aprobado (70 o más) o reprobado con feedback.
 
+Chat libre (`promptChatLibre` y `promptSugerenciasChatLibre`): tutor de coreano para hispanohablantes con el contexto real de progreso, guía curada de la app (cómo funcionan lecciones, repasos, audio, llamada, reto, racha, gramática profunda y ajustes), bloqueo de contenido futuro y respuesta en JSON con texto y bloques de coreano opcionales; las sugerencias parten del mismo contexto y de las reglas de la app.
+
 ## Caché
 
 Las respuestas de IA se cachean en Supabase (tabla ai_cache) para evitar llamadas repetidas. La vigencia es de 7 días y la clave incluye endpoint y payload. La segunda llamada idéntica se sirve desde la caché con latencyMs 0.
@@ -74,7 +90,14 @@ Las respuestas de IA se cachean en Supabase (tabla ai_cache) para evitar llamada
 
 Helper `isFeatureEnabled` que consulta la tabla feature_flags con caché. Las features nuevas y experimentales se activan o desactivan por flag, sin tocar código. La tabla incluye nombre, descripción, habilitado y metadatos. El seed de banderas usa `onConflictDoUpdate`, así que el JSON es la fuente de verdad.
 
-Banderas vigentes: `notificaciones-push`, `diario`, `compartir-progreso`, `modo-audio`, `reto-semanal` y `analytics`.
+Banderas vigentes: `gramatica-profunda`, `reto-semanal`, `notificaciones-push`, `diario`, `compartir-progreso`, `modo-audio`, `modo-llamada` y `analytics`. `gramatica-profunda` se agregó al seed el 21/12/2026 y controla, junto con la preferencia de Ajustes, si el modo profundo está disponible y si sus campos se consultan.
+
+### Protección de racha (21/12/2026)
+
+- Se conservan las 2 congeladas automáticas mensuales y se suman puntos de protección en `user_xp.protection_points`. El fin de semana completo (sábado y domingo siguientes) cuesta 40 puntos y se canjea manualmente con confirmación; el canje se guarda en `protected_weekends` y los movimientos en `protection_point_movements`.
+- Misiones diarias: lección aprobada (+10), repaso del día con al menos 5 ejercicios y promedio 60 o más (+10) y meta diaria de XP (+10). Semanales: reto semanal (+20) y constancia con al menos 4 días distintos de práctica (+20). La zona horaria es la del perfil y cada misión tiene clave única por persona, fecha o semana, de modo que no se cobra dos veces.
+- La misión del reto semanal solo se cobra con un puntaje de 60 o más; la constancia cuenta días distintos con práctica registrada en `practice_days`. El cierre de una lección de chat o llamada exige la verificación emitida por el servidor en `lesson_evaluations`, que se consume una sola vez; el progreso no confía en el puntaje del cliente. La XP diaria y la misión de meta se calculan con `practice_days.xp_ganado`, no con el XP histórico de `user_progress`.
+- La protección se muestra en `/estadisticas#racha`, en el panel (saldo y próxima misión) y en `/ajustes#racha`. No hay tienda, monedas ni logros nuevos.
 
 ## Analytics
 

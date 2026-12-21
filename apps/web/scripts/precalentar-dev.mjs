@@ -24,6 +24,7 @@ const RUTAS = [
   '/llamada',
   '/ajustes',
   '/alfabeto',
+  '/numeros',
   '/lecciones/alfabeto-1-vocales',
 ]
 

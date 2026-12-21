@@ -1,0 +1,1 @@
+ALTER TABLE "chat_messages" ADD CONSTRAINT "chat_messages_conversacion_clave_unique" UNIQUE("conversation_id","clave_idempotencia");

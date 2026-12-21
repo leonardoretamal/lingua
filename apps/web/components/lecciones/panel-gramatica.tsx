@@ -3,12 +3,15 @@
 import type { EjemploGramatica, ReglaGramatical } from '@lingua/types'
 import { Badge } from '@lingua/ui/components/badge'
 import { BotonAudio } from '@lingua/ui/components/boton-audio'
+import { Button } from '@lingua/ui/components/button'
 import { SparklesIcon } from 'lucide-react'
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 interface PropsPanelGramatica {
   regla: ReglaGramatical
   profundo?: boolean
+  slug?: string
 }
 
 function TituloSeccion({ children }: { children: ReactNode }) {
@@ -37,7 +40,12 @@ function ListaEjemplos({ ejemplos }: { ejemplos: EjemploGramatica[] }) {
   )
 }
 
-export function PanelGramatica({ regla, profundo = false }: PropsPanelGramatica) {
+export function PanelGramatica({ regla, profundo = false, slug }: PropsPanelGramatica) {
+  const tieneEjemplosAvanzados =
+    profundo && Boolean(regla.ejemplosAvanzados && regla.ejemplosAvanzados.length > 0)
+  const puedePracticar = tieneEjemplosAvanzados && Boolean(slug)
+  const tieneComparacionesProfundas = Boolean(regla.comparacionEn || regla.comparacionZh)
+
   return (
     <div className="flex flex-col gap-6">
       {profundo ? (
@@ -56,12 +64,6 @@ export function PanelGramatica({ regla, profundo = false }: PropsPanelGramatica)
         <TituloSeccion>Ejemplos</TituloSeccion>
         <ListaEjemplos ejemplos={regla.ejemplos} />
       </div>
-      {profundo && regla.ejemplosAvanzados && regla.ejemplosAvanzados.length > 0 ? (
-        <div className="flex flex-col gap-2.5">
-          <TituloSeccion>Ejemplos avanzados</TituloSeccion>
-          <ListaEjemplos ejemplos={regla.ejemplosAvanzados} />
-        </div>
-      ) : null}
       {regla.excepciones.length > 0 ? (
         <div className="flex flex-col gap-2">
           <TituloSeccion>Excepciones</TituloSeccion>
@@ -78,23 +80,52 @@ export function PanelGramatica({ regla, profundo = false }: PropsPanelGramatica)
           <p className="text-sm text-muted-foreground">{regla.comparacionEs}</p>
         </div>
       ) : null}
-      {profundo && regla.comparacionEn ? (
-        <div className="flex flex-col gap-2">
-          <TituloSeccion>Comparación con el inglés</TituloSeccion>
-          <p className="text-sm text-muted-foreground">{regla.comparacionEn}</p>
-        </div>
-      ) : null}
-      {profundo && regla.comparacionZh ? (
-        <div className="flex flex-col gap-2">
-          <TituloSeccion>Comparación con el chino</TituloSeccion>
-          <p className="text-sm text-muted-foreground">{regla.comparacionZh}</p>
-        </div>
-      ) : null}
-      {profundo && regla.etimologia ? (
-        <div className="flex flex-col gap-2">
-          <TituloSeccion>Origen</TituloSeccion>
-          <p className="text-sm text-muted-foreground">{regla.etimologia}</p>
-        </div>
+      {profundo && (tieneEjemplosAvanzados || tieneComparacionesProfundas || regla.etimologia) ? (
+        <section
+          aria-label="Contenido de gramática profunda"
+          className="flex flex-col gap-5 rounded-2xl border border-periwinkle/30 bg-periwinkle/5 p-4"
+        >
+          {tieneEjemplosAvanzados && regla.ejemplosAvanzados ? (
+            <div className="flex flex-col gap-2.5">
+              <TituloSeccion>Ejemplos avanzados</TituloSeccion>
+              <ListaEjemplos ejemplos={regla.ejemplosAvanzados} />
+            </div>
+          ) : null}
+          {tieneComparacionesProfundas ? (
+            <div className="flex flex-col gap-2">
+              <TituloSeccion>Comparación con el inglés y el chino</TituloSeccion>
+              {regla.comparacionEn ? (
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-xs font-medium text-muted-foreground">Inglés</span>
+                  <p className="text-sm text-muted-foreground">{regla.comparacionEn}</p>
+                </div>
+              ) : null}
+              {regla.comparacionZh ? (
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-xs font-medium text-muted-foreground">Chino</span>
+                  <p className="text-sm text-muted-foreground">{regla.comparacionZh}</p>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+          {regla.etimologia ? (
+            <div className="flex flex-col gap-2">
+              <TituloSeccion>Origen</TituloSeccion>
+              <p className="text-sm text-muted-foreground">{regla.etimologia}</p>
+            </div>
+          ) : null}
+          {puedePracticar && slug ? (
+            <Button
+              variant="secondary"
+              className="min-h-11 w-full rounded-xl"
+              nativeButton={false}
+              render={<Link href={`/gramatica/${slug}/profundizar`} />}
+            >
+              <SparklesIcon aria-hidden="true" />
+              Practicar en profundidad
+            </Button>
+          ) : null}
+        </section>
       ) : null}
     </div>
   )

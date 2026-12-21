@@ -1,10 +1,19 @@
 import type { NivelCEFR } from '@lingua/types'
-import { UMBRAL_APROBACION_LECCION, calcularNivel, calcularXpEjercicio } from '@lingua/config'
+import {
+  MENSAJES_PROTECCION,
+  PUNTOS_PROTECCION,
+  UMBRAL_APROBACION_LECCION,
+  calcularNivel,
+  calcularXpEjercicio,
+} from '@lingua/config'
 import {
   achievements,
   esquemaRequisitoLogro,
   exercises,
   lessons,
+  practiceDays,
+  protectedWeekends,
+  protectionPointMovements,
   reviewCards,
   units,
   userAchievements,
@@ -21,6 +30,7 @@ import {
   desc,
   eq,
   gt,
+  gte,
   inArray,
   isNull,
   lte,
@@ -34,9 +44,10 @@ import { obtenerBaseDeDatos } from './base-de-datos'
 import { UMBRAL_APROBACION_CHAT } from './chat-leccion'
 import { corregirEjercicio, corregirVoz, esEjercicioLocal, esEjercicioVoz } from './correctores'
 import { normalizarDiasEstudio, serializarDiasEstudio } from './dias-estudio'
+import { consumirEvaluacionLeccion } from './evaluaciones-leccion'
 import { construirEjercicio, type EjercicioReproducible, type FilaEjercicio } from './lecciones'
 import { UMBRAL_APROBACION_LLAMADA } from './llamada-leccion'
-import { nivelDesbloqueado } from './panel'
+import { nivelDesbloqueado, obtenerResumenProteccionRacha } from './panel'
 import type {
   LogroDesbloqueado,
   ResultadoEjercicioProgreso,
@@ -52,8 +63,26 @@ import {
   validarConjuntoConOmitidos,
 } from './progreso-integridad'
 import { mejorPuntaje } from './progreso-puntaje'
+import {
+  CONGELADAS_POR_MES,
+  calcularProgresoCanje,
+  calcularRachaAlPracticar,
+  claveCanjeFinDeSemana,
+  domingoDeSemana,
+  fechaLocal,
+  lunesDeSemana,
+  mesLocal,
+  misionesCumplidas,
+  validarSabadoCanje,
+  zonaHorariaSegura,
+  type MotivoCanjeInvalido,
+} from './proteccion-racha'
+import type { ResumenProteccionRacha } from './proteccion-racha-esquemas'
 import { calidadDesdePuntaje, calcularSm2, type EstadoSm2 } from './repaso'
+import { filtrarResultadosRepasoUnicos, resumenMisionRepaso } from './repaso-mision'
 import { fuerzaDesde, palabrasDeEjercicio } from './vocabulario'
+
+export { CONGELADAS_POR_MES }
 
 type Transaccion = Parameters<Parameters<BaseDeDatos['transaction']>[0]>[0]
 
@@ -270,16 +299,6 @@ export interface RepasoPendiente {
 // nivel.
 export type OrigenError = 'leccion' | 'repaso' | 'prueba'
 
-export const CONGELADAS_POR_MES = 2
-
-function fechaUtcActual(): Temporal.PlainDate {
-  return Temporal.Now.instant().toZonedDateTimeISO('UTC').toPlainDate()
-}
-
-function mesUtcActual(fecha: Temporal.PlainDate): string {
-  return `${fecha.year}-${String(fecha.month).padStart(2, '0')}`
-}
-
 interface ResumenXpRacha {
   xpTotal: number
   nivel: number
@@ -287,62 +306,161 @@ interface ResumenXpRacha {
   congeladaUsada: boolean
 }
 
+type ContextoPractica =
+  | { tipo: 'leccion' | 'chat' | 'llamada' }
+  | { tipo: 'repaso'; ejerciciosRespondidos: number; promedio: number }
+  | { tipo: 'reto'; esReto: boolean }
+  | { tipo: 'diario' }
+
 async function actualizarXpYRacha(
   tx: Transaccion,
   usuarioId: string,
   xpOtorgado: number,
+  contexto: ContextoPractica,
 ): Promise<ResumenXpRacha> {
-  const hoy = fechaUtcActual()
-  const mesActual = mesUtcActual(hoy)
-  const fila = await tx.query.userXp.findFirst({
-    where: (campos, operadores) => operadores.eq(campos.userId, usuarioId),
+  // La fila bloqueada serializa cierres y canjes concurrentes de la misma persona.
+  await tx.insert(userXp).values({ userId: usuarioId }).onConflictDoNothing()
+  const [fila] = await tx
+    .select()
+    .from(userXp)
+    .where(eq(userXp.userId, usuarioId))
+    .limit(1)
+    .for('update')
+
+  if (!fila) {
+    throw new Error('No se pudo preparar el progreso de la persona')
+  }
+
+  const zona = zonaHorariaSegura(fila.reminderTimezone)
+  const ahora = Temporal.Now.instant()
+  const hoy = fechaLocal(ahora, zona)
+  const fechaHoy = hoy.toString()
+  const mesActual = mesLocal(hoy)
+  const congeladasDelMes =
+    fila.streakFreezeMonth === mesActual ? fila.streakFreezes : CONGELADAS_POR_MES
+
+  const finesProtegidos = fila.lastPracticeDate
+    ? await tx
+        .select({ sabado: protectedWeekends.sabado, domingo: protectedWeekends.domingo })
+        .from(protectedWeekends)
+        .where(
+          and(
+            eq(protectedWeekends.userId, usuarioId),
+            lte(protectedWeekends.sabado, fechaHoy),
+            gte(protectedWeekends.domingo, fila.lastPracticeDate),
+          ),
+        )
+    : []
+
+  const resultadoRacha = calcularRachaAlPracticar(
+    {
+      racha: fila.streak,
+      congeladas: congeladasDelMes,
+      ultimaFecha: fila.lastPracticeDate,
+    },
+    hoy,
+    finesProtegidos,
+  )
+
+  const [diaPrevio] = await tx
+    .select({ xpGanado: practiceDays.xpGanado })
+    .from(practiceDays)
+    .where(and(eq(practiceDays.userId, usuarioId), eq(practiceDays.fecha, fechaHoy)))
+    .limit(1)
+  const xpDelDia = (diaPrevio?.xpGanado ?? 0) + xpOtorgado
+
+  await tx
+    .insert(practiceDays)
+    .values({ userId: usuarioId, fecha: fechaHoy, xpGanado: xpOtorgado })
+    .onConflictDoUpdate({
+      target: [practiceDays.userId, practiceDays.fecha],
+      set: { xpGanado: sql`${practiceDays.xpGanado} + ${xpOtorgado}` },
+    })
+
+  const lunes = lunesDeSemana(hoy).toString()
+  const domingo = domingoDeSemana(hoy).toString()
+  const [filaDiasSemana] = await tx
+    .select({ total: count() })
+    .from(practiceDays)
+    .where(
+      and(
+        eq(practiceDays.userId, usuarioId),
+        gte(practiceDays.fecha, lunes),
+        lte(practiceDays.fecha, domingo),
+      ),
+    )
+
+  const candidatas = misionesCumplidas({
+    fecha: hoy,
+    esCierreLeccion:
+      contexto.tipo === 'leccion' || contexto.tipo === 'chat' || contexto.tipo === 'llamada',
+    repaso:
+      contexto.tipo === 'repaso'
+        ? { respondidos: contexto.ejerciciosRespondidos, promedio: contexto.promedio }
+        : undefined,
+    esReto: contexto.tipo === 'reto' ? contexto.esReto : false,
+    xpDelDia,
+    metaDiariaMinutos: fila.dailyGoalMinutes,
+    diasConPracticaSemana: filaDiasSemana?.total ?? 0,
   })
 
-  let racha = 1
-  let congeladas = CONGELADAS_POR_MES
-  let congeladaUsada = false
+  let puntosProteccion = fila.protectionPoints
 
-  if (fila) {
-    congeladas = fila.streakFreezeMonth === mesActual ? fila.streakFreezes : CONGELADAS_POR_MES
+  if (candidatas.length > 0) {
+    const existentes = await tx
+      .select({ clave: protectionPointMovements.clave })
+      .from(protectionPointMovements)
+      .where(
+        and(
+          eq(protectionPointMovements.userId, usuarioId),
+          inArray(
+            protectionPointMovements.clave,
+            candidatas.map((candidata) => candidata.clave),
+          ),
+        ),
+      )
+    const clavesExistentes = new Set(existentes.map((movimiento) => movimiento.clave))
+    const nuevas = candidatas.filter((candidata) => !clavesExistentes.has(candidata.clave))
 
-    if (fila.lastPracticeDate) {
-      const ultimaPractica = Temporal.PlainDate.from(fila.lastPracticeDate)
-      const diferencia = ultimaPractica.until(hoy).days
-
-      if (diferencia === 0) {
-        racha = fila.streak
-      } else if (diferencia === 1) {
-        racha = fila.streak + 1
-      } else {
-        const necesarias = diferencia - 1
-
-        if (congeladas >= necesarias) {
-          congeladas -= necesarias
-          racha = fila.streak
-          congeladaUsada = true
+    if (nuevas.length > 0) {
+      const movimientos = nuevas.map((candidata) => {
+        puntosProteccion += candidata.puntos
+        return {
+          userId: usuarioId,
+          motivo: candidata.motivo,
+          puntos: candidata.puntos,
+          clave: candidata.clave,
+          fechaLocal: fechaHoy,
+          saldoResultante: puntosProteccion,
         }
-      }
+      })
+
+      await tx.insert(protectionPointMovements).values(movimientos)
     }
   }
 
-  const totalXp = (fila?.totalXp ?? 0) + xpOtorgado
+  const totalXp = fila.totalXp + xpOtorgado
   const nivel = calcularNivel(totalXp).nivel
-  const valores = {
-    totalXp,
-    level: nivel,
-    streak: racha,
-    lastPracticeDate: hoy.toString(),
-    streakFreezes: congeladas,
-    streakFreezeMonth: mesActual,
-  }
 
-  if (fila) {
-    await tx.update(userXp).set(valores).where(eq(userXp.id, fila.id))
-  } else {
-    await tx.insert(userXp).values({ userId: usuarioId, ...valores })
-  }
+  await tx
+    .update(userXp)
+    .set({
+      totalXp,
+      level: nivel,
+      streak: resultadoRacha.racha,
+      lastPracticeDate: fechaHoy,
+      streakFreezes: resultadoRacha.congeladas,
+      streakFreezeMonth: mesActual,
+      protectionPoints: puntosProteccion,
+    })
+    .where(eq(userXp.id, fila.id))
 
-  return { xpTotal: totalXp, nivel, racha, congeladaUsada }
+  return {
+    xpTotal: totalXp,
+    nivel,
+    racha: resultadoRacha.racha,
+    congeladaUsada: resultadoRacha.congeladaUsada,
+  }
 }
 
 async function actualizarTarjetasRepaso(
@@ -594,8 +712,12 @@ export async function otorgarPracticaEnTransaccion(
   tx: Transaccion,
   usuarioId: string,
   xpOtorgado: number,
+  tipo: 'diario' | 'reto' = 'diario',
+  opciones: { esReto?: boolean } = {},
 ): Promise<ResumenPractica> {
-  const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
+  const contexto: ContextoPractica =
+    tipo === 'reto' ? { tipo: 'reto', esReto: opciones.esReto ?? true } : { tipo: 'diario' }
+  const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado, contexto)
   const logros = await evaluarLogros(tx, usuarioId)
 
   return {
@@ -606,6 +728,101 @@ export async function otorgarPracticaEnTransaccion(
     congeladaUsada: resumenXp.congeladaUsada,
     logros,
   }
+}
+
+export type ResultadoProtegerFinDeSemana =
+  | { estado: 'ok'; resumen: ResumenProteccionRacha }
+  | { estado: 'fecha-invalida'; motivo: MotivoCanjeInvalido }
+  | { estado: 'ya-protegido' }
+  | { estado: 'saldo-insuficiente'; faltan: number }
+
+type ResultadoCanjeTransaccion =
+  | { estado: 'ok' }
+  | { estado: 'fecha-invalida'; motivo: MotivoCanjeInvalido }
+  | { estado: 'ya-protegido' }
+  | { estado: 'saldo-insuficiente'; faltan: number }
+
+export async function protegerFinDeSemana(
+  usuarioId: string,
+  sabadoSolicitado: string,
+): Promise<ResultadoProtegerFinDeSemana> {
+  const baseDeDatos = obtenerBaseDeDatos()
+  const resultado = await baseDeDatos.transaction(
+    async (tx): Promise<ResultadoCanjeTransaccion> => {
+      const [fila] = await tx
+        .select({
+          id: userXp.id,
+          puntos: userXp.protectionPoints,
+          zona: userXp.reminderTimezone,
+        })
+        .from(userXp)
+        .where(eq(userXp.userId, usuarioId))
+        .limit(1)
+        .for('update')
+
+      if (!fila) {
+        return { estado: 'saldo-insuficiente', faltan: PUNTOS_PROTECCION.costoFinDeSemana }
+      }
+
+      const zona = zonaHorariaSegura(fila.zona)
+      const hoy = fechaLocal(Temporal.Now.instant(), zona)
+      const validacion = validarSabadoCanje(sabadoSolicitado, hoy)
+
+      if (!validacion.valida) {
+        return { estado: 'fecha-invalida', motivo: validacion.motivo }
+      }
+
+      const sabado = validacion.sabado
+      const sabadoTexto = sabado.toString()
+      const domingoTexto = validacion.domingo.toString()
+
+      const [protegido] = await tx
+        .select({ id: protectedWeekends.id })
+        .from(protectedWeekends)
+        .where(
+          and(eq(protectedWeekends.userId, usuarioId), eq(protectedWeekends.sabado, sabadoTexto)),
+        )
+        .limit(1)
+
+      if (protegido) {
+        return { estado: 'ya-protegido' }
+      }
+
+      const progreso = calcularProgresoCanje(fila.puntos)
+
+      if (!progreso.alcanza) {
+        return { estado: 'saldo-insuficiente', faltan: progreso.faltan }
+      }
+
+      const nuevoSaldo = fila.puntos - PUNTOS_PROTECCION.costoFinDeSemana
+
+      await tx.update(userXp).set({ protectionPoints: nuevoSaldo }).where(eq(userXp.id, fila.id))
+
+      await tx.insert(protectedWeekends).values({
+        userId: usuarioId,
+        sabado: sabadoTexto,
+        domingo: domingoTexto,
+        puntosGastados: PUNTOS_PROTECCION.costoFinDeSemana,
+      })
+
+      await tx.insert(protectionPointMovements).values({
+        userId: usuarioId,
+        motivo: MENSAJES_PROTECCION.canje,
+        puntos: -PUNTOS_PROTECCION.costoFinDeSemana,
+        clave: claveCanjeFinDeSemana(sabado),
+        fechaLocal: hoy.toString(),
+        saldoResultante: nuevoSaldo,
+      })
+
+      return { estado: 'ok' }
+    },
+  )
+
+  if (resultado.estado !== 'ok') {
+    return resultado
+  }
+
+  return { estado: 'ok', resumen: await obtenerResumenProteccionRacha(usuarioId) }
 }
 
 export async function registrarLeccionCompletada(
@@ -744,7 +961,9 @@ export async function registrarLeccionCompletada(
         .where(eq(userProgress.id, progresoExistente.id))
     }
 
-    const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
+    const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado, {
+      tipo: 'leccion',
+    })
     const tarjetasActualizadas = await actualizarTarjetasRepaso(
       tx,
       usuarioId,
@@ -785,12 +1004,8 @@ export async function registrarLeccionCompletada(
 export async function registrarChatAprobado(
   usuarioId: string,
   leccionSlug: string,
-  puntaje: number,
+  evaluacionId: string,
 ): Promise<RegistroLeccion> {
-  if (puntaje < UMBRAL_APROBACION_CHAT) {
-    return { estado: 'datos-invalidos' }
-  }
-
   const baseDeDatos = obtenerBaseDeDatos()
 
   const filasLeccion = await baseDeDatos
@@ -826,6 +1041,17 @@ export async function registrarChatAprobado(
   }
 
   const resumen = await baseDeDatos.transaction(async (tx) => {
+    const puntaje = await consumirEvaluacionLeccion(tx, {
+      usuarioId,
+      evaluacionId,
+      lessonSlug: leccionSlug,
+      modo: 'chat',
+    })
+
+    if (puntaje === null || puntaje < UMBRAL_APROBACION_CHAT) {
+      return null
+    }
+
     const filasEjercicios = await tx
       .select({ id: exercises.id, difficulty: exercises.difficulty })
       .from(exercises)
@@ -868,7 +1094,7 @@ export async function registrarChatAprobado(
         .where(eq(userProgress.id, progresoExistente.id))
     }
 
-    const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
+    const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado, { tipo: 'chat' })
     const logros = await evaluarLogros(tx, usuarioId)
 
     return {
@@ -882,6 +1108,10 @@ export async function registrarChatAprobado(
     }
   })
 
+  if (!resumen) {
+    return { estado: 'datos-invalidos' }
+  }
+
   return { estado: 'ok', resumen }
 }
 
@@ -892,12 +1122,8 @@ export async function registrarChatAprobado(
 export async function registrarLlamadaAprobada(
   usuarioId: string,
   leccionSlug: string,
-  puntaje: number,
+  evaluacionId: string,
 ): Promise<RegistroLeccion> {
-  if (puntaje < UMBRAL_APROBACION_LLAMADA) {
-    return { estado: 'datos-invalidos' }
-  }
-
   const baseDeDatos = obtenerBaseDeDatos()
 
   const filasLeccion = await baseDeDatos
@@ -933,6 +1159,17 @@ export async function registrarLlamadaAprobada(
   }
 
   const resumen = await baseDeDatos.transaction(async (tx) => {
+    const puntaje = await consumirEvaluacionLeccion(tx, {
+      usuarioId,
+      evaluacionId,
+      lessonSlug: leccionSlug,
+      modo: 'llamada',
+    })
+
+    if (puntaje === null || puntaje < UMBRAL_APROBACION_LLAMADA) {
+      return null
+    }
+
     const filasEjercicios = await tx
       .select({ id: exercises.id, difficulty: exercises.difficulty })
       .from(exercises)
@@ -975,7 +1212,7 @@ export async function registrarLlamadaAprobada(
         .where(eq(userProgress.id, progresoExistente.id))
     }
 
-    const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado)
+    const resumenXp = await actualizarXpYRacha(tx, usuarioId, xpOtorgado, { tipo: 'llamada' })
     const logros = await evaluarLogros(tx, usuarioId)
 
     return {
@@ -988,6 +1225,10 @@ export async function registrarLlamadaAprobada(
       logros,
     }
   })
+
+  if (!resumen) {
+    return { estado: 'datos-invalidos' }
+  }
 
   return { estado: 'ok', resumen }
 }
@@ -1002,7 +1243,7 @@ export async function registrarRepaso(
     const ahora = new Date()
     const resultadosRespondidos = resultados.filter((resultado) => !('omitido' in resultado))
 
-    if (resultadosRespondidos.length === 0) {
+    const responderSinCambios = async () => {
       const filaXp = await tx.query.userXp.findFirst({
         where: (campos, operadores) => operadores.eq(campos.userId, usuarioId),
       })
@@ -1017,6 +1258,10 @@ export async function registrarRepaso(
         tarjetasActualizadas: 0,
         logros: [],
       }
+    }
+
+    if (resultadosRespondidos.length === 0) {
+      return responderSinCambios()
     }
 
     const filasEjercicios = await tx
@@ -1036,18 +1281,8 @@ export async function registrarRepaso(
         ),
       )
 
-    const puntajePorId = calcularPuntajesPorEjercicio(filasEjercicios, resultadosRespondidos)
-    await actualizarFuerzaVocabulario(
-      tx,
-      usuarioId,
-      filasEjercicios,
-      puntajePorId,
-      filasEjercicios[0]?.lessonId ?? '',
-    )
-
-    // Se reprograman todas las tarjetas que la persona acaba de practicar,
-    // esten o no vencidas: la sesion puede incluir tarjetas nuevas y de
-    // revision anticipada, y su respuesta debe contar igual.
+    // Se reprograman solo tarjetas propias de la persona; un ejercicioId
+    // ajeno, inexistente o repetido no cuenta para el repaso ni para la mision.
     const tarjetas = await tx
       .select()
       .from(reviewCards)
@@ -1060,6 +1295,27 @@ export async function registrarRepaso(
           ),
         ),
       )
+    const tarjetasPorEjercicio = new Set(tarjetas.map((tarjeta) => tarjeta.exerciseId))
+    const filasPorId = new Map(filasEjercicios.map((fila) => [fila.id, fila]))
+    const resultadosValidos = filtrarResultadosRepasoUnicos(resultadosRespondidos).filter(
+      (resultado) =>
+        tarjetasPorEjercicio.has(resultado.ejercicioId) && filasPorId.has(resultado.ejercicioId),
+    )
+
+    if (resultadosValidos.length === 0) {
+      return responderSinCambios()
+    }
+
+    const idsValidos = new Set(resultadosValidos.map((resultado) => resultado.ejercicioId))
+    const filasValidas = filasEjercicios.filter((fila) => idsValidos.has(fila.id))
+    const puntajePorId = calcularPuntajesPorEjercicio(filasValidas, resultadosValidos)
+    await actualizarFuerzaVocabulario(
+      tx,
+      usuarioId,
+      filasValidas,
+      puntajePorId,
+      filasValidas[0]?.lessonId ?? '',
+    )
 
     const aRepasar = tarjetas.filter((tarjeta) => puntajePorId.has(tarjeta.exerciseId))
 
@@ -1089,9 +1345,29 @@ export async function registrarRepaso(
 
     // El repaso consume la bandeja de errores: acertar resuelve la entrada y
     // fallar la reabre con un intento mas.
-    await actualizarBandejaDeErrores(tx, usuarioId, filasEjercicios, puntajePorId, 'repaso')
+    await actualizarBandejaDeErrores(tx, usuarioId, filasValidas, puntajePorId, 'repaso')
 
-    const resumenXp = await actualizarXpYRacha(tx, usuarioId, 0)
+    // La mision diaria solo promedia respuestas verificadas en el servidor.
+    const filasVerificadas = new Set(
+      filasValidas
+        .filter((fila) => {
+          const ejercicio = construirEjercicio(fila)
+          return ejercicio ? esEjercicioLocal(ejercicio) || esEjercicioVoz(ejercicio) : false
+        })
+        .map((fila) => fila.id),
+    )
+    const misionRepaso = resumenMisionRepaso(
+      resultadosValidos.map((resultado) => ({
+        verificado: filasVerificadas.has(resultado.ejercicioId),
+        puntaje: puntajePorId.get(resultado.ejercicioId) ?? 0,
+      })),
+    )
+
+    const resumenXp = await actualizarXpYRacha(tx, usuarioId, 0, {
+      tipo: 'repaso',
+      ejerciciosRespondidos: misionRepaso.respondidos,
+      promedio: misionRepaso.promedio,
+    })
     const logros = await evaluarLogros(tx, usuarioId)
 
     return {

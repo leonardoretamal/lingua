@@ -49,6 +49,8 @@ export const userXp = pgTable('user_xp', {
   streak: integer('streak').notNull().default(0),
   streakFreezes: integer('streak_freezes').notNull().default(0),
   streakFreezeMonth: text('streak_freeze_month'),
+  // Puntos ganados con misiones para canjear proteccion de fin de semana.
+  protectionPoints: integer('protection_points').notNull().default(0),
   lastPracticeDate: date('last_practice_date'),
   dailyGoalMinutes: integer('daily_goal_minutes').notNull().default(5),
   // Dias de estudio en ISO 8601 (1 = lunes, 7 = domingo), separados por coma.
@@ -66,6 +68,30 @@ export const userXp = pgTable('user_xp', {
     .defaultNow()
     .$onUpdate(() => new Date()),
 })
+
+// Veredicto de una evaluacion de leccion de chat o llamada, emitido por el
+// servidor despues de evaluar con la IA. El cierre de progreso exige consumir
+// una fila vigente y sin usar, y usa el puntaje guardado aqui en vez del que
+// mande el cliente.
+export const lessonEvaluations = pgTable(
+  'lesson_evaluations',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    lessonSlug: text('lesson_slug').notNull(),
+    modo: text('modo').notNull(),
+    puntaje: integer('puntaje').notNull(),
+    usedAt: timestamp('used_at', { withTimezone: true }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('lesson_evaluations_user_lesson_idx').on(t.userId, t.lessonSlug),
+    index('lesson_evaluations_user_expira_idx').on(t.userId, t.expiresAt),
+  ],
+)
 
 // Registro de claves de idempotencia del envio de progreso. La clave es unica
 // en toda la tabla y pertenece a una persona: un reenvio devuelve el mismo

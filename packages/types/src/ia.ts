@@ -6,6 +6,20 @@ export interface MetadataProveedorIa {
   fallbackReason?: string
   latencyMs: number
   cacheHit?: boolean
+  model?: string
+  effort?: string
+  inputTokens?: number
+  outputTokens?: number
+}
+
+export type ProveedorChatLibre = 'nvidia' | 'gemini' | 'groq' | 'ling'
+
+export type EsfuerzoChatLibre = 'rapido' | 'equilibrado' | 'profundo'
+
+export interface BloqueCoreanoChatLibre {
+  coreano: string
+  romanizacion: string
+  traduccion: string
 }
 
 export interface ResultadoCorreccionIa {
@@ -68,6 +82,7 @@ export interface ContextoLlamada {
 // Contexto de la leccion de llamada: el escenario nace del tema especifico de
 // la leccion y de la unidad, igual que el chat deriva el suyo de su leccion.
 export interface ContextoLlamadaLeccion {
+  leccionSlug: string
   tituloLeccion: string
   unidadTitulo: string
   nivel: NivelCEFR
@@ -94,6 +109,7 @@ export interface ResultadoLlamadaIa {
 }
 
 export interface ContextoChat {
+  leccionSlug: string
   tituloLeccion: string
   unidadTitulo: string
   nivel: NivelCEFR

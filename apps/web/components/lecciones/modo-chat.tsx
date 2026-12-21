@@ -48,6 +48,7 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
   const [evaluando, setEvaluando] = useState(false)
   const [veredicto, setVeredicto] = useState<ResultadoChatIa | null>(null)
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
+  const [verificacion, setVerificacion] = useState<string | null>(null)
   const [resumen, setResumen] = useState<ResumenProgreso | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [errorGuardado, setErrorGuardado] = useState(false)
@@ -163,9 +164,10 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
       const respuesta = await evaluarChat(contexto, historialParaChat(mensajes))
       setMetadata(respuesta.metadata)
       setVeredicto(respuesta.resultado)
+      setVerificacion(respuesta.verificacion)
 
       if (respuesta.resultado.aprobado) {
-        await guardarCierre(respuesta.resultado.puntaje)
+        await guardarCierre(respuesta.verificacion)
       }
     } catch (excepcion) {
       toast.add({
@@ -179,12 +181,12 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
     }
   }
 
-  async function guardarCierre(puntaje: number) {
+  async function guardarCierre(verificacionId: string) {
     setGuardando(true)
     setErrorGuardado(false)
 
     try {
-      const guardado = await guardarProgresoChat(leccion.slug, puntaje)
+      const guardado = await guardarProgresoChat(leccion.slug, verificacionId)
       setResumen(guardado)
 
       for (const logro of guardado.logros) {
@@ -212,6 +214,7 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
     setTexto('')
     setVeredicto(null)
     setMetadata(null)
+    setVerificacion(null)
     setResumen(null)
     setErrorGuardado(false)
     setErrorInicio(false)
@@ -395,7 +398,11 @@ export function ModoChat({ leccion, onSalir }: PropsModoChat) {
             <EstadoError
               titulo="No se pudo guardar tu progreso"
               descripcion="Tu puntaje sigue aquí. Reintenta para registrarlo."
-              onReintentar={() => void guardarCierre(veredicto.puntaje)}
+              onReintentar={() => {
+                if (verificacion) {
+                  void guardarCierre(verificacion)
+                }
+              }}
             />
           ) : null}
           <div className="flex flex-wrap gap-2">

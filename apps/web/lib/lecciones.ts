@@ -236,7 +236,10 @@ export function construirEjercicio(fila: FilaEjercicio): EjercicioReproducible |
   }
 }
 
-export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionCompleta | null> {
+export async function obtenerLeccionPorSlug(
+  slug: string,
+  incluirProfundidad = false,
+): Promise<LeccionCompleta | null> {
   const baseDeDatos = obtenerBaseDeDatos()
 
   const filasLeccion = await baseDeDatos
@@ -294,10 +297,14 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
       ejemplos: grammarRules.examples,
       excepciones: grammarRules.exceptions,
       comparacionEs: grammarRules.comparisonEs,
-      comparacionEn: grammarRules.comparisonEn,
-      comparacionZh: grammarRules.comparisonZh,
-      ejemplosAvanzados: grammarRules.advancedExamples,
-      etimologia: grammarRules.etymology,
+      ...(incluirProfundidad
+        ? {
+            comparacionEn: grammarRules.comparisonEn,
+            comparacionZh: grammarRules.comparisonZh,
+            ejemplosAvanzados: grammarRules.advancedExamples,
+            etimologia: grammarRules.etymology,
+          }
+        : {}),
     })
     .from(lessonGrammar)
     .innerJoin(grammarRules, eq(lessonGrammar.grammarRuleId, grammarRules.id))
@@ -312,10 +319,14 @@ export async function obtenerLeccionPorSlug(slug: string): Promise<LeccionComple
         ejemplos: filaRegla.ejemplos,
         excepciones: filaRegla.excepciones,
         comparacionEs: filaRegla.comparacionEs ?? undefined,
-        comparacionEn: filaRegla.comparacionEn ?? undefined,
-        comparacionZh: filaRegla.comparacionZh ?? undefined,
-        ejemplosAvanzados: filaRegla.ejemplosAvanzados ?? undefined,
-        etimologia: filaRegla.etimologia ?? undefined,
+        ...(incluirProfundidad
+          ? {
+              comparacionEn: filaRegla.comparacionEn ?? undefined,
+              comparacionZh: filaRegla.comparacionZh ?? undefined,
+              ejemplosAvanzados: filaRegla.ejemplosAvanzados ?? undefined,
+              etimologia: filaRegla.etimologia ?? undefined,
+            }
+          : {}),
       })
     : null
 

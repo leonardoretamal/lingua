@@ -7,7 +7,9 @@ import {
   esquemaResultadoLlamadaIa,
   esquemaSolicitudChat,
   esquemaSolicitudLlamada,
+  esquemaRespuestaChatEvaluacion,
   esquemaRespuestaConversacionIa,
+  esquemaRespuestaLlamadaEvaluacion,
 } from '../../../lib/ia/esquemas.ts'
 import {
   normalizarEvaluacion,
@@ -16,6 +18,7 @@ import {
 import { comprobar, comprobarIgual, describir } from '../apoyo.mjs'
 
 const contextoChat = {
+  leccionSlug: 'cafe-1',
   tituloLeccion: 'Pedir un café',
   unidadTitulo: 'Unidad 3',
   nivel: 'A1',
@@ -82,6 +85,7 @@ comprobar(
 describir('Solicitud de llamada')
 
 const contextoLlamada = {
+  leccionSlug: 'cafe-1',
   tituloLeccion: 'Pedir un café',
   unidadTitulo: 'Unidad 3',
   nivel: 'A1',
@@ -184,4 +188,37 @@ comprobar(
     normalizarRespuestaConversacion({ romanizacion: 'annyeong' }),
   ).success,
   'una respuesta sin coreano se rechaza',
+)
+
+describir('Verificación de cierre')
+
+comprobar(
+  !esquemaSolicitudChat.safeParse({
+    accion: 'iniciar',
+    contexto: { ...contextoChat, leccionSlug: '' },
+  }).success,
+  'el contexto de chat exige leccionSlug para poder emitir la verificación',
+)
+comprobar(
+  !esquemaSolicitudLlamada.safeParse({
+    accion: 'evaluar',
+    contexto: { ...contextoLlamada, leccionSlug: '' },
+    historial: [mensaje],
+  }).success,
+  'el contexto de llamada exige leccionSlug',
+)
+comprobar(
+  !esquemaRespuestaChatEvaluacion.safeParse({
+    resultado: { aprobado: true, puntaje: 80, feedback: 'Bien' },
+    metadata: { provider: 'nvidia', isFallback: false, latencyMs: 10 },
+  }).success,
+  'la evaluación de chat sin verificación se rechaza',
+)
+comprobar(
+  esquemaRespuestaLlamadaEvaluacion.safeParse({
+    resultado: { aprobado: true, puntaje: 80, feedback: 'Bien' },
+    metadata: { provider: 'nvidia', isFallback: false, latencyMs: 10 },
+    verificacion: '00000000-0000-4000-8000-000000000001',
+  }).success,
+  'la evaluación de llamada con verificación válida pasa el contrato',
 )

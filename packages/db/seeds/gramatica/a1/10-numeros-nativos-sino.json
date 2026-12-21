@@ -39,6 +39,23 @@
   "comparacionEs": "El español usa un solo sistema para casi todo. El coreano elige el sistema según lo que cuenta: nativos para cosas y horas, sino-coreanos para minutos, dinero y fechas.",
   "comparacionEn": "El inglés también usa dos sistemas para algunas cosas (one, first), pero el coreano los separa por tipo de conteo.",
   "comparacionZh": "El chino usa un solo sistema numérico, así que el doble sistema del coreano requiere práctica extra.",
+  "ejemplosAvanzados": [
+    {
+      "coreano": "사과 세 개 주세요.",
+      "romanizacion": "sagwa se gae juseyo.",
+      "traduccion": "Deme tres manzanas."
+    },
+    {
+      "coreano": "이십오 분 걸려요.",
+      "romanizacion": "isibo bun geollyeoyo.",
+      "traduccion": "Tarda veinticinco minutos."
+    },
+    {
+      "coreano": "만 원이에요.",
+      "romanizacion": "man wonieyo.",
+      "traduccion": "Son diez mil wones."
+    }
+  ],
   "etimologia": "Los números nativos son de origen coreano; los sino-coreanos entraron del chino y se usan en préstamos y medidas.",
   "orden": 10
 }

@@ -17,7 +17,12 @@ import {
 import Link from 'next/link'
 
 import { MapaRecorridoNiveles } from '@/components/panel/mapa-niveles'
-import { obtenerMapaNiveles, obtenerSugerenciaSesion } from '@/lib/panel'
+import { TarjetaRachaPanel } from '@/components/racha/tarjeta-racha-panel'
+import {
+  obtenerMapaNiveles,
+  obtenerResumenProteccionRacha,
+  obtenerSugerenciaSesion,
+} from '@/lib/panel'
 import { formatearPorcentaje, resumirAvanceCurso } from '@/lib/porcentaje-avance'
 import { obtenerSesion } from '@/lib/sesion'
 
@@ -35,9 +40,10 @@ export default async function PaginaPanel() {
     redirect('/iniciar-sesion')
   }
 
-  const [mapa, sugerencia] = await Promise.all([
+  const [mapa, sugerencia, resumenProteccion] = await Promise.all([
     obtenerMapaNiveles(sesion.user.id),
     obtenerSugerenciaSesion(sesion.user.id),
+    obtenerResumenProteccionRacha(sesion.user.id),
   ])
 
   const nivelesConContenido = mapa.niveles.filter((nivel) => !nivel.esFuturo)
@@ -106,6 +112,10 @@ export default async function PaginaPanel() {
             className={TARJETA_ESTADISTICA}
           />
         </div>
+      </Revelar>
+
+      <Revelar retraso={0.07}>
+        <TarjetaRachaPanel resumen={resumenProteccion} />
       </Revelar>
 
       <Revelar retraso={0.08}>

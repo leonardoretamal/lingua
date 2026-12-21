@@ -2,7 +2,7 @@
   {
     "nombre": "gramatica-profunda",
     "descripcion": "Modo Gramática profunda disponible en Ajustes",
-    "habilitado": false,
+    "habilitado": true,
     "metadatos": {}
   },
   {

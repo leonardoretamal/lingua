@@ -1,4 +1,17 @@
-import { and, asc, count, eq, gte, isNull, lte, ne, notInArray, or, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  count,
+  eq,
+  gte,
+  inArray,
+  isNull,
+  lte,
+  ne,
+  notInArray,
+  or,
+  sql,
+} from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
 import { NIVELES_CEFR } from '@lingua/config'
@@ -7,6 +20,9 @@ import {
   grammarRules,
   lessonGrammar,
   lessons,
+  practiceDays,
+  protectedWeekends,
+  protectionPointMovements,
   reviewCards,
   units,
   userProgress,
@@ -16,6 +32,20 @@ import type { NivelCEFR } from '@lingua/types'
 import { obtenerBaseDeDatos } from './base-de-datos'
 import { normalizarDiasEstudio } from './dias-estudio'
 import { esChatOLlamadaDeA0, nivelDesbloqueadoEnMapa } from './niveles-desbloqueo'
+import {
+  CONGELADAS_POR_MES,
+  COSTO_FIN_DE_SEMANA,
+  calcularProgresoCanje,
+  clavesMisionesVigentes,
+  construirMisionesConEstado,
+  domingoDeSabado,
+  etiquetaRangoFinDeSemana,
+  fechaLocal,
+  mesLocal,
+  proximoSabadoCanje,
+  zonaHorariaSegura,
+} from './proteccion-racha'
+import type { ResumenProteccionRacha } from './proteccion-racha-esquemas'
 
 export interface ResumenXp {
   totalXp: number
@@ -28,6 +58,7 @@ export interface ResumenXp {
   recordatorioHora: number
   recordatorioZona: string
   rachasCongeladas: number
+  protectionPoints: number
 }
 
 export interface XpPorDia {
@@ -579,6 +610,8 @@ export async function obtenerUsuarioXp(usuarioId: string): Promise<ResumenXp> {
   const fila = await baseDeDatos.query.userXp.findFirst({
     where: (campos, operadores) => operadores.eq(campos.userId, usuarioId),
   })
+  const zona = zonaHorariaSegura(fila?.reminderTimezone)
+  const mesActual = mesLocal(fechaLocal(Temporal.Now.instant(), zona))
 
   return {
     totalXp: fila?.totalXp ?? 0,
@@ -591,26 +624,90 @@ export async function obtenerUsuarioXp(usuarioId: string): Promise<ResumenXp> {
     modoGramaticaProfunda: fila?.deepGrammarMode ?? false,
     recordatorioHabilitado: fila?.reminderEnabled ?? true,
     recordatorioHora: fila?.reminderHour ?? 9,
-    recordatorioZona: fila?.reminderTimezone ?? 'America/Lima',
-    rachasCongeladas: fila?.streakFreezes ?? 0,
+    recordatorioZona: zona,
+    rachasCongeladas:
+      fila?.streakFreezeMonth === mesActual ? fila.streakFreezes : CONGELADAS_POR_MES,
+    protectionPoints: fila?.protectionPoints ?? 0,
+  }
+}
+
+export async function obtenerResumenProteccionRacha(
+  usuarioId: string,
+): Promise<ResumenProteccionRacha> {
+  const baseDeDatos = obtenerBaseDeDatos()
+  const fila = await baseDeDatos.query.userXp.findFirst({
+    where: (campos, operadores) => operadores.eq(campos.userId, usuarioId),
+  })
+  const zona = zonaHorariaSegura(fila?.reminderTimezone)
+  const hoy = fechaLocal(Temporal.Now.instant(), zona)
+  const mesActual = mesLocal(hoy)
+  const sabado = proximoSabadoCanje(hoy)
+  const domingo = domingoDeSabado(sabado)
+  const clavesVigentes = clavesMisionesVigentes(hoy)
+  const [finesProtegidos, movimientos] = await Promise.all([
+    baseDeDatos
+      .select({ id: protectedWeekends.id })
+      .from(protectedWeekends)
+      .where(
+        and(
+          eq(protectedWeekends.userId, usuarioId),
+          eq(protectedWeekends.sabado, sabado.toString()),
+        ),
+      )
+      .limit(1),
+    baseDeDatos
+      .select({ clave: protectionPointMovements.clave })
+      .from(protectionPointMovements)
+      .where(
+        and(
+          eq(protectionPointMovements.userId, usuarioId),
+          inArray(protectionPointMovements.clave, clavesVigentes),
+        ),
+      ),
+  ])
+
+  const clavesCompletadas = new Set(movimientos.map((movimiento) => movimiento.clave))
+  const { misiones, proximaMision } = construirMisionesConEstado(clavesCompletadas, hoy)
+  const puntos = fila?.protectionPoints ?? 0
+  const progreso = calcularProgresoCanje(puntos)
+
+  return {
+    racha: fila?.streak ?? 0,
+    puntos,
+    costoFinDeSemana: COSTO_FIN_DE_SEMANA,
+    faltanPuntos: progreso.faltan,
+    puedeCanjear: progreso.alcanza,
+    porcentajeAlCosto: progreso.porcentaje,
+    congeladasAutomaticas:
+      fila?.streakFreezeMonth === mesActual ? fila.streakFreezes : CONGELADAS_POR_MES,
+    congeladasPorMes: CONGELADAS_POR_MES,
+    zonaHoraria: zona,
+    misiones,
+    proximaMision,
+    proximoFinDeSemana: {
+      sabado: sabado.toString(),
+      domingo: domingo.toString(),
+      protegido: finesProtegidos.length > 0,
+      etiqueta: etiquetaRangoFinDeSemana(sabado),
+    },
   }
 }
 
 export async function obtenerXpDeHoy(usuarioId: string): Promise<number> {
-  const inicioDeHoy = Temporal.Now.instant().toZonedDateTimeISO('UTC').startOfDay().toInstant()
   const baseDeDatos = obtenerBaseDeDatos()
+  const fila = await baseDeDatos.query.userXp.findFirst({
+    where: (campos, operadores) => operadores.eq(campos.userId, usuarioId),
+  })
+  const zona = zonaHorariaSegura(fila?.reminderTimezone)
+  const hoy = fechaLocal(Temporal.Now.instant(), zona)
 
-  const filas = await baseDeDatos
-    .select({ total: sql<number>`coalesce(sum(${userProgress.xp}), 0)::int` })
-    .from(userProgress)
-    .where(
-      and(
-        eq(userProgress.userId, usuarioId),
-        gte(userProgress.updatedAt, new Date(inicioDeHoy.epochMilliseconds)),
-      ),
-    )
+  const [dia] = await baseDeDatos
+    .select({ xpGanado: practiceDays.xpGanado })
+    .from(practiceDays)
+    .where(and(eq(practiceDays.userId, usuarioId), eq(practiceDays.fecha, hoy.toString())))
+    .limit(1)
 
-  return filas[0]?.total ?? 0
+  return dia?.xpGanado ?? 0
 }
 
 export async function obtenerXpPorDia(usuarioId: string, dias: number): Promise<XpPorDia[]> {

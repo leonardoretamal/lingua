@@ -23,11 +23,13 @@ type MetaDiaria = (typeof OPCIONES_META_DIARIA)[number]
 interface PropsPreferenciasEstudio {
   metaDiariaMinutos: number
   modoGramaticaProfunda: boolean
+  banderaProfunda: boolean
 }
 
 export function PreferenciasEstudio({
   metaDiariaMinutos,
   modoGramaticaProfunda,
+  banderaProfunda,
 }: PropsPreferenciasEstudio) {
   const router = useRouter()
   const metaInicial = OPCIONES_META_DIARIA.find((opcion) => opcion === metaDiariaMinutos) ?? 5
@@ -107,35 +109,37 @@ export function PreferenciasEstudio({
           </CardContent>
         </Card>
       </Revelar>
-      <Revelar retraso={0.08}>
-        <Card variant="glass" className="ring-0">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <SparklesIcon className="size-4 text-periwinkle" aria-hidden="true" />
-              Gramática profunda
-            </CardTitle>
-            <CardDescription>
-              Más ejemplos, comparaciones con inglés y chino y el origen de cada regla
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex items-center justify-between gap-3">
-            <span className="text-sm text-muted-foreground">
-              {profundo ? 'Activada' : 'Desactivada'}
-            </span>
-            <Button
-              type="button"
-              variant={profundo ? 'default' : 'outline'}
-              size="sm"
-              className="rounded-full active:scale-[0.98]"
-              disabled={cargando}
-              aria-pressed={profundo}
-              onClick={() => actualizar({ profundo: !profundo })}
-            >
-              {profundo ? 'Desactivar' : 'Activar'}
-            </Button>
-          </CardContent>
-        </Card>
-      </Revelar>
+      {banderaProfunda ? (
+        <Revelar retraso={0.08}>
+          <Card variant="glass" className="ring-0">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <SparklesIcon className="size-4 text-periwinkle" aria-hidden="true" />
+                Gramática profunda
+              </CardTitle>
+              <CardDescription>
+                Más ejemplos, comparaciones con inglés y chino y el origen de cada regla
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex items-center justify-between gap-3">
+              <span className="text-sm text-muted-foreground">
+                {profundo ? 'Activada' : 'Desactivada'}
+              </span>
+              <Button
+                type="button"
+                variant={profundo ? 'default' : 'outline'}
+                size="sm"
+                className="rounded-full active:scale-[0.98]"
+                disabled={cargando}
+                aria-pressed={profundo}
+                onClick={() => actualizar({ profundo: !profundo })}
+              >
+                {profundo ? 'Desactivar' : 'Activar'}
+              </Button>
+            </CardContent>
+          </Card>
+        </Revelar>
+      ) : null}
     </div>
   )
 }

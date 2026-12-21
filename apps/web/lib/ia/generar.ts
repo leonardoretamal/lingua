@@ -1,7 +1,25 @@
 import type { LanguageModel } from 'ai'
 import { generateObject, generateText } from 'ai'
+import { CHAT_LIMITES } from '@lingua/config'
+import type { EsfuerzoChatLibre, ProveedorChatLibre } from '@lingua/types'
 
 import { normalizarResultadoReto } from '../reto-normalizacion'
+import {
+  esquemaRespuestaChatLibreIa,
+  esquemaResumenChatLibreIa,
+  esquemaSugerenciasIaRespuestaChatLibre,
+} from '../chat-libre/esquemas'
+import { ajustarEsfuerzoChatLibre } from '../chat-libre/catalogo'
+import {
+  promptChatLibre,
+  promptCompactarChatLibre,
+  promptSugerenciasChatLibre,
+  type EntradaPromptChatLibre,
+  type EntradaPromptCompactarChatLibre,
+  type EntradaPromptSugerenciasChatLibre,
+} from '../chat-libre/prompts'
+import type { ResultadoDesarrollado } from './cascada'
+import { opcionesProveedorChatLibre } from './proveedores'
 import {
   esquemaEvaluacionChatIa,
   esquemaResultadoAclaracionIa,
@@ -337,4 +355,108 @@ export async function generarReto(
   })
 
   return normalizarResultadoReto(text)
+}
+
+interface GeneracionConUsoChatLibre {
+  object: unknown
+  usage?: {
+    inputTokens?: number | null
+    outputTokens?: number | null
+  }
+}
+
+function esGeneracionConUsoChatLibre(valor: unknown): valor is GeneracionConUsoChatLibre {
+  return typeof valor === 'object' && valor !== null && 'object' in valor
+}
+
+export function desenvolverGeneracionChatLibre(bruto: unknown): ResultadoDesarrollado {
+  if (!esGeneracionConUsoChatLibre(bruto)) {
+    return { valor: bruto }
+  }
+
+  const tokensEntrada =
+    typeof bruto.usage?.inputTokens === 'number' ? bruto.usage.inputTokens : undefined
+  const tokensSalida =
+    typeof bruto.usage?.outputTokens === 'number' ? bruto.usage.outputTokens : undefined
+
+  if (tokensEntrada === undefined && tokensSalida === undefined) {
+    return { valor: bruto.object }
+  }
+
+  return {
+    valor: bruto.object,
+    uso: {
+      tokensEntrada: Math.max(0, Math.round(tokensEntrada ?? 0)),
+      tokensSalida: Math.max(0, Math.round(tokensSalida ?? 0)),
+    },
+  }
+}
+
+export async function generarChatLibre(
+  modelo: LanguageModel,
+  entrada: EntradaPromptChatLibre,
+  signal: AbortSignal,
+  proveedor: ProveedorChatLibre,
+  esfuerzo: EsfuerzoChatLibre,
+) {
+  const { sistema, usuario } = promptChatLibre(entrada)
+  const esfuerzoProveedor = ajustarEsfuerzoChatLibre(proveedor, esfuerzo)
+  const resultado = await generateObject({
+    model: modelo,
+    schema: esquemaRespuestaChatLibreIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.5,
+    maxOutputTokens: CHAT_LIMITES.maxTokensSalida,
+    abortSignal: signal,
+    providerOptions: opcionesProveedorChatLibre(proveedor, esfuerzoProveedor),
+  })
+
+  return { object: resultado.object, usage: resultado.usage }
+}
+
+export async function generarResumenChatLibre(
+  modelo: LanguageModel,
+  entrada: EntradaPromptCompactarChatLibre,
+  signal: AbortSignal,
+  proveedor: ProveedorChatLibre,
+  esfuerzo: EsfuerzoChatLibre,
+) {
+  const { sistema, usuario } = promptCompactarChatLibre(entrada)
+  const esfuerzoProveedor = ajustarEsfuerzoChatLibre(proveedor, esfuerzo)
+  const resultado = await generateObject({
+    model: modelo,
+    schema: esquemaResumenChatLibreIa,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.2,
+    maxOutputTokens: 1000,
+    abortSignal: signal,
+    providerOptions: opcionesProveedorChatLibre(proveedor, esfuerzoProveedor),
+  })
+
+  return { object: resultado.object, usage: resultado.usage }
+}
+
+export async function generarSugerenciasChatLibre(
+  modelo: LanguageModel,
+  entrada: EntradaPromptSugerenciasChatLibre,
+  signal: AbortSignal,
+  proveedor: ProveedorChatLibre,
+  esfuerzo: EsfuerzoChatLibre,
+) {
+  const { sistema, usuario } = promptSugerenciasChatLibre(entrada)
+  const esfuerzoProveedor = ajustarEsfuerzoChatLibre(proveedor, esfuerzo)
+  const resultado = await generateObject({
+    model: modelo,
+    schema: esquemaSugerenciasIaRespuestaChatLibre,
+    system: sistema,
+    prompt: usuario,
+    temperature: 0.7,
+    maxOutputTokens: 600,
+    abortSignal: signal,
+    providerOptions: opcionesProveedorChatLibre(proveedor, esfuerzoProveedor),
+  })
+
+  return { object: resultado.object, usage: resultado.usage }
 }

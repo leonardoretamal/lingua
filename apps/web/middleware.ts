@@ -9,6 +9,7 @@ const RUTAS_PROTEGIDAS = [
   '/audio',
   '/reto',
   '/llamada',
+  '/chat',
 ]
 
 export function middleware(peticion: NextRequest) {
@@ -35,5 +36,6 @@ export const config = {
     '/audio/:path*',
     '/reto/:path*',
     '/llamada/:path*',
+    '/chat/:path*',
   ],
 }

@@ -1,5 +1,5 @@
 import { XP_POR_DIARIO } from '@lingua/config'
-import { courses, journalEntries, type BaseDeDatos } from '@lingua/db'
+import { courses, journalEntries, userXp, type BaseDeDatos } from '@lingua/db'
 import type { MensajeAclaracion, MetadataProveedorIa, NivelCEFR } from '@lingua/types'
 import { and, asc, count, desc, eq, gte, isNull, lt } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
@@ -11,12 +11,21 @@ import { ejecutarCascada } from './ia/cascada'
 import { esquemaResultadoAclaracionIa, esquemaResultadoDiarioIa } from './ia/esquemas'
 import { generarAclaracionDiario, generarCorreccionDiario } from './ia/generar'
 import { otorgarPracticaEnTransaccion } from './progreso'
+import { fechaLocal, rangoDelDiaLocal, zonaHorariaSegura } from './proteccion-racha'
 
 const ENTRADAS_POR_PAGINA = 10
 
-function inicioDelDiaUtc(): Date {
-  const inicio = Temporal.Now.instant().toZonedDateTimeISO('UTC').startOfDay().toInstant()
-  return new Date(inicio.epochMilliseconds)
+// El diario usa el mismo dia local que la racha y las misiones, no la
+// medianoche UTC.
+async function inicioDelDiaParaUsuario(baseDeDatos: BaseDeDatos, usuarioId: string): Promise<Date> {
+  const [preferencias] = await baseDeDatos
+    .select({ zona: userXp.reminderTimezone })
+    .from(userXp)
+    .where(eq(userXp.userId, usuarioId))
+    .limit(1)
+  const zona = zonaHorariaSegura(preferencias?.zona)
+  const hoy = fechaLocal(Temporal.Now.instant(), zona)
+  return new Date(rangoDelDiaLocal(hoy, zona).inicioMs)
 }
 
 async function obtenerNivelCurso(baseDeDatos: BaseDeDatos): Promise<NivelCEFR> {
@@ -62,7 +71,7 @@ export async function obtenerEntradaDeHoy(usuarioId: string): Promise<EntradaDia
       and(
         eq(journalEntries.userId, usuarioId),
         isNull(journalEntries.deletedAt),
-        gte(journalEntries.createdAt, inicioDelDiaUtc()),
+        gte(journalEntries.createdAt, await inicioDelDiaParaUsuario(baseDeDatos, usuarioId)),
       ),
     )
     .orderBy(desc(journalEntries.createdAt))
@@ -127,7 +136,10 @@ export async function crearEntradaDiario(
     .select({ total: count() })
     .from(journalEntries)
     .where(
-      and(eq(journalEntries.userId, usuarioId), gte(journalEntries.createdAt, inicioDelDiaUtc())),
+      and(
+        eq(journalEntries.userId, usuarioId),
+        gte(journalEntries.createdAt, await inicioDelDiaParaUsuario(baseDeDatos, usuarioId)),
+      ),
     )
   const otorgarXp = (contador?.total ?? 0) === 0
 

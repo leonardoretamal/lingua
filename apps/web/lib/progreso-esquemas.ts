@@ -90,12 +90,12 @@ export const esquemaSolicitudProgreso = z.discriminatedUnion('modo', [
   z.object({
     modo: z.literal('chat'),
     leccionSlug: z.string().min(1).max(200),
-    puntaje: z.number().int().min(0).max(100),
+    verificacionId: z.string().uuid(),
   }),
   z.object({
     modo: z.literal('llamada'),
     leccionSlug: z.string().min(1).max(200),
-    puntaje: z.number().int().min(0).max(100),
+    verificacionId: z.string().uuid(),
   }),
 ])
 

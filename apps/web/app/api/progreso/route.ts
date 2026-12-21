@@ -71,7 +71,7 @@ async function procesarProgreso(
     const registro = await registrarChatAprobado(
       usuarioId,
       solicitud.leccionSlug,
-      solicitud.puntaje,
+      solicitud.verificacionId,
     )
 
     if (registro.estado === 'no-existe') {
@@ -109,7 +109,7 @@ async function procesarProgreso(
     const registro = await registrarLlamadaAprobada(
       usuarioId,
       solicitud.leccionSlug,
-      solicitud.puntaje,
+      solicitud.verificacionId,
     )
 
     if (registro.estado === 'no-existe') {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 
 import { ReproductorLeccion } from '@/components/lecciones/reproductor-leccion'
+import { isFeatureEnabled } from '@/lib/feature-flags'
 import { obtenerLeccionPorSlug } from '@/lib/lecciones'
 import { nivelDesbloqueado, obtenerUsuarioXp } from '@/lib/panel'
 import {
@@ -29,7 +30,15 @@ export default async function PaginaLeccion({ params, searchParams }: PropsPagin
 
   const { slug } = await params
   const { revisar } = await searchParams
-  const leccion = await obtenerLeccionPorSlug(slug)
+
+  // El modo profundo solo viaja al reproductor cuando la bandera y la
+  // preferencia estan activas; si no, la consulta ni siquiera trae esos campos.
+  const [banderaProfunda, preferencias] = await Promise.all([
+    isFeatureEnabled('gramatica-profunda'),
+    obtenerUsuarioXp(sesion.user.id),
+  ])
+  const modoProfundoActivo = banderaProfunda && preferencias.modoGramaticaProfunda
+  const leccion = await obtenerLeccionPorSlug(slug, modoProfundoActivo)
 
   if (!leccion) {
     notFound()
@@ -37,10 +46,7 @@ export default async function PaginaLeccion({ params, searchParams }: PropsPagin
 
   // El bloqueo por nivel tambien se comprueba aqui para que no se pueda abrir
   // por URL una leccion de un nivel lejano (el servidor lo valida al guardar).
-  const [preferencias, accesible] = await Promise.all([
-    obtenerUsuarioXp(sesion.user.id),
-    nivelDesbloqueado(sesion.user.id, leccion.nivelCefr),
-  ])
+  const accesible = await nivelDesbloqueado(sesion.user.id, leccion.nivelCefr)
 
   if (!accesible) {
     redirect('/panel')
@@ -73,7 +79,7 @@ export default async function PaginaLeccion({ params, searchParams }: PropsPagin
         key={`${leccion.slug}-${modoRevision ? 'revision' : 'leccion'}`}
         leccion={leccionParaReproducir}
         modo={modoRevision ? 'revision' : 'leccion'}
-        modoProfundo={preferencias.modoGramaticaProfunda}
+        modoProfundo={modoProfundoActivo}
         repasoIntercalado={repasoIntercalado}
       />
     </div>

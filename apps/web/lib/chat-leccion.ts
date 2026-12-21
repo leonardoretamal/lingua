@@ -152,6 +152,7 @@ export function construirContextoChat(leccion: LeccionCompleta): ContextoChat {
   }
 
   const contexto: ContextoChat = {
+    leccionSlug: leccion.slug,
     tituloLeccion: leccion.titulo,
     unidadTitulo: leccion.unidadTitulo,
     nivel: leccion.nivelCefr,

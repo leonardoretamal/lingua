@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { UMBRAL_APROBACION_LLAMADA } from '@/lib/llamada-leccion'
+import { registrarEvaluacionLeccion } from '@/lib/evaluaciones-leccion'
 import { ejecutarCascada } from '@/lib/ia/cascada'
 import { CASCADA_CONVERSACION } from '@/lib/ia/proveedores'
 import {
@@ -99,5 +100,12 @@ export const POST = withErrorHandler(async (peticion: Request) => {
     resumen: valor.resumen,
   }
 
-  return NextResponse.json({ resultado, metadata })
+  const verificacion = await registrarEvaluacionLeccion(
+    sesion.user.id,
+    solicitud.contexto.leccionSlug,
+    'llamada',
+    valor.puntaje,
+  )
+
+  return NextResponse.json({ resultado, metadata, verificacion })
 })

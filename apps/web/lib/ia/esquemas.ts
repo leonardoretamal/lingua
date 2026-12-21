@@ -30,9 +30,13 @@ export const TIPOS_CORREGIBLES_IA = [
 export const esquemaMetadataProveedorIa: z.ZodType<MetadataProveedorIa> = z.object({
   provider: z.enum(['nvidia', 'gemini', 'groq', 'ling', 'deepseek']),
   isFallback: z.boolean(),
-  fallbackReason: z.string().optional(),
+  fallbackReason: z.string().max(200).optional(),
   latencyMs: z.number().int().min(0),
   cacheHit: z.boolean().optional(),
+  model: z.string().optional(),
+  effort: z.string().optional(),
+  inputTokens: z.number().int().min(0).optional(),
+  outputTokens: z.number().int().min(0).optional(),
 })
 
 export const esquemaSolicitudCorreccionRespuesta = z.object({
@@ -183,6 +187,7 @@ export const esquemaContextoLlamada: z.ZodType<ContextoLlamada> = z.object({
 })
 
 export const esquemaContextoLlamadaLeccion: z.ZodType<ContextoLlamadaLeccion> = z.object({
+  leccionSlug: z.string().min(1).max(200),
   tituloLeccion: z.string().min(1).max(200),
   unidadTitulo: z.string().min(1).max(200),
   nivel: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
@@ -269,6 +274,7 @@ export const esquemaRespuestaConversacionIa: z.ZodType<RespuestaConversacion> = 
 })
 
 export const esquemaContextoChat: z.ZodType<ContextoChat> = z.object({
+  leccionSlug: z.string().min(1).max(200),
   tituloLeccion: z.string().min(1).max(200),
   unidadTitulo: z.string().min(1).max(200),
   nivel: z.enum(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
@@ -335,11 +341,13 @@ export const esquemaRespuestaLlamadaMensaje = z.object({
 export const esquemaRespuestaChatEvaluacion = z.object({
   resultado: esquemaResultadoChatIa,
   metadata: esquemaMetadataProveedorIa,
+  verificacion: z.string().uuid(),
 })
 
 export const esquemaRespuestaLlamadaEvaluacion = z.object({
   resultado: esquemaResultadoLlamadaIa,
   metadata: esquemaMetadataProveedorIa,
+  verificacion: z.string().uuid(),
 })
 
 export const esquemaRespuestaCorreccion = z.object({

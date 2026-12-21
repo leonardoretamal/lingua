@@ -87,7 +87,7 @@ function ResumenDominio({
         <span>{textDeConstancia(dominio.constanciaSemanas)}</span>
         {reglaSlug ? (
           <Link
-            href={`/gramatica/${reglaSlug}`}
+            href={`/gramatica?q=${encodeURIComponent(reglaNombre)}`}
             className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Ver la regla: {reglaNombre}
@@ -254,7 +254,7 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
                   <span className="text-xs text-muted-foreground">{oracion.feedback}</span>
                   {!oracion.correcto && reto.reglaSlug ? (
                     <Link
-                      href={`/gramatica/${reto.reglaSlug}`}
+                      href={`/gramatica?q=${encodeURIComponent(reto.reglaNombre)}`}
                       className="self-start text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       Repasar la regla: {reto.reglaNombre}
@@ -350,7 +350,7 @@ export function RetoSemanal({ retoInicial }: PropsRetoSemanal) {
                           <>
                             {' '}
                             <Link
-                              href={`/gramatica/${reto.reglaSlug}`}
+                              href={`/gramatica?q=${encodeURIComponent(reto.reglaNombre)}`}
                               className="font-medium underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
                               Ver la regla: {reto.reglaNombre}

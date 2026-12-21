@@ -15,12 +15,13 @@ import { TarjetaCongeladas } from '@/components/estadisticas/tarjeta-congeladas'
 import { TarjetasResumen } from '@/components/estadisticas/tarjetas-resumen'
 import { GraficaXp } from '@/components/panel/grafica-xp'
 import { TarjetaMetaDiaria } from '@/components/panel/tarjeta-meta-diaria'
+import { SeccionRacha } from '@/components/racha/seccion-racha'
 import { isFeatureEnabled } from '@/lib/feature-flags'
 import {
   LECCIONES_COMPLETADAS_POR_PAGINA,
   obtenerLeccionesCompletadas,
 } from '@/lib/lecciones-completadas'
-import { obtenerUsuarioXp, obtenerXpPorDia } from '@/lib/panel'
+import { obtenerResumenProteccionRacha, obtenerUsuarioXp, obtenerXpPorDia } from '@/lib/panel'
 import { obtenerEstadisticas } from '@/lib/progreso'
 import { obtenerSesion } from '@/lib/sesion'
 
@@ -46,17 +47,24 @@ export default async function PaginaEstadisticas({ searchParams }: PropsPaginaEs
     : 1
   const limiteLecciones = LECCIONES_COMPLETADAS_POR_PAGINA
 
-  const [estadisticas, xpPorDia, preferencias, puedeCompartir, primeraPaginaLecciones] =
-    await Promise.all([
-      obtenerEstadisticas(sesion.user.id),
-      obtenerXpPorDia(sesion.user.id, 30),
-      obtenerUsuarioXp(sesion.user.id),
-      isFeatureEnabled('compartir-progreso'),
-      obtenerLeccionesCompletadas(sesion.user.id, {
-        limite: limiteLecciones,
-        desplazamiento: (paginaSolicitada - 1) * limiteLecciones,
-      }),
-    ])
+  const [
+    estadisticas,
+    xpPorDia,
+    preferencias,
+    resumenProteccion,
+    puedeCompartir,
+    primeraPaginaLecciones,
+  ] = await Promise.all([
+    obtenerEstadisticas(sesion.user.id),
+    obtenerXpPorDia(sesion.user.id, 30),
+    obtenerUsuarioXp(sesion.user.id),
+    obtenerResumenProteccionRacha(sesion.user.id),
+    isFeatureEnabled('compartir-progreso'),
+    obtenerLeccionesCompletadas(sesion.user.id, {
+      limite: limiteLecciones,
+      desplazamiento: (paginaSolicitada - 1) * limiteLecciones,
+    }),
+  ])
 
   const totalPaginasLecciones = Math.max(
     1,
@@ -105,6 +113,10 @@ export default async function PaginaEstadisticas({ searchParams }: PropsPaginaEs
           <TarjetaCongeladas congeladas={preferencias.rachasCongeladas} />
         </Revelar>
       </section>
+
+      <Revelar retraso={0.12}>
+        <SeccionRacha resumen={resumenProteccion} />
+      </Revelar>
 
       <Revelar retraso={0.15}>
         <Card className="flex flex-col gap-4 rounded-xl border-border p-5 shadow-sm ring-0">

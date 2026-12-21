@@ -1,9 +1,14 @@
 import { createDeepSeek } from '@ai-sdk/deepseek'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { createGroq } from '@ai-sdk/groq'
-import type { ProveedorIA } from '@lingua/types'
+import type { EsfuerzoChatLibre, ProveedorIA } from '@lingua/types'
 import type { LanguageModel } from 'ai'
 
+import {
+  esProveedorChatLibre,
+  mapeoEsfuerzoChatLibre,
+  type OpcionesProveedorIa,
+} from '../chat-libre/catalogo'
 import { obtenerVariableIaRequerida, variableIaDisponible, type VariableIa } from '../entorno'
 
 export const URL_GATEWAY_IA = 'https://ai-gateway.vercel.sh/v1'
@@ -60,6 +65,8 @@ export type RazonamientoIa = 'apagado' | 'alto'
 export interface OpcionesModeloIa {
   // Sin la opcion se apaga el razonamiento.
   razonamiento?: RazonamientoIa
+  // Esfuerzo normalizado del chat libre. Si viene, reemplaza a razonamiento.
+  esfuerzo?: EsfuerzoChatLibre
 }
 
 function fetchConCuerpoExtra(campos: Record<string, unknown>): typeof fetch {
@@ -85,6 +92,27 @@ function camposRazonamientoNvidia(razonamiento: RazonamientoIa): Record<string, 
     : { chat_template_kwargs: { enable_thinking: false } }
 }
 
+function camposEsfuerzoNvidia(esfuerzo: EsfuerzoChatLibre): Record<string, unknown> {
+  return (
+    mapeoEsfuerzoChatLibre('nvidia', esfuerzo)?.cuerpoNvidia ?? {
+      chat_template_kwargs: { enable_thinking: false },
+    }
+  )
+}
+
+// Opciones que el SDK envia al proveedor en la llamada de generacion. NVIDIA
+// las recibe por el cuerpo con el fetch propio; los demas por providerOptions.
+export function opcionesProveedorChatLibre(
+  proveedor: ProveedorIA,
+  esfuerzo: EsfuerzoChatLibre,
+): OpcionesProveedorIa | undefined {
+  if (!esProveedorChatLibre(proveedor)) {
+    return undefined
+  }
+
+  return mapeoEsfuerzoChatLibre(proveedor, esfuerzo)?.providerOptions
+}
+
 export function crearModeloIa(
   proveedor: ProveedorIA,
   opciones: OpcionesModeloIa = {},
@@ -92,12 +120,17 @@ export function crearModeloIa(
   const clave = obtenerVariableIaRequerida(VARIABLE_POR_PROVEEDOR[proveedor])
 
   switch (proveedor) {
-    case 'nvidia':
+    case 'nvidia': {
+      const campos = opciones.esfuerzo
+        ? camposEsfuerzoNvidia(opciones.esfuerzo)
+        : camposRazonamientoNvidia(opciones.razonamiento ?? 'apagado')
+
       return createDeepSeek({
         apiKey: clave,
         baseURL: URL_NVIDIA_IA,
-        fetch: fetchConCuerpoExtra(camposRazonamientoNvidia(opciones.razonamiento ?? 'apagado')),
+        fetch: fetchConCuerpoExtra(campos),
       })(MODELOS_IA.nvidia)
+    }
     case 'gemini':
       return createGoogleGenerativeAI({ apiKey: clave })(MODELOS_IA.gemini)
     case 'groq':

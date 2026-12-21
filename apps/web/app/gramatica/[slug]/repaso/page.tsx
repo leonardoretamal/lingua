@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 
 import { ReproductorLeccion } from '@/components/lecciones/reproductor-leccion'
+import { isFeatureEnabled } from '@/lib/feature-flags'
 import type { LeccionCompleta } from '@/lib/lecciones'
 import { obtenerNivelAlcanzado, obtenerUsuarioXp } from '@/lib/panel'
 import { obtenerRepasoDeRegla } from '@/lib/progreso-gramatica'
@@ -30,11 +31,13 @@ export default async function PaginaRepasoRegla({ params }: PropsPaginaRepasoReg
 
   const { slug } = await params
 
-  const [repaso, preferencias, nivelAlcanzado] = await Promise.all([
-    obtenerRepasoDeRegla(sesion.user.id, slug),
+  const [banderaProfunda, preferencias, nivelAlcanzado] = await Promise.all([
+    isFeatureEnabled('gramatica-profunda'),
     obtenerUsuarioXp(sesion.user.id),
     obtenerNivelAlcanzado(sesion.user.id),
   ])
+  const modoProfundoActivo = banderaProfunda && preferencias.modoGramaticaProfunda
+  const repaso = await obtenerRepasoDeRegla(sesion.user.id, slug, modoProfundoActivo)
 
   if (!repaso) {
     notFound()
@@ -92,7 +95,7 @@ export default async function PaginaRepasoRegla({ params }: PropsPaginaRepasoReg
         key={`regla-${repaso.slug}`}
         leccion={leccion}
         modo="repaso"
-        modoProfundo={preferencias.modoGramaticaProfunda}
+        modoProfundo={modoProfundoActivo}
       />
     </div>
   )

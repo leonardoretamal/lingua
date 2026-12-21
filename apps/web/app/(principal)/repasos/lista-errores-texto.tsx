@@ -72,7 +72,7 @@ export function ListaErroresTexto({ errores: iniciales }: PropsListaErroresTexto
               <div className="flex flex-wrap items-center justify-between gap-2">
                 {fila.reglaSlug ? (
                   <Link
-                    href={`/gramatica/${fila.reglaSlug}`}
+                    href={`/gramatica?q=${encodeURIComponent(fila.reglaNombre ?? fila.reglaSlug)}`}
                     className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
                     {fila.reglaNombre ?? 'Ver la regla'}

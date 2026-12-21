@@ -148,7 +148,7 @@ export async function responderLlamada(
 export async function evaluarChat(
   contexto: ContextoChat,
   historial: MensajeConversacion[],
-): Promise<{ resultado: ResultadoChatIa; metadata: MetadataProveedorIa }> {
+): Promise<{ resultado: ResultadoChatIa; metadata: MetadataProveedorIa; verificacion: string }> {
   const datos = await peticionJson('/api/chat', { accion: 'evaluar', contexto, historial })
   const resultado = esquemaRespuestaChatEvaluacion.safeParse(datos)
 
@@ -162,7 +162,7 @@ export async function evaluarChat(
 export async function evaluarLlamada(
   contexto: ContextoLlamadaLeccion,
   historial: MensajeConversacion[],
-): Promise<{ resultado: ResultadoLlamadaIa; metadata: MetadataProveedorIa }> {
+): Promise<{ resultado: ResultadoLlamadaIa; metadata: MetadataProveedorIa; verificacion: string }> {
   const datos = await peticionJson('/api/llamada', { accion: 'evaluar', contexto, historial })
   const resultado = esquemaRespuestaLlamadaEvaluacion.safeParse(datos)
 

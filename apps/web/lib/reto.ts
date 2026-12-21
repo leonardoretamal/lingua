@@ -17,17 +17,19 @@ import { construirFilasErrorTexto } from './errores-texto'
 import { ejecutarCascada } from './ia/cascada'
 import { esquemaResultadoRetoIa } from './ia/esquemas'
 import { generarReto } from './ia/generar'
-import { obtenerNivelAlcanzado } from './panel'
+import { obtenerNivelAlcanzado, obtenerUsuarioXp } from './panel'
 import { otorgarPracticaEnTransaccion } from './progreso'
+import { fechaLocal, lunesDeSemana, zonaHorariaSegura } from './proteccion-racha'
 import { consignaRetoPorFormato, formatoRetoPorNivel, type FormatoReto } from './reto-normalizacion'
 import { META_DOMINIO_RETO, type DominioReto, type OracionReto, type Reto } from './reto-esquemas'
 
 const ORIGEN_SEMANAS = '2025-01-06'
+// Puntaje minimo del reto para cobrar la mision semanal de puntos de proteccion.
+export const PUNTAJE_MINIMO_MISION_RETO = 60
 
-function semanaActualUtc(): string {
-  const hoy = Temporal.Now.instant().toZonedDateTimeISO('UTC').toPlainDate()
-  const lunes = hoy.subtract({ days: hoy.dayOfWeek - 1 })
-  return lunes.toString()
+function semanaActualEnZona(zona: string): string {
+  const hoy = fechaLocal(Temporal.Now.instant(), zonaHorariaSegura(zona))
+  return lunesDeSemana(hoy).toString()
 }
 
 interface ReglaResumen {
@@ -256,8 +258,11 @@ async function filaDeLaSemana(
 
 export async function obtenerOCrearReto(usuarioId: string): Promise<Reto | null> {
   const baseDeDatos = obtenerBaseDeDatos()
-  const semana = semanaActualUtc()
-  const nivel = await obtenerNivelAlcanzado(usuarioId)
+  const [preferencias, nivel] = await Promise.all([
+    obtenerUsuarioXp(usuarioId),
+    obtenerNivelAlcanzado(usuarioId),
+  ])
+  const semana = semanaActualEnZona(preferencias.recordatorioZona)
   const formato = formatoRetoPorNivel(nivel)
   const existente = await filaDeLaSemana(baseDeDatos, usuarioId, semana)
 
@@ -321,7 +326,8 @@ export async function enviarReto(
   oraciones: string[],
 ): Promise<ResultadoEnvioReto> {
   const baseDeDatos = obtenerBaseDeDatos()
-  const semana = semanaActualUtc()
+  const preferencias = await obtenerUsuarioXp(usuarioId)
+  const semana = semanaActualEnZona(preferencias.recordatorioZona)
   const fila = await filaDeLaSemana(baseDeDatos, usuarioId, semana)
 
   if (!fila) {
@@ -388,6 +394,17 @@ export async function enviarReto(
   })
 
   const practica = await baseDeDatos.transaction(async (tx) => {
+    const [bloqueada] = await tx
+      .select({ status: weeklyChallenges.status })
+      .from(weeklyChallenges)
+      .where(eq(weeklyChallenges.id, fila.id))
+      .limit(1)
+      .for('update')
+
+    if (!bloqueada || bloqueada.status === 'completado') {
+      return null
+    }
+
     await tx
       .update(weeklyChallenges)
       .set({
@@ -427,8 +444,24 @@ export async function enviarReto(
         })
     }
 
-    return otorgarPracticaEnTransaccion(tx, usuarioId, XP_POR_RETO)
+    return otorgarPracticaEnTransaccion(tx, usuarioId, XP_POR_RETO, 'reto', {
+      esReto: valor.puntaje >= PUNTAJE_MINIMO_MISION_RETO,
+    })
   })
+
+  if (!practica) {
+    const filaActual = (await filaDeLaSemana(baseDeDatos, usuarioId, semana)) ?? fila
+    return {
+      reto: mapearReto(
+        filaActual,
+        regla,
+        formato,
+        await calcularDominioReto(baseDeDatos, usuarioId, semana, regla.id),
+      ),
+      metadata: null,
+      resumen: null,
+    }
+  }
 
   return {
     reto: {

@@ -8,7 +8,7 @@ import { DIAS_ESTUDIO_POR_DEFECTO } from '@/lib/dias-estudio'
 import { isFeatureEnabled } from '@/lib/feature-flags'
 import { variableIaDisponible } from '@/lib/entorno'
 import { describirDispositivo } from '@/lib/dispositivo'
-import { obtenerUsuarioXp } from '@/lib/panel'
+import { obtenerUsuarioXp, obtenerResumenProteccionRacha } from '@/lib/panel'
 import { contarSuscripciones } from '@/lib/push'
 import { obtenerSesion } from '@/lib/sesion'
 
@@ -20,6 +20,7 @@ import { PreferenciasRecordatorio } from '@/components/ajustes/preferencias-reco
 import { Privacidad } from '@/components/ajustes/privacidad'
 import { Seguridad } from '@/components/ajustes/seguridad'
 import { Sesiones, type SesionListada } from '@/components/ajustes/sesiones'
+import { SeccionRachaAjustes } from '@/components/racha/seccion-racha-ajustes'
 
 export const metadata: Metadata = {
   title: 'Ajustes',
@@ -31,6 +32,7 @@ const SECCIONES = [
   { id: 'sesiones', etiqueta: 'Sesiones' },
   { id: 'notificaciones', etiqueta: 'Notificaciones' },
   { id: 'estudio', etiqueta: 'Estudio' },
+  { id: 'racha', etiqueta: 'Racha' },
   { id: 'privacidad', etiqueta: 'Privacidad' },
 ]
 
@@ -48,7 +50,9 @@ export default async function PaginaAjustes() {
         recordatorioZona: 'America/Lima',
       }
   const notificacionesPushActivas = await isFeatureEnabled('notificaciones-push')
+  const banderaProfunda = await isFeatureEnabled('gramatica-profunda')
   const suscripcionesPush = sesion ? await contarSuscripciones(sesion.user.id) : 0
+  const resumenProteccion = sesion ? await obtenerResumenProteccionRacha(sesion.user.id) : null
 
   const sesionesCrudas = sesion
     ? await obtenerBaseDeDatos()
@@ -138,6 +142,7 @@ export default async function PaginaAjustes() {
           <PreferenciasEstudio
             metaDiariaMinutos={preferencias.metaDiariaMinutos}
             modoGramaticaProfunda={preferencias.modoGramaticaProfunda}
+            banderaProfunda={banderaProfunda}
           />
         </Revelar>
         <PlanEstudio
@@ -145,6 +150,13 @@ export default async function PaginaAjustes() {
           minutosSesion={preferencias.minutosSesion}
         />
       </div>
+      {resumenProteccion ? (
+        <div id="racha" className="scroll-mt-6">
+          <Revelar retraso={0.15}>
+            <SeccionRachaAjustes resumen={resumenProteccion} />
+          </Revelar>
+        </div>
+      ) : null}
       <Revelar retraso={0.16}>
         <PanelProveedores integraciones={integraciones} />
       </Revelar>

@@ -120,6 +120,41 @@
       "when": 1796074324710,
       "tag": "0016_ambitious_groot",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797877518659,
+      "tag": "0017_known_newton_destine",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797877584790,
+      "tag": "0018_rapid_fixer",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797877633233,
+      "tag": "0019_happy_dazzler",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797877644069,
+      "tag": "0020_strange_imperial_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797880825801,
+      "tag": "0021_evaluaciones_cierre_y_xp_diario",
+      "breakpoints": true
     }
   ]
 }

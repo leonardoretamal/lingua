@@ -21,7 +21,7 @@ import {
 } from '@lingua/ui/components/dialog'
 import { Revelar } from '@lingua/ui/components/revelar'
 import { cn } from '@lingua/ui/lib/utils'
-import { BookOpenIcon, LockIcon, RepeatIcon } from 'lucide-react'
+import { BookOpenIcon, LockIcon, RepeatIcon, SparklesIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import { PanelGramatica } from '@/components/lecciones/panel-gramatica'
@@ -153,9 +153,26 @@ export function ListaReglas({
                           <DialogTitle>{item.regla.nombre}</DialogTitle>
                           <DialogDescription>Nivel {item.nivelCefr}</DialogDescription>
                         </DialogHeader>
-                        <PanelGramatica regla={item.regla} profundo={modoProfundo} />
+                        <PanelGramatica
+                          regla={item.regla}
+                          profundo={modoProfundo}
+                          slug={item.slug}
+                        />
                       </DialogContent>
                     </Dialog>
+                    {modoProfundo &&
+                    item.regla.ejemplosAvanzados &&
+                    item.regla.ejemplosAvanzados.length > 0 ? (
+                      <Button
+                        size="sm"
+                        className="min-h-11 w-full rounded-xl"
+                        nativeButton={false}
+                        render={<Link href={`/gramatica/${item.slug}/profundizar`} />}
+                      >
+                        <SparklesIcon aria-hidden="true" />
+                        Practicar en profundidad
+                      </Button>
+                    ) : null}
                     {progreso && progreso.ejerciciosTotales > 0 ? (
                       <Button
                         variant="secondary"

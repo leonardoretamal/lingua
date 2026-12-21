@@ -154,6 +154,7 @@ export async function obtenerProgresoReglas(
 export async function obtenerRepasoDeRegla(
   usuarioId: string,
   slug: string,
+  incluirProfundidad = false,
 ): Promise<RepasoDeRegla | null> {
   const baseDeDatos = obtenerBaseDeDatos()
 
@@ -167,10 +168,14 @@ export async function obtenerRepasoDeRegla(
       ejemplos: grammarRules.examples,
       excepciones: grammarRules.exceptions,
       comparacionEs: grammarRules.comparisonEs,
-      comparacionEn: grammarRules.comparisonEn,
-      comparacionZh: grammarRules.comparisonZh,
-      ejemplosAvanzados: grammarRules.advancedExamples,
-      etimologia: grammarRules.etymology,
+      ...(incluirProfundidad
+        ? {
+            comparacionEn: grammarRules.comparisonEn,
+            comparacionZh: grammarRules.comparisonZh,
+            ejemplosAvanzados: grammarRules.advancedExamples,
+            etimologia: grammarRules.etymology,
+          }
+        : {}),
     })
     .from(grammarRules)
     .where(and(eq(grammarRules.slug, slug), isNull(grammarRules.deletedAt)))
@@ -186,10 +191,14 @@ export async function obtenerRepasoDeRegla(
     ejemplos: filaRegla.ejemplos,
     excepciones: filaRegla.excepciones,
     comparacionEs: filaRegla.comparacionEs ?? undefined,
-    comparacionEn: filaRegla.comparacionEn ?? undefined,
-    comparacionZh: filaRegla.comparacionZh ?? undefined,
-    ejemplosAvanzados: filaRegla.ejemplosAvanzados ?? undefined,
-    etimologia: filaRegla.etimologia ?? undefined,
+    ...(incluirProfundidad
+      ? {
+          comparacionEn: filaRegla.comparacionEn ?? undefined,
+          comparacionZh: filaRegla.comparacionZh ?? undefined,
+          ejemplosAvanzados: filaRegla.ejemplosAvanzados ?? undefined,
+          etimologia: filaRegla.etimologia ?? undefined,
+        }
+      : {}),
   })
 
   if (!reglaParseada.success) {

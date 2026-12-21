@@ -1,5 +1,5 @@
 import type { BaseDeDatos } from '@lingua/db'
-import type { MetadataProveedorIa, ProveedorIA } from '@lingua/types'
+import type { EsfuerzoChatLibre, MetadataProveedorIa, ProveedorIA } from '@lingua/types'
 import { NoObjectGeneratedError, type LanguageModel } from 'ai'
 import { and, count, eq, gte } from 'drizzle-orm'
 
@@ -8,7 +8,7 @@ import { registrar } from '../registro'
 import { crearClaveCache, guardarCacheIa, leerCacheIa } from './cache'
 import { ErrorProveedoresIa } from './errores'
 import { PRESUPUESTO_TOTAL_MS, calcularCorteIntento, debeDescansarProveedor } from './limite'
-import { crearModeloIa, proveedoresDisponibles } from './proveedores'
+import { MODELOS_IA, crearModeloIa, proveedoresDisponibles } from './proveedores'
 import { registrarLogIa } from './registro'
 
 export { calcularCorteIntento, debeDescansarProveedor } from './limite'
@@ -17,13 +17,23 @@ export const TIMEOUT_PROVEEDOR_MS = 8000
 const VENTANA_CUOTA_PROVEEDOR_MS = 60_000
 const TOPE_NVIDIA_POR_MINUTO = 35
 
+export interface UsoIa {
+  tokensEntrada: number
+  tokensSalida: number
+}
+
+export interface ResultadoDesarrollado {
+  valor: unknown
+  uso?: UsoIa
+}
+
 export interface OpcionesCascada<T> {
   endpoint: string
   userId: string | null
   entrada: unknown
   resumen: Record<string, unknown>
   validar: (valor: unknown) => T
-  ejecutar: (modelo: LanguageModel, signal: AbortSignal) => Promise<unknown>
+  ejecutar: (modelo: LanguageModel, signal: AbortSignal, proveedor: ProveedorIA) => Promise<unknown>
   // Se aplica al valor crudo antes de validar. Sin ella, la cascada no cambia.
   normalizar?: (valor: unknown) => unknown
   // Opcionales: sin ellos se conserva el comportamiento por defecto de la
@@ -38,12 +48,21 @@ export interface OpcionesCascada<T> {
   razonamiento?: 'apagado' | 'alto'
   // Tope total de la peticion, compartido por todos los intentos.
   presupuestoMs?: number
+  // Chat libre: proveedor preferido primero y el resto como respaldo.
+  proveedorPreferido?: ProveedorIA
+  esfuerzo?: EsfuerzoChatLibre
+  // Chat libre: sin cache ni texto de conversacion en ai_logs.
+  sinCache?: boolean
+  sinContenidoEnLogs?: boolean
+  // Permite desenvolver un resultado con uso (generateObject devuelve object y usage).
+  desenvolverResultado?: (bruto: unknown) => ResultadoDesarrollado
 }
 
 export interface ResultadoCascada<T> {
   valor: T
   metadata: MetadataProveedorIa
   traceId: string
+  uso?: UsoIa
 }
 
 function describirFallo(proveedor: string, excepcion: unknown): string {
@@ -127,7 +146,7 @@ function textoCrudoDeObjetoNoGenerado(excepcion: unknown): string | null {
   return null
 }
 
-type IntentoProveedor<T> = { ok: true; valor: T } | { ok: false; excepcion: unknown }
+type IntentoProveedor<T> = { ok: true; valor: T; uso?: UsoIa } | { ok: false; excepcion: unknown }
 
 function recuperarDeTextoCrudo<T>(opciones: OpcionesCascada<T>, excepcion: unknown): T | undefined {
   if (!opciones.normalizar) {
@@ -153,9 +172,16 @@ async function intentarProveedor<T>(
   corteMs: number,
 ): Promise<IntentoProveedor<T>> {
   try {
-    const modelo = crearModeloIa(proveedor, { razonamiento: opciones.razonamiento })
-    const bruto = await opciones.ejecutar(modelo, AbortSignal.timeout(corteMs))
-    return { ok: true, valor: opciones.validar(normalizarBruto(opciones.normalizar, bruto)) }
+    const modelo = crearModeloIa(proveedor, {
+      razonamiento: opciones.razonamiento,
+      esfuerzo: opciones.esfuerzo,
+    })
+    const bruto = await opciones.ejecutar(modelo, AbortSignal.timeout(corteMs), proveedor)
+    const desarrollado = opciones.desenvolverResultado
+      ? opciones.desenvolverResultado(bruto)
+      : { valor: bruto }
+    const valor = opciones.validar(normalizarBruto(opciones.normalizar, desarrollado.valor))
+    return { ok: true, valor, uso: desarrollado.uso }
   } catch (excepcion) {
     const recuperado = recuperarDeTextoCrudo(opciones, excepcion)
 
@@ -234,8 +260,8 @@ export async function ejecutarCascada<T>(
 ): Promise<ResultadoCascada<T>> {
   const traceId = crypto.randomUUID()
   const baseDeDatos = obtenerBaseDeDatos()
-  const clave = crearClaveCache(opciones.endpoint, opciones.entrada)
-  const enCache = await leerCacheIa(baseDeDatos, clave)
+  const clave = opciones.sinCache ? null : crearClaveCache(opciones.endpoint, opciones.entrada)
+  const enCache = clave ? await leerCacheIa(baseDeDatos, clave) : null
 
   if (enCache) {
     try {
@@ -269,7 +295,14 @@ export async function ejecutarCascada<T>(
     }
   }
 
-  const configurados = opciones.proveedores ?? proveedoresDisponibles()
+  const base = opciones.proveedores ?? proveedoresDisponibles()
+  const configurados =
+    opciones.proveedorPreferido && base.includes(opciones.proveedorPreferido)
+      ? [
+          opciones.proveedorPreferido,
+          ...base.filter((proveedor) => proveedor !== opciones.proveedorPreferido),
+        ]
+      : base
 
   if (configurados.length === 0) {
     throw new ErrorProveedoresIa('No hay proveedores de IA configurados')
@@ -331,25 +364,51 @@ export async function ejecutarCascada<T>(
       latencyMs,
     }
 
-    await guardarCacheIa(baseDeDatos, {
-      clave,
-      endpoint: opciones.endpoint,
-      provider: proveedor,
-      isFallback: esFallback,
-      fallbackReason: metadata.fallbackReason,
-      response: intento.valor,
-    })
+    if (opciones.esfuerzo) {
+      metadata.model = MODELOS_IA[proveedor]
+      metadata.effort = opciones.esfuerzo
+
+      if (intento.uso) {
+        metadata.inputTokens = intento.uso.tokensEntrada
+        metadata.outputTokens = intento.uso.tokensSalida
+      }
+    }
+
+    const resumenLog = opciones.esfuerzo
+      ? {
+          ...opciones.resumen,
+          modelo: MODELOS_IA[proveedor],
+          esfuerzo: opciones.esfuerzo,
+          ...(intento.uso
+            ? {
+                tokensEntrada: intento.uso.tokensEntrada,
+                tokensSalida: intento.uso.tokensSalida,
+              }
+            : {}),
+        }
+      : opciones.resumen
+
+    if (clave && !opciones.sinCache) {
+      await guardarCacheIa(baseDeDatos, {
+        clave,
+        endpoint: opciones.endpoint,
+        provider: proveedor,
+        isFallback: esFallback,
+        fallbackReason: metadata.fallbackReason,
+        response: intento.valor,
+      })
+    }
 
     await registrarLogIa({
       userId: opciones.userId,
       endpoint: opciones.endpoint,
       metadata,
       traceId,
-      request: opciones.resumen,
-      response: intento.valor,
+      request: resumenLog,
+      response: opciones.sinContenidoEnLogs ? undefined : intento.valor,
     })
 
-    return { valor: intento.valor, metadata, traceId }
+    return { valor: intento.valor, metadata, traceId, uso: intento.uso }
   }
 
   const metadata: MetadataProveedorIa = {
@@ -359,13 +418,17 @@ export async function ejecutarCascada<T>(
     latencyMs: Date.now() - inicioTotal,
   }
 
+  if (opciones.esfuerzo) {
+    metadata.effort = opciones.esfuerzo
+  }
+
   await registrarLogIa({
     userId: opciones.userId,
     endpoint: opciones.endpoint,
     metadata,
     traceId,
     request: opciones.resumen,
-    error: fallos.join('; '),
+    error: opciones.sinContenidoEnLogs ? motivosBreves.join('; ') : fallos.join('; '),
   })
 
   throw new ErrorProveedoresIa(`Todos los proveedores fallaron: ${fallos.join('; ')}`)

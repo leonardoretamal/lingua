@@ -141,6 +141,7 @@ export function construirContextoLlamadaLeccion(leccion: LeccionCompleta): Conte
   }
 
   const contexto: ContextoLlamadaLeccion = {
+    leccionSlug: leccion.slug,
     tituloLeccion: leccion.titulo,
     unidadTitulo: leccion.unidadTitulo,
     nivel: leccion.nivelCefr,

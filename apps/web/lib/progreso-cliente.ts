@@ -15,7 +15,7 @@ interface CuerpoProgreso {
   modo: 'leccion' | 'repaso' | 'chat' | 'llamada'
   leccionSlug?: string
   resultados?: ResultadoEjercicioProgreso[]
-  puntaje?: number
+  verificacionId?: string
 }
 
 class ErrorProgreso extends Error {
@@ -98,16 +98,16 @@ export async function guardarProgresoRepaso(
 
 export async function guardarProgresoChat(
   leccionSlug: string,
-  puntaje: number,
+  verificacionId: string,
 ): Promise<ResumenProgreso> {
-  return enviarProgreso({ modo: 'chat', leccionSlug, puntaje })
+  return enviarProgreso({ modo: 'chat', leccionSlug, verificacionId })
 }
 
 export async function guardarProgresoLlamada(
   leccionSlug: string,
-  puntaje: number,
+  verificacionId: string,
 ): Promise<ResumenProgreso> {
-  return enviarProgreso({ modo: 'llamada', leccionSlug, puntaje })
+  return enviarProgreso({ modo: 'llamada', leccionSlug, verificacionId })
 }
 
 export async function guardarPreferencias(

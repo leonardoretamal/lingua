@@ -26,16 +26,24 @@ comprobar(existsSync(rutaPagina), 'la página /numeros existe en el grupo princi
 
 const pagina = readFileSync(rutaPagina, 'utf8')
 comprobar(pagina.includes("title: 'Números'"), 'la página declara el título Números')
-comprobar(pagina.includes('ListaNumeros'), 'la página monta la lista de números')
+comprobar(
+  pagina.includes('PaginaGramaticaUnificada') && pagina.includes('vista="numeros"'),
+  'la página /numeros es un alias de la vista unificada de Gramática con la pestaña Números',
+)
+comprobar(!pagina.includes('redirect('), 'el alias /numeros no redirige para conservar las anclas')
 
 const navegacion = readFileSync(rutaNavegacion, 'utf8')
 comprobar(
-  /href:\s*'\/numeros',\s*etiqueta:\s*'Números'/.test(navegacion),
-  'la navegación incluye el enlace a Números',
+  /href:\s*'\/gramatica',\s*etiqueta:\s*'Gramática'/.test(navegacion),
+  'la navegación incluye el enlace único a Gramática',
 )
 comprobar(
-  !/href:\s*'\/numeros'[^}]*visible:\s*false/.test(navegacion),
-  'el enlace a Números no está oculto',
+  !/href:\s*'\/numeros'/.test(navegacion),
+  'la navegación ya no incluye un enlace directo a Números',
+)
+comprobar(
+  !/href:\s*'\/alfabeto'/.test(navegacion),
+  'la navegación ya no incluye un enlace directo a Alfabeto',
 )
 
 const agentes = readFileSync(rutaAgentes, 'utf8')

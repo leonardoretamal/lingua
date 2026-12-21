@@ -1,4 +1,6 @@
 export * from './alfabeto'
+export * from './chat'
+export * from './economia'
 export * from './fases'
 export * from './fonts'
 export * from './languages'

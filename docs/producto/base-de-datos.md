@@ -17,7 +17,7 @@ Supabase (PostgreSQL) con Drizzle ORM. Sin SQL a mano y sin TypeORM. Las migraci
 - grammar_rules (cefrLevel, slug, name, formula, examples JSONB, exceptions JSONB, comparisonEs, comparisonEn, comparisonZh, advancedExamples JSONB, etymology); los campos de gramática profunda se agregaron el 21/09/2026 con la migración 0007.
 - lesson_grammar (lessonId, grammarRuleId).
 - user_progress (userId, lessonId, completed, score del mejor puntaje aprobado, xp).
-- user_xp (userId, totalXp, level, streak, streakFreezes, streakFreezeMonth, lastPracticeDate, dailyGoalMinutes, deepGrammarMode, reminderEnabled, reminderHour, reminderTimezone, lastReminderSentAt); `streak_freeze_month` se agregó en FASE 9 con la migración 0005.
+- user_xp (userId, totalXp, level, streak, streakFreezes, streakFreezeMonth, lastPracticeDate, dailyGoalMinutes, deepGrammarMode, reminderEnabled, reminderHour, reminderTimezone, lastReminderSentAt, protectionPoints); `streak_freeze_month` se agregó en FASE 9 con la migración 0005 y `protection_points` el 21/12/2026 con la migración 0017.
 - push_subscriptions (userId, endpoint único, p256dh, auth, expirationTime, userAgent), agregada en FASE 8 con la migración 0004.
 - weekly_challenges con índice único (userId, weekStart), agregado en FASE 10 con la migración 0006.
 - review_cards (userId, exerciseId, easeFactor, interval, nextReview, repetitions, failureCount).
@@ -28,8 +28,13 @@ Supabase (PostgreSQL) con Drizzle ORM. Sin SQL a mano y sin TypeORM. Las migraci
 - user_mistakes (errores persistentes), migración 0010, conectada al flujo de progreso y visible en `/repasos`.
 - free_text_mistakes (respuestas abiertas falladas, como las del reto semanal): userId, texto normalizado, grammarRuleId opcional, origen (`reto`), estado (`pendiente` o `resuelto`), veces y deletedAt; restricción única por (userId, texto) e índice por (userId, estado). Migración 0016, se escribe al cerrar el reto y se cierra a mano desde `/repasos`.
 - Migraciones 0013 (intención y duración en lecciones), 0014 (fuerza de vocabulario) y 0015 (plan de estudio, idempotencia y enum de ejercicios nuevos), aplicadas el 20/10/2026.
+- Migraciones 0017 a 0021, aplicadas el 21/12/2026 en la base compartida y seguidas del seed: 0017 crea `chat_conversations`, `chat_messages`, `chat_daily_usage`, `chat_preferences`, `deep_grammar_practices`, `protection_point_movements`, `protected_weekends` y agrega `user_xp.protection_points`; 0018 crea `practice_days`; 0019 agrega `chat_conversations.resumen_hasta` y `chat_messages.clave_idempotencia`; 0020 agrega la restricción única por conversación y clave de idempotencia; 0021 agrega `practice_days.xp_ganado` y la tabla `lesson_evaluations`.
+- `lesson_evaluations` guarda el veredicto que emiten `/api/chat` y `/api/llamada` tras evaluar con la IA (userId, lessonSlug, modo `chat` o `llamada`, puntaje, usedAt, expiresAt). `/api/progreso` exige `verificacionId`, consume una fila vigente y sin usar dentro de la transacción de cierre y usa su puntaje en lugar del que manda el cliente. `practice_days.xp_ganado` acumula el XP nuevo del día local para evaluar la misión diaria sin contar el XP histórico de `user_progress`.
+- Chat: `chat_conversations` (userId, titulo, nivelCefr, proveedor, esfuerzo, resumen, resumenHasta, ultimoMensajeEn, deletedAt) con índice por usuario, borrado y último mensaje; `chat_messages` (conversationId, rol usuario/asistente/sistema, contenido, partes JSONB con los bloques de coreano, proveedor, modelo, esfuerzo, latenciaMs, tokensEntrada, tokensSalida, claveIdempotencia, cacheHit); `chat_daily_usage` (userId, fecha local, peticiones, tokens) con única por usuario y fecha; `chat_preferences` (userId como clave, tier, proveedor, esfuerzo). El borrado de conversaciones es lógico (`deleted_at`).
+- Gramática profunda: `deep_grammar_practices` (userId, grammarRuleId, mejorPuntaje, intentos, xpOtorgado) con única por usuario y regla; el XP de 20 se otorga una sola vez por regla.
+- Protección de racha: `protection_point_movements` (userId, motivo, puntos, clave, fechaLocal, saldoResultante) con clave única por persona; `protected_weekends` (userId, sabado, domingo, puntosGastados) con única por persona y sábado; `practice_days` (userId, fecha local) con única por persona y fecha.
 
-Todas las tablas llevan id uuid, createdAt y updatedAt. Soft delete (deleted_at) en users, lessons, grammar_rules y journal_entries. Hard delete solo en logs secundarios (analytics_events y ai_logs viejos).
+Todas las tablas llevan id uuid, createdAt y updatedAt (salvo las de solo creación como `practice_days` o `protected_weekends`). Soft delete (deleted_at) en users, lessons, grammar_rules, journal_entries y ahora también en chat_conversations. Hard delete solo en logs secundarios (analytics_events y ai_logs viejos).
 
 ## Notas del esquema implementado
 
@@ -45,6 +50,7 @@ Todas las tablas llevan id uuid, createdAt y updatedAt. Soft delete (deleted_at)
 - Versionados en JSON dentro de `packages/db/seeds/`.
 - El script `seed.ts` lee los JSON, valida con Zod e inserta con Drizzle. Las banderas usan `onConflictDoUpdate` (el JSON es la fuente de verdad); los logros siguen con `onConflictDoNothing`.
 - Comando: `pnpm db:seed`. Antes de sembrar, `pnpm --filter @lingua/db validar:contenido`.
+- Tras la corrida de contenido del 21/12/2026 se completaron los ejemplos avanzados de la regla A1 `numeros-nativos-sino-coreanos` y se sembraron el contenido y la bandera `gramatica-profunda`; la base quedó con 187 reglas, 440 lecciones y 3.089 ejercicios.
 - El seed agrupa las actualizaciones de ejercicios en lotes de 200 y el contenido completo tarda alrededor de 10 segundos.
 - Contenido actual: banderas.json (feature flags), logros.json (7 logros con requisitos tipados en packages/db/src/validacion/logros.ts) y el contenido de los 7 niveles (A0 a C2) agrupado por curso, lecciones y gramática.
 - El sembrador (`seed-contenido.ts`) es idempotente por slug y por orden de ejercicio, para no perder las tarjetas de repaso existentes.
