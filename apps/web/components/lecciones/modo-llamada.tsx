@@ -12,6 +12,10 @@ import { CircleCheckIcon, CircleXIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { EtiquetaMotorTranscripcion } from '@/components/audio/etiqueta-motor-transcripcion'
+import { useSesionAudio } from '@/components/audio/sesion-audio'
+import { PreparacionVoz } from '@/components/audio/transcripcion-en-vivo'
+import { TuAudio } from '@/components/audio/tu-audio'
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import {
   AvisoErrorTurno,
@@ -48,6 +52,8 @@ import {
 import { guardarProgresoLlamada } from '@/lib/progreso-cliente'
 import type { ResumenProgreso } from '@/lib/progreso-esquemas'
 import { reproducirTonoLlamada } from '@/lib/tono-llamada'
+import { nombreArchivoRevision } from '@/lib/voz/revision-audio'
+import { romanizar, tieneHangul } from '@/lib/voz/romanizacion'
 
 interface MensajeVista extends MensajeConversacion {
   id: string
@@ -61,6 +67,7 @@ interface PropsModoLlamada {
 
 export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const contexto = useMemo(() => construirContextoLlamadaLeccion(leccion), [leccion])
+  const sesionAudio = useSesionAudio()
   const [mensajes, setMensajes] = useState<MensajeVista[]>([])
   const [transcripcionPropia, setTranscripcionPropia] = useState<string | null>(null)
   const [iniciando, setIniciando] = useState(true)
@@ -92,7 +99,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   const hablandoRef = useRef(false)
   const respaldoRef = useRef<number | null>(null)
   const fallosVozRef = useRef(0)
-  const { estado, iniciar, cancelar } = useTranscripcion({
+  const { estado, progreso, enVivo, motor, iniciar, cancelar } = useTranscripcion({
     silencioMs: 1000,
     onAutoDetener: (texto) => {
       registrarResultadoVoz(texto)
@@ -522,6 +529,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
       cancelar()
       window.speechSynthesis?.cancel()
       finalizarLocucion()
+      sesionAudio?.descartar()
       setCancelada(true)
       return
     }
@@ -599,6 +607,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
   }
 
   function repetir() {
+    sesionAudio?.descartar()
     habladosRef.current = new Set()
     cierreAutomaticoRef.current = false
     fallosVozRef.current = 0
@@ -655,6 +664,11 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
         <p role="status" className="text-sm text-muted-foreground">
           Llamando…
         </p>
+        <EtiquetaMotorTranscripcion
+          motor={motor}
+          cargando={estado === 'cargando'}
+          progreso={progreso}
+        />
         <div className="w-full max-w-xs">
           <BotonColgar etiqueta="Colgar" href="/panel" />
         </div>
@@ -670,6 +684,13 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
           descripcion="Revisa tu conexión e inténtalo de nuevo."
           onReintentar={repetir}
         />
+        <div className="flex justify-center">
+          <EtiquetaMotorTranscripcion
+            motor={motor}
+            cargando={estado === 'cargando'}
+            progreso={progreso}
+          />
+        </div>
         <Button
           variant="outline"
           className="self-center rounded-full"
@@ -700,6 +721,11 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
             progreso guardado.
           </p>
         </div>
+        <EtiquetaMotorTranscripcion
+          motor={motor}
+          cargando={estado === 'cargando'}
+          progreso={progreso}
+        />
         <div className="flex flex-wrap justify-center gap-2">
           <Button className="rounded-full px-6" onClick={repetir}>
             Llamar de nuevo
@@ -746,21 +772,30 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
           ) : null}
         </div>
       ) : null}
-      <div className="flex items-center justify-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         <Badge variant="periwinkle">
           {Math.min(intercambios, limites.max)} de {limites.max} mensajes
         </Badge>
         {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : null}
       </div>
+      <div className="flex justify-center">
+        <EtiquetaMotorTranscripcion
+          motor={motor}
+          cargando={estado === 'cargando'}
+          progreso={progreso}
+        />
+      </div>
       {!veredicto ? <IndicadorFaseLlamada fase={fase} silenciado={silenciado} /> : null}
       <SubtitulosLlamada
         mensajeIa={ultimoIa}
         transcripcionPropia={transcripcionPropia}
+        transcripcionEnVivo={enVivo}
         fase={fase}
         silenciado={silenciado}
         grabando={grabando}
         transcribiendo={transcribiendo}
       />
+      {!veredicto ? <PreparacionVoz estado={estado} progreso={progreso} /> : null}
       {!veredicto && pista ? <p className="text-sm text-muted-foreground">Pista: {pista}</p> : null}
       {sinVozCoreana && !veredicto ? <AvisoSinVozCoreana /> : null}
       {avisoVoz && !veredicto ? (
@@ -847,12 +882,17 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
               }}
             />
           ) : null}
+          <TuAudio
+            nombreArchivo={nombreArchivoRevision(`llamada-${leccion.slug}`)}
+            className="max-w-none"
+          />
           <div className="flex flex-wrap gap-2">
             {veredicto.aprobado && leccion.siguiente ? (
               <Button
                 className="rounded-full px-6"
                 nativeButton={false}
                 render={<Link href={`/lecciones/${leccion.siguiente.slug}`} />}
+                onClick={() => sesionAudio?.descartar()}
               >
                 Siguiente lección
               </Button>
@@ -865,6 +905,7 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
               className="rounded-full"
               nativeButton={false}
               render={<Link href="/panel" />}
+              onClick={() => sesionAudio?.descartar()}
             >
               Volver al panel
             </Button>
@@ -891,7 +932,14 @@ export function ModoLlamada({ leccion }: PropsModoLlamada) {
                     {mensaje.rol === 'asistente' ? 'La otra persona' : 'Tú'}
                   </span>
                   <span className="flex items-start justify-between gap-2">
-                    <span className="font-sans font-medium">{mensaje.coreano}</span>
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="font-sans font-medium">{mensaje.coreano}</span>
+                      {mensaje.rol === 'usuario' && tieneHangul(mensaje.coreano) ? (
+                        <span className="text-xs text-muted-foreground">
+                          {romanizar(mensaje.coreano)}
+                        </span>
+                      ) : null}
+                    </span>
                     {mensaje.rol === 'asistente' ? (
                       <BotonAudio texto={mensaje.coreano} etiqueta="Reproducir turno" />
                     ) : null}

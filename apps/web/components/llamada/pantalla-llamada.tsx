@@ -19,6 +19,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 import { describirFaseLlamada, type FaseLlamada } from '@/lib/llamada-fase'
+import { romanizar, tieneHangul } from '@/lib/voz/romanizacion'
 
 export type EstadoAvatar = 'llamando' | 'hablando' | 'reposo'
 
@@ -260,6 +261,7 @@ export interface SubtituloIa {
 interface PropsSubtitulos {
   mensajeIa: SubtituloIa | null
   transcripcionPropia: string | null
+  transcripcionEnVivo?: string | null
   fase: FaseLlamada
   silenciado: boolean
   grabando?: boolean
@@ -269,6 +271,7 @@ interface PropsSubtitulos {
 export function SubtitulosLlamada({
   mensajeIa,
   transcripcionPropia,
+  transcripcionEnVivo,
   fase,
   silenciado,
   grabando,
@@ -312,20 +315,45 @@ export function SubtitulosLlamada({
         {silenciado ? (
           <p className="text-sm text-muted-foreground">Micrófono apagado. Actívalo para hablar.</p>
         ) : estaGrabando ? (
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span
-              className="size-2 animate-latido rounded-full bg-destructive"
-              aria-hidden="true"
-            />
-            Escuchando... habla en coreano.
-          </p>
+          <>
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <span
+                className="size-2 animate-latido rounded-full bg-destructive"
+                aria-hidden="true"
+              />
+              Escuchando... habla en coreano.
+            </p>
+            {transcripcionEnVivo ? (
+              <div className="flex flex-col gap-0.5">
+                <p className="font-sans text-sm font-medium break-words">{transcripcionEnVivo}</p>
+                <p className="text-xs break-words text-muted-foreground">
+                  {romanizar(transcripcionEnVivo)}
+                </p>
+              </div>
+            ) : null}
+          </>
         ) : estaTranscribiendo ? (
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
-            Transcribiendo...
-          </p>
+          <>
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
+              Transcribiendo...
+            </p>
+            {transcripcionEnVivo ? (
+              <div className="flex flex-col gap-0.5">
+                <p className="font-sans text-sm font-medium break-words">{transcripcionEnVivo}</p>
+                <p className="text-xs break-words text-muted-foreground">
+                  {romanizar(transcripcionEnVivo)}
+                </p>
+              </div>
+            ) : null}
+          </>
         ) : transcripcionPropia ? (
-          <p className="text-sm">{transcripcionPropia}</p>
+          <div className="flex flex-col gap-0.5">
+            <p className="font-sans text-sm font-medium break-words">{transcripcionPropia}</p>
+            <p className="text-xs break-words text-muted-foreground">
+              {romanizar(transcripcionPropia)}
+            </p>
+          </div>
         ) : fase === 'error' ? (
           <p className="text-sm text-destructive">No se pudo responder. Reintenta el turno.</p>
         ) : (
@@ -508,7 +536,14 @@ export function PanelTranscripcion({ mensajes }: { mensajes: FilaTranscripcion[]
               {mensaje.rol === 'asistente' ? 'La otra persona' : 'Tú'}
             </span>
             <span className="flex items-start justify-between gap-2">
-              <span className="font-sans font-medium">{mensaje.coreano}</span>
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-sans font-medium">{mensaje.coreano}</span>
+                {mensaje.rol === 'usuario' && tieneHangul(mensaje.coreano) ? (
+                  <span className="text-xs text-muted-foreground">
+                    {romanizar(mensaje.coreano)}
+                  </span>
+                ) : null}
+              </span>
               {mensaje.rol === 'asistente' ? (
                 <BotonAudio texto={mensaje.coreano} etiqueta="Reproducir respuesta" />
               ) : null}

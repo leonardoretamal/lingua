@@ -20,6 +20,8 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
+import { EtiquetaMotorTranscripcion } from '@/components/audio/etiqueta-motor-transcripcion'
+import { PreparacionVoz, TranscripcionEnVivo } from '@/components/audio/transcripcion-en-vivo'
 import {
   PAUSAS_AUDIO,
   REPETICIONES_AUDIO,
@@ -29,6 +31,7 @@ import {
 import { useTranscripcion } from '@/hooks/use-transcripcion'
 import type { FraseAudio } from '@/lib/audio-frases'
 import { compararPronunciacion, type ResultadoPronunciacion } from '@/lib/voz/comparacion'
+import { romanizar } from '@/lib/voz/romanizacion'
 
 interface PropsReproductorAudio {
   titulo: string
@@ -58,7 +61,14 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
     setResultado(compararPronunciacion(frase.coreano, texto, duracionMs))
   }
 
-  const { estado, iniciar, detener } = useTranscripcion({
+  const {
+    estado,
+    progreso: progresoModelo,
+    enVivo,
+    motor,
+    iniciar,
+    detener,
+  } = useTranscripcion({
     onAutoDetener: (texto) => {
       // El auto-stop llega después de transcribir, así que su tiempo no mide
       // el habla. Se compara solo por sonido.
@@ -72,6 +82,7 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
 
   const grabando = estado === 'grabando'
   const transcribiendo = estado === 'transcribiendo'
+  const cargando = estado === 'cargando'
 
   function alternar() {
     if (!lector.reproduciendo && !eventoEnviado.current) {
@@ -311,26 +322,42 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
             Graba la frase y te decimos qué tan cerca quedó del coreano.
           </p>
           <p id="aviso-grabacion" className="text-xs text-muted-foreground">
-            Tu grabación se envía a Groq o Cohere para transcribirla y no se guarda en Lingua.
+            El reconocimiento se hace en tu dispositivo y tu voz no sale de aquí. Si no está
+            disponible, la grabación se envía para transcribirla y no se guarda en Lingua.
           </p>
         </div>
+        <EtiquetaMotorTranscripcion motor={motor} cargando={cargando} progreso={progresoModelo} />
         <Button
           type="button"
           variant={grabando ? 'destructive' : 'outline'}
           className="min-h-11 self-start rounded-full"
-          disabled={transcribiendo}
+          disabled={transcribiendo || cargando}
+          aria-busy={transcribiendo || cargando}
           aria-describedby="aviso-grabacion"
           onClick={() => void alternarGrabacion()}
         >
-          {transcribiendo ? (
-            <LoaderCircleIcon className="animate-spin" aria-hidden="true" />
+          {transcribiendo || cargando ? (
+            <LoaderCircleIcon
+              className="motion-safe:animate-spin motion-reduce:animate-none"
+              aria-hidden="true"
+            />
           ) : grabando ? (
             <SquareIcon aria-hidden="true" />
           ) : (
             <MicIcon aria-hidden="true" />
           )}
-          {transcribiendo ? 'Transcribiendo...' : grabando ? 'Detener' : 'Grabar y comparar'}
+          {cargando
+            ? 'Preparando...'
+            : transcribiendo
+              ? 'Transcribiendo...'
+              : grabando
+                ? 'Detener'
+                : 'Grabar y comparar'}
         </Button>
+        <PreparacionVoz estado={estado} progreso={progresoModelo} />
+        {enVivo && (grabando || transcribiendo) ? (
+          <TranscripcionEnVivo texto={enVivo} etiqueta="Lo que estás diciendo" />
+        ) : null}
         {resultado ? (
           <div
             role="status"
@@ -370,7 +397,13 @@ export function ReproductorAudio({ titulo, leccionSlug, frases }: PropsReproduct
                 )}
               </p>
               {transcripcion ? (
-                <p className="text-xs text-muted-foreground">Escuchamos: {transcripcion}</p>
+                <div className="flex flex-col gap-0.5">
+                  <p className="text-xs text-muted-foreground">Lo que dijiste</p>
+                  <p className="font-sans text-sm font-medium break-words">{transcripcion}</p>
+                  <p className="text-xs break-words text-muted-foreground">
+                    {romanizar(transcripcion)}
+                  </p>
+                </div>
               ) : null}
             </div>
           </div>
