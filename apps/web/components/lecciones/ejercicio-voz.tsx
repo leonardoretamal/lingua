@@ -7,10 +7,12 @@ import { cn } from '@lingua/ui/lib/utils'
 import { CheckIcon, LoaderCircleIcon, MicIcon, SquareIcon, TriangleAlertIcon } from 'lucide-react'
 import { useCallback, useEffect, useRef } from 'react'
 
+import { EtiquetaMotorTranscripcion } from '@/components/audio/etiqueta-motor-transcripcion'
+import { PreparacionVoz, TranscripcionEnVivo } from '@/components/audio/transcripcion-en-vivo'
 import { useTranscripcion } from '@/hooks/use-transcripcion'
 import type { AnalisisPronunciacion } from '@/lib/voz/comparacion'
 import { analizarPronunciacion, elegirMejorTranscripcion } from '@/lib/voz/comparacion'
-import { esGrabando, esProcesando, etiquetaGrabacion } from '@/lib/voz/estado-grabacion'
+import { esCargando, esGrabando, esProcesando, etiquetaGrabacion } from '@/lib/voz/estado-grabacion'
 
 interface PropsEjercicioVoz {
   modo: 'pronunciar' | 'dictado'
@@ -110,9 +112,12 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
     [registrarTranscripcion],
   )
 
-  const { estado, iniciar, detener } = useTranscripcion({ onAutoDetener: alTranscribir })
+  const { estado, progreso, enVivo, motor, iniciar, detener } = useTranscripcion({
+    onAutoDetener: alTranscribir,
+  })
   const grabando = esGrabando(estado)
   const transcribiendo = esProcesando(estado)
+  const cargando = esCargando(estado)
   const mostrarTexto = modo === 'pronunciar' || bloqueado
   const analisis =
     valor && valor.transcripcion.trim().length > 0
@@ -141,6 +146,7 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
             ? 'Escucha y pronuncia la frase'
             : 'Escucha y repite la frase sin mirar el texto'}
         </p>
+        <EtiquetaMotorTranscripcion motor={motor} cargando={cargando} progreso={progreso} />
         {mostrarTexto ? (
           <div className="flex flex-col items-center gap-1">
             <p className="font-sans text-3xl leading-tight font-semibold tracking-tight">
@@ -183,12 +189,12 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
             type="button"
             variant={grabando ? 'destructive' : 'default'}
             size="lg"
-            disabled={bloqueado || transcribiendo}
-            aria-busy={transcribiendo}
+            disabled={bloqueado || transcribiendo || cargando}
+            aria-busy={transcribiendo || cargando}
             onClick={() => void alternarGrabacion()}
             className="h-14 gap-3 rounded-full px-6 text-base sm:px-8"
           >
-            {transcribiendo ? (
+            {transcribiendo || cargando ? (
               <LoaderCircleIcon
                 className="size-5 motion-safe:animate-spin motion-reduce:animate-none"
                 aria-hidden="true"
@@ -202,15 +208,20 @@ export function EjercicioVoz({ modo, payload, valor, bloqueado, onCambio }: Prop
           </Button>
         </div>
       </div>
+      <PreparacionVoz estado={estado} progreso={progreso} />
+      {(grabando || transcribiendo) && enVivo ? (
+        <TranscripcionEnVivo
+          texto={enVivo}
+          etiqueta="Lo que estás diciendo"
+          className="items-center text-center"
+        />
+      ) : null}
       {valor ? (
-        <p
-          className={cn(
-            'rounded-full border border-periwinkle/25 bg-periwinkle/10 px-4 py-2 text-sm transition-colors duration-200',
-            bloqueado ? 'text-muted-foreground' : 'text-foreground',
-          )}
-        >
-          Escuchamos: {valor.transcripcion}
-        </p>
+        <TranscripcionEnVivo
+          texto={valor.transcripcion}
+          etiqueta="Lo que dijiste"
+          className="items-center text-center"
+        />
       ) : null}
       {analisis && (valor || bloqueado) ? <DesglosePronunciacion analisis={analisis} /> : null}
     </div>

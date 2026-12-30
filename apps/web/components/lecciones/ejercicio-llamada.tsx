@@ -14,6 +14,8 @@ import { Button } from '@lingua/ui/components/button'
 import { toast } from '@lingua/ui/components/toast'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { EtiquetaMotorTranscripcion } from '@/components/audio/etiqueta-motor-transcripcion'
+import { PreparacionVoz } from '@/components/audio/transcripcion-en-vivo'
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import {
   AvisoEscuchaLlamada,
@@ -39,6 +41,7 @@ import {
   elegirVozCoreana,
   registrarIntentoVoz,
 } from '@/lib/llamada-sesion'
+import { romanizar, tieneHangul } from '@/lib/voz/romanizacion'
 
 interface PropsEjercicioLlamada {
   payload: PayloadLlamada
@@ -90,7 +93,7 @@ export function EjercicioLlamada({
   const respaldoRef = useRef<number | null>(null)
   const activandoMicrofonoRef = useRef(false)
   const fallosVozRef = useRef(0)
-  const { estado, iniciar, cancelar } = useTranscripcion({
+  const { estado, progreso, enVivo, motor, iniciar, cancelar } = useTranscripcion({
     silencioMs: 1000,
     onAutoDetener: (textoReconocido) => {
       registrarResultadoVoz(textoReconocido)
@@ -461,16 +464,23 @@ export function EjercicioLlamada({
   // móvil y evita abrir el micrófono antes de tiempo.
   if (!iniciada) {
     return (
-      <PantallaIntroLlamada
-        encabezado={encabezado}
-        tema={payload.tema}
-        unidadTitulo={contexto?.unidadTitulo}
-        leccionTitulo={contexto?.leccionTitulo}
-        altavoz={altavoz}
-        deshabilitado={bloqueado}
-        onCambiarAltavoz={setAltavoz}
-        onEmpezar={iniciarLlamada}
-      />
+      <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-3">
+        <PantallaIntroLlamada
+          encabezado={encabezado}
+          tema={payload.tema}
+          unidadTitulo={contexto?.unidadTitulo}
+          leccionTitulo={contexto?.leccionTitulo}
+          altavoz={altavoz}
+          deshabilitado={bloqueado}
+          onCambiarAltavoz={setAltavoz}
+          onEmpezar={iniciarLlamada}
+        />
+        <EtiquetaMotorTranscripcion
+          motor={motor}
+          cargando={estado === 'cargando'}
+          progreso={progreso}
+        />
+      </div>
     )
   }
 
@@ -497,11 +507,18 @@ export function EjercicioLlamada({
           {formatearDuracion(segundos)}
         </p>
       </div>
-      <div className="flex items-center justify-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         <Badge variant="periwinkle">
           {intercambios} de {minimo} mensajes
         </Badge>
         {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : null}
+      </div>
+      <div className="flex justify-center">
+        <EtiquetaMotorTranscripcion
+          motor={motor}
+          cargando={estado === 'cargando'}
+          progreso={progreso}
+        />
       </div>
       {!terminada && !cancelada ? (
         <IndicadorFaseLlamada fase={fase} silenciado={silenciado} />
@@ -509,9 +526,11 @@ export function EjercicioLlamada({
       <SubtitulosLlamada
         mensajeIa={ultimoIa}
         transcripcionPropia={transcripcionPropia}
+        transcripcionEnVivo={enVivo}
         fase={fase}
         silenciado={silenciado}
       />
+      {!terminada && !cancelada ? <PreparacionVoz estado={estado} progreso={progreso} /> : null}
       {sinVozCoreana && !terminada && !cancelada ? <AvisoSinVozCoreana /> : null}
       {errorMicrofono && !terminada && !cancelada ? (
         <ErrorMicrofonoLlamada onReintentar={volverAEscuchar} />
@@ -552,7 +571,14 @@ export function EjercicioLlamada({
                     {mensaje.rol === 'asistente' ? 'La otra persona' : 'Tú'}
                   </span>
                   <span className="flex items-start justify-between gap-2">
-                    <span className="font-sans font-medium">{mensaje.coreano}</span>
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="font-sans font-medium">{mensaje.coreano}</span>
+                      {mensaje.rol === 'usuario' && tieneHangul(mensaje.coreano) ? (
+                        <span className="text-xs text-muted-foreground">
+                          {romanizar(mensaje.coreano)}
+                        </span>
+                      ) : null}
+                    </span>
                     {mensaje.rol === 'asistente' ? (
                       <BotonAudio texto={mensaje.coreano} etiqueta="Reproducir turno" />
                     ) : null}

@@ -1,0 +1,16 @@
+TinyASR
+Origen: https://github.com/dkaraush/tinyasr (commit c2e03f26442ab2e4b9e14c3919a85eede2f86d84)
+Licencia: Apache License 2.0. Ver LICENSE.txt en esta misma carpeta.
+
+Los archivos tinyasr.wasm y tinyasr-relaxed.wasm son los builds WebAssembly
+oficiales del proyecto, incorporados sin cambios en este repositorio.
+
+Los modelos no se incluyen en el repositorio: se descargan del repositorio
+oficial https://huggingface.co/TelegramMessenger/TinyASR (commit
+0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239) al primer uso, con verificacion de
+SHA-256 y cache local en el navegador. El modelo de coreano ko.tzf corresponde
+a TelegramMessenger/TinyASR y se entrena con YODAS v3 (CC BY 3.0). El VAD
+silero_vad.onnx es Silero VAD (MIT).
+
+El worker tinyasr-worker.js es una adaptacion del glue de demostracion del
+mismo proyecto para un solo hilo y el idioma coreano.

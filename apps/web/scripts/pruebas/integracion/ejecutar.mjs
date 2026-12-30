@@ -22,5 +22,6 @@ import './progreso-omitidos.test.mjs'
 import './progreso.test.mjs'
 import './proteccion-racha.test.mjs'
 import './reto.test.mjs'
+import './tinyasr-voz.test.mjs'
 
 resumir('Integración')

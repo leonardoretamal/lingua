@@ -13,7 +13,7 @@ Cascada manual, nunca OmniRoute; el proveedor 'ling' usa Vercel AI Gateway. El m
 4. Fallback 3: Vercel AI Gateway con Gemini 2.5 Flash, modelo verificado del free tier. Modelo: google/gemini-2.5-flash. DeepSeek V4.1 Flash vía Gateway queda fuera de la cascada porque el plan gratuito de Vercel no lo incluye; el proveedor 'deepseek' se conserva como valor histórico del enum.
 
 - Toda llamada a IA pasa por API Routes para no exponer llaves.
-- STT: Cohere Transcribe, con fallback a Web Speech API.
+- STT: TinyASR en el dispositivo (WebAssembly, un hilo, modelo de coreano en el navegador) como camino principal; cuando no carga o no es soportado se conserva el respaldo de `/api/stt` (Groq y Cohere Transcribe) y Web Speech API. Ver "STT y revisión de audio".
 - TTS: solo la voz del navegador (`speechSynthesis`) en lecciones, modo audio y alfabeto. La ruta `/api/tts` con Gemini (`gemini-3.1-flash-tts-preview`, voz `Kore`) queda en el código sin uso desde el cliente desde el 01/10/2026, porque Gemini se equivocaba en la pronunciación del coreano y sonaba a la vez que la voz del navegador. Las dos vías de Cloudflare quedaron descartadas en la FASE 7: Edge TTS rechazaba las síntesis con 400 desde el 07/09/2026 y Workers AI MeloTTS fallaba con 3043 desde julio.
 
 ### Orden por endpoint (30/11/2026)
@@ -36,6 +36,15 @@ El orden de la cascada se ajusta por endpoint con evidencia de cada corrida:
 
 - En `generateObject`: `providerOptions.google.thinkingConfig.thinkingLevel = minimal`, `groq.structuredOutputs = false` y `groq.reasoningEffort = low`; el tope de salida de conversación es de 1200 tokens para que el razonamiento no trunque el JSON.
 - Los prompts de sistema piden explícitamente un objeto JSON porque el modo json_object de Groq lo exige.
+
+## STT y revisión de audio (30/12/2026)
+
+- TinyASR (`https://github.com/dkaraush/tinyasr`, Apache License 2.0) corre en el navegador con WebAssembly de un solo hilo: `tinyasr-relaxed.wasm` con validación y respaldo `tinyasr.wasm`, sin cabeceras COOP/COEP. El worker y los Wasm se sirven desde `apps/web/public/tinyasr/` y no entran en el bundle inicial: se cargan bajo demanda al primer uso del micrófono.
+- El modelo de coreano `ko.tzf.gz` (SHA-256 y tamaño fijados en `lib/voz/tinyasr/modelos.ts`) y el VAD `silero_vad.onnx.gz` se descargan del repositorio oficial de HuggingFace en la versión fijada, verifican su huella y se guardan en Cache Storage del navegador; el audio de la persona nunca se guarda en caché. La primera descarga se muestra con progreso y, si falla, se avisa y se usa el respaldo.
+- Mientras se graba se muestra la transcripción parcial y final en hangul con romanización revisada debajo (`lib/voz/romanizacion.ts`, reglas de sílabas, 받침, enlace, asimilación y diptongos). Al detener (manual o por la auto-detección de silencio de siempre) el texto final alimenta el mismo puntaje y las mismas evaluaciones de voz que antes.
+- Un indicador visible del motor de transcripción acompaña a todos los controles con micrófono antes, durante y después de grabar: "TinyASR (en el dispositivo)" (o "Preparando TinyASR... X%" con progreso mientras carga el motor) cuando escucha TinyASR, "Respaldo en línea" cuando se usa `/api/stt` y "Voz del navegador" cuando el respaldo recurre a Web Speech API. El estado tipado sale de `useTranscripcion` (campo `motor`), la lógica visible vive en `lib/voz/motor-transcripcion.ts` y el componente `EtiquetaMotorTranscripcion` usa solo tokens del sistema, icono, texto visible y etiqueta accesible para lectores de pantalla.
+- Referencia de uso del micrófono: ejercicios de voz (pronunciar y dictado), conversación, llamada de lección, llamada libre y modo audio/shadowing.
+- Revisión del audio propio: el proveedor de sesión de audio acumula en memoria del navegador la voz de la persona (solo los bloques PCM de 16 kHz de sus grabaciones; nunca la voz de la IA) y al terminar la lección, el veredicto de la llamada o el resultado de la llamada libre muestra la tarjeta "Tu audio" con reproductor, descarga en WAV y el aviso de que es temporal y se borra al avanzar o salir. No se sube a ningún servidor ni se persiste en almacenamiento del navegador.
 
 ## Transparencia
 

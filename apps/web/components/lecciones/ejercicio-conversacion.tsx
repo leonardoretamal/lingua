@@ -15,10 +15,13 @@ import { cn } from '@lingua/ui/lib/utils'
 import { LoaderCircleIcon, MicIcon, SendIcon, SquareIcon } from 'lucide-react'
 import { useState } from 'react'
 
+import { EtiquetaMotorTranscripcion } from '@/components/audio/etiqueta-motor-transcripcion'
+import { PreparacionVoz, TranscripcionEnVivo } from '@/components/audio/transcripcion-en-vivo'
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { useTranscripcion } from '@/hooks/use-transcripcion'
 import { MAX_INTERCAMBIOS_CONVERSACION, limiteIntercambiosConversacion } from '@/lib/chat-leccion'
 import { solicitarConversacion } from '@/lib/ia/cliente'
+import { romanizar, tieneHangul } from '@/lib/voz/romanizacion'
 
 interface PropsEjercicioConversacion {
   payload: PayloadConversacion
@@ -52,7 +55,7 @@ export function EjercicioConversacion({
   const [texto, setTexto] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [metadata, setMetadata] = useState<MetadataProveedorIa | null>(null)
-  const { estado, iniciar, detener } = useTranscripcion()
+  const { estado, progreso, enVivo, motor, iniciar, detener } = useTranscripcion()
 
   const intercambios = mensajes.filter((mensaje) => mensaje.rol === 'usuario').length
   // El contenido puede traer un minimo viejo (6 en algunas lecciones), pero la
@@ -61,6 +64,8 @@ export function EjercicioConversacion({
   const puedeTerminar = intercambios >= minimo
   const topeAlcanzado = intercambios >= MAX_INTERCAMBIOS_CONVERSACION
   const grabando = estado === 'grabando'
+  const transcribiendo = estado === 'transcribiendo'
+  const cargando = estado === 'cargando'
 
   async function enviar() {
     const limpio = texto.trim()
@@ -142,6 +147,9 @@ export function EjercicioConversacion({
           <p className="text-sm text-muted-foreground">{payload.situacion}</p>
         ) : null}
       </div>
+      <div className="flex justify-center">
+        <EtiquetaMotorTranscripcion motor={motor} cargando={cargando} progreso={progreso} />
+      </div>
       <div className="flex max-h-[50dvh] flex-col gap-3 overflow-y-auto rounded-3xl border border-glass-border bg-glass/70 p-4 shadow-glass backdrop-blur-md">
         {mensajes.map((mensaje) => (
           <div
@@ -158,6 +166,10 @@ export function EjercicioConversacion({
                 <span className="font-sans font-medium">{mensaje.coreano}</span>
                 {mensaje.romanizacion ? (
                   <span className="text-xs text-muted-foreground">{mensaje.romanizacion}</span>
+                ) : mensaje.rol === 'usuario' && tieneHangul(mensaje.coreano) ? (
+                  <span className="text-xs text-muted-foreground">
+                    {romanizar(mensaje.coreano)}
+                  </span>
                 ) : null}
                 {mensaje.traduccion ? <span>{mensaje.traduccion}</span> : null}
               </div>
@@ -202,12 +214,28 @@ export function EjercicioConversacion({
           type="button"
           variant={grabando ? 'destructive' : 'outline'}
           size="icon"
-          disabled={bloqueado || enviando || topeAlcanzado}
-          aria-label={grabando ? 'Detener grabación' : 'Dictar respuesta'}
+          disabled={bloqueado || enviando || topeAlcanzado || transcribiendo || cargando}
+          aria-busy={transcribiendo || cargando}
+          aria-label={
+            grabando
+              ? 'Detener grabación'
+              : cargando
+                ? 'Preparando el reconocimiento'
+                : 'Dictar respuesta'
+          }
           onClick={() => void alternarMicrofono()}
           className={cn('rounded-full', grabando && 'animate-latido')}
         >
-          {grabando ? <SquareIcon /> : <MicIcon />}
+          {transcribiendo || cargando ? (
+            <LoaderCircleIcon
+              className="motion-safe:animate-spin motion-reduce:animate-none"
+              aria-hidden="true"
+            />
+          ) : grabando ? (
+            <SquareIcon />
+          ) : (
+            <MicIcon />
+          )}
         </Button>
         <Button
           type="submit"
@@ -219,6 +247,10 @@ export function EjercicioConversacion({
           <SendIcon />
         </Button>
       </form>
+      <PreparacionVoz estado={estado} progreso={progreso} />
+      {enVivo && (grabando || transcribiendo) ? (
+        <TranscripcionEnVivo texto={enVivo} etiqueta="Lo que estás diciendo" />
+      ) : null}
       <div className="flex items-center justify-between gap-3">
         {metadata ? <EtiquetaProveedorIa metadata={metadata} /> : <span />}
         <Button

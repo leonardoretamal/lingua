@@ -26,7 +26,7 @@ App web tipo Busuu, en español neutro, que enseña idiomas desde cero hasta niv
 
 - Stack: monorepo con pnpm y Turborepo; Next.js 15 con App Router, TypeScript estricto, Tailwind v4 y shadcn/ui; PostgreSQL en Supabase con Drizzle; Better Auth con Zod.
 - Infraestructura: Vercel para frontend y API, Supabase para datos, Sentry para errores y un cron externo para los recordatorios.
-- IA: cascada NVIDIA NIM (Nemotron 3 Ultra, razonamiento apagado en lo interactivo y alto en lo que no bloquea), Gemini, Groq y Vercel AI Gateway, con STT de Cohere y voz del navegador para la reproducción.
+- IA: cascada NVIDIA NIM (Nemotron 3 Ultra, razonamiento apagado en lo interactivo y alto en lo que no bloquea), Gemini, Groq y Vercel AI Gateway, con STT en el dispositivo (TinyASR por WebAssembly) como principal, `/api/stt` como respaldo y voz del navegador para la reproducción.
 
 El detalle, con dependencias, variables de entorno y ramas, está en `docs/agentes/stack-tecnico.md`.
 
@@ -140,7 +140,7 @@ La estructura completa del monorepo y la decisión de no migrar a Arquitectura H
 - `/api/converse`: conversación libre con IA. Acepta un `contexto` opcional (curso, unidad, lección, temas en curso y temas pasados del progreso) y entonces usa el prompt de llamada, limitado a la lección, la unidad y el nivel en curso y lo anterior ya pasado, nunca contenido futuro.
 - `/api/chat` (POST con `accion`: `iniciar`, `responder` o `evaluar`): modo chat de la lección con escenario derivado de la lección y la unidad; 3 intercambios en coreano en todos los niveles y veredicto aprobado (70 o más) o reprobado con feedback. El cierre aprobado se registra con `modo: "chat"` en /api/progreso usando la verificación que devuelve esta ruta.
 - `/api/llamada` (POST con `accion`: `iniciar`, `responder` o `evaluar`): modo llamada de la lección con tema específico derivado de la lección y la unidad; 4 o 5 intercambios en voz alta y veredicto aprobado (70 o más) o reprobado con feedback. El cierre aprobado se registra con `modo: "llamada"` en /api/progreso usando la verificación que devuelve esta ruta.
-- `/api/stt`: transcripción con Cohere Transcribe (respaldo del navegador en el cliente).
+- `/api/stt`: respaldo de transcripción con Groq o Cohere Transcribe cuando TinyASR en el dispositivo no está disponible o no carga; el cliente también conserva el respaldo de Web Speech API.
 - `/api/tts`: TTS con Gemini (`gemini-3.1-flash-tts-preview`); responde 503 si falta GOOGLE_AI_API_KEY. Sin uso desde el cliente: la reproducción usa solo la voz del navegador (01/10/2026).
 - `/api/ia/probar`: prueba de conexión de un proveedor de IA.
 - `/api/progreso`: registra el fin de una lección o de una sesión de repaso (user_progress, XP, racha, SM-2 y logros) dentro de una transacción; el servidor recalcula el puntaje de los ejercicios locales (opción múltiple, ordenar, emparejar, lectura y gramática) con los correctores del cliente en lugar de confiar en el número recibido, y valida el bloqueo por nivel antes de registrar una lección. El `modo: "chat"` cierra lecciones tipo `chat` y el `modo: "llamada"` cierra lecciones tipo `llamada`, ambas aprobadas por la IA (XP solo la primera vez, racha y logros, sin tarjetas de repaso); en ambos modos exige `verificacionId` emitido por el servidor en `/api/chat` o `/api/llamada` (fila vigente y sin usar de `lesson_evaluations`). El `modo: "repaso"` valida ejercicios duplicados o ajenos y la misión diaria solo promedia respuestas verificadas en servidor.

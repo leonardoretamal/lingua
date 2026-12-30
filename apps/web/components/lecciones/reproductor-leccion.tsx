@@ -40,6 +40,8 @@ import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { HintEjercicio } from '@lingua/ui/components/hint-ejercicio'
+import { ProveedorSesionAudio, useSesionAudio } from '@/components/audio/sesion-audio'
+import { TuAudio } from '@/components/audio/tu-audio'
 import { EtiquetaProveedorIa } from '@/components/ia/etiqueta-proveedor-ia'
 import { esLeccionChat } from '@/lib/chat-leccion'
 import {
@@ -77,6 +79,7 @@ import {
   sonarCierre,
   sonarError,
 } from '@/lib/sonidos-feedback'
+import { nombreArchivoRevision } from '@/lib/voz/revision-audio'
 
 import { DetalleErroresLeccion } from './detalle-errores-leccion'
 import { EjercicioConversacion } from './ejercicio-conversacion'
@@ -139,13 +142,22 @@ interface PropsReproductorLeccion {
   embebido?: boolean
 }
 
-export function ReproductorLeccion({
+export function ReproductorLeccion(props: PropsReproductorLeccion) {
+  return (
+    <ProveedorSesionAudio>
+      <ReproductorLeccionInterno {...props} />
+    </ProveedorSesionAudio>
+  )
+}
+
+function ReproductorLeccionInterno({
   leccion,
   modo = 'leccion',
   modoProfundo = false,
   repasoIntercalado = [],
   embebido = false,
 }: PropsReproductorLeccion) {
+  const sesionAudio = useSesionAudio()
   // Las tarjetas vencidas se intercalan entre los ejercicios nuevos, nunca en
   // la primera ni en la ultima posicion, para que no rompan el cierre.
   const idsRepaso = useMemo(
@@ -543,12 +555,16 @@ export function ReproductorLeccion({
             )
           })()}
           <DetalleErroresLeccion errores={erroresLeccion} />
+          {modo !== 'repaso' ? (
+            <TuAudio nombreArchivo={nombreArchivoRevision(leccion.slug)} className="max-w-none" />
+          ) : null}
           <div className="flex flex-wrap justify-center gap-2">
             {modo === 'leccion' && leccion.siguiente ? (
               <Button
                 className="min-h-11 rounded-full px-6"
                 nativeButton={false}
                 render={<Link href={`/lecciones/${leccion.siguiente.slug}`} />}
+                onClick={() => sesionAudio?.descartar()}
               >
                 Siguiente lección
               </Button>
@@ -558,6 +574,7 @@ export function ReproductorLeccion({
                 variant="outline"
                 className="min-h-11 rounded-full"
                 onClick={() => {
+                  sesionAudio?.descartar()
                   setCola(ejercicios.map((_, posicion) => posicion))
                   setCursor(0)
                   setIntentos({})
@@ -586,6 +603,7 @@ export function ReproductorLeccion({
               className="min-h-11 rounded-full"
               nativeButton={false}
               render={<Link href="/panel" />}
+              onClick={() => sesionAudio?.descartar()}
             >
               Volver al panel
             </Button>

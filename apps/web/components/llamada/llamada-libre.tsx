@@ -8,8 +8,11 @@ import { PhoneIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useRef, useState } from 'react'
 
+import { ProveedorSesionAudio, useSesionAudio } from '@/components/audio/sesion-audio'
+import { TuAudio } from '@/components/audio/tu-audio'
 import { EjercicioLlamada } from '@/components/lecciones/ejercicio-llamada'
 import { limitesLlamada } from '@/lib/llamada-leccion'
+import { nombreArchivoRevision } from '@/lib/voz/revision-audio'
 
 interface PropsLlamadaLibre {
   contexto: ContextoLlamada
@@ -37,10 +40,19 @@ function construirPayload(contexto: ContextoLlamada): PayloadLlamada {
 }
 
 export function LlamadaLibre({ contexto }: PropsLlamadaLibre) {
+  return (
+    <ProveedorSesionAudio>
+      <LlamadaLibreInterna contexto={contexto} />
+    </ProveedorSesionAudio>
+  )
+}
+
+function LlamadaLibreInterna({ contexto }: PropsLlamadaLibre) {
   const [payload] = useState<PayloadLlamada>(() => construirPayload(contexto))
   const [resultado, setResultado] = useState<ResultadoEjercicio | null>(null)
   const [ronda, setRonda] = useState(0)
   const eventoEnviado = useRef(false)
+  const sesionAudio = useSesionAudio()
 
   // La llamada libre no es una leccion: no da XP ni racha, solo practica.
   // El evento se registra al pulsar Empezar, no al montar la pantalla.
@@ -72,10 +84,12 @@ export function LlamadaLibre({ contexto }: PropsLlamadaLibre) {
           }
           icono={<PhoneIcon aria-hidden="true" />}
         />
-        <div className="flex flex-wrap justify-center gap-2 pb-2">
+        <TuAudio nombreArchivo={nombreArchivoRevision('llamada-libre')} className="mx-auto mt-4" />
+        <div className="flex flex-wrap justify-center gap-2 pb-2 pt-4">
           <Button
             className="rounded-full active:scale-[0.98]"
             onClick={() => {
+              sesionAudio?.descartar()
               setResultado(null)
               setRonda((actual) => actual + 1)
             }}
@@ -87,6 +101,7 @@ export function LlamadaLibre({ contexto }: PropsLlamadaLibre) {
             className="rounded-full active:scale-[0.98]"
             nativeButton={false}
             render={<Link href="/panel" />}
+            onClick={() => sesionAudio?.descartar()}
           >
             Volver al panel
           </Button>
